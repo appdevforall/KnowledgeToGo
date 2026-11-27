@@ -141,9 +141,9 @@ class DaemonTests(unittest.TestCase):
     def test_a_bracket_in_a_file_name_is_served(self):
         # A Calibre name keeps "[id]"; only the conf values must not hold ']'.
         daemon, popen, _killer = _daemon(self.run_dir)
-        self.assertTrue(daemon.set_modules([_module(files=("Teacher/Clase [x1] (1)/a.mp4",))]))
+        self.assertTrue(daemon.set_modules([_module(files=("Teacher/Class [x1] (1)/a.mp4",))]))
         with open(os.path.join(self.run_dir, "s1-0.filter")) as f:
-            self.assertIn("+ /Teacher/Clase \\[x1] (1)/a.mp4", f.read().splitlines())
+            self.assertIn("+ /Teacher/Class \\[x1] (1)/a.mp4", f.read().splitlines())
 
     def test_unsafe_module_is_never_written(self):
         daemon, popen, _killer = _daemon(self.run_dir)

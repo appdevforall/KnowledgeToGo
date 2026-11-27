@@ -12,10 +12,11 @@ The adapter reads metadata.db in readonly (the sockets/books.query.ts pattern). 
 (books.uuid, data.format / data.uncompressed_size, identifiers) is confirmed on the box.
 
 Share (K2GO-577 rsync): the sender serves the book's content files and its cover in place. The
-receiver pulls them ONE time into <partial>/calibre/<uuid>/, then Calibre-Web's local-ingest route
-moves them into the library (calibreweb.py). The sha256 identifier, when the book has one, travels
-in the manifest ``integrity`` and the receiver stores it as is: it does not hash again (rsync
-verifies the whole file).
+receiver pulls them ONE time into <partial>/calibre/<uuid>/ (the library volume), then adds the
+book to metadata.db itself and renames the files into the book dir (calibre_library.py, option
+a1: a PROPOSED amendment of the "the app owns its storage" rule, see ADR-content-exchange). The
+sha256 identifier, when the book has one, travels in the manifest ``integrity`` and the receiver
+stores it as is: it does not hash again (rsync verifies the whole file).
 """
 
 from __future__ import annotations
@@ -35,15 +36,8 @@ from ..model import ABSENT, SAME_VERSION, SOFT, Dedup, Identity, ManifestItem, n
 from ..ports import ContentAdapter, ExportPlan, ExportStream, ShareFiles
 from ..rsync_share import clean_path, tree_bytes
 from ..watchdog import CANCELLED
-from .calibreweb import (
-    INGEST_ABSENT,
-    INGEST_OK,
-    INGEST_REFUSED,
-    UPLOAD_MAX_BYTES,
-    CalibreWebClient,
-    IngestResult,
-    resolve_calibre_credentials,
-)
+from .calibre_library import AddedBook, LibraryError, add_book, title_regex
+from .calibreweb import UPLOAD_MAX_BYTES, CalibreWebClient, resolve_calibre_credentials
 
 #: A Calibre book uuid, the name of the pull dir. Calibre writes uuid4 strings.
 _UUID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,63}$")
@@ -51,7 +45,7 @@ _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _COVER = "cover.jpg"
 _TOO_LARGE = "{name} is {size} bytes: too large for Calibre-Web /upload (limit {limit} bytes); {why}"
 _WHY_HTTP = "the sender shares it with no rsync, so it cannot be moved in place"
-_WHY_NO_ROUTE = "this box's Calibre-Web has no local ingest"
+_WHY_LAYOUT = "this library's metadata.db layout is unknown, so the book cannot be added directly"
 
 # One row per book, with its authors, formats, total byte-size and one external id if any.
 _BOOKS_SQL = """
@@ -138,22 +132,28 @@ def _formats(entry: dict) -> set:
 
 
 def _pulled_files(work: str, formats: set):
-    """(content files, cover or None) under a pull dir: the files are under <Author>/<Title (id)>/
-    as on the sender. Same selection as _content_files."""
-    files: List[str] = []
+    """(content files, cover or None, author) under a pull dir: the files are under
+    <Author>/<Title (id)>/ as on the sender, so the first dir is the sender's author dir. Same
+    selection as _content_files, and one file per format (a Calibre book has one per format)."""
+    by_ext = {}
     cover = None
-    for dirpath, _dirs, names in os.walk(work):
-        for name in names:
+    author = None
+    for dirpath, dirs, names in os.walk(work):
+        dirs.sort()
+        for name in sorted(names):
             full = os.path.join(dirpath, name)
             if name.lower() == _COVER:
                 cover = cover or full
                 continue
             ext = os.path.splitext(name)[1].lstrip(".").lower()
-            if name.lower() == "metadata.opf" or name.lower().startswith("cover."):
+            if name.lower() == "metadata.opf" or name.lower().startswith("cover.") or not ext:
                 continue
-            if not formats or ext in formats:
-                files.append(full)
-    return sorted(files), cover
+            if (not formats or ext in formats) and ext not in by_ext:
+                by_ext[ext] = full
+                parts = os.path.relpath(dirpath, work).split(os.sep)
+                if author is None and len(parts) == 2:
+                    author = parts[0]
+    return sorted(by_ext.values()), cover, author
 
 
 class CalibreAdapter(ContentAdapter):
@@ -293,9 +293,9 @@ class CalibreAdapter(ContentAdapter):
 
     def pull_item(self, entry: dict, source: dict, partial_dir: str, puller,
                   should_cancel=None, on_progress=None) -> dict:
-        # Pull the book's files ONE time into its own dir under the Calibre-Web incoming dir,
-        # then Calibre-Web moves them into the library (no /upload, no temp copy). The dir is
-        # kept on a transfer drop and on a retryable ingest error, so a Retry sends nothing again.
+        # Pull the book's files ONE time into their own dir on the library volume, then add the
+        # book to metadata.db and rename them into the book dir (no /upload, no temp copy). The
+        # dir is kept on a transfer drop and on an add error, so a Retry sends nothing again.
         uuid = (entry.get("identity") or {}).get("localRef", "")
         if not _UUID_RE.match(uuid or ""):
             return {"ok": False, "reason": "invalid localRef"}
@@ -309,43 +309,31 @@ class CalibreAdapter(ContentAdapter):
             if volume_nearly_full(work):
                 failure["code"] = "no_space"
             return failure
-        files, cover = _pulled_files(work, _formats(entry))
+        files, cover, author = _pulled_files(work, _formats(entry))
         if not files:
             shutil.rmtree(work, ignore_errors=True)
             return {"ok": False, "reason": "no book files in the share"}
-        outcome = self._ingest(files, cover, sha256_of(entry))
-        if outcome.get("ok") or outcome.pop("drop", False):
-            shutil.rmtree(work, ignore_errors=True)
-        return outcome
+        title = entry.get("title") if isinstance(entry.get("title"), str) else ""
+        title = title.strip() or os.path.splitext(os.path.basename(files[0]))[0]
+        try:
+            added = self._add_to_library(files, cover, title, author, sha256_of(entry))
+        except LibraryError as exc:
+            if not exc.unsupported:
+                return {"ok": False, "reason": str(exc)}  # the bytes stay for a Retry
+            outcome = self._upload_result(files, _WHY_LAYOUT)
+            if outcome.get("ok") or outcome.pop("drop", False):
+                shutil.rmtree(work, ignore_errors=True)
+            return outcome
+        shutil.rmtree(work, ignore_errors=True)
+        return {"ok": True, "app": "calibre", "localRef": added.uuid, "bookId": added.book_id}
 
-    def _ingest(self, files: List[str], cover: Optional[str], sha256: Optional[str]) -> dict:
-        """Add the pulled files as ONE book: the first file makes the book, the others become
-        its formats. Falls back to /upload (small files only) on a Calibre-Web without the
-        local-ingest route. ``drop`` in a failure: the files can go, a retry would fail again."""
-        client = self._client()
-        if client is None:
-            return {"ok": False, "reason": "calibre login failed"}
-        first = self._ingest_call(client, files[0], sha256=sha256, cover=cover)
-        if first.status == INGEST_ABSENT:
-            return self._upload_result(files, _WHY_NO_ROUTE)
-        if first.status != INGEST_OK:
-            return {"ok": False, "reason": f"calibre ingest: {first.detail}",
-                    "drop": first.status == INGEST_REFUSED}
-        failed = []
-        for path in files[1:]:
-            more = self._ingest_call(client, path, book_id=first.book_id)
-            if more.status != INGEST_OK:
-                failed.append(f"{os.path.basename(path)}: {more.detail}")
-        result = {"ok": True, "app": "calibre", "localRef": self._book_uuid(first.book_id),
-                  "bookId": first.book_id}
-        if failed:
-            result["formatsFailed"] = failed
-        return result
-
-    def _ingest_call(self, client: CalibreWebClient, path: str, sha256: Optional[str] = None,
-                     cover: Optional[str] = None, book_id: Optional[int] = None) -> IngestResult:
-        """One POST /k2go/ingest. A seam, so a test need not run a live Calibre-Web."""
-        return client.ingest(path, sha256=sha256, cover=cover, book_id=book_id)
+    def _add_to_library(self, files: List[str], cover: Optional[str], title: str,
+                        author: Optional[str], sha256: Optional[str]) -> AddedBook:
+        """Add the pulled files as ONE book in metadata.db and move them into its dir. A seam, so
+        a test can fake a library. The title-sort rule comes from Calibre-Web's own app.db."""
+        regex = title_regex(os.path.join(self._lib_root, "config", "app.db"))
+        return add_book(self._db, self._lib_root, files, cover, title, author or "Unknown",
+                        sha256, regex)
 
     def discard_pull(self, entry: dict, partial_dir: str) -> dict:
         # The pull dir is the only thing a given-up Calibre pull leaves behind.
