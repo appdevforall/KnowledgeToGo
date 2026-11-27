@@ -196,7 +196,7 @@ class ResolveCredentialsTest(unittest.TestCase):
 class _UploadStubCalibre(CalibreAdapter):
     def _upload_files(self, files):
         self.uploaded = sorted(os.path.basename(f) for f in files)
-        return len(files)
+        return [1] * len(files)  # the receiver's book id (the test db holds book 1)
 
 
 def _book_tar(tar_path, uuid, names):
@@ -221,6 +221,58 @@ class CalibreImportTest(unittest.TestCase):
             self.assertTrue(result["ok"])
             self.assertEqual(result["uploaded"], 1)
             self.assertEqual(adapter.uploaded, ["hobbit.epub"])
+            # The RECEIVER's book: its id from the upload answer, its uuid from metadata.db.
+            self.assertEqual((result["bookId"], result["localRef"]), (1, "u-1"))
+
+    def test_import_refuses_an_item_over_the_upload_limit_before_extracting(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = os.path.join(d, "metadata.db")
+            _make_db(db)
+            tar_path = os.path.join(d, "book.tar")
+            _book_tar(tar_path, "u-1", ["film.mp4"])
+            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
+            entry = {"bytes": calibre_mod.UPLOAD_MAX_BYTES + 1,
+                     "identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4"]}}}}
+            result = adapter.import_item(entry, tar_path)
+            self.assertFalse(result["ok"])
+            self.assertIn("too large", result["reason"])
+            self.assertIn("no rsync", result["reason"])
+            self.assertNotIn("drop", result)
+            self.assertFalse(hasattr(adapter, "uploaded"))
+            self.assertFalse(os.path.exists(os.path.join(d, "staging")))  # nothing extracted
+
+    def test_import_refuses_a_file_over_the_upload_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = os.path.join(d, "metadata.db")
+            _make_db(db)
+            tar_path = os.path.join(d, "book.tar")
+            _book_tar(tar_path, "u-1", ["film.mp4"])  # 10 bytes; the entry declares none
+            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
+            entry = {"identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4"]}}}}
+            orig = calibre_mod.UPLOAD_MAX_BYTES
+            calibre_mod.UPLOAD_MAX_BYTES = 5
+            try:
+                result = adapter.import_item(entry, tar_path)
+            finally:
+                calibre_mod.UPLOAD_MAX_BYTES = orig
+            self.assertFalse(result["ok"])
+            self.assertIn("film.mp4 is 10 bytes", result["reason"])
+            self.assertFalse(hasattr(adapter, "uploaded"))
+
+    def test_import_fails_when_calibre_refused_every_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = os.path.join(d, "metadata.db")
+            _make_db(db)
+            tar_path = os.path.join(d, "book.tar")
+            _book_tar(tar_path, "u-1", ["hobbit.epub"])
+
+            class _Refused(CalibreAdapter):
+                def _upload_files(self, files):
+                    return []  # Calibre-Web answered 200 with the index location
+
+            adapter = _Refused(db, staging_dir=os.path.join(d, "staging"))
+            result = adapter.import_item({"identity": {"localRef": "u-1"}}, tar_path)
+            self.assertFalse(result["ok"])
 
     def test_import_rejects_bad_archive(self):
         with tempfile.TemporaryDirectory() as d:

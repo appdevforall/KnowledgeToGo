@@ -1170,6 +1170,15 @@ Per app:
   can be auto-removed by content requests); importcontent alone fails a free-space check that
   counts files already in place. The scan first, then importcontent (which copies nothing,
   sets admin_imported and honors the manifest) passes on a full disk.
+- Calibre (conex-core 0.4.3): the module holds the book's content files and its cover, in place
+  (root = the library, so a "]" in a book dir never reaches rsyncd.conf; the filter escapes
+  wildcard characters). The receiver pulls them with --inplace --append-verify into
+  /library/.conex-partial/calibre/<uuid>/, then Calibre-Web's K2Go local-ingest route
+  (POST /k2go/ingest, a fork overlay in tools/upstream-patches) renames them into the library
+  as ONE book. /upload is not used on this path: on Tornado it holds the body in RAM and writes
+  two temp copies (about 4x on disk). /upload stays only for files up to 64 MiB, for a
+  receiver whose Calibre-Web has no route and for the HTTP fetch. The book's sha256 identifier
+  travels in the manifest integrity and the receiver stores it without a new hash.
 
 Integrity is the transport's job: Kolibri marks a file available if it exists. So a file gets
 its final name only when it is complete and verified (rsync whole-file checksum; for Kolibri
