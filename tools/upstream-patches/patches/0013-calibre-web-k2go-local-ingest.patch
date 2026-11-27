@@ -1,0 +1,48 @@
+Upstream-PR:     not yet submitted (K2Go carry; offer upstream only on the maintainer's word)
+Upstream-Status: open
+Applies-to:      roles/calibre-web/tasks/install.yml
+Summary:         Install the K2Go local-ingest route (POST /k2go/ingest) into the Calibre-Web checkout: copy files/k2go/k2go_ingest.py and apply files/k2go/register-k2go-ingest.patch after the clone or pull, and take the registration out before a pull. The two files come from the overlays/ tree.
+
+diff --git a/roles/calibre-web/tasks/install.yml b/roles/calibre-web/tasks/install.yml
+index 964b48c..6b02b24 100644
+--- a/roles/calibre-web/tasks/install.yml
++++ b/roles/calibre-web/tasks/install.yml
+@@ -98,12 +98,38 @@
+     version: "{{ calibreweb_version }}"    # e.g. master, 0.6.22
+   when: not calibreweb_venv.stat.exists
+ 
++# K2Go local ingest (POST /k2go/ingest): files/k2go/README.md. The registration edits the
++# tracked cps/main.py, so take it out before the pull and put it back after.
++- name: "K2Go: remove the local-ingest registration from cps/main.py before git pull -- if {{ calibreweb_venv_path }} exists"
++  shell: |
++    if git apply -R --check "{{ role_path }}/files/k2go/register-k2go-ingest.patch" 2>/dev/null; then
++      git apply -R "{{ role_path }}/files/k2go/register-k2go-ingest.patch"
++    fi
++  args:
++    chdir: "{{ calibreweb_venv_path }}"
++  when: calibreweb_venv.stat.exists
++
+ - name: cd {{ calibreweb_venv_path }} ; git pull {{ calibreweb_repo_url }} {{ calibreweb_version }} --no-rebase --no-edit -- if {{ calibreweb_venv_path }} exists
+   command: git pull "{{ calibreweb_repo_url }}" "{{ calibreweb_version }}" --no-rebase --no-edit
+   args:
+     chdir: "{{ calibreweb_venv_path }}"
+   when: calibreweb_venv.stat.exists
+ 
++- name: "K2Go: add the local-ingest route to Calibre-Web (fails if the registration no longer fits cps/main.py)"
++  shell: |
++    set -e
++    install -m 0644 "{{ role_path }}/files/k2go/k2go_ingest.py" cps/k2go_ingest.py
++    if git apply -R --check "{{ role_path }}/files/k2go/register-k2go-ingest.patch" 2>/dev/null; then
++      echo "registration already present"
++    else
++      git apply "{{ role_path }}/files/k2go/register-k2go-ingest.patch"
++      echo "registration applied"
++    fi
++  args:
++    chdir: "{{ calibreweb_venv_path }}"
++  register: k2go_ingest_route
++  changed_when: "'registration applied' in k2go_ingest_route.stdout"
++
+ - debug:
+     msg:
+       - "NEED BETTER/EXPERIMENTAL YouTube SCRAPING?  RUN THE NEXT LINE -- for the latest yt-dlp 'nightly' release:"
