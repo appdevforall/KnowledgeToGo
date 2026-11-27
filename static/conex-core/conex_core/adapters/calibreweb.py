@@ -27,8 +27,9 @@ from typing import Optional, Tuple
 
 _CSRF_RE = re.compile(r'name="csrf_token"[^>]*value="([^"]+)"')
 _UPLOAD_BLOCK = 1024 * 1024
-#: The largest file sent to /upload. Provisional: the RAM peak of Calibre-Web on Tornado is
-#: about 2x-4x the file, so the value must come from a measurement on a 32-bit phone.
+#: The largest file sent to /upload: a technical route switch, not a size policy (a book is
+#: normally added directly, calibre_library.py). Provisional: the RAM peak of Calibre-Web on
+#: Tornado is about 2x-4x the file, so the value must come from a measurement on a 32-bit phone.
 UPLOAD_MAX_BYTES = 64 * 1024 * 1024
 #: /upload answers {"location": ".../admin/book/<id>"} (edit role) or ".../book/<id>" on success,
 #: and the index location on a refusal, both with HTTP 200.

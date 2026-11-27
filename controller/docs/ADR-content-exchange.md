@@ -1175,9 +1175,10 @@ Per app:
   dir never reaches rsyncd.conf; the filter escapes wildcard characters). The receiver pulls them
   with --inplace --append-verify into /library/.conex-partial/calibre/<uuid>/ (the library
   volume), then conex-core adds the book to metadata.db with SQL and renames the files into the
-  book dir, as ONE book. /upload is not used on this path: on Tornado it holds the body in RAM
-  and writes two temp copies (about 4x on disk). /upload stays only for files up to 64 MiB, for
-  the HTTP fetch and for a library whose metadata.db layout is unknown. The book's sha256
+  book dir, as ONE book. The HTTP fetch (an older sender) adds the extracted files the same
+  way. /upload is not used: on Tornado it holds the body in RAM and writes two temp copies (about
+  4x on disk). It stays only for a library whose metadata.db layout is unknown, up to 64 MiB: a
+  technical route switch, not a size policy (the maintainer, D5: no size block). The book's sha256
   identifier travels in the manifest integrity and the receiver stores it without a new hash.
 
 Integrity is the transport's job: Kolibri marks a file available if it exists. So a file gets

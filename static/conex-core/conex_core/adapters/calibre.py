@@ -31,7 +31,7 @@ import tempfile
 from typing import List, Optional
 
 from ..export import resolve_within, tar_stream
-from ..importing import safe_extract_tar, single_child_dir, volume_nearly_full
+from ..importing import safe_extract_tar, volume_nearly_full
 from ..model import ABSENT, SAME_VERSION, SOFT, Dedup, Identity, ManifestItem, normalize_text
 from ..ports import ContentAdapter, ExportPlan, ExportStream, ShareFiles
 from ..rsync_share import clean_path, tree_bytes
@@ -44,7 +44,6 @@ _UUID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,63}$")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _COVER = "cover.jpg"
 _TOO_LARGE = "{name} is {size} bytes: too large for Calibre-Web /upload (limit {limit} bytes); {why}"
-_WHY_HTTP = "the sender shares it with no rsync, so it cannot be moved in place"
 _WHY_LAYOUT = "this library's metadata.db layout is unknown, so the book cannot be added directly"
 
 # One row per book, with its authors, formats, total byte-size and one external id if any.
@@ -131,6 +130,12 @@ def _formats(entry: dict) -> set:
     return {f.lower() for f in listed if isinstance(f, str)}
 
 
+def _title(entry: dict, files: List[str]) -> str:
+    """The sender's book title from the manifest, else the first file's stem. Pure."""
+    title = entry.get("title") if isinstance(entry.get("title"), str) else ""
+    return title.strip() or os.path.splitext(os.path.basename(files[0]))[0]
+
+
 def _pulled_files(work: str, formats: set):
     """(content files, cover or None, author) under a pull dir: the files are under
     <Author>/<Title (id)>/ as on the sender, so the first dir is the sender's author dir. Same
@@ -192,23 +197,14 @@ class CalibreAdapter(ContentAdapter):
     def import_item(self, entry: dict, payload_path: str, should_cancel=None,
                     on_progress=None) -> dict:
         # The HTTP-fetch path, for a sender with no rsync module (an older core). The import
-        # long op passes should_cancel / on_progress for a supervised CLI; Calibre's import is a
-        # short in-process upload, so it ignores both and runs to completion.
-        # The payload is the tar of the book's own directory. Extract it safely, then add each
-        # content-format file through Calibre-Web's upload (calibredb is not installed).
+        # long op passes should_cancel / on_progress for a supervised CLI; Calibre's import is
+        # short and in-process, so it ignores both and runs to completion.
+        # The payload is the tar of the book's own directory. Extract it safely (the staging dir
+        # is on the library volume), then add it as ONE book like a pull (no size limit).
         # Soft identity: a re-import can create a duplicate record, so the front checks first.
         if not os.path.isfile(payload_path):
             return {"ok": False, "reason": "payload not found"}
         formats = _formats(entry)
-        try:
-            declared = int(entry.get("bytes") or 0)
-        except (TypeError, ValueError):
-            declared = 0
-        if declared > UPLOAD_MAX_BYTES and len(formats) <= 1:
-            # One file over the limit: refuse before the extract writes another copy. (The
-            # limit is per file, so a book with several formats is checked after the extract.)
-            return {"ok": False, "reason": _TOO_LARGE.format(
-                name="the item", size=declared, limit=UPLOAD_MAX_BYTES, why=_WHY_HTTP)}
         os.makedirs(self._staging_dir, exist_ok=True)
         work = tempfile.mkdtemp(prefix="cximport-", dir=self._staging_dir)
         try:
@@ -225,14 +221,29 @@ class CalibreAdapter(ContentAdapter):
                 if exc.errno == errno.ENOSPC:
                     failure["code"] = "no_space"
                 return failure
-            files = _content_files(single_child_dir(work) or work, formats)
+            # The tar holds "<uuid>/<files>": no author dir, so the author is Unknown.
+            files, cover, author = _pulled_files(work, formats)
             if not files:
                 return {"ok": False, "reason": "no book files in archive"}
-            result = self._upload_result(files, _WHY_HTTP)
+            result = self._add(files, cover, _title(entry, files), author, sha256_of(entry))
             result.pop("drop", None)
             return result
         finally:
             shutil.rmtree(work, ignore_errors=True)
+
+    def _add(self, files: List[str], cover: Optional[str], title: str, author: Optional[str],
+             sha256: Optional[str]) -> dict:
+        """Add the files as ONE book (direct add, any size). Only when this library's layout is
+        unknown does a file go through /upload, and then the /upload size limit applies: that
+        limit is a technical route switch, never a policy block. ``drop`` in a failure: a retry
+        fails the same way, so the bytes can go."""
+        try:
+            added = self._add_to_library(files, cover, title, author, sha256)
+        except LibraryError as exc:
+            if exc.unsupported:
+                return self._upload_result(files, _WHY_LAYOUT)
+            return {"ok": False, "reason": str(exc)}  # e.g. a lock that did not clear: retry
+        return {"ok": True, "app": "calibre", "localRef": added.uuid, "bookId": added.book_id}
 
     def _upload_result(self, files: List[str], why: str) -> dict:
         """Upload each file through /upload (one book per file, as before the pull path) and
@@ -313,19 +324,10 @@ class CalibreAdapter(ContentAdapter):
         if not files:
             shutil.rmtree(work, ignore_errors=True)
             return {"ok": False, "reason": "no book files in the share"}
-        title = entry.get("title") if isinstance(entry.get("title"), str) else ""
-        title = title.strip() or os.path.splitext(os.path.basename(files[0]))[0]
-        try:
-            added = self._add_to_library(files, cover, title, author, sha256_of(entry))
-        except LibraryError as exc:
-            if not exc.unsupported:
-                return {"ok": False, "reason": str(exc)}  # the bytes stay for a Retry
-            outcome = self._upload_result(files, _WHY_LAYOUT)
-            if outcome.get("ok") or outcome.pop("drop", False):
-                shutil.rmtree(work, ignore_errors=True)
-            return outcome
-        shutil.rmtree(work, ignore_errors=True)
-        return {"ok": True, "app": "calibre", "localRef": added.uuid, "bookId": added.book_id}
+        outcome = self._add(files, cover, _title(entry, files), author, sha256_of(entry))
+        if outcome.get("ok") or outcome.pop("drop", False):
+            shutil.rmtree(work, ignore_errors=True)
+        return outcome  # any other failure keeps the bytes for a Retry
 
     def _add_to_library(self, files: List[str], cover: Optional[str], title: str,
                         author: Optional[str], sha256: Optional[str]) -> AddedBook:

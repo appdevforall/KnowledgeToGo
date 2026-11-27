@@ -6,11 +6,13 @@ import unittest
 import io
 import json
 import tarfile
+from unittest import mock
 
 import conex_core.adapters.calibre as calibre_mod
 from conex_core.adapters.calibre import CalibreAdapter, _content_files, build_book_item
 from conex_core.adapters.calibreweb import resolve_calibre_credentials
 from conex_core.model import SOFT
+from tests.calibre_schema import make_library, rows
 
 
 class BuildBookItemTest(unittest.TestCase):
@@ -209,10 +211,30 @@ def _book_tar(tar_path, uuid, names):
 
 
 class CalibreImportTest(unittest.TestCase):
-    def test_import_extracts_and_uploads_format_files(self):
+    def test_import_adds_one_book_directly_with_no_size_limit(self):
+        # D5: no size block by policy. A file above the /upload limit goes in by the direct add.
         with tempfile.TemporaryDirectory() as d:
             db = os.path.join(d, "metadata.db")
-            _make_db(db)
+            make_library(db)
+            tar_path = os.path.join(d, "book.tar")
+            _book_tar(tar_path, "u-1", ["film.mp4", "film.pdf", "cover.jpg", "metadata.opf"])
+            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, ".conex-staging"))
+            entry = {"title": "Film", "bytes": 10 ** 10, "integrity": {"sha256": "c" * 64},
+                     "identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4", "PDF"]}}}}
+            with mock.patch.object(calibre_mod, "UPLOAD_MAX_BYTES", 5):
+                result = adapter.import_item(entry, tar_path)
+            self.assertTrue(result["ok"], result)
+            self.assertFalse(hasattr(adapter, "uploaded"))
+            book_id, uuid, path, has_cover = rows(db, "SELECT id, uuid, path, has_cover FROM books")[0]
+            self.assertEqual((result["bookId"], result["localRef"]), (book_id, uuid))
+            self.assertEqual((path, has_cover), (f"Unknown/Film ({book_id})", 1))  # tar has no author dir
+            self.assertEqual(sorted(r[0] for r in rows(db, "SELECT format FROM data")), ["MP4", "PDF"])
+            self.assertEqual(rows(db, "SELECT val FROM identifiers"), [("c" * 64,)])
+
+    def test_import_unknown_layout_uses_upload_for_a_small_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = os.path.join(d, "metadata.db")
+            _make_db(db)  # a books table without has_cover etc.: an unknown layout
             tar_path = os.path.join(d, "book.tar")
             _book_tar(tar_path, "u-1", ["hobbit.epub", "cover.jpg", "metadata.opf"])
             adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
@@ -224,39 +246,21 @@ class CalibreImportTest(unittest.TestCase):
             # The RECEIVER's book: its id from the upload answer, its uuid from metadata.db.
             self.assertEqual((result["bookId"], result["localRef"]), (1, "u-1"))
 
-    def test_import_refuses_an_item_over_the_upload_limit_before_extracting(self):
+    def test_import_unknown_layout_refuses_a_large_file_with_the_reason(self):
+        # The only refusal left: the direct add cannot run AND the file is too large for /upload.
         with tempfile.TemporaryDirectory() as d:
             db = os.path.join(d, "metadata.db")
             _make_db(db)
             tar_path = os.path.join(d, "book.tar")
-            _book_tar(tar_path, "u-1", ["film.mp4"])
-            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
-            entry = {"bytes": calibre_mod.UPLOAD_MAX_BYTES + 1,
-                     "identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4"]}}}}
-            result = adapter.import_item(entry, tar_path)
-            self.assertFalse(result["ok"])
-            self.assertIn("too large", result["reason"])
-            self.assertIn("no rsync", result["reason"])
-            self.assertNotIn("drop", result)
-            self.assertFalse(hasattr(adapter, "uploaded"))
-            self.assertFalse(os.path.exists(os.path.join(d, "staging")))  # nothing extracted
-
-    def test_import_refuses_a_file_over_the_upload_limit(self):
-        with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            _make_db(db)
-            tar_path = os.path.join(d, "book.tar")
-            _book_tar(tar_path, "u-1", ["film.mp4"])  # 10 bytes; the entry declares none
+            _book_tar(tar_path, "u-1", ["film.mp4"])  # 10 bytes
             adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
             entry = {"identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4"]}}}}
-            orig = calibre_mod.UPLOAD_MAX_BYTES
-            calibre_mod.UPLOAD_MAX_BYTES = 5
-            try:
+            with mock.patch.object(calibre_mod, "UPLOAD_MAX_BYTES", 5):
                 result = adapter.import_item(entry, tar_path)
-            finally:
-                calibre_mod.UPLOAD_MAX_BYTES = orig
             self.assertFalse(result["ok"])
             self.assertIn("film.mp4 is 10 bytes", result["reason"])
+            self.assertIn("layout is unknown", result["reason"])
+            self.assertNotIn("drop", result)
             self.assertFalse(hasattr(adapter, "uploaded"))
 
     def test_import_fails_when_calibre_refused_every_file(self):
