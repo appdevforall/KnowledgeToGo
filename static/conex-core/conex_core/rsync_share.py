@@ -62,9 +62,24 @@ class Module:
 
 
 def _clean(value: str) -> bool:
-    """True when a value is safe to write into rsyncd.conf or a filter file: no control chars
-    (a newline would start a new directive) and no ']' (it would close a section header)."""
-    return bool(value) and "]" not in value and not any(ord(c) < 32 or ord(c) == 127 for c in value)
+    """True when a value is safe to write into rsyncd.conf: no control chars (a newline would
+    start a new directive) and no ']' (it would close a section header)."""
+    return bool(value) and "]" not in value and clean_path(value)
+
+
+def clean_path(value: str) -> bool:
+    """True when a file path is safe to write into a filter file, one rule per line: no control
+    chars. A ']' is fine there (a Calibre file name can hold "[id]")."""
+    return bool(value) and not any(ord(c) < 32 or ord(c) == 127 for c in value)
+
+
+def _pattern(path: str) -> str:
+    """A filter pattern that matches exactly ``path``. rsync reads '*', '?' and '[' as
+    wildcards, and a backslash escapes only in a pattern that holds a wildcard (rsync(1),
+    "PATTERN MATCHING RULES"): so decide on the whole rule, not per path part."""
+    if not any(c in path for c in "*?["):
+        return path
+    return "".join("\\" + c if c in "\\*?[" else c for c in path)
 
 
 def render_filter(files: List[str]) -> str:
@@ -75,11 +90,11 @@ def render_filter(files: List[str]) -> str:
     for rel in files:
         parts = rel.strip("/").split("/")
         for depth in range(1, len(parts)):
-            parent = "/" + "/".join(parts[:depth]) + "/"
+            parent = "/" + _pattern("/".join(parts[:depth])) + "/"
             if parent not in seen:
                 seen.add(parent)
                 rules.append("+ " + parent)
-        rules.append("+ /" + "/".join(parts))
+        rules.append("+ /" + _pattern("/".join(parts)))
     rules.append("- *")
     return "\n".join(rules) + "\n"
 
@@ -161,7 +176,7 @@ class RsyncDaemon:
         none is left. Returns True when the daemon serves them. A module with an unsafe value is
         skipped (logged), never written."""
         safe = [m for m in modules if MODULE_RE.match(m.name) and _clean(m.root)
-                and _clean(m.secret) and m.files and all(_clean(f) for f in m.files)]
+                and _clean(m.secret) and m.files and all(clean_path(f) for f in m.files)]
         if len(safe) != len(modules):
             _LOG.warning("share rsync: skipped %d unsafe module(s)", len(modules) - len(safe))
         with self._lock:
@@ -291,6 +306,31 @@ class RsyncPuller:
                             should_cancel=should_cancel, on_progress=progress, log=_LOG,
                             activity_fn=on_disk, die_with_parent=True)
 
+    def pull_dir(self, source: dict, dest_dir: str,
+                 should_cancel: Optional[Callable[[], bool]] = None,
+                 on_progress: Optional[Callable[[int], None]] = None):
+        """Pull every file of a module into ``dest_dir`` (a dir of its own), each file with
+        --inplace --append-verify as pull_file does: a drop keeps the bytes, and the next pull
+        appends and verifies the whole file. For a few files whose names are not known to the
+        receiver (a Calibre book: its formats and its cover). Progress is the bytes on disk."""
+        os.makedirs(dest_dir, exist_ok=True)
+        url = f"rsync://{SHARE_USER}@{source['host']}:{source['port']}/{source['module']}/"
+        argv = [self._bin, "-r", "-t", "--inplace", "--append-verify",
+                f"--timeout={IO_TIMEOUT_SECONDS}", f"--contimeout={CONNECT_TIMEOUT_SECONDS}",
+                url, dest_dir.rstrip("/") + "/"]
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "RSYNC_PASSWORD": source["token"]}
+
+        def on_disk() -> int:
+            return tree_bytes(dest_dir)
+
+        def progress(_activity: int) -> None:
+            if on_progress is not None:
+                on_progress(on_disk())
+
+        return self._runner(argv, env, dest_dir=dest_dir, should_cancel=should_cancel,
+                            on_progress=progress, log=_LOG, activity_fn=on_disk,
+                            die_with_parent=True)
+
     def pull_tree(self, source: dict, dest_dir: str, work_dir: str, filters=(),
                   ignore_existing: bool = True,
                   should_cancel: Optional[Callable[[], bool]] = None,
@@ -332,6 +372,18 @@ class RsyncPuller:
 
         return self._runner(argv, env, dest_dir=None, should_cancel=should_cancel,
                             on_progress=progress, log=_LOG, activity_fn=on_disk)
+
+
+def tree_bytes(path: str) -> int:
+    """Bytes of every file under ``path``, symlinks not followed."""
+    total = 0
+    for dirpath, _dirs, files in os.walk(path):
+        for name in files:
+            try:
+                total += os.lstat(os.path.join(dirpath, name)).st_size
+            except OSError:
+                pass
+    return total
 
 
 def _dir_bytes(path: str) -> int:
