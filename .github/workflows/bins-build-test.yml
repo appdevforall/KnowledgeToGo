@@ -2,7 +2,8 @@ name: "Bins: build + test (called)"
 
 # The build and the tests of the static native binaries. It publishes nothing.
 # Callers: bins-1-build.yml (the pinned sources, then a release) and test-bins-canary.yml (the
-# newest upstream sources, no release). The artifact termux-ninja-binaries is the tested bundle.
+# pinned and the newest upstream sources, no release). The artifact
+# <artifact-prefix>termux-ninja-binaries is the tested bundle.
 
 on:
   workflow_call:
@@ -19,6 +20,10 @@ on:
         description: "Days to keep the artifacts. 0 = the repository default."
         type: number
         default: 0
+      artifact-prefix:
+        description: "Prefix of the artifact names, so that two calls in one run do not use the same names."
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -103,7 +108,7 @@ jobs:
     - name: Save this ABI's binaries
       uses: actions/upload-artifact@v6
       with:
-        name: termux-binaries-${{ matrix.abi }}
+        name: ${{ inputs.artifact-prefix }}termux-binaries-${{ matrix.abi }}
         path: ${{ github.workspace }}/termux-artifacts/jniLibs/
         retention-days: ${{ inputs.retention-days }}
 
@@ -129,7 +134,7 @@ jobs:
     - name: Download every ABI into one jniLibs tree
       uses: actions/download-artifact@v7
       with:
-        pattern: termux-binaries-*
+        pattern: ${{ inputs.artifact-prefix }}termux-binaries-*
         merge-multiple: true
         path: ${{ github.workspace }}/termux-artifacts/jniLibs
 
@@ -139,7 +144,7 @@ jobs:
     - name: Save artifacts to GitHub panel
       uses: actions/upload-artifact@v6
       with:
-        name: termux-ninja-binaries
+        name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
         path: ${{ github.workspace }}/termux-artifacts/
         retention-days: ${{ inputs.retention-days }}
 
@@ -158,7 +163,7 @@ jobs:
     - name: Download freshly built binaries
       uses: actions/download-artifact@v7
       with:
-        name: termux-ninja-binaries
+        name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
         path: ${{ github.workspace }}/artifacts
 
     - name: Tools for the proot launch + emulation fallback
@@ -191,7 +196,7 @@ jobs:
     - name: Download freshly built binaries
       uses: actions/download-artifact@v7
       with:
-        name: termux-ninja-binaries
+        name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
         path: ${{ github.workspace }}/artifacts
 
     - name: Tools (QEMU, static cross compilers for the probes)

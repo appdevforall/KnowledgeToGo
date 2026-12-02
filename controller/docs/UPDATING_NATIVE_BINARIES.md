@@ -36,9 +36,13 @@ The workflow **Bins: 1. build static** (`bins-1-build.yml`) has no schedule. Run
 `binaries-*` release. A run on another branch builds and tests, and publishes nothing.
 
 The weekly canary **Test+Bins: weekly canary** (`test-bins-canary.yml`) does the same build and
-tests from the newest termux-packages and the newest builder image. It publishes nothing. A
-failed run tells you that upstream changed something that breaks our build: see the commit in
-the summary of its job "Sources (newest)", and fix the build before you move a pin.
+tests two times, and publishes nothing:
+
+- `pinned`: the sources in `termux-pins.env`. A failure tells you that the release build itself
+  broke (for example, a change of the GitHub runners).
+- `newest`: the newest termux-packages and the newest builder image. A failure tells you that
+  upstream changed something that breaks our build: see the commit in the summary of the job
+  "Sources (newest)", and fix the build before you move a pin.
 
 ## Why (background)
 

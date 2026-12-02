@@ -1,12 +1,14 @@
-name: "Test+Bins: weekly canary (newest upstream)"
+name: "Test+Bins: weekly canary (pinned and newest upstream)"
 
-# K2GO-506: the release build (bins-1-build.yml) uses the pinned sources and runs by hand only.
-# This canary does the same build each week from termux-packages master HEAD and the newest
-# builder image, and runs the same tests (smoke test, kernel matrix). It publishes no release,
-# makes no tag and writes nothing to R2: its token can only read. Its artifacts expire after 3 days.
+# K2GO-599: the release build (bins-1-build.yml) runs by hand only. Each week this canary does the
+# same build and tests (smoke test, kernel matrix) two times, and publishes nothing:
+# - pinned: the sources in termux-pins.env. A failure: the release build itself broke (for example
+#   a change of the GitHub runners).
+# - newest: termux-packages master HEAD and the newest builder image. A failure: upstream changed
+#   something that breaks our build. Fix it before you move a pin.
+# No release, no tag, nothing in R2: the token can only read. The artifacts expire after 3 days.
 # Alert: the run fails. GitHub sends the failure notice of a scheduled run to the user who last
-# changed its cron line. The run history shows the week that upstream broke the build. The summary
-# of the job "Sources (newest)" gives the termux-packages commit and the builder image of each run.
+# changed its cron line. The summary of the jobs "Sources (...)" gives the commit and the image.
 
 on:
   schedule:
@@ -17,8 +19,16 @@ permissions:
   contents: read
 
 jobs:
-  canary:
+  pinned:
+    uses: ./.github/workflows/bins-build-test.yml
+    with:
+      upstream: pinned
+      artifact-prefix: pinned-
+      retention-days: 3
+
+  newest:
     uses: ./.github/workflows/bins-build-test.yml
     with:
       upstream: newest
+      artifact-prefix: newest-
       retention-days: 3
