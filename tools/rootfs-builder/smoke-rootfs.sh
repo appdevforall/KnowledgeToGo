@@ -18,7 +18,7 @@
 #      secrets that the first start makes (K2GO-549) never ship.
 #
 # Network: the maps estimate probe reads a remote pmtiles header (pmtiles --dry-run).
-# Returns the number of failed probes (0 = clean).
+# Returns 0 when every probe passed, else 1 (the log line gives the count).
 # =============================================================================
 
 SMOKE_WAIT_SECS="${SMOKE_WAIT_SECS:-180}"   # deadline for each service to answer after the start
@@ -50,7 +50,7 @@ smoke_rootfs() {
     echo "$c"
   }
 
-  # The seeded admin account (K2G-11) exists and still takes the factory password. The
+  # The seeded first admin account exists and still takes the factory password. The
   # status comes from dash-node (K2GO-552), the one place that knows the accounts.
   s_cred() {
     local name="$1" c
@@ -112,7 +112,7 @@ smoke_rootfs() {
       conex-core)
         c="$(s_wait "http://127.0.0.1:9500/v1/version")"
         local cv; cv="$(grep -oE '^VERSION *= *"[^"]+"' "$root/opt/conex-core/conex_core/__init__.py" | cut -d'"' -f2)"
-        if [[ "$c" == 200 ]] && grep -q "$cv" "$body"; then s_ok "conex-core: /v1/version is ${cv}"
+        if [[ -n "$cv" && "$c" == 200 ]] && grep -q "\"version\": *\"${cv}\"" "$body"; then s_ok "conex-core: /v1/version is ${cv}"
         else s_fail "conex-core: /v1/version (HTTP $c, want ${cv}: $(head -c 120 "$body"))"; fi ;;
       kolibri)
         c="$(s_wait "http://127.0.0.1:8009/api/public/info/")"
@@ -129,7 +129,8 @@ smoke_rootfs() {
         c="$(s_wait "http://127.0.0.1:8085/kiwix/")"
         [[ "$c" =~ ^[234] ]] && s_ok "kiwix: /kiwix/ answers ($c)" || s_fail "kiwix: /kiwix/ (HTTP $c)" ;;
       *)
-        # Spike: learn the full list first. PR1 makes this a failure, so a new service gets a probe.
+        # A service with no probe gives a warning only, not a failure: add a probe when the
+        # warning shows.
         warn "smoke WARN - $svc: no probe yet" ;;
     esac
   done
@@ -194,5 +195,5 @@ smoke_rootfs() {
     tail -n 60 "$slog" >&2 || true
   fi
   log "[smoke] ${fails} failed probe(s). Log: ${slog}"
-  return "$fails"
+  (( fails == 0 ))
 }
