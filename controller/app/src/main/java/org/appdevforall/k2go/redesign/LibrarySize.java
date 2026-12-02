@@ -43,6 +43,11 @@ public final class LibrarySize {
         return new Split(system, content);
     }
 
+    /** Bytes of every regular file under {@code root} (symlinks skipped). Off-main-thread only. */
+    public static long totalBytes(File root) {
+        return du(root);
+    }
+
     private static long du(File f) {
         if (f == null) return 0L;
         try {

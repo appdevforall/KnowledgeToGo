@@ -1518,8 +1518,15 @@ public final class InstallService extends Service {
                 (tier == null) ? org.appdevforall.k2go.rootfs.domain.RootfsTier.BASIC
                                : org.appdevforall.k2go.rootfs.domain.RootfsTier.valueOf(tier.name());
         long needed = cat.peakInstallBytes(rTier, cat.detectAbi());
+        // A reinstall deletes the current rootfs (RootfsWipe) before the download starts, so the
+        // space it holds is free for the new one. Without this, a reinstall on a small disk was
+        // refused although it fits.
+        long reclaimable = (reinstall && debianRootfs != null && debianRootfs.isDirectory())
+                ? org.appdevforall.k2go.redesign.LibrarySize.totalBytes(debianRootfs) : 0L;
         org.appdevforall.k2go.storage.FreeSpacePreflight.Result pf =
-                org.appdevforall.k2go.storage.FreeSpacePreflight.check(this, needed);
+                org.appdevforall.k2go.storage.FreeSpacePreflight.check(this, needed, reclaimable);
+        log("[Install] space check: need=" + needed + " reclaimable=" + reclaimable
+                + " ok=" + pf.ok + " short=" + pf.shortfallBytes);
         if (pf.ok) return true;
         fail(getString(R.string.install_error_no_storage) + " ("
                 + org.appdevforall.k2go.util.ByteFormatter.toHuman(pf.amountToReport()) + ")");
