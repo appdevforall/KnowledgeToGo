@@ -55,7 +55,7 @@ jobs:
       uses: softprops/action-gh-release@v3
       with:
         tag_name: ${{ env.TAG_NAME }}
-        name: "Static binaries [${{ env.TAG_NAME }}]"
+        name: "[${{ env.TAG_NAME }}]"   # K2GO-599: the tag in brackets; app releases are vX.Y.Z
         body: "Automated rolling build of static PRoot and utilities. Passed the native-binary contract/smoke gate (ADFA-4465)."
         files: ${{ github.workspace }}/termux-binaries-latest.zip
         prerelease: true
