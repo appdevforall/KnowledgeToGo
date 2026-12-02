@@ -9,6 +9,9 @@ device or emulator needed).
   host CPU can run it, else a QEMU user-static fallback). Validates a clean build
   (Ansible `PLAY RECAP`, key files, `chk` answer-sheet) and packages the rootfs
   plus an integrity manifest.
+- **`smoke-rootfs.sh`** (K2GO-542): after a clean build, boots the packed tarball in
+  a throwaway copy and probes each service that pdsm enables. A failed probe fails the
+  build. Skip it with `--no-smoke`. See [`tests/README.md`](tests/README.md).
 - **`iiab_tree_hash.py`** — reference implementation of the rootfs integrity
   digest (`iiab-tree-sha256-v1`); spec frozen in `docs/ROOTFS_MANIFEST.md`.
   Byte-parity with the in-app `deploy/domain/RootfsTreeHash`.
