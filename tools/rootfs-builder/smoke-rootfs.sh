@@ -101,8 +101,6 @@ smoke_rootfs() {
       nginx)
         c="$(s_wait "http://127.0.0.1:8085/")"
         [[ "$c" =~ ^[234] ]] && s_ok "nginx: front page answers ($c)" || s_fail "nginx: front page (HTTP $c)" ;;
-      php-fpm|mariadb)
-        s_note "$svc: no direct probe; the web apps that use it are probed" ;;
       dash-node)
         c="$(s_wait "http://127.0.0.1:4000/api/system/version")"
         local pkg; pkg="$(grep -oE '"version"[^,}]*' "$root/library/dashboard/package.json" | head -1 | cut -d'"' -f4)"
@@ -167,13 +165,26 @@ smoke_rootfs() {
   else
     s_ok "pdsm stop: every service stopped"
   fi
-  local left; left="$(pgrep -af 'nginx|kolibri|kiwix-serve|calibre|forgejo|conex_core|dist/server.js|php-fpm|mariadbd' | grep -v -e pgrep -e smoke-rootfs || true)"
-  if [[ -n "$left" ]]; then s_fail "processes left after pdsm stop: $(echo "$left" | head -5 | tr '\n' ';')"
+  # PHP is not tested: no K2Go service uses it, and it must stay disabled (tests/README.md).
+  local pat='nginx|kolibri|kiwix-serve|calibre|forgejo|conex_core|dist/server.js'
+  local left; left="$(pgrep -f "$pat" | xargs -r ps -o pid=,ppid=,lstart=,args= -p 2>/dev/null | grep -v -e pgrep -e smoke-rootfs || true)"
+  if [[ -n "$left" ]]; then s_fail "processes left after pdsm stop (pid ppid start args): $(echo "$left" | head -5 | tr '\n' ';')"
   else s_ok "no service process left after pdsm stop"; fi
   s_note "stop: $((SECONDS - t0)) s"
 
-  # 5) End the proot that holds `tail -f`, then clean up.
+  # 5) End the proot that holds `tail -f`. $bgpid can be proot itself (bash runs the last
+  #    command of a background job without a fork), so signal it and its children. proot ends
+  #    its tracees when it exits (--kill-on-exit). A process left alive keeps proot up, so the
+  #    wait has a deadline, then SIGKILL.
+  kill -TERM "$bgpid" 2>/dev/null || true
   pkill -TERM -P "$bgpid" 2>/dev/null || true
+  local i
+  for i in $(seq 1 15); do kill -0 "$bgpid" 2>/dev/null || break; sleep 1; done
+  if kill -0 "$bgpid" 2>/dev/null; then
+    warn "smoke: the box proot did not end after SIGTERM; sending SIGKILL"
+    pkill -KILL -P "$bgpid" 2>/dev/null || true
+    kill -KILL "$bgpid" 2>/dev/null || true
+  fi
   wait "$bgpid" 2>/dev/null || true
   [[ "$KEEP_ROOTFS" -eq 1 ]] || rm -rf "$dir"
   rm -f "$body"
