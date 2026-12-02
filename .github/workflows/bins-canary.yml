@@ -1,4 +1,4 @@
-name: "Test+Bins: weekly canary (pinned and newest upstream)"
+name: "Bins: weekly canary"
 
 # K2GO-599: the release build (bins-1-build.yml) runs by hand only. Each week this canary does the
 # same build and tests (smoke test, kernel matrix) two times, and publishes nothing:

@@ -11,7 +11,7 @@ on:
 
 jobs:
   # The build and the tests (smoke, kernel matrix) run in bins-build-test.yml, with the pinned
-  # sources. The weekly canary (test-bins-canary.yml) runs the same jobs, pinned and newest.
+  # sources. The weekly canary (bins-canary.yml) runs the same jobs, pinned and newest.
   build:
     uses: ./.github/workflows/bins-build-test.yml
     with:

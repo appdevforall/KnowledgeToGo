@@ -5,7 +5,7 @@ Builds the static native binaries the APK ships in `jniLibs/<arch>/`
 termux-packages, via **`build_static.sh`**. CI workflow
 `.github/workflows/bins-1-build.yml` (manual) runs the build and then gates the
 release with **`smoke-native-binaries.sh`** (in this directory). The build and the
-tests are in `bins-build-test.yml`. The weekly canary `test-bins-canary.yml` runs them
+tests are in `bins-build-test.yml`. The weekly canary `bins-canary.yml` runs them
 with the pins and with the newest termux-packages and builder image, and publishes nothing.
 
 ## Outputs
