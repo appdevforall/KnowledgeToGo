@@ -30,6 +30,11 @@ public class HostScopeTest {
             assertEquals(samples[i][0], HostScope.PROXY_BYPASS_RULES[i]);
             assertTrue(samples[i][1], HostScope.isLocal(samples[i][1]));
         }
+        // Just outside each range: the internet, so the WebView must not bypass the proxy for it.
+        for (String h : new String[] {"11.0.0.1", "172.15.255.1", "172.32.0.1", "192.169.0.1",
+                "169.255.0.1", "fec0::1", "fe00::1"}) {
+            assertFalse(h, HostScope.isLocal(h));
+        }
     }
 
     @Test
