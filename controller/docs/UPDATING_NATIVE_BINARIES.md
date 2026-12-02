@@ -35,7 +35,7 @@ The workflow **Bins: 1. build static** (`bins-1-build.yml`) has no schedule. Run
 `tools/proot-builder/termux-pins.env`. Each run on `main` that passes the tests publishes a new
 `binaries-*` release. A run on another branch builds and tests, and publishes nothing.
 
-The weekly canary **Test+Bins: weekly canary** (`test-bins-canary.yml`) does the same build and
+The weekly canary **Bins: weekly canary** (`bins-canary.yml`) does the same build and
 tests two times, and publishes nothing:
 
 - `pinned`: the sources in `termux-pins.env`. A failure tells you that the release build itself

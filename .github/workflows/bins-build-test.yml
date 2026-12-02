@@ -1,7 +1,7 @@
 name: "Bins: build + test (called)"
 
 # The build and the tests of the static native binaries. It publishes nothing.
-# Callers: bins-1-build.yml (the pinned sources, then a release) and test-bins-canary.yml (the
+# Callers: bins-1-build.yml (the pinned sources, then a release) and bins-canary.yml (the
 # pinned and the newest upstream sources, no release). The artifact
 # <artifact-prefix>termux-ninja-binaries is the tested bundle.
 
