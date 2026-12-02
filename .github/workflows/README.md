@@ -24,3 +24,5 @@ means a chain: run the steps in order, or one step calls the next. `Test+` marks
 | Test+App: CI checks | `test-app-ci.yml` | Each push or PR to `main`/`development` (not docs-only) | Nothing (lint, unit tests, debug build) |
 | Test+Bins: bump check | `test-bins-bump.yml` | PR that changes the binaries pin | Nothing (pin and manifest must change together) |
 | Test+Dash: typecheck | `test-dash-typecheck.yml` | Push or PR that touches `static/dashboard/` | Nothing (typecheck and unit tests) |
+
+RootFS release steps, from the bake to production and the roll back: `controller/docs/ROOTFS_RELEASE.md`.
