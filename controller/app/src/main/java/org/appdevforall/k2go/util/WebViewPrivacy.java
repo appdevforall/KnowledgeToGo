@@ -3,11 +3,12 @@
  * Name        : WebViewPrivacy.java
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
- * Description : K2GO-522. The system WebView asks Google's autofill server about every page with
- *               a form field (a search box), from inside the app process, where the page's own
- *               request hooks cannot see it. Every page here is the local box, so that one host is
- *               sent to a closed local port and the query never leaves the phone.
- *               https://developer.android.com/reference/androidx/webkit/ProxyConfig.Builder#setReverseBypassEnabled(boolean)
+ * Description : K2GO-522, K2GO-581. The system WebView contacts outside servers on its own, from
+ *               inside the app process, where the page's own request hooks cannot see it (for
+ *               example Google's autofill server). Every in-app page is the box or the local
+ *               network, so every host that is not local goes to a closed local port: the WebView
+ *               connects to nothing outside the phone and the local network.
+ *               https://developer.android.com/reference/androidx/webkit/ProxyConfig.Builder
  * ============================================================================
  */
 package org.appdevforall.k2go.util;
@@ -16,12 +17,11 @@ import androidx.webkit.ProxyConfig;
 import androidx.webkit.ProxyController;
 import androidx.webkit.WebViewFeature;
 
+import org.appdevforall.k2go.networkpolicy.domain.HostScope;
+
 public final class WebViewPrivacy {
 
     private WebViewPrivacy() {}
-
-    /** Hosts that the WebView engine contacts on its own and that must not leave the phone. */
-    private static final String[] BLOCKED_HOSTS = {"content-autofill.googleapis.com"};
 
     private static boolean applied;
 
@@ -29,16 +29,11 @@ public final class WebViewPrivacy {
     public static void apply() {
         if (applied) return;
         applied = true;
-        if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)
-                || !WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE_REVERSE_BYPASS)) {
-            return;   // old WebView: nothing to do
-        }
-        // Reverse bypass: only the listed hosts use the "proxy"; port 1 refuses at once. All other
-        // WebView hosts go direct (no system proxy); in-app pages are local, so nothing needs one.
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) return;   // old WebView
         ProxyConfig.Builder b = new ProxyConfig.Builder()
-                .addProxyRule("127.0.0.1:1")
-                .setReverseBypassEnabled(true);
-        for (String h : BLOCKED_HOSTS) b.addBypassRule(h);
+                .addProxyRule("127.0.0.1:1")   // a local port that refuses at once
+                .bypassSimpleHostnames();      // a single-label name is the box or the local network
+        for (String r : HostScope.PROXY_BYPASS_RULES) b.addBypassRule(r);
         ProxyController.getInstance().setProxyOverride(b.build(), Runnable::run, () -> { });
     }
 }
