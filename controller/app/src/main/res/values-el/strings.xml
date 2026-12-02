@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Η εξαγωγή ολοκληρώθηκε επιτυχώς!</string>
     <string name="install_msg_export_failed">Η εξαγωγή απέτυχε: %1$s</string>
     <string name="install_error_no_tier">Έι! Επιλέξτε μια έκδοση για εγκατάσταση (Basic, Standard ή Full).</string>
-    <string name="install_error_no_storage">Ανεπαρκής χώρος αποθήκευσης! Ελευθερώστε χώρο ή επιλέξτε μικρότερη έκδοση. (Απαιτείται buffer ασφαλείας 5GB)</string>
+    <string name="install_error_no_storage">Ανεπαρκής χώρος αποθήκευσης! Ελευθερώστε χώρο ή επιλέξτε μικρότερη έκδοση.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Εξαγωγή συστήματος…\n(Αυτό διαρκεί λίγη ώρα)</string>
     <string name="install_error_no_archive">Σφάλμα: Δεν βρέθηκε το ληφθέν αρχείο.</string>

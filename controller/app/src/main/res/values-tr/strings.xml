@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Aktarma başarıyla tamamlandı!</string>
     <string name="install_msg_export_failed">Aktarma başarısız: %1$s</string>
     <string name="install_error_no_tier">Merhaba! Yüklenecek bir sürüm seçin (Basic, Standard veya Full).</string>
-    <string name="install_error_no_storage">Yeterli depolama yok! Lütfen yer açın veya daha küçük bir sürüm seçin. (5 GB güvenlik payı gerekli)</string>
+    <string name="install_error_no_storage">Yeterli depolama yok! Lütfen yer açın veya daha küçük bir sürüm seçin.</string>
     <string name="install_status_os_download">İşletim sistemi: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Sistem çıkarılıyor…\n(Bu biraz sürer)</string>
     <string name="install_error_no_archive">Hata: İndirilen arşiv bulunamadı.</string>

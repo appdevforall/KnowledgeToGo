@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Резервная копия успешно удалена.</string>
 
     <string name="install_error_no_tier">Эй! Выберите версию для установки (Базовая, Стандартная или Полная).</string>
-    <string name="install_error_no_storage">Недостаточно места! Пожалуйста, освободите место или выберите меньшую версию. (Требуется резерв 5 ГБ)</string>
+    <string name="install_error_no_storage">Недостаточно места! Пожалуйста, освободите место или выберите меньшую версию.</string>
     <string name="install_status_os_download">ОС: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Извлечение системы...\n(Это займет некоторое время)</string>
     <string name="install_error_no_archive">Ошибка: Загруженный архив не найден.</string>

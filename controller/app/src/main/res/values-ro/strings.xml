@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export finalizat cu succes!</string>
     <string name="install_msg_export_failed">Exportul a eșuat: %1$s</string>
     <string name="install_error_no_tier">Hei! Selectează o ediție de instalat (Basic, Standard sau Full).</string>
-    <string name="install_error_no_storage">Spațiu de stocare insuficient! Te rugăm să eliberezi spațiu sau să alegi o ediție mai mică. (Este necesar un tampon de siguranță de 5GB)</string>
+    <string name="install_error_no_storage">Spațiu de stocare insuficient! Te rugăm să eliberezi spațiu sau să alegi o ediție mai mică.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Se extrage sistemul…\n(Aceasta durează un timp)</string>
     <string name="install_error_no_archive">Eroare: Arhiva descărcată nu a fost găsită.</string>

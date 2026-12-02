@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Sauvegarde supprimée avec succès.</string>
 
     <string name="install_error_no_tier">Hé ! Sélectionnez une édition à installer (Basique, Standard ou Complète).</string>
-    <string name="install_error_no_storage">Espace insuffisant ! Veuillez libérer de l\'espace ou choisir une édition plus petite. (Une marge de sécurité de 5 Go est requise)</string>
+    <string name="install_error_no_storage">Espace insuffisant ! Veuillez libérer de l\'espace ou choisir une édition plus petite.</string>
     <string name="install_status_os_download">OS : %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extraction du système...\n(Cela prendra un certain temps)</string>
     <string name="install_error_no_archive">Erreur : Archive téléchargée introuvable.</string>

@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Експорт успішно завершено!</string>
     <string name="install_msg_export_failed">Помилка експорту: %1$s</string>
     <string name="install_error_no_tier">Гей! Виберіть видання для встановлення (Basic, Standard або Full).</string>
-    <string name="install_error_no_storage">Недостатньо сховища! Звільніть місце або виберіть менше видання. (Потрібен резерв безпеки 5GB)</string>
+    <string name="install_error_no_storage">Недостатньо сховища! Звільніть місце або виберіть менше видання.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Розпакування системи…\n(Це триває деякий час)</string>
     <string name="install_error_no_archive">Помилка: завантажений архів не знайдено.</string>

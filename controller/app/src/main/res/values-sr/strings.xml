@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Извоз успешно завршен!</string>
     <string name="install_msg_export_failed">Извоз није успео: %1$s</string>
     <string name="install_error_no_tier">Хеј! Изаберите издање за инсталацију (Basic, Standard или Full).</string>
-    <string name="install_error_no_storage">Нема довољно складишта! Ослободите простор или изаберите мање издање. (Потребан је бафер безбедности од 5GB)</string>
+    <string name="install_error_no_storage">Нема довољно складишта! Ослободите простор или изаберите мање издање.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Распакивање система…\n(Ово потраје)</string>
     <string name="install_error_no_archive">Грешка: Преузета архива није пронађена.</string>

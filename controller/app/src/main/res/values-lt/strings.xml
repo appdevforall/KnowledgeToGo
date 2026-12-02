@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Eksportuota sėkmingai!</string>
     <string name="install_msg_export_failed">Eksportuoti nepavyko: %1$s</string>
     <string name="install_error_no_tier">Ei! Pasirinkite diegtiną leidimą (Basic, Standard arba Full).</string>
-    <string name="install_error_no_storage">Nepakanka saugyklos! Atlaisvinkite vietos arba pasirinkite mažesnį leidimą. (Reikia 5 GB saugos rezervo)</string>
+    <string name="install_error_no_storage">Nepakanka saugyklos! Atlaisvinkite vietos arba pasirinkite mažesnį leidimą.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Išpakuojama sistema…\n(Tai užtrunka)</string>
     <string name="install_error_no_archive">Klaida: atsisiųstas archyvas nerastas.</string>

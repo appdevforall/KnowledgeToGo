@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export úspešne dokončený!</string>
     <string name="install_msg_export_failed">Export zlyhal: %1$s</string>
     <string name="install_error_no_tier">Hej! Vyberte edíciu na inštaláciu (Basic, Standard alebo Full).</string>
-    <string name="install_error_no_storage">Nedostatok úložiska! Uvoľnite prosím miesto alebo zvoľte menšiu edíciu. (Vyžaduje sa bezpečnostná rezerva 5GB)</string>
+    <string name="install_error_no_storage">Nedostatok úložiska! Uvoľnite prosím miesto alebo zvoľte menšiu edíciu.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extrahuje sa systém…\n(Toto chvíľu trvá)</string>
     <string name="install_error_no_archive">Chyba: Stiahnutý archív sa nenašiel.</string>

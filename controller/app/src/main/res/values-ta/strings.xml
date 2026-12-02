@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">ஏற்றுமதி வெற்றிகரமாக முடிந்தது!</string>
     <string name="install_msg_export_failed">ஏற்றுமதி தோல்வியடைந்தது: %1$s</string>
     <string name="install_error_no_tier">ஹேய்! நிறுவ ஒரு பதிப்பைத் தேர்ந்தெடுக்கவும் (Basic, Standard அல்லது Full).</string>
-    <string name="install_error_no_storage">போதிய சேமிப்பகம் இல்லை! இடத்தை விடுவிக்கவும் அல்லது சிறிய பதிப்பைத் தேர்ந்தெடுக்கவும். (5GB பாதுகாப்பு இடையகம் தேவை)</string>
+    <string name="install_error_no_storage">போதிய சேமிப்பகம் இல்லை! இடத்தை விடுவிக்கவும் அல்லது சிறிய பதிப்பைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">அமைப்பைப் பிரித்தெடுக்கிறது…\n(இது சிறிது நேரம் ஆகும்)</string>
     <string name="install_error_no_archive">பிழை: பதிவிறக்கப்பட்ட காப்பகம் கிடைக்கவில்லை.</string>

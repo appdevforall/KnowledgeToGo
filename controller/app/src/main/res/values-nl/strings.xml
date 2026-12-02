@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export succesvol voltooid!</string>
     <string name="install_msg_export_failed">Export mislukt: %1$s</string>
     <string name="install_error_no_tier">Hé! Selecteer een editie om te installeren (Basic, Standard of Full).</string>
-    <string name="install_error_no_storage">Onvoldoende opslag! Maak ruimte vrij of kies een kleinere editie. (5 GB veiligheidsmarge vereist)</string>
+    <string name="install_error_no_storage">Onvoldoende opslag! Maak ruimte vrij of kies een kleinere editie.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Systeem uitpakken…\n(Dit duurt even)</string>
     <string name="install_error_no_archive">Fout: gedownload archief niet gevonden.</string>

@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export erfolgreich abgeschlossen!</string>
     <string name="install_msg_export_failed">Export fehlgeschlagen: %1$s</string>
     <string name="install_error_no_tier">Hey! Wähle eine zu installierende Edition (Basic, Standard oder Full).</string>
-    <string name="install_error_no_storage">Nicht genug Speicher! Bitte gib Speicher frei oder wähle eine kleinere Edition. (5 GB Sicherheitspuffer erforderlich)</string>
+    <string name="install_error_no_storage">Nicht genug Speicher! Bitte gib Speicher frei oder wähle eine kleinere Edition.</string>
     <string name="install_status_os_download">BS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">System wird extrahiert…\n(Das dauert eine Weile)</string>
     <string name="install_error_no_archive">Fehler: Heruntergeladenes Archiv nicht gefunden.</string>

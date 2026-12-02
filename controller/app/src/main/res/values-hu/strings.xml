@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Az exportálás sikeresen befejeződött!</string>
     <string name="install_msg_export_failed">Az exportálás sikertelen: %1$s</string>
     <string name="install_error_no_tier">Hé! Válasszon egy kiadást a telepítéshez (Basic, Standard vagy Full).</string>
-    <string name="install_error_no_storage">Nincs elég tárhely! Szabadítson fel helyet, vagy válasszon kisebb kiadást. (5GB biztonsági tartalék szükséges)</string>
+    <string name="install_error_no_storage">Nincs elég tárhely! Szabadítson fel helyet, vagy válasszon kisebb kiadást.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Rendszer kicsomagolása…\n(Ez eltart egy ideig)</string>
     <string name="install_error_no_archive">Hiba: A letöltött archívum nem található.</string>

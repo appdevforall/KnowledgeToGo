@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">નિકાસ સફળતાપૂર્વક પૂર્ણ થયો!</string>
     <string name="install_msg_export_failed">નિકાસ નિષ્ફળ: %1$s</string>
     <string name="install_error_no_tier">અરે! ઇન્સ્ટૉલ કરવા માટે એક આવૃત્તિ પસંદ કરો (Basic, Standard, અથવા Full).</string>
-    <string name="install_error_no_storage">પૂરતું સ્ટોરેજ નથી! કૃપા કરી જગ્યા ખાલી કરો અથવા નાની આવૃત્તિ પસંદ કરો. (5GB સલામતી બફર જરૂરી)</string>
+    <string name="install_error_no_storage">પૂરતું સ્ટોરેજ નથી! કૃપા કરી જગ્યા ખાલી કરો અથવા નાની આવૃત્તિ પસંદ કરો.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">સિસ્ટમ કાઢી રહ્યું છે…\n(આમાં થોડો સમય લાગે છે)</string>
     <string name="install_error_no_archive">ભૂલ: ડાઉનલોડ કરેલ આર્કાઇવ મળ્યું નથી.</string>

@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">エクスポートが正常に完了しました！</string>
     <string name="install_msg_export_failed">エクスポートに失敗しました: %1$s</string>
     <string name="install_error_no_tier">インストールするエディションを選択してください（Basic、Standard、Full）。</string>
-    <string name="install_error_no_storage">ストレージが足りません！ 空き容量を確保するか、より小さいエディションを選択してください。（5 GB の安全マージンが必要）</string>
+    <string name="install_error_no_storage">ストレージが足りません！ 空き容量を確保するか、より小さいエディションを選択してください。</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">システムを展開中…\n(しばらくかかります)</string>
     <string name="install_error_no_archive">エラー: ダウンロードしたアーカイブが見つかりません。</string>

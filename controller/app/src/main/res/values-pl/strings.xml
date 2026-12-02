@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Eksport zakończony pomyślnie!</string>
     <string name="install_msg_export_failed">Eksport nie powiódł się: %1$s</string>
     <string name="install_error_no_tier">Hej! Wybierz edycję do zainstalowania (Basic, Standard lub Full).</string>
-    <string name="install_error_no_storage">Za mało pamięci! Zwolnij miejsce lub wybierz mniejszą edycję. (Wymagany bufor bezpieczeństwa 5GB)</string>
+    <string name="install_error_no_storage">Za mało pamięci! Zwolnij miejsce lub wybierz mniejszą edycję.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Wypakowywanie systemu…\n(To chwilę potrwa)</string>
     <string name="install_error_no_archive">Błąd: Nie znaleziono pobranego archiwum.</string>
