@@ -10,4 +10,8 @@
   strings.xml.
 -->
 <resources>
+    <!-- Title of the dialog when an install or reinstall stops before it changed the library. -->
+    <string name="k2go_install_refused_title" translatable="false">The library was not installed</string>
+    <!-- Second paragraph of that dialog, below the reason. -->
+    <string name="k2go_install_refused_kept" translatable="false">Nothing was deleted. Your current library is still installed and works as before.</string>
 </resources>
