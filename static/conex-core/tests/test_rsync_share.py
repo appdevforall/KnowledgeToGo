@@ -67,7 +67,8 @@ class _Killer:
 def _daemon(run_dir, available=True):
     popen = _FakePopen()
     killer = _Killer(popen)
-    rsync_bin = os.path.join(run_dir, "..", "rsync-bin")
+    # Not "<run_dir>/../rsync-bin": Linux resolves ".." on disk and run_dir does not exist yet.
+    rsync_bin = os.path.join(os.path.dirname(run_dir), "rsync-bin")
     if available:
         open(rsync_bin, "w").close()
     daemon = RsyncDaemon(run_dir, 9873, rsync_bin, popen=popen, killpg=killer)
