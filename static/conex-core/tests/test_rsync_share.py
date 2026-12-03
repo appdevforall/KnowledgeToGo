@@ -67,7 +67,8 @@ class _Killer:
 def _daemon(run_dir, available=True):
     popen = _FakePopen()
     killer = _Killer(popen)
-    rsync_bin = os.path.join(run_dir, "..", "rsync-bin")
+    # Not "<run_dir>/../rsync-bin": Linux resolves ".." on disk and run_dir does not exist yet.
+    rsync_bin = os.path.join(os.path.dirname(run_dir), "rsync-bin")
     if available:
         open(rsync_bin, "w").close()
     daemon = RsyncDaemon(run_dir, 9873, rsync_bin, popen=popen, killpg=killer)
@@ -88,6 +89,18 @@ class RenderTests(unittest.TestCase):
             "+ /content/", "+ /content/storage/", "+ /content/storage/a/",
             "+ /content/storage/a/b/", "+ /content/storage/a/b/x.mp4",
             "+ /content/storage/a/c/", "+ /content/storage/a/c/y.png", "- *"])
+
+    def test_filter_escapes_wildcards_so_a_name_matches_only_itself(self):
+        text = render_filter(["Teacher/T [x] (1)/T [x] - Teacher.mp4", "B*/q?.pdf", "back\\slash.epub"])
+        self.assertEqual(text.splitlines(), [
+            "+ /Teacher/", "+ /Teacher/T \\[x] (1)/", "+ /Teacher/T \\[x] (1)/T \\[x] - Teacher.mp4",
+            "+ /B\\*/", "+ /B\\*/q\\?.pdf",
+            "+ /back\\slash.epub",  # no wildcard: rsync reads the backslash as itself
+            "- *"])
+        self.assertEqual(render_filter(["a\\[b"]).splitlines()[0], "+ /a\\\\\\[b")
+        # rsync decides per rule: a backslash is escaped only in a rule that holds a wildcard.
+        self.assertEqual(render_filter(["T [x]/a\\b.mp4", "a\\b/x[1].mp4"]).splitlines(), [
+            "+ /T \\[x]/", "+ /T \\[x]/a\\\\b.mp4", "+ /a\\b/", "+ /a\\\\b/x\\[1].mp4", "- *"])
 
     def test_config_is_read_only_authenticated_and_logs_nothing(self):
         text = render_config([_module()], "/run/r", 10123, 10123)
@@ -125,6 +138,13 @@ class DaemonTests(unittest.TestCase):
         daemon.set_modules([_module(name="s2-0")])
         self.assertFalse(os.path.exists(os.path.join(self.run_dir, "s1-0.secrets")))
         self.assertTrue(os.path.exists(os.path.join(self.run_dir, "s2-0.secrets")))
+
+    def test_a_bracket_in_a_file_name_is_served(self):
+        # A Calibre name keeps "[id]"; only the conf values must not hold ']'.
+        daemon, popen, _killer = _daemon(self.run_dir)
+        self.assertTrue(daemon.set_modules([_module(files=("Teacher/Class [x1] (1)/a.mp4",))]))
+        with open(os.path.join(self.run_dir, "s1-0.filter")) as f:
+            self.assertIn("+ /Teacher/Class \\[x1] (1)/a.mp4", f.read().splitlines())
 
     def test_unsafe_module_is_never_written(self):
         daemon, popen, _killer = _daemon(self.run_dir)
@@ -210,6 +230,33 @@ class SourceAndPullTests(unittest.TestCase):
         self.assertFalse(any(a.startswith("--delete") for a in argv))
         self.assertNotIn("tok", " ".join(argv))
         self.assertEqual(seen["activity"], 107)  # completed files + the file in flight
+
+    def test_pull_dir_pulls_the_module_root_in_place_and_reports_bytes_on_disk(self):
+        dest = os.path.join(tempfile.mkdtemp(), "calibre", "u-1")
+        seen = {}
+
+        def runner(argv, env, **kwargs):
+            seen["argv"], seen["env"], seen["kwargs"] = argv, env, kwargs
+            os.makedirs(os.path.join(dest, "Teacher", "T (1)"))
+            for name, size in (("a.mp4", 30), ("cover.jpg", 5)):
+                with open(os.path.join(dest, "Teacher", "T (1)", name), "wb") as f:
+                    f.write(b"x" * size)
+            kwargs["on_progress"](0)
+            seen["activity"] = kwargs["activity_fn"]()
+            return SuperviseResult(OK, 0, "ok")
+
+        moved = []
+        result = RsyncPuller("/usr/bin/rsync", runner=runner).pull_dir(
+            SOURCE, dest, on_progress=moved.append)
+        self.assertTrue(result.ok)
+        argv = seen["argv"]
+        self.assertEqual(argv[-2:], [f"rsync://{SHARE_USER}@192.168.43.1:9873/abc123-0/", dest + "/"])
+        for flag in ("-r", "--inplace", "--append-verify", "--delete"):
+            self.assertIn(flag, argv)
+        self.assertNotIn("tok", " ".join(argv))
+        self.assertEqual(seen["env"]["RSYNC_PASSWORD"], "tok")
+        self.assertTrue(seen["kwargs"]["die_with_parent"])
+        self.assertEqual((moved, seen["activity"]), ([35], 35))
 
     def test_sweep_removes_only_old_partials(self):
         root = tempfile.mkdtemp()

@@ -1687,6 +1687,7 @@
     <string name="k2go_dl_held_metered">Очікування Wi-Fi. Завантаження не використовує мобільні дані, доки ви не дозволите.</string>
     <string name="k2go_dl_held_offline">Очікування. Застосунок залишено офлайн, тому завантаження не підключається, доки ви не дозволите.</string>
     <string name="k2go_mod_phase_downloading">Завантаження…</string>
+    <string name="watchdog_notif_text">K2Go працює. Ваша бібліотека доступна на цьому телефоні.</string>
     <string name="k2go_install_refused_title">Бібліотеку не встановлено</string>
     <string name="k2go_install_refused_kept">Нічого не видалено. Ваша поточна бібліотека й далі встановлена та працює як раніше.</string>
 </resources>

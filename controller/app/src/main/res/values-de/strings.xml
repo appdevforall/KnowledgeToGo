@@ -1685,6 +1685,7 @@
     <string name="k2go_dl_held_metered">Warten auf WLAN. Der Download nutzt keine mobilen Daten, bis Sie es erlauben.</string>
     <string name="k2go_dl_held_offline">Wartet. Die App bleibt offline, daher stellt der Download keine Verbindung her, bis Sie es erlauben.</string>
     <string name="k2go_mod_phase_downloading">Wird heruntergeladen…</string>
+    <string name="watchdog_notif_text">K2Go läuft. Deine Bibliothek ist auf diesem Telefon verfügbar.</string>
     <string name="k2go_install_refused_title">Die Bibliothek wurde nicht installiert</string>
     <string name="k2go_install_refused_kept">Es wurde nichts gelöscht. Ihre aktuelle Bibliothek ist weiterhin installiert und funktioniert wie zuvor.</string>
 </resources>

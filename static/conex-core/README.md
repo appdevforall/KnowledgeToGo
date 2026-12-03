@@ -42,12 +42,17 @@ Environment (defaults match the box layout):
   daemon listens on all interfaces only while a share session is open (K2GO-577).
 - `CONEX_RSYNC_BIN` (default `/usr/bin/rsync`), `CONEX_PARTIAL_DIR` (default
   `/library/.conex-partial`): the rsync binary and where a pull keeps resumable partial files.
+  A Calibre pull and a Calibre HTTP-fetch extract write into `<CONEX_PARTIAL_DIR>/calibre/`,
+  the incoming dir of the Calibre-Web local-ingest route (`K2GO_INGEST_DIR` of Calibre-Web, same
+  default). See
+  `tools/upstream-patches/overlays/roles/calibre-web/files/k2go/README.md`.
 
 ## Endpoints
 
 Share over rsync (K2GO-577): `POST /v1/import/item` with `{app, entry, source: {host, port,
 module, token}}` pulls an item from a sender's rsync module into place (same op and status as an
-import). `POST /v1/share/{id}/progress` takes the receiver's `{itemRef, movedBytes, totalBytes,
+import). A Calibre item lands as ONE book: the result gives the RECEIVER's `localRef` (book
+uuid) and `bookId`. `POST /v1/share/{id}/progress` takes the receiver's `{itemRef, movedBytes, totalBytes,
 state}`; `GET /v1/share/{id}/progress` returns it for the sender, with the session `state`
 (`open`, or for 15 minutes after a close `completed` / `cancelled` / `expired`).
 

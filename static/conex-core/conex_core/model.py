@@ -83,9 +83,12 @@ class ManifestItem:
     integrity: Optional[dict] = None  # upstream hash when present; never computed on-device
     payload: Optional[str] = None  # per-item archive path, set only at export (Pillar 2)
     requires: list = field(default_factory=list)
+    # The display authors as the sender's app shows them (Calibre: "A & B"). Only an app whose
+    # receiver needs them sets it; the soft dedup line holds a normalized copy, not this one.
+    authors: Optional[str] = None
 
     def to_json(self) -> dict:
-        return {
+        out = {
             "app": self.app,
             "kind": self.kind,
             "title": self.title,
@@ -95,3 +98,6 @@ class ManifestItem:
             "payload": self.payload,
             "requires": list(self.requires),
         }
+        if self.authors is not None:
+            out["authors"] = self.authors
+        return out

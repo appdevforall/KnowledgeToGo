@@ -39,7 +39,8 @@ class Registry:
         candidates: List[ContentAdapter] = [
             KiwixAdapter(config.zims_dir, config.kiwix_indexer, config.kiwix_serve),
             KolibriAdapter(config.kolibri_db, config.kolibri_bin, config.staging_dir),
-            CalibreAdapter(config.calibre_db, config.calibre_url, config.credentials_file, config.staging_dir),
+            CalibreAdapter(config.calibre_db, config.calibre_url, config.credentials_file,
+                           config.staging_dir, config.partial_dir),
         ]
         return Registry(
             [a for a in candidates if a.is_installed()], config.staging_dir, config.content_dir)
