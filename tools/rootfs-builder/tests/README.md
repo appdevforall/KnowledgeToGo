@@ -22,3 +22,22 @@ Conventions:
   safe to run anywhere; the pre-build workflow sets the var before it runs.
 - Keep tests native: pure Python stdlib or `npm`. No proot, no root, no network
   unless the test owns a cheap, pinned fetch.
+
+# Post-build smoke test (K2GO-542)
+
+`../smoke-rootfs.sh` runs AFTER the build, inside `build-iiab-rootfs.sh`, on the
+packed tarball. It extracts a throwaway copy at another path, starts the box as the
+app does (`pdsm start`), probes each service in `usr/local/pdsm/services-enabled`,
+runs `pdsm stop`, and checks that no service process is left. A failed probe fails
+the build, so the bake publishes nothing. About 1 minute for each node.
+
+Probes: the identity step of the first start, nginx, dash-node (`/system/version`,
+`tools/dashboard-smoketest.sh`, `POST /maps/estimate`), the seeded admin accounts
+through dash-node (Kolibri, Calibre-Web, Forgejo), conex-core, Kolibri, Calibre-Web,
+Forgejo and Kiwix.
+
+PHP is not tested. No K2Go service uses PHP, and PHP (php-fpm) must stay disabled.
+Do not enable PHP for a test.
+
+The armeabi-v7a node is an arm64 runner that runs the 32-bit rootfs. This is the
+limit of the 32-bit smoke test.

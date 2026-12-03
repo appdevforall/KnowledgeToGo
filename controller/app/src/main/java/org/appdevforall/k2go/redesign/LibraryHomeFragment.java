@@ -848,10 +848,14 @@ public class LibraryHomeFragment extends Fragment {
         if ((h == H_READY || h == H_READY_EMPTY) && getActivity() instanceof LibraryActivity) {
             ((LibraryActivity) getActivity()).maybeCheckAuthNotice();
         }
+        // K2GO-581: kept offline (the privacy choice is off): "Ready" shows a blue dot, not green.
+        // The choice is read on each update, so a change in Settings shows at the next refresh.
+        boolean keptOffline = !org.appdevforall.k2go.delivery.data.OnlineConsent.isEnabled(requireContext());
         String text; int dotColor;
         switch (h) {
             case H_NO_LIBRARY:  text = getString(R.string.k2go_home_no_library);  dotColor = R.color.k2go_muted; break;
-            case H_READY:       text = getString(R.string.k2go_home_ready);       dotColor = R.color.k2go_leaf;  break;
+            case H_READY:       text = getString(R.string.k2go_home_ready);
+                                dotColor = keptOffline ? R.color.status_info : R.color.k2go_leaf;  break;
             case H_READY_EMPTY: text = getString(R.string.k2go_home_ready_empty); dotColor = R.color.k2go_leaf;  break;
             case H_FAILED:      text = getString(R.string.k2go_home_failed);      dotColor = R.color.k2go_clay;  break;
             // ADFA-5061: green, not amber. H_INSTALLING is set from PendingContent.anyRunning

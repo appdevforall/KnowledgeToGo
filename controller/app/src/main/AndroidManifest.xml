@@ -58,6 +58,10 @@
         <meta-data android:name="io.sentry.dsn" android:value="${sentryDsn}" />
         <meta-data android:name="io.sentry.auto-init" android:value="false" />
 
+        <!-- K2GO-581: in-app pages are the box only, so the WebView does not ask Google Safe
+             Browsing about them (it does so through Google Play services, outside the app). -->
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -88,6 +92,7 @@
              so a single mechanism keeps the terminal input above the keyboard. -->
         <activity
             android:name=".TerminalActivity"
+            android:theme="@style/Theme.IIABController.Terminal"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />

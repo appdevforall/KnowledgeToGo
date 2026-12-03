@@ -151,6 +151,7 @@ USE_SYSTEM_PROOT=0        # 1 = force the system proot (NOT recommended: old / s
 WORKDIR="$(pwd)/iiab-build"
 OUTDIR="$(pwd)/dist"
 KEEP_ROOTFS=0             # 1 = do not delete the extracted tree when done
+SMOKE=1                   # K2GO-542: 0 = skip the smoke test of the packed tarball (--no-smoke)
 ACCEPT_EMULATE=0           # 1 = auto-accept the QEMU fallback (no prompt); --accept-force-emulate-qemu
 ALL_ARCH=0                # 1 = build BOTH arches (arm64-v8a + armeabi-v7a) in a loop
 ALL_TIER=0                # 1 = build ALL tiers (basic + standard + full) in a loop
@@ -183,6 +184,7 @@ while [[ $# -gt 0 ]]; do
     --scratch-build)       SCRATCH_BUILD=1; shift ;;
     --confirm-scratch-yes) CONFIRM_SCRATCH=1; shift ;;
     --keep)         KEEP_ROOTFS=1; shift ;;
+    --no-smoke)     SMOKE=0; shift ;;
     --base-local)   BASE_LOCAL_OVERRIDE="$2"; shift 2 ;;
     --accept-force-emulate-qemu) ACCEPT_EMULATE=1; shift ;;
     -h|--help)
@@ -1006,6 +1008,17 @@ elif [[ "$PASS" -eq 1 ]]; then
   rm -rf "$INSTALL_WRAP" "$PROOT_TMP"
 else
   warn "Housekeeping: build not clean -> keeping ${ROOTFS} and ${PROOT_TMP} for inspection."
+fi
+
+# K2GO-542: boot the PACKED tarball in a throwaway copy and probe each enabled service. It runs
+# after the housekeeping so the build tree and the copy are never on the disk together.
+if [[ "$PASS" -eq 1 && "$SMOKE" -eq 1 ]]; then
+  source "$(dirname "$SELF")/smoke-rootfs.sh"
+  if ! smoke_rootfs "${OUTDIR}/${ARTIFACT}"; then
+    PASS=0
+    sed -i '$ s/\tREADY\t/\tHOLD\t/' "$QUEUE"
+    warn "Smoke test NOT clean: do not publish ${ARTIFACT}."
+  fi
 fi
 
 [[ "$PASS" -eq 1 ]] && exit 0 || exit 2
