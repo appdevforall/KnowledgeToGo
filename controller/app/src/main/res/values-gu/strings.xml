@@ -1698,4 +1698,6 @@
     <string name="k2go_dl_held_metered">Wi-Fi ની રાહ જોઈ રહ્યું છે. તમે મંજૂરી ન આપો ત્યાં સુધી ડાઉનલોડ મોબાઇલ ડેટા વાપરતું નથી.</string>
     <string name="k2go_dl_held_offline">રાહ જોઈ રહ્યું છે. ઍપ ઑફલાઇન રાખવામાં આવી છે, તેથી તમે મંજૂરી ન આપો ત્યાં સુધી ડાઉનલોડ કનેક્ટ થતું નથી.</string>
     <string name="k2go_mod_phase_downloading">ડાઉનલોડ થઈ રહ્યું છે…</string>
+    <string name="k2go_install_refused_title">લાઇબ્રેરી ઇન્સ્ટોલ થઈ નથી</string>
+    <string name="k2go_install_refused_kept">કંઈ પણ કાઢી નાખવામાં આવ્યું નથી. તમારી હાલની લાઇબ્રેરી હજી પણ ઇન્સ્ટોલ છે અને પહેલાંની જેમ કામ કરે છે.</string>
 </resources>

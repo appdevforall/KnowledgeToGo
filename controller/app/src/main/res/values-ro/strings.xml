@@ -1686,4 +1686,6 @@
     <string name="k2go_dl_held_metered">Se așteaptă Wi-Fi. Descărcarea nu folosește date mobile până nu permiți.</string>
     <string name="k2go_dl_held_offline">În așteptare. Aplicația este păstrată offline, așa că descărcarea nu se conectează până nu permiți.</string>
     <string name="k2go_mod_phase_downloading">Se descarcă…</string>
+    <string name="k2go_install_refused_title">Biblioteca nu a fost instalată</string>
+    <string name="k2go_install_refused_kept">Nu s-a șters nimic. Biblioteca ta actuală este încă instalată și funcționează ca înainte.</string>
 </resources>

@@ -1685,4 +1685,6 @@
     <string name="k2go_dl_held_metered">Wi-Fi を待機中です。許可するまで、ダウンロードにモバイルデータは使用されません。</string>
     <string name="k2go_dl_held_offline">待機中です。アプリはオフラインのままなので、許可するまでダウンロードは接続しません。</string>
     <string name="k2go_mod_phase_downloading">ダウンロード中…</string>
+    <string name="k2go_install_refused_title">ライブラリはインストールされませんでした</string>
+    <string name="k2go_install_refused_kept">何も削除されていません。現在のライブラリはインストールされたままで、これまでどおり動作します。</string>
 </resources>

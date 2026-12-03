@@ -1765,4 +1765,6 @@
     <string name="k2go_dl_held_metered">Aguardando Wi-Fi. O download não usa dados móveis até você permitir.</string>
     <string name="k2go_dl_held_offline">Aguardando. O app é mantido offline, então o download não se conecta até você permitir.</string>
     <string name="k2go_mod_phase_downloading">Baixando…</string>
+    <string name="k2go_install_refused_title">A biblioteca não foi instalada</string>
+    <string name="k2go_install_refused_kept">Nada foi apagado. A sua biblioteca atual continua instalada e funciona como antes.</string>
 </resources>

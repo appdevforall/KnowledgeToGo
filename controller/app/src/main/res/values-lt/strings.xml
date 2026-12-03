@@ -1704,4 +1704,6 @@
     <string name="k2go_dl_held_metered">Laukiama Wi-Fi. Atsisiuntimas nenaudoja mobiliųjų duomenų, kol to neleisite.</string>
     <string name="k2go_dl_held_offline">Laukiama. Programa paliekama neprisijungus, todėl atsisiuntimas neprisijungia, kol to neleisite.</string>
     <string name="k2go_mod_phase_downloading">Atsisiunčiama…</string>
+    <string name="k2go_install_refused_title">Biblioteka nebuvo įdiegta</string>
+    <string name="k2go_install_refused_kept">Niekas nebuvo ištrinta. Jūsų dabartinė biblioteka vis dar įdiegta ir veikia kaip anksčiau.</string>
 </resources>

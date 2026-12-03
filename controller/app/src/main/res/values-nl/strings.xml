@@ -1685,4 +1685,6 @@
     <string name="k2go_dl_held_metered">Wachten op Wi-Fi. De download gebruikt geen mobiele data totdat je het toestaat.</string>
     <string name="k2go_dl_held_offline">Wachten. De app blijft offline, dus de download maakt geen verbinding totdat je het toestaat.</string>
     <string name="k2go_mod_phase_downloading">Downloaden…</string>
+    <string name="k2go_install_refused_title">De bibliotheek is niet geïnstalleerd</string>
+    <string name="k2go_install_refused_kept">Er is niets verwijderd. Je huidige bibliotheek is nog steeds geïnstalleerd en werkt zoals voorheen.</string>
 </resources>

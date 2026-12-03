@@ -1685,4 +1685,6 @@
     <string name="k2go_dl_held_metered">正在等待 Wi-Fi。在您允许之前，下载不会使用移动数据。</string>
     <string name="k2go_dl_held_offline">正在等待。应用保持离线，因此在您允许之前，下载不会联网。</string>
     <string name="k2go_mod_phase_downloading">正在下载…</string>
+    <string name="k2go_install_refused_title">图书馆未安装</string>
+    <string name="k2go_install_refused_kept">未删除任何内容。您当前的图书馆仍已安装，并照常运行。</string>
 </resources>
