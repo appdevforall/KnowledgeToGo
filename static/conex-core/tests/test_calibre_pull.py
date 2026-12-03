@@ -54,9 +54,13 @@ def _library(sha256=SHA):
     return lib, db
 
 
-def _entry(formats=("MP4", "PDF"), integrity=None, local_ref=UUID, size=50):
-    return {"app": "calibre", "bytes": size, "integrity": integrity,
-            "identity": {"localRef": local_ref, "dedup": {"line": {"formats": list(formats)}}}}
+def _entry(formats=("MP4", "PDF"), integrity=None, local_ref=UUID, size=50, title=None,
+           authors=None):
+    entry = {"app": "calibre", "bytes": size, "integrity": integrity, "title": title,
+             "identity": {"localRef": local_ref, "dedup": {"line": {"formats": list(formats)}}}}
+    if authors is not None:
+        entry["authors"] = authors
+    return entry
 
 
 class _Puller:
@@ -89,6 +93,7 @@ class _Adapter(CalibreAdapter):
         super().__init__(db)
         self.answers = list(answers)
         self.ingests = []
+        self.meta = []
         self.uploads = uploads
         self.uploaded = None
         self.login = login
@@ -96,9 +101,11 @@ class _Adapter(CalibreAdapter):
     def _client(self):
         return object() if self.login else None
 
-    def _ingest_call(self, client, path, sha256=None, cover=None, book_id=None):
+    def _ingest_call(self, client, path, sha256=None, cover=None, book_id=None, title=None,
+                     authors=None):
         self.ingests.append((os.path.basename(path), sha256,
                              os.path.basename(cover) if cover else None, book_id))
+        self.meta.append((title, authors))
         return self.answers.pop(0)
 
     def _upload_files(self, files):
@@ -168,13 +175,15 @@ class PullItemTests(unittest.TestCase):
         adapter = _Adapter(self.db, [IngestResult(INGEST_OK, 7), IngestResult(INGEST_OK, 7)])
         puller = _Puller()
         moved = []
-        result = adapter.pull_item(_entry(integrity={"sha256": SHA}), SOURCE, self.partial, puller,
-                                   on_progress=moved.append)
+        entry = _entry(integrity={"sha256": SHA}, title="Class [x1]", authors="Teacher & Aide")
+        result = adapter.pull_item(entry, SOURCE, self.partial, puller, on_progress=moved.append)
         self.assertEqual(puller.calls, [(SOURCE, self.work)])
         self.assertEqual(moved, [55])
         # The first file makes the book (with the sender's sha256 and cover); the next is a format.
         self.assertEqual(adapter.ingests, [("Class - Teacher.mp4", SHA, "cover.jpg", None),
                                            ("Class - Teacher.pdf", None, None, 7)])
+        # The book keeps the sender's title and authors, not names rebuilt from the file name.
+        self.assertEqual(adapter.meta, [("Class [x1]", "Teacher & Aide"), (None, None)])
         self.assertEqual(result, {"ok": True, "app": "calibre", "localRef": "recv-uuid-7",
                                   "bookId": 7})
         self.assertFalse(os.path.exists(self.work))

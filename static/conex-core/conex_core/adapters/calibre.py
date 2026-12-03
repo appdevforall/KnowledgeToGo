@@ -51,6 +51,10 @@ _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _COVER = "cover.jpg"
 _TOO_LARGE = "{name} is {size} bytes: too large for Calibre-Web /upload (limit {limit} bytes); {why}"
 _WHY_NO_ROUTE = "this box's Calibre-Web has no local ingest"
+#: The route refuses a title or author with a control character or above 1024 characters
+#: (k2go_ingest.META_MAX_CHARS). A valid book must not fail on its name, so clean it first.
+_META_MAX_CHARS = 1024
+_CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]+")
 
 # One row per book, with its authors, formats, total byte-size and one external id if any.
 _BOOKS_SQL = """
@@ -104,7 +108,23 @@ def build_book_item(
         ),
         integrity=({"sha256": sha256.lower()}
                    if isinstance(sha256, str) and _SHA256_RE.match(sha256.lower()) else None),
+        authors=authors or None,
     )
+
+
+def display_meta(entry: dict):
+    """(title, authors) the sender's library shows for this item, each None when the entry does
+    not carry it (an older sender has no authors; a book with no title gets its uuid). The
+    receiver gives them to the route, so a hop does not rebuild them from a file name. Pure."""
+    def text(value):
+        if not isinstance(value, str):
+            return None
+        return _CONTROL_RE.sub(" ", value).strip()[:_META_MAX_CHARS].strip() or None
+
+    title = text(entry.get("title"))
+    if title is not None and title == (entry.get("identity") or {}).get("localRef"):
+        title = None
+    return title, text(entry.get("authors"))
 
 
 def _content_files(book_dir: str, formats: set) -> List[str]:
@@ -224,21 +244,23 @@ class CalibreAdapter(ContentAdapter):
             files, cover = _pulled_files(work, formats)
             if not files:
                 return {"ok": False, "reason": "no book files in archive"}
-            result = self._ingest(files, cover, sha256_of(entry))
+            result = self._ingest(files, cover, sha256_of(entry), *display_meta(entry))
             result.pop("drop", None)
             return result
         finally:
             shutil.rmtree(work, ignore_errors=True)
 
-    def _ingest(self, files: List[str], cover: Optional[str], sha256: Optional[str]) -> dict:
+    def _ingest(self, files: List[str], cover: Optional[str], sha256: Optional[str],
+                title: Optional[str] = None, authors: Optional[str] = None) -> dict:
         """Add the files as ONE book through the local-ingest route (any size): the first file
-        makes the book, the others become its formats. Only a Calibre-Web without the route gets
-        /upload, and then the /upload size limit applies: a technical route switch, never a
+        makes the book, with the sender's title and authors, the others become its formats.
+        Only a Calibre-Web without the route gets /upload, and then the /upload size limit applies: a technical route switch, never a
         policy block. ``drop`` in a failure: a retry fails the same way, so the bytes can go."""
         client = self._client()
         if client is None:
             return {"ok": False, "reason": "calibre login failed"}
-        first = self._ingest_call(client, files[0], sha256=sha256, cover=cover)
+        first = self._ingest_call(client, files[0], sha256=sha256, cover=cover, title=title,
+                                  authors=authors)
         if first.status == INGEST_ABSENT:
             return self._upload_result(files, _WHY_NO_ROUTE)
         if first.status != INGEST_OK:
@@ -256,9 +278,11 @@ class CalibreAdapter(ContentAdapter):
         return result
 
     def _ingest_call(self, client: CalibreWebClient, path: str, sha256: Optional[str] = None,
-                     cover: Optional[str] = None, book_id: Optional[int] = None) -> IngestResult:
+                     cover: Optional[str] = None, book_id: Optional[int] = None,
+                     title: Optional[str] = None, authors: Optional[str] = None) -> IngestResult:
         """One POST /k2go/ingest. A seam, so a test need not run a live Calibre-Web."""
-        return client.ingest(path, sha256=sha256, cover=cover, book_id=book_id)
+        return client.ingest(path, sha256=sha256, cover=cover, book_id=book_id, title=title,
+                             authors=authors)
 
     def _upload_result(self, files: List[str], why: str) -> dict:
         """Upload each file through /upload (one book per file, as before the pull path) and
@@ -339,7 +363,7 @@ class CalibreAdapter(ContentAdapter):
         if not files:
             shutil.rmtree(work, ignore_errors=True)
             return {"ok": False, "reason": "no book files in the share"}
-        outcome = self._ingest(files, cover, sha256_of(entry))
+        outcome = self._ingest(files, cover, sha256_of(entry), *display_meta(entry))
         if outcome.get("ok") or outcome.pop("drop", False):
             shutil.rmtree(work, ignore_errors=True)
         return outcome  # any other failure keeps the bytes for a Retry

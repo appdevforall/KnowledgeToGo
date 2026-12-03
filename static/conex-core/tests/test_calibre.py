@@ -9,7 +9,9 @@ import tarfile
 from unittest import mock
 
 import conex_core.adapters.calibre as calibre_mod
-from conex_core.adapters.calibre import CalibreAdapter, _content_files, build_book_item
+from conex_core.adapters.calibre import (
+    CalibreAdapter, _content_files, build_book_item, display_meta,
+)
 from conex_core.adapters.calibreweb import (
     INGEST_ABSENT,
     INGEST_OK,
@@ -18,6 +20,29 @@ from conex_core.adapters.calibreweb import (
     resolve_calibre_credentials,
 )
 from conex_core.model import SOFT
+
+
+class DisplayMetaTest(unittest.TestCase):
+    def test_the_manifest_carries_the_raw_authors_only_for_calibre(self):
+        item = build_book_item("u-1", "The Hobbit", "J. R. R. Tolkien & C. Tolkien", "EPUB", 1, None)
+        self.assertEqual(item.to_json()["authors"], "J. R. R. Tolkien & C. Tolkien")
+        self.assertNotIn("authors", build_book_item("u-2", "T", None, "EPUB", 1, None).to_json())
+
+    def test_title_and_authors_from_the_entry(self):
+        entry = {"title": " The Hobbit ", "authors": "Tolkien", "identity": {"localRef": "u-1"}}
+        self.assertEqual(display_meta(entry), ("The Hobbit", "Tolkien"))
+        # A book with no title is listed by its uuid: that is not a title. An older sender has
+        # no authors key.
+        self.assertEqual(display_meta({"title": "u-1", "identity": {"localRef": "u-1"}}), (None, None))
+        self.assertEqual(display_meta({"title": "  ", "authors": 7}), (None, None))
+
+    def test_names_the_route_would_refuse_are_cleaned(self):
+        # The route refuses control characters and more than 1024 characters: a valid book must
+        # not fail on its name.
+        title, authors = display_meta({"title": "Line\none\ttwo\x7f", "authors": "A" * 2000})
+        self.assertEqual(title, "Line one two")
+        self.assertEqual(authors, "A" * 1024)
+        self.assertEqual(display_meta({"title": "\n\r"}), (None, None))
 
 
 class BuildBookItemTest(unittest.TestCase):
@@ -211,9 +236,10 @@ class _IngestStubCalibre(CalibreAdapter):
     def _client(self):
         return object()
 
-    def _ingest_call(self, client, path, sha256=None, cover=None, book_id=None):
+    def _ingest_call(self, client, path, sha256=None, cover=None, book_id=None, title=None,
+                     authors=None):
         self.calls.append({"path": path, "sha256": sha256, "cover": cover, "book_id": book_id,
-                           "exists": os.path.isfile(path)})
+                           "title": title, "authors": authors, "exists": os.path.isfile(path)})
         return self.answers.pop(0) if self.answers else IngestResult(INGEST_OK, 1)
 
     def _upload_files(self, files):
@@ -255,6 +281,8 @@ class CalibreImportTest(unittest.TestCase):
             self.assertTrue(first["path"].startswith(incoming) and first["exists"])
             self.assertEqual(os.path.basename(first["path"]), "film.mp4")
             self.assertEqual((first["sha256"], os.path.basename(first["cover"])), ("c" * 64, "cover.jpg"))
+            # An older sender carries no authors: the route keeps what it reads from the file.
+            self.assertEqual((first["title"], first["authors"]), ("Film", None))
             self.assertEqual((os.path.basename(second["path"]), second["book_id"]), ("film.pdf", 1))
             self.assertEqual(os.listdir(incoming), [])  # the extract dir is removed
 

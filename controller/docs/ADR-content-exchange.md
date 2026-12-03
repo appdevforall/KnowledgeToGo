@@ -1180,7 +1180,8 @@ Per app:
   copies (about 4x on disk). It stays only for a receiver whose Calibre-Web has no route, up to
   64 MiB: a technical route switch, not a size policy (the maintainer, D5: no size block). The
   book's sha256 identifier travels in the manifest integrity and the receiver stores it without
-  a new hash.
+  a new hash. The manifest item also carries the raw authors; the receiver gives the route the
+  sender's title and authors, so the names do not come from the file name.
   A direct SQL add to metadata.db by conex-core (option a1) was built and dropped by the
   maintainer (2026-12-03): Calibre-Web stays the one writer of its library, and a book added by
   the route has the same layout as a book added in Calibre-Web.

@@ -200,11 +200,17 @@ class CalibreWebClient:
         return not final_url.rstrip("/").endswith("/login") and 'name="password"' not in body
 
     def ingest(self, path: str, sha256: Optional[str] = None, cover: Optional[str] = None,
-               book_id: Optional[int] = None) -> IngestResult:
+               book_id: Optional[int] = None, title: Optional[str] = None,
+               authors: Optional[str] = None) -> IngestResult:
         """POST /k2go/ingest: Calibre-Web moves ``path`` (in its incoming dir) into the library,
         as a new book, or as one more format of ``book_id``. ``sha256`` becomes the identifier
-        "sha256"; ``cover`` replaces the ffmpeg frame of a video."""
+        "sha256"; ``cover`` replaces the ffmpeg frame of a video; ``title`` and ``authors``
+        replace what Calibre-Web reads from the file (a new book only)."""
         fields = {"csrf_token": self._csrf, "path": path}
+        if title:
+            fields["title"] = title
+        if authors:
+            fields["author"] = authors
         if sha256:
             fields["sha256"] = sha256
         if cover:

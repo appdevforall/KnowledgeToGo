@@ -36,6 +36,9 @@ Form fields:
 - cover (optional, video only): an image in the incoming dir, used as the cover in place of a
   frame that ffmpeg would decode from the video.
 - book_id (optional): add the file as one more format of this book, not as a new book.
+- title, author (optional, new book only): the title and the authors ("A & B") the sender's
+  library shows. They replace what Calibre-Web reads from the file, so a book that moves between
+  boxes keeps its names (a file name "<title> - <author>" would else become the title).
 
 Answer: JSON. 200 {"book_id": N} on success. On a refusal a real error code with
 {"error": "..."}: 400 bad field, 403 path outside the incoming dir, 409 format already present,
@@ -73,6 +76,18 @@ SNIFF_BYTES = 64 * 1024
 VIDEO_EXTENSIONS = {"mp4", "webm", "mkv"}
 COVER_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+META_MAX_CHARS = 1024
+
+
+def _meta_field(name):
+    """The stripped form field, None when it is absent or empty, False when it is not valid
+    (a control character, or longer than META_MAX_CHARS)."""
+    value = request.form.get(name, "").strip()
+    if not value:
+        return None
+    if len(value) > META_MAX_CHARS or any(ord(c) < 32 or ord(c) == 127 for c in value):
+        return False
+    return value
 
 
 def _refuse(status, message):
@@ -147,6 +162,10 @@ def ingest():
         return _refuse(415, "extension '{}' is not allowed".format(ext))
     if not _type_allowed(path, allowed):
         return _refuse(415, "file type is not allowed")
+    title, author = _meta_field("title"), _meta_field("author")
+    if title is False or author is False:
+        return _refuse(400, "title and author: up to {} characters, no control characters".format(
+            META_MAX_CHARS))
     sha256 = request.form.get("sha256", "").lower()
     if sha256 and not _SHA256_RE.match(sha256):
         return _refuse(400, "sha256 must be 64 hex characters")
@@ -160,14 +179,14 @@ def ingest():
     try:
         if request.form.get("book_id"):
             return _add_format(request.form["book_id"], path, ext)
-        return _add_book(path, root_name, dot_ext, cover, sha256)
+        return _add_book(path, root_name, dot_ext, cover, sha256, title, author)
     except (OperationalError, IntegrityError, StaleDataError) as e:
         calibre_db.session.rollback()
         log.error_or_exception("Database error: {}".format(e))
         return _refuse(500, "database error")
 
 
-def _add_book(path, root_name, dot_ext, cover, sha256):
+def _add_book(path, root_name, dot_ext, cover, sha256, title=None, author=None):
     if cover and dot_ext[1:].lower() in VIDEO_EXTENSIONS:
         # image_metadata expects the cover next to the file, as uploader.process leaves it.
         os.replace(cover, os.path.splitext(path)[0] + '.cover.jpg')
@@ -176,6 +195,10 @@ def _add_book(path, root_name, dot_ext, cover, sha256):
     else:
         meta = uploader.process(path, root_name, dot_ext,
                                 resolve_binary_path(config.config_rarfile_location, SUPPORTED_UNRAR_BINARIES))
+    if title:
+        meta = meta._replace(title=title)
+    if author:
+        meta = meta._replace(author=author)
     db_book, input_authors, title_dir = create_book_on_upload(False, meta)
     modify_date = edit_book_comments(Markup(meta.description).unescape(), db_book)
     if sha256:

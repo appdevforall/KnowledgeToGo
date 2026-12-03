@@ -34,10 +34,16 @@ library (it writes `metadata.db` and the book dir, as for `/upload`).
 | `sha256` | no | 64 hex characters, stored as the identifier `sha256` of the new book. |
 | `cover` | no | An image in the incoming dir. For a video it is the cover, so ffmpeg does not decode the video. |
 | `book_id` | no | Add the file as one more format of this book, not as a new book. |
+| `title` | no | New book only: the title to keep, in place of what Calibre-Web reads from the file. |
+| `author` | no | New book only: the authors to keep (`A & B`), in place of what Calibre-Web reads from the file. |
 
 Guards: a logged-in user with the upload role; the path inside the incoming dir; the extension
 in the allowed upload formats; the content type from the first 64 KiB (when the extension check
 is on).
+
+`title` and `author` take up to 1024 characters and no control characters. Without them, a
+file name `<title> - <author>` gives the title, and a book that moves from box to box gets a
+longer title at each step.
 
 Answers (JSON): `200 {"book_id": N}`; on a refusal `{"error": "..."}` with 400 (bad field),
 403 (path outside the incoming dir), 409 (format already present), 415 (type not allowed),
