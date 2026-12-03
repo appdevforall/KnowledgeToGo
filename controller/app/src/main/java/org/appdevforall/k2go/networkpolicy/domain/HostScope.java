@@ -17,6 +17,16 @@ public final class HostScope {
 
     private HostScope() {}
 
+    /**
+     * K2GO-581: the hosts of {@link #isLocal}, in Chromium proxy bypass syntax, for the in-app
+     * WebView proxy (WebViewPrivacy). Single-label names are bypassed apart (bypassSimpleHostnames).
+     * Keep this list and isLocal the same set (HostScopeTest checks one host per rule).
+     */
+    public static final String[] PROXY_BYPASS_RULES = {
+            "localhost", "*.localhost", "*.local",
+            "127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16",
+            "::1/128", "fe80::/10", "fc00::/7"};
+
     /** True for a host the request cannot leave the local network for (or no host at all). */
     public static boolean isLocal(String host) {
         if (host == null || host.isEmpty()) return true;   // data:, blob:, about: and the like
