@@ -207,6 +207,7 @@ class CalibreAdapter(ContentAdapter):
         os.makedirs(self._incoming_dir, exist_ok=True)
         work = tempfile.mkdtemp(prefix="cximport-", dir=self._incoming_dir)
         try:
+            os.chmod(work, 0o755)  # mkdtemp gives 0700; Calibre-Web must read it, as a pull dir
             try:
                 safe_extract_tar(payload_path, work)
             except (ValueError, tarfile.TarError) as exc:
