@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Mostra l\'avanzamento durante l\'installazione di Knowledge to Go.</string>
     <string name="install_notif_title">Installazione di Knowledge to Go</string>
     <string name="install_notif_cancel">Annulla</string>
-    <string name="watchdog_notif_title">Watchdog K2Go attivo</string>
+    <string name="watchdog_notif_title">Watchdog attivo</string>
     <string name="watchdog_started">Watchdog avviato</string>
     <string name="watchdog_stopped">Watchdog fermato</string>
     <string name="maintenance_write_failed">Scrittura di manutenzione non riuscita</string>
@@ -1686,5 +1686,5 @@
     <string name="k2go_dl_held_metered">In attesa del Wi-Fi. Il download non usa i dati mobili finché non lo consenti.</string>
     <string name="k2go_dl_held_offline">In attesa. L\'app è mantenuta offline, quindi il download non si connette finché non lo consenti.</string>
     <string name="k2go_mod_phase_downloading">Download in corso…</string>
-    <string name="watchdog_notif_text">K2Go è in esecuzione. La tua libreria è disponibile su questo telefono.</string>
+    <string name="watchdog_notif_text">Knowledge to Go è in esecuzione. La tua libreria è disponibile su questo telefono.</string>
 </resources>
