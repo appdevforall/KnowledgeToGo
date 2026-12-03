@@ -312,10 +312,12 @@ class RsyncPuller:
         """Pull every file of a module into ``dest_dir`` (a dir of its own), each file with
         --inplace --append-verify as pull_file does: a drop keeps the bytes, and the next pull
         appends and verifies the whole file. For a few files whose names are not known to the
-        receiver (a Calibre book: its formats and its cover). Progress is the bytes on disk."""
+        receiver (a Calibre book: its formats and its cover). Progress is the bytes on disk.
+        --delete removes a file the module no longer serves (a book renamed on the sender between
+        a drop and the retry), so a stale partial file cannot be taken for the book."""
         os.makedirs(dest_dir, exist_ok=True)
         url = f"rsync://{SHARE_USER}@{source['host']}:{source['port']}/{source['module']}/"
-        argv = [self._bin, "-r", "-t", "--inplace", "--append-verify",
+        argv = [self._bin, "-r", "-t", "--inplace", "--append-verify", "--delete",
                 f"--timeout={IO_TIMEOUT_SECONDS}", f"--contimeout={CONNECT_TIMEOUT_SECONDS}",
                 url, dest_dir.rstrip("/") + "/"]
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "RSYNC_PASSWORD": source["token"]}

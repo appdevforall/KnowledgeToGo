@@ -251,9 +251,8 @@ class SourceAndPullTests(unittest.TestCase):
         self.assertTrue(result.ok)
         argv = seen["argv"]
         self.assertEqual(argv[-2:], [f"rsync://{SHARE_USER}@192.168.43.1:9873/abc123-0/", dest + "/"])
-        for flag in ("-r", "--inplace", "--append-verify"):
+        for flag in ("-r", "--inplace", "--append-verify", "--delete"):
             self.assertIn(flag, argv)
-        self.assertFalse(any(a.startswith("--delete") for a in argv))
         self.assertNotIn("tok", " ".join(argv))
         self.assertEqual(seen["env"]["RSYNC_PASSWORD"], "tok")
         self.assertTrue(seen["kwargs"]["die_with_parent"])

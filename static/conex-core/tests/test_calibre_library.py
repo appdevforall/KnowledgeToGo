@@ -27,7 +27,7 @@ class PureRulesTest(unittest.TestCase):
         self.assertEqual(valid_filename("Class [x1]", 96), "Class [x1]")
         self.assertEqual(valid_filename("a\nb", 96), "ab")
         self.assertEqual(valid_filename("", 96), "Unknown")
-        self.assertEqual(valid_filename("á" * 30, 42), "á" * 21)  # bytes, not chars
+        self.assertEqual(valid_filename("\u00e1" * 30, 42), "\u00e1" * 21)  # bytes, not chars
 
     def test_title_sort_moves_the_article(self):
         self.assertEqual(title_sort("The Hobbit", DEFAULT_TITLE_REGEX), "Hobbit, The")
