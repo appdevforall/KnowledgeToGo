@@ -1227,8 +1227,7 @@ Problem: the K2GO-577 pull writes a Calibre file once, but Calibre-Web `/upload`
 4x the file on disk and 2x-4x in RAM (Tornado holds the body; Werkzeug spools it; Calibre-Web
 saves a second temp copy; the type check reads the whole file). A large class video does not
 arrive. A fork route that moves a local file (option a3) was built and tested, and then set aside
-by the maintainer (2026-11-27): write the book with SQL, not through a local route. The a3
-overlay is removed again on the same branch (it is in its git history only).
+by the maintainer (2026-11-27): write the book with SQL, not through a local route.
 
 Proposed amendment of two rules:
 - The port rule (`ports.py`: import delegates "to the app's own import", the app owns its
@@ -1278,4 +1277,5 @@ Risks that stay:
   with that id and title is reused, and same-named files in it are replaced.
 
 On acceptance: change the `ports.py` docstrings of `import_item` / `pull_item` and the Calibre
-lines above to name this exception.
+lines above to name this exception, and drop the set-aside a3 overlay
+(`tools/upstream-patches/overlays/roles/calibre-web/files/k2go/`, patch 0013).

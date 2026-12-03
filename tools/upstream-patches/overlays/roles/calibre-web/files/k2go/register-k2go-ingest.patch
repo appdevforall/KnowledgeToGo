@@ -1,0 +1,20 @@
+diff --git a/cps/main.py b/cps/main.py
+index cc05bb5..71259cd 100644
+--- a/cps/main.py
++++ b/cps/main.py
+@@ -36,6 +36,7 @@ def main():
+     from .admin import admi
+     from .gdrive import gdrive
+     from .editbooks import editbook
++    from .k2go_ingest import k2go_ingest
+     from .about import about
+     from .search import search
+     from .search_metadata import meta
+@@ -76,6 +77,7 @@ def main():
+     app.register_blueprint(meta)
+     app.register_blueprint(gdrive)
+     app.register_blueprint(editbook)
++    app.register_blueprint(k2go_ingest)
+     if kobo_available:
+         limiter.limit("3/minute", key_func=get_remote_address)(kobo)
+         app.register_blueprint(kobo)
