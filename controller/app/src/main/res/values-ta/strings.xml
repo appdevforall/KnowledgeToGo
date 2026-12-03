@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go நிறுவப்படும்போது முன்னேற்றத்தைக் காட்டுகிறது.</string>
     <string name="install_notif_title">Knowledge to Go நிறுவுகிறது</string>
     <string name="install_notif_cancel">ரத்துசெய்</string>
-    <string name="watchdog_notif_title">K2Go Watchdog செயலில் உள்ளது</string>
+    <string name="watchdog_notif_title">Watchdog செயலில் உள்ளது</string>
     <string name="watchdog_started">Watchdog தொடங்கியது</string>
     <string name="watchdog_stopped">Watchdog நிறுத்தப்பட்டது</string>
     <string name="maintenance_write_failed">பராமரிப்பு எழுதுதல் தோல்வியடைந்தது</string>
@@ -1705,5 +1705,5 @@
     <string name="k2go_dl_held_metered">Wi-Fi க்காகக் காத்திருக்கிறது. நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் மொபைல் டேட்டாவைப் பயன்படுத்தாது.</string>
     <string name="k2go_dl_held_offline">காத்திருக்கிறது. பயன்பாடு ஆஃப்லைனில் வைக்கப்பட்டுள்ளது, எனவே நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் இணைக்காது.</string>
     <string name="k2go_mod_phase_downloading">பதிவிறக்கப்படுகிறது…</string>
-    <string name="watchdog_notif_text">K2Go இயங்குகிறது. உங்கள் நூலகம் இந்த ஃபோனில் கிடைக்கிறது.</string>
+    <string name="watchdog_notif_text">Knowledge to Go இயங்குகிறது. உங்கள் நூலகம் இந்த ஃபோனில் கிடைக்கிறது.</string>
 </resources>

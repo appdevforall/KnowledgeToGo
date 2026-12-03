@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Viser fremdrift mens Knowledge to Go installeres.</string>
     <string name="install_notif_title">Installerer Knowledge to Go</string>
     <string name="install_notif_cancel">Avbryt</string>
-    <string name="watchdog_notif_title">K2Go Watchdog aktiv</string>
+    <string name="watchdog_notif_title">Watchdog aktiv</string>
     <string name="watchdog_started">Watchdog startet</string>
     <string name="watchdog_stopped">Watchdog stoppet</string>
     <string name="maintenance_write_failed">Vedlikeholdsskriving mislyktes</string>
@@ -1695,5 +1695,5 @@
     <string name="k2go_dl_held_metered">Venter på Wi-Fi. Nedlastingen bruker ikke mobildata før du tillater det.</string>
     <string name="k2go_dl_held_offline">Venter. Appen holdes offline, så nedlastingen kobler ikke til før du tillater det.</string>
     <string name="k2go_mod_phase_downloading">Laster ned…</string>
-    <string name="watchdog_notif_text">K2Go kjører. Biblioteket ditt er tilgjengelig på denne telefonen.</string>
+    <string name="watchdog_notif_text">Knowledge to Go kjører. Biblioteket ditt er tilgjengelig på denne telefonen.</string>
 </resources>

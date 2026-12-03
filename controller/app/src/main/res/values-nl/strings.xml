@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Toont de voortgang terwijl Knowledge to Go wordt geïnstalleerd.</string>
     <string name="install_notif_title">Knowledge to Go installeren</string>
     <string name="install_notif_cancel">Annuleren</string>
-    <string name="watchdog_notif_title">K2Go-watchdog actief</string>
+    <string name="watchdog_notif_title">Watchdog actief</string>
     <string name="watchdog_started">Watchdog gestart</string>
     <string name="watchdog_stopped">Watchdog gestopt</string>
     <string name="maintenance_write_failed">Onderhoudsschrijfactie mislukt</string>
@@ -1685,5 +1685,5 @@
     <string name="k2go_dl_held_metered">Wachten op Wi-Fi. De download gebruikt geen mobiele data totdat je het toestaat.</string>
     <string name="k2go_dl_held_offline">Wachten. De app blijft offline, dus de download maakt geen verbinding totdat je het toestaat.</string>
     <string name="k2go_mod_phase_downloading">Downloaden…</string>
-    <string name="watchdog_notif_text">K2Go is actief. Je bibliotheek is beschikbaar op deze telefoon.</string>
+    <string name="watchdog_notif_text">Knowledge to Go is actief. Je bibliotheek is beschikbaar op deze telefoon.</string>
 </resources>

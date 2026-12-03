@@ -82,7 +82,7 @@
     <string name="install_channel_desc">A Knowledge to Go telepítése közben mutatja a folyamatot.</string>
     <string name="install_notif_title">A Knowledge to Go telepítése</string>
     <string name="install_notif_cancel">Mégse</string>
-    <string name="watchdog_notif_title">A K2Go Watchdog aktív</string>
+    <string name="watchdog_notif_title">A Watchdog aktív</string>
     <string name="watchdog_started">Watchdog elindítva</string>
     <string name="watchdog_stopped">Watchdog leállítva</string>
     <string name="maintenance_write_failed">A karbantartási írás sikertelen</string>
@@ -1685,5 +1685,5 @@
     <string name="k2go_dl_held_metered">Várakozás Wi-Fi-re. A letöltés nem használ mobiladatot, amíg nem engedélyezi.</string>
     <string name="k2go_dl_held_offline">Várakozás. Az alkalmazás offline marad, ezért a letöltés nem csatlakozik, amíg nem engedélyezi.</string>
     <string name="k2go_mod_phase_downloading">Letöltés…</string>
-    <string name="watchdog_notif_text">A K2Go fut. A könyvtárad elérhető ezen a telefonon.</string>
+    <string name="watchdog_notif_text">A Knowledge to Go fut. A könyvtárad elérhető ezen a telefonon.</string>
 </resources>

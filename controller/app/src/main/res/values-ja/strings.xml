@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go のインストール中に進捗を表示します。</string>
     <string name="install_notif_title">Knowledge to Go をインストール中</string>
     <string name="install_notif_cancel">キャンセル</string>
-    <string name="watchdog_notif_title">K2Go ウォッチドッグ稼働中</string>
+    <string name="watchdog_notif_title">ウォッチドッグ稼働中</string>
     <string name="watchdog_started">ウォッチドッグを開始しました</string>
     <string name="watchdog_stopped">ウォッチドッグを停止しました</string>
     <string name="maintenance_write_failed">メンテナンスの書き込みに失敗しました</string>
@@ -1685,5 +1685,5 @@
     <string name="k2go_dl_held_metered">Wi-Fi を待機中です。許可するまで、ダウンロードにモバイルデータは使用されません。</string>
     <string name="k2go_dl_held_offline">待機中です。アプリはオフラインのままなので、許可するまでダウンロードは接続しません。</string>
     <string name="k2go_mod_phase_downloading">ダウンロード中…</string>
-    <string name="watchdog_notif_text">K2Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
+    <string name="watchdog_notif_text">Knowledge to Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
 </resources>

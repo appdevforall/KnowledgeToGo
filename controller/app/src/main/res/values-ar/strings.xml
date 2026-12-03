@@ -82,7 +82,7 @@
     <string name="install_channel_desc">يعرض التقدم أثناء تثبيت Knowledge to Go.</string>
     <string name="install_notif_title">جارٍ تثبيت Knowledge to Go</string>
     <string name="install_notif_cancel">إلغاء</string>
-    <string name="watchdog_notif_title">مراقبة K2Go نشطة</string>
+    <string name="watchdog_notif_title">المراقبة نشطة</string>
     <string name="watchdog_started">بدأت المراقبة</string>
     <string name="watchdog_stopped">توقفت المراقبة</string>
     <string name="maintenance_write_failed">فشلت كتابة الصيانة</string>
@@ -1689,5 +1689,5 @@
     <string name="k2go_dl_held_metered">في انتظار شبكة الواي فاي. لن يستخدم التنزيل بيانات الجوال حتى تسمح بذلك.</string>
     <string name="k2go_dl_held_offline">في الانتظار. التطبيق مضبوط على البقاء دون اتصال، لذلك لن يتصل التنزيل حتى تسمح بذلك.</string>
     <string name="k2go_mod_phase_downloading">جارٍ التنزيل…</string>
-    <string name="watchdog_notif_text">K2Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
+    <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
 </resources>

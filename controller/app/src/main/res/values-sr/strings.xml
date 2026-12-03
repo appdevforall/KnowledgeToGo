@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Приказује напредак док се Knowledge to Go инсталира.</string>
     <string name="install_notif_title">Инсталирање Knowledge to Go</string>
     <string name="install_notif_cancel">Откажи</string>
-    <string name="watchdog_notif_title">K2Go Watchdog активан</string>
+    <string name="watchdog_notif_title">Watchdog активан</string>
     <string name="watchdog_started">Watchdog покренут</string>
     <string name="watchdog_stopped">Watchdog заустављен</string>
     <string name="maintenance_write_failed">Уписивање одржавања није успело</string>
@@ -1699,5 +1699,5 @@
     <string name="k2go_dl_held_metered">Чекање на Wi-Fi. Преузимање не користи мобилне податке док то не дозволите.</string>
     <string name="k2go_dl_held_offline">Чекање. Апликација је задржана офлајн, па се преузимање не повезује док то не дозволите.</string>
     <string name="k2go_mod_phase_downloading">Преузимање…</string>
-    <string name="watchdog_notif_text">K2Go ради. Ваша библиотека је доступна на овом телефону.</string>
+    <string name="watchdog_notif_text">Knowledge to Go ради. Ваша библиотека је доступна на овом телефону.</string>
 </resources>
