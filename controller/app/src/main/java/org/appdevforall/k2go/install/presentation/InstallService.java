@@ -437,7 +437,7 @@ public final class InstallService extends Service {
             // ADFA-5105: from here on the pipeline extracts a rootfs (and, on reinstall, wipes the
             // existing one first). Refuse before any destructive step when it plainly won't fit —
             // UNKNOWN free space refuses too (a wipe that then runs out of disk leaves no bootable OS).
-            if (!ensureSpaceForRootfs()) return;
+            if (!ensureSpaceForRootfs(reinstall)) return;
             if (reinstall && debianRootfs.exists() && debianRootfs.isDirectory()) {
                 // ADFA-5023: a reinstall wipes the LIVE rootfs. Doing rm -rf while the server proot is up
                 // is the corruption the legacy reset/delete guarded against (they refused when alive). If a
@@ -752,7 +752,7 @@ public final class InstallService extends Service {
         try {
             // ADFA-5105: reset wipes the rootfs and re-extracts a base one. Refuse before the wipe
             // when it won't fit (fail-safe on UNKNOWN free space too).
-            if (!ensureSpaceForRootfs()) return;
+            if (!ensureSpaceForRootfs(true)) return;
             // ADFA-5070: stop and forget the downloads before the rootfs they were
             // writing into goes away.
             org.appdevforall.k2go.system.data.ContentStateInvalidator.replacementStarting(this,
@@ -1509,8 +1509,12 @@ public final class InstallService extends Service {
      * RootfsCatalog (measured via ADFA-5110 when published, estimate otherwise). Returns true to
      * proceed; on a refusal it reports the shortfall through fail() and returns false so the caller
      * stops before wiping.
+     *
+     * @param wipesRootfsFirst the caller deletes the current rootfs (RootfsWipe) before the
+     *     download (a reinstall, a reset): the space it holds counts as free. Only the caller
+     *     knows this, so it says it here.
      */
-    private boolean ensureSpaceForRootfs() {
+    private boolean ensureSpaceForRootfs(boolean wipesRootfsFirst) {
         if (cancelled) return false;
         org.appdevforall.k2go.rootfs.data.RootfsCatalog cat =
                 new org.appdevforall.k2go.rootfs.data.RootfsCatalog(this);
@@ -1518,10 +1522,8 @@ public final class InstallService extends Service {
                 (tier == null) ? org.appdevforall.k2go.rootfs.domain.RootfsTier.BASIC
                                : org.appdevforall.k2go.rootfs.domain.RootfsTier.valueOf(tier.name());
         long needed = cat.peakInstallBytes(rTier, cat.detectAbi());
-        // A reinstall deletes the current rootfs (RootfsWipe) before the download starts, so the
-        // space it holds is free for the new one. Without this, a reinstall on a small disk was
-        // refused although it fits.
-        long reclaimable = (reinstall && debianRootfs != null && debianRootfs.isDirectory())
+        // Without this credit, a reinstall or a reset on a small disk was refused although it fits.
+        long reclaimable = (wipesRootfsFirst && debianRootfs != null && debianRootfs.isDirectory())
                 ? org.appdevforall.k2go.redesign.LibrarySize.totalBytes(debianRootfs) : 0L;
         org.appdevforall.k2go.storage.FreeSpacePreflight.Result pf =
                 org.appdevforall.k2go.storage.FreeSpacePreflight.check(this, needed, reclaimable);
