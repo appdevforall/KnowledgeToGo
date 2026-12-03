@@ -398,6 +398,9 @@ public class LibraryActivity extends AppCompatActivity
                     // (gateHeldForRecovery) already speaks for a damaged system.
                     if (st.phase == InstallState.Phase.FAILED && wasMonitoringInstall
                             && st.op == InstallState.Op.INSTALL && !gateHeldForRecovery) {
+                        // Show it once: a dark/light toggle or a rotation recreates the activity
+                        // with this intent, and the retained FAILED state would show it again.
+                        getIntent().removeExtra(EXTRA_INSTALLING);
                         showInstallRefusedDialog(st.message);
                     }
                 }
