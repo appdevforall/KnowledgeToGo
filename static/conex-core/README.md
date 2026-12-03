@@ -42,8 +42,10 @@ Environment (defaults match the box layout):
   daemon listens on all interfaces only while a share session is open (K2GO-577).
 - `CONEX_RSYNC_BIN` (default `/usr/bin/rsync`), `CONEX_PARTIAL_DIR` (default
   `/library/.conex-partial`): the rsync binary and where a pull keeps resumable partial files.
-  A Calibre pull writes into `<CONEX_PARTIAL_DIR>/calibre/`, which must be on the same file
-  system as the Calibre library, so the move into the book dir is a rename.
+  A Calibre pull and a Calibre HTTP-fetch extract write into `<CONEX_PARTIAL_DIR>/calibre/`,
+  the incoming dir of the Calibre-Web local-ingest route (`K2GO_INGEST_DIR` of Calibre-Web, same
+  default). See
+  `tools/upstream-patches/overlays/roles/calibre-web/files/k2go/README.md`.
 
 ## Endpoints
 

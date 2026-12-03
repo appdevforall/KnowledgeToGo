@@ -1,11 +1,21 @@
+import json
 import os
 import tempfile
+import threading
 import unittest
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from conex_core.adapters.calibreweb import (
+    INGEST_ABSENT,
+    INGEST_FAILED,
+    INGEST_OK,
+    INGEST_REFUSED,
+    CalibreWebClient,
     _ConcatStream,
     _multipart_frame,
     book_id_from_upload,
+    ingest_result,
     safe_upload_name,
 )
 
@@ -20,6 +30,80 @@ class UploadAnswerTest(unittest.TestCase):
         for body in (b'{"location": "/"}', b'{"location": "/books/"}', b"<html>", b"[]",
                      b'{"location": 5}'):
             self.assertIsNone(book_id_from_upload(body), body)
+
+
+class IngestAnswerTest(unittest.TestCase):
+    def test_only_a_json_book_id_is_a_success(self):
+        self.assertEqual(ingest_result(200, b'{"book_id": 5}').book_id, 5)
+        self.assertEqual(ingest_result(200, b'{"book_id": 5}').status, INGEST_OK)
+        for body in (b"<html>login</html>", b'{"book_id": true}', b'{"book_id": "5"}',
+                     b'{"book_id": 0}', b"{}"):
+            self.assertEqual(ingest_result(200, body).status, INGEST_FAILED, body)
+
+    def test_refusal_absent_and_server_error(self):
+        refused = ingest_result(415, b'{"error": "file type is not allowed"}')
+        self.assertEqual((refused.status, refused.detail), (INGEST_REFUSED, "file type is not allowed"))
+        # A 4xx page from Calibre-Web itself is not the route's refusal: the bytes stay.
+        self.assertEqual(ingest_result(403, b"<html>Forbidden</html>").status, INGEST_FAILED)
+        self.assertEqual(ingest_result(400, b"<p>The CSRF token is missing.</p>").status, INGEST_FAILED)
+        self.assertEqual(ingest_result(404, b"<html>Not found</html>").status, INGEST_ABSENT)
+        self.assertEqual(ingest_result(500, b'{"error": "database error"}').status, INGEST_FAILED)
+        self.assertEqual(ingest_result(502, b"").status, INGEST_FAILED)
+
+
+class _FakeCalibreWeb(BaseHTTPRequestHandler):
+    answer = (200, b'{"book_id": 9}')
+    seen = []
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        _FakeCalibreWeb.seen.append((self.path, urllib.parse.parse_qs(self.rfile.read(length).decode())))
+        status, body = _FakeCalibreWeb.answer
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *_args):
+        pass
+
+
+class IngestCallTest(unittest.TestCase):
+    def setUp(self):
+        _FakeCalibreWeb.seen = []
+        self.server = HTTPServer(("127.0.0.1", 0), _FakeCalibreWeb)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.client = CalibreWebClient(f"http://127.0.0.1:{self.server.server_port}", "u", "p")
+        self.client._csrf = "tok"
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+    def test_posts_the_form_with_the_csrf_token(self):
+        _FakeCalibreWeb.answer = (200, b'{"book_id": 9}')
+        result = self.client.ingest("/library/.conex-partial/calibre/u/a b.mp4", sha256="a" * 64,
+                                    cover="/library/.conex-partial/calibre/u/cover.jpg")
+        self.assertEqual((result.status, result.book_id), (INGEST_OK, 9))
+        path, form = _FakeCalibreWeb.seen[0]
+        self.assertEqual(path, "/k2go/ingest")
+        self.assertEqual(form["csrf_token"], ["tok"])
+        self.assertEqual(form["path"], ["/library/.conex-partial/calibre/u/a b.mp4"])
+        self.assertEqual(form["sha256"], ["a" * 64])
+        self.assertNotIn("book_id", form)
+
+    def test_extra_format_and_an_http_error_answer(self):
+        _FakeCalibreWeb.answer = (409, json.dumps({"error": "the book already has this format"}).encode())
+        result = self.client.ingest("/x/a.pdf", book_id=9)
+        self.assertEqual((result.status, result.detail),
+                         (INGEST_REFUSED, "the book already has this format"))
+        self.assertEqual(_FakeCalibreWeb.seen[0][1]["book_id"], ["9"])
+        self.assertNotIn("sha256", _FakeCalibreWeb.seen[0][1])
+
+    def test_unreachable_calibre_web_is_a_retryable_failure(self):
+        client = CalibreWebClient("http://127.0.0.1:9", "u", "p", timeout=2)
+        self.assertEqual(client.ingest("/x/a.pdf").status, INGEST_FAILED)
 
 
 class SafeUploadNameTest(unittest.TestCase):

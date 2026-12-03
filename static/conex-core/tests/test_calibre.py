@@ -10,9 +10,14 @@ from unittest import mock
 
 import conex_core.adapters.calibre as calibre_mod
 from conex_core.adapters.calibre import CalibreAdapter, _content_files, build_book_item
-from conex_core.adapters.calibreweb import resolve_calibre_credentials
+from conex_core.adapters.calibreweb import (
+    INGEST_ABSENT,
+    INGEST_OK,
+    INGEST_REFUSED,
+    IngestResult,
+    resolve_calibre_credentials,
+)
 from conex_core.model import SOFT
-from tests.calibre_schema import make_library, rows
 
 
 class BuildBookItemTest(unittest.TestCase):
@@ -195,7 +200,22 @@ class ResolveCredentialsTest(unittest.TestCase):
             self.assertEqual(resolve_calibre_credentials("/no/such/file"), ("Admin", "changeme"))
 
 
-class _UploadStubCalibre(CalibreAdapter):
+class _IngestStubCalibre(CalibreAdapter):
+    """Fakes the Calibre-Web seams: the login, POST /k2go/ingest and /upload."""
+
+    def __init__(self, *args, answers=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        self.answers = list(answers)
+        self.calls = []
+
+    def _client(self):
+        return object()
+
+    def _ingest_call(self, client, path, sha256=None, cover=None, book_id=None):
+        self.calls.append({"path": path, "sha256": sha256, "cover": cover, "book_id": book_id,
+                           "exists": os.path.isfile(path)})
+        return self.answers.pop(0) if self.answers else IngestResult(INGEST_OK, 1)
+
     def _upload_files(self, files):
         self.uploaded = sorted(os.path.basename(f) for f in files)
         return [1] * len(files)  # the receiver's book id (the test db holds book 1)
@@ -211,33 +231,38 @@ def _book_tar(tar_path, uuid, names):
 
 
 class CalibreImportTest(unittest.TestCase):
-    def test_import_adds_one_book_directly_with_no_size_limit(self):
-        # D5: no size block by policy. A file above the /upload limit goes in by the direct add.
+    def _adapter(self, d, answers=()):
+        db = os.path.join(d, "metadata.db")
+        _make_db(db)
+        return _IngestStubCalibre(db, staging_dir=os.path.join(d, "staging"),
+                                  partial_dir=os.path.join(d, ".conex-partial"), answers=answers)
+
+    def test_import_ingests_one_book_from_the_incoming_dir_with_no_size_limit(self):
+        # D5: no size block by policy. A file above the /upload limit goes in by the local ingest.
         with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            make_library(db)
             tar_path = os.path.join(d, "book.tar")
             _book_tar(tar_path, "u-1", ["film.mp4", "film.pdf", "cover.jpg", "metadata.opf"])
-            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, ".conex-staging"))
+            adapter = self._adapter(d)
             entry = {"title": "Film", "bytes": 10 ** 10, "integrity": {"sha256": "c" * 64},
                      "identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4", "PDF"]}}}}
             with mock.patch.object(calibre_mod, "UPLOAD_MAX_BYTES", 5):
                 result = adapter.import_item(entry, tar_path)
             self.assertTrue(result["ok"], result)
+            self.assertEqual((result["bookId"], result["localRef"]), (1, "u-1"))
             self.assertFalse(hasattr(adapter, "uploaded"))
-            book_id, uuid, path, has_cover = rows(db, "SELECT id, uuid, path, has_cover FROM books")[0]
-            self.assertEqual((result["bookId"], result["localRef"]), (book_id, uuid))
-            self.assertEqual((path, has_cover), (f"Unknown/Film ({book_id})", 1))  # tar has no author dir
-            self.assertEqual(sorted(r[0] for r in rows(db, "SELECT format FROM data")), ["MP4", "PDF"])
-            self.assertEqual(rows(db, "SELECT val FROM identifiers"), [("c" * 64,)])
+            first, second = adapter.calls
+            incoming = os.path.join(d, ".conex-partial", "calibre") + os.sep
+            self.assertTrue(first["path"].startswith(incoming) and first["exists"])
+            self.assertEqual(os.path.basename(first["path"]), "film.mp4")
+            self.assertEqual((first["sha256"], os.path.basename(first["cover"])), ("c" * 64, "cover.jpg"))
+            self.assertEqual((os.path.basename(second["path"]), second["book_id"]), ("film.pdf", 1))
+            self.assertEqual(os.listdir(incoming), [])  # the extract dir is removed
 
-    def test_import_unknown_layout_uses_upload_for_a_small_file(self):
+    def test_import_without_the_route_uses_upload_for_a_small_file(self):
         with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            _make_db(db)  # a books table without has_cover etc.: an unknown layout
             tar_path = os.path.join(d, "book.tar")
             _book_tar(tar_path, "u-1", ["hobbit.epub", "cover.jpg", "metadata.opf"])
-            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
+            adapter = self._adapter(d, answers=[IngestResult(INGEST_ABSENT, detail="no route")])
             entry = {"identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["EPUB"]}}}}
             result = adapter.import_item(entry, tar_path)
             self.assertTrue(result["ok"])
@@ -246,75 +271,78 @@ class CalibreImportTest(unittest.TestCase):
             # The RECEIVER's book: its id from the upload answer, its uuid from metadata.db.
             self.assertEqual((result["bookId"], result["localRef"]), (1, "u-1"))
 
-    def test_import_unknown_layout_refuses_a_large_file_with_the_reason(self):
-        # The only refusal left: the direct add cannot run AND the file is too large for /upload.
+    def test_import_without_the_route_refuses_a_large_file_with_the_reason(self):
+        # The only refusal left: the route is absent AND the file is too large for /upload.
         with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            _make_db(db)
             tar_path = os.path.join(d, "book.tar")
             _book_tar(tar_path, "u-1", ["film.mp4"])  # 10 bytes
-            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
+            adapter = self._adapter(d, answers=[IngestResult(INGEST_ABSENT, detail="no route")])
             entry = {"identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["MP4"]}}}}
             with mock.patch.object(calibre_mod, "UPLOAD_MAX_BYTES", 5):
                 result = adapter.import_item(entry, tar_path)
             self.assertFalse(result["ok"])
             self.assertIn("film.mp4 is 10 bytes", result["reason"])
-            self.assertIn("layout is unknown", result["reason"])
+            self.assertIn("no local ingest", result["reason"])
             self.assertNotIn("drop", result)
             self.assertFalse(hasattr(adapter, "uploaded"))
 
-    def test_import_fails_when_calibre_refused_every_file(self):
+    def test_import_reports_a_refusal_of_the_route(self):
         with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            _make_db(db)
+            tar_path = os.path.join(d, "book.tar")
+            _book_tar(tar_path, "u-1", ["hobbit.epub"])
+            adapter = self._adapter(d, answers=[IngestResult(INGEST_REFUSED, detail="type")])
+            result = adapter.import_item({"identity": {"localRef": "u-1"}}, tar_path)
+            self.assertFalse(result["ok"])
+            self.assertIn("calibre ingest: type", result["reason"])
+            self.assertNotIn("drop", result)
+
+    def test_import_fails_when_calibre_refused_every_upload(self):
+        with tempfile.TemporaryDirectory() as d:
             tar_path = os.path.join(d, "book.tar")
             _book_tar(tar_path, "u-1", ["hobbit.epub"])
 
-            class _Refused(CalibreAdapter):
+            class _Refused(_IngestStubCalibre):
                 def _upload_files(self, files):
                     return []  # Calibre-Web answered 200 with the index location
 
-            adapter = _Refused(db, staging_dir=os.path.join(d, "staging"))
+            db = os.path.join(d, "metadata.db")
+            _make_db(db)
+            adapter = _Refused(db, partial_dir=os.path.join(d, ".conex-partial"),
+                               answers=[IngestResult(INGEST_ABSENT)])
             result = adapter.import_item({"identity": {"localRef": "u-1"}}, tar_path)
             self.assertFalse(result["ok"])
 
     def test_import_rejects_bad_archive(self):
         with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            _make_db(db)
             tar_path = os.path.join(d, "evil.tar")
             with tarfile.open(tar_path, "w") as t:
                 data = b"x"
                 ti = tarfile.TarInfo("../escape")
                 ti.size = len(data)
                 t.addfile(ti, io.BytesIO(data))
-            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
+            adapter = self._adapter(d)
             result = adapter.import_item({"identity": {"localRef": "u-1"}}, tar_path)
             self.assertFalse(result["ok"])
+            self.assertEqual(adapter.calls, [])
 
     def test_import_fails_cleanly_on_extract_oserror(self):
         # A real ENOSPC or IO error during extraction must return a clean failure, not raise:
         # no free-space preflight runs (the box runs under proot, whose statvfs under-reports
         # free space). The reason carries the OS message so the app can detect "no space".
         with tempfile.TemporaryDirectory() as d:
-            db = os.path.join(d, "metadata.db")
-            _make_db(db)
             tar_path = os.path.join(d, "book.tar")
             _book_tar(tar_path, "u-1", ["hobbit.epub"])
-            adapter = _UploadStubCalibre(db, staging_dir=os.path.join(d, "staging"))
+            adapter = self._adapter(d)
             entry = {"identity": {"localRef": "u-1", "dedup": {"line": {"formats": ["EPUB"]}}}}
-            orig = calibre_mod.safe_extract_tar
 
             def boom(*_a, **_k):
                 raise OSError(28, "No space left on device")
 
-            calibre_mod.safe_extract_tar = boom
-            try:
+            with mock.patch.object(calibre_mod, "safe_extract_tar", boom):
                 result = adapter.import_item(entry, tar_path)
-            finally:
-                calibre_mod.safe_extract_tar = orig
             self.assertFalse(result["ok"])
             self.assertIn("No space left on device", result["reason"])
+            self.assertEqual(result["code"], "no_space")
 
 
 class _DeleteStubCalibre(CalibreAdapter):

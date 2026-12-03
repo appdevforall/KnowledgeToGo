@@ -1,11 +1,13 @@
 """Calibre-Web HTTP access (add a book), isolated from the adapter.
 
 calibredb is not installed on the box, so a book is added through Calibre-Web itself, which
-keeps it the one owner of its library: log in for a session + CSRF token, then POST the file
-to /upload as multipart (field "btn-upload"), as dash-node does (sockets/books.exec.ts).
-Calibre-Web on Tornado holds the whole body in RAM and writes two temp copies, so this path takes
-only files up to UPLOAD_MAX_BYTES. A pulled share item does not come here: calibre_library.py adds
-it with one rename.
+keeps it the one owner of its library. Log in for a session + CSRF token, then one of:
+- POST /k2go/ingest {path}: the K2Go local-ingest route (overlay on the iiab fork,
+  tools/upstream-patches/overlays/roles/calibre-web/files/k2go/). Calibre-Web MOVES a file that
+  is already in its incoming dir into the library: 1x the size on disk, no RAM copy.
+- POST /upload as multipart (field "btn-upload"), as dash-node does (sockets/books.exec.ts).
+  Calibre-Web on Tornado holds the whole body in RAM and writes two temp copies, so this path
+  takes only files up to UPLOAD_MAX_BYTES.
 
 Credentials come from the same store dash-node uses: the env override first, then the
 operator's credentials.json, then the Ansible factory default. This module never prints a
@@ -23,17 +25,33 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid as _uuid
+from dataclasses import dataclass
 from typing import Optional, Tuple
 
 _CSRF_RE = re.compile(r'name="csrf_token"[^>]*value="([^"]+)"')
 _UPLOAD_BLOCK = 1024 * 1024
 #: The largest file sent to /upload: a technical route switch, not a size policy (a book is
-#: normally added directly, calibre_library.py). Provisional: the RAM peak of Calibre-Web on
-#: Tornado is about 2x-4x the file, so the value must come from a measurement on a 32-bit phone.
+#: normally added by the local-ingest route). Calibre-Web on Tornado holds about 4x the file in
+#: RAM: on a 32-bit phone a 60 MiB upload gave a 256 MiB RSS peak.
 UPLOAD_MAX_BYTES = 64 * 1024 * 1024
+#: The local ingest renames the file, but a video with no cover runs ffmpeg for one frame.
+INGEST_TIMEOUT_SECONDS = 600
 #: /upload answers {"location": ".../admin/book/<id>"} (edit role) or ".../book/<id>" on success,
 #: and the index location on a refusal, both with HTTP 200.
 _BOOK_LOCATION_RE = re.compile(r"/book/(\d+)/?$")
+
+#: IngestResult.status values.
+INGEST_OK = "ok"
+INGEST_ABSENT = "absent"    # this Calibre-Web has no local-ingest route (no K2Go overlay)
+INGEST_REFUSED = "refused"  # the route said no (4xx): the same request fails again
+INGEST_FAILED = "failed"    # a server or network error: a retry can work
+
+
+@dataclass(frozen=True)
+class IngestResult:
+    status: str
+    book_id: Optional[int] = None
+    detail: str = ""
 
 
 def book_id_from_upload(body: bytes) -> Optional[int]:
@@ -44,6 +62,34 @@ def book_id_from_upload(body: bytes) -> Optional[int]:
         return None
     match = _BOOK_LOCATION_RE.search(location) if isinstance(location, str) else None
     return int(match.group(1)) if match else None
+
+
+def _json_object(body: bytes) -> Optional[dict]:
+    try:
+        value = json.loads(body.decode("utf-8", "replace"))
+    except ValueError:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def ingest_result(status: int, body: bytes) -> IngestResult:
+    """Read one answer of POST /k2go/ingest. Pure. Only a JSON {book_id} is a success: a 2xx
+    with any other body (the login page after a redirect) is not."""
+    data = _json_object(body)
+    if 200 <= status < 300:
+        book_id = data.get("book_id") if data else None
+        if isinstance(book_id, int) and not isinstance(book_id, bool) and book_id > 0:
+            return IngestResult(INGEST_OK, book_id)
+        return IngestResult(INGEST_FAILED, detail="unexpected answer from Calibre-Web")
+    error = str(data.get("error", "")) if data else ""
+    if data is None and status in (404, 405):
+        # Calibre-Web's own error page: the route is not there. The route answers JSON.
+        return IngestResult(INGEST_ABSENT, detail="Calibre-Web has no local ingest")
+    if error and 400 <= status < 500:
+        # Only the route's own refusal is final. A 4xx page from Calibre-Web itself (CSRF 400,
+        # no upload role 403) is a setup problem: keep the pulled bytes for a retry.
+        return IngestResult(INGEST_REFUSED, detail=error)
+    return IngestResult(INGEST_FAILED, detail=error or f"HTTP {status}")
 
 
 def resolve_calibre_credentials(credentials_file: str) -> Tuple[str, str]:
@@ -152,6 +198,34 @@ class CalibreWebClient:
         if any(c.name == "remember_token" for c in self._jar):
             return True
         return not final_url.rstrip("/").endswith("/login") and 'name="password"' not in body
+
+    def ingest(self, path: str, sha256: Optional[str] = None, cover: Optional[str] = None,
+               book_id: Optional[int] = None) -> IngestResult:
+        """POST /k2go/ingest: Calibre-Web moves ``path`` (in its incoming dir) into the library,
+        as a new book, or as one more format of ``book_id``. ``sha256`` becomes the identifier
+        "sha256"; ``cover`` replaces the ffmpeg frame of a video."""
+        fields = {"csrf_token": self._csrf, "path": path}
+        if sha256:
+            fields["sha256"] = sha256
+        if cover:
+            fields["cover"] = cover
+        if book_id is not None:
+            fields["book_id"] = str(book_id)
+        req = urllib.request.Request(
+            f"{self._base}/k2go/ingest", data=urllib.parse.urlencode(fields).encode("utf-8"),
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Referer": f"{self._base}/",
+            },
+        )
+        try:
+            with self._opener.open(req, timeout=max(self._timeout, INGEST_TIMEOUT_SECONDS)) as resp:
+                return ingest_result(resp.status, resp.read())
+        except urllib.error.HTTPError as exc:
+            with exc:
+                return ingest_result(exc.code, exc.read())
+        except OSError as exc:  # URLError, a timeout, a refused connection
+            return IngestResult(INGEST_FAILED, detail=f"Calibre-Web not reachable: {exc}")
 
     def upload(self, file_path: str, filename: str) -> Optional[int]:
         """POST one book file to /upload as multipart, streaming the file. Returns the new book

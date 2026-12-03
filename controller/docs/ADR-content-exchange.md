@@ -1170,16 +1170,20 @@ Per app:
   can be auto-removed by content requests); importcontent alone fails a free-space check that
   counts files already in place. The scan first, then importcontent (which copies nothing,
   sets admin_imported and honors the manifest) passes on a full disk.
-- Calibre (conex-core 0.4.3, PROPOSED, see "Proposal: Calibre direct add" below): the module
-  holds the book's content files and its cover, in place (root = the library, so a "]" in a book
-  dir never reaches rsyncd.conf; the filter escapes wildcard characters). The receiver pulls them
-  with --inplace --append-verify into /library/.conex-partial/calibre/<uuid>/ (the library
-  volume), then conex-core adds the book to metadata.db with SQL and renames the files into the
-  book dir, as ONE book. The HTTP fetch (an older sender) adds the extracted files the same
-  way. /upload is not used: on Tornado it holds the body in RAM and writes two temp copies (about
-  4x on disk). It stays only for a library whose metadata.db layout is unknown, up to 64 MiB: a
-  technical route switch, not a size policy (the maintainer, D5: no size block). The book's sha256
-  identifier travels in the manifest integrity and the receiver stores it without a new hash.
+- Calibre (conex-core 0.4.3): the module holds the book's content files and its cover, in place
+  (root = the library, so a "]" in a book dir never reaches rsyncd.conf; the filter escapes
+  wildcard characters). The receiver pulls them with --inplace --append-verify --delete into
+  /library/.conex-partial/calibre/<uuid>/, then Calibre-Web's K2Go local-ingest route
+  (POST /k2go/ingest, a fork overlay in tools/upstream-patches) renames them into the library
+  as ONE book. The HTTP fetch extracts into the same incoming dir and ingests the same way.
+  /upload is not used on these paths: on Tornado it holds the body in RAM and writes two temp
+  copies (about 4x on disk). It stays only for a receiver whose Calibre-Web has no route, up to
+  64 MiB: a technical route switch, not a size policy (the maintainer, D5: no size block). The
+  book's sha256 identifier travels in the manifest integrity and the receiver stores it without
+  a new hash.
+  A direct SQL add to metadata.db by conex-core (option a1) was built and dropped by the
+  maintainer (2026-12-03): Calibre-Web stays the one writer of its library, and a book added by
+  the route has the same layout as a book added in Calibre-Web.
 
 Integrity is the transport's job: Kolibri marks a file available if it exists. So a file gets
 its final name only when it is complete and verified (rsync whole-file checksum; for Kolibri
@@ -1216,66 +1220,3 @@ Open:
   A box that moves it with Kolibri's CONTENT_DIR or CONTENT_FALLBACK_DIRS is not covered yet.
 - conex-core is delivered with the rootfs today; a live update like dash-node is planned, so
   mixed versions become rare (the HTTP fallback covers the gap).
-
-### Proposal: Calibre direct add (option a1) (PROPOSED, Nov 2026; needs the maintainer's decision)
-
-Status: PROPOSED. Built in conex-core 0.4.3 on a local branch so it can be measured; it is not
-accepted until the maintainer accepts this amendment. Analysis: the School design notes,
-"D. Calibre-Web ingest: the space peak" (options T, D1, a1, a2, a3, b, c, d).
-
-Problem: the K2GO-577 pull writes a Calibre file once, but Calibre-Web `/upload` then needs about
-4x the file on disk and 2x-4x in RAM (Tornado holds the body; Werkzeug spools it; Calibre-Web
-saves a second temp copy; the type check reads the whole file). A large class video does not
-arrive. A fork route that moves a local file (option a3) was built and tested, and then set aside
-by the maintainer (2026-11-27): write the book with SQL, not through a local route.
-
-Proposed amendment of two rules:
-- The port rule (`ports.py`: import delegates "to the app's own import", the app owns its
-  storage) and the Calibre line above ("Use Calibre-Web's own remove", "Calibre-Web upload")
-  get one exception: the Calibre adapter ADDS a book itself, with one SQL transaction in
-  `metadata.db` and a rename of the files into the book dir (`adapters/calibre_library.py`).
-  Delete stays on Calibre-Web's own remove; export stays read-only.
-- Why this is still one owner per fact: Calibre-Web keeps no copy of the library state. It reads
-  `metadata.db` on every request (no BEGIN on reads, so no lock and no stale snapshot between
-  requests), and it reads `books.path` and `data.name` from the rows, never rebuilding them. So a
-  row that follows Calibre's schema is a book for Calibre-Web, with no reload.
-
-How the writer follows Calibre (and fails closed):
-- Schema: the tables and columns it fills must exist (`PRAGMA table_info`); else it raises
-  "unsupported" and the adapter falls back to `/upload` for a small file, or refuses a large one
-  with a clear reason. The IIAB library is `user_version` 23.
-- Triggers: `books_insert_trg` calls `title_sort()` and `uuid4()`; the writer registers both.
-  `title_sort` uses Calibre-Web's own `config_title_regex` from its `app.db` (the one source of
-  that rule). Author sort follows Calibre-Web's `get_sorted_author`.
-- Layout: `path = <author>/<title> (<id>)`, files `<title> - <author>.<ext>`, names cleaned as
-  Calibre-Web's `get_valid_filename` does; one `data` row per format with the file size; the
-  author is reused by name; `cover.jpg` + `has_cover` when the sender has a cover; the `sha256`
-  identifier. No `metadata.opf`: Calibre-Web does not read it and the IIAB metadata backup is off.
-- Locking: `BEGIN IMMEDIATE` with a 30 s busy timeout waits for a Calibre-Web write; a lock that
-  does not clear is a retryable failure (the pulled bytes stay).
-- Order: rows, then the renames inside the same transaction, then COMMIT. Any error moves the
-  files back and rolls back. A process death between the renames and the commit leaves files in
-  a book dir with no row (never a row with no file); the dir is not cleaned up automatically.
-
-Evidence (container, not a box): stock iiab Calibre-Web on Tornado with no overlay; a book added
-by SQL shows on its book page, in the index and in search, its cover and files download, a later
-Calibre-Web `/upload` still works, Calibre-Web's own delete removes a book that conex-core added,
-and `PRAGMA integrity_check` is ok.
-
-Risks that stay:
-- Schema drift: a future Calibre-Web or Calibre desktop library with a new required column or a
-  trigger that calls another function. The column check and the transaction make it fail
-  closed, not corrupt; a contract test on the IIAB `metadata.db` would catch it before a bake.
-- Calibre-Web's thumbnail cache does not know the new book until its next scheduled run; the
-  cover is served from `cover.jpg` until then.
-- A second writer of `metadata.db` (the third after Calibre-Web and Calibre desktop, which K2Go
-  does not run). Upstream Calibre-Web does not know it.
-- Metadata that travels is only the title (manifest) and the first author (the sender's author
-  dir name, cleaned as a file name: "Smith Jr." arrives as "Smith Jr_"). Co-authors, tags and
-  series do not travel; the pack work (P4) owns that.
-- After a rollback or a crash, SQLite gives the same book id again; a book dir left by a crash
-  with that id and title is reused, and same-named files in it are replaced.
-
-On acceptance: change the `ports.py` docstrings of `import_item` / `pull_item` and the Calibre
-lines above to name this exception, and drop the set-aside a3 overlay
-(`tools/upstream-patches/overlays/roles/calibre-web/files/k2go/`, patch 0013).
