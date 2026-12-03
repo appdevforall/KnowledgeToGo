@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Zobrazuje priebeh počas inštalácie Knowledge to Go.</string>
     <string name="install_notif_title">Inštaluje sa Knowledge to Go</string>
     <string name="install_notif_cancel">Zrušiť</string>
-    <string name="watchdog_notif_title">Watchdog K2Go je aktívny</string>
+    <string name="watchdog_notif_title">Watchdog je aktívny</string>
     <string name="watchdog_started">Watchdog spustený</string>
     <string name="watchdog_stopped">Watchdog zastavený</string>
     <string name="maintenance_write_failed">Zápis údržby zlyhal</string>
@@ -1694,7 +1694,7 @@
     <string name="k2go_dl_held_metered">Čaká sa na Wi-Fi. Sťahovanie nepoužije mobilné dáta, kým to nepovolíte.</string>
     <string name="k2go_dl_held_offline">Čaká sa. Aplikácia je ponechaná offline, preto sa sťahovanie nepripojí, kým to nepovolíte.</string>
     <string name="k2go_mod_phase_downloading">Sťahuje sa…</string>
-    <string name="watchdog_notif_text">K2Go je spustený. Vaša knižnica je dostupná v tomto telefóne.</string>
+    <string name="watchdog_notif_text">Knowledge to Go je spustený. Vaša knižnica je dostupná v tomto telefóne.</string>
     <string name="k2go_install_refused_title">Knižnica nebola nainštalovaná</string>
     <string name="k2go_install_refused_kept">Nič nebolo odstránené. Vaša súčasná knižnica je stále nainštalovaná a funguje ako predtým.</string>
 </resources>

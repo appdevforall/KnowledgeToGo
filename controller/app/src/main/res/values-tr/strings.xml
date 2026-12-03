@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go yüklenirken ilerlemeyi gösterir.</string>
     <string name="install_notif_title">Knowledge to Go yükleniyor</string>
     <string name="install_notif_cancel">İptal</string>
-    <string name="watchdog_notif_title">K2Go Watchdog etkin</string>
+    <string name="watchdog_notif_title">Watchdog etkin</string>
     <string name="watchdog_started">Watchdog başlatıldı</string>
     <string name="watchdog_stopped">Watchdog durduruldu</string>
     <string name="maintenance_write_failed">Bakım yazma işlemi başarısız</string>
@@ -1685,7 +1685,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi bekleniyor. Siz izin verene kadar indirme mobil veri kullanmaz.</string>
     <string name="k2go_dl_held_offline">Bekleniyor. Uygulama çevrimdışı tutuluyor, bu yüzden siz izin verene kadar indirme bağlanmaz.</string>
     <string name="k2go_mod_phase_downloading">İndiriliyor…</string>
-    <string name="watchdog_notif_text">K2Go çalışıyor. Kitaplığınız bu telefonda kullanılabilir.</string>
+    <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Kitaplığınız bu telefonda kullanılabilir.</string>
     <string name="k2go_install_refused_title">Kitaplık yüklenmedi</string>
     <string name="k2go_install_refused_kept">Hiçbir şey silinmedi. Mevcut kitaplığınız hâlâ yüklü ve eskisi gibi çalışıyor.</string>
 </resources>

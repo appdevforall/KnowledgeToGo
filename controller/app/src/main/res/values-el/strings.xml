@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Εμφανίζει την πρόοδο κατά την εγκατάσταση του Knowledge to Go.</string>
     <string name="install_notif_title">Εγκατάσταση του Knowledge to Go</string>
     <string name="install_notif_cancel">Άκυρο</string>
-    <string name="watchdog_notif_title">Το Watchdog K2Go είναι ενεργό</string>
+    <string name="watchdog_notif_title">Το Watchdog είναι ενεργό</string>
     <string name="watchdog_started">Το Watchdog ξεκίνησε</string>
     <string name="watchdog_stopped">Το Watchdog σταμάτησε</string>
     <string name="maintenance_write_failed">Η εγγραφή συντήρησης απέτυχε</string>
@@ -1692,7 +1692,7 @@
     <string name="k2go_dl_held_metered">Αναμονή για Wi-Fi. Η λήψη δεν χρησιμοποιεί δεδομένα κινητής μέχρι να το επιτρέψετε.</string>
     <string name="k2go_dl_held_offline">Αναμονή. Η εφαρμογή διατηρείται εκτός σύνδεσης, οπότε η λήψη δεν συνδέεται μέχρι να το επιτρέψετε.</string>
     <string name="k2go_mod_phase_downloading">Λήψη…</string>
-    <string name="watchdog_notif_text">Το K2Go εκτελείται. Η βιβλιοθήκη σας είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
+    <string name="watchdog_notif_text">Το Knowledge to Go εκτελείται. Η βιβλιοθήκη σας είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
     <string name="k2go_install_refused_title">Η βιβλιοθήκη δεν εγκαταστάθηκε</string>
     <string name="k2go_install_refused_kept">Δεν διαγράφηκε τίποτα. Η τρέχουσα βιβλιοθήκη σας είναι ακόμη εγκατεστημένη και λειτουργεί όπως πριν.</string>
 </resources>

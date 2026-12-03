@@ -94,7 +94,7 @@
     <string name="install_channel_desc">Показывает ход установки Knowledge to Go.</string>
     <string name="install_notif_title">Установка Knowledge to Go</string>
     <string name="install_notif_cancel">Отмена</string>
-    <string name="watchdog_notif_title">K2Go Watchdog активен</string>
+    <string name="watchdog_notif_title">Watchdog активен</string>
     <string name="watchdog_started">Watchdog запущен</string>
     <string name="watchdog_stopped">Watchdog остановлен</string>
 
@@ -1763,7 +1763,7 @@
     <string name="k2go_dl_held_metered">Ожидание Wi-Fi. Загрузка не использует мобильные данные, пока вы не разрешите.</string>
     <string name="k2go_dl_held_offline">Ожидание. Приложение оставлено офлайн, поэтому загрузка не подключается, пока вы не разрешите.</string>
     <string name="k2go_mod_phase_downloading">Загрузка…</string>
-    <string name="watchdog_notif_text">K2Go работает. Ваша библиотека доступна на этом телефоне.</string>
+    <string name="watchdog_notif_text">Knowledge to Go работает. Ваша библиотека доступна на этом телефоне.</string>
     <string name="k2go_install_refused_title">Библиотека не была установлена</string>
     <string name="k2go_install_refused_kept">Ничего не удалено. Ваша текущая библиотека по-прежнему установлена и работает как раньше.</string>
 </resources>

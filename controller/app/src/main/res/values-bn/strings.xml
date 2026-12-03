@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go ইনস্টল হওয়ার সময় অগ্রগতি দেখায়।</string>
     <string name="install_notif_title">Knowledge to Go ইনস্টল হচ্ছে</string>
     <string name="install_notif_cancel">বাতিল</string>
-    <string name="watchdog_notif_title">K2Go Watchdog সক্রিয়</string>
+    <string name="watchdog_notif_title">Watchdog সক্রিয়</string>
     <string name="watchdog_started">Watchdog চালু হয়েছে</string>
     <string name="watchdog_stopped">Watchdog বন্ধ হয়েছে</string>
     <string name="maintenance_write_failed">রক্ষণাবেক্ষণ লেখা ব্যর্থ হয়েছে</string>
@@ -1698,7 +1698,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi-এর জন্য অপেক্ষা করছে। আপনি অনুমতি না দেওয়া পর্যন্ত ডাউনলোডটি মোবাইল ডেটা ব্যবহার করে না।</string>
     <string name="k2go_dl_held_offline">অপেক্ষা করছে। অ্যাপটি অফলাইন রাখা হয়েছে, তাই আপনি অনুমতি না দেওয়া পর্যন্ত ডাউনলোডটি সংযুক্ত হয় না।</string>
     <string name="k2go_mod_phase_downloading">ডাউনলোড হচ্ছে…</string>
-    <string name="watchdog_notif_text">K2Go চালু আছে। আপনার লাইব্রেরি এই ফোনে উপলব্ধ।</string>
+    <string name="watchdog_notif_text">Knowledge to Go চালু আছে। আপনার লাইব্রেরি এই ফোনে উপলব্ধ।</string>
     <string name="k2go_install_refused_title">লাইব্রেরি ইনস্টল হয়নি</string>
     <string name="k2go_install_refused_kept">কিছুই মুছে ফেলা হয়নি। আপনার বর্তমান লাইব্রেরি এখনও ইনস্টল করা আছে এবং আগের মতোই কাজ করছে।</string>
 </resources>

@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Menampilkan progres saat Knowledge to Go sedang dipasang.</string>
     <string name="install_notif_title">Memasang Knowledge to Go</string>
     <string name="install_notif_cancel">Batal</string>
-    <string name="watchdog_notif_title">Watchdog K2Go Aktif</string>
+    <string name="watchdog_notif_title">Watchdog Aktif</string>
     <string name="watchdog_started">Watchdog Dimulai</string>
     <string name="watchdog_stopped">Watchdog Dihentikan</string>
     <string name="maintenance_write_failed">Penulisan pemeliharaan gagal</string>
@@ -1691,7 +1691,7 @@
     <string name="k2go_dl_held_metered">Menunggu Wi-Fi. Unduhan tidak menggunakan data seluler sampai Anda mengizinkannya.</string>
     <string name="k2go_dl_held_offline">Menunggu. Aplikasi tetap luring, jadi unduhan tidak tersambung sampai Anda mengizinkannya.</string>
     <string name="k2go_mod_phase_downloading">Mengunduh…</string>
-    <string name="watchdog_notif_text">K2Go sedang berjalan. Perpustakaan Anda tersedia di ponsel ini.</string>
+    <string name="watchdog_notif_text">Knowledge to Go sedang berjalan. Perpustakaan Anda tersedia di ponsel ini.</string>
     <string name="k2go_install_refused_title">Pustaka tidak terpasang</string>
     <string name="k2go_install_refused_kept">Tidak ada yang dihapus. Pustaka Anda saat ini masih terpasang dan berfungsi seperti sebelumnya.</string>
 </resources>

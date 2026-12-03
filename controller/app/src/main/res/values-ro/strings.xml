@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Afișează progresul în timp ce Knowledge to Go se instalează.</string>
     <string name="install_notif_title">Se instalează Knowledge to Go</string>
     <string name="install_notif_cancel">Anulează</string>
-    <string name="watchdog_notif_title">Watchdog K2Go activ</string>
+    <string name="watchdog_notif_title">Watchdog activ</string>
     <string name="watchdog_started">Watchdog pornit</string>
     <string name="watchdog_stopped">Watchdog oprit</string>
     <string name="maintenance_write_failed">Scrierea de întreținere a eșuat</string>
@@ -1686,7 +1686,7 @@
     <string name="k2go_dl_held_metered">Se așteaptă Wi-Fi. Descărcarea nu folosește date mobile până nu permiți.</string>
     <string name="k2go_dl_held_offline">În așteptare. Aplicația este păstrată offline, așa că descărcarea nu se conectează până nu permiți.</string>
     <string name="k2go_mod_phase_downloading">Se descarcă…</string>
-    <string name="watchdog_notif_text">K2Go rulează. Biblioteca ta este disponibilă pe acest telefon.</string>
+    <string name="watchdog_notif_text">Knowledge to Go rulează. Biblioteca ta este disponibilă pe acest telefon.</string>
     <string name="k2go_install_refused_title">Biblioteca nu a fost instalată</string>
     <string name="k2go_install_refused_kept">Nu s-a șters nimic. Biblioteca ta actuală este încă instalată și funcționează ca înainte.</string>
 </resources>

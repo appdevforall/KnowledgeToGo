@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go 설치 중 진행 상황을 표시합니다.</string>
     <string name="install_notif_title">Knowledge to Go 설치 중</string>
     <string name="install_notif_cancel">취소</string>
-    <string name="watchdog_notif_title">K2Go 워치독 활성</string>
+    <string name="watchdog_notif_title">워치독 활성</string>
     <string name="watchdog_started">워치독 시작됨</string>
     <string name="watchdog_stopped">워치독 중지됨</string>
     <string name="maintenance_write_failed">유지 관리 쓰기 실패</string>
@@ -1685,7 +1685,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi를 기다리는 중입니다. 허용하기 전까지 다운로드에 모바일 데이터를 사용하지 않습니다.</string>
     <string name="k2go_dl_held_offline">대기 중입니다. 앱이 오프라인으로 유지되므로 허용하기 전까지 다운로드가 연결되지 않습니다.</string>
     <string name="k2go_mod_phase_downloading">다운로드 중…</string>
-    <string name="watchdog_notif_text">K2Go가 실행 중입니다. 이 휴대폰에서 라이브러리를 사용할 수 있습니다.</string>
+    <string name="watchdog_notif_text">Knowledge to Go가 실행 중입니다. 이 휴대폰에서 라이브러리를 사용할 수 있습니다.</string>
     <string name="k2go_install_refused_title">라이브러리가 설치되지 않았습니다</string>
     <string name="k2go_install_refused_kept">아무것도 삭제되지 않았습니다. 현재 라이브러리는 그대로 설치되어 있으며 이전처럼 작동합니다.</string>
 </resources>

@@ -82,7 +82,7 @@
     <string name="install_channel_desc">在安装 Knowledge to Go 时显示进度。</string>
     <string name="install_notif_title">正在安装 Knowledge to Go</string>
     <string name="install_notif_cancel">取消</string>
-    <string name="watchdog_notif_title">K2Go 看门狗已启用</string>
+    <string name="watchdog_notif_title">看门狗已启用</string>
     <string name="watchdog_started">看门狗已启动</string>
     <string name="watchdog_stopped">看门狗已停止</string>
     <string name="maintenance_write_failed">维护写入失败</string>
@@ -1685,7 +1685,7 @@
     <string name="k2go_dl_held_metered">正在等待 Wi-Fi。在您允许之前，下载不会使用移动数据。</string>
     <string name="k2go_dl_held_offline">正在等待。应用保持离线，因此在您允许之前，下载不会联网。</string>
     <string name="k2go_mod_phase_downloading">正在下载…</string>
-    <string name="watchdog_notif_text">K2Go 正在运行。您的图书馆可在此手机上使用。</string>
+    <string name="watchdog_notif_text">Knowledge to Go 正在运行。您的图书馆可在此手机上使用。</string>
     <string name="k2go_install_refused_title">图书馆未安装</string>
     <string name="k2go_install_refused_kept">未删除任何内容。您当前的图书馆仍已安装，并照常运行。</string>
 </resources>
