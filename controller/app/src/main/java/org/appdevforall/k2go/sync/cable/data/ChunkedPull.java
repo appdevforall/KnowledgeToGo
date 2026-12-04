@@ -65,6 +65,8 @@ public final class ChunkedPull {
     private static final long WIFI_RETRY_MS = 5_000;
     /** rsync exit code 30, "timeout in data send/receive": also what a silent rsync gets here. */
     private static final int SILENT_EXIT = 30;
+    /** Refused connects in a row, about 5 s apart, that mean the sender stopped sharing. */
+    private static final int REFUSED_TO_STOP = 2;
 
     /** Where each path connects. The cable port changes when the cable links again. */
     public interface Paths {
@@ -108,6 +110,7 @@ public final class ChunkedPull {
     private volatile boolean wifiRan;
     private volatile boolean cableRan;
     private long lastWifiTry;
+    private volatile int refusedInRow;
     private int lastPct;
     private volatile ChunkQueue queue;
     private volatile Thread wifiWorker;
@@ -172,6 +175,13 @@ public final class ChunkedPull {
                     return;
                 }
                 startWorkers();
+                // K2GO-481: the host answers but nothing listens on the share port. On a router network
+                // this is a sender that stopped sharing (or whose app stopped), not a lost link.
+                if (refusedInRow >= REFUSED_TO_STOP && !alive(wifiWorker) && !alive(cableWorker)) {
+                    stop();
+                    fail(R.string.k2go_clone_cable_err_sender_stopped, "the sender port refused " + refusedInRow + " connects");
+                    return;
+                }
                 long now = System.currentTimeMillis();
                 long done = queue.doneBytes() + wifiBytes.get() + cableBytes.get();
                 // No byte moved for a while (no path, or every path keeps failing): give up instead
@@ -238,7 +248,9 @@ public final class ChunkedPull {
             // network is gone and every app socket would fail (rsync children are not pinned).
             // No network reaches it (Wi-Fi off): drop a pin to a network that is gone.
             if (!WifiNetworkBinder.bindToHostNetwork(app, paths.wifiHost())) WifiNetworkBinder.unbind(app);
-            if (reachable(paths.wifiHost(), paths.wifiPort())) {
+            Probe p = probe(paths.wifiHost(), paths.wifiPort());
+            refusedInRow = p == Probe.REFUSED ? refusedInRow + 1 : 0;
+            if (p == Probe.REACHED) {
                 wifiRan = true;
                 wifiWorker = worker(false);
             }
@@ -444,12 +456,22 @@ public final class ChunkedPull {
         }
     }
 
+    private enum Probe { REACHED, REFUSED, NO_ANSWER }
+
     private static boolean reachable(String host, int port) {
+        return probe(host, port) == Probe.REACHED;
+    }
+
+    /** One connect to the share port. REFUSED: the host is up, and no program listens on the port. */
+    private static Probe probe(String host, int port) {
         try (java.net.Socket s = new java.net.Socket()) {
             s.connect(new java.net.InetSocketAddress(host, port), 1500);
-            return true;
+            return Probe.REACHED;
+        } catch (java.net.ConnectException e) {
+            String m = String.valueOf(e.getMessage());
+            return m.contains("ECONNREFUSED") || m.contains("Connection refused") ? Probe.REFUSED : Probe.NO_ANSWER;
         } catch (IOException e) {
-            return false;
+            return Probe.NO_ANSWER;
         }
     }
 
