@@ -119,6 +119,13 @@ for abi in arm64-v8a armeabi-v7a; do
         # The wait operations of futex_time64 carry a timeout with 64-bit fields; futex reads
         # 32-bit fields, so proot must copy the timeout (a wrong copy waits 0 s).
         ptest "$abi" futex_time64-timeout-in-proot "timeout in proot" $PROOT -r "$R" -w / /probe futex_time64-timeout
+        # Android 11 and later do not trap 403 and 407 in the app filter: on a kernel older than
+        # 5.1, proot must translate them at sysenter (K2GO-607). A program with no fallback must
+        # get the time and a real sleep on every kernel.
+        # With -k, as the app starts proot: -k fakes uname(2) for the traced programs, and the
+        # first version read the release in the traced child, so the filter had no 403 and 407.
+        ptest "$abi" clock_nanosleep_time64-in-proot "clock_nanosleep_time64 in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_nanosleep_time64
+        ptest "$abi" clock_gettime64-nofallback-in-proot "clock_gettime64 with no fallback in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_gettime64-nofallback
         # clock_gettime64 (403) with no fallback, on the kernel: a time from Linux 5.1, else ENOSYS.
         "/r/$abi/probe" clock_gettime64-nofallback >/tmp/out 2>&1; rc=$?
         if [ "$KV" -ge 5001 ]; then want=0; else want=38; fi
@@ -205,6 +212,8 @@ for mode in seccomp no-seccomp; do
     ptest "$abi" proot-launch "launch" sh -c "$PROOT -r $R -w / /prog --version | grep -q tar"
     ptest "$abi" futex_time64-in-proot "probe in proot" $PROOT -r "$R" -w / /probe futex_time64
     ptest "$abi" futex_time64-timeout-in-proot "timeout in proot" $PROOT -r "$R" -w / /probe futex_time64-timeout
+    ptest "$abi" clock_nanosleep_time64-in-proot "clock_nanosleep_time64 in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_nanosleep_time64
+    ptest "$abi" clock_gettime64-nofallback-in-proot "clock_gettime64 with no fallback in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_gettime64-nofallback
     if /r/arm64-v8a/probe seccomp-trap 403 /bin/busybox true >/tmp/out 2>&1; then
         ptest "$abi" clock_gettime64-app-filter "clock_gettime64 under the app filter" \
             /r/arm64-v8a/probe seccomp-trap 222,403 $PROOT -r "$R" -w / /probe clock_gettime64
