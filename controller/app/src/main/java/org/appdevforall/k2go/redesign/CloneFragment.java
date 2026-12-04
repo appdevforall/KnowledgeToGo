@@ -860,7 +860,8 @@ public class CloneFragment extends Fragment {
         }
         long sysB = (librarySplit != null) ? librarySplit.systemBytes : 0L;
         long contentB = (librarySplit != null) ? librarySplit.contentBytes : 0L;
-        String payload = SyncHandshakeHelper.createPayload(ip, shareConfig.rsyncPort, shareConfig.user, tempPass, hostHasRootfs, libraryBits(), sysB, contentB);
+        String payload = SyncHandshakeHelper.createPayload(ip, shareConfig.rsyncPort, shareConfig.user, tempPass, hostHasRootfs, libraryBits(), sysB, contentB,
+                CloneSendSession.copyId());
         // K2GO-576: a cable to the receiving phone carries the same payload, so it replaces the scan.
         CableSession.get().watch(requireContext(), CableSession.Role.SEND, shareConfig.rsyncPort, payload, null);
         // ADFA-5236: encode at the rendered QR size (@dimen/k2go_qr_size) so it stays crisp per bucket.
@@ -1363,7 +1364,7 @@ public class CloneFragment extends Fragment {
             // K2GO-576: the pull runs on Wi-Fi and the cable at once (ChunkedPull lists, then splits).
             syncVm.startPull(app, shareConfig, fcreds, destPath,
                 new TransportEngine.SyncListener() {
-                    @Override public void onWriteStarting() { org.appdevforall.k2go.InstallGuard.begin(app); }
+                    @Override public void onWriteStarting() { org.appdevforall.k2go.InstallGuard.beginClone(app, fcreds.copyId); }
                     @Override public void onProgress(int pct, String speed, String eta, String file) { SyncProgressRepository.get().postTransferring(pct, speed, eta, file); }
                     @Override public void onComplete(String message) {
                         // The local rootfs is now the other device's, so anything this

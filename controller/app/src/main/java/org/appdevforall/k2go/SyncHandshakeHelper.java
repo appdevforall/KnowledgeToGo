@@ -14,6 +14,7 @@ import android.util.Log;
 
 import org.json.JSONObject;
 
+import org.appdevforall.k2go.sync.domain.CopyId;
 import org.appdevforall.k2go.sync.domain.SyncCredentialValidator;
 
 import java.security.SecureRandom;
@@ -32,6 +33,7 @@ public class SyncHandshakeHelper {
         public int archBits;
         public long sysBytes;      // ADFA-4780: approx system size (0 = unknown)
         public long contentBytes;  // ADFA-4780: approx content size (0 = unknown)
+        public String copyId;      // K2GO-481: the copy ID of the share; the receiver makes one for an older sender
 
         public SyncCredentials(String ip, int port, String user, String pass, boolean hasRootfs, int archBits) {
             this.ip = ip;
@@ -60,6 +62,12 @@ public class SyncHandshakeHelper {
     /** ADFA-4780: adds the approximate system/content byte split (omitted when 0). */
     public static String createPayload(String ip, int port, String user, String pass, boolean hasRootfs, int archBits,
                                        long sysBytes, long contentBytes) {
+        return createPayload(ip, port, user, pass, hasRootfs, archBits, sysBytes, contentBytes, null);
+    }
+
+    /** K2GO-481: adds the copy ID of the share (omitted when null). */
+    public static String createPayload(String ip, int port, String user, String pass, boolean hasRootfs, int archBits,
+                                       long sysBytes, long contentBytes, String copyId) {
         try {
             JSONObject json = new JSONObject();
             json.put("ip", ip);
@@ -71,6 +79,7 @@ public class SyncHandshakeHelper {
             json.put("app", "iiab_sync");
             if (sysBytes > 0) json.put("sb", sysBytes);        // ADFA-4790: compact keys keep the QR light
             if (contentBytes > 0) json.put("cb", contentBytes);
+            if (CopyId.isValid(copyId)) json.put("cid", copyId);
             return json.toString();
         } catch (Exception e) {
             Log.e(TAG, "Error creating JSON payload", e);
@@ -110,6 +119,7 @@ public class SyncHandshakeHelper {
             );
             creds.sysBytes = json.optLong("sb", 0L);                 // ADFA-4790: compact payload keys
             creds.contentBytes = json.optLong("cb", 0L);
+            creds.copyId = CopyId.fromScanOrNew(json.optString("cid", null), new SecureRandom());
             return creds;
         } catch (Exception e) {
             Log.e(TAG, "Error parsing scanned QR code", e);
