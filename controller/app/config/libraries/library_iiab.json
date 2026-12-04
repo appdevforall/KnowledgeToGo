@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:iiab",
+  "name": "Internet-in-a-Box",
+  "licenses": [
+    "GPL-2.0"
+  ],
+  "description": "The installer and the services of the library (iiab and iiab-factory).",
+  "website": "https://internet-in-a-box.org",
+  "scm": {
+    "url": "https://github.com/iiab/iiab"
+  },
+  "tag": "library"
+}

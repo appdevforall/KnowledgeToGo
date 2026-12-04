@@ -1137,7 +1137,6 @@
     <string name="k2go_dash_chip_uptodate">Naujausia</string>
     <string name="k2go_dash_chip_update">Yra atnaujinimas</string>
     <string name="k2go_dash_uptodate_hint">Naudojate naujausią versiją — perkurti nereikia.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Atkūrimas baigtas — nukreipiame į jūsų biblioteką…</string>
     <string name="k2go_dash_rebuild_building">Kuriama, testuojama ir keičiama vietoje…</string>
     <string name="k2go_dash_rebuild_failed">Atkurti nepavyko</string>
@@ -1707,4 +1706,16 @@
     <string name="watchdog_notif_text">Knowledge to Go veikia. Jūsų biblioteka pasiekiama šiame telefone.</string>
     <string name="k2go_install_refused_title">Biblioteka nebuvo įdiegta</string>
     <string name="k2go_install_refused_kept">Niekas nebuvo ištrinta. Jūsų dabartinė biblioteka vis dar įdiegta ir veikia kaip anksčiau.</string>
+    <string name="k2go_licenses_intro">Ši programėlė yra atvirojo kodo. Ji naudoja daugelio kitų atvirojo kodo projektų darbą. Palieskite elementą, kad pamatytumėte jo licenciją.</string>
+    <string name="k2go_licenses_failed">Licencijų sąrašo nepavyksta perskaityti.</string>
+    <string name="k2go_licenses_sec_self">Ši programėlė</string>
+    <string name="k2go_licenses_sec_app">Programėlės kodo bibliotekos</string>
+    <string name="k2go_licenses_sec_native">Programos, kurias paleidžia programėlė</string>
+    <string name="k2go_licenses_sec_library">Programinė įranga jūsų bibliotekoje</string>
+    <string name="k2go_licenses_sec_data">Turinys ir žemėlapių duomenys</string>
+    <string name="k2go_licenses_sec_assets">Šriftai, piktogramos ir sertifikatai</string>
+    <string name="k2go_licenses_version">Versija %1$s</string>
+    <string name="k2go_licenses_source">Šaltinio kodas</string>
+    <string name="k2go_licenses_website">Svetainė</string>
+    <string name="k2go_licenses_text_online">Skaityti visą licencijos tekstą internete</string>
 </resources>

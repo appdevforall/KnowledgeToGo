@@ -1,0 +1,12 @@
+{
+  "uniqueId": "com.github.MuntashirAkon:libadb-android",
+  "name": "libadb-android",
+  "licenses": [
+    "Apache-2.0",
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) Muntashir Al-Islam. Dual license: Apache-2.0 or GPL-3.0-or-later.",
+  "scm": {
+    "url": "https://github.com/MuntashirAkon/libadb-android"
+  }
+}

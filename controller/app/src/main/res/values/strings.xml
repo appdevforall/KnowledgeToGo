@@ -1356,7 +1356,6 @@
     <string name="k2go_dash_chip_update">Update available</string>
     <string name="k2go_dash_uptodate_hint">You\'re on the latest build — a rebuild isn\'t needed.</string>
     <!-- dash-node ships as first-party code under the project license. -->
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <!-- ADFA-5011: rebuild progress row/status on the setup screen. -->
     <string name="k2go_dash_redirect">Rebuild complete — sending you to your library…</string>
     <string name="k2go_dash_rebuild_building">Building, testing and swapping in place…</string>
@@ -1907,4 +1906,28 @@
     <string name="k2go_install_refused_title">The library was not installed</string>
     <!-- K2GO-601: second paragraph of that dialog, below the reason. -->
     <string name="k2go_install_refused_kept">Nothing was deleted. Your current library is still installed and works as before.</string>
+    <!-- K2GO-605: first line of Settings > About > Open-source licenses. -->
+    <string name="k2go_licenses_intro">This app is open source. It uses the work of many other open-source projects. Tap an item to see its license.</string>
+    <!-- K2GO-605: shown when the license list in the app cannot be read. -->
+    <string name="k2go_licenses_failed">The license list cannot be read.</string>
+    <!-- K2GO-605: section of the licenses list: the app itself. -->
+    <string name="k2go_licenses_sec_self">This app</string>
+    <!-- K2GO-605: section of the licenses list: code libraries built into the app. -->
+    <string name="k2go_licenses_sec_app">Libraries in the app</string>
+    <!-- K2GO-605: section of the licenses list: native programs the app starts (proot, aria2, rsync). -->
+    <string name="k2go_licenses_sec_native">Programs the app runs</string>
+    <!-- K2GO-605: section of the licenses list: software installed in the user's offline library (the box). -->
+    <string name="k2go_licenses_sec_library">Software in your library</string>
+    <!-- K2GO-605: section of the licenses list: content and map data. -->
+    <string name="k2go_licenses_sec_data">Content and map data</string>
+    <!-- K2GO-605: section of the licenses list: fonts, icons and the CA certificate bundle. -->
+    <string name="k2go_licenses_sec_assets">Fonts, icons and certificates</string>
+    <!-- K2GO-605: version of one component. %1$s = the version, for example 1.6.6. -->
+    <string name="k2go_licenses_version">Version %1$s</string>
+    <!-- K2GO-605: link row to the source code of a component. -->
+    <string name="k2go_licenses_source">Source code</string>
+    <!-- K2GO-605: link row to the website of a component. -->
+    <string name="k2go_licenses_website">Website</string>
+    <!-- K2GO-605: link row when the app has no copy of the license text. -->
+    <string name="k2go_licenses_text_online">Read the full license text online</string>
 </resources>

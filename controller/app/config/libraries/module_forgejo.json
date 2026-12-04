@@ -1,0 +1,13 @@
+{
+  "uniqueId": "module:forgejo",
+  "name": "Forgejo",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (c) The Forgejo Authors.",
+  "website": "https://forgejo.org",
+  "scm": {
+    "url": "https://codeberg.org/forgejo/forgejo"
+  },
+  "tag": "library"
+}

@@ -1196,7 +1196,6 @@
     <string name="k2go_dash_chip_uptodate">Актуально</string>
     <string name="k2go_dash_chip_update">Доступно обновление</string>
     <string name="k2go_dash_uptodate_hint">У вас последняя версия — пересборка не нужна.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Пересборка завершена — переходим в вашу библиотеку…</string>
     <string name="k2go_dash_rebuild_building">Сборка, тестирование и замена на месте…</string>
     <string name="k2go_dash_rebuild_failed">Не удалось пересобрать</string>
@@ -1766,4 +1765,16 @@
     <string name="watchdog_notif_text">Knowledge to Go работает. Ваша библиотека доступна на этом телефоне.</string>
     <string name="k2go_install_refused_title">Библиотека не была установлена</string>
     <string name="k2go_install_refused_kept">Ничего не удалено. Ваша текущая библиотека по-прежнему установлена и работает как раньше.</string>
+    <string name="k2go_licenses_intro">Это приложение с открытым исходным кодом. Оно использует труд многих других проектов с открытым исходным кодом. Нажмите на элемент, чтобы увидеть его лицензию.</string>
+    <string name="k2go_licenses_failed">Не удаётся прочитать список лицензий.</string>
+    <string name="k2go_licenses_sec_self">Это приложение</string>
+    <string name="k2go_licenses_sec_app">Библиотеки кода в приложении</string>
+    <string name="k2go_licenses_sec_native">Программы, которые запускает приложение</string>
+    <string name="k2go_licenses_sec_library">Программы в вашей библиотеке</string>
+    <string name="k2go_licenses_sec_data">Контент и картографические данные</string>
+    <string name="k2go_licenses_sec_assets">Шрифты, значки и сертификаты</string>
+    <string name="k2go_licenses_version">Версия %1$s</string>
+    <string name="k2go_licenses_source">Исходный код</string>
+    <string name="k2go_licenses_website">Сайт</string>
+    <string name="k2go_licenses_text_online">Прочитать полный текст лицензии онлайн</string>
 </resources>

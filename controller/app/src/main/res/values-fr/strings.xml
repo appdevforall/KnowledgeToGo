@@ -1207,7 +1207,6 @@
     <string name="k2go_dash_chip_uptodate">À jour</string>
     <string name="k2go_dash_chip_update">Mise à jour disponible</string>
     <string name="k2go_dash_uptodate_hint">Vous avez la dernière version — aucune reconstruction n\'est nécessaire.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Reconstruction terminée — direction votre bibliothèque…</string>
     <string name="k2go_dash_rebuild_building">Compilation, tests et remplacement sur place…</string>
     <string name="k2go_dash_rebuild_failed">Échec de la reconstruction</string>
@@ -1776,4 +1775,16 @@
     <string name="watchdog_notif_text">Knowledge to Go est en cours d\'exécution. Votre bibliothèque est disponible sur ce téléphone.</string>
     <string name="k2go_install_refused_title">La bibliothèque n\'a pas été installée</string>
     <string name="k2go_install_refused_kept">Rien n\'a été supprimé. Votre bibliothèque actuelle est toujours installée et fonctionne comme avant.</string>
+    <string name="k2go_licenses_intro">Cette application est open source. Elle utilise le travail de nombreux autres projets open source. Touchez un élément pour voir sa licence.</string>
+    <string name="k2go_licenses_failed">Impossible de lire la liste des licences.</string>
+    <string name="k2go_licenses_sec_self">Cette application</string>
+    <string name="k2go_licenses_sec_app">Bibliothèques de code de l\'application</string>
+    <string name="k2go_licenses_sec_native">Programmes exécutés par l\'application</string>
+    <string name="k2go_licenses_sec_library">Logiciels de votre bibliothèque</string>
+    <string name="k2go_licenses_sec_data">Contenu et données cartographiques</string>
+    <string name="k2go_licenses_sec_assets">Polices, icônes et certificats</string>
+    <string name="k2go_licenses_version">Version %1$s</string>
+    <string name="k2go_licenses_source">Code source</string>
+    <string name="k2go_licenses_website">Site web</string>
+    <string name="k2go_licenses_text_online">Lire le texte complet de la licence en ligne</string>
 </resources>

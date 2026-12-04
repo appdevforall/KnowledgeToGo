@@ -130,8 +130,10 @@ public class DashboardDetailFragment extends Fragment {
         fetchVersionChip();
 
         ((TextView) root.findViewById(R.id.k2go_moddet_includes_body)).setText(R.string.k2go_dash_includes);
-        ((TextView) root.findViewById(R.id.k2go_moddet_license))
-                .setText(getString(R.string.k2go_mod_license_fmt, getString(R.string.k2go_dash_license)));
+        // K2GO-605: the license comes from the one license catalog (Settings > About).
+        org.appdevforall.k2go.licenses.presentation.LicenseLine.bind(this,
+                root.findViewById(R.id.k2go_moddet_license),
+                org.appdevforall.k2go.licenses.presentation.LicenseLine.DASH_NODE);
 
         // Core service — the only action is Rebuild (no schedule/install). Reuse the primary button as
         // "Rebuild"; hide the secondary "Install now".

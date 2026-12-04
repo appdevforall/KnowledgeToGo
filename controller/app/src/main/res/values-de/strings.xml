@@ -1120,7 +1120,6 @@
     <string name="k2go_dash_chip_uptodate">Aktuell</string>
     <string name="k2go_dash_chip_update">Update verfügbar</string>
     <string name="k2go_dash_uptodate_hint">Du hast die neueste Version — ein Neuaufbau ist nicht nötig.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Neuerstellung abgeschlossen — weiter zu Ihrer Bibliothek…</string>
     <string name="k2go_dash_rebuild_building">Erstellen, Testen und Austauschen vor Ort…</string>
     <string name="k2go_dash_rebuild_failed">Neuerstellung fehlgeschlagen</string>
@@ -1688,4 +1687,16 @@
     <string name="watchdog_notif_text">Knowledge to Go läuft. Deine Bibliothek ist auf diesem Telefon verfügbar.</string>
     <string name="k2go_install_refused_title">Die Bibliothek wurde nicht installiert</string>
     <string name="k2go_install_refused_kept">Es wurde nichts gelöscht. Ihre aktuelle Bibliothek ist weiterhin installiert und funktioniert wie zuvor.</string>
+    <string name="k2go_licenses_intro">Diese App ist Open Source. Sie nutzt die Arbeit vieler anderer Open-Source-Projekte. Tippe auf einen Eintrag, um seine Lizenz zu sehen.</string>
+    <string name="k2go_licenses_failed">Die Lizenzliste kann nicht gelesen werden.</string>
+    <string name="k2go_licenses_sec_self">Diese App</string>
+    <string name="k2go_licenses_sec_app">Code-Bibliotheken der App</string>
+    <string name="k2go_licenses_sec_native">Programme, die die App ausführt</string>
+    <string name="k2go_licenses_sec_library">Software in deiner Bibliothek</string>
+    <string name="k2go_licenses_sec_data">Inhalte und Kartendaten</string>
+    <string name="k2go_licenses_sec_assets">Schriften, Symbole und Zertifikate</string>
+    <string name="k2go_licenses_version">Version %1$s</string>
+    <string name="k2go_licenses_source">Quellcode</string>
+    <string name="k2go_licenses_website">Website</string>
+    <string name="k2go_licenses_text_online">Den vollständigen Lizenztext online lesen</string>
 </resources>

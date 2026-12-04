@@ -1120,7 +1120,6 @@
     <string name="k2go_dash_chip_uptodate">Naprakész</string>
     <string name="k2go_dash_chip_update">Frissítés érhető el</string>
     <string name="k2go_dash_uptodate_hint">A legújabb verziót használja — nincs szükség újraépítésre.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Újraépítés kész — átirányítunk a könyvtáradba…</string>
     <string name="k2go_dash_rebuild_building">Fordítás, tesztelés és helyben csere…</string>
     <string name="k2go_dash_rebuild_failed">Az újraépítés sikertelen</string>
@@ -1688,4 +1687,16 @@
     <string name="watchdog_notif_text">A Knowledge to Go fut. A könyvtárad elérhető ezen a telefonon.</string>
     <string name="k2go_install_refused_title">A könyvtár nem lett telepítve</string>
     <string name="k2go_install_refused_kept">Semmi sem lett törölve. A jelenlegi könyvtára továbbra is telepítve van, és ugyanúgy működik, mint korábban.</string>
+    <string name="k2go_licenses_intro">Ez az alkalmazás nyílt forráskódú. Sok más nyílt forráskódú projekt munkáját használja. Koppints egy elemre a licenc megtekintéséhez.</string>
+    <string name="k2go_licenses_failed">A licenclista nem olvasható be.</string>
+    <string name="k2go_licenses_sec_self">Ez az alkalmazás</string>
+    <string name="k2go_licenses_sec_app">Kódkönyvtárak az alkalmazásban</string>
+    <string name="k2go_licenses_sec_native">Az alkalmazás által futtatott programok</string>
+    <string name="k2go_licenses_sec_library">Szoftverek a könyvtáradban</string>
+    <string name="k2go_licenses_sec_data">Tartalom és térképadatok</string>
+    <string name="k2go_licenses_sec_assets">Betűtípusok, ikonok és tanúsítványok</string>
+    <string name="k2go_licenses_version">%1$s verzió</string>
+    <string name="k2go_licenses_source">Forráskód</string>
+    <string name="k2go_licenses_website">Webhely</string>
+    <string name="k2go_licenses_text_online">A licenc teljes szövegének elolvasása online</string>
 </resources>

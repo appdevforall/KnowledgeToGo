@@ -1196,7 +1196,6 @@
     <string name="k2go_dash_chip_uptodate">Actualizado</string>
     <string name="k2go_dash_chip_update">Actualización disponible</string>
     <string name="k2go_dash_uptodate_hint">Tienes la última versión — no hace falta reconstruir.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Reconstrucción completa — te llevamos a tu biblioteca…</string>
     <string name="k2go_dash_rebuild_building">Compilando, probando y sustituyendo en el sitio…</string>
     <string name="k2go_dash_rebuild_failed">Falló la reconstrucción</string>
@@ -1765,4 +1764,16 @@
     <string name="watchdog_notif_text">Knowledge to Go está en marcha. Tu biblioteca está disponible en este teléfono.</string>
     <string name="k2go_install_refused_title">No se instaló la biblioteca</string>
     <string name="k2go_install_refused_kept">No se borró nada. Tu biblioteca actual sigue instalada y funciona como antes.</string>
+    <string name="k2go_licenses_intro">Esta app es de código abierto. Usa el trabajo de muchos otros proyectos de código abierto. Toca un elemento para ver su licencia.</string>
+    <string name="k2go_licenses_failed">No se puede leer la lista de licencias.</string>
+    <string name="k2go_licenses_sec_self">Esta app</string>
+    <string name="k2go_licenses_sec_app">Bibliotecas de código de la app</string>
+    <string name="k2go_licenses_sec_native">Programas que ejecuta la app</string>
+    <string name="k2go_licenses_sec_library">Software de tu biblioteca</string>
+    <string name="k2go_licenses_sec_data">Contenido y datos de mapas</string>
+    <string name="k2go_licenses_sec_assets">Fuentes, iconos y certificados</string>
+    <string name="k2go_licenses_version">Versión %1$s</string>
+    <string name="k2go_licenses_source">Código fuente</string>
+    <string name="k2go_licenses_website">Sitio web</string>
+    <string name="k2go_licenses_text_online">Leer el texto completo de la licencia en línea</string>
 </resources>

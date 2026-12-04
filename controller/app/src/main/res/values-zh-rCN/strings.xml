@@ -1121,7 +1121,6 @@
     <string name="k2go_dash_chip_uptodate">已是最新</string>
     <string name="k2go_dash_chip_update">有可用更新</string>
     <string name="k2go_dash_uptodate_hint">您已是最新版本 — 无需重新构建。</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">重建完成 — 正在带你前往你的库…</string>
     <string name="k2go_dash_rebuild_building">正在就地构建、测试并替换…</string>
     <string name="k2go_dash_rebuild_failed">重建失败</string>
@@ -1688,4 +1687,16 @@
     <string name="watchdog_notif_text">Knowledge to Go 正在运行。您的图书馆可在此手机上使用。</string>
     <string name="k2go_install_refused_title">图书馆未安装</string>
     <string name="k2go_install_refused_kept">未删除任何内容。您当前的图书馆仍已安装，并照常运行。</string>
+    <string name="k2go_licenses_intro">此应用是开源软件。它使用了许多其他开源项目的成果。点按某一项可查看其许可证。</string>
+    <string name="k2go_licenses_failed">无法读取许可证列表。</string>
+    <string name="k2go_licenses_sec_self">此应用</string>
+    <string name="k2go_licenses_sec_app">应用中的代码库</string>
+    <string name="k2go_licenses_sec_native">应用运行的程序</string>
+    <string name="k2go_licenses_sec_library">您图书馆中的软件</string>
+    <string name="k2go_licenses_sec_data">内容和地图数据</string>
+    <string name="k2go_licenses_sec_assets">字体、图标和证书</string>
+    <string name="k2go_licenses_version">版本 %1$s</string>
+    <string name="k2go_licenses_source">源代码</string>
+    <string name="k2go_licenses_website">网站</string>
+    <string name="k2go_licenses_text_online">在线阅读许可证全文</string>
 </resources>

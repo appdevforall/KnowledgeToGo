@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:libtar.so",
+  "name": "GNU tar",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) Free Software Foundation, Inc. Includes GNU libiconv (LGPL-2.1-or-later) and libandroid-glob (BSD-3-Clause). Built from termux-packages by tools/proot-builder.",
+  "website": "https://www.gnu.org/software/tar/",
+  "scm": {
+    "url": "https://git.savannah.gnu.org/cgit/tar.git"
+  },
+  "tag": "native"
+}

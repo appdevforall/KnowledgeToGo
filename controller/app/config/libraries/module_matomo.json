@@ -1,0 +1,13 @@
+{
+  "uniqueId": "module:matomo",
+  "name": "Matomo",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) Matomo. The module also installs MariaDB and PHP.",
+  "website": "https://matomo.org",
+  "scm": {
+    "url": "https://github.com/matomo-org/matomo"
+  },
+  "tag": "library"
+}

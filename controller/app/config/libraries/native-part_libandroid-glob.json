@@ -1,0 +1,12 @@
+{
+  "uniqueId": "native-part:libandroid-glob",
+  "name": "libandroid-glob (in tar)",
+  "licenses": [
+    "BSD-3-Clause"
+  ],
+  "description": "Copyright (c) 1989, 1993 The Regents of the University of California. All rights reserved.",
+  "scm": {
+    "url": "https://github.com/termux/termux-packages/tree/master/packages/libandroid-glob"
+  },
+  "tag": "native"
+}

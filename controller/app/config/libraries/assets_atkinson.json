@@ -1,0 +1,13 @@
+{
+  "uniqueId": "assets:atkinson",
+  "name": "Atkinson Hyperlegible",
+  "licenses": [
+    "OFL-1.1"
+  ],
+  "description": "Copyright 2020 Braille Institute of America, Inc.",
+  "website": "https://www.brailleinstitute.org/freefont",
+  "scm": {
+    "url": "https://github.com/googlefonts/atkinson-hyperlegible"
+  },
+  "tag": "assets"
+}

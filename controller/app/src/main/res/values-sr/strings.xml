@@ -1133,7 +1133,6 @@
     <string name="k2go_dash_chip_uptodate">Ажурно</string>
     <string name="k2go_dash_chip_update">Доступна је исправка</string>
     <string name="k2go_dash_uptodate_hint">Имате најновију верзију — поновна изградња није потребна.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Поновна изградња завршена — водимо вас у вашу библиотеку…</string>
     <string name="k2go_dash_rebuild_building">Изградња, тестирање и замена на лицу места…</string>
     <string name="k2go_dash_rebuild_failed">Поновна изградња није успела</string>
@@ -1702,4 +1701,16 @@
     <string name="watchdog_notif_text">Knowledge to Go ради. Ваша библиотека је доступна на овом телефону.</string>
     <string name="k2go_install_refused_title">Библиотека није инсталирана</string>
     <string name="k2go_install_refused_kept">Ништа није обрисано. Ваша тренутна библиотека је и даље инсталирана и ради као и раније.</string>
+    <string name="k2go_licenses_intro">Ова апликација је отвореног кода. Користи рад многих других пројеката отвореног кода. Додирните ставку да видите њену лиценцу.</string>
+    <string name="k2go_licenses_failed">Списак лиценци не може да се прочита.</string>
+    <string name="k2go_licenses_sec_self">Ова апликација</string>
+    <string name="k2go_licenses_sec_app">Библиотеке кода у апликацији</string>
+    <string name="k2go_licenses_sec_native">Програми које апликација покреће</string>
+    <string name="k2go_licenses_sec_library">Софтвер у вашој библиотеци</string>
+    <string name="k2go_licenses_sec_data">Садржај и подаци мапа</string>
+    <string name="k2go_licenses_sec_assets">Фонтови, иконе и сертификати</string>
+    <string name="k2go_licenses_version">Верзија %1$s</string>
+    <string name="k2go_licenses_source">Изворни код</string>
+    <string name="k2go_licenses_website">Веб-сајт</string>
+    <string name="k2go_licenses_text_online">Прочитајте цео текст лиценце на мрежи</string>
 </resources>

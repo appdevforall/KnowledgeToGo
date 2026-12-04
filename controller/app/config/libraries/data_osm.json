@@ -1,0 +1,10 @@
+{
+  "uniqueId": "data:osm",
+  "name": "OpenStreetMap data",
+  "licenses": [
+    "ODbL-1.0"
+  ],
+  "description": "\u00a9 OpenStreetMap contributors. Base map (OpenMapTiles schema).",
+  "website": "https://www.openstreetmap.org/copyright",
+  "tag": "data"
+}

@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:pdfjs",
+  "name": "PDF.js",
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "description": "Copyright Mozilla Foundation.",
+  "website": "https://mozilla.github.io/pdf.js/",
+  "scm": {
+    "url": "https://github.com/mozilla/pdf.js"
+  },
+  "tag": "library"
+}

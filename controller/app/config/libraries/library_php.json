@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:php",
+  "name": "PHP (with Matomo)",
+  "licenses": [
+    "PHP-3.01"
+  ],
+  "description": "Copyright (c) The PHP Group.",
+  "website": "https://www.php.net",
+  "scm": {
+    "url": "https://github.com/php/php-src"
+  },
+  "tag": "library"
+}

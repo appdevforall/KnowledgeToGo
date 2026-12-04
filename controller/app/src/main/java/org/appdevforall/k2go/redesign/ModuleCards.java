@@ -115,21 +115,6 @@ public final class ModuleCards {
         }
     }
 
-    /** ADFA-4958: curated license (verified). */
-    public static String license(String key) {
-        if (key == null) return null;
-        switch (key) {
-            case "kolibri":    return "MIT";
-            case "calibreweb": return "GPL-3.0";
-            case "kiwix":      return "GPL-3.0";
-            case "code":       return "MIT";
-            case "forgejo":    return "GPL-3.0-or-later";
-            case "matomo":     return "GPL-3.0";
-            case "maps":       return "Mixed data licenses";   // ADFA-4958: OSM ODbL + Natural Earth (PD) + satellite CC BY-NC-SA 4.0 + GeoNames CC BY 4.0
-            default: return null;
-        }
-    }
-
     /** ADFA-4958: curated size label for modules whose real footprint is selection-dependent
      *  (maps grows with the layers/levels the user picks), shown instead of a single measured
      *  value. 0 -> fall back to the measured ModuleSizes value. */

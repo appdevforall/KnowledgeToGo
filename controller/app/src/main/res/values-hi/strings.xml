@@ -1197,7 +1197,6 @@
     <string name="k2go_dash_chip_uptodate">अद्यतित</string>
     <string name="k2go_dash_chip_update">अपडेट उपलब्ध</string>
     <string name="k2go_dash_uptodate_hint">आप नवीनतम बिल्ड पर हैं — पुनर्निर्माण की आवश्यकता नहीं है।</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">फिर से बनाना पूरा हुआ — आपकी लाइब्रेरी पर ले जाया जा रहा है…</string>
     <string name="k2go_dash_rebuild_building">यथास्थान बनाया, परखा और बदला जा रहा है…</string>
     <string name="k2go_dash_rebuild_failed">फिर से बनाना विफल</string>
@@ -1765,4 +1764,16 @@
     <string name="watchdog_notif_text">Knowledge to Go चल रहा है। आपकी लाइब्रेरी इस फ़ोन पर उपलब्ध है।</string>
     <string name="k2go_install_refused_title">लाइब्रेरी इंस्टॉल नहीं हुई</string>
     <string name="k2go_install_refused_kept">कुछ भी डिलीट नहीं हुआ। आपकी मौजूदा लाइब्रेरी अब भी इंस्टॉल है और पहले की तरह काम करती है।</string>
+    <string name="k2go_licenses_intro">यह ऐप ओपन सोर्स है। यह कई अन्य ओपन सोर्स प्रोजेक्ट के काम का उपयोग करता है। किसी आइटम का लाइसेंस देखने के लिए उस पर टैप करें।</string>
+    <string name="k2go_licenses_failed">लाइसेंस सूची पढ़ी नहीं जा सकती।</string>
+    <string name="k2go_licenses_sec_self">यह ऐप</string>
+    <string name="k2go_licenses_sec_app">ऐप में कोड लाइब्रेरी</string>
+    <string name="k2go_licenses_sec_native">ऐप द्वारा चलाए जाने वाले प्रोग्राम</string>
+    <string name="k2go_licenses_sec_library">आपकी लाइब्रेरी में सॉफ़्टवेयर</string>
+    <string name="k2go_licenses_sec_data">सामग्री और मानचित्र डेटा</string>
+    <string name="k2go_licenses_sec_assets">फ़ॉन्ट, आइकन और प्रमाणपत्र</string>
+    <string name="k2go_licenses_version">संस्करण %1$s</string>
+    <string name="k2go_licenses_source">सोर्स कोड</string>
+    <string name="k2go_licenses_website">वेबसाइट</string>
+    <string name="k2go_licenses_text_online">लाइसेंस का पूरा पाठ ऑनलाइन पढ़ें</string>
 </resources>

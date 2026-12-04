@@ -1120,7 +1120,6 @@
     <string name="k2go_dash_chip_uptodate">Đã cập nhật</string>
     <string name="k2go_dash_chip_update">Có bản cập nhật</string>
     <string name="k2go_dash_uptodate_hint">Bạn đang dùng bản mới nhất — không cần dựng lại.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Xây dựng lại hoàn tất — đang đưa bạn đến thư viện…</string>
     <string name="k2go_dash_rebuild_building">Đang xây dựng, kiểm thử và thay thế tại chỗ…</string>
     <string name="k2go_dash_rebuild_failed">Xây dựng lại thất bại</string>
@@ -1687,4 +1686,16 @@
     <string name="watchdog_notif_text">Knowledge to Go đang chạy. Thư viện của bạn có sẵn trên điện thoại này.</string>
     <string name="k2go_install_refused_title">Thư viện chưa được cài đặt</string>
     <string name="k2go_install_refused_kept">Không có gì bị xóa. Thư viện hiện tại của bạn vẫn được cài đặt và hoạt động như trước.</string>
+    <string name="k2go_licenses_intro">Ứng dụng này là mã nguồn mở. Ứng dụng dùng thành quả của nhiều dự án mã nguồn mở khác. Nhấn vào một mục để xem giấy phép của mục đó.</string>
+    <string name="k2go_licenses_failed">Không thể đọc danh sách giấy phép.</string>
+    <string name="k2go_licenses_sec_self">Ứng dụng này</string>
+    <string name="k2go_licenses_sec_app">Thư viện mã trong ứng dụng</string>
+    <string name="k2go_licenses_sec_native">Chương trình mà ứng dụng chạy</string>
+    <string name="k2go_licenses_sec_library">Phần mềm trong thư viện của bạn</string>
+    <string name="k2go_licenses_sec_data">Nội dung và dữ liệu bản đồ</string>
+    <string name="k2go_licenses_sec_assets">Phông chữ, biểu tượng và chứng chỉ</string>
+    <string name="k2go_licenses_version">Phiên bản %1$s</string>
+    <string name="k2go_licenses_source">Mã nguồn</string>
+    <string name="k2go_licenses_website">Trang web</string>
+    <string name="k2go_licenses_text_online">Đọc toàn văn giấy phép trực tuyến</string>
 </resources>

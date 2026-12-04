@@ -1130,7 +1130,6 @@
     <string name="k2go_dash_chip_uptodate">Oppdatert</string>
     <string name="k2go_dash_chip_update">Oppdatering tilgjengelig</string>
     <string name="k2go_dash_uptodate_hint">Du har den nyeste versjonen — ombygging er ikke nødvendig.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Ombygging fullført — sender deg til biblioteket ditt…</string>
     <string name="k2go_dash_rebuild_building">Bygger, tester og bytter ut på stedet…</string>
     <string name="k2go_dash_rebuild_failed">Ombygging mislyktes</string>
@@ -1698,4 +1697,16 @@
     <string name="watchdog_notif_text">Knowledge to Go kjører. Biblioteket ditt er tilgjengelig på denne telefonen.</string>
     <string name="k2go_install_refused_title">Biblioteket ble ikke installert</string>
     <string name="k2go_install_refused_kept">Ingenting ble slettet. Det nåværende biblioteket ditt er fortsatt installert og fungerer som før.</string>
+    <string name="k2go_licenses_intro">Denne appen er åpen kildekode. Den bruker arbeidet til mange andre åpen kildekode-prosjekter. Trykk på et element for å se lisensen.</string>
+    <string name="k2go_licenses_failed">Lisenslisten kan ikke leses.</string>
+    <string name="k2go_licenses_sec_self">Denne appen</string>
+    <string name="k2go_licenses_sec_app">Kodebiblioteker i appen</string>
+    <string name="k2go_licenses_sec_native">Programmer som appen kjører</string>
+    <string name="k2go_licenses_sec_library">Programvare i biblioteket ditt</string>
+    <string name="k2go_licenses_sec_data">Innhold og kartdata</string>
+    <string name="k2go_licenses_sec_assets">Skrifttyper, ikoner og sertifikater</string>
+    <string name="k2go_licenses_version">Versjon %1$s</string>
+    <string name="k2go_licenses_source">Kildekode</string>
+    <string name="k2go_licenses_website">Nettsted</string>
+    <string name="k2go_licenses_text_online">Les hele lisensteksten på nettet</string>
 </resources>

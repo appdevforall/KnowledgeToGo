@@ -1,0 +1,13 @@
+{
+  "uniqueId": "module:kiwix",
+  "name": "Kiwix",
+  "licenses": [
+    "GPL-3.0"
+  ],
+  "description": "kiwix-serve shows offline Wikipedia and other ZIM files.",
+  "website": "https://kiwix.org",
+  "scm": {
+    "url": "https://github.com/kiwix/kiwix-tools"
+  },
+  "tag": "library"
+}

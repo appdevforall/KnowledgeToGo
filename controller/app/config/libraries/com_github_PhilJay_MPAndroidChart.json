@@ -1,0 +1,11 @@
+{
+  "uniqueId": "com.github.PhilJay:MPAndroidChart",
+  "name": "MPAndroidChart",
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "description": "Copyright 2020 Philipp Jahoda.",
+  "scm": {
+    "url": "https://github.com/PhilJay/MPAndroidChart"
+  }
+}

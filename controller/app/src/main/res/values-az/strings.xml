@@ -1140,7 +1140,6 @@
     <string name="k2go_dash_chip_uptodate">Ən son versiyadır</string>
     <string name="k2go_dash_chip_update">Yeniləmə mövcuddur</string>
     <string name="k2go_dash_uptodate_hint">Ən son versiyadasınız — yenidən qurmağa ehtiyac yoxdur.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Yenidən qurma tamamlandı — sizi kitabxananıza yönləndiririk…</string>
     <string name="k2go_dash_rebuild_building">Yerində qurulur, sınaqdan keçirilir və dəyişdirilir…</string>
     <string name="k2go_dash_rebuild_failed">Yenidən qurma alınmadı</string>
@@ -1708,4 +1707,16 @@
     <string name="watchdog_notif_text">Knowledge to Go işləyir. Kitabxananız bu telefonda əlçatandır.</string>
     <string name="k2go_install_refused_title">Kitabxana quraşdırılmadı</string>
     <string name="k2go_install_refused_kept">Heç nə silinmədi. Hazırkı kitabxananız hələ də quraşdırılıb və əvvəlki kimi işləyir.</string>
+    <string name="k2go_licenses_intro">Bu tətbiq açıq mənbəlidir. O, bir çox digər açıq mənbəli layihələrin əməyindən istifadə edir. Lisenziyasını görmək üçün elementə toxunun.</string>
+    <string name="k2go_licenses_failed">Lisenziya siyahısını oxumaq mümkün deyil.</string>
+    <string name="k2go_licenses_sec_self">Bu tətbiq</string>
+    <string name="k2go_licenses_sec_app">Tətbiqdəki kod kitabxanaları</string>
+    <string name="k2go_licenses_sec_native">Tətbiqin işə saldığı proqramlar</string>
+    <string name="k2go_licenses_sec_library">Kitabxananızdakı proqram təminatı</string>
+    <string name="k2go_licenses_sec_data">Məzmun və xəritə məlumatları</string>
+    <string name="k2go_licenses_sec_assets">Şriftlər, ikonlar və sertifikatlar</string>
+    <string name="k2go_licenses_version">Versiya %1$s</string>
+    <string name="k2go_licenses_source">Mənbə kodu</string>
+    <string name="k2go_licenses_website">Veb sayt</string>
+    <string name="k2go_licenses_text_online">Lisenziyanın tam mətnini onlayn oxuyun</string>
 </resources>

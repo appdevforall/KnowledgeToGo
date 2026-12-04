@@ -1120,7 +1120,6 @@
     <string name="k2go_dash_chip_uptodate">La zi</string>
     <string name="k2go_dash_chip_update">Actualizare disponibilă</string>
     <string name="k2go_dash_uptodate_hint">Ai cea mai recentă versiune — nu e nevoie de reconstruire.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Reconstruire finalizată — te ducem la biblioteca ta…</string>
     <string name="k2go_dash_rebuild_building">Se compilează, se testează și se înlocuiește pe loc…</string>
     <string name="k2go_dash_rebuild_failed">Reconstruirea a eșuat</string>
@@ -1689,4 +1688,16 @@
     <string name="watchdog_notif_text">Knowledge to Go rulează. Biblioteca ta este disponibilă pe acest telefon.</string>
     <string name="k2go_install_refused_title">Biblioteca nu a fost instalată</string>
     <string name="k2go_install_refused_kept">Nu s-a șters nimic. Biblioteca ta actuală este încă instalată și funcționează ca înainte.</string>
+    <string name="k2go_licenses_intro">Această aplicație este open source. Folosește munca multor alte proiecte open source. Atinge un element pentru a vedea licența.</string>
+    <string name="k2go_licenses_failed">Lista de licențe nu poate fi citită.</string>
+    <string name="k2go_licenses_sec_self">Această aplicație</string>
+    <string name="k2go_licenses_sec_app">Biblioteci de cod din aplicație</string>
+    <string name="k2go_licenses_sec_native">Programe rulate de aplicație</string>
+    <string name="k2go_licenses_sec_library">Software din biblioteca ta</string>
+    <string name="k2go_licenses_sec_data">Conținut și date de hartă</string>
+    <string name="k2go_licenses_sec_assets">Fonturi, pictograme și certificate</string>
+    <string name="k2go_licenses_version">Versiunea %1$s</string>
+    <string name="k2go_licenses_source">Cod sursă</string>
+    <string name="k2go_licenses_website">Site web</string>
+    <string name="k2go_licenses_text_online">Citește online textul complet al licenței</string>
 </resources>
