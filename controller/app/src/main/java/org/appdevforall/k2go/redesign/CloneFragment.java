@@ -1446,8 +1446,8 @@ public class CloneFragment extends Fragment {
                 .setMessage(body)
                 .setPositive(R.string.k2go_home_retry, () -> {
                     SyncProgressRepository.get().postIdle();
+                    renderReceive();   // also starts the cable watch again (the failure stopped it)
                     if (syncVm.getPendingCreds() != null && syncVm.getPendingDestDir() != null) startReceiveTransfer();
-                    else renderReceive();
                 })
                 .setNegative(R.string.k2go_home_recover, () -> {
                     SyncProgressRepository.get().postIdle();

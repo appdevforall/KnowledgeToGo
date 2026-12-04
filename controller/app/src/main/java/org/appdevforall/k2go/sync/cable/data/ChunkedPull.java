@@ -67,6 +67,8 @@ public final class ChunkedPull {
     private static final int SILENT_EXIT = 30;
     /** Refused connects in a row, about 5 s apart, that mean the sender stopped sharing. */
     private static final int REFUSED_TO_STOP = 2;
+    /** Seconds the file list waits for a first path (Wi-Fi or cable). */
+    private static final int FIRST_PATH_WAIT_S = 10;
 
     /** Where each path connects. The cable port changes when the cable links again. */
     public interface Paths {
@@ -226,6 +228,8 @@ public final class ChunkedPull {
 
     /** The dry-run file list, over Wi-Fi first, else over the cable. Null when both fail. */
     private List<TransferChunk.FileEntry> list() throws IOException, InterruptedException {
+        // K2GO-481: a Retry starts at once; the cable relay can need a few seconds to come back.
+        for (int i = 0; i < FIRST_PATH_WAIT_S && !cancelled && targets().isEmpty(); i++) Thread.sleep(1000);
         for (String[] target : targets()) {
             List<TransferChunk.FileEntry> files = new ArrayList<>();
             List<String> args = RsyncConfig.withExcludes(RsyncConfig.listArgs(rsyncBin.getAbsolutePath(),
