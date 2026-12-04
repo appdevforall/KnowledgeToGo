@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS は動作しています — 保存しました</string>
     <string name="user_initiated_conn">ユーザーが開始した接続</string>
     <string name="watchdog_channel_desc">画面がオフのときもサービスを稼働させ続けます。</string>
-    <string name="watchdog_channel_name">K2Go ウォッチドッグサービス</string>
-    <string name="install_channel_name">K2Go インストーラー</string>
+    <string name="watchdog_channel_name">ウォッチドッグサービス</string>
+    <string name="install_channel_name">インストーラー</string>
     <string name="install_channel_desc">Knowledge to Go のインストール中に進捗を表示します。</string>
     <string name="install_notif_title">Knowledge to Go をインストール中</string>
     <string name="install_notif_cancel">キャンセル</string>
@@ -346,10 +346,10 @@
     <string name="sync_app_status_hotspot">1. 相手のデバイスにあなたのホットスポットへの接続を依頼してください。\n2. 通常のカメラでこの QR をスキャンしてください。</string>
     <string name="terminal_locked">ターミナルをロックしました（スクロール有効）</string>
     <string name="terminal_unlocked">ターミナルのロックを解除しました（下にスワイプで非表示）</string>
-    <string name="terminal_channel_name">K2Go ターミナル</string>
+    <string name="terminal_channel_name">ターミナル</string>
     <string name="terminal_channel_desc">ターミナルセッションをバックグラウンドで実行し続けます。</string>
-    <string name="terminal_notif_title">K2Go ターミナルが実行中</string>
-    <string name="terminal_notif_text">ターミナルセッションがバックグラウンドで実行中です。</string>
+    <string name="terminal_notif_title">ターミナルが実行中</string>
+    <string name="terminal_notif_text">Knowledge to Go のターミナルセッションがバックグラウンドで実行中です。</string>
     <string name="terminal_crash_title">ターミナル起動クラッシュ</string>
     <string name="terminal_copied_toast">テキストをコピーしました</string>
     <string name="sessions_title">セッション</string>
@@ -421,7 +421,7 @@
     <string name="feedback_send">送信</string>
     <string name="feedback_empty_message">先にフィードバックを記入してください。</string>
     <string name="feedback_no_email_app">メールアプリが見つかりません。</string>
-    <string name="crash_report_title">K2Go が予期せず終了しました</string>
+    <string name="crash_report_title">Knowledge to Go が予期せず終了しました</string>
     <string name="crash_report_subtitle">修正に役立てるためこのレポートを送信しますか？ 含まれる内容は下で確認できます。</string>
     <string name="crash_report_send">レポートを送信</string>
     <string name="crash_report_dismiss">閉じる</string>
@@ -487,7 +487,7 @@
     <string name="k2go_back">戻る</string>
     <string name="k2go_choose_edition">エディションを選択</string>
     <string name="k2go_copy_from_phone">別のスマホからコピー</string>
-    <string name="k2go_clone_subtitle">K2Go アプリとそのライブラリを別のスマホにコピーします</string>
+    <string name="k2go_clone_subtitle">Knowledge to Go アプリとそのライブラリを別のスマホにコピーします</string>
     <string name="k2go_get_started">始める</string>
     <string name="k2go_hotspot">ホットスポット</string>
     <string name="k2go_internet_download">インターネットからダウンロード</string>
@@ -516,8 +516,8 @@
     <string name="k2go_storage">ストレージ</string>
     <string name="k2go_step1_note">アプリはコンテンツを開くプログラムです。必要なものを選択してください。アプリ用のコンテンツはステップ 2 で追加できます。</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">K2Go がダウンロードの進行状況を通知できるようにします</string>
-    <string name="k2go_perm_keep_running_sub">K2Go がバックグラウンドで動作し続けられるようにします</string>
+    <string name="k2go_perm_notifications_sub">Knowledge to Go がダウンロードの進行状況を通知できるようにします</string>
+    <string name="k2go_perm_keep_running_sub">Knowledge to Go がバックグラウンドで動作し続けられるようにします</string>
     <string name="k2go_perm_storage_sub">この端末でコンテンツを保存・共有する</string>
     <string name="k2go_internet_download_sub">システム + コンテンツ · 3 GB+</string>
     <string name="k2go_receive">受信</string>
@@ -525,15 +525,15 @@
     <string name="k2go_back_link">‹ 戻る</string>
     <string name="k2go_wiz_choose_language">言語を選択</string>
     <string name="k2go_wiz_language_sub">アプリとコンテンツの言語を設定します。</string>
-    <string name="k2go_wiz_permissions_title">K2Go に権限を付与</string>
+    <string name="k2go_wiz_permissions_title">Knowledge to Go に権限を付与</string>
     <string name="k2go_wiz_permissions_sub">以下の権限が必要です。ライブラリを共有するときに、アプリが追加の権限を求める場合があります。</string>
     <string name="k2go_continue">続行</string>
     <string name="k2go_wiz_setup_sub">ライブラリの入手方法を選択</string>
     <string name="k2go_settings_language">言語</string>
     <string name="k2go_settings_about">情報</string>
     <string name="k2go_settings_advanced">詳細設定</string>
-    <string name="k2go_settings_turn_off">K2Go をオフにする</string>
-    <string name="k2go_settings_running_note">K2Go はオフにするまでバックグラウンドで実行され続けます。</string>
+    <string name="k2go_settings_turn_off">Knowledge to Go をオフにする</string>
+    <string name="k2go_settings_running_note">Knowledge to Go はオフにするまでバックグラウンドで実行され続けます。</string>
     <string name="k2go_settings_theme">テーマ</string>
     <string name="k2go_settings_help">ヘルプ</string>
     <string name="k2go_settings_send_feedback">フィードバックを送信</string>
@@ -541,7 +541,7 @@
     <string name="k2go_theme_light">ライト</string>
     <string name="k2go_theme_system">システムに従う</string>
     <string name="k2go_theme_dark">ダーク</string>
-    <string name="k2go_settings_turnoff_title">K2Go をオフにしますか？</string>
+    <string name="k2go_settings_turnoff_title">Knowledge to Go をオフにしますか？</string>
     <string name="k2go_settings_turnoff_msg">これはライブラリを停止し、アプリを閉じます。終了してもアプリをバックグラウンドで動かし続けるには、ホームまたは戻るボタンを押してください。</string>
     <string name="k2go_settings_turnoff_confirm">オフにする</string>
     <string name="k2go_settings_app_version">アプリのバージョン</string>
@@ -622,7 +622,7 @@
     <string name="deepop_notif_cancel">キャンセル</string>
     <string name="k2go_clone_channel_name">クローン</string>
     <string name="k2go_clone_channel_desc">デバイス間の転送を実行し続けます</string>
-    <string name="k2go_clone_notif_text">K2Go をもう一方の端末に転送しています。</string>
+    <string name="k2go_clone_notif_text">Knowledge to Go をもう一方の端末に転送しています。</string>
     <string name="k2go_bj_finish">完了</string>
     <string name="k2go_bj_wait_title">時間がかかる場合があります</string>
     <string name="k2go_bj_wait_body">K2Go を開いたままにしてください。バックグラウンドで動かし続けるには、戻るまたはホームボタンを押してください。転送が完了したら、通知をタップして K2Go に戻れます。</string>
@@ -673,7 +673,7 @@
     <string name="k2go_clone_everything_note">すべてのアプリとコンテンツを含め、すべてを新しい端末にコピーします。</string>
     <string name="k2go_clone_exact_size">コピーの正確なサイズは接続後に表示されます。</string>
     <string name="k2go_clone_from_other_hdr">相手のスマホから</string>
-    <string name="k2go_clone_get_version_note">このバージョンの K2Go はこのスマホにインストールできません。似たハードウェアのスマホから K2Go をインストールするか、別のソースから K2Go アプリをダウンロードしてください。</string>
+    <string name="k2go_clone_get_version_note">このバージョンの Knowledge to Go はこのスマホにインストールできません。似たハードウェアのスマホからアプリをインストールするか、別のソースからダウンロードしてください。</string>
     <string name="k2go_clone_installed_copy">インストール済みですか？次にライブラリをコピーします。</string>
     <string name="k2go_clone_incompat_why_long">K2Go アプリには、スマホのハードウェア向けに作られたプログラムが含まれます。2台のスマホのハードウェアが似ていない場合、もう一方の端末に K2Go を追加できません。</string>
     <string name="k2go_clone_nothing_to_replace">置き換えるものがありません</string>
@@ -773,7 +773,7 @@
     <string name="k2go_reading">読み込み中</string>
     <string name="k2go_clone_chooser_send_code">転送コードを送信</string>
     <string name="k2go_clone_scan_prompt_receive">相手のスマホの転送コードをスキャン</string>
-    <string name="k2go_clone_chooser_share_app">K2Go アプリを共有</string>
+    <string name="k2go_clone_chooser_share_app">Knowledge to Go アプリを共有</string>
     <string name="k2go_clone_calculating">コピーする内容を計算中…</string>
     <string name="k2go_clone_rcv_join_caption">スマホの設定で、相手のスマホの Wi-Fi（またはホットスポット）に接続してください。</string>
     <string name="k2go_clone_rcv_scan_caption">次に、相手のスマホの転送コードをスキャンしてください。</string>
@@ -805,7 +805,7 @@
     <string name="k2go_lang_search_hint">言語を検索</string>
     <string name="k2go_lang_all">すべての言語</string>
     <string name="k2go_lang_helper_system">スマホは %1$s に設定されています。別の言語を使うには、メニューをタップして言語を選んでください。</string>
-    <string name="k2go_lang_helper_specific">K2Go アプリとコンテンツは %1$s で表示されます。</string>
+    <string name="k2go_lang_helper_specific">Knowledge to Go アプリとコンテンツは %1$s で表示されます。</string>
     <string name="k2go_lang_settings_sub">アプリとコンテンツの言語を個別に設定します。</string>
     <string name="k2go_lang_app_label">アプリの言語</string>
     <string name="k2go_lang_content_label">コンテンツの言語</string>
@@ -1117,18 +1117,17 @@
     <string name="k2go_dash_chip_uptodate">最新です</string>
     <string name="k2go_dash_chip_update">更新があります</string>
     <string name="k2go_dash_uptodate_hint">最新のビルドです — 再構築は不要です。</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">再構築が完了しました — ライブラリに移動します…</string>
     <string name="k2go_dash_rebuild_building">その場でビルド・テスト・入れ替え中…</string>
     <string name="k2go_dash_rebuild_failed">再構築に失敗しました</string>
     <string name="k2go_dash_services_failed">再構築しましたが、サービスが時間内に起動しませんでした</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">システムをファイルに保存したり、バックアップから復元したり、K2Go を最初から再インストールしたりできます</string>
-    <string name="k2go_br_desc">システムをファイルに保存したり、バックアップから復元したり、K2Go を最初から再インストールしたりできます。これらの作業中、K2Go は他の人とのコンテンツ共有を停止します。</string>
+    <string name="k2go_br_desc">システムをファイルに保存したり、バックアップから復元したり、Knowledge to Go を最初から再インストールしたりできます。これらの作業中、アプリは他の人とのコンテンツ共有を停止します。</string>
     <string name="k2go_damaged_body">セットアップが完了前に停止し、システムを起動できません。復旧するには、バックアップを復元するか、システムを最初から再インストールできます。</string>
     <string name="k2go_damaged_recover">復旧…</string>
     <string name="k2go_reinstall_title">システムを再インストール</string>
-    <string name="k2go_reinstall_sub">この端末の K2Go とコンテンツを消去して、新しいシステムを最初からインストール</string>
+    <string name="k2go_reinstall_sub">この端末の Knowledge to Go とコンテンツを消去して、新しいシステムを最初からインストール</string>
     <string name="k2go_reinstall_confirm_title">最初から再インストールしますか？</string>
     <string name="k2go_reinstall_confirm_msg">これは現在のシステムを、すべてのアプリ、コンテンツ、設定を含めて消去し、その後クリーンなコピーをインストールします。この操作は元に戻せません。何か残したい場合は、まずバックアップしてください。その後、方法を選択します。ダウンロードするか、別のスマホからコピーします。</string>
     <string name="k2go_reinstall_confirm_yes">消去して再インストール</string>
@@ -1197,7 +1196,7 @@
     <string name="k2go_connect_step_open">開く</string>
     <string name="k2go_clone_join_hotspot_title">自分のホットスポットに接続</string>
     <string name="k2go_clone_join_wifi_title">同じ Wi-Fi に接続</string>
-    <string name="k2go_clone_getapp_caption">カメラをここに向けて K2Go をダウンロードします。</string>
+    <string name="k2go_clone_getapp_caption">カメラをここに向けて Knowledge to Go をダウンロードします。</string>
     <string name="k2go_clone_exit_slow">サービスの起動に通常より時間がかかっています</string>
     <string name="k2go_clone_exit_rescan">確認のためもう一方の端末から再スキャン</string>
     <string name="k2go_clone_exit_keep_waiting">待機を続ける</string>
@@ -1277,8 +1276,8 @@
 
     <string name="disk_guard_notif_title">ストレージの空きが非常に少ない</string>
     <string name="disk_guard_notif_body">デバイスの空き容量がなくなるのを防ぐため、サーバーを停止しました。タップしてレポートを送信します。</string>
-    <string name="disk_guard_firehose_title">K2Go が異常な動作を抑制しました</string>
-    <string name="disk_guard_firehose_body">K2Go はストレージを過剰に使用していたプロセスを処理し、システムを稼働させ続けました。タップしてレポートを送信します。</string>
+    <string name="disk_guard_firehose_title">異常な動作を抑制しました</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go はストレージを過剰に使用していたプロセスを処理し、システムを稼働させ続けました。タップしてレポートを送信します。</string>
     <string name="k2go_maps_dl_title">地図データをダウンロード中</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">モバイルデータを使用しているようです</string>
@@ -1535,7 +1534,7 @@
     <string name="k2go_privacy_restarting">%1$s を再起動しています。約 30 秒で戻ります。</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">このスマートフォン</string>
-    <string name="k2go_about_sec_app">K2Go アプリ</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">ライブラリ</string>
     <string name="k2go_about_processor">プロセッサ</string>
     <string name="k2go_about_runs_32">32 ビットアプリを実行可能</string>
@@ -1684,6 +1683,18 @@
     <string name="watchdog_notif_text">Knowledge to Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
     <string name="k2go_install_refused_title">ライブラリはインストールされませんでした</string>
     <string name="k2go_install_refused_kept">何も削除されていません。現在のライブラリはインストールされたままで、これまでどおり動作します。</string>
+    <string name="k2go_licenses_intro">このアプリはオープンソースです。ほかの多くのオープンソースプロジェクトの成果を利用しています。項目をタップするとライセンスを表示します。</string>
+    <string name="k2go_licenses_failed">ライセンスの一覧を読み込めません。</string>
+    <string name="k2go_licenses_sec_self">このアプリ</string>
+    <string name="k2go_licenses_sec_app">アプリ内のコードライブラリ</string>
+    <string name="k2go_licenses_sec_native">アプリが実行するプログラム</string>
+    <string name="k2go_licenses_sec_library">ライブラリ内のソフトウェア</string>
+    <string name="k2go_licenses_sec_data">コンテンツと地図データ</string>
+    <string name="k2go_licenses_sec_assets">フォント、アイコン、証明書</string>
+    <string name="k2go_licenses_version">バージョン %1$s</string>
+    <string name="k2go_licenses_source">ソースコード</string>
+    <string name="k2go_licenses_website">ウェブサイト</string>
+    <string name="k2go_licenses_text_online">ライセンス全文をオンラインで読む</string>
     <string name="k2go_clone_fail_refused">送信側のスマートフォンがコードを受け付けませんでした。以前の共有のコードである可能性があります。再試行 をタップし、送信側のスマートフォンに今表示されているコードをスキャンしてください。</string>
     <string name="k2go_clone_fail_storage">このスマートフォンはファイルを保存できませんでした。空き容量がない可能性があります。このスマートフォンの空き容量を増やしてから、再試行 をタップしてください。</string>
     <string name="k2go_clone_fail_timeout">送信側のスマートフォンが応答しなくなりました。2 台を近づけて画面をオンにしたまま、送信側のスマートフォンが共有を続けていることを確認してください。その後、再試行 をタップしてください。</string>

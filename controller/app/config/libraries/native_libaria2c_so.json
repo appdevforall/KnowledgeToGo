@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:libaria2c.so",
+  "name": "aria2",
+  "licenses": [
+    "GPL-2.0-or-later"
+  ],
+  "description": "Copyright (C) 2006 Tatsuhiro Tsujikawa. GPL-2.0-or-later with an exception to link with OpenSSL. Includes OpenSSL (Apache-2.0), zlib (Zlib) and Expat (MIT). Built from termux-packages by tools/proot-builder.",
+  "website": "https://aria2.github.io",
+  "scm": {
+    "url": "https://github.com/aria2/aria2"
+  },
+  "tag": "native"
+}

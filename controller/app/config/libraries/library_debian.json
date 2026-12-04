@@ -1,0 +1,11 @@
+{
+  "uniqueId": "library:debian",
+  "name": "Debian 13 (trixie)",
+  "licenses": [],
+  "description": "The base system of the library. Each Debian package has its own license. The texts are in /usr/share/doc/<package>/copyright inside the library.",
+  "website": "https://www.debian.org",
+  "scm": {
+    "url": "https://sources.debian.org"
+  },
+  "tag": "library"
+}

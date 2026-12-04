@@ -1,0 +1,12 @@
+{
+  "uniqueId": "com.github.MuntashirAkon.spake2-java:spake2-android",
+  "name": "spake2-android",
+  "licenses": [
+    "ISC",
+    "MIT"
+  ],
+  "description": "Copyright 2021 Muntashir Al-Islam. Includes SPAKE2 code from BoringSSL (Copyright (c) 2020, Google Inc., ISC) and fiat-crypto (MIT). Ships libspake2.so.",
+  "scm": {
+    "url": "https://github.com/MuntashirAkon/spake2-java"
+  }
+}

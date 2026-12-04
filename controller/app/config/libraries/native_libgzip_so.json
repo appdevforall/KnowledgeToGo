@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:libgzip.so",
+  "name": "GNU gzip",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) Free Software Foundation, Inc. Built from termux-packages by tools/proot-builder.",
+  "website": "https://www.gnu.org/software/gzip/",
+  "scm": {
+    "url": "https://git.savannah.gnu.org/cgit/gzip.git"
+  },
+  "tag": "native"
+}

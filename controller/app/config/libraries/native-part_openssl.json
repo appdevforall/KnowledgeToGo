@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:openssl",
+  "name": "OpenSSL (in aria2)",
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "description": "Copyright (c) 1998-2024 The OpenSSL Project Authors.",
+  "website": "https://www.openssl.org",
+  "scm": {
+    "url": "https://github.com/openssl/openssl"
+  },
+  "tag": "native"
+}

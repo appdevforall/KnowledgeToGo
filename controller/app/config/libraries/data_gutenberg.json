@@ -1,0 +1,8 @@
+{
+  "uniqueId": "data:gutenberg",
+  "name": "Project Gutenberg books",
+  "licenses": [],
+  "description": "Most books are in the public domain in the USA. Read the license in each book.",
+  "website": "https://www.gutenberg.org/policy/license.html",
+  "tag": "data"
+}

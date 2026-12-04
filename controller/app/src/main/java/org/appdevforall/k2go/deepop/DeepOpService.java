@@ -338,9 +338,18 @@ public final class DeepOpService extends Service {
                 passes = RESTORE_PASSES;
                 extractPass = EXTRACT_PASS;
             }
+            final long tarBytes = companion == null ? 0L : companion.tarBytes;
+            // K2GO-603: the space the wipe of the old tree frees. Measured only when the check fails
+            // without it: the walk of a large library takes time.
+            long wiped = 0L;
             if (failure == null) {
-                failure = rejectForSpace(compressed);
+                failure = rejectForSpace(compressed, tarBytes, 0L);
+                if (failure != null && compressed > 0L) {
+                    wiped = wipedRootfsBytes();
+                    failure = rejectForSpace(compressed, tarBytes, wiped);
+                }
             }
+            final long reclaimable = wiped;
             if (failure == null) {
                 failure = stageArchive(src, temp, compressed, companion);
             }
@@ -365,7 +374,7 @@ public final class DeepOpService extends Service {
                 }
                 currentCancelKind = DeepOpState.CancelKind.CANCELLABLE;   // K2GO-384: stopping -- cancellable
                 setStep(getString(R.string.k2go_br_status_stopping), -1);
-                EnvironmentControl.stop(this, this::log, () -> runRestore(temp.getAbsolutePath()));
+                EnvironmentControl.stop(this, this::log, () -> runRestore(temp.getAbsolutePath(), reclaimable));
             });
         });
     }
@@ -415,16 +424,33 @@ public final class DeepOpService extends Service {
      * <p>{@link #runRestore} keeps the authoritative check on the real staged file — this one cannot run
      * when the provider will not report a length, and free space can change in between.
      *
+     * <p>K2GO-603: the copy is written before the old tree is wiped, so the copy alone must fit
+     * without the credit; the copy plus the tree must fit with it.
+     *
+     * @param tarBytes    the tar size from the companion, or 0 (then the estimate applies).
+     * @param wipedBytes  what the wipe of the old tree frees, or 0 when not measured.
      * @return the reason to show, or {@code null} when there is room (or nothing to judge with).
      */
-    private String rejectForSpace(long compressedBytes) {
+    private String rejectForSpace(long compressedBytes, long tarBytes, long wipedBytes) {
         if (compressedBytes <= 0L) {
             return null;
         }
         org.appdevforall.k2go.storage.FreeSpacePreflight.Result pf =
-                org.appdevforall.k2go.storage.FreeSpacePreflight.check(this,
-                        org.appdevforall.k2go.storage.SpaceEstimate.peakForRestore(compressedBytes));
+                org.appdevforall.k2go.storage.FreeSpacePreflight.check(this, compressedBytes);
+        if (pf.ok) {
+            pf = org.appdevforall.k2go.storage.FreeSpacePreflight.check(this,
+                    org.appdevforall.k2go.storage.SpaceEstimate.peakForRestore(compressedBytes, tarBytes),
+                    wipedBytes);
+        }
+        Log.i(TAG, "restore space check: gz=" + compressedBytes + " tar=" + tarBytes + " wiped=" + wipedBytes
+                + " need=" + pf.neededBytes + " ok=" + pf.ok + " short=" + pf.shortfallBytes);
         return pf.ok ? null : noStorageMessage(pf);
+    }
+
+    /** K2GO-603: the bytes of the tree that the restore wipes (K2GO-562). Off the main thread only. */
+    private long wipedRootfsBytes() {
+        final File root = org.appdevforall.k2go.SystemStateEvaluator.rootfsDir(this);
+        return root.isDirectory() ? org.appdevforall.k2go.redesign.LibrarySize.totalBytes(root) : 0L;
     }
 
     /** One shape for "it does not fit", used before the copy and again before the extraction. */
@@ -536,7 +562,8 @@ public final class DeepOpService extends Service {
         return null;
     }
 
-    private void runRestore(final String path) {
+    /** @param wipedBytes what the wipe of the old tree frees, as measured before the copy, or 0. */
+    private void runRestore(final String path, final long wipedBytes) {
         if (done) return;
         // ADFA-5105: the restore overwrites the rootfs with the backup's contents. Refuse before
         // anything is touched when the uncompressed backup plainly won't fit (fail-safe on UNKNOWN
@@ -545,9 +572,14 @@ public final class DeepOpService extends Service {
         // where the copy still counted toward what has to fit; here the copy is already spent, so the
         // free space it reads is that much lower and the expansion alone is what is left to cover —
         // the same inequality, asked again in case the length was unknown or the disk moved under us.
-        long needed = org.appdevforall.k2go.storage.SpaceEstimate.fromCompressed(new File(path).length());
+        // K2GO-603: only a companion that matched the copy gives the tar size here.
+        final org.appdevforall.k2go.deploy.domain.ExpectedArchive verified = verifiedCompanion;
+        long needed = org.appdevforall.k2go.storage.SpaceEstimate.expandedSize(new File(path).length(),
+                verified == null ? 0L : verified.tarBytes);
         org.appdevforall.k2go.storage.FreeSpacePreflight.Result pf =
-                org.appdevforall.k2go.storage.FreeSpacePreflight.check(this, needed);
+                org.appdevforall.k2go.storage.FreeSpacePreflight.check(this, needed, wipedBytes);
+        Log.i(TAG, "restore space check after the copy: need=" + needed + " wiped=" + wipedBytes
+                + " ok=" + pf.ok + " short=" + pf.shortfallBytes);
         if (!pf.ok) {
             endRestore(path, false, noStorageMessage(pf));
             return;
@@ -611,8 +643,21 @@ public final class DeepOpService extends Service {
                         final int at = org.appdevforall.k2go.deploy.domain.ExtractProgress
                                 .unifiedPercent(0, extractPass, passes);
                         main.post(() -> setStep(wiping, at));
-                        org.appdevforall.k2go.install.data.RootfsWipe.wipe(
-                                org.appdevforall.k2go.SystemStateEvaluator.rootfsDir(DeepOpService.this), "restore");
+                        if (org.appdevforall.k2go.install.data.RootfsWipe.wipe(
+                                org.appdevforall.k2go.SystemStateEvaluator.rootfsDir(DeepOpService.this), "restore")) {
+                            return;
+                        }
+                        // K2GO-603: the space checks can count the old tree as free space. The wipe failed, so
+                        // that credit may not be real: ask again with the real free space now, and with no
+                        // credit. Stop before the first write when the tree does not fit, so the extraction
+                        // does not fill the disk. The throw goes to onError, which marks the system damaged.
+                        long needed = org.appdevforall.k2go.storage.SpaceEstimate.expandedSize(
+                                new File(path).length(), fast == null ? 0L : fast.tarBytes);
+                        org.appdevforall.k2go.storage.FreeSpacePreflight.Result pf =
+                                org.appdevforall.k2go.storage.FreeSpacePreflight.check(DeepOpService.this, needed);
+                        Log.w(TAG, "restore wipe failed; space check: need=" + needed
+                                + " ok=" + pf.ok + " short=" + pf.shortfallBytes);
+                        if (!pf.ok) throw new IllegalStateException(noStorageMessage(pf));
                     }
                     // K2GO-384: cancelled before any write (Option B) -- the rootfs is untouched and no marker
                     // was planted. Delete the staged temp and end (the screen returns to the bifurcation, so

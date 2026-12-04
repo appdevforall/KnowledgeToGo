@@ -610,8 +610,8 @@ public class CloneFragment extends Fragment {
             linkRows.setVisible(true);   // its Wi-Fi check follows the transfer state in renderReceive
         } else {
             linkRows.setVisible(systemPresent);
-            linkRows.showSender(hsMode.isHotspot(), LocalHotspotManager.get().state().getValue(),
-                    daemonStarted || daemonStarting);
+            // "Not sharing" only after Stop sharing; before the first share the daemon is off too.
+            linkRows.showSender(hsMode.isHotspot(), LocalHotspotManager.get().state().getValue(), !userStopped);
         }
 
         if (side == Side.RECEIVE) {

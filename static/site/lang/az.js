@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "Sistem",
     "theme_light": "İşıqlı",
     "theme_dark": "Qaranlıq",
-    "backend_error": "K2Go server cavab vermir. K2Go-nun host cihazda işlədiyinə və cihazınızın eyni Wi-Fi-də olduğuna və ya onun hotspotuna qoşulduğuna əmin olun."
+    "backend_error": "Knowledge to Go server cavab vermir. Knowledge to Go-nun host cihazda işlədiyinə və cihazınızın eyni Wi-Fi-də olduğuna və ya onun hotspotuna qoşulduğuna əmin olun."
 };

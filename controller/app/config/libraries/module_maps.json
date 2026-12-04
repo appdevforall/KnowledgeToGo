@@ -1,0 +1,13 @@
+{
+  "uniqueId": "module:maps",
+  "name": "maps.black",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright (c) 2025 maps.black, Svante Richter. The map viewer of the maps module.",
+  "website": "https://maps.black",
+  "scm": {
+    "url": "https://github.com/iiab/maps.black"
+  },
+  "tag": "library"
+}

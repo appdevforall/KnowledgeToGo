@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:librsync.so",
+  "name": "rsync",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) 1996-2024 Andrew Tridgell, Wayne Davison and others. Includes popt (MIT) and GNU libiconv (LGPL-2.1-or-later). Built from termux-packages by tools/proot-builder.",
+  "website": "https://rsync.samba.org",
+  "scm": {
+    "url": "https://github.com/RsyncProject/rsync"
+  },
+  "tag": "native"
+}

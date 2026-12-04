@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS işləyir — yadda saxlanıldı</string>
     <string name="user_initiated_conn">İstifadəçi tərəfindən başladılan bağlantı</string>
     <string name="watchdog_channel_desc">Ekran söndürüldükdə xidmətlərin aktiv qalmasını təmin edir.</string>
-    <string name="watchdog_channel_name">K2Go Watchdog xidməti</string>
-    <string name="install_channel_name">K2Go quraşdırıcı</string>
+    <string name="watchdog_channel_name">Watchdog xidməti</string>
+    <string name="install_channel_name">Quraşdırıcı</string>
     <string name="install_channel_desc">Knowledge to Go quraşdırılarkən gedişatı göstərir.</string>
     <string name="install_notif_title">Knowledge to Go quraşdırılır</string>
     <string name="install_notif_cancel">Ləğv et</string>
@@ -346,10 +346,10 @@
     <string name="sync_app_status_hotspot">"1. Digər cihazdan Hotspot-unuza qoşulmasını istəyin.\n2. Bu QR-ı hər hansı adi kamera ilə skan edin."</string>
     <string name="terminal_locked">Terminal kilidləndi (sürüşdürmə aktivdir)</string>
     <string name="terminal_unlocked">Terminal kiliddən çıxarıldı (gizlətmək üçün aşağı sürüşdürün)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Terminal sessiyalarını arxa planda işlək saxlayır.</string>
-    <string name="terminal_notif_title">K2Go terminalı aktivdir</string>
-    <string name="terminal_notif_text">Arxa planda bir terminal sessiyası işləyir.</string>
+    <string name="terminal_notif_title">Terminal aktivdir</string>
+    <string name="terminal_notif_text">Arxa planda Knowledge to Go terminal sessiyası işləyir.</string>
     <string name="terminal_crash_title">Terminal başlatma çökməsi</string>
     <string name="terminal_copied_toast">Mətn kopyalandı</string>
     <string name="sessions_title">SESSİYALAR</string>
@@ -422,7 +422,7 @@
     <string name="feedback_send">Göndər</string>
     <string name="feedback_empty_message">Zəhmət olmasa əvvəlcə rəyinizi yazın.</string>
     <string name="feedback_no_email_app">E-poçt tətbiqi tapılmadı.</string>
-    <string name="crash_report_title">K2Go gözlənilmədən bağlandı</string>
+    <string name="crash_report_title">Knowledge to Go gözlənilmədən bağlandı</string>
     <string name="crash_report_subtitle">Onu düzəltməyimizə kömək etmək üçün bu hesabatı göndərmək istəyirsiniz? Aşağıda nələrin daxil olduğunu nəzərdən keçirə bilərsiniz.</string>
     <string name="crash_report_send">Hesabat göndər</string>
     <string name="crash_report_dismiss">Ləğv et</string>
@@ -506,7 +506,7 @@
     <string name="k2go_back">Geri</string>
     <string name="k2go_choose_edition">NƏŞR SEÇİN</string>
     <string name="k2go_copy_from_phone">Telefondan köçür</string>
-    <string name="k2go_clone_subtitle">K2Go tətbiqini və kitabxanasını başqa telefona köçür</string>
+    <string name="k2go_clone_subtitle">Knowledge to Go tətbiqini və kitabxanasını başqa telefona köçür</string>
     <string name="k2go_get_started">Başla</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">İnternetdən yüklə</string>
@@ -535,8 +535,8 @@
     <string name="k2go_storage">Yaddaş</string>
     <string name="k2go_step1_note">Tətbiqlər məzmunu açan proqramlardır. İstədiklərinizi seçin. Tətbiqlərin məzmununu 2-ci Addımda əlavə edə bilərsiniz.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">K2Go-nun endirmə gedişatı barədə bildiriş göndərməsinə imkan verir</string>
-    <string name="k2go_perm_keep_running_sub">K2Go-nun arxa fonda işləməyə davam etməsinə imkan verir</string>
+    <string name="k2go_perm_notifications_sub">Knowledge to Go-nun endirmə gedişatı barədə bildiriş göndərməsinə imkan verir</string>
+    <string name="k2go_perm_keep_running_sub">Knowledge to Go-nun arxa fonda işləməyə davam etməsinə imkan verir</string>
     <string name="k2go_perm_storage_sub">Bu cihazda məzmunu saxla və paylaş</string>
     <string name="k2go_internet_download_sub">sistem + məzmun · 3 GB+</string>
     <string name="k2go_receive">Al</string>
@@ -544,15 +544,15 @@
     <string name="k2go_back_link">‹ Geri</string>
     <string name="k2go_wiz_choose_language">Dil seçin</string>
     <string name="k2go_wiz_language_sub">Tətbiq və məzmun dilini təyin edir.</string>
-    <string name="k2go_wiz_permissions_title">K2Go-ya icazə ver</string>
+    <string name="k2go_wiz_permissions_title">Knowledge to Go-ya icazə ver</string>
     <string name="k2go_wiz_permissions_sub">Aşağıdakı icazələr tələb olunur. Kitabxananızı paylaşdıqda tətbiq əlavə icazələr istəyə bilər.</string>
     <string name="k2go_continue">Davam et</string>
     <string name="k2go_wiz_setup_sub">Kitabxananı necə əldə edəcəyini seç</string>
     <string name="k2go_settings_language">Dil</string>
     <string name="k2go_settings_about">Haqqında</string>
     <string name="k2go_settings_advanced">Qabaqcıl</string>
-    <string name="k2go_settings_turn_off">K2Go-nu söndür</string>
-    <string name="k2go_settings_running_note">K2Go söndürənə qədər arxa planda işləməyə davam edir.</string>
+    <string name="k2go_settings_turn_off">Knowledge to Go-nu söndür</string>
+    <string name="k2go_settings_running_note">Knowledge to Go söndürənə qədər arxa planda işləməyə davam edir.</string>
     <string name="k2go_settings_theme">Tema</string>
     <string name="k2go_settings_help">Kömək</string>
     <string name="k2go_settings_send_feedback">Rəy göndər</string>
@@ -560,7 +560,7 @@
     <string name="k2go_theme_light">İşıqlı</string>
     <string name="k2go_theme_system">Sistemə uyğun</string>
     <string name="k2go_theme_dark">Qaranlıq</string>
-    <string name="k2go_settings_turnoff_title">K2Go söndürülsün?</string>
+    <string name="k2go_settings_turnoff_title">Knowledge to Go söndürülsün?</string>
     <string name="k2go_settings_turnoff_msg">Bu, kitabxananı dayandırır və tətbiqi bağlayır. Çıxmaq, amma tətbiqi arxa fonda işlək saxlamaq üçün əsas ekran və ya geri düyməsinə bas.</string>
     <string name="k2go_settings_turnoff_confirm">Söndür</string>
     <string name="k2go_settings_app_version">Tətbiq versiyası</string>
@@ -641,7 +641,7 @@
     <string name="deepop_notif_cancel">Ləğv et</string>
     <string name="k2go_clone_channel_name">Klon</string>
     <string name="k2go_clone_channel_desc">Cihazdan-cihaza köçürməni işlədir</string>
-    <string name="k2go_clone_notif_text">K2Go digər cihaza köçürülür.</string>
+    <string name="k2go_clone_notif_text">Knowledge to Go digər cihaza köçürülür.</string>
     <string name="k2go_bj_finish">Bitir</string>
     <string name="k2go_bj_wait_title">Bu bir qədər vaxt apara bilər</string>
     <string name="k2go_bj_wait_body">K2Go-nu açıq saxla. Arxa fonda işləməyə davam etməsi üçün geri və ya əsas ekran düyməsinə bas. Köçürmə bitdikdə, K2Go-ya qayıtmaq üçün bildirişə toxuna bilərsən.</string>
@@ -692,7 +692,7 @@
     <string name="k2go_clone_everything_note">Bütün tətbiqlər və məzmun daxil olmaqla hər şeyi yeni cihaza köçürür.</string>
     <string name="k2go_clone_exact_size">Kopyanın dəqiq ölçüsü qoşulduqdan sonra göstəriləcək.</string>
     <string name="k2go_clone_from_other_hdr">DİGƏR TELEFONDAN</string>
-    <string name="k2go_clone_get_version_note">K2Go-nun bu versiyası bu telefona quraşdırıla bilməz. K2Go-nu oxşar avadanlığı olan telefondan quraşdırın və ya K2Go tətbiqini başqa mənbədən yükləyin.</string>
+    <string name="k2go_clone_get_version_note">Knowledge to Go-nun bu versiyası bu telefona quraşdırıla bilməz. Tətbiqi oxşar avadanlığı olan telefondan quraşdırın və ya onu başqa mənbədən yükləyin.</string>
     <string name="k2go_clone_installed_copy">Quraşdırıldı? İndi kitabxananı köçürün.</string>
     <string name="k2go_clone_incompat_why_long">K2Go tətbiqi telefonun avadanlığına uyğun yaradılmış proqramları ehtiva edir. İki telefonun avadanlığı oxşar deyilsə, K2Go-nu digər cihaza əlavə edə bilməzsiniz.</string>
     <string name="k2go_clone_nothing_to_replace">Əvəz ediləcək heç nə yoxdur</string>
@@ -792,7 +792,7 @@
     <string name="k2go_reading">oxunur</string>
     <string name="k2go_clone_chooser_send_code">Köçürmə kodunu göndər</string>
     <string name="k2go_clone_scan_prompt_receive">Digər telefonun köçürmə kodunu skan et</string>
-    <string name="k2go_clone_chooser_share_app">K2Go tətbiqini paylaş</string>
+    <string name="k2go_clone_chooser_share_app">Knowledge to Go tətbiqini paylaş</string>
     <string name="k2go_clone_calculating">Nə köçürüləcəyi hesablanır…</string>
     <string name="k2go_clone_rcv_join_caption">Telefonunuzun ayarlarında digər telefonun Wi-Fi-ına (və ya hotspot-una) qoşulun.</string>
     <string name="k2go_clone_rcv_scan_caption">İndi digər telefonun köçürmə kodunu skan edin.</string>
@@ -824,7 +824,7 @@
     <string name="k2go_lang_search_hint">Dilləri axtar</string>
     <string name="k2go_lang_all">BÜTÜN DİLLƏR</string>
     <string name="k2go_lang_helper_system">Telefonun %1$s dilinə qurulub. Başqa dil istifadə etmək istəyirsənsə, menyuya toxun və dil seç.</string>
-    <string name="k2go_lang_helper_specific">K2Go tətbiqi və məzmun %1$s dilində olacaq.</string>
+    <string name="k2go_lang_helper_specific">Knowledge to Go tətbiqi və məzmun %1$s dilində olacaq.</string>
     <string name="k2go_lang_settings_sub">Tətbiq və məzmun dillərini ayrıca təyin edin.</string>
     <string name="k2go_lang_app_label">TƏTBİQ DİLİ</string>
     <string name="k2go_lang_content_label">MƏZMUN DİLİ</string>
@@ -1136,18 +1136,17 @@
     <string name="k2go_dash_chip_uptodate">Ən son versiyadır</string>
     <string name="k2go_dash_chip_update">Yeniləmə mövcuddur</string>
     <string name="k2go_dash_uptodate_hint">Ən son versiyadasınız — yenidən qurmağa ehtiyac yoxdur.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Yenidən qurma tamamlandı — sizi kitabxananıza yönləndiririk…</string>
     <string name="k2go_dash_rebuild_building">Yerində qurulur, sınaqdan keçirilir və dəyişdirilir…</string>
     <string name="k2go_dash_rebuild_failed">Yenidən qurma alınmadı</string>
     <string name="k2go_dash_services_failed">Yenidən quruldu, lakin xidmətlər vaxtında başlamadı</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Sistemini fayla saxlaya, ehtiyat nüsxədən bərpa edə və ya K2Go-nu sıfırdan yenidən quraşdıra bilərsən</string>
-    <string name="k2go_br_desc">Sistemini fayla saxlaya, ehtiyat nüsxədən bərpa edə və ya K2Go-nu sıfırdan yenidən quraşdıra bilərsən. K2Go bu tapşırıqlardan hər hansı birini edərkən başqaları ilə məzmun paylaşmağı dayandırır.</string>
+    <string name="k2go_br_desc">Sistemini fayla saxlaya, ehtiyat nüsxədən bərpa edə və ya Knowledge to Go-nu sıfırdan yenidən quraşdıra bilərsən. Tətbiq bu tapşırıqlardan hər hansı birini edərkən başqaları ilə məzmun paylaşmağı dayandırır.</string>
     <string name="k2go_damaged_body">Quraşdırma bitməzdən əvvəl dayandırıldı və sistem başlamır. Bərpa etmək üçün ehtiyat nüsxəni bərpa edə və ya sistemi sıfırdan yenidən quraşdıra bilərsiniz.</string>
     <string name="k2go_damaged_recover">Bərpa et…</string>
     <string name="k2go_reinstall_title">Sistemi yenidən quraşdır</string>
-    <string name="k2go_reinstall_sub">Bu cihazdakı K2Go-nu və məzmunu sil və sıfırdan yeni sistem quraşdır</string>
+    <string name="k2go_reinstall_sub">Bu cihazdakı Knowledge to Go-nu və məzmunu sil və sıfırdan yeni sistem quraşdır</string>
     <string name="k2go_reinstall_confirm_title">Sıfırdan yenidən quraşdırılsın?</string>
     <string name="k2go_reinstall_confirm_msg">Bu, cari sistemi, bütün tətbiqlər, məzmun və parametrlər daxil silir və sonra təmiz nüsxə quraşdırır. Bu əməliyyat geri qaytarıla bilməz. Nəyisə saxlamaq istəyirsənsə, əvvəlcə ehtiyat nüsxə al. Sonra necə olacağını seç: onu endir və ya başqa telefondan kopyala.</string>
     <string name="k2go_reinstall_confirm_yes">Sil və yenidən quraşdır</string>
@@ -1216,7 +1215,7 @@
     <string name="k2go_connect_step_open">Aç</string>
     <string name="k2go_clone_join_hotspot_title">Hotspotuma qoşulun</string>
     <string name="k2go_clone_join_wifi_title">Eyni Wi-Fi-a qoşulun</string>
-    <string name="k2go_clone_getapp_caption">K2Go-nu yükləmək üçün kameranı buraya yönəldin.</string>
+    <string name="k2go_clone_getapp_caption">Knowledge to Go-nu yükləmək üçün kameranı buraya yönəldin.</string>
     <string name="k2go_clone_exit_slow">Xidmətlər həmişəkindən uzun çəkir</string>
     <string name="k2go_clone_exit_rescan">Yoxlamaq üçün digər telefondan yenidən skan edin</string>
     <string name="k2go_clone_exit_keep_waiting">Gözləməyə davam et</string>
@@ -1296,8 +1295,8 @@
 
     <string name="disk_guard_notif_title">Yaddaş kritik dərəcədə azdır</string>
     <string name="disk_guard_notif_body">Cihazınızda yer tükənməsin deyə server dayandırıldı. Hesabat göndərmək üçün toxunun.</string>
-    <string name="disk_guard_firehose_title">K2Go qeyri-adi fəaliyyəti cilovladı</string>
-    <string name="disk_guard_firehose_body">K2Go çox yaddaş istifadə edən prosesi idarə etdi və sisteminizi işlək saxladı. Hesabat göndərmək üçün toxunun.</string>
+    <string name="disk_guard_firehose_title">Qeyri-adi fəaliyyət cilovlandı</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go çox yaddaş istifadə edən prosesi idarə etdi və sisteminizi işlək saxladı. Hesabat göndərmək üçün toxunun.</string>
     <string name="k2go_maps_dl_title">Xəritə məlumatları yüklənir</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Görünür, mobil internetdən istifadə edirsiniz</string>
@@ -1554,7 +1553,7 @@
     <string name="k2go_privacy_restarting">%1$s yenidən başladılır. Təxminən 30 saniyəyə qayıdacaq.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Bu telefon</string>
-    <string name="k2go_about_sec_app">K2Go tətbiqi</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Kitabxana</string>
     <string name="k2go_about_processor">Prosessor</string>
     <string name="k2go_about_runs_32">32-bit tətbiqləri işlədir</string>
@@ -1704,6 +1703,18 @@
     <string name="watchdog_notif_text">Knowledge to Go işləyir. Kitabxananız bu telefonda əlçatandır.</string>
     <string name="k2go_install_refused_title">Kitabxana quraşdırılmadı</string>
     <string name="k2go_install_refused_kept">Heç nə silinmədi. Hazırkı kitabxananız hələ də quraşdırılıb və əvvəlki kimi işləyir.</string>
+    <string name="k2go_licenses_intro">Bu tətbiq açıq mənbəlidir. O, bir çox digər açıq mənbəli layihələrin əməyindən istifadə edir. Lisenziyasını görmək üçün elementə toxunun.</string>
+    <string name="k2go_licenses_failed">Lisenziya siyahısını oxumaq mümkün deyil.</string>
+    <string name="k2go_licenses_sec_self">Bu tətbiq</string>
+    <string name="k2go_licenses_sec_app">Tətbiqdəki kod kitabxanaları</string>
+    <string name="k2go_licenses_sec_native">Tətbiqin işə saldığı proqramlar</string>
+    <string name="k2go_licenses_sec_library">Kitabxananızdakı proqram təminatı</string>
+    <string name="k2go_licenses_sec_data">Məzmun və xəritə məlumatları</string>
+    <string name="k2go_licenses_sec_assets">Şriftlər, ikonlar və sertifikatlar</string>
+    <string name="k2go_licenses_version">Versiya %1$s</string>
+    <string name="k2go_licenses_source">Mənbə kodu</string>
+    <string name="k2go_licenses_website">Veb sayt</string>
+    <string name="k2go_licenses_text_online">Lisenziyanın tam mətnini onlayn oxuyun</string>
     <string name="k2go_clone_fail_refused">Göndərən telefon kodu qəbul etmədi. Kod əvvəlki paylaşımdan ola bilər. Yenidən cəhd düyməsinə toxunun və göndərən telefonun indi göstərdiyi kodu skan edin.</string>
     <string name="k2go_clone_fail_storage">Bu telefon faylları saxlaya bilmədi. Yaddaş dolu ola bilər. Bu telefonda yer boşaldın, sonra Yenidən cəhd düyməsinə toxunun.</string>
     <string name="k2go_clone_fail_timeout">Göndərən telefon cavab verməyi dayandırdı. Hər iki telefonu bir-birinə yaxın və ekranları açıq saxlayın, göndərən telefonun hələ paylaşdığından əmin olun. Sonra Yenidən cəhd düyməsinə toxunun.</string>

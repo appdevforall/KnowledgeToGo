@@ -1,0 +1,13 @@
+{
+  "uniqueId": "org.appdevforall:k2go",
+  "name": "Knowledge to Go",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) 2026 AppDevForAll. Parts started in IIAB Android, copyright (C) 2026 IIAB Project.",
+  "website": "https://www.appdevforall.org",
+  "scm": {
+    "url": "https://github.com/appdevforall/KnowledgeToGo"
+  },
+  "tag": "self"
+}

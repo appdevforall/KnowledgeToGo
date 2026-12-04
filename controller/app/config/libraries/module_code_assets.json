@@ -1,0 +1,8 @@
+{
+  "uniqueId": "module:code_assets",
+  "name": "Code on the Go build assets",
+  "licenses": [],
+  "description": "AppDevForAll content for Code on the Go.",
+  "website": "https://www.appdevforall.org",
+  "tag": "library"
+}

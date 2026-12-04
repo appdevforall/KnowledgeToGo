@@ -1,0 +1,8 @@
+{
+  "uniqueId": "data:terrain",
+  "name": "Terrain Tiles",
+  "licenses": [],
+  "description": "Elevation data from many public sources (some are public domain, some CC BY 4.0, OGL and others). See the attribution list.",
+  "website": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "tag": "data"
+}

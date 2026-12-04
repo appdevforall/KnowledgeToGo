@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "النظام",
     "theme_light": "فاتح",
     "theme_dark": "داكن",
-    "backend_error": "خادم K2Go لا يستجيب. تأكد من أن K2Go يعمل على الجهاز المضيف وأن جهازك على نفس شبكة Wi-Fi أو متصل بنقطة اتصاله."
+    "backend_error": "خادم Knowledge to Go لا يستجيب. تأكد من أن Knowledge to Go يعمل على الجهاز المضيف وأن جهازك على نفس شبكة Wi-Fi أو متصل بنقطة اتصاله."
 };
