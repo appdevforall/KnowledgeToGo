@@ -11,9 +11,9 @@
  *               (File.length() when the file is picked) times a factor. 2.2x sits
  *               above the ~1.63–1.80x a rootfs-shaped archive expands (the max
  *               measured across tiers), so the guard errs toward refusing; the
- *               StorageGuard margin adds more slack on top. A heuristic — a
- *               principled replacement (read the archive's real size) is a
- *               follow-up. Pure JVM, unit-testable, overflow-safe.
+ *               StorageGuard margin adds more slack on top. A heuristic: when the
+ *               backup's companion gives its real tar size (K2GO-569/570), that
+ *               size wins (K2GO-603). Pure JVM, unit-testable, overflow-safe.
  * ============================================================================
  */
 package org.appdevforall.k2go.storage;
@@ -34,13 +34,24 @@ public final class SpaceEstimate {
      * <p>The guard used to be asked only about the expansion, and only once the copy was already
      * written, so the copy itself was never covered: a device with room for neither filled up mid-copy
      * and reported it as an unreadable file. Ask this before copying; the post-copy check still asks
-     * {@link #fromCompressed} on the real staged file, where the copy is already spent.
+     * {@link #expandedSize} on the real staged file, where the copy is already spent.
+     *
+     * @param knownTarBytes the measured tar size from the backup's companion, or 0 when unknown.
      */
-    public static long peakForRestore(long compressedBytes) {
+    public static long peakForRestore(long compressedBytes, long knownTarBytes) {
         long c = Math.max(0L, compressedBytes);
-        long expanded = fromCompressed(c);
+        long expanded = expandedSize(c, knownTarBytes);
         long peak = c + expanded;
         return peak < expanded ? Long.MAX_VALUE : peak;   // saturate on overflow
+    }
+
+    /**
+     * K2GO-603: the tree a restore writes, in bytes: the measured tar size when the companion gives
+     * one, else the estimate. The 2.2x guess refused backups that fit (a 3.76 GiB archive of a
+     * 6.13 GiB tar was taken as 8.27 GiB).
+     */
+    public static long expandedSize(long compressedBytes, long knownTarBytes) {
+        return knownTarBytes > 0L ? knownTarBytes : fromCompressed(compressedBytes);
     }
 
     /** Conservative uncompressed-size estimate from a compressed size, in bytes. */
