@@ -1130,8 +1130,10 @@ public class LibraryActivity extends AppCompatActivity
         };
         if (org.appdevforall.k2go.InstallGuard.isCloneDamaged(this)) {
             // K2GO-562: the user knows what stopped (their copy), so retrying it comes first; no report.
+            String copyId = org.appdevforall.k2go.InstallGuard.cloneCopyId(this);   // K2GO-481: name the copy
             d.setTitle(R.string.k2go_damaged_clone_title)
-                    .setMessage(R.string.k2go_damaged_clone_body)
+                    .setMessage(copyId != null ? getString(R.string.k2go_damaged_clone_body_id, copyId)
+                            : getString(R.string.k2go_damaged_clone_body))
                     .setPositive(R.string.k2go_damaged_clone_retry, () -> {
                         startActivity(cloneSetupIntent(this));
                         finish();
