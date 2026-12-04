@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS ń ṣiṣẹ́ — a ti fi pamọ́</string>
     <string name="user_initiated_conn">Ìsopọ̀ tí olùmúlò bẹ̀rẹ̀</string>
     <string name="watchdog_channel_desc">Ó rí i dájú pé àwọn iṣẹ́ ṣì ń ṣiṣẹ́ nígbà tí àwòrán bá pa.</string>
-    <string name="watchdog_channel_name">Iṣẹ́ Watchdog K2Go</string>
-    <string name="install_channel_name">Olùfisórí ẹ̀rọ K2Go</string>
+    <string name="watchdog_channel_name">Iṣẹ́ Watchdog</string>
+    <string name="install_channel_name">Olùfisórí ẹ̀rọ</string>
     <string name="install_channel_desc">Ó fi ìlọsíwájú hàn nígbà tí a bá ń fi Knowledge to Go sórí ẹ̀rọ.</string>
     <string name="install_notif_title">Ń fi Knowledge to Go sórí ẹ̀rọ</string>
     <string name="install_notif_cancel">Fagilé</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Béèrè lọ́wọ́ ẹ̀rọ mìíràn láti sopọ̀ mọ́ Hotspot rẹ.\n2. Ṣàyẹ̀wò QR yìí pẹ̀lú kámẹ́rà lásán èyíkéyìí."</string>
     <string name="terminal_locked">A ti tì Terminal (a ti tan yíyí)</string>
     <string name="terminal_unlocked">A ti ṣí Terminal (fà sísàlẹ̀ láti fi pamọ́)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Ó ń jẹ́ kí àwọn ìpàdé terminal máa ṣiṣẹ́ ní ẹ̀yìn.</string>
-    <string name="terminal_notif_title">Terminal K2Go ń ṣiṣẹ́</string>
-    <string name="terminal_notif_text">Ìpàdé terminal kan ń ṣiṣẹ́ ní ẹ̀yìn.</string>
+    <string name="terminal_notif_title">Terminal ń ṣiṣẹ́</string>
+    <string name="terminal_notif_text">Ìpàdé terminal Knowledge to Go kan ń ṣiṣẹ́ ní ẹ̀yìn.</string>
     <string name="terminal_crash_title">Ìbàjẹ́ Ìbẹ̀rẹ̀ Terminal</string>
     <string name="terminal_copied_toast">A ti ṣ\'àdàkọ ọ̀rọ̀</string>
     <string name="sessions_title">ÀWỌN ÌPÀDÉ</string>
@@ -426,7 +426,7 @@
     <string name="feedback_send">Fi ránṣẹ́</string>
     <string name="feedback_empty_message">Jọ̀wọ́ kọ èsì rẹ ní àkọ́kọ́.</string>
     <string name="feedback_no_email_app">A kò rí app ímeèlì.</string>
-    <string name="crash_report_title">K2Go pa àìròtẹ́lẹ̀</string>
+    <string name="crash_report_title">Knowledge to Go pa àìròtẹ́lẹ̀</string>
     <string name="crash_report_subtitle">Fi ìròyìn yìí ránṣẹ́ láti ràn wá lọ́wọ́ láti tún un ṣe? O lè ṣàyẹ̀wò ohun tí a fi sínú rẹ̀ nísàlẹ̀.</string>
     <string name="crash_report_send">Fi ìròyìn ránṣẹ́</string>
     <string name="crash_report_dismiss">Kọ̀ ọ́ sílẹ̀</string>
@@ -510,7 +510,7 @@
     <string name="k2go_back">Padà</string>
     <string name="k2go_choose_edition">YAN Ẹ̀DÀ KAN</string>
     <string name="k2go_copy_from_phone">Ṣẹ̀dà láti fóònù mìíràn</string>
-    <string name="k2go_clone_subtitle">Ṣẹ̀dà áàpù K2Go àti ilé-ìkàwé rẹ sí fóònù mìíràn</string>
+    <string name="k2go_clone_subtitle">Ṣẹ̀dà áàpù Knowledge to Go àti ilé-ìkàwé rẹ sí fóònù mìíràn</string>
     <string name="k2go_get_started">Bẹ̀rẹ̀</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Gbígbà sílẹ̀ láti Íńtánẹ́ẹ̀tì</string>
@@ -539,8 +539,8 @@
     <string name="k2go_storage">Ibi ìtọ́jú</string>
     <string name="k2go_step1_note">Àwọn áàpù ni àwọn ètò tó ń ṣí àkóónú. Yan àwọn tí o fẹ́. O lè fi àkóónú kún àwọn áàpù ní Ìgbésẹ̀ 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Ó fàyè gba K2Go láti fi ìfìtọ́nilétí nípa ìtẹ̀síwájú ìgbàsílẹ̀ ránṣẹ́</string>
-    <string name="k2go_perm_keep_running_sub">Ó fàyè gba K2Go láti máa ṣiṣẹ́ ní ẹ̀yìn</string>
+    <string name="k2go_perm_notifications_sub">Ó fàyè gba Knowledge to Go láti fi ìfìtọ́nilétí nípa ìtẹ̀síwájú ìgbàsílẹ̀ ránṣẹ́</string>
+    <string name="k2go_perm_keep_running_sub">Ó fàyè gba Knowledge to Go láti máa ṣiṣẹ́ ní ẹ̀yìn</string>
     <string name="k2go_perm_storage_sub">Fi àkóónú pamọ́ kí o sì pín in lórí ẹ̀rọ yìí</string>
     <string name="k2go_internet_download_sub">ẹ̀rọ + àkóónú · 3 GB+</string>
     <string name="k2go_receive">Gbà</string>
@@ -548,15 +548,15 @@
     <string name="k2go_back_link">‹ Padà</string>
     <string name="k2go_wiz_choose_language">Yan èdè</string>
     <string name="k2go_wiz_language_sub">Ó ń ṣàkóso èdè fún ìṣàmúlò àti àkóónú.</string>
-    <string name="k2go_wiz_permissions_title">Fún K2Go ní àwọn àṣẹ</string>
+    <string name="k2go_wiz_permissions_title">Fún Knowledge to Go ní àwọn àṣẹ</string>
     <string name="k2go_wiz_permissions_sub">Àwọn ìyọ̀nda wọ̀nyí ni a nílò. Ohun-èlò náà lè béèrè fún ìyọ̀nda àfikún nígbà tí o bá pín ilé-ìkàwé rẹ.</string>
     <string name="k2go_continue">Tẹ̀síwájú</string>
     <string name="k2go_wiz_setup_sub">Yan bí o ṣe fẹ́ gba ilé-ìkàwé rẹ</string>
     <string name="k2go_settings_language">Èdè</string>
     <string name="k2go_settings_about">Nípa</string>
     <string name="k2go_settings_advanced">Onígbọ̀nwú</string>
-    <string name="k2go_settings_turn_off">Pa K2Go</string>
-    <string name="k2go_settings_running_note">K2Go óò máa ṣiṣẹ́ lẹ́yìn ẹ̀rọ títí tí o óò fi pa á.</string>
+    <string name="k2go_settings_turn_off">Pa Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go óò máa ṣiṣẹ́ lẹ́yìn ẹ̀rọ títí tí o óò fi pa á.</string>
     <string name="k2go_settings_theme">Àwòyàn</string>
     <string name="k2go_settings_help">Ìrànlọ́wọ́</string>
     <string name="k2go_settings_send_feedback">Fi èsì ránṣẹ́</string>
@@ -564,7 +564,7 @@
     <string name="k2go_theme_light">Ìmọ́lẹ̀</string>
     <string name="k2go_theme_system">Tẹ̀lé ẹ̀rọ</string>
     <string name="k2go_theme_dark">Òkùnkùn</string>
-    <string name="k2go_settings_turnoff_title">Pa K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Pa Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Èyí ń dá ilé-ìkàwé dúró ó sì ń ti ìṣàmúlò náà. Láti jáde ṣùgbọ́n kí ìṣàmúlò náà máa ṣiṣẹ́ ní ẹ̀yìn, tẹ bọtini ilé tàbí padà.</string>
     <string name="k2go_settings_turnoff_confirm">Pa</string>
     <string name="k2go_settings_app_version">Ẹ̀dà áàpù</string>
@@ -645,7 +645,7 @@
     <string name="deepop_notif_cancel">Fagilé</string>
     <string name="k2go_clone_channel_name">Ẹ̀dà</string>
     <string name="k2go_clone_channel_desc">Ń jẹ́ kí ìgbésẹ̀ láti ẹ̀rọ sí ẹ̀rọ máa ṣiṣẹ́ lọ</string>
-    <string name="k2go_clone_notif_text">Ń gbé K2Go lọ sí ẹ̀rọ kejì.</string>
+    <string name="k2go_clone_notif_text">Ń gbé Knowledge to Go lọ sí ẹ̀rọ kejì.</string>
     <string name="k2go_bj_finish">Parí</string>
     <string name="k2go_bj_wait_title">Èyí lè gba àkókò</string>
     <string name="k2go_bj_wait_body">Jẹ́ kí K2Go ṣí sílẹ̀. Tẹ bọtini padà tàbí ilé kí ó lè máa ṣiṣẹ́ ní ẹ̀yìn. Nígbà tí gbígbé bá parí, o lè tẹ ìfìtọ́nilétí náà láti padà sí K2Go.</string>
@@ -696,7 +696,7 @@
     <string name="k2go_clone_everything_note">Ó ń ṣe ẹ̀dà ohun gbogbo sí ẹ̀rọ tuntun pẹ̀lú gbogbo àwọn ìṣàmúlò àti àkóónú.</string>
     <string name="k2go_clone_exact_size">Ìwọ̀n gangan ẹ̀dà náà yóò farahàn lẹ́yìn tí o bá sopọ̀.</string>
     <string name="k2go_clone_from_other_hdr">LÁTI FÓÒNÙ MÌÍRÀN</string>
-    <string name="k2go_clone_get_version_note">Ẹ̀dà K2Go yìí kò lè fi sórí fóònù yìí. Fi K2Go sórí ẹ̀rọ láti fóònù tí ó ní ohun-èlò tó jọra tàbí gba ìṣàmúlò K2Go sílẹ̀ láti orísun mìíràn.</string>
+    <string name="k2go_clone_get_version_note">Ẹ̀dà Knowledge to Go yìí kò lè fi sórí fóònù yìí. Fi áàpù náà sórí ẹ̀rọ láti fóònù tí ó ní ohun-èlò tó jọra tàbí gbà á sílẹ̀ láti orísun mìíràn.</string>
     <string name="k2go_clone_installed_copy">Ṣé o ti fi sórí ẹ̀rọ? Nísisìyí ṣe ẹ̀dà ilé-ìkàwé náà.</string>
     <string name="k2go_clone_incompat_why_long">Ìṣàmúlò K2Go ní àwọn ètò tí a ṣe fún ohun-èlò fóònù. Bí fóònù méjì kò bá ní ohun-èlò tó jọra, o kò lè fi K2Go kún ẹ̀rọ kejì.</string>
     <string name="k2go_clone_nothing_to_replace">Kò sí ohunkóhun láti rọ́pò</string>
@@ -796,7 +796,7 @@
     <string name="k2go_reading">ń kàwé</string>
     <string name="k2go_clone_chooser_send_code">Fi kóòdù ìgbésẹ̀ ránṣẹ́</string>
     <string name="k2go_clone_scan_prompt_receive">Ya kóòdù ìgbésẹ̀ fóònù mìíràn</string>
-    <string name="k2go_clone_chooser_share_app">Pín áàpù K2Go</string>
+    <string name="k2go_clone_chooser_share_app">Pín áàpù Knowledge to Go</string>
     <string name="k2go_clone_calculating">Ń ṣírò ohun tí a óò ṣẹ̀dà…</string>
     <string name="k2go_clone_rcv_join_caption">So pọ̀ mọ́ Wi-Fi fóònù mìíràn (tàbí hotspot rẹ̀) nínú ìtòlẹ́sẹẹsẹ fóònù rẹ.</string>
     <string name="k2go_clone_rcv_scan_caption">Nísinsìnyí ya kóòdù ìgbésẹ̀ fóònù mìíràn.</string>
@@ -828,7 +828,7 @@
     <string name="k2go_lang_search_hint">Wá àwọn èdè</string>
     <string name="k2go_lang_all">GBOGBO ÀWỌN ÈDÈ</string>
     <string name="k2go_lang_helper_system">Fóònù rẹ wà ní %1$s. Bí o bá fẹ́ lo èdè mìíràn, tẹ àkójọ-ọ̀rọ̀ kí o sì yan èdè kan.</string>
-    <string name="k2go_lang_helper_specific">Ìṣàmúlò K2Go àti àkóónú yóò wà ní %1$s.</string>
+    <string name="k2go_lang_helper_specific">Ìṣàmúlò Knowledge to Go àti àkóónú yóò wà ní %1$s.</string>
     <string name="k2go_lang_settings_sub">Ṣètò àwọn èdè áàpù àti àkóónú lọ́tọ̀ọ̀tọ̀.</string>
     <string name="k2go_lang_app_label">ÈDÈ ÁÀPÙ</string>
     <string name="k2go_lang_content_label">ÈDÈ ÀKÓÓNÚ</string>
@@ -1147,11 +1147,11 @@
     <string name="k2go_dash_services_failed">A tún un kọ́, ṣùgbọ́n àwọn iṣẹ́ kò bẹ̀rẹ̀ ní àkókò</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">O lè fi ètò rẹ pamọ́ sínú fáìlì, mú padà bọ̀ láti inú fáìlì ìfìdí-ọ̀rọ̀, tàbí tún K2Go fi sórí ẹ̀rọ láti ìbẹ̀rẹ̀</string>
-    <string name="k2go_br_desc">O lè fi ètò rẹ pamọ́ sínú fáìlì, mú padà bọ̀ láti inú fáìlì ìfìdí-ọ̀rọ̀, tàbí tún K2Go fi sórí ẹ̀rọ láti ìbẹ̀rẹ̀. K2Go ń dá pípín àkóónú pẹ̀lú àwọn ẹlòmíràn dúró nígbà tí o bá ń ṣe èyíkéyìí nínú àwọn iṣẹ́ wọ̀nyí.</string>
+    <string name="k2go_br_desc">O lè fi ètò rẹ pamọ́ sínú fáìlì, mú padà bọ̀ láti inú fáìlì ìfìdí-ọ̀rọ̀, tàbí tún Knowledge to Go fi sórí ẹ̀rọ láti ìbẹ̀rẹ̀. Áàpù náà ń dá pípín àkóónú pẹ̀lú àwọn ẹlòmíràn dúró nígbà tí o bá ń ṣe èyíkéyìí nínú àwọn iṣẹ́ wọ̀nyí.</string>
     <string name="k2go_damaged_body">Ìtòlẹ́sẹẹsẹ dúró kí ó tó parí, ètò náà kò sì lè bẹ̀rẹ̀. Láti gbà á padà, o lè mú àkọsílẹ̀ ìdáàbòbò padà bọ̀ tàbí tún ètò náà fi sori ẹrọ láti ìbẹ̀rẹ̀.</string>
     <string name="k2go_damaged_recover">Gbà padà…</string>
     <string name="k2go_reinstall_title">Tún ètò náà fi sori ẹrọ</string>
-    <string name="k2go_reinstall_sub">Pa K2Go àti àkóónú rẹ́ lórí ẹ̀rọ yìí kí o sì fi ètò tuntun sórí ẹ̀rọ láti ìbẹ̀rẹ̀</string>
+    <string name="k2go_reinstall_sub">Pa Knowledge to Go àti àkóónú rẹ́ lórí ẹ̀rọ yìí kí o sì fi ètò tuntun sórí ẹ̀rọ láti ìbẹ̀rẹ̀</string>
     <string name="k2go_reinstall_confirm_title">Tún fi sori ẹrọ láti ìbẹ̀rẹ̀?</string>
     <string name="k2go_reinstall_confirm_msg">Èyí ń pa ètò lọ́wọ́lọ́wọ́ rẹ́, pẹ̀lú gbogbo àwọn ìṣàmúlò, àkóónú àti àwọn ètò, ó sì ń fi ẹ̀dà mímọ́ sórí ẹ̀rọ. Iṣẹ́ yìí kò ṣe é yí padà. Bí o bá fẹ́ pa ohunkóhun mọ́, kọ́kọ́ ṣe ìfìdí-ọ̀rọ̀. Lẹ́yìn náà yan bí: gbà á sílẹ̀, tàbí ṣe ẹ̀dà rẹ̀ láti fóònù mìíràn.</string>
     <string name="k2go_reinstall_confirm_yes">Pa rẹ́ kí o sì tún fi sori ẹrọ</string>
@@ -1220,7 +1220,7 @@
     <string name="k2go_connect_step_open">Ṣí</string>
     <string name="k2go_clone_join_hotspot_title">Darapọ̀ mọ́ hotspot mi</string>
     <string name="k2go_clone_join_wifi_title">Darapọ̀ mọ́ Wi-Fi kan náà</string>
-    <string name="k2go_clone_getapp_caption">Tọ́ kamẹra síhìn-ín láti gba K2Go wọlé.</string>
+    <string name="k2go_clone_getapp_caption">Tọ́ kamẹra síhìn-ín láti gba Knowledge to Go wọlé.</string>
     <string name="k2go_clone_exit_slow">Àwọn iṣẹ́ ń gba àkókò ju bí ó ti ṣe deede lọ</string>
     <string name="k2go_clone_exit_rescan">Tún àyẹ̀wò ṣe láti inú fóònù kejì láti ṣàyẹ̀wò</string>
     <string name="k2go_clone_exit_keep_waiting">Máa dúró síwájú</string>
@@ -1300,8 +1300,8 @@
 
     <string name="disk_guard_notif_title">Ibi ìsàvè ti dínkù gan-an</string>
     <string name="disk_guard_notif_body">A dá olùpín dúró láti dènà kí ẹ̀rọ rẹ má bàa tán ààyè. Tẹ̀ láti fi ìròyìn ránṣẹ́.</string>
-    <string name="disk_guard_firehose_title">K2Go ṣàkóso iṣẹ́ àìṣàmúlò</string>
-    <string name="disk_guard_firehose_body">K2Go ṣàkóso ìlànà kan tí ó ń lo ibi ìsàvè púpọ̀ jù ó sì jẹ́ kí ètò rẹ máa ṣiṣẹ́. Tẹ̀ láti fi ìròyìn ránṣẹ́.</string>
+    <string name="disk_guard_firehose_title">A ti ṣàkóso iṣẹ́ àìṣàmúlò</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go ṣàkóso ìlànà kan tí ó ń lo ibi ìsàvè púpọ̀ jù ó sì jẹ́ kí ètò rẹ máa ṣiṣẹ́. Tẹ̀ láti fi ìròyìn ránṣẹ́.</string>
     <string name="k2go_maps_dl_title">Ń gba data maapu wọlé</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">O dabi pe o n lo data alagbeka</string>
@@ -1558,7 +1558,7 @@
     <string name="k2go_privacy_restarting">Ń tún %1$s bẹ̀rẹ̀. Yóò padà ní nǹkan bí ìṣẹ́jú-àáyá 30.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Fóònù yìí</string>
-    <string name="k2go_about_sec_app">Áàpù K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Ìkàwé</string>
     <string name="k2go_about_processor">Ẹ̀rọ ìṣiṣẹ́</string>
     <string name="k2go_about_runs_32">Ń ṣiṣẹ́ àwọn áàpù 32-bit</string>

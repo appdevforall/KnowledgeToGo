@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS fungerer — lagret</string>
     <string name="user_initiated_conn">Brukerinitiert tilkobling</string>
     <string name="watchdog_channel_desc">Sørger for at tjenester forblir aktive når skjermen er av.</string>
-    <string name="watchdog_channel_name">K2Go Watchdog-tjeneste</string>
-    <string name="install_channel_name">K2Go-installasjonsprogram</string>
+    <string name="watchdog_channel_name">Watchdog-tjeneste</string>
+    <string name="install_channel_name">Installasjonsprogram</string>
     <string name="install_channel_desc">Viser fremdrift mens Knowledge to Go installeres.</string>
     <string name="install_notif_title">Installerer Knowledge to Go</string>
     <string name="install_notif_cancel">Avbryt</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Be den andre enheten koble til Hotspot-en din.\n2. Skann denne QR-koden med et hvilket som helst vanlig kamera."</string>
     <string name="terminal_locked">Terminal låst (rulling aktivert)</string>
     <string name="terminal_unlocked">Terminal låst opp (sveip ned for å skjule)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Holder terminaløkter i gang i bakgrunnen.</string>
-    <string name="terminal_notif_title">K2Go-terminal aktiv</string>
-    <string name="terminal_notif_text">En terminaløkt kjører i bakgrunnen.</string>
+    <string name="terminal_notif_title">Terminal aktiv</string>
+    <string name="terminal_notif_text">En terminaløkt i Knowledge to Go kjører i bakgrunnen.</string>
     <string name="terminal_crash_title">Krasj ved oppstart av Terminal</string>
     <string name="terminal_copied_toast">Kopierte tekst</string>
     <string name="sessions_title">ØKTER</string>
@@ -425,7 +425,7 @@
     <string name="feedback_send">Send</string>
     <string name="feedback_empty_message">Skriv tilbakemeldingen din først.</string>
     <string name="feedback_no_email_app">Ingen e-postapp funnet.</string>
-    <string name="crash_report_title">K2Go ble uventet lukket</string>
+    <string name="crash_report_title">Knowledge to Go ble uventet lukket</string>
     <string name="crash_report_subtitle">Sende denne rapporten for å hjelpe oss med å fikse det? Du kan se hva som er inkludert nedenfor.</string>
     <string name="crash_report_send">Send rapport</string>
     <string name="crash_report_dismiss">Avvis</string>
@@ -490,7 +490,7 @@
     <string name="k2go_back">Tilbake</string>
     <string name="k2go_choose_edition">VELG EN UTGAVE</string>
     <string name="k2go_copy_from_phone">Kopier fra en telefon</string>
-    <string name="k2go_clone_subtitle">Kopier K2Go-appen og biblioteket til en annen telefon</string>
+    <string name="k2go_clone_subtitle">Kopier Knowledge-to-Go-appen og biblioteket til en annen telefon</string>
     <string name="k2go_get_started">Kom i gang</string>
     <string name="k2go_hotspot">Wi-Fi-sone</string>
     <string name="k2go_internet_download">Nedlasting via internett</string>
@@ -519,8 +519,8 @@
     <string name="k2go_storage">Lagring</string>
     <string name="k2go_step1_note">Apper er programmene som åpner innhold. Velg dem du vil ha. Du kan legge til innholdet for appene i steg 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Lar K2Go sende varsler om nedlastingsfremdrift</string>
-    <string name="k2go_perm_keep_running_sub">Lar K2Go fortsette å kjøre i bakgrunnen</string>
+    <string name="k2go_perm_notifications_sub">Lar Knowledge to Go sende varsler om nedlastingsfremdrift</string>
+    <string name="k2go_perm_keep_running_sub">Lar Knowledge to Go fortsette å kjøre i bakgrunnen</string>
     <string name="k2go_perm_storage_sub">Lagre og del innhold på denne enheten</string>
     <string name="k2go_internet_download_sub">system + innhold · 3 GB+</string>
     <string name="k2go_receive">Motta</string>
@@ -528,15 +528,15 @@
     <string name="k2go_back_link">‹ Tilbake</string>
     <string name="k2go_wiz_choose_language">Velg språk</string>
     <string name="k2go_wiz_language_sub">Angir språket for appen og innholdet.</string>
-    <string name="k2go_wiz_permissions_title">Gi K2Go tillatelser</string>
+    <string name="k2go_wiz_permissions_title">Gi Knowledge to Go tillatelser</string>
     <string name="k2go_wiz_permissions_sub">Følgende tillatelser kreves. Appen kan be om flere tillatelser når du deler biblioteket ditt.</string>
     <string name="k2go_continue">Fortsett</string>
     <string name="k2go_wiz_setup_sub">Velg hvordan du får biblioteket ditt</string>
     <string name="k2go_settings_language">Språk</string>
     <string name="k2go_settings_about">Om</string>
     <string name="k2go_settings_advanced">Avansert</string>
-    <string name="k2go_settings_turn_off">Slå av K2Go</string>
-    <string name="k2go_settings_running_note">K2Go fortsetter å kjøre i bakgrunnen til du slår det av.</string>
+    <string name="k2go_settings_turn_off">Slå av Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go fortsetter å kjøre i bakgrunnen til du slår det av.</string>
     <string name="k2go_settings_theme">Tema</string>
     <string name="k2go_settings_help">Hjelp</string>
     <string name="k2go_settings_send_feedback">Send tilbakemelding</string>
@@ -544,7 +544,7 @@
     <string name="k2go_theme_light">Lyst</string>
     <string name="k2go_theme_system">Følg systemet</string>
     <string name="k2go_theme_dark">Mørkt</string>
-    <string name="k2go_settings_turnoff_title">Slå av K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Slå av Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Dette stopper biblioteket og lukker appen. For å avslutte, men holde appen i gang i bakgrunnen, trykk på hjem- eller tilbake-knappen.</string>
     <string name="k2go_settings_turnoff_confirm">Slå av</string>
     <string name="k2go_settings_app_version">Appversjon</string>
@@ -626,7 +626,7 @@
     <string name="deepop_notif_cancel">Avbryt</string>
     <string name="k2go_clone_channel_name">Klon</string>
     <string name="k2go_clone_channel_desc">Holder en overføring fra enhet til enhet i gang</string>
-    <string name="k2go_clone_notif_text">Overfører K2Go til den andre enheten.</string>
+    <string name="k2go_clone_notif_text">Overfører Knowledge to Go til den andre enheten.</string>
     <string name="k2go_bj_finish">Fullfør</string>
     <string name="k2go_bj_wait_title">Dette kan ta en stund</string>
     <string name="k2go_bj_wait_body">Hold K2Go åpen. Trykk på tilbake- eller hjem-knappen for at den skal kjøre i bakgrunnen. Når overføringen er fullført, kan du trykke på varselet for å gå tilbake til K2Go.</string>
@@ -677,7 +677,7 @@
     <string name="k2go_clone_everything_note">Kopierer alt til den nye enheten, inkludert alle apper og alt innhold.</string>
     <string name="k2go_clone_exact_size">Nøyaktig størrelse på kopien vises etter at du kobler til.</string>
     <string name="k2go_clone_from_other_hdr">FRA DEN ANDRE TELEFONEN</string>
-    <string name="k2go_clone_get_version_note">Denne versjonen av K2Go kan ikke installeres på denne telefonen. Du må installere K2Go fra en telefon med lignende maskinvare eller laste ned K2Go-appen fra en annen kilde.</string>
+    <string name="k2go_clone_get_version_note">Denne versjonen av Knowledge to Go kan ikke installeres på denne telefonen. Du må installere appen fra en telefon med lignende maskinvare eller laste den ned fra en annen kilde.</string>
     <string name="k2go_clone_installed_copy">Installert? Kopier nå biblioteket.</string>
     <string name="k2go_clone_incompat_why_long">K2Go-appen inneholder programmer laget for en telefons maskinvare. Hvis to telefoner ikke har lignende maskinvare, kan du ikke legge til K2Go på den andre enheten.</string>
     <string name="k2go_clone_nothing_to_replace">Ingenting å erstatte</string>
@@ -778,7 +778,7 @@
     <string name="k2go_reading">leser</string>
     <string name="k2go_clone_chooser_send_code">Send overføringskode</string>
     <string name="k2go_clone_scan_prompt_receive">Skann den andre telefonens overføringskode</string>
-    <string name="k2go_clone_chooser_share_app">Del K2Go-appen</string>
+    <string name="k2go_clone_chooser_share_app">Del Knowledge-to-Go-appen</string>
     <string name="k2go_clone_calculating">Beregner hva som skal kopieres…</string>
     <string name="k2go_clone_rcv_join_caption">Koble til den andre telefonens Wi-Fi (eller Wi-Fi-sonen dens) i telefoninnstillingene dine.</string>
     <string name="k2go_clone_rcv_scan_caption">Skann nå den andre telefonens overføringskode.</string>
@@ -810,7 +810,7 @@
     <string name="k2go_lang_search_hint">Søk etter språk</string>
     <string name="k2go_lang_all">ALLE SPRÅK</string>
     <string name="k2go_lang_helper_system">Telefonen din er satt til %1$s. Hvis du vil bruke et annet språk, trykk på menyen og velg et språk.</string>
-    <string name="k2go_lang_helper_specific">K2Go-appen og innholdet vil være på %1$s.</string>
+    <string name="k2go_lang_helper_specific">Knowledge-to-Go-appen og innholdet vil være på %1$s.</string>
     <string name="k2go_lang_settings_sub">Angi språk for app og innhold hver for seg.</string>
     <string name="k2go_lang_app_label">APPSPRÅK</string>
     <string name="k2go_lang_content_label">INNHOLDSSPRÅK</string>
@@ -1137,11 +1137,11 @@
     <string name="k2go_dash_services_failed">Bygd på nytt, men tjenestene startet ikke i tide</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Du kan lagre systemet ditt til en fil, gjenopprette det fra en sikkerhetskopi, eller installere K2Go på nytt fra bunnen av</string>
-    <string name="k2go_br_desc">Du kan lagre systemet ditt til en fil, gjenopprette det fra en sikkerhetskopi, eller installere K2Go på nytt fra bunnen av. K2Go slutter å dele innhold med andre mens du gjør noen av disse oppgavene.</string>
+    <string name="k2go_br_desc">Du kan lagre systemet ditt til en fil, gjenopprette det fra en sikkerhetskopi, eller installere Knowledge to Go på nytt fra bunnen av. Appen slutter å dele innhold med andre mens du gjør noen av disse oppgavene.</string>
     <string name="k2go_damaged_body">Oppsettet ble stoppet før det ble ferdig, og systemet starter ikke. For å gjenopprette kan du gjenopprette en sikkerhetskopi eller installere systemet på nytt fra bunnen.</string>
     <string name="k2go_damaged_recover">Gjenopprett…</string>
     <string name="k2go_reinstall_title">Installer systemet på nytt</string>
-    <string name="k2go_reinstall_sub">Slett K2Go og innhold på denne enheten og installer et nytt system fra bunnen av</string>
+    <string name="k2go_reinstall_sub">Slett Knowledge to Go og innhold på denne enheten og installer et nytt system fra bunnen av</string>
     <string name="k2go_reinstall_confirm_title">Installere på nytt fra bunnen?</string>
     <string name="k2go_reinstall_confirm_msg">Dette sletter det nåværende systemet, inkludert alle apper, innhold og innstillinger, og installerer deretter en ren kopi. Denne handlingen kan ikke angres. Hvis du vil beholde noe, ta en sikkerhetskopi først. Velg deretter hvordan: last det ned, eller kopier det fra en annen telefon.</string>
     <string name="k2go_reinstall_confirm_yes">Slett og installer på nytt</string>
@@ -1210,7 +1210,7 @@
     <string name="k2go_connect_step_open">Åpne</string>
     <string name="k2go_clone_join_hotspot_title">Koble til hotspotet mitt</string>
     <string name="k2go_clone_join_wifi_title">Koble til samme Wi-Fi</string>
-    <string name="k2go_clone_getapp_caption">Rett kameraet hit for å laste ned K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Rett kameraet hit for å laste ned Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Tjenestene bruker lengre tid enn vanlig</string>
     <string name="k2go_clone_exit_rescan">Skann på nytt fra den andre telefonen for å bekrefte</string>
     <string name="k2go_clone_exit_keep_waiting">Fortsett å vente</string>
@@ -1290,8 +1290,8 @@
 
     <string name="disk_guard_notif_title">Kritisk lite lagringsplass</string>
     <string name="disk_guard_notif_body">Serveren ble stoppet for å hindre at enheten går tom for plass. Trykk for å sende en rapport.</string>
-    <string name="disk_guard_firehose_title">K2Go begrenset uvanlig aktivitet</string>
-    <string name="disk_guard_firehose_body">K2Go håndterte en prosess som brukte for mye lagringsplass, og holdt systemet i gang. Trykk for å sende en rapport.</string>
+    <string name="disk_guard_firehose_title">Uvanlig aktivitet begrenset</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go håndterte en prosess som brukte for mye lagringsplass, og holdt systemet i gang. Trykk for å sende en rapport.</string>
     <string name="k2go_maps_dl_title">Laster ned kartdata</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Det ser ut til at du bruker mobildata</string>
@@ -1548,7 +1548,7 @@
     <string name="k2go_privacy_restarting">Starter %1$s på nytt. Tilbake om omtrent 30 sekunder.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Denne telefonen</string>
-    <string name="k2go_about_sec_app">K2Go-appen</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Bibliotek</string>
     <string name="k2go_about_processor">Prosessor</string>
     <string name="k2go_about_runs_32">Kjører 32-biters apper</string>

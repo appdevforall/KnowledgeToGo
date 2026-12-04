@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS inafanya kazi — imehifadhiwa</string>
     <string name="user_initiated_conn">Muunganisho ulioanzishwa na mtumiaji</string>
     <string name="watchdog_channel_desc">Inahakikisha huduma zinabaki hai skrini ikiwa imezimwa.</string>
-    <string name="watchdog_channel_name">Huduma ya Watchdog ya K2Go</string>
-    <string name="install_channel_name">Kisakinishi cha K2Go</string>
+    <string name="watchdog_channel_name">Huduma ya Watchdog</string>
+    <string name="install_channel_name">Kisakinishi</string>
     <string name="install_channel_desc">Inaonyesha maendeleo wakati Knowledge to Go inasakinishwa.</string>
     <string name="install_notif_title">Inasakinisha Knowledge to Go</string>
     <string name="install_notif_cancel">Ghairi</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Omba kifaa kingine kiunganishe na Hotspot yako.\n2. Changanua QR hii kwa kamera ya kawaida yoyote."</string>
     <string name="terminal_locked">Terminal imefungwa (Kusogeza kumewashwa)</string>
     <string name="terminal_unlocked">Terminal imefunguliwa (Telezesha chini ili kuficha)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Huweka vipindi vya terminal vikiendelea chinichini.</string>
-    <string name="terminal_notif_title">Terminal ya K2Go inatumika</string>
-    <string name="terminal_notif_text">Kipindi cha terminal kinaendelea chinichini.</string>
+    <string name="terminal_notif_title">Terminal inatumika</string>
+    <string name="terminal_notif_text">Kipindi cha terminal cha Knowledge to Go kinaendelea chinichini.</string>
     <string name="terminal_crash_title">Ajali ya Kuzalisha Terminal</string>
     <string name="terminal_copied_toast">Maandishi yamenakiliwa</string>
     <string name="sessions_title">VIPINDI</string>
@@ -426,7 +426,7 @@
     <string name="feedback_send">Tuma</string>
     <string name="feedback_empty_message">Tafadhali andika maoni yako kwanza.</string>
     <string name="feedback_no_email_app">Hakuna programu ya barua pepe iliyopatikana.</string>
-    <string name="crash_report_title">K2Go imefungwa bila kutarajiwa</string>
+    <string name="crash_report_title">Knowledge to Go imefungwa bila kutarajiwa</string>
     <string name="crash_report_subtitle">Tuma ripoti hii ili kutusaidia kuirekebisha? Unaweza kukagua kilichojumuishwa hapa chini.</string>
     <string name="crash_report_send">Tuma ripoti</string>
     <string name="crash_report_dismiss">Ondoa</string>
@@ -510,7 +510,7 @@
     <string name="k2go_back">Rudi</string>
     <string name="k2go_choose_edition">CHAGUA TOLEO</string>
     <string name="k2go_copy_from_phone">Nakili kutoka kwa simu</string>
-    <string name="k2go_clone_subtitle">Nakili programu ya K2Go na maktaba yake kwenye simu nyingine</string>
+    <string name="k2go_clone_subtitle">Nakili programu ya Knowledge to Go na maktaba yake kwenye simu nyingine</string>
     <string name="k2go_get_started">Anza</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Upakuaji wa intaneti</string>
@@ -539,8 +539,8 @@
     <string name="k2go_storage">Hifadhi</string>
     <string name="k2go_step1_note">Programu ni zile zinazofungua maudhui. Chagua zile unazotaka. Unaweza kuongeza maudhui ya programu katika Hatua ya 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Huruhusu K2Go kutuma arifa kuhusu maendeleo ya upakuaji</string>
-    <string name="k2go_perm_keep_running_sub">Huruhusu K2Go kuendelea kuendeshwa chinichini</string>
+    <string name="k2go_perm_notifications_sub">Huruhusu Knowledge to Go kutuma arifa kuhusu maendeleo ya upakuaji</string>
+    <string name="k2go_perm_keep_running_sub">Huruhusu Knowledge to Go kuendelea kuendeshwa chinichini</string>
     <string name="k2go_perm_storage_sub">Hifadhi na ushiriki maudhui kwenye kifaa hiki</string>
     <string name="k2go_internet_download_sub">mfumo + maudhui · 3 GB+</string>
     <string name="k2go_receive">Pokea</string>
@@ -548,15 +548,15 @@
     <string name="k2go_back_link">‹ Rudi</string>
     <string name="k2go_wiz_choose_language">Chagua lugha</string>
     <string name="k2go_wiz_language_sub">Huweka lugha ya programu na maudhui.</string>
-    <string name="k2go_wiz_permissions_title">Ipe K2Go ruhusa</string>
+    <string name="k2go_wiz_permissions_title">Ipe Knowledge to Go ruhusa</string>
     <string name="k2go_wiz_permissions_sub">Ruhusa zifuatazo zinahitajika. Programu inaweza kuomba ruhusa za ziada unaposhiriki maktaba yako.</string>
     <string name="k2go_continue">Endelea</string>
     <string name="k2go_wiz_setup_sub">Chagua jinsi ya kupata maktaba yako</string>
     <string name="k2go_settings_language">Lugha</string>
     <string name="k2go_settings_about">Kuhusu</string>
     <string name="k2go_settings_advanced">Ya kina</string>
-    <string name="k2go_settings_turn_off">Zima K2Go</string>
-    <string name="k2go_settings_running_note">K2Go huendelea kufanya kazi chinichini hadi uizime.</string>
+    <string name="k2go_settings_turn_off">Zima Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go huendelea kufanya kazi chinichini hadi uizime.</string>
     <string name="k2go_settings_theme">Mandhari</string>
     <string name="k2go_settings_help">Msaada</string>
     <string name="k2go_settings_send_feedback">Tuma maoni</string>
@@ -564,7 +564,7 @@
     <string name="k2go_theme_light">Nyepesi</string>
     <string name="k2go_theme_system">Fuata mfumo</string>
     <string name="k2go_theme_dark">Nyeusi</string>
-    <string name="k2go_settings_turnoff_title">Zima K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Zima Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Hii inasimamisha maktaba na kufunga programu. Ili kutoka lakini kuweka programu ikiendeshwa chinichini, bonyeza kitufe cha mwanzo au nyuma.</string>
     <string name="k2go_settings_turnoff_confirm">Zima</string>
     <string name="k2go_settings_app_version">Toleo la programu</string>
@@ -645,7 +645,7 @@
     <string name="deepop_notif_cancel">Ghairi</string>
     <string name="k2go_clone_channel_name">Nakili</string>
     <string name="k2go_clone_channel_desc">Huweka uhamishaji kati ya vifaa ukiendelea</string>
-    <string name="k2go_clone_notif_text">Inahamisha K2Go kwenye kifaa kingine.</string>
+    <string name="k2go_clone_notif_text">Inahamisha Knowledge to Go kwenye kifaa kingine.</string>
     <string name="k2go_bj_finish">Maliza</string>
     <string name="k2go_bj_wait_title">Hii inaweza kuchukua muda</string>
     <string name="k2go_bj_wait_body">Weka K2Go wazi. Gusa kitufe cha nyuma au mwanzo ili iendelee kuendeshwa chinichini. Uhamishaji ukikamilika, unaweza kugusa arifa ili kurudi K2Go.</string>
@@ -696,7 +696,7 @@
     <string name="k2go_clone_everything_note">Hunakili kila kitu kwenye kifaa kipya ikijumuisha programu na maudhui yote.</string>
     <string name="k2go_clone_exact_size">Ukubwa kamili wa nakala utaonyeshwa baada ya kuunganisha.</string>
     <string name="k2go_clone_from_other_hdr">KUTOKA SIMU NYINGINE</string>
-    <string name="k2go_clone_get_version_note">Toleo hili la K2Go haliwezi kusakinishwa kwenye simu hii. Sakinisha K2Go kutoka simu yenye maunzi yanayofanana au pakua programu ya K2Go kutoka chanzo kingine.</string>
+    <string name="k2go_clone_get_version_note">Toleo hili la Knowledge to Go haliwezi kusakinishwa kwenye simu hii. Sakinisha programu kutoka simu yenye maunzi yanayofanana au uipakue kutoka chanzo kingine.</string>
     <string name="k2go_clone_installed_copy">Imesakinishwa? Sasa nakili maktaba.</string>
     <string name="k2go_clone_incompat_why_long">Programu ya K2Go inajumuisha programu zilizotengenezwa kwa maunzi ya simu. Ikiwa simu mbili hazina maunzi yanayofanana, huwezi kuongeza K2Go kwenye kifaa kingine.</string>
     <string name="k2go_clone_nothing_to_replace">Hakuna cha kubadilisha</string>
@@ -796,7 +796,7 @@
     <string name="k2go_reading">inasoma</string>
     <string name="k2go_clone_chooser_send_code">Tuma msimbo wa uhamishaji</string>
     <string name="k2go_clone_scan_prompt_receive">Skani msimbo wa uhamishaji wa simu nyingine</string>
-    <string name="k2go_clone_chooser_share_app">Shiriki programu ya K2Go</string>
+    <string name="k2go_clone_chooser_share_app">Shiriki programu ya Knowledge to Go</string>
     <string name="k2go_clone_calculating">Inakokotoa cha kunakili…</string>
     <string name="k2go_clone_rcv_join_caption">Unganisha kwenye Wi-Fi ya simu nyingine (au hotspot yake) katika mipangilio ya simu yako.</string>
     <string name="k2go_clone_rcv_scan_caption">Sasa skani msimbo wa uhamishaji wa simu nyingine.</string>
@@ -828,7 +828,7 @@
     <string name="k2go_lang_search_hint">Tafuta lugha</string>
     <string name="k2go_lang_all">LUGHA ZOTE</string>
     <string name="k2go_lang_helper_system">Simu yako imewekwa kwa %1$s. Ukitaka kutumia lugha nyingine, gusa menyu na uchague lugha.</string>
-    <string name="k2go_lang_helper_specific">Programu ya K2Go na maudhui vitakuwa katika %1$s.</string>
+    <string name="k2go_lang_helper_specific">Programu ya Knowledge to Go na maudhui vitakuwa katika %1$s.</string>
     <string name="k2go_lang_settings_sub">Weka lugha za programu na maudhui kando kando.</string>
     <string name="k2go_lang_app_label">LUGHA YA PROGRAMU</string>
     <string name="k2go_lang_content_label">LUGHA YA MAUDHUI</string>
@@ -1147,11 +1147,11 @@
     <string name="k2go_dash_services_failed">Imejengwa upya, lakini huduma hazikuanza kwa wakati</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Unaweza kuhifadhi mfumo wako kwenye faili, kuurejesha kutoka nakala rudufu, au kusakinisha K2Go upya kutoka mwanzo</string>
-    <string name="k2go_br_desc">Unaweza kuhifadhi mfumo wako kwenye faili, kuurejesha kutoka nakala rudufu, au kusakinisha K2Go upya kutoka mwanzo. K2Go huacha kushiriki maudhui na wengine unapofanya mojawapo ya kazi hizi.</string>
+    <string name="k2go_br_desc">Unaweza kuhifadhi mfumo wako kwenye faili, kuurejesha kutoka nakala rudufu, au kusakinisha Knowledge to Go upya kutoka mwanzo. Programu huacha kushiriki maudhui na wengine unapofanya mojawapo ya kazi hizi.</string>
     <string name="k2go_damaged_body">Usanidi ulisimamishwa kabla ya kukamilika na mfumo hauwezi kuanza. Ili kurejesha, unaweza kurejesha nakala rudufu au kusakinisha upya mfumo kutoka mwanzo.</string>
     <string name="k2go_damaged_recover">Rejesha…</string>
     <string name="k2go_reinstall_title">Sakinisha upya mfumo</string>
-    <string name="k2go_reinstall_sub">Futa K2Go na maudhui kwenye kifaa hiki na usakinishe mfumo mpya kutoka mwanzo</string>
+    <string name="k2go_reinstall_sub">Futa Knowledge to Go na maudhui kwenye kifaa hiki na usakinishe mfumo mpya kutoka mwanzo</string>
     <string name="k2go_reinstall_confirm_title">Kusakinisha upya kutoka mwanzo?</string>
     <string name="k2go_reinstall_confirm_msg">Hii inafuta mfumo wa sasa, ikijumuisha programu zote, maudhui na mipangilio, kisha inasakinisha nakala safi. Kitendo hiki hakiwezi kutenduliwa. Ukitaka kuhifadhi chochote, hifadhi nakala kwanza. Kisha chagua jinsi: ipakue, au inakili kutoka simu nyingine.</string>
     <string name="k2go_reinstall_confirm_yes">Futa na usakinishe upya</string>
@@ -1220,7 +1220,7 @@
     <string name="k2go_connect_step_open">Fungua</string>
     <string name="k2go_clone_join_hotspot_title">Jiunge na mtandao wangu wa hotspot</string>
     <string name="k2go_clone_join_wifi_title">Jiunge na Wi-Fi ile ile</string>
-    <string name="k2go_clone_getapp_caption">Elekeza kamera hapa ili kupakua K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Elekeza kamera hapa ili kupakua Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Huduma zinachukua muda mrefu kuliko kawaida</string>
     <string name="k2go_clone_exit_rescan">Changanua tena kutoka kwa simu nyingine ili kuthibitisha</string>
     <string name="k2go_clone_exit_keep_waiting">Endelea kusubiri</string>
@@ -1300,8 +1300,8 @@
 
     <string name="disk_guard_notif_title">Hifadhi imepungua kwa kiwango cha hatari</string>
     <string name="disk_guard_notif_body">Seva ilisimamishwa ili kuzuia kifaa chako kuishiwa nafasi. Gusa kutuma ripoti.</string>
-    <string name="disk_guard_firehose_title">K2Go ilidhibiti shughuli isiyo ya kawaida</string>
-    <string name="disk_guard_firehose_body">K2Go ilishughulikia mchakato uliokuwa ukitumia hifadhi nyingi mno na kuweka mfumo wako ukiendelea kufanya kazi. Gusa kutuma ripoti.</string>
+    <string name="disk_guard_firehose_title">Shughuli isiyo ya kawaida imedhibitiwa</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go ilishughulikia mchakato uliokuwa ukitumia hifadhi nyingi mno na kuweka mfumo wako ukiendelea kufanya kazi. Gusa kutuma ripoti.</string>
     <string name="k2go_maps_dl_title">Inapakua data ya ramani</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Inaonekana unatumia data ya simu</string>
@@ -1558,7 +1558,7 @@
     <string name="k2go_privacy_restarting">Inaanzisha upya %1$s. Itarudi baada ya takriban sekunde 30.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Simu hii</string>
-    <string name="k2go_about_sec_app">Programu ya K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Maktaba</string>
     <string name="k2go_about_processor">Kichakataji</string>
     <string name="k2go_about_runs_32">Huendesha programu za biti 32</string>

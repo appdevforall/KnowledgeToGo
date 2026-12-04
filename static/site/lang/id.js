@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "Sistem",
     "theme_light": "Terang",
     "theme_dark": "Gelap",
-    "backend_error": "Server K2Go tidak merespons. Pastikan K2Go berjalan di perangkat host dan perangkatmu berada di Wi-Fi yang sama atau tersambung ke hotspotnya."
+    "backend_error": "Server Knowledge to Go tidak merespons. Pastikan Knowledge to Go berjalan di perangkat host dan perangkatmu berada di Wi-Fi yang sama atau tersambung ke hotspotnya."
 };
