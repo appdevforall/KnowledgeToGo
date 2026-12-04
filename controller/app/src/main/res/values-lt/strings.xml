@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Rodo eigą, kol diegiama Knowledge to Go.</string>
     <string name="install_notif_title">Diegiama Knowledge to Go</string>
     <string name="install_notif_cancel">Atšaukti</string>
-    <string name="watchdog_notif_title">K2Go Watchdog aktyvus</string>
+    <string name="watchdog_notif_title">Watchdog aktyvus</string>
     <string name="watchdog_started">Watchdog paleistas</string>
     <string name="watchdog_stopped">Watchdog sustabdytas</string>
     <string name="maintenance_write_failed">Techninės priežiūros įrašymas nepavyko</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Eksportuota sėkmingai!</string>
     <string name="install_msg_export_failed">Eksportuoti nepavyko: %1$s</string>
     <string name="install_error_no_tier">Ei! Pasirinkite diegtiną leidimą (Basic, Standard arba Full).</string>
-    <string name="install_error_no_storage">Nepakanka saugyklos! Atlaisvinkite vietos arba pasirinkite mažesnį leidimą. (Reikia 5 GB saugos rezervo)</string>
+    <string name="install_error_no_storage">Nepakanka saugyklos! Atlaisvinkite vietos arba pasirinkite mažesnį leidimą.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Išpakuojama sistema…\n(Tai užtrunka)</string>
     <string name="install_error_no_archive">Klaida: atsisiųstas archyvas nerastas.</string>
@@ -1700,6 +1700,9 @@
     <string name="k2go_dl_held_metered">Laukiama Wi-Fi. Atsisiuntimas nenaudoja mobiliųjų duomenų, kol to neleisite.</string>
     <string name="k2go_dl_held_offline">Laukiama. Programa paliekama neprisijungus, todėl atsisiuntimas neprisijungia, kol to neleisite.</string>
     <string name="k2go_mod_phase_downloading">Atsisiunčiama…</string>
+    <string name="watchdog_notif_text">Knowledge to Go veikia. Jūsų biblioteka pasiekiama šiame telefone.</string>
+    <string name="k2go_install_refused_title">Biblioteka nebuvo įdiegta</string>
+    <string name="k2go_install_refused_kept">Niekas nebuvo ištrinta. Jūsų dabartinė biblioteka vis dar įdiegta ir veikia kaip anksčiau.</string>
     <string name="k2go_clone_fail_refused">Siunčiantis telefonas nepriėmė kodo. Kodas gali būti iš ankstesnio bendrinimo. Bakstelėkite Bandyti dar kartą ir nuskaitykite kodą, kurį siunčiantis telefonas rodo dabar.</string>
     <string name="k2go_clone_fail_storage">Šis telefonas negalėjo išsaugoti failų. Atmintis gali būti pilna. Atlaisvinkite vietos šiame telefone, tada bakstelėkite Bandyti dar kartą.</string>
     <string name="k2go_clone_fail_timeout">Siunčiantis telefonas nustojo atsakyti. Laikykite abu telefonus arti vienas kito su įjungtais ekranais ir įsitikinkite, kad siunčiantis telefonas vis dar bendrina. Tada bakstelėkite Bandyti dar kartą.</string>

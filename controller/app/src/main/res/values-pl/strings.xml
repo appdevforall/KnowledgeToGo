@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Pokazuje postęp podczas instalacji Knowledge to Go.</string>
     <string name="install_notif_title">Instalowanie Knowledge to Go</string>
     <string name="install_notif_cancel">Anuluj</string>
-    <string name="watchdog_notif_title">Watchdog K2Go aktywny</string>
+    <string name="watchdog_notif_title">Watchdog aktywny</string>
     <string name="watchdog_started">Uruchomiono Watchdog</string>
     <string name="watchdog_stopped">Zatrzymano Watchdog</string>
     <string name="maintenance_write_failed">Zapis konserwacji nie powiódł się</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Eksport zakończony pomyślnie!</string>
     <string name="install_msg_export_failed">Eksport nie powiódł się: %1$s</string>
     <string name="install_error_no_tier">Hej! Wybierz edycję do zainstalowania (Basic, Standard lub Full).</string>
-    <string name="install_error_no_storage">Za mało pamięci! Zwolnij miejsce lub wybierz mniejszą edycję. (Wymagany bufor bezpieczeństwa 5GB)</string>
+    <string name="install_error_no_storage">Za mało pamięci! Zwolnij miejsce lub wybierz mniejszą edycję.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Wypakowywanie systemu…\n(To chwilę potrwa)</string>
     <string name="install_error_no_archive">Błąd: Nie znaleziono pobranego archiwum.</string>
@@ -1693,6 +1693,9 @@
     <string name="k2go_dl_held_metered">Oczekiwanie na Wi-Fi. Pobieranie nie używa danych komórkowych, dopóki na to nie zezwolisz.</string>
     <string name="k2go_dl_held_offline">Oczekiwanie. Aplikacja pozostaje offline, więc pobieranie nie łączy się, dopóki na to nie zezwolisz.</string>
     <string name="k2go_mod_phase_downloading">Pobieranie…</string>
+    <string name="watchdog_notif_text">Knowledge to Go działa. Twoja biblioteka jest dostępna na tym telefonie.</string>
+    <string name="k2go_install_refused_title">Biblioteka nie została zainstalowana</string>
+    <string name="k2go_install_refused_kept">Nic nie zostało usunięte. Twoja obecna biblioteka jest nadal zainstalowana i działa tak jak wcześniej.</string>
     <string name="k2go_clone_fail_refused">Telefon wysyłający nie przyjął kodu. Kod może pochodzić z wcześniejszego udostępniania. Dotknij Ponów i zeskanuj kod, który telefon wysyłający pokazuje teraz.</string>
     <string name="k2go_clone_fail_storage">Ten telefon nie mógł zapisać plików. Pamięć może być pełna. Zwolnij miejsce na tym telefonie, a potem dotknij Ponów.</string>
     <string name="k2go_clone_fail_timeout">Telefon wysyłający przestał odpowiadać. Trzymaj oba telefony blisko siebie z włączonymi ekranami i sprawdź, czy telefon wysyłający nadal udostępnia. Potem dotknij Ponów.</string>

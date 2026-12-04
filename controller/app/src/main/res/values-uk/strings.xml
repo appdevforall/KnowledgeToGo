@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Показує прогрес під час встановлення Knowledge to Go.</string>
     <string name="install_notif_title">Встановлення Knowledge to Go</string>
     <string name="install_notif_cancel">Скасувати</string>
-    <string name="watchdog_notif_title">Watchdog K2Go активний</string>
+    <string name="watchdog_notif_title">Watchdog активний</string>
     <string name="watchdog_started">Watchdog запущено</string>
     <string name="watchdog_stopped">Watchdog зупинено</string>
     <string name="maintenance_write_failed">Помилка запису обслуговування</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Експорт успішно завершено!</string>
     <string name="install_msg_export_failed">Помилка експорту: %1$s</string>
     <string name="install_error_no_tier">Гей! Виберіть видання для встановлення (Basic, Standard або Full).</string>
-    <string name="install_error_no_storage">Недостатньо сховища! Звільніть місце або виберіть менше видання. (Потрібен резерв безпеки 5GB)</string>
+    <string name="install_error_no_storage">Недостатньо сховища! Звільніть місце або виберіть менше видання.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Розпакування системи…\n(Це триває деякий час)</string>
     <string name="install_error_no_archive">Помилка: завантажений архів не знайдено.</string>
@@ -1683,6 +1683,9 @@
     <string name="k2go_dl_held_metered">Очікування Wi-Fi. Завантаження не використовує мобільні дані, доки ви не дозволите.</string>
     <string name="k2go_dl_held_offline">Очікування. Застосунок залишено офлайн, тому завантаження не підключається, доки ви не дозволите.</string>
     <string name="k2go_mod_phase_downloading">Завантаження…</string>
+    <string name="watchdog_notif_text">Knowledge to Go працює. Ваша бібліотека доступна на цьому телефоні.</string>
+    <string name="k2go_install_refused_title">Бібліотеку не встановлено</string>
+    <string name="k2go_install_refused_kept">Нічого не видалено. Ваша поточна бібліотека й далі встановлена та працює як раніше.</string>
     <string name="k2go_clone_fail_refused">Телефон, що надсилає, не прийняв код. Код може бути з попереднього надсилання. Натисніть Повторити й відскануйте код, який телефон, що надсилає, показує зараз.</string>
     <string name="k2go_clone_fail_storage">Цей телефон не зміг зберегти файли. Можливо, пам\'ять заповнена. Звільніть місце на цьому телефоні, потім натисніть Повторити.</string>
     <string name="k2go_clone_fail_timeout">Телефон, що надсилає, перестав відповідати. Тримайте обидва телефони поруч з увімкненими екранами й переконайтеся, що телефон, що надсилає, досі ділиться. Потім натисніть Повторити.</string>

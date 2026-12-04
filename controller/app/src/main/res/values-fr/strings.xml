@@ -94,7 +94,7 @@
     <string name="install_channel_desc">Affiche la progression pendant l\'installation de Knowledge to Go.</string>
     <string name="install_notif_title">Installation de Knowledge to Go</string>
     <string name="install_notif_cancel">Annuler</string>
-    <string name="watchdog_notif_title">K2Go Watchdog actif</string>
+    <string name="watchdog_notif_title">Watchdog actif</string>
     <string name="watchdog_started">Watchdog démarré</string>
     <string name="watchdog_stopped">Watchdog arrêté</string>
 
@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Sauvegarde supprimée avec succès.</string>
 
     <string name="install_error_no_tier">Hé ! Sélectionnez une édition à installer (Basique, Standard ou Complète).</string>
-    <string name="install_error_no_storage">Espace insuffisant ! Veuillez libérer de l\'espace ou choisir une édition plus petite. (Une marge de sécurité de 5 Go est requise)</string>
+    <string name="install_error_no_storage">Espace insuffisant ! Veuillez libérer de l\'espace ou choisir une édition plus petite.</string>
     <string name="install_status_os_download">OS : %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extraction du système...\n(Cela prendra un certain temps)</string>
     <string name="install_error_no_archive">Erreur : Archive téléchargée introuvable.</string>
@@ -1769,6 +1769,9 @@
     <string name="k2go_dl_held_metered">En attente du Wi-Fi. Le téléchargement n\'utilise pas les données mobiles tant que vous ne l\'autorisez pas.</string>
     <string name="k2go_dl_held_offline">En attente. L\'application reste hors ligne, donc le téléchargement ne se connecte pas tant que vous ne l\'autorisez pas.</string>
     <string name="k2go_mod_phase_downloading">Téléchargement…</string>
+    <string name="watchdog_notif_text">Knowledge to Go est en cours d\'exécution. Votre bibliothèque est disponible sur ce téléphone.</string>
+    <string name="k2go_install_refused_title">La bibliothèque n\'a pas été installée</string>
+    <string name="k2go_install_refused_kept">Rien n\'a été supprimé. Votre bibliothèque actuelle est toujours installée et fonctionne comme avant.</string>
     <string name="k2go_clone_fail_refused">Le téléphone qui envoie n\'a pas accepté le code. Le code peut venir d\'un partage précédent. Appuyez sur Réessayer et scannez le code que le téléphone qui envoie affiche maintenant.</string>
     <string name="k2go_clone_fail_storage">Ce téléphone n\'a pas pu enregistrer les fichiers. Il est peut-être plein. Libérez de l\'espace sur ce téléphone, puis appuyez sur Réessayer.</string>
     <string name="k2go_clone_fail_timeout">Le téléphone qui envoie ne répond plus. Gardez les deux téléphones proches avec l\'écran allumé, et vérifiez que le téléphone qui envoie partage toujours. Puis appuyez sur Réessayer.</string>

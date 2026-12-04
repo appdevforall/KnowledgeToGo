@@ -89,7 +89,7 @@
     <string name="install_channel_desc">Muestra el progreso mientras se instala Knowledge to Go.</string>
     <string name="install_notif_title">Instalando Knowledge to Go</string>
     <string name="install_notif_cancel">Cancelar</string>
-    <string name="watchdog_notif_title">K2Go Watchdog Activo</string>
+    <string name="watchdog_notif_title">Watchdog Activo</string>
     <string name="watchdog_started">Watchdog Iniciado</string>
     <string name="watchdog_stopped">Watchdog Detenido</string>
 
@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Respaldo eliminado con éxito.</string>
 
     <string name="install_error_no_tier">¡Oye! Selecciona una edición para instalar (Básica, Estándar o Completa).</string>
-    <string name="install_error_no_storage">¡No hay suficiente almacenamiento! Por favor, libere espacio o elija una edición más pequeña. (Se requiere un margen de seguridad de 5GB)</string>
+    <string name="install_error_no_storage">¡No hay suficiente almacenamiento! Por favor, libere espacio o elija una edición más pequeña.</string>
     <string name="install_status_os_download">SO: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extrayendo sistema...\n(Esto tomará un tiempo)</string>
     <string name="install_error_no_archive">Error: Archivo descargado no encontrado.</string>
@@ -1758,6 +1758,9 @@
     <string name="k2go_dl_held_metered">Esperando Wi-Fi. La descarga no usa datos móviles hasta que lo permitas.</string>
     <string name="k2go_dl_held_offline">En espera. La app se mantiene sin conexión, así que la descarga no se conecta hasta que lo permitas.</string>
     <string name="k2go_mod_phase_downloading">Descargando…</string>
+    <string name="watchdog_notif_text">Knowledge to Go está en marcha. Tu biblioteca está disponible en este teléfono.</string>
+    <string name="k2go_install_refused_title">No se instaló la biblioteca</string>
+    <string name="k2go_install_refused_kept">No se borró nada. Tu biblioteca actual sigue instalada y funciona como antes.</string>
     <string name="k2go_clone_fail_refused">El teléfono que envía no aceptó el código. Puede ser un código de un envío anterior. Toca Reintentar y escanea el código que muestra ahora el teléfono que envía.</string>
     <string name="k2go_clone_fail_storage">Este teléfono no pudo guardar los archivos. Puede estar lleno. Libera espacio en este teléfono y luego toca Reintentar.</string>
     <string name="k2go_clone_fail_timeout">El teléfono que envía dejó de responder. Mantén los dos teléfonos cerca, con la pantalla encendida, y comprueba que el teléfono que envía sigue compartiendo. Luego toca Reintentar.</string>

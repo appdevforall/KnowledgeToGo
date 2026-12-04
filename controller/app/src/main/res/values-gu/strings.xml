@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go ઇન્સ્ટૉલ થઈ રહ્યું હોય ત્યારે પ્રગતિ બતાવે છે.</string>
     <string name="install_notif_title">Knowledge to Go ઇન્સ્ટૉલ થઈ રહ્યું છે</string>
     <string name="install_notif_cancel">રદ કરો</string>
-    <string name="watchdog_notif_title">K2Go Watchdog સક્રિય</string>
+    <string name="watchdog_notif_title">Watchdog સક્રિય</string>
     <string name="watchdog_started">Watchdog શરૂ થયું</string>
     <string name="watchdog_stopped">Watchdog બંધ થયું</string>
     <string name="maintenance_write_failed">જાળવણી લખાણ નિષ્ફળ</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">નિકાસ સફળતાપૂર્વક પૂર્ણ થયો!</string>
     <string name="install_msg_export_failed">નિકાસ નિષ્ફળ: %1$s</string>
     <string name="install_error_no_tier">અરે! ઇન્સ્ટૉલ કરવા માટે એક આવૃત્તિ પસંદ કરો (Basic, Standard, અથવા Full).</string>
-    <string name="install_error_no_storage">પૂરતું સ્ટોરેજ નથી! કૃપા કરી જગ્યા ખાલી કરો અથવા નાની આવૃત્તિ પસંદ કરો. (5GB સલામતી બફર જરૂરી)</string>
+    <string name="install_error_no_storage">પૂરતું સ્ટોરેજ નથી! કૃપા કરી જગ્યા ખાલી કરો અથવા નાની આવૃત્તિ પસંદ કરો.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">સિસ્ટમ કાઢી રહ્યું છે…\n(આમાં થોડો સમય લાગે છે)</string>
     <string name="install_error_no_archive">ભૂલ: ડાઉનલોડ કરેલ આર્કાઇવ મળ્યું નથી.</string>
@@ -1694,6 +1694,9 @@
     <string name="k2go_dl_held_metered">Wi-Fi ની રાહ જોઈ રહ્યું છે. તમે મંજૂરી ન આપો ત્યાં સુધી ડાઉનલોડ મોબાઇલ ડેટા વાપરતું નથી.</string>
     <string name="k2go_dl_held_offline">રાહ જોઈ રહ્યું છે. ઍપ ઑફલાઇન રાખવામાં આવી છે, તેથી તમે મંજૂરી ન આપો ત્યાં સુધી ડાઉનલોડ કનેક્ટ થતું નથી.</string>
     <string name="k2go_mod_phase_downloading">ડાઉનલોડ થઈ રહ્યું છે…</string>
+    <string name="watchdog_notif_text">Knowledge to Go ચાલી રહ્યું છે. તમારી લાઇબ્રેરી આ ફોન પર ઉપલબ્ધ છે.</string>
+    <string name="k2go_install_refused_title">લાઇબ્રેરી ઇન્સ્ટોલ થઈ નથી</string>
+    <string name="k2go_install_refused_kept">કંઈ પણ કાઢી નાખવામાં આવ્યું નથી. તમારી હાલની લાઇબ્રેરી હજી પણ ઇન્સ્ટોલ છે અને પહેલાંની જેમ કામ કરે છે.</string>
     <string name="k2go_clone_fail_refused">મોકલતા ફોને કોડ સ્વીકાર્યો નહીં. કોડ અગાઉના શેરનો હોઈ શકે. ફરી પ્રયાસ પર ટૅપ કરો અને મોકલતો ફોન હમણાં બતાવે છે તે કોડ સ્કૅન કરો.</string>
     <string name="k2go_clone_fail_storage">આ ફોન ફાઇલો સાચવી શક્યો નહીં. તે ભરાઈ ગયો હોઈ શકે. આ ફોન પર થોડી જગ્યા ખાલી કરો, પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
     <string name="k2go_clone_fail_timeout">મોકલતા ફોને જવાબ આપવાનું બંધ કર્યું. બંને ફોન નજીક અને સ્ક્રીન ચાલુ રાખો, અને ખાતરી કરો કે મોકલતો ફોન હજી શેર કરે છે. પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>

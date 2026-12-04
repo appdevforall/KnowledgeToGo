@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go のインストール中に進捗を表示します。</string>
     <string name="install_notif_title">Knowledge to Go をインストール中</string>
     <string name="install_notif_cancel">キャンセル</string>
-    <string name="watchdog_notif_title">K2Go ウォッチドッグ稼働中</string>
+    <string name="watchdog_notif_title">ウォッチドッグ稼働中</string>
     <string name="watchdog_started">ウォッチドッグを開始しました</string>
     <string name="watchdog_stopped">ウォッチドッグを停止しました</string>
     <string name="maintenance_write_failed">メンテナンスの書き込みに失敗しました</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">エクスポートが正常に完了しました！</string>
     <string name="install_msg_export_failed">エクスポートに失敗しました: %1$s</string>
     <string name="install_error_no_tier">インストールするエディションを選択してください（Basic、Standard、Full）。</string>
-    <string name="install_error_no_storage">ストレージが足りません！ 空き容量を確保するか、より小さいエディションを選択してください。（5 GB の安全マージンが必要）</string>
+    <string name="install_error_no_storage">ストレージが足りません！ 空き容量を確保するか、より小さいエディションを選択してください。</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">システムを展開中…\n(しばらくかかります)</string>
     <string name="install_error_no_archive">エラー: ダウンロードしたアーカイブが見つかりません。</string>
@@ -1681,6 +1681,9 @@
     <string name="k2go_dl_held_metered">Wi-Fi を待機中です。許可するまで、ダウンロードにモバイルデータは使用されません。</string>
     <string name="k2go_dl_held_offline">待機中です。アプリはオフラインのままなので、許可するまでダウンロードは接続しません。</string>
     <string name="k2go_mod_phase_downloading">ダウンロード中…</string>
+    <string name="watchdog_notif_text">Knowledge to Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
+    <string name="k2go_install_refused_title">ライブラリはインストールされませんでした</string>
+    <string name="k2go_install_refused_kept">何も削除されていません。現在のライブラリはインストールされたままで、これまでどおり動作します。</string>
     <string name="k2go_clone_fail_refused">送信側のスマートフォンがコードを受け付けませんでした。以前の共有のコードである可能性があります。再試行 をタップし、送信側のスマートフォンに今表示されているコードをスキャンしてください。</string>
     <string name="k2go_clone_fail_storage">このスマートフォンはファイルを保存できませんでした。空き容量がない可能性があります。このスマートフォンの空き容量を増やしてから、再試行 をタップしてください。</string>
     <string name="k2go_clone_fail_timeout">送信側のスマートフォンが応答しなくなりました。2 台を近づけて画面をオンにしたまま、送信側のスマートフォンが共有を続けていることを確認してください。その後、再試行 をタップしてください。</string>

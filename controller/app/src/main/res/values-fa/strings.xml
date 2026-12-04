@@ -82,7 +82,7 @@
     <string name="install_channel_desc">پیشرفت را در حین نصب Knowledge to Go نمایش می‌دهد.</string>
     <string name="install_notif_title">در حال نصب Knowledge to Go</string>
     <string name="install_notif_cancel">لغو</string>
-    <string name="watchdog_notif_title">Watchdog K2Go فعال است</string>
+    <string name="watchdog_notif_title">Watchdog فعال است</string>
     <string name="watchdog_started">Watchdog شروع شد</string>
     <string name="watchdog_stopped">Watchdog متوقف شد</string>
     <string name="maintenance_write_failed">نوشتن نگهداری ناموفق بود</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">صدور با موفقیت کامل شد!</string>
     <string name="install_msg_export_failed">صدور ناموفق بود: %1$s</string>
     <string name="install_error_no_tier">هی! یک نسخه برای نصب انتخاب کنید (Basic، Standard یا Full).</string>
-    <string name="install_error_no_storage">حافظه کافی نیست! لطفاً فضا آزاد کنید یا نسخه کوچک‌تری انتخاب کنید. (۵ گیگابایت حافظه ایمنی لازم است)</string>
+    <string name="install_error_no_storage">حافظه کافی نیست! لطفاً فضا آزاد کنید یا نسخه کوچک‌تری انتخاب کنید.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">در حال استخراج سیستم…\n(این کار مدتی طول می‌کشد)</string>
     <string name="install_error_no_archive">خطا: بایگانی دانلودشده یافت نشد.</string>
@@ -1681,6 +1681,9 @@
     <string name="k2go_dl_held_metered">در انتظار Wi-Fi. دانلود تا زمانی که اجازه ندهید از داده تلفن همراه استفاده نمی‌کند.</string>
     <string name="k2go_dl_held_offline">در انتظار. برنامه آفلاین نگه داشته شده است، بنابراین دانلود تا زمانی که اجازه ندهید وصل نمی‌شود.</string>
     <string name="k2go_mod_phase_downloading">در حال دانلود…</string>
+    <string name="watchdog_notif_text">Knowledge to Go در حال اجراست. کتابخانه شما در این تلفن در دسترس است.</string>
+    <string name="k2go_install_refused_title">کتابخانه نصب نشد</string>
+    <string name="k2go_install_refused_kept">چیزی حذف نشد. کتابخانهٔ فعلی شما همچنان نصب است و مثل قبل کار می‌کند.</string>
     <string name="k2go_clone_fail_refused">گوشی فرستنده کد را نپذیرفت. ممکن است کد مربوط به اشتراک‌گذاری قبلی باشد. روی تلاش دوباره ضربه بزنید و کدی را که گوشی فرستنده اکنون نشان می‌دهد اسکن کنید.</string>
     <string name="k2go_clone_fail_storage">این گوشی نتوانست فایل‌ها را ذخیره کند. ممکن است حافظه پر باشد. در این گوشی فضا آزاد کنید، سپس روی تلاش دوباره ضربه بزنید.</string>
     <string name="k2go_clone_fail_timeout">گوشی فرستنده دیگر پاسخ نمی‌دهد. هر دو گوشی را نزدیک هم و با صفحه روشن نگه دارید و مطمئن شوید که گوشی فرستنده هنوز اشتراک‌گذاری می‌کند. سپس روی تلاش دوباره ضربه بزنید.</string>

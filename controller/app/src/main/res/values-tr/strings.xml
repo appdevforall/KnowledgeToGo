@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go yüklenirken ilerlemeyi gösterir.</string>
     <string name="install_notif_title">Knowledge to Go yükleniyor</string>
     <string name="install_notif_cancel">İptal</string>
-    <string name="watchdog_notif_title">K2Go Watchdog etkin</string>
+    <string name="watchdog_notif_title">Watchdog etkin</string>
     <string name="watchdog_started">Watchdog başlatıldı</string>
     <string name="watchdog_stopped">Watchdog durduruldu</string>
     <string name="maintenance_write_failed">Bakım yazma işlemi başarısız</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Aktarma başarıyla tamamlandı!</string>
     <string name="install_msg_export_failed">Aktarma başarısız: %1$s</string>
     <string name="install_error_no_tier">Merhaba! Yüklenecek bir sürüm seçin (Basic, Standard veya Full).</string>
-    <string name="install_error_no_storage">Yeterli depolama yok! Lütfen yer açın veya daha küçük bir sürüm seçin. (5 GB güvenlik payı gerekli)</string>
+    <string name="install_error_no_storage">Yeterli depolama yok! Lütfen yer açın veya daha küçük bir sürüm seçin.</string>
     <string name="install_status_os_download">İşletim sistemi: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Sistem çıkarılıyor…\n(Bu biraz sürer)</string>
     <string name="install_error_no_archive">Hata: İndirilen arşiv bulunamadı.</string>
@@ -1681,6 +1681,9 @@
     <string name="k2go_dl_held_metered">Wi-Fi bekleniyor. Siz izin verene kadar indirme mobil veri kullanmaz.</string>
     <string name="k2go_dl_held_offline">Bekleniyor. Uygulama çevrimdışı tutuluyor, bu yüzden siz izin verene kadar indirme bağlanmaz.</string>
     <string name="k2go_mod_phase_downloading">İndiriliyor…</string>
+    <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Kitaplığınız bu telefonda kullanılabilir.</string>
+    <string name="k2go_install_refused_title">Kitaplık yüklenmedi</string>
+    <string name="k2go_install_refused_kept">Hiçbir şey silinmedi. Mevcut kitaplığınız hâlâ yüklü ve eskisi gibi çalışıyor.</string>
     <string name="k2go_clone_fail_refused">Gönderen telefon kodu kabul etmedi. Kod önceki bir paylaşıma ait olabilir. Yeniden dene\'ye dokunun ve gönderen telefonun şu anda gösterdiği kodu tarayın.</string>
     <string name="k2go_clone_fail_storage">Bu telefon dosyaları kaydedemedi. Depolama dolu olabilir. Bu telefonda yer açın, sonra Yeniden dene\'ye dokunun.</string>
     <string name="k2go_clone_fail_timeout">Gönderen telefon yanıt vermeyi bıraktı. İki telefonu ekranları açık olarak birbirine yakın tutun ve gönderen telefonun hâlâ paylaştığından emin olun. Sonra Yeniden dene\'ye dokunun.</string>

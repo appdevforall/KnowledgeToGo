@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Viser fremdrift mens Knowledge to Go installeres.</string>
     <string name="install_notif_title">Installerer Knowledge to Go</string>
     <string name="install_notif_cancel">Avbryt</string>
-    <string name="watchdog_notif_title">K2Go Watchdog aktiv</string>
+    <string name="watchdog_notif_title">Watchdog aktiv</string>
     <string name="watchdog_started">Watchdog startet</string>
     <string name="watchdog_stopped">Watchdog stoppet</string>
     <string name="maintenance_write_failed">Vedlikeholdsskriving mislyktes</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Eksport fullført!</string>
     <string name="install_msg_export_failed">Eksport mislyktes: %1$s</string>
     <string name="install_error_no_tier">Hei! Velg en utgave å installere (Basic, Standard eller Full).</string>
-    <string name="install_error_no_storage">Ikke nok lagringsplass! Frigjør plass eller velg en mindre utgave. (5 GB sikkerhetsbuffer kreves)</string>
+    <string name="install_error_no_storage">Ikke nok lagringsplass! Frigjør plass eller velg en mindre utgave.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Pakker ut systemet…\n(Dette tar en stund)</string>
     <string name="install_error_no_archive">Feil: Nedlastet arkiv ikke funnet.</string>
@@ -1691,6 +1691,9 @@
     <string name="k2go_dl_held_metered">Venter på Wi-Fi. Nedlastingen bruker ikke mobildata før du tillater det.</string>
     <string name="k2go_dl_held_offline">Venter. Appen holdes offline, så nedlastingen kobler ikke til før du tillater det.</string>
     <string name="k2go_mod_phase_downloading">Laster ned…</string>
+    <string name="watchdog_notif_text">Knowledge to Go kjører. Biblioteket ditt er tilgjengelig på denne telefonen.</string>
+    <string name="k2go_install_refused_title">Biblioteket ble ikke installert</string>
+    <string name="k2go_install_refused_kept">Ingenting ble slettet. Det nåværende biblioteket ditt er fortsatt installert og fungerer som før.</string>
     <string name="k2go_clone_fail_refused">Den sendende telefonen godtok ikke koden. Koden kan være fra en tidligere deling. Trykk på Prøv igjen og skann koden som den sendende telefonen viser nå.</string>
     <string name="k2go_clone_fail_storage">Denne telefonen kunne ikke lagre filene. Lagringen kan være full. Frigjør plass på denne telefonen, og trykk deretter på Prøv igjen.</string>
     <string name="k2go_clone_fail_timeout">Den sendende telefonen sluttet å svare. Hold begge telefonene nær hverandre med skjermene på, og sjekk at den sendende telefonen fortsatt deler. Trykk deretter på Prøv igjen.</string>

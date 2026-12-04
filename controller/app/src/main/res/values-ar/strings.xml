@@ -82,7 +82,7 @@
     <string name="install_channel_desc">يعرض التقدم أثناء تثبيت Knowledge to Go.</string>
     <string name="install_notif_title">جارٍ تثبيت Knowledge to Go</string>
     <string name="install_notif_cancel">إلغاء</string>
-    <string name="watchdog_notif_title">مراقبة K2Go نشطة</string>
+    <string name="watchdog_notif_title">المراقبة نشطة</string>
     <string name="watchdog_started">بدأت المراقبة</string>
     <string name="watchdog_stopped">توقفت المراقبة</string>
     <string name="maintenance_write_failed">فشلت كتابة الصيانة</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">اكتمل التصدير بنجاح!</string>
     <string name="install_msg_export_failed">فشل التصدير: %1$s</string>
     <string name="install_error_no_tier">مرحبًا! اختر إصدارًا للتثبيت (Basic أو Standard أو Full).</string>
-    <string name="install_error_no_storage">لا يوجد تخزين كافٍ! يرجى تحرير مساحة أو اختيار إصدار أصغر. (مطلوب هامش أمان 5 غيغابايت)</string>
+    <string name="install_error_no_storage">لا يوجد تخزين كافٍ! يرجى تحرير مساحة أو اختيار إصدار أصغر.</string>
     <string name="install_status_os_download">نظام التشغيل: %1$d%% | %2$s</string>
     <string name="install_status_extracting">جارٍ استخراج النظام…\n(يستغرق هذا بعض الوقت)</string>
     <string name="install_error_no_archive">خطأ: لم يتم العثور على الأرشيف المُنزَّل.</string>
@@ -1685,6 +1685,9 @@
     <string name="k2go_dl_held_metered">في انتظار شبكة الواي فاي. لن يستخدم التنزيل بيانات الجوال حتى تسمح بذلك.</string>
     <string name="k2go_dl_held_offline">في الانتظار. التطبيق مضبوط على البقاء دون اتصال، لذلك لن يتصل التنزيل حتى تسمح بذلك.</string>
     <string name="k2go_mod_phase_downloading">جارٍ التنزيل…</string>
+    <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
+    <string name="k2go_install_refused_title">لم يتم تثبيت المكتبة</string>
+    <string name="k2go_install_refused_kept">لم يُحذف أي شيء. مكتبتك الحالية ما زالت مثبتة وتعمل كما كانت من قبل.</string>
     <string name="k2go_clone_fail_refused">لم يقبل الهاتف المُرسِل الرمز. قد يكون الرمز من مشاركة سابقة. اضغط إعادة المحاولة وامسح الرمز الذي يعرضه الهاتف المُرسِل الآن.</string>
     <string name="k2go_clone_fail_storage">تعذّر على هذا الهاتف حفظ الملفات. قد تكون مساحته ممتلئة. حرّر بعض المساحة على هذا الهاتف، ثم اضغط إعادة المحاولة.</string>
     <string name="k2go_clone_fail_timeout">توقف الهاتف المُرسِل عن الاستجابة. أبقِ الهاتفين بالقرب من بعضهما وشاشتيهما مضاءتين، وتأكد من أن الهاتف المُرسِل لا يزال يشارك. ثم اضغط إعادة المحاولة.</string>

@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Приказује напредак док се Knowledge to Go инсталира.</string>
     <string name="install_notif_title">Инсталирање Knowledge to Go</string>
     <string name="install_notif_cancel">Откажи</string>
-    <string name="watchdog_notif_title">K2Go Watchdog активан</string>
+    <string name="watchdog_notif_title">Watchdog активан</string>
     <string name="watchdog_started">Watchdog покренут</string>
     <string name="watchdog_stopped">Watchdog заустављен</string>
     <string name="maintenance_write_failed">Уписивање одржавања није успело</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Извоз успешно завршен!</string>
     <string name="install_msg_export_failed">Извоз није успео: %1$s</string>
     <string name="install_error_no_tier">Хеј! Изаберите издање за инсталацију (Basic, Standard или Full).</string>
-    <string name="install_error_no_storage">Нема довољно складишта! Ослободите простор или изаберите мање издање. (Потребан је бафер безбедности од 5GB)</string>
+    <string name="install_error_no_storage">Нема довољно складишта! Ослободите простор или изаберите мање издање.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Распакивање система…\n(Ово потраје)</string>
     <string name="install_error_no_archive">Грешка: Преузета архива није пронађена.</string>
@@ -1695,6 +1695,9 @@
     <string name="k2go_dl_held_metered">Чекање на Wi-Fi. Преузимање не користи мобилне податке док то не дозволите.</string>
     <string name="k2go_dl_held_offline">Чекање. Апликација је задржана офлајн, па се преузимање не повезује док то не дозволите.</string>
     <string name="k2go_mod_phase_downloading">Преузимање…</string>
+    <string name="watchdog_notif_text">Knowledge to Go ради. Ваша библиотека је доступна на овом телефону.</string>
+    <string name="k2go_install_refused_title">Библиотека није инсталирана</string>
+    <string name="k2go_install_refused_kept">Ништа није обрисано. Ваша тренутна библиотека је и даље инсталирана и ради као и раније.</string>
     <string name="k2go_clone_fail_refused">Телефон који шаље није прихватио код. Код може бити из ранијег дељења. Додирните Покушај поново и скенирајте код који телефон који шаље сада приказује.</string>
     <string name="k2go_clone_fail_storage">Овај телефон није могао да сачува датотеке. Меморија може бити пуна. Ослободите простор на овом телефону, а затим додирните Покушај поново.</string>
     <string name="k2go_clone_fail_timeout">Телефон који шаље је престао да одговара. Држите оба телефона близу, са укљученим екранима, и проверите да ли телефон који шаље и даље дели. Затим додирните Покушај поново.</string>

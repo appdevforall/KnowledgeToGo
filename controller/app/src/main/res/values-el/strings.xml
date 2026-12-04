@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Εμφανίζει την πρόοδο κατά την εγκατάσταση του Knowledge to Go.</string>
     <string name="install_notif_title">Εγκατάσταση του Knowledge to Go</string>
     <string name="install_notif_cancel">Άκυρο</string>
-    <string name="watchdog_notif_title">Το Watchdog K2Go είναι ενεργό</string>
+    <string name="watchdog_notif_title">Το Watchdog είναι ενεργό</string>
     <string name="watchdog_started">Το Watchdog ξεκίνησε</string>
     <string name="watchdog_stopped">Το Watchdog σταμάτησε</string>
     <string name="maintenance_write_failed">Η εγγραφή συντήρησης απέτυχε</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Η εξαγωγή ολοκληρώθηκε επιτυχώς!</string>
     <string name="install_msg_export_failed">Η εξαγωγή απέτυχε: %1$s</string>
     <string name="install_error_no_tier">Έι! Επιλέξτε μια έκδοση για εγκατάσταση (Basic, Standard ή Full).</string>
-    <string name="install_error_no_storage">Ανεπαρκής χώρος αποθήκευσης! Ελευθερώστε χώρο ή επιλέξτε μικρότερη έκδοση. (Απαιτείται buffer ασφαλείας 5GB)</string>
+    <string name="install_error_no_storage">Ανεπαρκής χώρος αποθήκευσης! Ελευθερώστε χώρο ή επιλέξτε μικρότερη έκδοση.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Εξαγωγή συστήματος…\n(Αυτό διαρκεί λίγη ώρα)</string>
     <string name="install_error_no_archive">Σφάλμα: Δεν βρέθηκε το ληφθέν αρχείο.</string>
@@ -1688,6 +1688,9 @@
     <string name="k2go_dl_held_metered">Αναμονή για Wi-Fi. Η λήψη δεν χρησιμοποιεί δεδομένα κινητής μέχρι να το επιτρέψετε.</string>
     <string name="k2go_dl_held_offline">Αναμονή. Η εφαρμογή διατηρείται εκτός σύνδεσης, οπότε η λήψη δεν συνδέεται μέχρι να το επιτρέψετε.</string>
     <string name="k2go_mod_phase_downloading">Λήψη…</string>
+    <string name="watchdog_notif_text">Το Knowledge to Go εκτελείται. Η βιβλιοθήκη σας είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
+    <string name="k2go_install_refused_title">Η βιβλιοθήκη δεν εγκαταστάθηκε</string>
+    <string name="k2go_install_refused_kept">Δεν διαγράφηκε τίποτα. Η τρέχουσα βιβλιοθήκη σας είναι ακόμη εγκατεστημένη και λειτουργεί όπως πριν.</string>
     <string name="k2go_clone_fail_refused">Το τηλέφωνο αποστολής δεν δέχτηκε τον κωδικό. Ο κωδικός μπορεί να είναι από προηγούμενη κοινή χρήση. Πατήστε Επανάληψη και σαρώστε τον κωδικό που δείχνει τώρα το τηλέφωνο αποστολής.</string>
     <string name="k2go_clone_fail_storage">Αυτό το τηλέφωνο δεν μπόρεσε να αποθηκεύσει τα αρχεία. Μπορεί να είναι γεμάτο. Ελευθερώστε χώρο σε αυτό το τηλέφωνο και, στη συνέχεια, πατήστε Επανάληψη.</string>
     <string name="k2go_clone_fail_timeout">Το τηλέφωνο αποστολής σταμάτησε να απαντά. Κρατήστε τα δύο τηλέφωνα κοντά με τις οθόνες αναμμένες και βεβαιωθείτε ότι το τηλέφωνο αποστολής εξακολουθεί να μοιράζεται. Στη συνέχεια, πατήστε Επανάληψη.</string>

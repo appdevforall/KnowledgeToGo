@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Knowledge to Go நிறுவப்படும்போது முன்னேற்றத்தைக் காட்டுகிறது.</string>
     <string name="install_notif_title">Knowledge to Go நிறுவுகிறது</string>
     <string name="install_notif_cancel">ரத்துசெய்</string>
-    <string name="watchdog_notif_title">K2Go Watchdog செயலில் உள்ளது</string>
+    <string name="watchdog_notif_title">Watchdog செயலில் உள்ளது</string>
     <string name="watchdog_started">Watchdog தொடங்கியது</string>
     <string name="watchdog_stopped">Watchdog நிறுத்தப்பட்டது</string>
     <string name="maintenance_write_failed">பராமரிப்பு எழுதுதல் தோல்வியடைந்தது</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">ஏற்றுமதி வெற்றிகரமாக முடிந்தது!</string>
     <string name="install_msg_export_failed">ஏற்றுமதி தோல்வியடைந்தது: %1$s</string>
     <string name="install_error_no_tier">ஹேய்! நிறுவ ஒரு பதிப்பைத் தேர்ந்தெடுக்கவும் (Basic, Standard அல்லது Full).</string>
-    <string name="install_error_no_storage">போதிய சேமிப்பகம் இல்லை! இடத்தை விடுவிக்கவும் அல்லது சிறிய பதிப்பைத் தேர்ந்தெடுக்கவும். (5GB பாதுகாப்பு இடையகம் தேவை)</string>
+    <string name="install_error_no_storage">போதிய சேமிப்பகம் இல்லை! இடத்தை விடுவிக்கவும் அல்லது சிறிய பதிப்பைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">அமைப்பைப் பிரித்தெடுக்கிறது…\n(இது சிறிது நேரம் ஆகும்)</string>
     <string name="install_error_no_archive">பிழை: பதிவிறக்கப்பட்ட காப்பகம் கிடைக்கவில்லை.</string>
@@ -1701,6 +1701,9 @@
     <string name="k2go_dl_held_metered">Wi-Fi க்காகக் காத்திருக்கிறது. நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் மொபைல் டேட்டாவைப் பயன்படுத்தாது.</string>
     <string name="k2go_dl_held_offline">காத்திருக்கிறது. பயன்பாடு ஆஃப்லைனில் வைக்கப்பட்டுள்ளது, எனவே நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் இணைக்காது.</string>
     <string name="k2go_mod_phase_downloading">பதிவிறக்கப்படுகிறது…</string>
+    <string name="watchdog_notif_text">Knowledge to Go இயங்குகிறது. உங்கள் நூலகம் இந்த ஃபோனில் கிடைக்கிறது.</string>
+    <string name="k2go_install_refused_title">நூலகம் நிறுவப்படவில்லை</string>
+    <string name="k2go_install_refused_kept">எதுவும் நீக்கப்படவில்லை. உங்கள் தற்போதைய நூலகம் இன்னும் நிறுவப்பட்டுள்ளது, முன்பு போலவே செயல்படுகிறது.</string>
     <string name="k2go_clone_fail_refused">அனுப்பும் ஃபோன் குறியீட்டை ஏற்கவில்லை. குறியீடு முந்தைய பகிர்வினுடையதாக இருக்கலாம். மீண்டும் முயற்சி என்பதைத் தட்டி, அனுப்பும் ஃபோன் இப்போது காட்டும் குறியீட்டை ஸ்கேன் செய்யவும்.</string>
     <string name="k2go_clone_fail_storage">இந்த ஃபோனால் கோப்புகளைச் சேமிக்க முடியவில்லை. சேமிப்பகம் நிரம்பியிருக்கலாம். இந்த ஃபோனில் இடத்தைக் காலியாக்கி, பின்னர் மீண்டும் முயற்சி என்பதைத் தட்டவும்.</string>
     <string name="k2go_clone_fail_timeout">அனுப்பும் ஃபோன் பதிலளிப்பதை நிறுத்தியது. இரண்டு ஃபோன்களையும் திரை இயக்கத்தில் அருகருகே வைத்து, அனுப்பும் ஃபோன் இன்னும் பகிர்கிறதா என்பதை உறுதிசெய்யவும். பின்னர் மீண்டும் முயற்சி என்பதைத் தட்டவும்.</string>

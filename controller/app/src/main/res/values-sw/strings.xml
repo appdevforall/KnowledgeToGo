@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Inaonyesha maendeleo wakati Knowledge to Go inasakinishwa.</string>
     <string name="install_notif_title">Inasakinisha Knowledge to Go</string>
     <string name="install_notif_cancel">Ghairi</string>
-    <string name="watchdog_notif_title">Watchdog ya K2Go Inafanya Kazi</string>
+    <string name="watchdog_notif_title">Watchdog Inafanya Kazi</string>
     <string name="watchdog_started">Watchdog Imeanzishwa</string>
     <string name="watchdog_stopped">Watchdog Imesimamishwa</string>
     <string name="maintenance_write_failed">Uandishi wa matengenezo umeshindwa</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Uhamishaji umekamilika kwa mafanikio!</string>
     <string name="install_msg_export_failed">Uhamishaji umeshindwa: %1$s</string>
     <string name="install_error_no_tier">Habari! Chagua toleo la kusakinisha (Basic, Standard, au Full).</string>
-    <string name="install_error_no_storage">Hifadhi haitoshi! Tafadhali fungua nafasi au chagua toleo dogo zaidi. (Nafasi ya usalama ya 5GB inahitajika)</string>
+    <string name="install_error_no_storage">Hifadhi haitoshi! Tafadhali fungua nafasi au chagua toleo dogo zaidi.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Inatoa mfumo…\n(Hii inachukua muda)</string>
     <string name="install_error_no_archive">Hitilafu: Kumbukumbu iliyopakuliwa haijapatikana.</string>
@@ -1701,6 +1701,9 @@
     <string name="k2go_dl_held_metered">Inasubiri Wi-Fi. Upakuaji hautumii data ya simu hadi utakaporuhusu.</string>
     <string name="k2go_dl_held_offline">Inasubiri. Programu imewekwa nje ya mtandao, kwa hivyo upakuaji hauunganishi hadi utakaporuhusu.</string>
     <string name="k2go_mod_phase_downloading">Inapakua…</string>
+    <string name="watchdog_notif_text">Knowledge to Go inafanya kazi. Maktaba yako inapatikana kwenye simu hii.</string>
+    <string name="k2go_install_refused_title">Maktaba haikusakinishwa</string>
+    <string name="k2go_install_refused_kept">Hakuna kilichofutwa. Maktaba yako ya sasa bado imesakinishwa na inafanya kazi kama awali.</string>
     <string name="k2go_clone_fail_refused">Simu inayotuma haikukubali msimbo. Msimbo unaweza kuwa wa ushiriki wa awali. Gusa Jaribu tena na uchanganue msimbo ambao simu inayotuma inaonyesha sasa.</string>
     <string name="k2go_clone_fail_storage">Simu hii haikuweza kuhifadhi faili. Inaweza kuwa imejaa. Futa nafasi kwenye simu hii, kisha gusa Jaribu tena.</string>
     <string name="k2go_clone_fail_timeout">Simu inayotuma imeacha kujibu. Weka simu zote mbili karibu na skrini zikiwa zimewashwa, na uhakikishe simu inayotuma bado inashiriki. Kisha gusa Jaribu tena.</string>

@@ -82,7 +82,7 @@
     <string name="install_channel_desc">Toont de voortgang terwijl Knowledge to Go wordt geïnstalleerd.</string>
     <string name="install_notif_title">Knowledge to Go installeren</string>
     <string name="install_notif_cancel">Annuleren</string>
-    <string name="watchdog_notif_title">K2Go-watchdog actief</string>
+    <string name="watchdog_notif_title">Watchdog actief</string>
     <string name="watchdog_started">Watchdog gestart</string>
     <string name="watchdog_stopped">Watchdog gestopt</string>
     <string name="maintenance_write_failed">Onderhoudsschrijfactie mislukt</string>
@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export succesvol voltooid!</string>
     <string name="install_msg_export_failed">Export mislukt: %1$s</string>
     <string name="install_error_no_tier">Hé! Selecteer een editie om te installeren (Basic, Standard of Full).</string>
-    <string name="install_error_no_storage">Onvoldoende opslag! Maak ruimte vrij of kies een kleinere editie. (5 GB veiligheidsmarge vereist)</string>
+    <string name="install_error_no_storage">Onvoldoende opslag! Maak ruimte vrij of kies een kleinere editie.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Systeem uitpakken…\n(Dit duurt even)</string>
     <string name="install_error_no_archive">Fout: gedownload archief niet gevonden.</string>
@@ -1681,6 +1681,9 @@
     <string name="k2go_dl_held_metered">Wachten op Wi-Fi. De download gebruikt geen mobiele data totdat je het toestaat.</string>
     <string name="k2go_dl_held_offline">Wachten. De app blijft offline, dus de download maakt geen verbinding totdat je het toestaat.</string>
     <string name="k2go_mod_phase_downloading">Downloaden…</string>
+    <string name="watchdog_notif_text">Knowledge to Go is actief. Je bibliotheek is beschikbaar op deze telefoon.</string>
+    <string name="k2go_install_refused_title">De bibliotheek is niet geïnstalleerd</string>
+    <string name="k2go_install_refused_kept">Er is niets verwijderd. Je huidige bibliotheek is nog steeds geïnstalleerd en werkt zoals voorheen.</string>
     <string name="k2go_clone_fail_refused">De verzendende telefoon heeft de code niet geaccepteerd. De code kan van een eerdere deelsessie zijn. Tik op Opnieuw en scan de code die de verzendende telefoon nu toont.</string>
     <string name="k2go_clone_fail_storage">Deze telefoon kon de bestanden niet opslaan. De opslag kan vol zijn. Maak ruimte vrij op deze telefoon en tik dan op Opnieuw.</string>
     <string name="k2go_clone_fail_timeout">De verzendende telefoon reageert niet meer. Houd beide telefoons dicht bij elkaar met het scherm aan en controleer of de verzendende telefoon nog deelt. Tik daarna op Opnieuw.</string>
