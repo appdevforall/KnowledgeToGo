@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:libnano.so",
+  "name": "GNU nano",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) Free Software Foundation, Inc. and others. Includes ncurses (X11 license, ncurses variant). Built from termux-packages by tools/proot-builder.",
+  "website": "https://www.nano-editor.org",
+  "scm": {
+    "url": "https://git.savannah.gnu.org/cgit/nano.git"
+  },
+  "tag": "native"
+}

@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:expat",
+  "name": "Expat (in aria2)",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper. Copyright (c) 2001-2025 Expat maintainers.",
+  "website": "https://libexpat.github.io",
+  "scm": {
+    "url": "https://github.com/libexpat/libexpat"
+  },
+  "tag": "native"
+}

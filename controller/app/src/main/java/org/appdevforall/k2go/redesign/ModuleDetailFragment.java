@@ -85,10 +85,10 @@ public class ModuleDetailFragment extends Fragment {
             root.findViewById(R.id.k2go_moddet_includes).setVisibility(View.GONE);
         }
 
-        String lic = ModuleCards.license(c.key());
-        TextView licView = root.findViewById(R.id.k2go_moddet_license);
-        if (lic != null) licView.setText(getString(R.string.k2go_mod_license_fmt, lic));
-        else licView.setVisibility(View.GONE);
+        // K2GO-605: the license comes from the one license catalog (Settings > About).
+        org.appdevforall.k2go.licenses.presentation.LicenseLine.bind(this,
+                root.findViewById(R.id.k2go_moddet_license),
+                org.appdevforall.k2go.licenses.presentation.LicenseLine.module(c.key()));
 
         // ADFA-5104: the detail offered Install now and Schedule on a module that is already
         // installed. The hub stopped doing that; this screen is one tap behind it, and it is the

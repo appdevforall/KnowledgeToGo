@@ -1,0 +1,14 @@
+{
+  "uniqueId": "app:termux",
+  "name": "Termux (terminal emulator and shared code)",
+  "licenses": [
+    "GPL-3.0-only",
+    "Apache-2.0",
+    "MIT"
+  ],
+  "description": "Copyright (C) Termux. The app module is GPL-3.0-only; terminal-emulator and terminal-view are Apache-2.0; termux-shared is MIT with some files under other licenses. Ships libtermux.so.",
+  "scm": {
+    "url": "https://github.com/appdevforall/termux-app"
+  },
+  "tag": "app"
+}

@@ -1,0 +1,12 @@
+{
+  "uniqueId": "module:calibreweb",
+  "name": "Calibre-Web",
+  "licenses": [
+    "GPL-3.0"
+  ],
+  "description": "Copyright (C) Calibre-Web contributors.",
+  "scm": {
+    "url": "https://github.com/janeczku/calibre-web"
+  },
+  "tag": "library"
+}

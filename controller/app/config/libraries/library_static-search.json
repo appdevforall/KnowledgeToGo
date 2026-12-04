@@ -1,0 +1,12 @@
+{
+  "uniqueId": "library:static-search",
+  "name": "static-osm-indexer (map search)",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright (c) Jacopo Farina.",
+  "scm": {
+    "url": "https://github.com/jacopofar/static-osm-indexer"
+  },
+  "tag": "library"
+}

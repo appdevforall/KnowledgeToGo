@@ -102,8 +102,8 @@
 
 
     <string name="watchdog_channel_desc">Ensures services remain active when screen is off.</string>
-    <string name="watchdog_channel_name">K2Go Watchdog Service</string>
-    <string name="install_channel_name">K2Go Installer</string>
+    <string name="watchdog_channel_name">Watchdog service</string>
+    <string name="install_channel_name">Installer</string>
     <string name="install_channel_desc">Shows progress while Knowledge to Go is being installed.</string>
     <string name="install_notif_title">Installing Knowledge to Go</string>
     <string name="install_notif_cancel">Cancel</string>
@@ -421,10 +421,10 @@
 
     <string name="terminal_locked">Terminal locked (Scroll enabled)</string>
     <string name="terminal_unlocked">Terminal unlocked (Swipe down to hide)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Keeps terminal sessions running in the background.</string>
-    <string name="terminal_notif_title">K2Go terminal active</string>
-    <string name="terminal_notif_text">A terminal session is running in the background.</string>
+    <string name="terminal_notif_title">Terminal active</string>
+    <string name="terminal_notif_text">A Knowledge to Go terminal session is running in the background.</string>
     <string name="terminal_crash_title">Terminal Spawn Crash</string>
     <string name="terminal_copied_toast">Copied text</string>
     <string name="sessions_title">SESSIONS</string>
@@ -510,7 +510,7 @@
     <string name="feedback_empty_message">Please write your feedback first.</string>
     <string name="feedback_no_email_app">No email app found.</string>
     <string name="feedback_share_copied">Report text copied — paste it if it didn\'t come through</string>
-    <string name="crash_report_title">K2Go closed unexpectedly</string>
+    <string name="crash_report_title">Knowledge to Go closed unexpectedly</string>
     <string name="crash_report_subtitle">Send this report to help us fix it? You can review what\'s included below.</string>
     <string name="crash_report_send">Send report</string>
     <string name="crash_report_dismiss">Dismiss</string>
@@ -579,7 +579,7 @@
     <string name="k2go_back">Back</string>
     <string name="k2go_choose_edition">CHOOSE AN EDITION</string>
     <string name="k2go_copy_from_phone">Copy from a phone</string>
-    <string name="k2go_clone_subtitle">Copy the K2Go app and its library onto another phone</string>
+    <string name="k2go_clone_subtitle">Copy the Knowledge to Go app and its library onto another phone</string>
     <string name="k2go_get_started">Get started</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Internet download</string>
@@ -612,8 +612,8 @@
     <string name="k2go_storage">Storage</string>
     <string name="k2go_step1_note">Apps are the programs that open content. Select the ones you want. You can add the content for the apps in Step 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Allows K2Go to send notifications about download progress</string>
-    <string name="k2go_perm_keep_running_sub">Allows K2Go to keep running in the background</string>
+    <string name="k2go_perm_notifications_sub">Allows Knowledge to Go to send notifications about download progress</string>
+    <string name="k2go_perm_keep_running_sub">Allows Knowledge to Go to keep running in the background</string>
     <string name="k2go_perm_storage_sub">Store and share content on this device</string>
     <string name="k2go_internet_download_sub">system + content · 3 GB+</string>
     <string name="k2go_receive">Receive</string>
@@ -624,15 +624,15 @@
          it. Remove this note when it is wired to a screen again. -->
     <string name="k2go_wiz_choose_language">Choose language</string>
     <string name="k2go_wiz_language_sub">Sets the language for the app and content.</string>
-    <string name="k2go_wiz_permissions_title">Give K2Go permissions</string>
+    <string name="k2go_wiz_permissions_title">Give Knowledge to Go permissions</string>
     <string name="k2go_wiz_permissions_sub">The following permissions are required. The app may ask for additional permissions when you share your library.</string>
     <string name="k2go_continue">Continue</string>
     <string name="k2go_wiz_setup_sub">Choose how to get your library</string>
     <string name="k2go_settings_language">Language</string>
     <string name="k2go_settings_about">About</string>
     <string name="k2go_settings_advanced">Advanced</string>
-    <string name="k2go_settings_turn_off">Turn off K2Go</string>
-    <string name="k2go_settings_running_note">K2Go keeps running in the background until you turn it off.</string>
+    <string name="k2go_settings_turn_off">Turn off Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go keeps running in the background until you turn it off.</string>
     <!-- ADFA-4795: Settings menu + Advanced sub-screen (method-arg literals) -->
     <string name="k2go_settings_theme">Theme</string>
     <string name="k2go_settings_help">Help</string>
@@ -656,7 +656,7 @@
     <string name="k2go_theme_light">Light</string>
     <string name="k2go_theme_system">Follow system</string>
     <string name="k2go_theme_dark">Dark</string>
-    <string name="k2go_settings_turnoff_title">Turn off K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Turn off Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">This stops the library and closes the app. To exit but keep the app running in the background, press the Home or Back button.</string>
     <string name="k2go_settings_turnoff_confirm">Turn off</string>
     <string name="k2go_settings_app_version">App version</string>
@@ -711,7 +711,7 @@
     <!-- ADFA-4952: Backup &amp; restore -->
     <string name="k2go_br_row_sub">You can save your system to a file, restore your system from a backup file, or reinstall K2Go from scratch</string>
     <string name="k2go_br_title">Backup &amp; restore</string>
-    <string name="k2go_br_desc">You can save your system to a file, restore your system from a backup file, or reinstall K2Go from scratch. K2Go stops sharing content with others while you perform any of these tasks.</string>
+    <string name="k2go_br_desc">You can save your system to a file, restore your system from a backup file, or reinstall Knowledge to Go from scratch. The app stops sharing content with others while you perform any of these tasks.</string>
     <string name="k2go_br_prompt">What do you want to do?</string>
     <string name="k2go_br_backup_title">Back up</string>
     <string name="k2go_br_backup_sub">Save the current system to a file</string>
@@ -719,7 +719,7 @@
     <string name="k2go_br_restore_sub">Replace the system from a file</string>
     <!-- ADFA-5023: reinstall-from-scratch (delete + fresh install) — destructive recovery / clean slate. -->
     <string name="k2go_reinstall_title">Reinstall the system</string>
-    <string name="k2go_reinstall_sub">Erase K2Go and content on this device and install a fresh system from scratch</string>
+    <string name="k2go_reinstall_sub">Erase Knowledge to Go and content on this device and install a fresh system from scratch</string>
     <string name="k2go_reinstall_confirm_title">Reinstall from scratch?</string>
     <string name="k2go_reinstall_confirm_msg">This erases the current system, including all apps, content, and settings, then installs a clean copy. This action can\'t be undone. If you want to keep anything, back up first. Then choose how: download it, or copy it from another phone.</string>
     <string name="k2go_reinstall_confirm_yes">Erase and reinstall</string>
@@ -759,7 +759,7 @@
     <string name="k2go_clone_channel_name">Clone</string>
     <string name="k2go_clone_channel_desc">Keeps a device-to-device transfer running</string>
     <string name="k2go_clone_notif_title" translatable="false">Knowledge to Go</string>
-    <string name="k2go_clone_notif_text">Transferring K2Go to the other device.</string>
+    <string name="k2go_clone_notif_text">Transferring Knowledge to Go to the other device.</string>
     <string name="k2go_bj_finish">Finish</string>
     <string name="k2go_bj_wait_title">This can take a while</string>
     <string name="k2go_bj_wait_body">Please keep K2Go open. Tap the back or home buttons to keep it running in the background. When the transfer is complete, you can tap the notification to return to K2Go.</string>
@@ -817,11 +817,11 @@
     <string name="k2go_clone_everything_note">Copies everything onto the new device including all apps and content. </string>
     <string name="k2go_clone_exact_size">The exact size of the copy will be displayed after you connect.</string>
     <string name="k2go_clone_from_other_hdr">FROM THE OTHER PHONE</string>
-    <string name="k2go_clone_get_version_note">This version of K2Go can\'t be installed on this phone. You must install K2Go from a phone with similar hardware or download the K2Go app from another source.</string>
+    <string name="k2go_clone_get_version_note">This version of Knowledge to Go can\'t be installed on this phone. You must install the app from a phone with similar hardware or download it from another source.</string>
     <string name="k2go_clone_installed_copy">Installed? Next, copy the library.</string>
     <string name="k2go_clone_join_hotspot_title">Join my hotspot</string>
     <string name="k2go_clone_join_wifi_title">Join the same Wi-Fi</string>
-    <string name="k2go_clone_getapp_caption">Point the camera here to download K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Point the camera here to download Knowledge to Go.</string>
     <string name="k2go_clone_incompat_why_long">The K2Go app includes programs built to match a phone\'s hardware. If two phones don\'t have similar hardware, you can\'t add K2Go to the other device.</string>
     <string name="k2go_clone_nothing_to_replace">Nothing to replace</string>
     <string name="k2go_clone_one_android_step">One Android step</string>
@@ -938,7 +938,7 @@
     <string name="k2go_eta_almost">almost done</string>
     <string name="k2go_clone_chooser_send_code">Send transfer code</string>
     <string name="k2go_clone_scan_prompt_receive">Scan the other phone\'s transfer code</string>
-    <string name="k2go_clone_chooser_share_app">Share K2Go app</string>
+    <string name="k2go_clone_chooser_share_app">Share Knowledge to Go app</string>
     <string name="k2go_clone_calculating">Calculating what to copy…</string>
     <string name="k2go_clone_rcv_join_caption">Connect to the other phone\'s Wi-Fi (or its hotspot) in your phone\'s settings.</string>
     <string name="k2go_clone_rcv_scan_caption">Now scan the other phone\'s transfer code.</string>
@@ -974,7 +974,7 @@
     <string name="k2go_lang_search_hint">Search languages</string>
     <string name="k2go_lang_all">ALL LANGUAGES</string>
     <string name="k2go_lang_helper_system">Your phone is set to %1$s. If you want to use another language, tap the menu and choose a language.</string>
-    <string name="k2go_lang_helper_specific">The K2Go app and content will be in %1$s.</string>
+    <string name="k2go_lang_helper_specific">The Knowledge to Go app and content will be in %1$s.</string>
     <!-- ADFA-4798: Settings app/content language split. translatable=false for now; localized in the l10n sweep. -->
     <string name="k2go_lang_settings_sub">Set the app and content languages separately.</string>
     <string name="k2go_lang_app_label">APP LANGUAGE</string>
@@ -1353,7 +1353,6 @@
     <string name="k2go_dash_chip_update">Update available</string>
     <string name="k2go_dash_uptodate_hint">You\'re on the latest build — a rebuild isn\'t needed.</string>
     <!-- dash-node ships as first-party code under the project license. -->
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <!-- ADFA-5011: rebuild progress row/status on the setup screen. -->
     <string name="k2go_dash_redirect">Rebuild complete — sending you to your library…</string>
     <string name="k2go_dash_rebuild_building">Building, testing and swapping in place…</string>
@@ -1471,8 +1470,8 @@
 
     <string name="disk_guard_notif_title">Storage critically low</string>
     <string name="disk_guard_notif_body">The server was stopped to protect your device from running out of space. Tap to send a report.</string>
-    <string name="disk_guard_firehose_title">K2Go contained unusual activity</string>
-    <string name="disk_guard_firehose_body">K2Go handled a process that was using too much storage and kept your system running. Tap to send a report.</string>
+    <string name="disk_guard_firehose_title">Unusual activity contained</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go handled a process that was using too much storage and kept your system running. Tap to send a report.</string>
     <string name="k2go_maps_dl_title">Downloading map data</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">You seem to be on mobile data</string>
@@ -1732,7 +1731,7 @@
     <!-- About > App version details. Source strings -->
     <string name="k2go_about_android" translatable="false">Android</string>
     <string name="k2go_about_sec_phone">This phone</string>
-    <string name="k2go_about_sec_app">K2Go app</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Library</string>
     <string name="k2go_about_processor">Processor</string>
     <string name="k2go_about_runs_32">Runs 32-bit apps</string>
@@ -1907,6 +1906,30 @@
     <string name="k2go_install_refused_title">The library was not installed</string>
     <!-- K2GO-601: second paragraph of that dialog, below the reason. -->
     <string name="k2go_install_refused_kept">Nothing was deleted. Your current library is still installed and works as before.</string>
+    <!-- K2GO-605: first line of Settings > About > Open-source licenses. -->
+    <string name="k2go_licenses_intro">This app is open source. It uses the work of many other open-source projects. Tap an item to see its license.</string>
+    <!-- K2GO-605: shown when the license list in the app cannot be read. -->
+    <string name="k2go_licenses_failed">The license list cannot be read.</string>
+    <!-- K2GO-605: section of the licenses list: the app itself. -->
+    <string name="k2go_licenses_sec_self">This app</string>
+    <!-- K2GO-605: section of the licenses list: code libraries built into the app. -->
+    <string name="k2go_licenses_sec_app">Libraries in the app</string>
+    <!-- K2GO-605: section of the licenses list: native programs the app starts (proot, aria2, rsync). -->
+    <string name="k2go_licenses_sec_native">Programs the app runs</string>
+    <!-- K2GO-605: section of the licenses list: software installed in the user's offline library (the box). -->
+    <string name="k2go_licenses_sec_library">Software in your library</string>
+    <!-- K2GO-605: section of the licenses list: content and map data. -->
+    <string name="k2go_licenses_sec_data">Content and map data</string>
+    <!-- K2GO-605: section of the licenses list: fonts, icons and the CA certificate bundle. -->
+    <string name="k2go_licenses_sec_assets">Fonts, icons and certificates</string>
+    <!-- K2GO-605: version of one component. %1$s = the version, for example 1.6.6. -->
+    <string name="k2go_licenses_version">Version %1$s</string>
+    <!-- K2GO-605: link row to the source code of a component. -->
+    <string name="k2go_licenses_source">Source code</string>
+    <!-- K2GO-605: link row to the website of a component. -->
+    <string name="k2go_licenses_website">Website</string>
+    <!-- K2GO-605: link row when the app has no copy of the license text. -->
+    <string name="k2go_licenses_text_online">Read the full license text online</string>
     <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: the sending phone refused the pairing code (rsync exit 5). "Retry" is the dialog button. -->
     <string name="k2go_clone_fail_refused">The sending phone did not accept the code. The code can be from an earlier share. Tap Retry and scan the code that the sending phone shows now.</string>
     <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: a file could not be written, usually a full disk (rsync exit 11). -->

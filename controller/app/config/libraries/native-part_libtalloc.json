@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:libtalloc",
+  "name": "libtalloc (in PRoot)",
+  "licenses": [
+    "LGPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) Andrew Tridgell and others (Samba project).",
+  "website": "https://talloc.samba.org",
+  "scm": {
+    "url": "https://git.samba.org/?p=samba.git"
+  },
+  "tag": "native"
+}

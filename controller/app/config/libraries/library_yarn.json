@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:yarn",
+  "name": "Yarn",
+  "licenses": [
+    "BSD-2-Clause"
+  ],
+  "description": "Copyright (c) 2016-present, Yarn Contributors.",
+  "website": "https://classic.yarnpkg.com",
+  "scm": {
+    "url": "https://github.com/yarnpkg/yarn"
+  },
+  "tag": "library"
+}

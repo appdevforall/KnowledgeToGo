@@ -213,7 +213,12 @@ public class SettingsSubFragment extends Fragment {
                         getActivity().findViewById(R.id.fab_feedback));
             }
         });
-        SettingsUi.preview(ctx, list, getString(R.string.k2go_settings_licenses), null);
+        SettingsUi.row(ctx, list, getString(R.string.k2go_settings_licenses), null, null, v -> {
+            if (getActivity() instanceof LibraryActivity) {
+                ((LibraryActivity) getActivity()).openSettingsSub(
+                        new org.appdevforall.k2go.licenses.presentation.LicensesFragment());
+            }
+        });
     }
 
     // ---- App version details: Android version and the phone / app / library architectures.

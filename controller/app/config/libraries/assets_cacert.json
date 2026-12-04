@@ -1,0 +1,10 @@
+{
+  "uniqueId": "assets:cacert",
+  "name": "Mozilla CA certificate list",
+  "licenses": [
+    "MPL-2.0"
+  ],
+  "description": "From Mozilla NSS, made by the curl project (mk-ca-bundle).",
+  "website": "https://curl.se/docs/caextract.html",
+  "tag": "assets"
+}

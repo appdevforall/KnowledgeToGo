@@ -1,0 +1,12 @@
+{
+  "uniqueId": "native-part:popt",
+  "name": "popt (in rsync)",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright (c) 1998 Red Hat Software.",
+  "scm": {
+    "url": "https://github.com/rpm-software-management/popt"
+  },
+  "tag": "native"
+}

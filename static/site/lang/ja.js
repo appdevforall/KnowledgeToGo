@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "システム",
     "theme_light": "ライト",
     "theme_dark": "ダーク",
-    "backend_error": "K2Go サーバーが応答していません。ホスト端末で K2Go が動作していること、そしてお使いの端末が同じ Wi-Fi に接続しているか、そのホットスポットに接続していることを確認してください。"
+    "backend_error": "Knowledge to Go サーバーが応答していません。ホスト端末で Knowledge to Go が動作していること、そしてお使いの端末が同じ Wi-Fi に接続しているか、そのホットスポットに接続していることを確認してください。"
 };

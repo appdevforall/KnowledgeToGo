@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS werkt — opgeslagen</string>
     <string name="user_initiated_conn">Door gebruiker gestarte verbinding</string>
     <string name="watchdog_channel_desc">Zorgt dat services actief blijven wanneer het scherm uit is.</string>
-    <string name="watchdog_channel_name">K2Go-watchdogservice</string>
-    <string name="install_channel_name">K2Go-installatieprogramma</string>
+    <string name="watchdog_channel_name">Watchdogservice</string>
+    <string name="install_channel_name">Installatieprogramma</string>
     <string name="install_channel_desc">Toont de voortgang terwijl Knowledge to Go wordt geïnstalleerd.</string>
     <string name="install_notif_title">Knowledge to Go installeren</string>
     <string name="install_notif_cancel">Annuleren</string>
@@ -346,10 +346,10 @@
     <string name="sync_app_status_hotspot">1. Vraag het andere apparaat verbinding te maken met je hotspot.\n2. Scan deze QR met een gewone camera.</string>
     <string name="terminal_locked">Terminal vergrendeld (scrollen ingeschakeld)</string>
     <string name="terminal_unlocked">Terminal ontgrendeld (veeg omlaag om te verbergen)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Houdt terminalsessies actief op de achtergrond.</string>
-    <string name="terminal_notif_title">K2Go-terminal actief</string>
-    <string name="terminal_notif_text">Er wordt een terminalsessie uitgevoerd op de achtergrond.</string>
+    <string name="terminal_notif_title">Terminal actief</string>
+    <string name="terminal_notif_text">Er wordt een terminalsessie van Knowledge to Go uitgevoerd op de achtergrond.</string>
     <string name="terminal_crash_title">Crash bij starten terminal</string>
     <string name="terminal_copied_toast">Tekst gekopieerd</string>
     <string name="sessions_title">SESSIES</string>
@@ -421,7 +421,7 @@
     <string name="feedback_send">Verzenden</string>
     <string name="feedback_empty_message">Schrijf eerst je feedback.</string>
     <string name="feedback_no_email_app">Geen e-mailapp gevonden.</string>
-    <string name="crash_report_title">K2Go is onverwacht afgesloten</string>
+    <string name="crash_report_title">Knowledge to Go is onverwacht afgesloten</string>
     <string name="crash_report_subtitle">Dit rapport verzenden om ons te helpen het op te lossen? Je kunt hieronder bekijken wat er is inbegrepen.</string>
     <string name="crash_report_send">Rapport verzenden</string>
     <string name="crash_report_dismiss">Negeren</string>
@@ -486,7 +486,7 @@
     <string name="k2go_back">Terug</string>
     <string name="k2go_choose_edition">KIES EEN EDITIE</string>
     <string name="k2go_copy_from_phone">Kopiëren van een telefoon</string>
-    <string name="k2go_clone_subtitle">Kopieer de K2Go-app en de bibliotheek naar een andere telefoon</string>
+    <string name="k2go_clone_subtitle">Kopieer de Knowledge-to-Go-app en de bibliotheek naar een andere telefoon</string>
     <string name="k2go_get_started">Aan de slag</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Internetdownload</string>
@@ -515,8 +515,8 @@
     <string name="k2go_storage">Opslag</string>
     <string name="k2go_step1_note">Apps zijn de programma\'s die inhoud openen. Selecteer de gewenste apps. De inhoud voor de apps voeg je toe in stap 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Staat K2Go toe om meldingen over de downloadvoortgang te sturen</string>
-    <string name="k2go_perm_keep_running_sub">Staat K2Go toe om op de achtergrond te blijven draaien</string>
+    <string name="k2go_perm_notifications_sub">Staat Knowledge to Go toe om meldingen over de downloadvoortgang te sturen</string>
+    <string name="k2go_perm_keep_running_sub">Staat Knowledge to Go toe om op de achtergrond te blijven draaien</string>
     <string name="k2go_perm_storage_sub">Inhoud op dit apparaat opslaan en delen</string>
     <string name="k2go_internet_download_sub">systeem + inhoud · 3 GB+</string>
     <string name="k2go_receive">Ontvangen</string>
@@ -524,15 +524,15 @@
     <string name="k2go_back_link">‹ Terug</string>
     <string name="k2go_wiz_choose_language">Kies taal</string>
     <string name="k2go_wiz_language_sub">Stelt de taal voor de app en inhoud in.</string>
-    <string name="k2go_wiz_permissions_title">Geef K2Go rechten</string>
+    <string name="k2go_wiz_permissions_title">Geef Knowledge to Go rechten</string>
     <string name="k2go_wiz_permissions_sub">De volgende machtigingen zijn vereist. De app kan om extra machtigingen vragen wanneer je je bibliotheek deelt.</string>
     <string name="k2go_continue">Doorgaan</string>
     <string name="k2go_wiz_setup_sub">Kies hoe je je bibliotheek krijgt</string>
     <string name="k2go_settings_language">Taal</string>
     <string name="k2go_settings_about">Over</string>
     <string name="k2go_settings_advanced">Geavanceerd</string>
-    <string name="k2go_settings_turn_off">K2Go uitschakelen</string>
-    <string name="k2go_settings_running_note">K2Go blijft op de achtergrond actief totdat je het uitschakelt.</string>
+    <string name="k2go_settings_turn_off">Knowledge to Go uitschakelen</string>
+    <string name="k2go_settings_running_note">Knowledge to Go blijft op de achtergrond actief totdat je het uitschakelt.</string>
     <string name="k2go_settings_theme">Thema</string>
     <string name="k2go_settings_help">Help</string>
     <string name="k2go_settings_send_feedback">Feedback sturen</string>
@@ -540,7 +540,7 @@
     <string name="k2go_theme_light">Licht</string>
     <string name="k2go_theme_system">Systeem volgen</string>
     <string name="k2go_theme_dark">Donker</string>
-    <string name="k2go_settings_turnoff_title">K2Go uitschakelen?</string>
+    <string name="k2go_settings_turnoff_title">Knowledge to Go uitschakelen?</string>
     <string name="k2go_settings_turnoff_msg">Dit stopt de bibliotheek en sluit de app. Om af te sluiten maar de app op de achtergrond te laten draaien, druk je op de home- of terug-knop.</string>
     <string name="k2go_settings_turnoff_confirm">Uitschakelen</string>
     <string name="k2go_settings_app_version">App-versie</string>
@@ -621,7 +621,7 @@
     <string name="deepop_notif_cancel">Annuleren</string>
     <string name="k2go_clone_channel_name">Klonen</string>
     <string name="k2go_clone_channel_desc">Houdt een overdracht tussen apparaten actief</string>
-    <string name="k2go_clone_notif_text">K2Go wordt overgedragen naar het andere apparaat.</string>
+    <string name="k2go_clone_notif_text">Knowledge to Go wordt overgedragen naar het andere apparaat.</string>
     <string name="k2go_bj_finish">Voltooien</string>
     <string name="k2go_bj_wait_title">Dit kan even duren</string>
     <string name="k2go_bj_wait_body">Houd K2Go open. Tik op de terug- of home-knop zodat het op de achtergrond blijft draaien. Als de overdracht klaar is, kun je op de melding tikken om terug te keren naar K2Go.</string>
@@ -672,7 +672,7 @@
     <string name="k2go_clone_everything_note">Kopieert alles naar het nieuwe apparaat, inclusief alle apps en inhoud.</string>
     <string name="k2go_clone_exact_size">De exacte grootte van de kopie wordt na het verbinden getoond.</string>
     <string name="k2go_clone_from_other_hdr">VAN DE ANDERE TELEFOON</string>
-    <string name="k2go_clone_get_version_note">Deze versie van K2Go kan niet op deze telefoon worden geïnstalleerd. Je moet K2Go installeren vanaf een telefoon met vergelijkbare hardware of de K2Go-app uit een andere bron downloaden.</string>
+    <string name="k2go_clone_get_version_note">Deze versie van Knowledge to Go kan niet op deze telefoon worden geïnstalleerd. Je moet de app installeren vanaf een telefoon met vergelijkbare hardware of hem uit een andere bron downloaden.</string>
     <string name="k2go_clone_installed_copy">Geïnstalleerd? Kopieer nu de bibliotheek.</string>
     <string name="k2go_clone_incompat_why_long">De K2Go-app bevat programma\'s die zijn gemaakt voor de hardware van een telefoon. Als twee telefoons geen vergelijkbare hardware hebben, kun je K2Go niet aan het andere apparaat toevoegen.</string>
     <string name="k2go_clone_nothing_to_replace">Niets te vervangen</string>
@@ -772,7 +772,7 @@
     <string name="k2go_reading">lezen</string>
     <string name="k2go_clone_chooser_send_code">Overdrachtscode verzenden</string>
     <string name="k2go_clone_scan_prompt_receive">Scan de overdrachtscode van de andere telefoon</string>
-    <string name="k2go_clone_chooser_share_app">K2Go-app delen</string>
+    <string name="k2go_clone_chooser_share_app">Knowledge-to-Go-app delen</string>
     <string name="k2go_clone_calculating">Berekenen wat er gekopieerd moet worden…</string>
     <string name="k2go_clone_rcv_join_caption">Maak in de instellingen van je telefoon verbinding met de Wi-Fi (of hotspot) van de andere telefoon.</string>
     <string name="k2go_clone_rcv_scan_caption">Scan nu de overdrachtscode van de andere telefoon.</string>
@@ -804,7 +804,7 @@
     <string name="k2go_lang_search_hint">Talen zoeken</string>
     <string name="k2go_lang_all">ALLE TALEN</string>
     <string name="k2go_lang_helper_system">Je telefoon staat ingesteld op %1$s. Als je een andere taal wilt gebruiken, tik op het menu en kies een taal.</string>
-    <string name="k2go_lang_helper_specific">De K2Go-app en de inhoud komen in %1$s.</string>
+    <string name="k2go_lang_helper_specific">De Knowledge-to-Go-app en de inhoud komen in %1$s.</string>
     <string name="k2go_lang_settings_sub">Stel de taal van app en inhoud apart in.</string>
     <string name="k2go_lang_app_label">APP-TAAL</string>
     <string name="k2go_lang_content_label">INHOUDSTAAL</string>
@@ -1116,18 +1116,17 @@
     <string name="k2go_dash_chip_uptodate">Up-to-date</string>
     <string name="k2go_dash_chip_update">Update beschikbaar</string>
     <string name="k2go_dash_uptodate_hint">Je hebt de nieuwste versie — opnieuw bouwen is niet nodig.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Opnieuw opbouwen voltooid — je gaat naar je bibliotheek…</string>
     <string name="k2go_dash_rebuild_building">Bouwen, testen en ter plekke vervangen…</string>
     <string name="k2go_dash_rebuild_failed">Opnieuw opbouwen mislukt</string>
     <string name="k2go_dash_services_failed">Opnieuw opgebouwd, maar de services zijn niet op tijd gestart</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Je kunt je systeem opslaan in een bestand, het herstellen vanuit een back-up of K2Go helemaal opnieuw installeren</string>
-    <string name="k2go_br_desc">Je kunt je systeem opslaan in een bestand, het herstellen vanuit een back-up of K2Go helemaal opnieuw installeren. K2Go stopt met het delen van inhoud met anderen terwijl je een van deze taken uitvoert.</string>
+    <string name="k2go_br_desc">Je kunt je systeem opslaan in een bestand, het herstellen vanuit een back-up of Knowledge to Go helemaal opnieuw installeren. De app stopt met het delen van inhoud met anderen terwijl je een van deze taken uitvoert.</string>
     <string name="k2go_damaged_body">De installatie is voor de voltooiing gestopt en het systeem kan niet starten. Om te herstellen kun je een back-up terugzetten of het systeem opnieuw vanaf nul installeren.</string>
     <string name="k2go_damaged_recover">Herstellen…</string>
     <string name="k2go_reinstall_title">Systeem opnieuw installeren</string>
-    <string name="k2go_reinstall_sub">Wis K2Go en inhoud op dit apparaat en installeer een vers systeem vanaf nul</string>
+    <string name="k2go_reinstall_sub">Wis Knowledge to Go en inhoud op dit apparaat en installeer een vers systeem vanaf nul</string>
     <string name="k2go_reinstall_confirm_title">Opnieuw installeren vanaf nul?</string>
     <string name="k2go_reinstall_confirm_msg">Dit wist het huidige systeem, inclusief alle apps, inhoud en instellingen, en installeert dan een schone kopie. Deze actie kan niet ongedaan worden gemaakt. Als je iets wilt bewaren, maak dan eerst een back-up. Kies daarna hoe: downloaden of kopiëren van een andere telefoon.</string>
     <string name="k2go_reinstall_confirm_yes">Wissen en opnieuw installeren</string>
@@ -1196,7 +1195,7 @@
     <string name="k2go_connect_step_open">Openen</string>
     <string name="k2go_clone_join_hotspot_title">Verbind met mijn hotspot</string>
     <string name="k2go_clone_join_wifi_title">Verbind met hetzelfde wifi-netwerk</string>
-    <string name="k2go_clone_getapp_caption">Richt de camera hierop om K2Go te downloaden.</string>
+    <string name="k2go_clone_getapp_caption">Richt de camera hierop om Knowledge to Go te downloaden.</string>
     <string name="k2go_clone_exit_slow">De services duren langer dan gebruikelijk</string>
     <string name="k2go_clone_exit_rescan">Scan opnieuw vanaf de andere telefoon om te verifiëren</string>
     <string name="k2go_clone_exit_keep_waiting">Blijven wachten</string>
@@ -1276,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">Opslag kritiek laag</string>
     <string name="disk_guard_notif_body">De server is gestopt om te voorkomen dat uw apparaat geen ruimte meer heeft. Tik om een rapport te sturen.</string>
-    <string name="disk_guard_firehose_title">K2Go heeft ongebruikelijke activiteit ingeperkt</string>
-    <string name="disk_guard_firehose_body">K2Go heeft een proces afgehandeld dat te veel opslag gebruikte en uw systeem draaiende gehouden. Tik om een rapport te sturen.</string>
+    <string name="disk_guard_firehose_title">Ongebruikelijke activiteit ingeperkt</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go heeft een proces afgehandeld dat te veel opslag gebruikte en uw systeem draaiende gehouden. Tik om een rapport te sturen.</string>
     <string name="k2go_maps_dl_title">Kaartgegevens downloaden</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Je lijkt mobiele data te gebruiken</string>
@@ -1534,7 +1533,7 @@
     <string name="k2go_privacy_restarting">%1$s wordt opnieuw gestart. Over ongeveer 30 seconden terug.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Deze telefoon</string>
-    <string name="k2go_about_sec_app">K2Go-app</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Bibliotheek</string>
     <string name="k2go_about_processor">Processor</string>
     <string name="k2go_about_runs_32">Draait 32-bits apps</string>
@@ -1684,6 +1683,18 @@
     <string name="watchdog_notif_text">Knowledge to Go is actief. Je bibliotheek is beschikbaar op deze telefoon.</string>
     <string name="k2go_install_refused_title">De bibliotheek is niet geïnstalleerd</string>
     <string name="k2go_install_refused_kept">Er is niets verwijderd. Je huidige bibliotheek is nog steeds geïnstalleerd en werkt zoals voorheen.</string>
+    <string name="k2go_licenses_intro">Deze app is open source. Hij gebruikt het werk van veel andere opensourceprojecten. Tik op een item om de licentie te zien.</string>
+    <string name="k2go_licenses_failed">De lijst met licenties kan niet worden gelezen.</string>
+    <string name="k2go_licenses_sec_self">Deze app</string>
+    <string name="k2go_licenses_sec_app">Codebibliotheken in de app</string>
+    <string name="k2go_licenses_sec_native">Programma\'s die de app uitvoert</string>
+    <string name="k2go_licenses_sec_library">Software in je bibliotheek</string>
+    <string name="k2go_licenses_sec_data">Inhoud en kaartgegevens</string>
+    <string name="k2go_licenses_sec_assets">Lettertypen, pictogrammen en certificaten</string>
+    <string name="k2go_licenses_version">Versie %1$s</string>
+    <string name="k2go_licenses_source">Broncode</string>
+    <string name="k2go_licenses_website">Website</string>
+    <string name="k2go_licenses_text_online">De volledige licentietekst online lezen</string>
     <string name="k2go_clone_fail_refused">De verzendende telefoon heeft de code niet geaccepteerd. De code kan van een eerdere deelsessie zijn. Tik op Opnieuw en scan de code die de verzendende telefoon nu toont.</string>
     <string name="k2go_clone_fail_storage">Deze telefoon kon de bestanden niet opslaan. De opslag kan vol zijn. Maak ruimte vrij op deze telefoon en tik dan op Opnieuw.</string>
     <string name="k2go_clone_fail_timeout">De verzendende telefoon reageert niet meer. Houd beide telefoons dicht bij elkaar met het scherm aan en controleer of de verzendende telefoon nog deelt. Tik daarna op Opnieuw.</string>

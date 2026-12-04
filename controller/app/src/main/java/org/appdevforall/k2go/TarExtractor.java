@@ -90,7 +90,8 @@ public class TarExtractor {
          * K2GO-384: the extract phase is about to write its first byte over the destination -- the
          * point of no return. Fires once, after verify and every fail-closed check pass and after the
          * cancel check, BEFORE any write. The restore plants its destructive recovery marker here,
-         * decoupled from the progress callbacks. Default no-op.
+         * decoupled from the progress callbacks. Default no-op. A runtime exception thrown here stops
+         * the run before the first write and goes to {@link #onError} with its message (K2GO-603).
          */
         default void onExtractStarting() { }
 

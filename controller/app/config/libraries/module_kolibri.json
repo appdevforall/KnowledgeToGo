@@ -1,0 +1,13 @@
+{
+  "uniqueId": "module:kolibri",
+  "name": "Kolibri",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright (c) Learning Equality.",
+  "website": "https://learningequality.org/kolibri/",
+  "scm": {
+    "url": "https://github.com/learningequality/kolibri"
+  },
+  "tag": "library"
+}

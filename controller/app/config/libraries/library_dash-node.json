@@ -1,0 +1,12 @@
+{
+  "uniqueId": "library:dash-node",
+  "name": "K2Go dashboard (dash-node)",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ],
+  "description": "Copyright (C) 2026 AppDevForAll. Uses better-sqlite3 (MIT, with SQLite in the public domain), Express (MIT) and Helmet (MIT).",
+  "scm": {
+    "url": "https://github.com/appdevforall/KnowledgeToGo/tree/main/static/dashboard"
+  },
+  "tag": "library"
+}

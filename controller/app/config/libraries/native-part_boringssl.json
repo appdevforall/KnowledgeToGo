@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:boringssl",
+  "name": "BoringSSL (in Conscrypt)",
+  "licenses": [
+    "OpenSSL",
+    "ISC"
+  ],
+  "description": "This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit. This product includes cryptographic software written by Eric Young. Copyright (c) 2015, Google Inc.",
+  "scm": {
+    "url": "https://boringssl.googlesource.com/boringssl"
+  },
+  "tag": "native"
+}
