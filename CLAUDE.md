@@ -352,6 +352,18 @@ Maps (K2GO-394) and Forgejo use it; a new proot module follows it.
 - A new module with a download: a dash-node job type, a pre-download step in `InstallService`, a
   task table in `assets/runrole/`, and the panel in its screen.
 
+**Slice (K2GO-481 PR 1): Clone failure causes (`org.appdevforall.k2go.sync`)**
+Each known failure names its cause and the phone that must act.
+
+- `sync/domain/RsyncOutcome`: exit codes 5, 11, 30/35 get their own value (refused, disk, timeout).
+- `sync/cable/domain/PathLoss` (pure JVM): with no path left, "this phone's Wi-Fi is off" or "the
+  cable was the only path and it is gone"; else not known here. Unit-tested.
+- `sync/cable/domain/ShareSessions`: the sender's "stopped" state (the last session failed, none
+  open) on Wi-Fi or on the cable, read from its daemon log (one source with the Wi-Fi state).
+- **Seams:** `ChunkedPull.fail` (receiver text), `CloneLinkRows` (sender rows), the Cancel
+  confirmation in `CloneFragment`. Next: PR 2 (one marker with a copy ID, recovery), PR 3 (status
+  channel).
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
