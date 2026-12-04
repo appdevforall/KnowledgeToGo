@@ -1,5 +1,5 @@
 {
-  "build_date": "2026-11-27T04:47:36Z",
+  "build_date": "2026-12-04T15:02:08Z",
   "builder_info": "IIAB build_static.sh",
   "termux_packages_commit": "0220f1ac13df82707a357bd585320cd8e836c690",
   "builder_image": "ghcr.io/termux/package-builder@sha256:e2de051a518d8b188c59c4a1ecf357d373b9ccf48d6c06d7681fdc3f61a77287",
@@ -7,70 +7,70 @@
     "arm64-v8a": {
       "libaria2c.so": {
         "version": "1.37.0",
-        "build_date": "2026-11-27T04:37:32Z",
+        "build_date": "2026-12-04T14:40:36Z",
         "sha256": "14892d96b2c81ab1def396e96da4e0f363a0ed6caacf9e4541af8176aa6ba0ae",
         "size_bytes": 8464432
       }
       ,
       "libgzip.so": {
         "version": "1.15",
-        "build_date": "2026-11-27T04:39:34Z",
+        "build_date": "2026-12-04T14:42:30Z",
         "sha256": "7767953e2a1ebb164658d39f765a785928eced3f10b5fcd753e501a58cbdf3ed",
         "size_bytes": 354344
       }
       ,
       "libless.so": {
         "version": "710",
-        "build_date": "2026-11-27T04:47:23Z",
+        "build_date": "2026-12-04T14:51:33Z",
         "sha256": "a2c9356bab398e49889ff5b0cf02a71c20f9f24b85a2cea72ddfd1dbf119afaa",
         "size_bytes": 1095688
       }
       ,
       "libnano.so": {
         "version": "9.3",
-        "build_date": "2026-11-27T04:47:12Z",
+        "build_date": "2026-12-04T14:51:24Z",
         "sha256": "8eeaad4874cd9ff41fc44129b0b3507cf01ed6bbf810fba210f282f2782bc53d",
         "size_bytes": 1015848
       }
       ,
       "libproot-loader.so": {
         "version": "5.1.107.102",
-        "build_date": "2026-11-27T04:14:52Z",
+        "build_date": "2026-12-04T14:24:58Z",
         "sha256": "1da54355333cca3fb6ee10e3b82a24df24fb230c99241ce83809bf9e240609b5",
         "size_bytes": 18136
       }
       ,
       "libproot-loader32.so": {
         "version": "5.1.107.102",
-        "build_date": "2026-11-27T04:14:52Z",
+        "build_date": "2026-12-04T14:24:58Z",
         "sha256": "c429996fee730e1a4fe12625b22dab5a5bc2847a4cae274d36fd4a19cd8299a8",
         "size_bytes": 6244
       }
       ,
       "libproot.so": {
         "version": "5.1.107.102",
-        "build_date": "2026-11-27T04:14:52Z",
-        "sha256": "91f27ad81c0c46ae44ac0db263f51dd2fe76d258c8aca5c30703b61be28ad319",
-        "size_bytes": 550360
+        "build_date": "2026-12-04T14:24:58Z",
+        "sha256": "3b3fc99f798323493fe9602e3c8f0869ea9609aff62d76c29f8bec57b149e640",
+        "size_bytes": 551320
       }
       ,
       "librsync.so": {
         "version": "3.5.2",
-        "build_date": "2026-11-27T04:45:47Z",
+        "build_date": "2026-12-04T14:47:32Z",
         "sha256": "a3a594b42622df5ef4f311e67e1d3794029c96c7334e02495a47d0cb7836dc83",
         "size_bytes": 2055096
       }
       ,
       "libtar.so": {
         "version": "1.35",
-        "build_date": "2026-11-27T04:39:17Z",
+        "build_date": "2026-12-04T14:42:15Z",
         "sha256": "858e98ba85833bf32bfe18348dba843110a7fd45857ae5e0bd8298433e875ad0",
         "size_bytes": 2338008
       }
       ,
       "libxz.so": {
         "version": "5.8.4",
-        "build_date": "2026-11-27T04:39:51Z",
+        "build_date": "2026-12-04T14:42:44Z",
         "sha256": "80790f3f10ef5d8bbe219e7fe388aa75dfe2c3397c64e20c622ce1fda1a2823c",
         "size_bytes": 798488
       }
@@ -79,63 +79,63 @@
     "armeabi-v7a": {
       "libaria2c.so": {
         "version": "1.37.0",
-        "build_date": "2026-11-27T04:37:47Z",
+        "build_date": "2026-12-04T14:48:33Z",
         "sha256": "f746b1df3bc6bc031696d61ca7140aec78d28be79debfa2f60e259b54029480e",
         "size_bytes": 4764844
       }
       ,
       "libgzip.so": {
         "version": "1.15",
-        "build_date": "2026-11-27T04:39:39Z",
+        "build_date": "2026-12-04T14:50:42Z",
         "sha256": "2789e31a415f5a264ca2bba9b3fea0d83e925dc47ecd4c6efc96658ba945b936",
         "size_bytes": 227564
       }
       ,
       "libless.so": {
         "version": "710",
-        "build_date": "2026-11-27T04:47:08Z",
+        "build_date": "2026-12-04T15:01:57Z",
         "sha256": "37f11114d73959e49069966bfb2dcbfa7e10d0845e562f645e3af3eb6fce3658",
         "size_bytes": 806108
       }
       ,
       "libnano.so": {
         "version": "9.3",
-        "build_date": "2026-11-27T04:46:57Z",
+        "build_date": "2026-12-04T15:01:45Z",
         "sha256": "f5c5158bb98646e8eaa968cdc9ef345a40a4e6a6cb1d015d56b12ffc793c2a8e",
         "size_bytes": 696348
       }
       ,
       "libproot-loader.so": {
         "version": "5.1.107.102",
-        "build_date": "2026-11-27T04:14:29Z",
+        "build_date": "2026-12-04T14:25:04Z",
         "sha256": "7c3d9f74b8c8a87c46766d8bbeebeabf24cc4de507690ab04ba7f0190a598500",
         "size_bytes": 5632
       }
       ,
       "libproot.so": {
         "version": "5.1.107.102",
-        "build_date": "2026-11-27T04:14:29Z",
-        "sha256": "fa65127ba5fa1da98a5e177eed6585c0eecdef00c57bf9ac5c539fccf906129d",
-        "size_bytes": 358068
+        "build_date": "2026-12-04T14:25:04Z",
+        "sha256": "06f2442413423fc45c172a88841bd867b53a15812822777214b16bb609a55ad4",
+        "size_bytes": 358708
       }
       ,
       "librsync.so": {
         "version": "3.5.2",
-        "build_date": "2026-11-27T04:45:30Z",
+        "build_date": "2026-12-04T14:57:33Z",
         "sha256": "3c2df4adf54ccab618d109a684338b5aab692ffd5aa1fae43c5f61d66f9399dc",
         "size_bytes": 1700396
       }
       ,
       "libtar.so": {
         "version": "1.35",
-        "build_date": "2026-11-27T04:39:23Z",
+        "build_date": "2026-12-04T14:50:26Z",
         "sha256": "682f018e826e125d524b48c461293f7b3bcaac47c38fcbba784f9e50cd6c7535",
         "size_bytes": 1908448
       }
       ,
       "libxz.so": {
         "version": "5.8.4",
-        "build_date": "2026-11-27T04:39:54Z",
+        "build_date": "2026-12-04T14:51:00Z",
         "sha256": "fe76b65e1a97c1bfd6280afcff171b8ca522db907a8282f1a12267234843b94a",
         "size_bytes": 573616
       }
