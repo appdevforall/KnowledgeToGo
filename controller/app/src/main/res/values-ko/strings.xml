@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">위키백과 (%1$s)</string>
     <string name="rsync_error_binary_missing">네이티브 rsync 바이너리를 찾을 수 없습니다!</string>
     <string name="rsync_error_cancelled">사용자가 전송을 취소했습니다.</string>
-    <string name="rsync_error_host_dropped">호스트가 연결을 종료했거나 네트워크가 끊겼습니다.</string>
-    <string name="rsync_error_exit_code">rsync가 종료 코드로 실패했습니다: %1$d</string>
     <string name="rsync_error_fatal">치명적 오류: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">사용자가 계산을 취소했습니다.</string>
-    <string name="rsync_error_dry_run_failed">시험 실행 실패. 종료 코드: %1$d</string>
     <string name="rsync_error_dry_run_fatal">크기 계산 중 치명적 오류: %1$s</string>
     <string name="rsync_success_complete">전송이 성공적으로 완료되었습니다!</string>
     <string name="sync_msg_calculating">시스템 차이를 분석하는 중…\n몇 분이 걸릴 수 있습니다.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">%.2f GB를 다운로드하려고 합니다.\n저장 공간이 충분합니다.\n\n지금 전송을 시작하시겠습니까?</string>
     <string name="sync_btn_start_transfer">전송 시작</string>
     <string name="sync_error_calc_title">계산 실패</string>
-    <string name="sync_error_calc_msg">시스템 차이를 계산할 수 없습니다: %1$s</string>
     <string name="sync_success_title">성공</string>
     <string name="sync_error_title">전송 오류</string>
     <string name="sync_error_body">rsync에 문제가 발생했습니다:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">수정에 도움이 되도록 이 보고서를 보내시겠습니까? 아래에서 포함된 내용을 확인할 수 있습니다.</string>
     <string name="crash_report_send">보고서 보내기</string>
     <string name="crash_report_dismiss">무시</string>
-    <string name="rsync_error_process_killed">Android가 전송 프로세스를 중지했습니다(시스템 백그라운드 프로세스 제한). 이를 방지하려면 개발자 옵션에서 “자식 프로세스 제한 비활성화”를 켜거나 ADB 최적화를 설정하세요.</string>
+    <string name="rsync_error_process_killed">Android가 이 휴대폰에서 복사를 중지했습니다. 복사가 끝날 때까지 이 휴대폰의 화면을 켜 두고 이 앱을 열어 둔 다음 다시 시도를 탭하세요. 다시 발생하면 개발자 옵션에서 “자식 프로세스 제한 비활성화”를 켜거나 ADB 최적화를 설정하세요.</string>
     <string name="analytics_enroll_decline">오프라인 유지</string>
     <string name="phantom_warn_title">전송이 중단될 수 있습니다</string>
     <string name="phantom_warn_body">Android 12 이상에서는 백그라운드에서 실행되는 동안 시스템이 전송을 중지할 수 있습니다(팬텀 프로세스 제한). 이를 방지하려면 “자식 프로세스 제한”을 비활성화하거나 그래도 계속하세요 — 대용량 전송은 중단될 수 있습니다.</string>
@@ -1562,8 +1558,8 @@
     <string name="k2go_cx_share_cancelled">다른 휴대전화가 전송을 중지했습니다.</string>
     <string name="k2go_cx_share_ended">공유가 종료되었습니다.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">보내는 휴대폰에서 파일 목록을 읽을 수 없습니다.</string>
-    <string name="k2go_clone_cable_err_no_path">보내는 휴대폰과의 연결이 끊어졌습니다. 해당 핫스팟에 접속하거나 USB 케이블을 연결하세요.</string>
+    <string name="k2go_clone_cable_err_list">이 휴대폰이 보내는 휴대폰에서 파일 목록을 가져오지 못했습니다. 보내는 휴대폰이 아직 복제에서 공유 중인지 확인한 다음 다시 시도를 탭하세요.</string>
+    <string name="k2go_clone_cable_err_no_path">보내는 휴대폰과의 연결이 끊어졌습니다. 두 휴대폰을 가까이 두고 같은 Wi-Fi에 연결하세요. Wi-Fi가 휴대폰 간 연결을 차단하면 보내는 휴대폰의 핫스팟에 연결하거나 USB 케이블을 연결하세요. 그런 다음 다시 시도를 탭하세요.</string>
     <string name="k2go_clone_cable_err_check">사본의 마지막 확인에 실패했습니다. 전송을 다시 시작하세요.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi 핫스팟</string>
     <string name="k2go_clone_link_usb">USB 케이블</string>
@@ -1592,7 +1588,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">이제 상대방 휴대폰의 전송 코드를 스캔하거나 USB 케이블을 연결하세요.</string>
     <string name="k2go_clone_link_wifi_found_network">이 Wi-Fi 네트워크에서 보내는 휴대폰을 찾음</string>
-    <string name="k2go_clone_cable_err_sender_stopped">보내는 휴대폰이 공유를 중지했습니다.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">보내는 휴대폰이 공유를 중지했습니다. 보내는 휴대폰에서 복제를 열고 다시 공유하세요. 그런 다음 이 휴대폰에서 다시 시도를 탭하세요.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi가 꺼져 있습니다. 켜거나 USB 케이블을 연결하세요.</string>
     <string name="k2go_clone_link_no_network">Wi-Fi 네트워크에 연결되지 않음</string>
     <string name="k2go_clone_link_cable_only">사용 안 함. 복사는 USB 케이블로 진행됩니다.</string>
@@ -1699,4 +1695,17 @@
     <string name="k2go_licenses_source">소스 코드</string>
     <string name="k2go_licenses_website">웹사이트</string>
     <string name="k2go_licenses_text_online">라이선스 전문을 온라인으로 읽기</string>
+    <string name="k2go_clone_fail_refused">보내는 휴대폰이 코드를 받아들이지 않았습니다. 이전 공유의 코드일 수 있습니다. 다시 시도를 탭하고 보내는 휴대폰에 지금 표시된 코드를 스캔하세요.</string>
+    <string name="k2go_clone_fail_storage">이 휴대폰이 파일을 저장하지 못했습니다. 저장 공간이 가득 찼을 수 있습니다. 이 휴대폰의 공간을 확보한 다음 다시 시도를 탭하세요.</string>
+    <string name="k2go_clone_fail_timeout">보내는 휴대폰이 응답하지 않습니다. 두 휴대폰을 가까이 두고 화면을 켜 둔 상태로, 보내는 휴대폰이 아직 공유 중인지 확인하세요. 그런 다음 다시 시도를 탭하세요.</string>
+    <string name="k2go_clone_fail_other">예기치 않은 오류로 복사가 중지되었습니다. 다시 시도를 탭하세요. 오류가 다시 나타나면 두 휴대폰을 모두 다시 시작하고 다시 시도하세요.</string>
+    <string name="k2go_clone_progress_stats">%1$d%%, %2$s, %3$s 남음</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Wi-Fi를 통한 복사가 중지되었습니다. 다른 휴대폰이 다시 시도할 수 있도록 공유를 켜 두세요.</string>
+    <string name="k2go_clone_fail_wifi_off_here">이 휴대폰의 Wi-Fi가 꺼져 있습니다. Wi-Fi를 켜거나 USB 케이블을 연결하세요. 그런 다음 다시 시도를 탭하세요.</string>
+    <string name="k2go_clone_fail_cable_lost">USB 케이블을 통한 연결이 끊어졌습니다. 케이블이 연결되어 있고 보내는 휴대폰이 아직 복제에서 공유 중인지 확인하거나, 두 휴대폰을 같은 Wi-Fi에 연결하세요. 그런 다음 다시 시도를 탭하세요.</string>
+    <string name="k2go_clone_link_usb_stopped">케이블을 통한 복사가 중지되었습니다. 다른 휴대폰이 다시 시도할 수 있도록 공유를 켜 두세요.</string>
+    <string name="k2go_clone_cancel_title">복사를 중지할까요?</string>
+    <string name="k2go_clone_cancel_msg">지금 중지하면 이 휴대폰의 라이브러리가 일부만 복사된 상태로 남을 수 있으며, 복사가 완료될 때까지 사용할 수 없습니다. 나중에 계속하려면 보내는 휴대폰의 코드를 다시 스캔하세요. 복사는 중지된 지점부터 계속됩니다.</string>
+    <string name="k2go_clone_cancel_keep">계속 복사</string>
+    <string name="k2go_clone_cancel_confirm">복사 중지</string>
 </resources>

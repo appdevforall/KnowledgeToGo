@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Δεν βρέθηκε το εγγενές εκτελέσιμο rsync!</string>
     <string name="rsync_error_cancelled">Η μεταφορά ακυρώθηκε από τον χρήστη.</string>
-    <string name="rsync_error_host_dropped">Ο host τερμάτισε τη σύνδεση ή το δίκτυο έπεσε.</string>
-    <string name="rsync_error_exit_code">Το rsync απέτυχε με κωδικό εξόδου: %1$d</string>
     <string name="rsync_error_fatal">Κρίσιμο σφάλμα: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Ο υπολογισμός ακυρώθηκε από τον χρήστη.</string>
-    <string name="rsync_error_dry_run_failed">Η δοκιμαστική εκτέλεση απέτυχε. Κωδικός εξόδου: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Κρίσιμο σφάλμα κατά τον υπολογισμό του μεγέθους: %1$s</string>
     <string name="rsync_success_complete">Η μεταφορά ολοκληρώθηκε επιτυχώς!</string>
     <string name="sync_msg_calculating">Ανάλυση διαφορών συστήματος…\nΑυτό μπορεί να διαρκέσει μερικά λεπτά.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Πρόκειται να κατεβάσετε %.2f GB.\nΈχετε αρκετό χώρο αποθήκευσης.\n\nΘέλετε να ξεκινήσετε τη μεταφορά τώρα;</string>
     <string name="sync_btn_start_transfer">Έναρξη μεταφοράς</string>
     <string name="sync_error_calc_title">Ο υπολογισμός απέτυχε</string>
-    <string name="sync_error_calc_msg">Δεν ήταν δυνατός ο υπολογισμός των διαφορών συστήματος: %1$s</string>
     <string name="sync_success_title">Επιτυχία</string>
     <string name="sync_error_title">Σφάλμα μεταφοράς</string>
     <string name="sync_error_body">Το rsync αντιμετώπισε πρόβλημα:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Να σταλεί αυτή η αναφορά για να μας βοηθήσει να το διορθώσουμε; Μπορείτε να δείτε παρακάτω τι περιλαμβάνεται.</string>
     <string name="crash_report_send">Αποστολή αναφοράς</string>
     <string name="crash_report_dismiss">Απόρριψη</string>
-    <string name="rsync_error_process_killed">Το Android σταμάτησε τη διεργασία μεταφοράς (όριο διεργασιών παρασκηνίου του συστήματος). Για να το αποτρέψετε, ενεργοποιήστε την επιλογή “Απενεργοποίηση περιορισμών θυγατρικών διεργασιών” στις Επιλογές προγραμματιστή ή ρυθμίστε τη βελτιστοποίηση ADB.</string>
+    <string name="rsync_error_process_killed">Το Android σταμάτησε την αντιγραφή σε αυτό το τηλέφωνο. Κρατήστε την οθόνη αυτού του τηλεφώνου αναμμένη και αυτή την εφαρμογή ανοιχτή μέχρι να τελειώσει η αντιγραφή και, στη συνέχεια, πατήστε Επανάληψη. Αν συμβεί ξανά, ενεργοποιήστε την επιλογή “Απενεργοποίηση περιορισμών θυγατρικών διεργασιών” στις Επιλογές προγραμματιστή ή ρυθμίστε τη βελτιστοποίηση ADB.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Διατήρηση εκτός σύνδεσης</string>
     <string name="phantom_warn_title">Η μεταφορά ενδέχεται να διακοπεί</string>
@@ -1568,8 +1564,8 @@
     <string name="k2go_cx_share_cancelled">Το άλλο τηλέφωνο σταμάτησε τη μεταφορά.</string>
     <string name="k2go_cx_share_ended">Η κοινή χρήση τελείωσε.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Δεν ήταν δυνατή η ανάγνωση της λίστας αρχείων από το τηλέφωνο αποστολής.</string>
-    <string name="k2go_clone_cable_err_no_path">Η σύνδεση με το τηλέφωνο αποστολής χάθηκε. Συνδεθείτε στο σημείο πρόσβασής του ή συνδέστε το καλώδιο USB.</string>
+    <string name="k2go_clone_cable_err_list">Αυτό το τηλέφωνο δεν μπόρεσε να πάρει τη λίστα αρχείων από το τηλέφωνο αποστολής. Βεβαιωθείτε ότι το τηλέφωνο αποστολής εξακολουθεί να μοιράζεται στην Κλωνοποίηση και, στη συνέχεια, πατήστε Επανάληψη.</string>
+    <string name="k2go_clone_cable_err_no_path">Η σύνδεση με το τηλέφωνο αποστολής χάθηκε. Βάλτε τα δύο τηλέφωνα κοντά το ένα στο άλλο στο ίδιο Wi-Fi. Αν το Wi-Fi μπλοκάρει τα τηλέφωνα, συνδεθείτε στο hotspot του τηλεφώνου αποστολής ή συνδέστε ένα καλώδιο USB. Στη συνέχεια, πατήστε Επανάληψη.</string>
     <string name="k2go_clone_cable_err_check">Ο τελευταίος έλεγχος του αντιγράφου απέτυχε. Ξεκινήστε ξανά τη μεταφορά.</string>
     <string name="k2go_clone_link_wifi">Σημείο πρόσβασης Wi-Fi</string>
     <string name="k2go_clone_link_usb">Καλώδιο USB</string>
@@ -1598,7 +1594,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Τώρα σαρώστε τον κωδικό μεταφοράς του άλλου τηλεφώνου ή συνδέστε ένα καλώδιο USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Ο αποστολέας βρέθηκε σε αυτό το δίκτυο Wi-Fi</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Το τηλέφωνο αποστολής σταμάτησε την κοινή χρήση.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Το τηλέφωνο αποστολής σταμάτησε την κοινή χρήση. Στο τηλέφωνο αποστολής, ανοίξτε την Κλωνοποίηση και μοιραστείτε ξανά. Στη συνέχεια, πατήστε Επανάληψη σε αυτό το τηλέφωνο.</string>
     <string name="k2go_clone_link_wifi_off_action">Το Wi-Fi είναι απενεργοποιημένο. Ενεργοποιήστε το ή συνδέστε καλώδιο USB.</string>
     <string name="k2go_clone_link_no_network">Δεν υπάρχει σύνδεση σε δίκτυο Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">Δεν χρησιμοποιείται. Η αντιγραφή γίνεται μέσω του καλωδίου USB.</string>
@@ -1706,4 +1702,17 @@
     <string name="k2go_licenses_source">Πηγαίος κώδικας</string>
     <string name="k2go_licenses_website">Ιστότοπος</string>
     <string name="k2go_licenses_text_online">Διαβάστε online το πλήρες κείμενο της άδειας</string>
+    <string name="k2go_clone_fail_refused">Το τηλέφωνο αποστολής δεν δέχτηκε τον κωδικό. Ο κωδικός μπορεί να είναι από προηγούμενη κοινή χρήση. Πατήστε Επανάληψη και σαρώστε τον κωδικό που δείχνει τώρα το τηλέφωνο αποστολής.</string>
+    <string name="k2go_clone_fail_storage">Αυτό το τηλέφωνο δεν μπόρεσε να αποθηκεύσει τα αρχεία. Μπορεί να είναι γεμάτο. Ελευθερώστε χώρο σε αυτό το τηλέφωνο και, στη συνέχεια, πατήστε Επανάληψη.</string>
+    <string name="k2go_clone_fail_timeout">Το τηλέφωνο αποστολής σταμάτησε να απαντά. Κρατήστε τα δύο τηλέφωνα κοντά με τις οθόνες αναμμένες και βεβαιωθείτε ότι το τηλέφωνο αποστολής εξακολουθεί να μοιράζεται. Στη συνέχεια, πατήστε Επανάληψη.</string>
+    <string name="k2go_clone_fail_other">Η αντιγραφή σταμάτησε λόγω απροσδόκητου σφάλματος. Πατήστε Επανάληψη. Αν το σφάλμα επανέλθει, επανεκκινήστε και τα δύο τηλέφωνα και δοκιμάστε ξανά.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% με %2$s, απομένουν %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Η αντιγραφή μέσω Wi-Fi σταμάτησε. Κρατήστε την κοινή χρήση ενεργή, ώστε το άλλο τηλέφωνο να δοκιμάσει ξανά.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Το Wi-Fi είναι απενεργοποιημένο σε αυτό το τηλέφωνο. Ενεργοποιήστε το Wi-Fi ή συνδέστε ένα καλώδιο USB. Στη συνέχεια, πατήστε Επανάληψη.</string>
+    <string name="k2go_clone_fail_cable_lost">Η σύνδεση μέσω του καλωδίου USB χάθηκε. Βεβαιωθείτε ότι το καλώδιο είναι συνδεδεμένο και ότι το τηλέφωνο αποστολής εξακολουθεί να μοιράζεται στην Κλωνοποίηση, ή συνδέστε τα δύο τηλέφωνα στο ίδιο Wi-Fi. Στη συνέχεια, πατήστε Επανάληψη.</string>
+    <string name="k2go_clone_link_usb_stopped">Η αντιγραφή μέσω του καλωδίου σταμάτησε. Κρατήστε την κοινή χρήση ενεργή, ώστε το άλλο τηλέφωνο να δοκιμάσει ξανά.</string>
+    <string name="k2go_clone_cancel_title">Διακοπή της αντιγραφής;</string>
+    <string name="k2go_clone_cancel_msg">Αν σταματήσετε τώρα, η βιβλιοθήκη σε αυτό το τηλέφωνο μπορεί να μείνει αντιγραμμένη μόνο εν μέρει και δεν θα μπορείτε να τη χρησιμοποιήσετε μέχρι να ολοκληρωθεί μια αντιγραφή. Για να συνεχίσετε αργότερα, σαρώστε ξανά τον κωδικό του τηλεφώνου αποστολής. Η αντιγραφή συνεχίζει από εκεί που σταμάτησε.</string>
+    <string name="k2go_clone_cancel_keep">Συνέχεια αντιγραφής</string>
+    <string name="k2go_clone_cancel_confirm">Διακοπή αντιγραφής</string>
 </resources>

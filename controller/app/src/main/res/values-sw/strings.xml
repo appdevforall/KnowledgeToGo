@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Faili asilia ya rsync haijapatikana!</string>
     <string name="rsync_error_cancelled">Uhamishaji umeghairiwa na mtumiaji.</string>
-    <string name="rsync_error_host_dropped">Mwenyeji alikatiza muunganisho au mtandao ulikatika.</string>
-    <string name="rsync_error_exit_code">Rsync imeshindwa na msimbo wa kutoka: %1$d</string>
     <string name="rsync_error_fatal">Hitilafu Mbaya: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Hesabu imeghairiwa na mtumiaji.</string>
-    <string name="rsync_error_dry_run_failed">Jaribio la kawaida limeshindwa. Msimbo wa kutoka: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Hitilafu Mbaya wakati wa kuhesabu ukubwa: %1$s</string>
     <string name="rsync_success_complete">Uhamishaji umekamilika kwa mafanikio!</string>
     <string name="sync_msg_calculating">Inachambua tofauti za mfumo…\nHii inaweza kuchukua dakika kadhaa.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Unakaribia kupakua %.2f GB.\nUna nafasi ya kutosha ya hifadhi.\n\nJe, unataka kuanza uhamishaji sasa?</string>
     <string name="sync_btn_start_transfer">Anza Uhamishaji</string>
     <string name="sync_error_calc_title">Hesabu Imeshindwa</string>
-    <string name="sync_error_calc_msg">Haikuweza kuhesabu tofauti za mfumo: %1$s</string>
     <string name="sync_success_title">Imefanikiwa</string>
     <string name="sync_error_title">Hitilafu ya Uhamishaji</string>
     <string name="sync_error_body">Rsync imekumbana na tatizo:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Tuma ripoti hii ili kutusaidia kuirekebisha? Unaweza kukagua kilichojumuishwa hapa chini.</string>
     <string name="crash_report_send">Tuma ripoti</string>
     <string name="crash_report_dismiss">Ondoa</string>
-    <string name="rsync_error_process_killed">Android imesimamisha mchakato wa uhamishaji (kikomo cha michakato ya nyuma cha mfumo). Ili kuzuia hili, washa “Zima vizuizi vya michakato mtoto” katika Chaguo za msanidi, au sanidi uboreshaji wa ADB.</string>
+    <string name="rsync_error_process_killed">Android imesimamisha kunakili kwenye simu hii. Weka skrini ya simu hii ikiwa imewashwa na programu hii ikiwa wazi hadi kunakili kumalizike, kisha gusa Jaribu tena. Ikitokea tena, washa “Zima vizuizi vya michakato mtoto” katika Chaguo za msanidi, au sanidi uboreshaji wa ADB.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Weka nje ya mtandao</string>
     <string name="phantom_warn_title">Uhamishaji unaweza kukatizwa</string>
@@ -1581,8 +1577,8 @@
     <string name="k2go_cx_share_cancelled">Simu nyingine imesimamisha uhamisho.</string>
     <string name="k2go_cx_share_ended">Kushiriki kumeisha.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Imeshindwa kusoma orodha ya faili kutoka kwa simu inayotuma.</string>
-    <string name="k2go_clone_cable_err_no_path">Muunganisho na simu inayotuma umepotea. Jiunge na hotspot yake au unganisha kebo ya USB.</string>
+    <string name="k2go_clone_cable_err_list">Simu hii haikuweza kupata orodha ya faili kutoka kwa simu inayotuma. Hakikisha simu inayotuma bado inashiriki katika Nakili, kisha gusa Jaribu tena.</string>
+    <string name="k2go_clone_cable_err_no_path">Muunganisho na simu inayotuma umepotea. Weka simu zote mbili karibu kwenye Wi-Fi moja. Ikiwa Wi-Fi inazuia simu, jiunge na mtandao-hewa wa simu inayotuma au unganisha kebo ya USB. Kisha gusa Jaribu tena.</string>
     <string name="k2go_clone_cable_err_check">Ukaguzi wa mwisho wa nakala umeshindwa. Anzisha uhamishaji tena.</string>
     <string name="k2go_clone_link_wifi">Hotspot ya Wi-Fi</string>
     <string name="k2go_clone_link_usb">Kebo ya USB</string>
@@ -1611,7 +1607,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Sasa skani msimbo wa uhamishaji wa simu nyingine, au unganisha kebo ya USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Mtumaji amepatikana kwenye mtandao huu wa Wi-Fi</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Simu inayotuma imeacha kushiriki.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Simu inayotuma imeacha kushiriki. Kwenye simu inayotuma, fungua Nakili na ushiriki tena. Kisha gusa Jaribu tena kwenye simu hii.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi imezimwa. Iwashe, au unganisha kebo ya USB.</string>
     <string name="k2go_clone_link_no_network">Haijaunganishwa kwenye mtandao wa Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">Haitumiki. Nakala inapita kwenye kebo ya USB.</string>
@@ -1719,4 +1715,17 @@
     <string name="k2go_licenses_source">Msimbo wa chanzo</string>
     <string name="k2go_licenses_website">Tovuti</string>
     <string name="k2go_licenses_text_online">Soma maandishi kamili ya leseni mtandaoni</string>
+    <string name="k2go_clone_fail_refused">Simu inayotuma haikukubali msimbo. Msimbo unaweza kuwa wa ushiriki wa awali. Gusa Jaribu tena na uchanganue msimbo ambao simu inayotuma inaonyesha sasa.</string>
+    <string name="k2go_clone_fail_storage">Simu hii haikuweza kuhifadhi faili. Inaweza kuwa imejaa. Futa nafasi kwenye simu hii, kisha gusa Jaribu tena.</string>
+    <string name="k2go_clone_fail_timeout">Simu inayotuma imeacha kujibu. Weka simu zote mbili karibu na skrini zikiwa zimewashwa, na uhakikishe simu inayotuma bado inashiriki. Kisha gusa Jaribu tena.</string>
+    <string name="k2go_clone_fail_other">Kunakili kumesimama kwa sababu ya hitilafu isiyotarajiwa. Gusa Jaribu tena. Hitilafu ikirudi, zima na uwashe simu zote mbili kisha ujaribu tena.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% kwa %2$s, zimebaki %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Kunakili kupitia Wi-Fi kumesimama. Acha kushiriki kukiwa kumewashwa, ili simu nyingine iweze kujaribu tena.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi imezimwa kwenye simu hii. Washa Wi-Fi, au unganisha kebo ya USB. Kisha gusa Jaribu tena.</string>
+    <string name="k2go_clone_fail_cable_lost">Muunganisho kupitia kebo ya USB umepotea. Hakikisha kebo imeunganishwa na simu inayotuma bado inashiriki katika Nakili, au weka simu zote mbili kwenye Wi-Fi moja. Kisha gusa Jaribu tena.</string>
+    <string name="k2go_clone_link_usb_stopped">Kunakili kupitia kebo kumesimama. Acha kushiriki kukiwa kumewashwa, ili simu nyingine iweze kujaribu tena.</string>
+    <string name="k2go_clone_cancel_title">Ungependa kusimamisha kunakili?</string>
+    <string name="k2go_clone_cancel_msg">Ukisimamisha sasa, maktaba kwenye simu hii inaweza kubaki imenakiliwa kwa sehemu tu, na huwezi kuitumia hadi kunakili kukamilike. Ili kuendelea baadaye, changanua tena msimbo wa simu inayotuma. Kunakili kunaendelea kutoka mahali kuliposimama.</string>
+    <string name="k2go_clone_cancel_keep">Endelea kunakili</string>
+    <string name="k2go_clone_cancel_confirm">Simamisha kunakili</string>
 </resources>

@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Biner rsync native tidak ditemukan!</string>
     <string name="rsync_error_cancelled">Transfer dibatalkan oleh pengguna.</string>
-    <string name="rsync_error_host_dropped">Host mengakhiri koneksi atau jaringan terputus.</string>
-    <string name="rsync_error_exit_code">Rsync gagal dengan kode keluar: %1$d</string>
     <string name="rsync_error_fatal">Kesalahan Fatal: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Perhitungan dibatalkan oleh pengguna.</string>
-    <string name="rsync_error_dry_run_failed">Uji coba gagal. Kode keluar: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Kesalahan Fatal saat menghitung ukuran: %1$s</string>
     <string name="rsync_success_complete">Transfer berhasil diselesaikan!</string>
     <string name="sync_msg_calculating">Menganalisis perbedaan sistem…\nIni mungkin memakan waktu beberapa menit.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Anda akan mengunduh %.2f GB.\nAnda memiliki cukup ruang penyimpanan.\n\nApakah Anda ingin memulai transfer sekarang?</string>
     <string name="sync_btn_start_transfer">Mulai Transfer</string>
     <string name="sync_error_calc_title">Perhitungan Gagal</string>
-    <string name="sync_error_calc_msg">Tidak dapat menghitung perbedaan sistem: %1$s</string>
     <string name="sync_success_title">Berhasil</string>
     <string name="sync_error_title">Kesalahan Transfer</string>
     <string name="sync_error_body">Rsync mengalami masalah:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Kirim laporan ini untuk membantu kami memperbaikinya? Anda dapat meninjau apa yang disertakan di bawah.</string>
     <string name="crash_report_send">Kirim laporan</string>
     <string name="crash_report_dismiss">Abaikan</string>
-    <string name="rsync_error_process_killed">Android menghentikan proses transfer (batas proses latar belakang sistem). Untuk mencegah ini, aktifkan “Nonaktifkan pembatasan proses anak” di Opsi pengembang, atau siapkan pengoptimalan ADB.</string>
+    <string name="rsync_error_process_killed">Android menghentikan penyalinan di ponsel ini. Biarkan layar ponsel ini menyala dan aplikasi ini terbuka sampai penyalinan selesai, lalu ketuk Coba lagi. Jika terjadi lagi, aktifkan “Nonaktifkan pembatasan proses anak” di Opsi pengembang, atau siapkan pengoptimalan ADB.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Tetap luring</string>
     <string name="phantom_warn_title">Transfer mungkin terganggu</string>
@@ -1568,8 +1564,8 @@
     <string name="k2go_cx_share_cancelled">Ponsel lain menghentikan transfer.</string>
     <string name="k2go_cx_share_ended">Berbagi telah berakhir.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Tidak dapat membaca daftar file dari ponsel pengirim.</string>
-    <string name="k2go_clone_cable_err_no_path">Koneksi ke ponsel pengirim terputus. Gabung ke hotspot-nya atau sambungkan kabel USB.</string>
+    <string name="k2go_clone_cable_err_list">Ponsel ini tidak dapat mengambil daftar file dari ponsel pengirim. Pastikan ponsel pengirim masih berbagi di Klon, lalu ketuk Coba lagi.</string>
+    <string name="k2go_clone_cable_err_no_path">Koneksi ke ponsel pengirim terputus. Letakkan kedua ponsel berdekatan di Wi-Fi yang sama. Jika Wi-Fi memblokir ponsel, sambungkan ke hotspot ponsel pengirim atau pasang kabel USB. Lalu ketuk Coba lagi.</string>
     <string name="k2go_clone_cable_err_check">Pemeriksaan terakhir salinan gagal. Mulai transfer lagi.</string>
     <string name="k2go_clone_link_wifi">Hotspot Wi-Fi</string>
     <string name="k2go_clone_link_usb">Kabel USB</string>
@@ -1598,7 +1594,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Sekarang pindai kode transfer ponsel lain, atau sambungkan kabel USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Pengirim ditemukan di jaringan Wi-Fi ini</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Ponsel pengirim berhenti berbagi.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Ponsel pengirim berhenti berbagi. Di ponsel pengirim, buka Klon dan bagikan lagi. Lalu ketuk Coba lagi di ponsel ini.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi mati. Nyalakan, atau hubungkan kabel USB.</string>
     <string name="k2go_clone_link_no_network">Tidak terhubung ke jaringan Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">Tidak dipakai. Salinan melalui kabel USB.</string>
@@ -1705,4 +1701,17 @@
     <string name="k2go_licenses_source">Kode sumber</string>
     <string name="k2go_licenses_website">Situs web</string>
     <string name="k2go_licenses_text_online">Baca teks lengkap lisensi secara online</string>
+    <string name="k2go_clone_fail_refused">Ponsel pengirim tidak menerima kode. Kode mungkin dari berbagi sebelumnya. Ketuk Coba lagi dan pindai kode yang ditampilkan ponsel pengirim sekarang.</string>
+    <string name="k2go_clone_fail_storage">Ponsel ini tidak dapat menyimpan file. Penyimpanannya mungkin penuh. Kosongkan ruang di ponsel ini, lalu ketuk Coba lagi.</string>
+    <string name="k2go_clone_fail_timeout">Ponsel pengirim berhenti merespons. Letakkan kedua ponsel berdekatan dengan layar menyala, dan pastikan ponsel pengirim masih berbagi. Lalu ketuk Coba lagi.</string>
+    <string name="k2go_clone_fail_other">Penyalinan berhenti karena kesalahan yang tidak terduga. Ketuk Coba lagi. Jika kesalahan muncul lagi, mulai ulang kedua ponsel dan coba lagi.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% pada %2$s, sisa %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Penyalinan lewat Wi-Fi berhenti. Biarkan berbagi tetap aktif agar ponsel lain dapat mencoba lagi.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi di ponsel ini mati. Nyalakan Wi-Fi, atau hubungkan kabel USB. Lalu ketuk Coba lagi.</string>
+    <string name="k2go_clone_fail_cable_lost">Koneksi lewat kabel USB terputus. Pastikan kabel terhubung dan ponsel pengirim masih berbagi di Klon, atau sambungkan kedua ponsel ke Wi-Fi yang sama. Lalu ketuk Coba lagi.</string>
+    <string name="k2go_clone_link_usb_stopped">Penyalinan lewat kabel berhenti. Biarkan berbagi tetap aktif agar ponsel lain dapat mencoba lagi.</string>
+    <string name="k2go_clone_cancel_title">Hentikan penyalinan?</string>
+    <string name="k2go_clone_cancel_msg">Jika Anda berhenti sekarang, perpustakaan di ponsel ini bisa tetap tersalin hanya sebagian, dan Anda tidak dapat menggunakannya sampai penyalinan selesai. Untuk melanjutkan nanti, pindai lagi kode ponsel pengirim. Penyalinan berlanjut dari tempat penyalinan berhenti.</string>
+    <string name="k2go_clone_cancel_keep">Lanjutkan menyalin</string>
+    <string name="k2go_clone_cancel_confirm">Hentikan penyalinan</string>
 </resources>

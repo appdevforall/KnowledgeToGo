@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">ネイティブの rsync バイナリが見つかりません！</string>
     <string name="rsync_error_cancelled">ユーザーによって転送がキャンセルされました。</string>
-    <string name="rsync_error_host_dropped">ホストが接続を終了したか、ネットワークが切断されました。</string>
-    <string name="rsync_error_exit_code">rsync が終了コードで失敗しました: %1$d</string>
     <string name="rsync_error_fatal">致命的なエラー: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">ユーザーによって計算がキャンセルされました。</string>
-    <string name="rsync_error_dry_run_failed">ドライランに失敗しました。終了コード: %1$d</string>
     <string name="rsync_error_dry_run_fatal">サイズ計算中の致命的なエラー: %1$s</string>
     <string name="rsync_success_complete">転送が正常に完了しました！</string>
     <string name="sync_msg_calculating">システムの差分を分析中…\n数分かかることがあります。</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">%.2f GB をダウンロードしようとしています。\n十分なストレージ容量があります。\n\n今すぐ転送を開始しますか？</string>
     <string name="sync_btn_start_transfer">転送を開始</string>
     <string name="sync_error_calc_title">計算に失敗しました</string>
-    <string name="sync_error_calc_msg">システムの差分を計算できませんでした: %1$s</string>
     <string name="sync_success_title">成功</string>
     <string name="sync_error_title">転送エラー</string>
     <string name="sync_error_body">rsync で問題が発生しました:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">修正に役立てるためこのレポートを送信しますか？ 含まれる内容は下で確認できます。</string>
     <string name="crash_report_send">レポートを送信</string>
     <string name="crash_report_dismiss">閉じる</string>
-    <string name="rsync_error_process_killed">Android が転送プロセスを停止しました（システムのバックグラウンドプロセス制限）。これを防ぐには、開発者オプションで「子プロセス制限を無効にする」を有効にするか、ADB 最適化を設定してください。</string>
+    <string name="rsync_error_process_killed">Android がこのスマートフォンでのコピーを停止しました。コピーが終わるまで、このスマートフォンの画面をオンにしたまま、このアプリを開いたままにしてから、再試行 をタップしてください。再び起きる場合は、開発者オプションで「子プロセス制限を無効にする」を有効にするか、ADB 最適化を設定してください。</string>
     <string name="analytics_enroll_decline">オフラインのまま</string>
     <string name="phantom_warn_title">転送が中断される可能性があります</string>
     <string name="phantom_warn_body">Android 12 以降では、バックグラウンドで実行中に転送が停止されることがあります（ファントムプロセス制限）。これを防ぐには「子プロセス制限」を無効にするか、そのまま続行してください — 大きな転送は中断される可能性があります。</string>
@@ -1562,8 +1558,8 @@
     <string name="k2go_cx_share_cancelled">もう一方のスマートフォンが転送を停止しました。</string>
     <string name="k2go_cx_share_ended">共有が終了しました。</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">送信側のスマホからファイル一覧を読み取れませんでした。</string>
-    <string name="k2go_clone_cable_err_no_path">送信側のスマホとの接続が切れました。そのホットスポットに接続するか、USB ケーブルをつないでください。</string>
+    <string name="k2go_clone_cable_err_list">このスマートフォンは送信側のスマートフォンからファイルの一覧を取得できませんでした。送信側のスマートフォンが クローン で共有を続けていることを確認してから、再試行 をタップしてください。</string>
+    <string name="k2go_clone_cable_err_no_path">送信側のスマートフォンとの接続が切れました。2 台を近づけて、同じ Wi-Fi に接続してください。Wi-Fi が端末間の通信をブロックする場合は、送信側のスマートフォンのテザリングに接続するか、USB ケーブルをつないでください。その後、再試行 をタップしてください。</string>
     <string name="k2go_clone_cable_err_check">コピーの最終チェックに失敗しました。転送をもう一度開始してください。</string>
     <string name="k2go_clone_link_wifi">Wi-Fi ホットスポット</string>
     <string name="k2go_clone_link_usb">USB ケーブル</string>
@@ -1592,7 +1588,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">次に、相手のスマホの転送コードをスキャンするか、USB ケーブルをつないでください。</string>
     <string name="k2go_clone_link_wifi_found_network">この Wi-Fi ネットワークで送信側を検出しました</string>
-    <string name="k2go_clone_cable_err_sender_stopped">送信側のスマホが共有を停止しました。</string>
+    <string name="k2go_clone_cable_err_sender_stopped">送信側のスマートフォンが共有を停止しました。送信側のスマートフォンで クローン を開き、もう一度共有してください。その後、このスマートフォンで 再試行 をタップしてください。</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi がオフです。オンにするか、USB ケーブルを接続してください。</string>
     <string name="k2go_clone_link_no_network">Wi-Fi ネットワークに接続されていません</string>
     <string name="k2go_clone_link_cable_only">未使用。コピーは USB ケーブルで行います。</string>
@@ -1699,4 +1695,17 @@
     <string name="k2go_licenses_source">ソースコード</string>
     <string name="k2go_licenses_website">ウェブサイト</string>
     <string name="k2go_licenses_text_online">ライセンス全文をオンラインで読む</string>
+    <string name="k2go_clone_fail_refused">送信側のスマートフォンがコードを受け付けませんでした。以前の共有のコードである可能性があります。再試行 をタップし、送信側のスマートフォンに今表示されているコードをスキャンしてください。</string>
+    <string name="k2go_clone_fail_storage">このスマートフォンはファイルを保存できませんでした。空き容量がない可能性があります。このスマートフォンの空き容量を増やしてから、再試行 をタップしてください。</string>
+    <string name="k2go_clone_fail_timeout">送信側のスマートフォンが応答しなくなりました。2 台を近づけて画面をオンにしたまま、送信側のスマートフォンが共有を続けていることを確認してください。その後、再試行 をタップしてください。</string>
+    <string name="k2go_clone_fail_other">予期しないエラーのためコピーが停止しました。再試行 をタップしてください。エラーが再び出る場合は、2 台とも再起動してからもう一度お試しください。</string>
+    <string name="k2go_clone_progress_stats">%1$d%%、%2$s、残り %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Wi-Fi でのコピーが停止しました。相手のスマートフォンが再試行できるよう、共有をオンのままにしてください。</string>
+    <string name="k2go_clone_fail_wifi_off_here">このスマートフォンの Wi-Fi がオフです。Wi-Fi をオンにするか、USB ケーブルを接続してください。その後、再試行 をタップしてください。</string>
+    <string name="k2go_clone_fail_cable_lost">USB ケーブルでの接続が切れました。ケーブルが接続されていて、送信側のスマートフォンが クローン で共有を続けていることを確認するか、2 台を同じ Wi-Fi に接続してください。その後、再試行 をタップしてください。</string>
+    <string name="k2go_clone_link_usb_stopped">ケーブルでのコピーが停止しました。相手のスマートフォンが再試行できるよう、共有をオンのままにしてください。</string>
+    <string name="k2go_clone_cancel_title">コピーを停止しますか？</string>
+    <string name="k2go_clone_cancel_msg">今停止すると、このスマートフォンのライブラリは一部だけコピーされた状態のままになることがあり、コピーが完了するまで使用できません。後で続けるには、送信側のスマートフォンのコードをもう一度スキャンしてください。コピーは停止した所から続きます。</string>
+    <string name="k2go_clone_cancel_keep">コピーを続ける</string>
+    <string name="k2go_clone_cancel_confirm">コピーを停止</string>
 </resources>

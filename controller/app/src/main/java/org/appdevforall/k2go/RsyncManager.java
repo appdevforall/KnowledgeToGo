@@ -269,21 +269,24 @@ public class RsyncManager implements TransportEngine {
                     return;
                 }
                 Log.e(TAG, "Rsync Client Exception", e);
-                mainHandler.post(() -> listener.onError(context.getString(R.string.rsync_error_fatal, e.getMessage())));
+                mainHandler.post(() -> listener.onError(context.getString(R.string.k2go_clone_fail_other)));
             }
         }).start();
     }
 
     /**
-     * The user message for a failed pull, one place for every pull path (K2GO-576 split pull too):
-     * a socket/stream drop (10/12/20), a SIGKILL from the phantom-process killer (137, ADFA-4496),
-     * else the exit code.
+     * The user message for a failed pull, one place for every pull path (K2GO-576 split pull too).
+     * K2GO-481: it names the cause in plain words and the phone that must act. The exit code goes
+     * only to the log (the callers log it).
      */
     public static String failureText(Context context, int exitCode) {
         switch (RsyncOutcome.classifyTransfer(exitCode)) {
-            case HOST_DROPPED: return context.getString(R.string.rsync_error_host_dropped);
+            case HOST_DROPPED: return context.getString(R.string.k2go_clone_cable_err_no_path);
             case KILLED: return context.getString(R.string.rsync_error_process_killed);
-            default: return context.getString(R.string.rsync_error_exit_code, exitCode);
+            case REFUSED: return context.getString(R.string.k2go_clone_fail_refused);
+            case FILE_IO: return context.getString(R.string.k2go_clone_fail_storage);
+            case TIMEOUT: return context.getString(R.string.k2go_clone_fail_timeout);
+            default: return context.getString(R.string.k2go_clone_fail_other);
         }
     }
 
@@ -342,12 +345,13 @@ public class RsyncManager implements TransportEngine {
                     final long finalBytes = totalTransferredBytes;
                     mainHandler.post(() -> listener.onCalculated(finalBytes));
                 } else {
-                    mainHandler.post(() -> listener.onError(context.getString(R.string.rsync_error_dry_run_failed, exitCode)));
+                    Log.w(TAG, "rsync dry-run exit " + exitCode + " -> " + RsyncOutcome.classifyTransfer(exitCode));
+                    mainHandler.post(() -> listener.onError(failureText(context, exitCode)));
                 }
 
             } catch (Exception e) {
                 Log.e(TAG, "Rsync Dry-Run Exception", e);
-                mainHandler.post(() -> listener.onError(context.getString(R.string.rsync_error_dry_run_fatal, e.getMessage())));
+                mainHandler.post(() -> listener.onError(context.getString(R.string.k2go_clone_fail_other)));
             }
         }).start();
     }

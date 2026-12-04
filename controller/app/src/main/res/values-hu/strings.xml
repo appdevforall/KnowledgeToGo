@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">A natív rsync bináris nem található!</string>
     <string name="rsync_error_cancelled">A felhasználó megszakította az átvitelt.</string>
-    <string name="rsync_error_host_dropped">A gazdagép megszakította a kapcsolatot, vagy a hálózat megszakadt.</string>
-    <string name="rsync_error_exit_code">Az rsync sikertelen, kilépési kód: %1$d</string>
     <string name="rsync_error_fatal">Végzetes hiba: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">A felhasználó megszakította a számítást.</string>
-    <string name="rsync_error_dry_run_failed">A próbafuttatás sikertelen. Kilépési kód: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Végzetes hiba a méret számításakor: %1$s</string>
     <string name="rsync_success_complete">Az átvitel sikeresen befejeződött!</string>
     <string name="sync_msg_calculating">Rendszerkülönbségek elemzése…\nEz eltarthat néhány percig.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">%.2f GB letöltésére készül.\nElegendő tárhely áll rendelkezésre.\n\nSzeretné most elindítani az átvitelt?</string>
     <string name="sync_btn_start_transfer">Átvitel indítása</string>
     <string name="sync_error_calc_title">A számítás sikertelen</string>
-    <string name="sync_error_calc_msg">Nem sikerült kiszámítani a rendszerkülönbségeket: %1$s</string>
     <string name="sync_success_title">Sikeres</string>
     <string name="sync_error_title">Átviteli hiba</string>
     <string name="sync_error_body">Az rsync problémába ütközött:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Elküldi ezt a jelentést, hogy segítsen kijavítani? Az alábbiakban áttekintheti, hogy mi szerepel benne.</string>
     <string name="crash_report_send">Jelentés küldése</string>
     <string name="crash_report_dismiss">Elvetés</string>
-    <string name="rsync_error_process_killed">Az Android leállította az átviteli folyamatot (rendszerszintű háttérfolyamat-korlát). Ennek megelőzéséhez engedélyezze a „Gyermekfolyamat-korlátozások kikapcsolása” lehetőséget a Fejlesztői beállításokban, vagy állítsa be az ADB optimalizálást.</string>
+    <string name="rsync_error_process_killed">Az Android leállította a másolást ezen a telefonon. A másolás végéig tartsa bekapcsolva ennek a telefonnak a képernyőjét, és tartsa nyitva ezt az alkalmazást, majd koppintson az Újra gombra. Ha újra megtörténik, engedélyezze a „Gyermekfolyamat-korlátozások kikapcsolása” lehetőséget a Fejlesztői beállításokban, vagy állítsa be az ADB optimalizálást.</string>
     <string name="analytics_enroll_decline">Marad offline</string>
     <string name="phantom_warn_title">Az átvitel megszakadhat</string>
     <string name="phantom_warn_body">Android 12+ rendszeren a rendszer leállíthatja az átvitelt, miközben az a háttérben fut (phantom-folyamat korlát). Ennek megelőzéséhez kapcsolja ki a „gyermekfolyamat-korlátozásokat”, vagy folytassa mégis — a nagy átvitelek megszakadhatnak.</string>
@@ -1561,8 +1557,8 @@
     <string name="k2go_cx_share_cancelled">A másik telefon leállította az átvitelt.</string>
     <string name="k2go_cx_share_ended">A megosztás véget ért.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Nem sikerült beolvasni a fájlok listáját a küldő telefonról.</string>
-    <string name="k2go_clone_cable_err_no_path">Megszakadt a kapcsolat a küldő telefonnal. Csatlakozz a hotspotjához, vagy dugd be az USB-kábelt.</string>
+    <string name="k2go_clone_cable_err_list">Ez a telefon nem tudta lekérni a fájllistát a küldő telefonról. Ellenőrizze, hogy a küldő telefon még megoszt a Klónozás részben, majd koppintson az Újra gombra.</string>
+    <string name="k2go_clone_cable_err_no_path">Megszakadt a kapcsolat a küldő telefonnal. Tegye a két telefont egymás közelébe, ugyanarra a Wi-Fi-hálózatra. Ha a Wi-Fi blokkolja a telefonokat, csatlakozzon a küldő telefon hotspotjához, vagy csatlakoztasson USB-kábelt. Ezután koppintson az Újra gombra.</string>
     <string name="k2go_clone_cable_err_check">A másolat utolsó ellenőrzése sikertelen. Indítsd újra az átvitelt.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi hotspot</string>
     <string name="k2go_clone_link_usb">USB-kábel</string>
@@ -1591,7 +1587,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Most olvasd be a másik telefon átviteli kódját, vagy csatlakoztass egy USB-kábelt.</string>
     <string name="k2go_clone_link_wifi_found_network">Küldő megtalálva ezen a Wi-Fi hálózaton</string>
-    <string name="k2go_clone_cable_err_sender_stopped">A küldő telefon leállította a megosztást.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">A küldő telefon leállította a megosztást. A küldő telefonon nyissa meg a Klónozás részt, és ossza meg újra. Ezután koppintson az Újra gombra ezen a telefonon.</string>
     <string name="k2go_clone_link_wifi_off_action">A Wi-Fi ki van kapcsolva. Kapcsold be, vagy csatlakoztass USB-kábelt.</string>
     <string name="k2go_clone_link_no_network">Nincs Wi-Fi hálózathoz csatlakozva</string>
     <string name="k2go_clone_link_cable_only">Nincs használatban. A másolás az USB-kábelen megy.</string>
@@ -1699,4 +1695,17 @@
     <string name="k2go_licenses_source">Forráskód</string>
     <string name="k2go_licenses_website">Webhely</string>
     <string name="k2go_licenses_text_online">A licenc teljes szövegének elolvasása online</string>
+    <string name="k2go_clone_fail_refused">A küldő telefon nem fogadta el a kódot. A kód egy korábbi megosztásból is lehet. Koppintson az Újra gombra, és olvassa be a kódot, amelyet a küldő telefon most mutat.</string>
+    <string name="k2go_clone_fail_storage">Ez a telefon nem tudta menteni a fájlokat. Lehet, hogy megtelt. Szabadítson fel helyet ezen a telefonon, majd koppintson az Újra gombra.</string>
+    <string name="k2go_clone_fail_timeout">A küldő telefon nem válaszol. Tartsa a két telefont egymás közelében, bekapcsolt képernyővel, és ellenőrizze, hogy a küldő telefon még megoszt. Ezután koppintson az Újra gombra.</string>
+    <string name="k2go_clone_fail_other">A másolás váratlan hiba miatt leállt. Koppintson az Újra gombra. Ha a hiba visszatér, indítsa újra mindkét telefont, és próbálja újra.</string>
+    <string name="k2go_clone_progress_stats">%1$d%%, %2$s, még %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">A Wi-Fi-n keresztüli másolás leállt. Hagyja bekapcsolva a megosztást, hogy a másik telefon újra próbálkozhasson.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Ezen a telefonon ki van kapcsolva a Wi-Fi. Kapcsolja be a Wi-Fi-t, vagy csatlakoztasson USB-kábelt. Ezután koppintson az Újra gombra.</string>
+    <string name="k2go_clone_fail_cable_lost">Megszakadt a kapcsolat az USB-kábelen keresztül. Ellenőrizze, hogy a kábel csatlakoztatva van, és a küldő telefon még megoszt a Klónozás részben, vagy tegye a két telefont ugyanarra a Wi-Fi-re. Ezután koppintson az Újra gombra.</string>
+    <string name="k2go_clone_link_usb_stopped">A kábelen keresztüli másolás leállt. Hagyja bekapcsolva a megosztást, hogy a másik telefon újra próbálkozhasson.</string>
+    <string name="k2go_clone_cancel_title">Leállítja a másolást?</string>
+    <string name="k2go_clone_cancel_msg">Ha most leállítja, a telefonon lévő könyvtár csak részben másolva maradhat, és nem használhatja, amíg egy másolás be nem fejeződik. A későbbi folytatáshoz olvassa be újra a küldő telefon kódját. A másolás onnan folytatódik, ahol leállt.</string>
+    <string name="k2go_clone_cancel_keep">Másolás folytatása</string>
+    <string name="k2go_clone_cancel_confirm">Másolás leállítása</string>
 </resources>

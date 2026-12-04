@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Нативният двоичен файл на rsync не е намерен!</string>
     <string name="rsync_error_cancelled">Прехвърлянето е отменено от потребителя.</string>
-    <string name="rsync_error_host_dropped">Хостът прекрати връзката или мрежата прекъсна.</string>
-    <string name="rsync_error_exit_code">Rsync се провали с код на изход: %1$d</string>
     <string name="rsync_error_fatal">Фатална грешка: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Изчислението е отменено от потребителя.</string>
-    <string name="rsync_error_dry_run_failed">Пробното изпълнение е неуспешно. Код на изход: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Фатална грешка при изчисляване на размера: %1$s</string>
     <string name="rsync_success_complete">Прехвърлянето завърши успешно!</string>
     <string name="sync_msg_calculating">Анализиране на разликите в системата…\nТова може да отнеме няколко минути.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">На път сте да изтеглите %.2f GB.\nИмате достатъчно място за съхранение.\n\nИскате ли да започнете прехвърлянето сега?</string>
     <string name="sync_btn_start_transfer">Започни прехвърляне</string>
     <string name="sync_error_calc_title">Изчислението е неуспешно</string>
-    <string name="sync_error_calc_msg">Не можаха да се изчислят разликите в системата: %1$s</string>
     <string name="sync_success_title">Успех</string>
     <string name="sync_error_title">Грешка при прехвърляне</string>
     <string name="sync_error_body">Rsync срещна проблем:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Да изпратим ли този доклад, за да ни помогне да го поправим? Можете да прегледате какво е включено по-долу.</string>
     <string name="crash_report_send">Изпрати доклад</string>
     <string name="crash_report_dismiss">Отхвърли</string>
-    <string name="rsync_error_process_killed">Android спря процеса на прехвърляне (системен лимит за фонови процеси). За да предотвратите това, активирайте „Изключване на ограниченията за дъщерни процеси“ в Опциите за разработчици или настройте оптимизацията на ADB.</string>
+    <string name="rsync_error_process_killed">Android спря копирането на този телефон. Дръжте екрана на този телефон включен и това приложение отворено, докато копирането приключи, след това докоснете Опитай пак. Ако се случи отново, активирайте „Изключване на ограниченията за дъщерни процеси“ в Опциите за разработчици или настройте оптимизацията на ADB.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Само офлайн</string>
     <string name="phantom_warn_title">Прехвърлянето може да бъде прекъснато</string>
@@ -1568,8 +1564,8 @@
     <string name="k2go_cx_share_cancelled">Другият телефон спря прехвърлянето.</string>
     <string name="k2go_cx_share_ended">Споделянето приключи.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Не може да се прочете списъкът с файлове от изпращащия телефон.</string>
-    <string name="k2go_clone_cable_err_no_path">Връзката с изпращащия телефон е прекъсната. Свържете се с точката му за достъп или включете USB кабела.</string>
+    <string name="k2go_clone_cable_err_list">Този телефон не можа да получи списъка с файлове от изпращащия телефон. Уверете се, че изпращащият телефон все още споделя в Клониране, след това докоснете Опитай пак.</string>
+    <string name="k2go_clone_cable_err_no_path">Връзката с изпращащия телефон беше прекъсната. Поставете двата телефона близо един до друг в една и съща Wi-Fi мрежа. Ако Wi-Fi мрежата блокира телефоните, свържете се с точката за достъп на изпращащия телефон или свържете USB кабел. След това докоснете Опитай пак.</string>
     <string name="k2go_clone_cable_err_check">Последната проверка на копието е неуспешна. Започнете прехвърлянето отново.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi точка за достъп</string>
     <string name="k2go_clone_link_usb">USB кабел</string>
@@ -1598,7 +1594,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Сега сканирайте кода за прехвърляне на другия телефон или включете USB кабел.</string>
     <string name="k2go_clone_link_wifi_found_network">Изпращачът е открит в тази Wi-Fi мрежа</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Изпращащият телефон спря споделянето.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Изпращащият телефон спря да споделя. На изпращащия телефон отворете Клониране и споделете отново. След това докоснете Опитай пак на този телефон.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi е изключен. Включете го или свържете USB кабел.</string>
     <string name="k2go_clone_link_no_network">Няма връзка с Wi-Fi мрежа</string>
     <string name="k2go_clone_link_cable_only">Не се използва. Копирането е през USB кабела.</string>
@@ -1706,4 +1702,17 @@
     <string name="k2go_licenses_source">Изходен код</string>
     <string name="k2go_licenses_website">Уебсайт</string>
     <string name="k2go_licenses_text_online">Прочетете пълния текст на лиценза онлайн</string>
+    <string name="k2go_clone_fail_refused">Изпращащият телефон не прие кода. Кодът може да е от предишно споделяне. Докоснете Опитай пак и сканирайте кода, който изпращащият телефон показва сега.</string>
+    <string name="k2go_clone_fail_storage">Този телефон не можа да запише файловете. Паметта може да е пълна. Освободете място на този телефон, след това докоснете Опитай пак.</string>
+    <string name="k2go_clone_fail_timeout">Изпращащият телефон спря да отговаря. Дръжте двата телефона близо един до друг с включени екрани и се уверете, че изпращащият телефон все още споделя. След това докоснете Опитай пак.</string>
+    <string name="k2go_clone_fail_other">Копирането спря поради неочаквана грешка. Докоснете Опитай пак. Ако грешката се появи отново, рестартирайте двата телефона и опитайте пак.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% при %2$s, остават %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Копирането през Wi-Fi спря. Оставете споделянето включено, за да може другият телефон да опита отново.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi на този телефон е изключен. Включете Wi-Fi или свържете USB кабел. След това докоснете Опитай пак.</string>
+    <string name="k2go_clone_fail_cable_lost">Връзката през USB кабела беше изгубена. Уверете се, че кабелът е свързан и че изпращащият телефон все още споделя в Клониране, или свържете двата телефона към една и съща Wi-Fi мрежа. След това докоснете Опитай пак.</string>
+    <string name="k2go_clone_link_usb_stopped">Копирането през кабела спря. Оставете споделянето включено, за да може другият телефон да опита отново.</string>
+    <string name="k2go_clone_cancel_title">Да се спре ли копирането?</string>
+    <string name="k2go_clone_cancel_msg">Ако спрете сега, библиотеката на този телефон може да остане само частично копирана и не можете да я използвате, докато копирането не завърши. За да продължите по-късно, сканирайте отново кода на изпращащия телефон. Копирането продължава оттам, където е спряло.</string>
+    <string name="k2go_clone_cancel_keep">Продължи копирането</string>
+    <string name="k2go_clone_cancel_confirm">Спри копирането</string>
 </resources>

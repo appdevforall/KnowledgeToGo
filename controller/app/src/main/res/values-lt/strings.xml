@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Vietinis rsync dvejetainis failas nerastas!</string>
     <string name="rsync_error_cancelled">Vartotojas atšaukė perdavimą.</string>
-    <string name="rsync_error_host_dropped">Prieglobis nutraukė ryšį arba dingo tinklas.</string>
-    <string name="rsync_error_exit_code">Rsync nepavyko, išėjimo kodas: %1$d</string>
     <string name="rsync_error_fatal">Lemtinga klaida: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Vartotojas atšaukė skaičiavimą.</string>
-    <string name="rsync_error_dry_run_failed">Bandomasis paleidimas nepavyko. Išėjimo kodas: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Lemtinga klaida skaičiuojant dydį: %1$s</string>
     <string name="rsync_success_complete">Perdavimas baigtas sėkmingai!</string>
     <string name="sync_msg_calculating">Analizuojami sistemos skirtumai…\nTai gali užtrukti keletą minučių.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Ruošiatės atsisiųsti %.2f GB.\nTuriate pakankamai saugyklos vietos.\n\nAr norite pradėti perdavimą dabar?</string>
     <string name="sync_btn_start_transfer">Pradėti perdavimą</string>
     <string name="sync_error_calc_title">Skaičiavimas nepavyko</string>
-    <string name="sync_error_calc_msg">Nepavyko apskaičiuoti sistemos skirtumų: %1$s</string>
     <string name="sync_success_title">Sėkmė</string>
     <string name="sync_error_title">Perdavimo klaida</string>
     <string name="sync_error_body">Rsync susidūrė su problema:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Siųsti šią ataskaitą, kad padėtumėte mums ją pataisyti? Toliau galite peržiūrėti, kas įtraukta.</string>
     <string name="crash_report_send">Siųsti ataskaitą</string>
     <string name="crash_report_dismiss">Atmesti</string>
-    <string name="rsync_error_process_killed">Android sustabdė perdavimo procesą (sistemos foninių procesų riba). Kad to išvengtumėte, kūrėjo parinktyse įjunkite „Išjungti antrinių procesų apribojimus“ arba nustatykite ADB optimizavimą.</string>
+    <string name="rsync_error_process_killed">Android sustabdė kopijavimą šiame telefone. Kol kopijavimas baigsis, laikykite šio telefono ekraną įjungtą ir šią programą atidarytą, tada bakstelėkite Bandyti dar kartą. Jei tai pasikartos, kūrėjo parinktyse įjunkite „Išjungti antrinių procesų apribojimus“ arba nustatykite ADB optimizavimą.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Palikti neprisijungus</string>
     <string name="phantom_warn_title">Perdavimas gali būti nutrauktas</string>
@@ -1578,8 +1574,8 @@
     <string name="k2go_cx_share_cancelled">Kitas telefonas sustabdė perdavimą.</string>
     <string name="k2go_cx_share_ended">Bendrinimas baigėsi.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Nepavyko nuskaityti failų sąrašo iš siunčiančio telefono.</string>
-    <string name="k2go_clone_cable_err_no_path">Ryšys su siunčiančiu telefonu nutrūko. Prisijunkite prie jo prieigos taško arba prijunkite USB kabelį.</string>
+    <string name="k2go_clone_cable_err_list">Šis telefonas negalėjo gauti failų sąrašo iš siunčiančio telefono. Įsitikinkite, kad siunčiantis telefonas vis dar bendrina skiltyje Klonuoti, tada bakstelėkite Bandyti dar kartą.</string>
+    <string name="k2go_clone_cable_err_no_path">Ryšys su siunčiančiu telefonu nutrūko. Padėkite abu telefonus arti vienas kito tame pačiame Wi-Fi tinkle. Jei Wi-Fi blokuoja telefonus, prisijunkite prie siunčiančio telefono viešosios interneto prieigos taško arba prijunkite USB kabelį. Tada bakstelėkite Bandyti dar kartą.</string>
     <string name="k2go_clone_cable_err_check">Paskutinis kopijos patikrinimas nepavyko. Pradėkite perkėlimą iš naujo.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi prieigos taškas</string>
     <string name="k2go_clone_link_usb">USB kabelis</string>
@@ -1608,7 +1604,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Dabar nuskaitykite kito telefono perkėlimo kodą arba prijunkite USB kabelį.</string>
     <string name="k2go_clone_link_wifi_found_network">Siuntėjas rastas šiame Wi-Fi tinkle</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Siunčiantis telefonas nustojo bendrinti.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Siunčiantis telefonas nustojo bendrinti. Siunčiančiame telefone atidarykite Klonuoti ir bendrinkite dar kartą. Tada šiame telefone bakstelėkite Bandyti dar kartą.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi išjungtas. Įjunkite jį arba prijunkite USB kabelį.</string>
     <string name="k2go_clone_link_no_network">Neprisijungta prie Wi-Fi tinklo</string>
     <string name="k2go_clone_link_cable_only">Nenaudojama. Kopijuojama per USB kabelį.</string>
@@ -1718,4 +1714,17 @@
     <string name="k2go_licenses_source">Šaltinio kodas</string>
     <string name="k2go_licenses_website">Svetainė</string>
     <string name="k2go_licenses_text_online">Skaityti visą licencijos tekstą internete</string>
+    <string name="k2go_clone_fail_refused">Siunčiantis telefonas nepriėmė kodo. Kodas gali būti iš ankstesnio bendrinimo. Bakstelėkite Bandyti dar kartą ir nuskaitykite kodą, kurį siunčiantis telefonas rodo dabar.</string>
+    <string name="k2go_clone_fail_storage">Šis telefonas negalėjo išsaugoti failų. Atmintis gali būti pilna. Atlaisvinkite vietos šiame telefone, tada bakstelėkite Bandyti dar kartą.</string>
+    <string name="k2go_clone_fail_timeout">Siunčiantis telefonas nustojo atsakyti. Laikykite abu telefonus arti vienas kito su įjungtais ekranais ir įsitikinkite, kad siunčiantis telefonas vis dar bendrina. Tada bakstelėkite Bandyti dar kartą.</string>
+    <string name="k2go_clone_fail_other">Kopijavimas sustojo dėl netikėtos klaidos. Bakstelėkite Bandyti dar kartą. Jei klaida pasikartos, paleiskite abu telefonus iš naujo ir bandykite dar kartą.</string>
+    <string name="k2go_clone_progress_stats">%1$d%%, %2$s, liko %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Kopijavimas per Wi-Fi sustojo. Palikite bendrinimą įjungtą, kad kitas telefonas galėtų bandyti dar kartą.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Šiame telefone Wi-Fi išjungtas. Įjunkite Wi-Fi arba prijunkite USB kabelį. Tada bakstelėkite Bandyti dar kartą.</string>
+    <string name="k2go_clone_fail_cable_lost">Ryšys per USB kabelį nutrūko. Įsitikinkite, kad kabelis prijungtas ir siunčiantis telefonas vis dar bendrina skiltyje Klonuoti, arba prijunkite abu telefonus prie to paties Wi-Fi. Tada bakstelėkite Bandyti dar kartą.</string>
+    <string name="k2go_clone_link_usb_stopped">Kopijavimas per kabelį sustojo. Palikite bendrinimą įjungtą, kad kitas telefonas galėtų bandyti dar kartą.</string>
+    <string name="k2go_clone_cancel_title">Sustabdyti kopijavimą?</string>
+    <string name="k2go_clone_cancel_msg">Jei sustabdysite dabar, šio telefono biblioteka gali likti nukopijuota tik iš dalies, ir negalėsite jos naudoti, kol kopijavimas nebus baigtas. Norėdami tęsti vėliau, dar kartą nuskaitykite siunčiančio telefono kodą. Kopijavimas tęsiamas nuo ten, kur sustojo.</string>
+    <string name="k2go_clone_cancel_keep">Tęsti kopijavimą</string>
+    <string name="k2go_clone_cancel_confirm">Sustabdyti kopijavimą</string>
 </resources>

@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Innebygd rsync-binærfil ikke funnet!</string>
     <string name="rsync_error_cancelled">Overføring avbrutt av bruker.</string>
-    <string name="rsync_error_host_dropped">Verten avsluttet tilkoblingen eller nettverket falt ut.</string>
-    <string name="rsync_error_exit_code">Rsync mislyktes med avslutningskode: %1$d</string>
     <string name="rsync_error_fatal">Fatal feil: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Beregning avbrutt av bruker.</string>
-    <string name="rsync_error_dry_run_failed">Prøvekjøring mislyktes. Avslutningskode: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Fatal feil ved beregning av størrelse: %1$s</string>
     <string name="rsync_success_complete">Overføring fullført!</string>
     <string name="sync_msg_calculating">Analyserer systemforskjeller…\nDette kan ta et par minutter.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Du er i ferd med å laste ned %.2f GB.\nDu har nok lagringsplass.\n\nVil du starte overføringen nå?</string>
     <string name="sync_btn_start_transfer">Start overføring</string>
     <string name="sync_error_calc_title">Beregning mislyktes</string>
-    <string name="sync_error_calc_msg">Kunne ikke beregne systemforskjeller: %1$s</string>
     <string name="sync_success_title">Vellykket</string>
     <string name="sync_error_title">Overføringsfeil</string>
     <string name="sync_error_body">Rsync støtte på et problem:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Sende denne rapporten for å hjelpe oss med å fikse det? Du kan se hva som er inkludert nedenfor.</string>
     <string name="crash_report_send">Send rapport</string>
     <string name="crash_report_dismiss">Avvis</string>
-    <string name="rsync_error_process_killed">Android stoppet overføringsprosessen (systemets grense for bakgrunnsprosesser). For å forhindre dette, aktiver «Deaktiver begrensninger for underprosesser» i Utvikleralternativer, eller sett opp ADB-optimaliseringen.</string>
+    <string name="rsync_error_process_killed">Android stoppet kopieringen på denne telefonen. Hold skjermen på denne telefonen på og denne appen åpen til kopieringen er ferdig, og trykk deretter på Prøv igjen. Hvis det skjer igjen, aktiver «Deaktiver begrensninger for underprosesser» i Utvikleralternativer, eller sett opp ADB-optimaliseringen.</string>
     <string name="analytics_enroll_decline">Hold offline</string>
     <string name="phantom_warn_title">Overføringen kan bli avbrutt</string>
     <string name="phantom_warn_body">På Android 12+ kan systemet stoppe overføringen mens den kjører i bakgrunnen (phantom-prosessgrense). For å forhindre det, deaktiver «begrensninger for underprosesser», eller fortsett likevel — store overføringer kan bli avbrutt.</string>
@@ -1571,8 +1567,8 @@
     <string name="k2go_cx_share_cancelled">Den andre telefonen stoppet overføringen.</string>
     <string name="k2go_cx_share_ended">Delingen er avsluttet.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Kunne ikke lese fillisten fra telefonen som sender.</string>
-    <string name="k2go_clone_cable_err_no_path">Tilkoblingen til telefonen som sender, er brutt. Koble til Wi-Fi-sonen dens eller koble til USB-kabelen.</string>
+    <string name="k2go_clone_cable_err_list">Denne telefonen kunne ikke hente fillisten fra den sendende telefonen. Sjekk at den sendende telefonen fortsatt deler i Klon, og trykk deretter på Prøv igjen.</string>
+    <string name="k2go_clone_cable_err_no_path">Forbindelsen til den sendende telefonen ble brutt. Legg begge telefonene nær hverandre på samme Wi-Fi. Hvis Wi-Fi-nettet blokkerer telefonene, koble til den sendende telefonens wifi-sone eller koble til en USB-kabel. Trykk deretter på Prøv igjen.</string>
     <string name="k2go_clone_cable_err_check">Den siste kontrollen av kopien mislyktes. Start overføringen på nytt.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi-sone</string>
     <string name="k2go_clone_link_usb">USB-kabel</string>
@@ -1601,7 +1597,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Skann nå den andre telefonens overføringskode, eller koble til en USB-kabel.</string>
     <string name="k2go_clone_link_wifi_found_network">Avsender funnet på dette Wi-Fi-nettverket</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Telefonen som sender, sluttet å dele.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Den sendende telefonen sluttet å dele. Åpne Klon på den sendende telefonen og del igjen. Trykk deretter på Prøv igjen på denne telefonen.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi er av. Slå det på, eller koble til en USB-kabel.</string>
     <string name="k2go_clone_link_no_network">Ikke koblet til et Wi-Fi-nettverk</string>
     <string name="k2go_clone_link_cable_only">Ikke i bruk. Kopien går via USB-kabelen.</string>
@@ -1709,4 +1705,17 @@
     <string name="k2go_licenses_source">Kildekode</string>
     <string name="k2go_licenses_website">Nettsted</string>
     <string name="k2go_licenses_text_online">Les hele lisensteksten på nettet</string>
+    <string name="k2go_clone_fail_refused">Den sendende telefonen godtok ikke koden. Koden kan være fra en tidligere deling. Trykk på Prøv igjen og skann koden som den sendende telefonen viser nå.</string>
+    <string name="k2go_clone_fail_storage">Denne telefonen kunne ikke lagre filene. Lagringen kan være full. Frigjør plass på denne telefonen, og trykk deretter på Prøv igjen.</string>
+    <string name="k2go_clone_fail_timeout">Den sendende telefonen sluttet å svare. Hold begge telefonene nær hverandre med skjermene på, og sjekk at den sendende telefonen fortsatt deler. Trykk deretter på Prøv igjen.</string>
+    <string name="k2go_clone_fail_other">Kopieringen stoppet på grunn av en uventet feil. Trykk på Prøv igjen. Hvis feilen kommer tilbake, start begge telefonene på nytt og prøv igjen.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% med %2$s, %3$s igjen</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Kopieringen over Wi-Fi stoppet. La delingen være på, så den andre telefonen kan prøve igjen.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi er av på denne telefonen. Slå på Wi-Fi, eller koble til en USB-kabel. Trykk deretter på Prøv igjen.</string>
+    <string name="k2go_clone_fail_cable_lost">Forbindelsen over USB-kabelen ble brutt. Sjekk at kabelen er koblet til og at den sendende telefonen fortsatt deler i Klon, eller koble begge telefonene til det samme Wi-Fi-nettet. Trykk deretter på Prøv igjen.</string>
+    <string name="k2go_clone_link_usb_stopped">Kopieringen over kabelen stoppet. La delingen være på, så den andre telefonen kan prøve igjen.</string>
+    <string name="k2go_clone_cancel_title">Stoppe kopieringen?</string>
+    <string name="k2go_clone_cancel_msg">Hvis du stopper nå, kan biblioteket på denne telefonen bli bare delvis kopiert, og du kan ikke bruke det før en kopiering er fullført. For å fortsette senere, skann koden til den sendende telefonen på nytt. Kopieringen fortsetter der den stoppet.</string>
+    <string name="k2go_clone_cancel_keep">Fortsett kopieringen</string>
+    <string name="k2go_clone_cancel_confirm">Stopp kopieringen</string>
 </resources>

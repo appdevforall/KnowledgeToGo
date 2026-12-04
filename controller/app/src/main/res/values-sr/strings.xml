@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Native rsync бинарна датотека није пронађена!</string>
     <string name="rsync_error_cancelled">Корисник је отказао пренос.</string>
-    <string name="rsync_error_host_dropped">Домаћин је прекинуо везу или је мрежа отпала.</string>
-    <string name="rsync_error_exit_code">Rsync није успео са излазним кодом: %1$d</string>
     <string name="rsync_error_fatal">Фатална грешка: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Корисник је отказао израчунавање.</string>
-    <string name="rsync_error_dry_run_failed">Пробно покретање није успело. Излазни код: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Фатална грешка при израчунавању величине: %1$s</string>
     <string name="rsync_success_complete">Пренос успешно завршен!</string>
     <string name="sync_msg_calculating">Анализа разлика система…\nОво може потрајати неколико минута.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Управо ћете преузети %.2f GB.\nИмате довољно складишног простора.\n\nДа ли желите да започнете пренос сада?</string>
     <string name="sync_btn_start_transfer">Започни пренос</string>
     <string name="sync_error_calc_title">Израчунавање није успело</string>
-    <string name="sync_error_calc_msg">Није могуће израчунати разлике система: %1$s</string>
     <string name="sync_success_title">Успех</string>
     <string name="sync_error_title">Грешка преноса</string>
     <string name="sync_error_body">Rsync је наишао на проблем:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Послати овај извештај да нам помогнете да то поправимо? Можете прегледати шта је укључено испод.</string>
     <string name="crash_report_send">Пошаљи извештај</string>
     <string name="crash_report_dismiss">Одбаци</string>
-    <string name="rsync_error_process_killed">Android је зауставио процес преноса (системско ограничење позадинских процеса). Да бисте то спречили, омогућите „Онемогући ограничења подређених процеса“ у Опцијама за програмере, или подесите ADB оптимизацију.</string>
+    <string name="rsync_error_process_killed">Android је зауставио копирање на овом телефону. Држите екран овог телефона укљученим и ову апликацију отвореном док се копирање не заврши, а затим додирните Покушај поново. Ако се то понови, омогућите „Онемогући ограничења подређених процеса“ у Опцијама за програмере, или подесите ADB оптимизацију.</string>
     <string name="analytics_enroll_decline">Задржи офлајн</string>
     <string name="phantom_warn_title">Пренос може бити прекинут</string>
     <string name="phantom_warn_body">На Android 12+ систем може зауставити пренос док ради у позадини (ограничење phantom процеса). Да бисте то спречили, онемогућите „ограничења подређених процеса“, или ипак наставите — велики преноси могу бити прекинути.</string>
@@ -1574,8 +1570,8 @@
     <string name="k2go_cx_share_cancelled">Други телефон је зауставио пренос.</string>
     <string name="k2go_cx_share_ended">Дељење је завршено.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Није могуће прочитати листу датотека са телефона пошиљаоца.</string>
-    <string name="k2go_clone_cable_err_no_path">Веза са телефоном пошиљаоца је изгубљена. Повежите се на његов хотспот или прикључите USB кабл.</string>
+    <string name="k2go_clone_cable_err_list">Овај телефон није могао да добије листу датотека од телефона који шаље. Проверите да ли телефон који шаље и даље дели у одељку Клонирај, а затим додирните Покушај поново.</string>
+    <string name="k2go_clone_cable_err_no_path">Веза са телефоном који шаље је прекинута. Ставите оба телефона близу један другом на исту Wi-Fi мрежу. Ако Wi-Fi мрежа блокира телефоне, повежите се на хотспот телефона који шаље или повежите USB кабл. Затим додирните Покушај поново.</string>
     <string name="k2go_clone_cable_err_check">Последња провера копије није успела. Поново покрените пренос.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi хотспот</string>
     <string name="k2go_clone_link_usb">USB кабл</string>
@@ -1604,7 +1600,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Сада скенирајте код за пренос другог телефона или прикључите USB кабл.</string>
     <string name="k2go_clone_link_wifi_found_network">Пошиљалац пронађен на овој Wi-Fi мрежи</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Телефон пошиљаоца је престао да дели.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Телефон који шаље је престао да дели. На телефону који шаље отворите Клонирај и поново делите. Затим додирните Покушај поново на овом телефону.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi је искључен. Укључите га или повежите USB кабл.</string>
     <string name="k2go_clone_link_no_network">Нема везе са Wi-Fi мрежом</string>
     <string name="k2go_clone_link_cable_only">Не користи се. Копија иде преко USB кабла.</string>
@@ -1713,4 +1709,17 @@
     <string name="k2go_licenses_source">Изворни код</string>
     <string name="k2go_licenses_website">Веб-сајт</string>
     <string name="k2go_licenses_text_online">Прочитајте цео текст лиценце на мрежи</string>
+    <string name="k2go_clone_fail_refused">Телефон који шаље није прихватио код. Код може бити из ранијег дељења. Додирните Покушај поново и скенирајте код који телефон који шаље сада приказује.</string>
+    <string name="k2go_clone_fail_storage">Овај телефон није могао да сачува датотеке. Меморија може бити пуна. Ослободите простор на овом телефону, а затим додирните Покушај поново.</string>
+    <string name="k2go_clone_fail_timeout">Телефон који шаље је престао да одговара. Држите оба телефона близу, са укљученим екранима, и проверите да ли телефон који шаље и даље дели. Затим додирните Покушај поново.</string>
+    <string name="k2go_clone_fail_other">Копирање је заустављено због неочекиване грешке. Додирните Покушај поново. Ако се грешка врати, поново покрените оба телефона и покушајте поново.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% брзином %2$s, преостало %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Копирање преко Wi-Fi мреже је заустављено. Оставите дељење укљученим да би други телефон могао да покуша поново.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi на овом телефону је искључен. Укључите Wi-Fi или повежите USB кабл. Затим додирните Покушај поново.</string>
+    <string name="k2go_clone_fail_cable_lost">Веза преко USB кабла је прекинута. Проверите да ли је кабл повезан и да ли телефон који шаље и даље дели у одељку Клонирај, или повежите оба телефона на исту Wi-Fi мрежу. Затим додирните Покушај поново.</string>
+    <string name="k2go_clone_link_usb_stopped">Копирање преко кабла је заустављено. Оставите дељење укљученим да би други телефон могао да покуша поново.</string>
+    <string name="k2go_clone_cancel_title">Зауставити копирање?</string>
+    <string name="k2go_clone_cancel_msg">Ако сада зауставите, библиотека на овом телефону може остати само делимично копирана и не можете да је користите док се копирање не заврши. Да бисте наставили касније, поново скенирајте кôд телефона који шаље. Копирање се наставља од места где је стало.</string>
+    <string name="k2go_clone_cancel_keep">Настави копирање</string>
+    <string name="k2go_clone_cancel_confirm">Заустави копирање</string>
 </resources>

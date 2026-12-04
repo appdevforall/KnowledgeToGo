@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">ويكيبيديا (%1$s)</string>
     <string name="rsync_error_binary_missing">لم يتم العثور على ملف rsync الأصلي الثنائي!</string>
     <string name="rsync_error_cancelled">أُلغي النقل بواسطة المستخدم.</string>
-    <string name="rsync_error_host_dropped">أنهى المضيف الاتصال أو انقطعت الشبكة.</string>
-    <string name="rsync_error_exit_code">فشل rsync برمز الخروج: %1$d</string>
     <string name="rsync_error_fatal">خطأ فادح: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">أُلغي الحساب بواسطة المستخدم.</string>
-    <string name="rsync_error_dry_run_failed">فشل التشغيل التجريبي. رمز الخروج: %1$d</string>
     <string name="rsync_error_dry_run_fatal">خطأ فادح في حساب الحجم: %1$s</string>
     <string name="rsync_success_complete">اكتمل النقل بنجاح!</string>
     <string name="sync_msg_calculating">جارٍ تحليل اختلافات النظام…\nقد يستغرق هذا بضع دقائق.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">أنت على وشك تنزيل %.2f غيغابايت.\nلديك مساحة تخزين كافية.\n\nهل تريد بدء النقل الآن؟</string>
     <string name="sync_btn_start_transfer">بدء النقل</string>
     <string name="sync_error_calc_title">فشل الحساب</string>
-    <string name="sync_error_calc_msg">تعذّر حساب اختلافات النظام: %1$s</string>
     <string name="sync_success_title">نجاح</string>
     <string name="sync_error_title">خطأ في النقل</string>
     <string name="sync_error_body">واجه rsync مشكلة:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">إرسال هذا التقرير لمساعدتنا على إصلاحه؟ يمكنك مراجعة ما هو مضمَّن بالأسفل.</string>
     <string name="crash_report_send">إرسال التقرير</string>
     <string name="crash_report_dismiss">تجاهل</string>
-    <string name="rsync_error_process_killed">أوقف أندرويد عملية النقل (حد عمليات الخلفية للنظام). لمنع ذلك، فعّل ”تعطيل قيود العمليات الفرعية“ في خيارات المطوّر، أو أعدّ تحسين ADB.</string>
+    <string name="rsync_error_process_killed">أوقف أندرويد النسخ على هذا الهاتف. أبقِ شاشة هذا الهاتف مضاءة وهذا التطبيق مفتوحًا حتى ينتهي النسخ، ثم اضغط إعادة المحاولة. إذا تكرر ذلك، فعّل ”تعطيل قيود العمليات الفرعية“ في خيارات المطوّر، أو أعدّ تحسين ADB.</string>
     <string name="analytics_enroll_decline">الإبقاء دون اتصال</string>
     <string name="phantom_warn_title">قد يُقاطع النقل</string>
     <string name="phantom_warn_body">في أندرويد 12+ يمكن للنظام إيقاف النقل أثناء تشغيله في الخلفية (حد العمليات الوهمية). لمنع ذلك، عطّل ”قيود العمليات الفرعية“، أو تابع على أي حال — قد تُقاطع عمليات النقل الكبيرة.</string>
@@ -1561,8 +1557,8 @@
     <string name="k2go_cx_share_cancelled">أوقف الهاتف الآخر النقل.</string>
     <string name="k2go_cx_share_ended">انتهت المشاركة.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">تعذّرت قراءة قائمة الملفات من الهاتف المُرسِل.</string>
-    <string name="k2go_clone_cable_err_no_path">انقطع الاتصال بالهاتف المُرسِل. انضم إلى نقطة اتصاله أو صِل كابل USB.</string>
+    <string name="k2go_clone_cable_err_list">تعذّر على هذا الهاتف الحصول على قائمة الملفات من الهاتف المُرسِل. تأكد من أن الهاتف المُرسِل لا يزال يشارك في استنساخ، ثم اضغط إعادة المحاولة.</string>
+    <string name="k2go_clone_cable_err_no_path">انقطع الاتصال بالهاتف المُرسِل. ضع الهاتفين بالقرب من بعضهما على شبكة Wi-Fi نفسها. إذا كانت شبكة Wi-Fi تحظر الاتصال بين الهاتفين، فانضم إلى نقطة الاتصال الخاصة بالهاتف المُرسِل أو صِل كابل USB. ثم اضغط إعادة المحاولة.</string>
     <string name="k2go_clone_cable_err_check">فشل الفحص الأخير للنسخة. ابدأ النقل من جديد.</string>
     <string name="k2go_clone_link_wifi">نقطة اتصال Wi-Fi</string>
     <string name="k2go_clone_link_usb">كابل USB</string>
@@ -1591,7 +1587,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">الآن امسح رمز النقل الخاص بالهاتف الآخر، أو صِل كابل USB.</string>
     <string name="k2go_clone_link_wifi_found_network">تم العثور على المُرسِل في شبكة Wi-Fi هذه</string>
-    <string name="k2go_clone_cable_err_sender_stopped">توقّف الهاتف المُرسِل عن المشاركة.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">توقف الهاتف المُرسِل عن المشاركة. على الهاتف المُرسِل، افتح استنساخ وشارك مرة أخرى. ثم اضغط إعادة المحاولة على هذا الهاتف.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi متوقف. شغّله أو وصّل كابل USB.</string>
     <string name="k2go_clone_link_no_network">غير متصل بشبكة Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">غير مستخدم. النسخ يتم عبر كابل USB.</string>
@@ -1703,4 +1699,17 @@
     <string name="k2go_licenses_source">الشيفرة المصدرية</string>
     <string name="k2go_licenses_website">الموقع الإلكتروني</string>
     <string name="k2go_licenses_text_online">اقرأ النص الكامل للترخيص عبر الإنترنت</string>
+    <string name="k2go_clone_fail_refused">لم يقبل الهاتف المُرسِل الرمز. قد يكون الرمز من مشاركة سابقة. اضغط إعادة المحاولة وامسح الرمز الذي يعرضه الهاتف المُرسِل الآن.</string>
+    <string name="k2go_clone_fail_storage">تعذّر على هذا الهاتف حفظ الملفات. قد تكون مساحته ممتلئة. حرّر بعض المساحة على هذا الهاتف، ثم اضغط إعادة المحاولة.</string>
+    <string name="k2go_clone_fail_timeout">توقف الهاتف المُرسِل عن الاستجابة. أبقِ الهاتفين بالقرب من بعضهما وشاشتيهما مضاءتين، وتأكد من أن الهاتف المُرسِل لا يزال يشارك. ثم اضغط إعادة المحاولة.</string>
+    <string name="k2go_clone_fail_other">توقف النسخ بسبب خطأ غير متوقع. اضغط إعادة المحاولة. إذا تكرر الخطأ، أعد تشغيل الهاتفين وحاول مرة أخرى.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% بسرعة %2$s، متبقٍ %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">توقف النسخ عبر Wi-Fi. أبقِ المشاركة قيد التشغيل حتى يتمكن الهاتف الآخر من المحاولة مرة أخرى.</string>
+    <string name="k2go_clone_fail_wifi_off_here">شبكة Wi-Fi متوقفة على هذا الهاتف. شغّل Wi-Fi أو صِل كبل USB. ثم اضغط إعادة المحاولة.</string>
+    <string name="k2go_clone_fail_cable_lost">انقطع الاتصال عبر كبل USB. تأكد من أن الكبل موصول وأن الهاتف المُرسِل لا يزال يشارك في استنساخ، أو ضع الهاتفين على شبكة Wi-Fi نفسها. ثم اضغط إعادة المحاولة.</string>
+    <string name="k2go_clone_link_usb_stopped">توقف النسخ عبر الكبل. أبقِ المشاركة قيد التشغيل حتى يتمكن الهاتف الآخر من المحاولة مرة أخرى.</string>
+    <string name="k2go_clone_cancel_title">هل تريد إيقاف النسخ؟</string>
+    <string name="k2go_clone_cancel_msg">إذا أوقفت النسخ الآن، فقد تبقى المكتبة على هذا الهاتف منسوخة جزئيًا فقط، ولا يمكنك استخدامها حتى يكتمل النسخ. للمتابعة لاحقًا، امسح رمز الهاتف المُرسِل مرة أخرى. يتابع النسخ من حيث توقف.</string>
+    <string name="k2go_clone_cancel_keep">متابعة النسخ</string>
+    <string name="k2go_clone_cancel_confirm">إيقاف النسخ</string>
 </resources>

@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">فایل باینری بومی rsync یافت نشد!</string>
     <string name="rsync_error_cancelled">انتقال توسط کاربر لغو شد.</string>
-    <string name="rsync_error_host_dropped">میزبان اتصال را قطع کرد یا شبکه افتاد.</string>
-    <string name="rsync_error_exit_code">Rsync با کد خروج ناموفق بود: %1$d</string>
     <string name="rsync_error_fatal">خطای مهلک: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">محاسبه توسط کاربر لغو شد.</string>
-    <string name="rsync_error_dry_run_failed">اجرای آزمایشی ناموفق بود. کد خروج: %1$d</string>
     <string name="rsync_error_dry_run_fatal">خطای مهلک هنگام محاسبه اندازه: %1$s</string>
     <string name="rsync_success_complete">انتقال با موفقیت کامل شد!</string>
     <string name="sync_msg_calculating">در حال تحلیل تفاوت‌های سیستم…\nاین کار ممکن است چند دقیقه طول بکشد.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">شما در آستانه دانلود %.2f GB هستید.\nفضای ذخیره‌سازی کافی دارید.\n\nآیا می‌خواهید اکنون انتقال را شروع کنید؟</string>
     <string name="sync_btn_start_transfer">شروع انتقال</string>
     <string name="sync_error_calc_title">محاسبه ناموفق بود</string>
-    <string name="sync_error_calc_msg">محاسبه تفاوت‌های سیستم ممکن نشد: %1$s</string>
     <string name="sync_success_title">موفق</string>
     <string name="sync_error_title">خطای انتقال</string>
     <string name="sync_error_body">Rsync با مشکلی مواجه شد:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">این گزارش را ارسال کنید تا به رفع آن کمک کنیم؟ می‌توانید موارد گنجانده‌شده را در پایین بررسی کنید.</string>
     <string name="crash_report_send">ارسال گزارش</string>
     <string name="crash_report_dismiss">رد کردن</string>
-    <string name="rsync_error_process_killed">Android فرآیند انتقال را متوقف کرد (محدودیت فرآیند پس‌زمینه سیستم). برای جلوگیری از این، «غیرفعال کردن محدودیت‌های فرآیند فرزند» را در گزینه‌های توسعه‌دهنده فعال کنید، یا بهینه‌سازی ADB را راه‌اندازی کنید.</string>
+    <string name="rsync_error_process_killed">Android کپی را در این گوشی متوقف کرد. صفحه این گوشی را روشن و این برنامه را باز نگه دارید تا کپی تمام شود، سپس روی تلاش دوباره ضربه بزنید. اگر دوباره رخ داد، «غیرفعال کردن محدودیت‌های فرآیند فرزند» را در گزینه‌های توسعه‌دهنده فعال کنید، یا بهینه‌سازی ADB را راه‌اندازی کنید.</string>
     <string name="analytics_enroll_decline">آفلاین بماند</string>
     <string name="phantom_warn_title">انتقال ممکن است قطع شود</string>
     <string name="phantom_warn_body">در Android 12+ سیستم می‌تواند انتقال را در حین اجرا در پس‌زمینه متوقف کند (محدودیت فرآیند شبح). برای جلوگیری از آن، «محدودیت‌های فرآیند فرزند» را غیرفعال کنید، یا به هر حال ادامه دهید — انتقال‌های بزرگ ممکن است قطع شوند.</string>
@@ -1561,8 +1557,8 @@
     <string name="k2go_cx_share_cancelled">تلفن دیگر انتقال را متوقف کرد.</string>
     <string name="k2go_cx_share_ended">اشتراک‌گذاری پایان یافت.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">خواندن فهرست فایل‌ها از گوشی فرستنده ممکن نشد.</string>
-    <string name="k2go_clone_cable_err_no_path">اتصال به گوشی فرستنده قطع شد. به هات‌اسپات آن بپیوندید یا کابل USB را وصل کنید.</string>
+    <string name="k2go_clone_cable_err_list">این گوشی نتوانست فهرست فایل‌ها را از گوشی فرستنده بگیرد. مطمئن شوید که گوشی فرستنده هنوز در کلون اشتراک‌گذاری می‌کند، سپس روی تلاش دوباره ضربه بزنید.</string>
+    <string name="k2go_clone_cable_err_no_path">اتصال به گوشی فرستنده قطع شد. هر دو گوشی را نزدیک هم و روی یک Wi-Fi قرار دهید. اگر Wi-Fi گوشی‌ها را مسدود می‌کند، به هات‌اسپات گوشی فرستنده وصل شوید یا یک کابل USB وصل کنید. سپس روی تلاش دوباره ضربه بزنید.</string>
     <string name="k2go_clone_cable_err_check">آخرین بررسی نسخه ناموفق بود. انتقال را دوباره شروع کنید.</string>
     <string name="k2go_clone_link_wifi">هات‌اسپات Wi-Fi</string>
     <string name="k2go_clone_link_usb">کابل USB</string>
@@ -1591,7 +1587,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">اکنون کد انتقال گوشی دیگر را اسکن کنید، یا یک کابل USB وصل کنید.</string>
     <string name="k2go_clone_link_wifi_found_network">فرستنده در این شبکه Wi-Fi پیدا شد</string>
-    <string name="k2go_clone_cable_err_sender_stopped">گوشی فرستنده اشتراک‌گذاری را متوقف کرد.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">گوشی فرستنده اشتراک‌گذاری را متوقف کرد. در گوشی فرستنده، کلون را باز کنید و دوباره اشتراک‌گذاری کنید. سپس در این گوشی روی تلاش دوباره ضربه بزنید.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi خاموش است. آن را روشن کنید یا کابل USB وصل کنید.</string>
     <string name="k2go_clone_link_no_network">به شبکه Wi-Fi متصل نیست</string>
     <string name="k2go_clone_link_cable_only">استفاده نمی‌شود. کپی از طریق کابل USB انجام می‌شود.</string>
@@ -1699,4 +1695,17 @@
     <string name="k2go_licenses_source">کد منبع</string>
     <string name="k2go_licenses_website">وب‌سایت</string>
     <string name="k2go_licenses_text_online">خواندن متن کامل مجوز به‌صورت آنلاین</string>
+    <string name="k2go_clone_fail_refused">گوشی فرستنده کد را نپذیرفت. ممکن است کد مربوط به اشتراک‌گذاری قبلی باشد. روی تلاش دوباره ضربه بزنید و کدی را که گوشی فرستنده اکنون نشان می‌دهد اسکن کنید.</string>
+    <string name="k2go_clone_fail_storage">این گوشی نتوانست فایل‌ها را ذخیره کند. ممکن است حافظه پر باشد. در این گوشی فضا آزاد کنید، سپس روی تلاش دوباره ضربه بزنید.</string>
+    <string name="k2go_clone_fail_timeout">گوشی فرستنده دیگر پاسخ نمی‌دهد. هر دو گوشی را نزدیک هم و با صفحه روشن نگه دارید و مطمئن شوید که گوشی فرستنده هنوز اشتراک‌گذاری می‌کند. سپس روی تلاش دوباره ضربه بزنید.</string>
+    <string name="k2go_clone_fail_other">کپی به دلیل یک خطای غیرمنتظره متوقف شد. روی تلاش دوباره ضربه بزنید. اگر خطا دوباره رخ داد، هر دو گوشی را دوباره راه‌اندازی کنید و دوباره امتحان کنید.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% با سرعت %2$s، %3$s باقی مانده</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">کپی از طریق Wi-Fi متوقف شد. اشتراک‌گذاری را روشن نگه دارید تا گوشی دیگر بتواند دوباره تلاش کند.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi این گوشی خاموش است. Wi-Fi را روشن کنید یا یک کابل USB وصل کنید. سپس روی تلاش دوباره ضربه بزنید.</string>
+    <string name="k2go_clone_fail_cable_lost">اتصال از طریق کابل USB قطع شد. مطمئن شوید که کابل وصل است و گوشی فرستنده هنوز در کلون اشتراک‌گذاری می‌کند، یا هر دو گوشی را به یک Wi-Fi وصل کنید. سپس روی تلاش دوباره ضربه بزنید.</string>
+    <string name="k2go_clone_link_usb_stopped">کپی از طریق کابل متوقف شد. اشتراک‌گذاری را روشن نگه دارید تا گوشی دیگر بتواند دوباره تلاش کند.</string>
+    <string name="k2go_clone_cancel_title">کپی متوقف شود؟</string>
+    <string name="k2go_clone_cancel_msg">اگر اکنون متوقف کنید، کتابخانه این گوشی ممکن است فقط بخشی از آن کپی شده بماند و تا زمانی که یک کپی کامل نشود نمی‌توانید از آن استفاده کنید. برای ادامه در زمانی دیگر، کد گوشی فرستنده را دوباره اسکن کنید. کپی از جایی که متوقف شد ادامه می‌یابد.</string>
+    <string name="k2go_clone_cancel_keep">ادامه کپی</string>
+    <string name="k2go_clone_cancel_confirm">توقف کپی</string>
 </resources>

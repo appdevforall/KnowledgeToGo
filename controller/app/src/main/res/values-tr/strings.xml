@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Vikipedi (%1$s)</string>
     <string name="rsync_error_binary_missing">Yerel rsync ikili dosyası bulunamadı!</string>
     <string name="rsync_error_cancelled">Aktarım kullanıcı tarafından iptal edildi.</string>
-    <string name="rsync_error_host_dropped">Ana bilgisayar bağlantıyı sonlandırdı veya ağ koptu.</string>
-    <string name="rsync_error_exit_code">Rsync çıkış koduyla başarısız oldu: %1$d</string>
     <string name="rsync_error_fatal">Ölümcül hata: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Hesaplama kullanıcı tarafından iptal edildi.</string>
-    <string name="rsync_error_dry_run_failed">Deneme çalıştırması başarısız. Çıkış kodu: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Boyut hesaplanırken ölümcül hata: %1$s</string>
     <string name="rsync_success_complete">Aktarım başarıyla tamamlandı!</string>
     <string name="sync_msg_calculating">Sistem farkları analiz ediliyor…\nBu birkaç dakika sürebilir.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">%.2f GB indirmek üzeresiniz.\nYeterli depolama alanınız var.\n\nAktarımı şimdi başlatmak istiyor musunuz?</string>
     <string name="sync_btn_start_transfer">Aktarımı başlat</string>
     <string name="sync_error_calc_title">Hesaplama başarısız</string>
-    <string name="sync_error_calc_msg">Sistem farkları hesaplanamadı: %1$s</string>
     <string name="sync_success_title">Başarılı</string>
     <string name="sync_error_title">Aktarım hatası</string>
     <string name="sync_error_body">Rsync bir sorunla karşılaştı:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Düzeltmemize yardımcı olmak için bu raporu gönderelim mi? Aşağıda nelerin dahil olduğunu inceleyebilirsiniz.</string>
     <string name="crash_report_send">Rapor gönder</string>
     <string name="crash_report_dismiss">Yoksay</string>
-    <string name="rsync_error_process_killed">Android aktarım işlemini durdurdu (sistem arka plan işlem sınırı). Bunu önlemek için Geliştirici seçeneklerinde “Alt işlem kısıtlamalarını devre dışı bırak” seçeneğini etkinleştirin veya ADB optimizasyonunu kurun.</string>
+    <string name="rsync_error_process_killed">Android bu telefonda kopyalamayı durdurdu. Kopyalama bitene kadar bu telefonun ekranını açık ve bu uygulamayı açık tutun, sonra Yeniden dene\'ye dokunun. Tekrar olursa, Geliştirici seçeneklerinde “Alt işlem kısıtlamalarını devre dışı bırak” seçeneğini etkinleştirin veya ADB optimizasyonunu kurun.</string>
     <string name="analytics_enroll_decline">Çevrimdışı tut</string>
     <string name="phantom_warn_title">Aktarım kesilebilir</string>
     <string name="phantom_warn_body">Android 12+ sürümünde sistem, arka planda çalışırken aktarımı durdurabilir (hayalet işlem sınırı). Bunu önlemek için “alt işlem kısıtlamalarını” devre dışı bırakın veya yine de devam edin — büyük aktarımlar kesilebilir.</string>
@@ -1561,8 +1557,8 @@
     <string name="k2go_cx_share_cancelled">Diğer telefon aktarımı durdurdu.</string>
     <string name="k2go_cx_share_ended">Paylaşım sona erdi.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Gönderen telefondan dosya listesi okunamadı.</string>
-    <string name="k2go_clone_cable_err_no_path">Gönderen telefonla bağlantı kesildi. Onun etkin noktasına katılın veya USB kablosunu takın.</string>
+    <string name="k2go_clone_cable_err_list">Bu telefon gönderen telefondan dosya listesini alamadı. Gönderen telefonun Klonla bölümünde hâlâ paylaştığından emin olun, sonra Yeniden dene\'ye dokunun.</string>
+    <string name="k2go_clone_cable_err_no_path">Gönderen telefonla bağlantı kesildi. İki telefonu birbirine yakın ve aynı Wi-Fi ağında tutun. Wi-Fi telefonları engelliyorsa, gönderen telefonun hotspot\'una bağlanın veya bir USB kablosu takın. Sonra Yeniden dene\'ye dokunun.</string>
     <string name="k2go_clone_cable_err_check">Kopyanın son kontrolü başarısız oldu. Aktarımı yeniden başlatın.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi etkin noktası</string>
     <string name="k2go_clone_link_usb">USB kablosu</string>
@@ -1591,7 +1587,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Şimdi diğer telefonun aktarım kodunu tarayın veya bir USB kablosu takın.</string>
     <string name="k2go_clone_link_wifi_found_network">Gönderen bu Wi-Fi ağında bulundu</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Gönderen telefon paylaşımı durdurdu.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Gönderen telefon paylaşımı durdurdu. Gönderen telefonda Klonla bölümünü açın ve yeniden paylaşın. Sonra bu telefonda Yeniden dene\'ye dokunun.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi kapalı. Açın veya bir USB kablosu bağlayın.</string>
     <string name="k2go_clone_link_no_network">Bir Wi-Fi ağına bağlı değil</string>
     <string name="k2go_clone_link_cable_only">Kullanılmıyor. Kopyalama USB kablosu üzerinden yapılıyor.</string>
@@ -1699,4 +1695,17 @@
     <string name="k2go_licenses_source">Kaynak kodu</string>
     <string name="k2go_licenses_website">Web sitesi</string>
     <string name="k2go_licenses_text_online">Lisansın tam metnini çevrimiçi okuyun</string>
+    <string name="k2go_clone_fail_refused">Gönderen telefon kodu kabul etmedi. Kod önceki bir paylaşıma ait olabilir. Yeniden dene\'ye dokunun ve gönderen telefonun şu anda gösterdiği kodu tarayın.</string>
+    <string name="k2go_clone_fail_storage">Bu telefon dosyaları kaydedemedi. Depolama dolu olabilir. Bu telefonda yer açın, sonra Yeniden dene\'ye dokunun.</string>
+    <string name="k2go_clone_fail_timeout">Gönderen telefon yanıt vermeyi bıraktı. İki telefonu ekranları açık olarak birbirine yakın tutun ve gönderen telefonun hâlâ paylaştığından emin olun. Sonra Yeniden dene\'ye dokunun.</string>
+    <string name="k2go_clone_fail_other">Kopyalama beklenmeyen bir hata nedeniyle durdu. Yeniden dene\'ye dokunun. Hata tekrar gelirse, iki telefonu da yeniden başlatın ve tekrar deneyin.</string>
+    <string name="k2go_clone_progress_stats">%%%1$d, %2$s hızla, %3$s kaldı</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Wi-Fi üzerinden kopyalama durdu. Diğer telefonun yeniden deneyebilmesi için paylaşımı açık tutun.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Bu telefonda Wi-Fi kapalı. Wi-Fi\'ı açın veya bir USB kablosu bağlayın. Sonra Yeniden dene\'ye dokunun.</string>
+    <string name="k2go_clone_fail_cable_lost">USB kablosu üzerinden bağlantı koptu. Kablonun bağlı olduğundan ve gönderen telefonun Klonla bölümünde hâlâ paylaştığından emin olun ya da iki telefonu aynı Wi-Fi ağına bağlayın. Sonra Yeniden dene\'ye dokunun.</string>
+    <string name="k2go_clone_link_usb_stopped">Kablo üzerinden kopyalama durdu. Diğer telefonun yeniden deneyebilmesi için paylaşımı açık tutun.</string>
+    <string name="k2go_clone_cancel_title">Kopyalama durdurulsun mu?</string>
+    <string name="k2go_clone_cancel_msg">Şimdi durdurursanız, bu telefondaki kitaplık yalnızca kısmen kopyalanmış kalabilir ve bir kopyalama tamamlanana kadar onu kullanamazsınız. Daha sonra devam etmek için gönderen telefonun kodunu yeniden tarayın. Kopyalama durduğu yerden devam eder.</string>
+    <string name="k2go_clone_cancel_keep">Kopyalamaya devam et</string>
+    <string name="k2go_clone_cancel_confirm">Kopyalamayı durdur</string>
 </resources>

@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Fișierul binar nativ rsync nu a fost găsit!</string>
     <string name="rsync_error_cancelled">Transfer anulat de utilizator.</string>
-    <string name="rsync_error_host_dropped">Gazda a încheiat conexiunea sau rețeaua a căzut.</string>
-    <string name="rsync_error_exit_code">Rsync a eșuat cu codul de ieșire: %1$d</string>
     <string name="rsync_error_fatal">Eroare fatală: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Calcul anulat de utilizator.</string>
-    <string name="rsync_error_dry_run_failed">Rularea de probă a eșuat. Cod de ieșire: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Eroare fatală la calcularea dimensiunii: %1$s</string>
     <string name="rsync_success_complete">Transfer finalizat cu succes!</string>
     <string name="sync_msg_calculating">Se analizează diferențele sistemului…\nAceasta poate dura câteva minute.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Ești pe cale să descarci %.2f GB.\nAi suficient spațiu de stocare.\n\nDorești să începi transferul acum?</string>
     <string name="sync_btn_start_transfer">Începe transferul</string>
     <string name="sync_error_calc_title">Calculul a eșuat</string>
-    <string name="sync_error_calc_msg">Nu s-au putut calcula diferențele sistemului: %1$s</string>
     <string name="sync_success_title">Succes</string>
     <string name="sync_error_title">Eroare de transfer</string>
     <string name="sync_error_body">Rsync a întâmpinat o problemă:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Trimiți acest raport pentru a ne ajuta să îl reparăm? Poți verifica ce este inclus mai jos.</string>
     <string name="crash_report_send">Trimite raportul</string>
     <string name="crash_report_dismiss">Respinge</string>
-    <string name="rsync_error_process_killed">Android a oprit procesul de transfer (limita de procese de fundal a sistemului). Pentru a preveni acest lucru, activează „Dezactivează restricțiile proceselor copil” în Opțiunile pentru dezvoltatori sau configurează optimizarea ADB.</string>
+    <string name="rsync_error_process_killed">Android a oprit copierea pe acest telefon. Ține ecranul acestui telefon pornit și această aplicație deschisă până la finalul copierii, apoi atinge Reîncearcă. Dacă se întâmplă din nou, activează „Dezactivează restricțiile proceselor copil” în Opțiunile pentru dezvoltatori sau configurează optimizarea ADB.</string>
     <string name="analytics_enroll_decline">Păstrează offline</string>
     <string name="phantom_warn_title">Transferul poate fi întrerupt</string>
     <string name="phantom_warn_body">Pe Android 12+, sistemul poate opri transferul în timp ce rulează în fundal (limita de procese fantomă). Pentru a preveni acest lucru, dezactivează „restricțiile proceselor copil” sau continuă oricum — transferurile mari pot fi întrerupte.</string>
@@ -1561,8 +1557,8 @@
     <string name="k2go_cx_share_cancelled">Celălalt telefon a oprit transferul.</string>
     <string name="k2go_cx_share_ended">Partajarea s-a încheiat.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Nu s-a putut citi lista de fișiere de pe telefonul expeditor.</string>
-    <string name="k2go_clone_cable_err_no_path">Conexiunea cu telefonul expeditor s-a pierdut. Conectează-te la hotspotul lui sau conectează cablul USB.</string>
+    <string name="k2go_clone_cable_err_list">Acest telefon nu a putut obține lista de fișiere de la telefonul care trimite. Verifică dacă telefonul care trimite încă partajează în Clonare, apoi atinge Reîncearcă.</string>
+    <string name="k2go_clone_cable_err_no_path">Conexiunea cu telefonul care trimite s-a pierdut. Pune cele două telefoane aproape unul de altul, în aceeași rețea Wi-Fi. Dacă rețeaua Wi-Fi blochează telefoanele, conectează-te la hotspotul telefonului care trimite sau conectează un cablu USB. Apoi atinge Reîncearcă.</string>
     <string name="k2go_clone_cable_err_check">Ultima verificare a copiei a eșuat. Pornește din nou transferul.</string>
     <string name="k2go_clone_link_wifi">Hotspot Wi-Fi</string>
     <string name="k2go_clone_link_usb">Cablu USB</string>
@@ -1591,7 +1587,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Acum scanează codul de transfer al celuilalt telefon sau conectează un cablu USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Expeditor găsit în această rețea Wi-Fi</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Telefonul expeditor a oprit partajarea.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Telefonul care trimite a oprit partajarea. Pe telefonul care trimite, deschide Clonare și partajează din nou. Apoi atinge Reîncearcă pe acest telefon.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi este oprit. Pornește-l sau conectează un cablu USB.</string>
     <string name="k2go_clone_link_no_network">Nu este conectat la o rețea Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">Nefolosit. Copierea se face prin cablul USB.</string>
@@ -1700,4 +1696,17 @@
     <string name="k2go_licenses_source">Cod sursă</string>
     <string name="k2go_licenses_website">Site web</string>
     <string name="k2go_licenses_text_online">Citește online textul complet al licenței</string>
+    <string name="k2go_clone_fail_refused">Telefonul care trimite nu a acceptat codul. Codul poate fi de la o partajare anterioară. Atinge Reîncearcă și scanează codul pe care telefonul care trimite îl afișează acum.</string>
+    <string name="k2go_clone_fail_storage">Acest telefon nu a putut salva fișierele. Memoria poate fi plină. Eliberează spațiu pe acest telefon, apoi atinge Reîncearcă.</string>
+    <string name="k2go_clone_fail_timeout">Telefonul care trimite nu mai răspunde. Ține cele două telefoane aproape, cu ecranele pornite, și verifică dacă telefonul care trimite încă partajează. Apoi atinge Reîncearcă.</string>
+    <string name="k2go_clone_fail_other">Copierea s-a oprit din cauza unei erori neașteptate. Atinge Reîncearcă. Dacă eroarea revine, repornește ambele telefoane și încearcă din nou.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% la %2$s, mai sunt %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Copierea prin Wi-Fi s-a oprit. Lasă partajarea pornită, ca celălalt telefon să poată încerca din nou.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi este oprit pe acest telefon. Pornește Wi-Fi sau conectează un cablu USB. Apoi atinge Reîncearcă.</string>
+    <string name="k2go_clone_fail_cable_lost">Conexiunea prin cablul USB s-a pierdut. Verifică dacă cablul este conectat și dacă telefonul care trimite încă partajează în Clonare, sau conectează cele două telefoane la aceeași rețea Wi-Fi. Apoi atinge Reîncearcă.</string>
+    <string name="k2go_clone_link_usb_stopped">Copierea prin cablu s-a oprit. Lasă partajarea pornită, ca celălalt telefon să poată încerca din nou.</string>
+    <string name="k2go_clone_cancel_title">Oprești copierea?</string>
+    <string name="k2go_clone_cancel_msg">Dacă oprești acum, biblioteca de pe acest telefon poate rămâne copiată doar parțial și nu o poți folosi până nu se termină o copiere. Ca să continui mai târziu, scanează din nou codul telefonului care trimite. Copierea continuă de unde s-a oprit.</string>
+    <string name="k2go_clone_cancel_keep">Continuă copierea</string>
+    <string name="k2go_clone_cancel_confirm">Oprește copierea</string>
 </resources>

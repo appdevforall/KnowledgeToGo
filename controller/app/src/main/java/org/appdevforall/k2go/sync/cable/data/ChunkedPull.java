@@ -29,6 +29,7 @@ import org.appdevforall.k2go.boxidentity.data.CopyExcludeFiles;
 import org.appdevforall.k2go.boxidentity.domain.CopyExcludes;
 import org.appdevforall.k2go.sync.cable.domain.ChunkQueue;
 import org.appdevforall.k2go.sync.cable.domain.DryRunFiles;
+import org.appdevforall.k2go.sync.cable.domain.PathLoss;
 import org.appdevforall.k2go.sync.cable.domain.TransferChunk;
 import org.appdevforall.k2go.sync.domain.RsyncConfig;
 import org.appdevforall.k2go.sync.domain.RsyncOutcome;
@@ -74,6 +75,9 @@ public final class ChunkedPull {
         /** The sender said that it stopped sharing. */
         boolean senderStopped();
 
+        /** The Wi-Fi of this phone is on. */
+        boolean ownWifiOn();
+
         /** Bytes per second on each path, averaged over a few seconds. Called about once a second. */
         void onRates(long wifiBytesPerSec, long cableBytesPerSec);
     }
@@ -97,6 +101,8 @@ public final class ChunkedPull {
     private int windowNext;
     private volatile boolean cancelled;
     private volatile int lastFailedExit;
+    private volatile boolean wifiRan;
+    private volatile boolean cableRan;
     private long lastWifiTry;
     private int lastPct;
     private volatile ChunkQueue queue;
@@ -185,7 +191,8 @@ public final class ChunkedPull {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (Exception e) {
-            if (!cancelled) fail(R.string.k2go_clone_cable_err_no_path, String.valueOf(e));
+            // A local error (no rsync program, no cache file), not a lost connection.
+            if (!cancelled) fail(R.string.k2go_clone_fail_other, String.valueOf(e));
         } finally {
             paths.onRates(-1, -1);   // no pull: the rows stop showing rates
             if (secrets != null) secrets.deleteClientPassword();
@@ -204,6 +211,7 @@ public final class ChunkedPull {
                 if (e != null) files.add(e);
             }, null);
             if (RsyncOutcome.isSuccess(code)) return files;
+            lastFailedExit = code;
             Log.w(TAG, "file list over " + target[0] + " failed: exit " + code);
         }
         return null;
@@ -218,9 +226,13 @@ public final class ChunkedPull {
             // network is gone and every app socket would fail (rsync children are not pinned).
             // No network reaches it (Wi-Fi off): drop a pin to a network that is gone.
             if (!WifiNetworkBinder.bindToHostNetwork(app, paths.wifiHost())) WifiNetworkBinder.unbind(app);
-            if (reachable(paths.wifiHost(), paths.wifiPort())) wifiWorker = worker(false);
+            if (reachable(paths.wifiHost(), paths.wifiPort())) {
+                wifiRan = true;
+                wifiWorker = worker(false);
+            }
         }
         if (!alive(cableWorker) && paths.cablePort() > 0) {
+            cableRan = true;
             cableWorker = worker(true);
         }
     }
@@ -361,19 +373,34 @@ public final class ChunkedPull {
     }
 
     /**
-     * {@code userText} goes to the screen; {@code detail} only to the logs. A killed or dropped
-     * rsync keeps its own message, as in the single-path pull (RsyncOutcome).
+     * {@code userText} goes to the screen; {@code detail} and the exit code only to the logs.
      */
     private void fail(int userText, String detail) {
         Log.e(TAG, "clone failed: " + detail + " (last failed exit " + lastFailedExit + ")");
-        LogRepository.get().append("[Clone] " + detail);
-        // Only the generic "connection lost" gives way to a killed / dropped rsync message: a stopped
-        // sender or a failed final check keeps its own, more precise text.
-        RsyncOutcome.Transfer t = RsyncOutcome.classifyTransfer(lastFailedExit);
-        boolean generic = userText == R.string.k2go_clone_cable_err_no_path;
-        String msg = generic && (t == RsyncOutcome.Transfer.KILLED || t == RsyncOutcome.Transfer.HOST_DROPPED)
-                ? RsyncManager.failureText(app, lastFailedExit) : app.getString(userText);
+        LogRepository.get().append("[Clone] " + detail + " (last failed exit " + lastFailedExit + ")");
+        boolean generic = userText == R.string.k2go_clone_cable_err_no_path
+                || userText == R.string.k2go_clone_cable_err_list;
+        String msg = generic ? genericText(userText) : app.getString(userText);
         main.post(() -> listener.onError(msg));
+    }
+
+    /**
+     * K2GO-481: a generic text ("connection lost", "no file list") gives way to a known cause: first
+     * the one that the last rsync exit names, then what this phone knows about its own paths. A
+     * stopped sender or a failed final check keeps its own text.
+     */
+    private String genericText(int userText) {
+        RsyncOutcome.Transfer t = RsyncOutcome.classifyTransfer(lastFailedExit);
+        boolean pathDrop = t == RsyncOutcome.Transfer.HOST_DROPPED || t == RsyncOutcome.Transfer.ERROR
+                || t == RsyncOutcome.Transfer.COMPLETE;
+        if (!pathDrop) return RsyncManager.failureText(app, lastFailedExit);
+        switch (PathLoss.of(paths.ownWifiOn(), wifiRan, cableRan, paths.cablePort() > 0)) {
+            case WIFI_OFF_HERE: return app.getString(R.string.k2go_clone_fail_wifi_off_here);
+            case CABLE_LOST: return app.getString(R.string.k2go_clone_fail_cable_lost);
+            default:
+                return t == RsyncOutcome.Transfer.HOST_DROPPED
+                        ? RsyncManager.failureText(app, lastFailedExit) : app.getString(userText);
+        }
     }
 
     private static boolean reachable(String host, int port) {
