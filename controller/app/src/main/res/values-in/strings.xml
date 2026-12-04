@@ -1694,4 +1694,16 @@
     <string name="watchdog_notif_text">Knowledge to Go sedang berjalan. Perpustakaan Anda tersedia di ponsel ini.</string>
     <string name="k2go_install_refused_title">Pustaka tidak terpasang</string>
     <string name="k2go_install_refused_kept">Tidak ada yang dihapus. Pustaka Anda saat ini masih terpasang dan berfungsi seperti sebelumnya.</string>
+    <string name="k2go_licenses_intro">Aplikasi ini bersifat open source. Aplikasi ini memakai karya banyak proyek open source lain. Ketuk item untuk melihat lisensinya.</string>
+    <string name="k2go_licenses_failed">Daftar lisensi tidak dapat dibaca.</string>
+    <string name="k2go_licenses_sec_self">Aplikasi ini</string>
+    <string name="k2go_licenses_sec_app">Komponen kode di aplikasi</string>
+    <string name="k2go_licenses_sec_native">Program yang dijalankan aplikasi</string>
+    <string name="k2go_licenses_sec_library">Software di pustaka Anda</string>
+    <string name="k2go_licenses_sec_data">Konten dan data peta</string>
+    <string name="k2go_licenses_sec_assets">Font, ikon, dan sertifikat</string>
+    <string name="k2go_licenses_version">Versi %1$s</string>
+    <string name="k2go_licenses_source">Kode sumber</string>
+    <string name="k2go_licenses_website">Situs web</string>
+    <string name="k2go_licenses_text_online">Baca teks lengkap lisensi secara online</string>
 </resources>

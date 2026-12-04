@@ -1707,4 +1707,16 @@
     <string name="watchdog_notif_text">Knowledge to Go ń ṣiṣẹ́. Ilé-ìkàwé rẹ wà lórí fóònù yìí.</string>
     <string name="k2go_install_refused_title">A kò fi ilé-ìkàwé náà sórí ẹ̀rọ</string>
     <string name="k2go_install_refused_kept">A kò pa ohunkóhun rẹ́. Ilé-ìkàwé rẹ lọ́wọ́lọ́wọ́ ṣì wà lórí ẹ̀rọ, ó sì ń ṣiṣẹ́ bí ti tẹ́lẹ̀.</string>
+    <string name="k2go_licenses_intro">Ìṣàfilọ́lẹ̀ yìí jẹ́ orísun ṣíṣí. Ó ń lo iṣẹ́ ọ̀pọ̀lọpọ̀ iṣẹ́ akanṣe orísun ṣíṣí mìíràn. Tẹ ohun kan láti rí ìwé-àṣẹ rẹ̀.</string>
+    <string name="k2go_licenses_failed">A kò lè ka àkójọ àwọn ìwé-àṣẹ.</string>
+    <string name="k2go_licenses_sec_self">Ìṣàfilọ́lẹ̀ yìí</string>
+    <string name="k2go_licenses_sec_app">Àwọn ibi-ìkówèésí kóòdù nínú ìṣàfilọ́lẹ̀</string>
+    <string name="k2go_licenses_sec_native">Àwọn ètò tí ìṣàfilọ́lẹ̀ ń ṣiṣẹ́</string>
+    <string name="k2go_licenses_sec_library">Sọ́fítíwọ̀ nínú ibi-ìkówèésí rẹ</string>
+    <string name="k2go_licenses_sec_data">Àkóónú àti dátà máàpù</string>
+    <string name="k2go_licenses_sec_assets">Àwọn fọ́ǹtì, àmì àti ìwé-ẹ̀rí</string>
+    <string name="k2go_licenses_version">Ẹ̀yà %1$s</string>
+    <string name="k2go_licenses_source">Kóòdù orísun</string>
+    <string name="k2go_licenses_website">Ojú-òpó wẹ́ẹ̀bù</string>
+    <string name="k2go_licenses_text_online">Ka gbogbo ọ̀rọ̀ ìwé-àṣẹ lórí ayélujára</string>
 </resources>

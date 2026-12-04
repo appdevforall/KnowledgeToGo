@@ -1688,4 +1688,16 @@
     <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Kitaplığınız bu telefonda kullanılabilir.</string>
     <string name="k2go_install_refused_title">Kitaplık yüklenmedi</string>
     <string name="k2go_install_refused_kept">Hiçbir şey silinmedi. Mevcut kitaplığınız hâlâ yüklü ve eskisi gibi çalışıyor.</string>
+    <string name="k2go_licenses_intro">Bu uygulama açık kaynaklıdır. Birçok başka açık kaynak projenin emeğini kullanır. Lisansını görmek için bir öğeye dokunun.</string>
+    <string name="k2go_licenses_failed">Lisans listesi okunamıyor.</string>
+    <string name="k2go_licenses_sec_self">Bu uygulama</string>
+    <string name="k2go_licenses_sec_app">Uygulamadaki kod kitaplıkları</string>
+    <string name="k2go_licenses_sec_native">Uygulamanın çalıştırdığı programlar</string>
+    <string name="k2go_licenses_sec_library">Kütüphanenizdeki yazılımlar</string>
+    <string name="k2go_licenses_sec_data">İçerik ve harita verileri</string>
+    <string name="k2go_licenses_sec_assets">Yazı tipleri, simgeler ve sertifikalar</string>
+    <string name="k2go_licenses_version">Sürüm %1$s</string>
+    <string name="k2go_licenses_source">Kaynak kodu</string>
+    <string name="k2go_licenses_website">Web sitesi</string>
+    <string name="k2go_licenses_text_online">Lisansın tam metnini çevrimiçi okuyun</string>
 </resources>

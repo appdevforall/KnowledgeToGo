@@ -1695,4 +1695,16 @@
     <string name="watchdog_notif_text">Knowledge to Go работи. Вашата библиотека е достъпна на този телефон.</string>
     <string name="k2go_install_refused_title">Библиотеката не беше инсталирана</string>
     <string name="k2go_install_refused_kept">Нищо не е изтрито. Текущата ви библиотека все още е инсталирана и работи както преди.</string>
+    <string name="k2go_licenses_intro">Това приложение е с отворен код. То използва труда на много други проекти с отворен код. Докоснете елемент, за да видите лиценза му.</string>
+    <string name="k2go_licenses_failed">Списъкът с лицензи не може да бъде прочетен.</string>
+    <string name="k2go_licenses_sec_self">Това приложение</string>
+    <string name="k2go_licenses_sec_app">Библиотеки с код в приложението</string>
+    <string name="k2go_licenses_sec_native">Програми, които приложението стартира</string>
+    <string name="k2go_licenses_sec_library">Софтуер във вашата библиотека</string>
+    <string name="k2go_licenses_sec_data">Съдържание и картографски данни</string>
+    <string name="k2go_licenses_sec_assets">Шрифтове, икони и сертификати</string>
+    <string name="k2go_licenses_version">Версия %1$s</string>
+    <string name="k2go_licenses_source">Изходен код</string>
+    <string name="k2go_licenses_website">Уебсайт</string>
+    <string name="k2go_licenses_text_online">Прочетете пълния текст на лиценза онлайн</string>
 </resources>

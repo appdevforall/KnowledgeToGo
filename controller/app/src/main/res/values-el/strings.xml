@@ -1695,4 +1695,16 @@
     <string name="watchdog_notif_text">Το Knowledge to Go εκτελείται. Η βιβλιοθήκη σας είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
     <string name="k2go_install_refused_title">Η βιβλιοθήκη δεν εγκαταστάθηκε</string>
     <string name="k2go_install_refused_kept">Δεν διαγράφηκε τίποτα. Η τρέχουσα βιβλιοθήκη σας είναι ακόμη εγκατεστημένη και λειτουργεί όπως πριν.</string>
+    <string name="k2go_licenses_intro">Αυτή η εφαρμογή είναι ανοιχτού κώδικα. Χρησιμοποιεί τη δουλειά πολλών άλλων έργων ανοιχτού κώδικα. Πατήστε ένα στοιχείο για να δείτε την άδειά του.</string>
+    <string name="k2go_licenses_failed">Δεν είναι δυνατή η ανάγνωση της λίστας αδειών.</string>
+    <string name="k2go_licenses_sec_self">Αυτή η εφαρμογή</string>
+    <string name="k2go_licenses_sec_app">Βιβλιοθήκες κώδικα της εφαρμογής</string>
+    <string name="k2go_licenses_sec_native">Προγράμματα που εκτελεί η εφαρμογή</string>
+    <string name="k2go_licenses_sec_library">Λογισμικό στη βιβλιοθήκη σας</string>
+    <string name="k2go_licenses_sec_data">Περιεχόμενο και δεδομένα χαρτών</string>
+    <string name="k2go_licenses_sec_assets">Γραμματοσειρές, εικονίδια και πιστοποιητικά</string>
+    <string name="k2go_licenses_version">Έκδοση %1$s</string>
+    <string name="k2go_licenses_source">Πηγαίος κώδικας</string>
+    <string name="k2go_licenses_website">Ιστότοπος</string>
+    <string name="k2go_licenses_text_online">Διαβάστε online το πλήρες κείμενο της άδειας</string>
 </resources>

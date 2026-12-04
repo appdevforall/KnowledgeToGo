@@ -1697,4 +1697,16 @@
     <string name="watchdog_notif_text">Knowledge to Go běží. Vaše knihovna je dostupná v tomto telefonu.</string>
     <string name="k2go_install_refused_title">Knihovna nebyla nainstalována</string>
     <string name="k2go_install_refused_kept">Nic nebylo smazáno. Vaše současná knihovna je stále nainstalovaná a funguje jako dříve.</string>
+    <string name="k2go_licenses_intro">Tato aplikace je open source. Využívá práci mnoha dalších open source projektů. Klepnutím na položku zobrazíte její licenci.</string>
+    <string name="k2go_licenses_failed">Seznam licencí nelze načíst.</string>
+    <string name="k2go_licenses_sec_self">Tato aplikace</string>
+    <string name="k2go_licenses_sec_app">Knihovny kódu v aplikaci</string>
+    <string name="k2go_licenses_sec_native">Programy, které aplikace spouští</string>
+    <string name="k2go_licenses_sec_library">Software ve vaší knihovně</string>
+    <string name="k2go_licenses_sec_data">Obsah a mapová data</string>
+    <string name="k2go_licenses_sec_assets">Písma, ikony a certifikáty</string>
+    <string name="k2go_licenses_version">Verze %1$s</string>
+    <string name="k2go_licenses_source">Zdrojový kód</string>
+    <string name="k2go_licenses_website">Web</string>
+    <string name="k2go_licenses_text_online">Přečíst celý text licence online</string>
 </resources>

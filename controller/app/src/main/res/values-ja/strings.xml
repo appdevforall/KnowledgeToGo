@@ -1688,4 +1688,16 @@
     <string name="watchdog_notif_text">Knowledge to Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
     <string name="k2go_install_refused_title">ライブラリはインストールされませんでした</string>
     <string name="k2go_install_refused_kept">何も削除されていません。現在のライブラリはインストールされたままで、これまでどおり動作します。</string>
+    <string name="k2go_licenses_intro">このアプリはオープンソースです。ほかの多くのオープンソースプロジェクトの成果を利用しています。項目をタップするとライセンスを表示します。</string>
+    <string name="k2go_licenses_failed">ライセンスの一覧を読み込めません。</string>
+    <string name="k2go_licenses_sec_self">このアプリ</string>
+    <string name="k2go_licenses_sec_app">アプリ内のコードライブラリ</string>
+    <string name="k2go_licenses_sec_native">アプリが実行するプログラム</string>
+    <string name="k2go_licenses_sec_library">ライブラリ内のソフトウェア</string>
+    <string name="k2go_licenses_sec_data">コンテンツと地図データ</string>
+    <string name="k2go_licenses_sec_assets">フォント、アイコン、証明書</string>
+    <string name="k2go_licenses_version">バージョン %1$s</string>
+    <string name="k2go_licenses_source">ソースコード</string>
+    <string name="k2go_licenses_website">ウェブサイト</string>
+    <string name="k2go_licenses_text_online">ライセンス全文をオンラインで読む</string>
 </resources>

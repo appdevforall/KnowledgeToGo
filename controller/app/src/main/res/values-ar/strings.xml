@@ -1692,4 +1692,16 @@
     <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
     <string name="k2go_install_refused_title">لم يتم تثبيت المكتبة</string>
     <string name="k2go_install_refused_kept">لم يُحذف أي شيء. مكتبتك الحالية ما زالت مثبتة وتعمل كما كانت من قبل.</string>
+    <string name="k2go_licenses_intro">هذا التطبيق مفتوح المصدر. ويستخدم عمل العديد من المشاريع الأخرى مفتوحة المصدر. اضغط على عنصر لعرض ترخيصه.</string>
+    <string name="k2go_licenses_failed">تعذّرت قراءة قائمة التراخيص.</string>
+    <string name="k2go_licenses_sec_self">هذا التطبيق</string>
+    <string name="k2go_licenses_sec_app">مكتبات الشيفرة في التطبيق</string>
+    <string name="k2go_licenses_sec_native">البرامج التي يشغّلها التطبيق</string>
+    <string name="k2go_licenses_sec_library">البرمجيات في مكتبتك</string>
+    <string name="k2go_licenses_sec_data">المحتوى وبيانات الخرائط</string>
+    <string name="k2go_licenses_sec_assets">الخطوط والأيقونات والشهادات</string>
+    <string name="k2go_licenses_version">الإصدار %1$s</string>
+    <string name="k2go_licenses_source">الشيفرة المصدرية</string>
+    <string name="k2go_licenses_website">الموقع الإلكتروني</string>
+    <string name="k2go_licenses_text_online">اقرأ النص الكامل للترخيص عبر الإنترنت</string>
 </resources>

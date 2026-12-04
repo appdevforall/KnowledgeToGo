@@ -1701,4 +1701,16 @@
     <string name="watchdog_notif_text">Knowledge to Go চালু আছে। আপনার লাইব্রেরি এই ফোনে উপলব্ধ।</string>
     <string name="k2go_install_refused_title">লাইব্রেরি ইনস্টল হয়নি</string>
     <string name="k2go_install_refused_kept">কিছুই মুছে ফেলা হয়নি। আপনার বর্তমান লাইব্রেরি এখনও ইনস্টল করা আছে এবং আগের মতোই কাজ করছে।</string>
+    <string name="k2go_licenses_intro">এই অ্যাপটি ওপেন সোর্স। এটি অন্য অনেক ওপেন সোর্স প্রকল্পের কাজ ব্যবহার করে। কোনো আইটেমের লাইসেন্স দেখতে সেটিতে ট্যাপ করুন।</string>
+    <string name="k2go_licenses_failed">লাইসেন্সের তালিকা পড়া যাচ্ছে না।</string>
+    <string name="k2go_licenses_sec_self">এই অ্যাপ</string>
+    <string name="k2go_licenses_sec_app">অ্যাপের কোড লাইব্রেরি</string>
+    <string name="k2go_licenses_sec_native">অ্যাপ যে প্রোগ্রামগুলো চালায়</string>
+    <string name="k2go_licenses_sec_library">আপনার লাইব্রেরির সফটওয়্যার</string>
+    <string name="k2go_licenses_sec_data">কনটেন্ট ও মানচিত্রের ডেটা</string>
+    <string name="k2go_licenses_sec_assets">ফন্ট, আইকন ও সার্টিফিকেট</string>
+    <string name="k2go_licenses_version">সংস্করণ %1$s</string>
+    <string name="k2go_licenses_source">সোর্স কোড</string>
+    <string name="k2go_licenses_website">ওয়েবসাইট</string>
+    <string name="k2go_licenses_text_online">লাইসেন্সের পূর্ণ লেখা অনলাইনে পড়ুন</string>
 </resources>

@@ -1688,4 +1688,16 @@
     <string name="watchdog_notif_text">A Knowledge to Go fut. A könyvtárad elérhető ezen a telefonon.</string>
     <string name="k2go_install_refused_title">A könyvtár nem lett telepítve</string>
     <string name="k2go_install_refused_kept">Semmi sem lett törölve. A jelenlegi könyvtára továbbra is telepítve van, és ugyanúgy működik, mint korábban.</string>
+    <string name="k2go_licenses_intro">Ez az alkalmazás nyílt forráskódú. Sok más nyílt forráskódú projekt munkáját használja. Koppints egy elemre a licenc megtekintéséhez.</string>
+    <string name="k2go_licenses_failed">A licenclista nem olvasható be.</string>
+    <string name="k2go_licenses_sec_self">Ez az alkalmazás</string>
+    <string name="k2go_licenses_sec_app">Kódkönyvtárak az alkalmazásban</string>
+    <string name="k2go_licenses_sec_native">Az alkalmazás által futtatott programok</string>
+    <string name="k2go_licenses_sec_library">Szoftverek a könyvtáradban</string>
+    <string name="k2go_licenses_sec_data">Tartalom és térképadatok</string>
+    <string name="k2go_licenses_sec_assets">Betűtípusok, ikonok és tanúsítványok</string>
+    <string name="k2go_licenses_version">%1$s verzió</string>
+    <string name="k2go_licenses_source">Forráskód</string>
+    <string name="k2go_licenses_website">Webhely</string>
+    <string name="k2go_licenses_text_online">A licenc teljes szövegének elolvasása online</string>
 </resources>

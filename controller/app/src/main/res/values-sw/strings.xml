@@ -1708,4 +1708,16 @@
     <string name="watchdog_notif_text">Knowledge to Go inafanya kazi. Maktaba yako inapatikana kwenye simu hii.</string>
     <string name="k2go_install_refused_title">Maktaba haikusakinishwa</string>
     <string name="k2go_install_refused_kept">Hakuna kilichofutwa. Maktaba yako ya sasa bado imesakinishwa na inafanya kazi kama awali.</string>
+    <string name="k2go_licenses_intro">Programu hii ni ya chanzo huria. Inatumia kazi ya miradi mingine mingi ya chanzo huria. Gusa kipengee ili kuona leseni yake.</string>
+    <string name="k2go_licenses_failed">Orodha ya leseni haiwezi kusomwa.</string>
+    <string name="k2go_licenses_sec_self">Programu hii</string>
+    <string name="k2go_licenses_sec_app">Maktaba za msimbo katika programu</string>
+    <string name="k2go_licenses_sec_native">Programu zinazoendeshwa na programu hii</string>
+    <string name="k2go_licenses_sec_library">Programu katika maktaba yako</string>
+    <string name="k2go_licenses_sec_data">Maudhui na data ya ramani</string>
+    <string name="k2go_licenses_sec_assets">Fonti, aikoni na vyeti</string>
+    <string name="k2go_licenses_version">Toleo %1$s</string>
+    <string name="k2go_licenses_source">Msimbo wa chanzo</string>
+    <string name="k2go_licenses_website">Tovuti</string>
+    <string name="k2go_licenses_text_online">Soma maandishi kamili ya leseni mtandaoni</string>
 </resources>

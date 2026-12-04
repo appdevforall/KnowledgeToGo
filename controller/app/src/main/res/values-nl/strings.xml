@@ -1688,4 +1688,16 @@
     <string name="watchdog_notif_text">Knowledge to Go is actief. Je bibliotheek is beschikbaar op deze telefoon.</string>
     <string name="k2go_install_refused_title">De bibliotheek is niet geïnstalleerd</string>
     <string name="k2go_install_refused_kept">Er is niets verwijderd. Je huidige bibliotheek is nog steeds geïnstalleerd en werkt zoals voorheen.</string>
+    <string name="k2go_licenses_intro">Deze app is open source. Hij gebruikt het werk van veel andere opensourceprojecten. Tik op een item om de licentie te zien.</string>
+    <string name="k2go_licenses_failed">De lijst met licenties kan niet worden gelezen.</string>
+    <string name="k2go_licenses_sec_self">Deze app</string>
+    <string name="k2go_licenses_sec_app">Codebibliotheken in de app</string>
+    <string name="k2go_licenses_sec_native">Programma\'s die de app uitvoert</string>
+    <string name="k2go_licenses_sec_library">Software in je bibliotheek</string>
+    <string name="k2go_licenses_sec_data">Inhoud en kaartgegevens</string>
+    <string name="k2go_licenses_sec_assets">Lettertypen, pictogrammen en certificaten</string>
+    <string name="k2go_licenses_version">Versie %1$s</string>
+    <string name="k2go_licenses_source">Broncode</string>
+    <string name="k2go_licenses_website">Website</string>
+    <string name="k2go_licenses_text_online">De volledige licentietekst online lezen</string>
 </resources>

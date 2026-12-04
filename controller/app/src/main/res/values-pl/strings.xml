@@ -1700,4 +1700,16 @@
     <string name="watchdog_notif_text">Knowledge to Go działa. Twoja biblioteka jest dostępna na tym telefonie.</string>
     <string name="k2go_install_refused_title">Biblioteka nie została zainstalowana</string>
     <string name="k2go_install_refused_kept">Nic nie zostało usunięte. Twoja obecna biblioteka jest nadal zainstalowana i działa tak jak wcześniej.</string>
+    <string name="k2go_licenses_intro">Ta aplikacja jest open source. Korzysta z pracy wielu innych projektów open source. Dotknij elementu, aby zobaczyć jego licencję.</string>
+    <string name="k2go_licenses_failed">Nie można odczytać listy licencji.</string>
+    <string name="k2go_licenses_sec_self">Ta aplikacja</string>
+    <string name="k2go_licenses_sec_app">Biblioteki kodu w aplikacji</string>
+    <string name="k2go_licenses_sec_native">Programy uruchamiane przez aplikację</string>
+    <string name="k2go_licenses_sec_library">Oprogramowanie w Twojej bibliotece</string>
+    <string name="k2go_licenses_sec_data">Treści i dane map</string>
+    <string name="k2go_licenses_sec_assets">Czcionki, ikony i certyfikaty</string>
+    <string name="k2go_licenses_version">Wersja %1$s</string>
+    <string name="k2go_licenses_source">Kod źródłowy</string>
+    <string name="k2go_licenses_website">Strona internetowa</string>
+    <string name="k2go_licenses_text_online">Przeczytaj pełny tekst licencji online</string>
 </resources>

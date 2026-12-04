@@ -1688,4 +1688,16 @@
     <string name="watchdog_notif_text">Knowledge to Go در حال اجراست. کتابخانه شما در این تلفن در دسترس است.</string>
     <string name="k2go_install_refused_title">کتابخانه نصب نشد</string>
     <string name="k2go_install_refused_kept">چیزی حذف نشد. کتابخانهٔ فعلی شما همچنان نصب است و مثل قبل کار می‌کند.</string>
+    <string name="k2go_licenses_intro">این برنامه متن‌باز است. از کار بسیاری از پروژه‌های متن‌باز دیگر استفاده می‌کند. برای دیدن مجوز هر مورد، روی آن ضربه بزنید.</string>
+    <string name="k2go_licenses_failed">فهرست مجوزها خوانده نمی‌شود.</string>
+    <string name="k2go_licenses_sec_self">این برنامه</string>
+    <string name="k2go_licenses_sec_app">کتابخانه‌های کد در برنامه</string>
+    <string name="k2go_licenses_sec_native">برنامه‌هایی که این برنامه اجرا می‌کند</string>
+    <string name="k2go_licenses_sec_library">نرم‌افزارهای کتابخانهٔ شما</string>
+    <string name="k2go_licenses_sec_data">محتوا و داده‌های نقشه</string>
+    <string name="k2go_licenses_sec_assets">قلم‌ها، نمادها و گواهی‌ها</string>
+    <string name="k2go_licenses_version">نسخه %1$s</string>
+    <string name="k2go_licenses_source">کد منبع</string>
+    <string name="k2go_licenses_website">وب‌سایت</string>
+    <string name="k2go_licenses_text_online">خواندن متن کامل مجوز به‌صورت آنلاین</string>
 </resources>

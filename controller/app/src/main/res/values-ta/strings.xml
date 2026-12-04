@@ -1708,4 +1708,16 @@
     <string name="watchdog_notif_text">Knowledge to Go இயங்குகிறது. உங்கள் நூலகம் இந்த ஃபோனில் கிடைக்கிறது.</string>
     <string name="k2go_install_refused_title">நூலகம் நிறுவப்படவில்லை</string>
     <string name="k2go_install_refused_kept">எதுவும் நீக்கப்படவில்லை. உங்கள் தற்போதைய நூலகம் இன்னும் நிறுவப்பட்டுள்ளது, முன்பு போலவே செயல்படுகிறது.</string>
+    <string name="k2go_licenses_intro">இந்த ஆப் திறந்த மூலமாகும். இது பல பிற திறந்த மூல திட்டங்களின் உழைப்பைப் பயன்படுத்துகிறது. ஒரு உருப்படியின் உரிமத்தைப் பார்க்க அதைத் தட்டவும்.</string>
+    <string name="k2go_licenses_failed">உரிமப் பட்டியலைப் படிக்க முடியவில்லை.</string>
+    <string name="k2go_licenses_sec_self">இந்த ஆப்</string>
+    <string name="k2go_licenses_sec_app">ஆப்பில் உள்ள குறியீட்டு நூலகங்கள்</string>
+    <string name="k2go_licenses_sec_native">ஆப் இயக்கும் நிரல்கள்</string>
+    <string name="k2go_licenses_sec_library">உங்கள் நூலகத்தில் உள்ள மென்பொருள்</string>
+    <string name="k2go_licenses_sec_data">உள்ளடக்கமும் வரைபடத் தரவும்</string>
+    <string name="k2go_licenses_sec_assets">எழுத்துருக்கள், ஐகான்கள் மற்றும் சான்றிதழ்கள்</string>
+    <string name="k2go_licenses_version">பதிப்பு %1$s</string>
+    <string name="k2go_licenses_source">மூலக் குறியீடு</string>
+    <string name="k2go_licenses_website">இணையதளம்</string>
+    <string name="k2go_licenses_text_online">உரிமத்தின் முழு உரையை ஆன்லைனில் படிக்கவும்</string>
 </resources>
