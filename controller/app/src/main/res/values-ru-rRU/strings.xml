@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Резервная копия успешно удалена.</string>
 
     <string name="install_error_no_tier">Эй! Выберите версию для установки (Базовая, Стандартная или Полная).</string>
-    <string name="install_error_no_storage">Недостаточно места! Пожалуйста, освободите место или выберите меньшую версию. (Требуется резерв 5 ГБ)</string>
+    <string name="install_error_no_storage">Недостаточно места! Пожалуйста, освободите место или выберите меньшую версию.</string>
     <string name="install_status_os_download">ОС: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Извлечение системы...\n(Это займет некоторое время)</string>
     <string name="install_error_no_archive">Ошибка: Загруженный архив не найден.</string>
@@ -1764,4 +1764,6 @@
     <string name="k2go_dl_held_offline">Ожидание. Приложение оставлено офлайн, поэтому загрузка не подключается, пока вы не разрешите.</string>
     <string name="k2go_mod_phase_downloading">Загрузка…</string>
     <string name="watchdog_notif_text">Knowledge to Go работает. Ваша библиотека доступна на этом телефоне.</string>
+    <string name="k2go_install_refused_title">Библиотека не была установлена</string>
+    <string name="k2go_install_refused_kept">Ничего не удалено. Ваша текущая библиотека по-прежнему установлена и работает как раньше.</string>
 </resources>

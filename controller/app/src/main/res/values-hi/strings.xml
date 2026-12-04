@@ -222,7 +222,7 @@
     <string name="install_msg_backup_deleted">बैकअप सफलतापूर्वक हटा दिया गया।</string>
 
     <string name="install_error_no_tier">अरे! इंस्टॉल करने के लिए एक संस्करण चुनें (बेसिक, स्टैंडर्ड या पूर्ण)।</string>
-    <string name="install_error_no_storage">पर्याप्त स्टोरेज नहीं है! कृपया स्थान खाली करें या एक छोटा संस्करण चुनें। (5GB का सुरक्षा बफर आवश्यक है)</string>
+    <string name="install_error_no_storage">पर्याप्त स्टोरेज नहीं है! कृपया स्थान खाली करें या एक छोटा संस्करण चुनें।</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">सिस्टम निकाला जा रहा है...\n(इसमें कुछ समय लगेगा)</string>
     <string name="install_error_no_archive">त्रुटि: डाउनलोड किया गया संग्रह (Archive) नहीं मिला।</string>
@@ -1763,4 +1763,6 @@
     <string name="k2go_dl_held_offline">प्रतीक्षा में। ऐप को ऑफ़लाइन रखा गया है, इसलिए जब तक आप अनुमति नहीं देते, डाउनलोड कनेक्ट नहीं होता।</string>
     <string name="k2go_mod_phase_downloading">डाउनलोड हो रहा है…</string>
     <string name="watchdog_notif_text">Knowledge to Go चल रहा है। आपकी लाइब्रेरी इस फ़ोन पर उपलब्ध है।</string>
+    <string name="k2go_install_refused_title">लाइब्रेरी इंस्टॉल नहीं हुई</string>
+    <string name="k2go_install_refused_kept">कुछ भी डिलीट नहीं हुआ। आपकी मौजूदा लाइब्रेरी अब भी इंस्टॉल है और पहले की तरह काम करती है।</string>
 </resources>

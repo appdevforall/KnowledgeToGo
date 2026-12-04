@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">İxrac uğurla tamamlandı!</string>
     <string name="install_msg_export_failed">İxrac uğursuz oldu: %1$s</string>
     <string name="install_error_no_tier">Hey! Quraşdırmaq üçün bir nəşr seçin (Basic, Standard və ya Full).</string>
-    <string name="install_error_no_storage">Kifayət qədər yaddaş yoxdur! Zəhmət olmasa yer boşaldın və ya daha kiçik nəşr seçin. (5GB təhlükəsizlik buferi tələb olunur)</string>
+    <string name="install_error_no_storage">Kifayət qədər yaddaş yoxdur! Zəhmət olmasa yer boşaldın və ya daha kiçik nəşr seçin.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Sistem çıxarılır…\n(Bu bir qədər çəkir)</string>
     <string name="install_error_no_archive">Xəta: Endirilən arxiv tapılmadı.</string>
@@ -1706,4 +1706,6 @@
     <string name="k2go_dl_held_offline">Gözləyir. Tətbiq oflayn saxlanılır, ona görə də siz icazə verənə qədər yükləmə qoşulmur.</string>
     <string name="k2go_mod_phase_downloading">Yüklənir…</string>
     <string name="watchdog_notif_text">Knowledge to Go işləyir. Kitabxananız bu telefonda əlçatandır.</string>
+    <string name="k2go_install_refused_title">Kitabxana quraşdırılmadı</string>
+    <string name="k2go_install_refused_kept">Heç nə silinmədi. Hazırkı kitabxananız hələ də quraşdırılıb və əvvəlki kimi işləyir.</string>
 </resources>

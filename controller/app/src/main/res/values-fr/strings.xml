@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Sauvegarde supprimée avec succès.</string>
 
     <string name="install_error_no_tier">Hé ! Sélectionnez une édition à installer (Basique, Standard ou Complète).</string>
-    <string name="install_error_no_storage">Espace insuffisant ! Veuillez libérer de l\'espace ou choisir une édition plus petite. (Une marge de sécurité de 5 Go est requise)</string>
+    <string name="install_error_no_storage">Espace insuffisant ! Veuillez libérer de l\'espace ou choisir une édition plus petite.</string>
     <string name="install_status_os_download">OS : %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extraction du système...\n(Cela prendra un certain temps)</string>
     <string name="install_error_no_archive">Erreur : Archive téléchargée introuvable.</string>
@@ -1774,4 +1774,6 @@
     <string name="k2go_dl_held_offline">En attente. L\'application reste hors ligne, donc le téléchargement ne se connecte pas tant que vous ne l\'autorisez pas.</string>
     <string name="k2go_mod_phase_downloading">Téléchargement…</string>
     <string name="watchdog_notif_text">Knowledge to Go est en cours d\'exécution. Votre bibliothèque est disponible sur ce téléphone.</string>
+    <string name="k2go_install_refused_title">La bibliothèque n\'a pas été installée</string>
+    <string name="k2go_install_refused_kept">Rien n\'a été supprimé. Votre bibliothèque actuelle est toujours installée et fonctionne comme avant.</string>
 </resources>

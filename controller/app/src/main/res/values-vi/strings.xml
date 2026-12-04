@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Xuất thành công!</string>
     <string name="install_msg_export_failed">Xuất thất bại: %1$s</string>
     <string name="install_error_no_tier">Này! Chọn một phiên bản để cài (Basic, Standard hoặc Full).</string>
-    <string name="install_error_no_storage">Không đủ bộ nhớ! Vui lòng giải phóng dung lượng hoặc chọn phiên bản nhỏ hơn. (Cần 5GB dự phòng an toàn)</string>
+    <string name="install_error_no_storage">Không đủ bộ nhớ! Vui lòng giải phóng dung lượng hoặc chọn phiên bản nhỏ hơn.</string>
     <string name="install_status_os_download">HĐH: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Đang giải nén hệ thống…\n(Việc này mất một lúc)</string>
     <string name="install_error_no_archive">Lỗi: Không tìm thấy kho lưu trữ đã tải.</string>
@@ -1685,4 +1685,6 @@
     <string name="k2go_dl_held_offline">Đang chờ. Ứng dụng được giữ ngoại tuyến, vì vậy bản tải xuống không kết nối cho đến khi bạn cho phép.</string>
     <string name="k2go_mod_phase_downloading">Đang tải xuống…</string>
     <string name="watchdog_notif_text">Knowledge to Go đang chạy. Thư viện của bạn có sẵn trên điện thoại này.</string>
+    <string name="k2go_install_refused_title">Thư viện chưa được cài đặt</string>
+    <string name="k2go_install_refused_kept">Không có gì bị xóa. Thư viện hiện tại của bạn vẫn được cài đặt và hoạt động như trước.</string>
 </resources>

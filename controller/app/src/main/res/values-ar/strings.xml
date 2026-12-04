@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">اكتمل التصدير بنجاح!</string>
     <string name="install_msg_export_failed">فشل التصدير: %1$s</string>
     <string name="install_error_no_tier">مرحبًا! اختر إصدارًا للتثبيت (Basic أو Standard أو Full).</string>
-    <string name="install_error_no_storage">لا يوجد تخزين كافٍ! يرجى تحرير مساحة أو اختيار إصدار أصغر. (مطلوب هامش أمان 5 غيغابايت)</string>
+    <string name="install_error_no_storage">لا يوجد تخزين كافٍ! يرجى تحرير مساحة أو اختيار إصدار أصغر.</string>
     <string name="install_status_os_download">نظام التشغيل: %1$d%% | %2$s</string>
     <string name="install_status_extracting">جارٍ استخراج النظام…\n(يستغرق هذا بعض الوقت)</string>
     <string name="install_error_no_archive">خطأ: لم يتم العثور على الأرشيف المُنزَّل.</string>
@@ -1690,4 +1690,6 @@
     <string name="k2go_dl_held_offline">في الانتظار. التطبيق مضبوط على البقاء دون اتصال، لذلك لن يتصل التنزيل حتى تسمح بذلك.</string>
     <string name="k2go_mod_phase_downloading">جارٍ التنزيل…</string>
     <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
+    <string name="k2go_install_refused_title">لم يتم تثبيت المكتبة</string>
+    <string name="k2go_install_refused_kept">لم يُحذف أي شيء. مكتبتك الحالية ما زالت مثبتة وتعمل كما كانت من قبل.</string>
 </resources>

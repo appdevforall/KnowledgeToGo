@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Eksport fullført!</string>
     <string name="install_msg_export_failed">Eksport mislyktes: %1$s</string>
     <string name="install_error_no_tier">Hei! Velg en utgave å installere (Basic, Standard eller Full).</string>
-    <string name="install_error_no_storage">Ikke nok lagringsplass! Frigjør plass eller velg en mindre utgave. (5 GB sikkerhetsbuffer kreves)</string>
+    <string name="install_error_no_storage">Ikke nok lagringsplass! Frigjør plass eller velg en mindre utgave.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Pakker ut systemet…\n(Dette tar en stund)</string>
     <string name="install_error_no_archive">Feil: Nedlastet arkiv ikke funnet.</string>
@@ -1696,4 +1696,6 @@
     <string name="k2go_dl_held_offline">Venter. Appen holdes offline, så nedlastingen kobler ikke til før du tillater det.</string>
     <string name="k2go_mod_phase_downloading">Laster ned…</string>
     <string name="watchdog_notif_text">Knowledge to Go kjører. Biblioteket ditt er tilgjengelig på denne telefonen.</string>
+    <string name="k2go_install_refused_title">Biblioteket ble ikke installert</string>
+    <string name="k2go_install_refused_kept">Ingenting ble slettet. Det nåværende biblioteket ditt er fortsatt installert og fungerer som før.</string>
 </resources>

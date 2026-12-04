@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">এক্সপোর্ট সফলভাবে সম্পন্ন হয়েছে!</string>
     <string name="install_msg_export_failed">এক্সপোর্ট ব্যর্থ হয়েছে: %1$s</string>
     <string name="install_error_no_tier">শুনুন! ইনস্টল করার জন্য একটি সংস্করণ নির্বাচন করুন (Basic, Standard, বা Full)।</string>
-    <string name="install_error_no_storage">পর্যাপ্ত স্টোরেজ নেই! অনুগ্রহ করে জায়গা খালি করুন বা একটি ছোট সংস্করণ বেছে নিন। (5GB নিরাপত্তা বাফার প্রয়োজন)</string>
+    <string name="install_error_no_storage">পর্যাপ্ত স্টোরেজ নেই! অনুগ্রহ করে জায়গা খালি করুন বা একটি ছোট সংস্করণ বেছে নিন।</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">সিস্টেম এক্সট্র্যাক্ট করা হচ্ছে…\n(এতে কিছুটা সময় লাগে)</string>
     <string name="install_error_no_archive">ত্রুটি: ডাউনলোড করা আর্কাইভ পাওয়া যায়নি।</string>
@@ -1699,4 +1699,6 @@
     <string name="k2go_dl_held_offline">অপেক্ষা করছে। অ্যাপটি অফলাইন রাখা হয়েছে, তাই আপনি অনুমতি না দেওয়া পর্যন্ত ডাউনলোডটি সংযুক্ত হয় না।</string>
     <string name="k2go_mod_phase_downloading">ডাউনলোড হচ্ছে…</string>
     <string name="watchdog_notif_text">Knowledge to Go চালু আছে। আপনার লাইব্রেরি এই ফোনে উপলব্ধ।</string>
+    <string name="k2go_install_refused_title">লাইব্রেরি ইনস্টল হয়নি</string>
+    <string name="k2go_install_refused_kept">কিছুই মুছে ফেলা হয়নি। আপনার বর্তমান লাইব্রেরি এখনও ইনস্টল করা আছে এবং আগের মতোই কাজ করছে।</string>
 </resources>

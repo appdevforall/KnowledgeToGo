@@ -224,7 +224,7 @@
     <string name="install_msg_backup_deleted">Backup excluído com sucesso.</string>
 
     <string name="install_error_no_tier">Ei! Selecione uma edição para instalar (Básica, Padrão ou Completa).</string>
-    <string name="install_error_no_storage">Espaço insuficiente! Por favor, libere espaço ou escolha uma edição menor. (É necessário um buffer de segurança de 5 GB)</string>
+    <string name="install_error_no_storage">Espaço insuficiente! Por favor, libere espaço ou escolha uma edição menor.</string>
     <string name="install_status_os_download">SO: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extraindo o sistema...\n(Isso levará um tempo)</string>
     <string name="install_error_no_archive">Erro: Arquivo baixado não encontrado.</string>
@@ -1766,4 +1766,6 @@
     <string name="k2go_dl_held_offline">Aguardando. O app é mantido offline, então o download não se conecta até você permitir.</string>
     <string name="k2go_mod_phase_downloading">Baixando…</string>
     <string name="watchdog_notif_text">O Knowledge to Go está em execução. A sua biblioteca está disponível neste telemóvel.</string>
+    <string name="k2go_install_refused_title">A biblioteca não foi instalada</string>
+    <string name="k2go_install_refused_kept">Nada foi apagado. A sua biblioteca atual continua instalada e funciona como antes.</string>
 </resources>

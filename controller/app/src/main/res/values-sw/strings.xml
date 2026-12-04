@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Uhamishaji umekamilika kwa mafanikio!</string>
     <string name="install_msg_export_failed">Uhamishaji umeshindwa: %1$s</string>
     <string name="install_error_no_tier">Habari! Chagua toleo la kusakinisha (Basic, Standard, au Full).</string>
-    <string name="install_error_no_storage">Hifadhi haitoshi! Tafadhali fungua nafasi au chagua toleo dogo zaidi. (Nafasi ya usalama ya 5GB inahitajika)</string>
+    <string name="install_error_no_storage">Hifadhi haitoshi! Tafadhali fungua nafasi au chagua toleo dogo zaidi.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Inatoa mfumo…\n(Hii inachukua muda)</string>
     <string name="install_error_no_archive">Hitilafu: Kumbukumbu iliyopakuliwa haijapatikana.</string>
@@ -1706,4 +1706,6 @@
     <string name="k2go_dl_held_offline">Inasubiri. Programu imewekwa nje ya mtandao, kwa hivyo upakuaji hauunganishi hadi utakaporuhusu.</string>
     <string name="k2go_mod_phase_downloading">Inapakua…</string>
     <string name="watchdog_notif_text">Knowledge to Go inafanya kazi. Maktaba yako inapatikana kwenye simu hii.</string>
+    <string name="k2go_install_refused_title">Maktaba haikusakinishwa</string>
+    <string name="k2go_install_refused_kept">Hakuna kilichofutwa. Maktaba yako ya sasa bado imesakinishwa na inafanya kazi kama awali.</string>
 </resources>

@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export úspešne dokončený!</string>
     <string name="install_msg_export_failed">Export zlyhal: %1$s</string>
     <string name="install_error_no_tier">Hej! Vyberte edíciu na inštaláciu (Basic, Standard alebo Full).</string>
-    <string name="install_error_no_storage">Nedostatok úložiska! Uvoľnite prosím miesto alebo zvoľte menšiu edíciu. (Vyžaduje sa bezpečnostná rezerva 5GB)</string>
+    <string name="install_error_no_storage">Nedostatok úložiska! Uvoľnite prosím miesto alebo zvoľte menšiu edíciu.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extrahuje sa systém…\n(Toto chvíľu trvá)</string>
     <string name="install_error_no_archive">Chyba: Stiahnutý archív sa nenašiel.</string>
@@ -1695,4 +1695,6 @@
     <string name="k2go_dl_held_offline">Čaká sa. Aplikácia je ponechaná offline, preto sa sťahovanie nepripojí, kým to nepovolíte.</string>
     <string name="k2go_mod_phase_downloading">Sťahuje sa…</string>
     <string name="watchdog_notif_text">Knowledge to Go je spustený. Vaša knižnica je dostupná v tomto telefóne.</string>
+    <string name="k2go_install_refused_title">Knižnica nebola nainštalovaná</string>
+    <string name="k2go_install_refused_kept">Nič nebolo odstránené. Vaša súčasná knižnica je stále nainštalovaná a funguje ako predtým.</string>
 </resources>

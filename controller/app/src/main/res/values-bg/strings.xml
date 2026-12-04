@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Експортирането завърши успешно!</string>
     <string name="install_msg_export_failed">Експортирането е неуспешно: %1$s</string>
     <string name="install_error_no_tier">Хей! Изберете издание за инсталиране (Basic, Standard или Full).</string>
-    <string name="install_error_no_storage">Няма достатъчно хранилище! Моля, освободете място или изберете по-малко издание. (Изисква се 5GB буфер за безопасност)</string>
+    <string name="install_error_no_storage">Няма достатъчно хранилище! Моля, освободете място или изберете по-малко издание.</string>
     <string name="install_status_os_download">ОС: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Извличане на системата…\n(Това отнема известно време)</string>
     <string name="install_error_no_archive">Грешка: Изтегленият архив не е намерен.</string>
@@ -1693,4 +1693,6 @@
     <string name="k2go_dl_held_offline">Изчакване. Приложението е оставено офлайн, затова изтеглянето не се свързва, докато не го разрешите.</string>
     <string name="k2go_mod_phase_downloading">Изтегляне…</string>
     <string name="watchdog_notif_text">Knowledge to Go работи. Вашата библиотека е достъпна на този телефон.</string>
+    <string name="k2go_install_refused_title">Библиотеката не беше инсталирана</string>
+    <string name="k2go_install_refused_kept">Нищо не е изтрито. Текущата ви библиотека все още е инсталирана и работи както преди.</string>
 </resources>

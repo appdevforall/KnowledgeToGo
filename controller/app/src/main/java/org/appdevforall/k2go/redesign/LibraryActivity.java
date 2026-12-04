@@ -391,6 +391,18 @@ public class LibraryActivity extends AppCompatActivity
                             GATE_SAFETY_MS);
                 } else {
                     onServerReady(); // FAILED: lift the gate; land on the library (offline)
+                    // The run stopped before it changed the library (e.g. the space check refused a
+                    // reinstall). Before this, the user only saw the library again, with no reason.
+                    // A failure after the wipe keeps the install marker and took the branch above;
+                    // a reset or a dashboard rebuild is not an install, and the recovery dialog
+                    // (gateHeldForRecovery) already speaks for a damaged system.
+                    if (st.phase == InstallState.Phase.FAILED && wasMonitoringInstall
+                            && st.op == InstallState.Op.INSTALL && !gateHeldForRecovery) {
+                        // Show it once: a dark/light toggle or a rotation recreates the activity
+                        // with this intent, and the retained FAILED state would show it again.
+                        getIntent().removeExtra(EXTRA_INSTALLING);
+                        showInstallRefusedDialog(st.message);
+                    }
                 }
             }
         });
@@ -1136,6 +1148,27 @@ public class LibraryActivity extends AppCompatActivity
                     .setDismissOnNeutral(false);
         }
         d.show();
+    }
+
+    /**
+     * An install that stopped before it changed anything: say why, and that the library is intact.
+     *
+     * <p>Today only a reinstall that failed before the wipe (for example the space check) reaches
+     * this dialog. The title says "not
+     * installed" on purpose (the user arrives here from the install wizard); it may become "not
+     * reinstalled". Do not reuse this title for other cases: each case (first install, reinstall
+     * before / after the wipe, content) gets its own title on this same base, with the reason below.
+     */
+    private void showInstallRefusedDialog(String reason) {
+        if (isFinishing()) return;
+        String kept = getString(R.string.k2go_install_refused_kept);
+        String body = (reason == null || reason.isEmpty()) ? kept : reason + "\n\n" + kept;
+        new org.appdevforall.k2go.ui.dialog.BrandDialog(this)
+                .setIcon(R.drawable.ic_error_outline_24, R.color.k2go_clay)
+                .setTitle(R.string.k2go_install_refused_title)
+                .setMessage(body)
+                .setPositive(android.R.string.ok, (org.appdevforall.k2go.ui.dialog.BrandDialog.OnClick) null)
+                .show();
     }
 
     /** The Clone tab for a phone with no usable system: setup mode skips the damaged dialog on arrival. */

@@ -221,7 +221,7 @@
     <string name="install_msg_backup_deleted">Respaldo eliminado con éxito.</string>
 
     <string name="install_error_no_tier">¡Oye! Selecciona una edición para instalar (Básica, Estándar o Completa).</string>
-    <string name="install_error_no_storage">¡No hay suficiente almacenamiento! Por favor, libere espacio o elija una edición más pequeña. (Se requiere un margen de seguridad de 5GB)</string>
+    <string name="install_error_no_storage">¡No hay suficiente almacenamiento! Por favor, libere espacio o elija una edición más pequeña.</string>
     <string name="install_status_os_download">SO: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Extrayendo sistema...\n(Esto tomará un tiempo)</string>
     <string name="install_error_no_archive">Error: Archivo descargado no encontrado.</string>
@@ -1763,4 +1763,6 @@
     <string name="k2go_dl_held_offline">En espera. La app se mantiene sin conexión, así que la descarga no se conecta hasta que lo permitas.</string>
     <string name="k2go_mod_phase_downloading">Descargando…</string>
     <string name="watchdog_notif_text">Knowledge to Go está en marcha. Tu biblioteca está disponible en este teléfono.</string>
+    <string name="k2go_install_refused_title">No se instaló la biblioteca</string>
+    <string name="k2go_install_refused_kept">No se borró nada. Tu biblioteca actual sigue instalada y funciona como antes.</string>
 </resources>

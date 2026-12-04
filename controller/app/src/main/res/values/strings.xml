@@ -1903,4 +1903,8 @@
     <string name="k2go_mod_phase_downloading">Downloading...</string>
     <!-- K2GO-590: body of the ongoing notification while K2Go runs (Watchdog). -->
     <string name="watchdog_notif_text">Knowledge to Go is running. Your library is available on this phone.</string>
+    <!-- K2GO-601: title of the dialog when an install stops before it changed the library. -->
+    <string name="k2go_install_refused_title">The library was not installed</string>
+    <!-- K2GO-601: second paragraph of that dialog, below the reason. -->
+    <string name="k2go_install_refused_kept">Nothing was deleted. Your current library is still installed and works as before.</string>
 </resources>

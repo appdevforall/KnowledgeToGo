@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">صدور با موفقیت کامل شد!</string>
     <string name="install_msg_export_failed">صدور ناموفق بود: %1$s</string>
     <string name="install_error_no_tier">هی! یک نسخه برای نصب انتخاب کنید (Basic، Standard یا Full).</string>
-    <string name="install_error_no_storage">حافظه کافی نیست! لطفاً فضا آزاد کنید یا نسخه کوچک‌تری انتخاب کنید. (۵ گیگابایت حافظه ایمنی لازم است)</string>
+    <string name="install_error_no_storage">حافظه کافی نیست! لطفاً فضا آزاد کنید یا نسخه کوچک‌تری انتخاب کنید.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">در حال استخراج سیستم…\n(این کار مدتی طول می‌کشد)</string>
     <string name="install_error_no_archive">خطا: بایگانی دانلودشده یافت نشد.</string>
@@ -1686,4 +1686,6 @@
     <string name="k2go_dl_held_offline">در انتظار. برنامه آفلاین نگه داشته شده است، بنابراین دانلود تا زمانی که اجازه ندهید وصل نمی‌شود.</string>
     <string name="k2go_mod_phase_downloading">در حال دانلود…</string>
     <string name="watchdog_notif_text">Knowledge to Go در حال اجراست. کتابخانه شما در این تلفن در دسترس است.</string>
+    <string name="k2go_install_refused_title">کتابخانه نصب نشد</string>
+    <string name="k2go_install_refused_kept">چیزی حذف نشد. کتابخانهٔ فعلی شما همچنان نصب است و مثل قبل کار می‌کند.</string>
 </resources>

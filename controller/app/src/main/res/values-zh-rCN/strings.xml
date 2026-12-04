@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">导出成功完成！</string>
     <string name="install_msg_export_failed">导出失败: %1$s</string>
     <string name="install_error_no_tier">嘿！请选择要安装的版本（Basic、Standard 或 Full）。</string>
-    <string name="install_error_no_storage">存储空间不足！请释放空间或选择更小的版本。（需要 5GB 安全缓冲）</string>
+    <string name="install_error_no_storage">存储空间不足！请释放空间或选择更小的版本。</string>
     <string name="install_status_os_download">操作系统: %1$d%% | %2$s</string>
     <string name="install_status_extracting">正在解压系统…\n(这需要一段时间)</string>
     <string name="install_error_no_archive">错误: 未找到下载的归档文件。</string>
@@ -1686,4 +1686,6 @@
     <string name="k2go_dl_held_offline">正在等待。应用保持离线，因此在您允许之前，下载不会联网。</string>
     <string name="k2go_mod_phase_downloading">正在下载…</string>
     <string name="watchdog_notif_text">Knowledge to Go 正在运行。您的图书馆可在此手机上使用。</string>
+    <string name="k2go_install_refused_title">图书馆未安装</string>
+    <string name="k2go_install_refused_kept">未删除任何内容。您当前的图书馆仍已安装，并照常运行。</string>
 </resources>

@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Esportazione completata correttamente!</string>
     <string name="install_msg_export_failed">Esportazione non riuscita: %1$s</string>
     <string name="install_error_no_tier">Ehi! Seleziona un\'edizione da installare (Basic, Standard o Full).</string>
-    <string name="install_error_no_storage">Spazio insufficiente! Libera spazio o scegli un\'edizione più piccola. (Richiesto un margine di sicurezza di 5 GB)</string>
+    <string name="install_error_no_storage">Spazio insufficiente! Libera spazio o scegli un\'edizione più piccola.</string>
     <string name="install_status_os_download">SO: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Estrazione del sistema…\n(Richiede un po\' di tempo)</string>
     <string name="install_error_no_archive">Errore: archivio scaricato non trovato.</string>
@@ -1687,4 +1687,6 @@
     <string name="k2go_dl_held_offline">In attesa. L\'app è mantenuta offline, quindi il download non si connette finché non lo consenti.</string>
     <string name="k2go_mod_phase_downloading">Download in corso…</string>
     <string name="watchdog_notif_text">Knowledge to Go è in esecuzione. La tua libreria è disponibile su questo telefono.</string>
+    <string name="k2go_install_refused_title">La libreria non è stata installata</string>
+    <string name="k2go_install_refused_kept">Non è stato eliminato nulla. La tua libreria attuale è ancora installata e funziona come prima.</string>
 </resources>

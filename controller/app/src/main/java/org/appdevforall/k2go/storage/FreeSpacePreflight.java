@@ -46,7 +46,24 @@ public final class FreeSpacePreflight {
 
     /** Check {@code neededBytes} against the free space on the app's files filesystem. */
     public static Result check(Context ctx, long neededBytes) {
-        Long free = StorageProbe.freeBytes(ctx);
+        return check(ctx, neededBytes, 0L);
+    }
+
+    /**
+     * As above, for a run that first deletes {@code reclaimableBytes} on the same filesystem (a
+     * reinstall deletes the current rootfs before the download): that space counts as free.
+     */
+    public static Result check(Context ctx, long neededBytes, long reclaimableBytes) {
+        return evaluate(StorageProbe.freeBytes(ctx), neededBytes, reclaimableBytes);
+    }
+
+    /** Pure core of {@link #check}. Unknown free space stays unknown (refuse). */
+    public static Result evaluate(Long freeBytes, long neededBytes, long reclaimableBytes) {
+        Long free = freeBytes;
+        if (free != null && free >= 0L && reclaimableBytes > 0L) {
+            long sum = free + reclaimableBytes;
+            free = sum < free ? Long.MAX_VALUE : sum;   // saturate on overflow
+        }
         boolean ok = StorageGuard.evaluate(free, neededBytes) == StorageGuard.Verdict.FITS;
         return new Result(ok, neededBytes, StorageGuard.shortfallBytes(free, neededBytes));
     }

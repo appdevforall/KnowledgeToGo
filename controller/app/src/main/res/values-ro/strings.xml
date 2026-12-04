@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">Export finalizat cu succes!</string>
     <string name="install_msg_export_failed">Exportul a eșuat: %1$s</string>
     <string name="install_error_no_tier">Hei! Selectează o ediție de instalat (Basic, Standard sau Full).</string>
-    <string name="install_error_no_storage">Spațiu de stocare insuficient! Te rugăm să eliberezi spațiu sau să alegi o ediție mai mică. (Este necesar un tampon de siguranță de 5GB)</string>
+    <string name="install_error_no_storage">Spațiu de stocare insuficient! Te rugăm să eliberezi spațiu sau să alegi o ediție mai mică.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">Se extrage sistemul…\n(Aceasta durează un timp)</string>
     <string name="install_error_no_archive">Eroare: Arhiva descărcată nu a fost găsită.</string>
@@ -1687,4 +1687,6 @@
     <string name="k2go_dl_held_offline">În așteptare. Aplicația este păstrată offline, așa că descărcarea nu se conectează până nu permiți.</string>
     <string name="k2go_mod_phase_downloading">Se descarcă…</string>
     <string name="watchdog_notif_text">Knowledge to Go rulează. Biblioteca ta este disponibilă pe acest telefon.</string>
+    <string name="k2go_install_refused_title">Biblioteca nu a fost instalată</string>
+    <string name="k2go_install_refused_kept">Nu s-a șters nimic. Biblioteca ta actuală este încă instalată și funcționează ca înainte.</string>
 </resources>

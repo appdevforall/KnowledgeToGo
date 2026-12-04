@@ -243,7 +243,7 @@
     <string name="install_msg_export_success">ஏற்றுமதி வெற்றிகரமாக முடிந்தது!</string>
     <string name="install_msg_export_failed">ஏற்றுமதி தோல்வியடைந்தது: %1$s</string>
     <string name="install_error_no_tier">ஹேய்! நிறுவ ஒரு பதிப்பைத் தேர்ந்தெடுக்கவும் (Basic, Standard அல்லது Full).</string>
-    <string name="install_error_no_storage">போதிய சேமிப்பகம் இல்லை! இடத்தை விடுவிக்கவும் அல்லது சிறிய பதிப்பைத் தேர்ந்தெடுக்கவும். (5GB பாதுகாப்பு இடையகம் தேவை)</string>
+    <string name="install_error_no_storage">போதிய சேமிப்பகம் இல்லை! இடத்தை விடுவிக்கவும் அல்லது சிறிய பதிப்பைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="install_status_os_download">OS: %1$d%% | %2$s</string>
     <string name="install_status_extracting">அமைப்பைப் பிரித்தெடுக்கிறது…\n(இது சிறிது நேரம் ஆகும்)</string>
     <string name="install_error_no_archive">பிழை: பதிவிறக்கப்பட்ட காப்பகம் கிடைக்கவில்லை.</string>
@@ -1706,4 +1706,6 @@
     <string name="k2go_dl_held_offline">காத்திருக்கிறது. பயன்பாடு ஆஃப்லைனில் வைக்கப்பட்டுள்ளது, எனவே நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் இணைக்காது.</string>
     <string name="k2go_mod_phase_downloading">பதிவிறக்கப்படுகிறது…</string>
     <string name="watchdog_notif_text">Knowledge to Go இயங்குகிறது. உங்கள் நூலகம் இந்த ஃபோனில் கிடைக்கிறது.</string>
+    <string name="k2go_install_refused_title">நூலகம் நிறுவப்படவில்லை</string>
+    <string name="k2go_install_refused_kept">எதுவும் நீக்கப்படவில்லை. உங்கள் தற்போதைய நூலகம் இன்னும் நிறுவப்பட்டுள்ளது, முன்பு போலவே செயல்படுகிறது.</string>
 </resources>
