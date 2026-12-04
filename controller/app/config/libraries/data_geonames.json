@@ -1,0 +1,10 @@
+{
+  "uniqueId": "data:geonames",
+  "name": "GeoNames",
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "description": "The map search database is based on data from GeoNames.",
+  "website": "https://www.geonames.org",
+  "tag": "data"
+}

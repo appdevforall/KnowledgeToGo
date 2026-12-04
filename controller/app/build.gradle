@@ -3,6 +3,9 @@ plugins {
     // ADFA-4466 Phase 1: Firebase Analytics. The google-services plugin fails the build when
     // google-services.json is absent, so it is applied CONDITIONALLY at the bottom of this file
     // (present -> Firebase on; absent -> AnalyticsClient compiles out and the build still works).
+    // K2GO-605: writes the dependency list of each variant to R.raw.aboutlibraries at build time.
+    // Build only: no library goes into the APK. 15.x needs AGP 8.13+.
+    id 'com.mikepenz.aboutlibraries.plugin.android' version '14.2.1'
 }
 
 // ADFA-4787: make every build traceable to its commit. Reads the short git SHA (plus a "-dirty"
@@ -906,4 +909,26 @@ if (hasGoogleServices) {
     }
 } else {
     logger.lifecycle("K2Go: google-services.json not found: building WITHOUT Firebase (analytics disabled).")
+}
+
+// K2GO-605: the open-source licenses screen. The plugin lists the Gradle dependencies of each
+// variant; config/ adds what Gradle does not know (native programs, library components, fonts,
+// icons) and holds every license text. Offline: the build never fetches a license text.
+aboutLibraries {
+    offlineMode = true
+    android.registerAndroidTasks = true
+    // Groovy has its own collect(Closure), so set the properties without the block form.
+    collect.configPath = file("config")
+    collect.fetchRemoteLicense = false
+    collect.fetchRemoteFunding = false
+    library.requireLicense = true
+    // Version lists (BOMs) and an empty placeholder artifact: no code in the APK.
+    library.exclusionPatterns = [~/.*-bom/, ~/com\.google\.guava:listenablefuture/]
+}
+// AGP 8.9 does not merge the res folder that the plugin adds with the new variant API, so
+// R.raw.aboutlibraries is missing. Register the same folder with the old API.
+android.applicationVariants.configureEach { variant ->
+    def prepare = tasks.named("prepareLibraryDefinitions${variant.name.capitalize()}")
+    variant.registerGeneratedResFolders(
+            files(layout.buildDirectory.dir("generated/aboutLibraries/${variant.name}/res")).builtBy(prepare))
 }

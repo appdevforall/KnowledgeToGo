@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:libproot.so",
+  "name": "PRoot",
+  "licenses": [
+    "GPL-2.0-or-later"
+  ],
+  "description": "Copyright (C) 2015 STMicroelectronics. Includes libtalloc (LGPL-3.0-or-later) and libandroid-shmem (BSD-3-Clause). Built from termux-packages by tools/proot-builder.",
+  "website": "https://proot-me.github.io",
+  "scm": {
+    "url": "https://github.com/termux/proot"
+  },
+  "tag": "native"
+}

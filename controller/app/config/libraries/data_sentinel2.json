@@ -1,0 +1,10 @@
+{
+  "uniqueId": "data:sentinel2",
+  "name": "Sentinel-2 cloudless 2023",
+  "licenses": [
+    "CC-BY-NC-SA-4.0"
+  ],
+  "description": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023). For non-commercial use.",
+  "website": "https://s2maps.eu",
+  "tag": "data"
+}

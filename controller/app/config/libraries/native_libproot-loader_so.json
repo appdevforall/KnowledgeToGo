@@ -1,0 +1,12 @@
+{
+  "uniqueId": "native:libproot-loader.so",
+  "name": "PRoot loader",
+  "licenses": [
+    "GPL-2.0-or-later"
+  ],
+  "description": "Copyright (C) 2015 STMicroelectronics. Built from termux-packages by tools/proot-builder.",
+  "scm": {
+    "url": "https://github.com/termux/proot"
+  },
+  "tag": "native"
+}

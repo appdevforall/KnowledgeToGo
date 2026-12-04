@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "Sisteminė",
     "theme_light": "Šviesi",
     "theme_dark": "Tamsi",
-    "backend_error": "K2Go serveris neatsako. Įsitikinkite, kad K2Go veikia pagrindiniame įrenginyje ir kad jūsų įrenginys yra tame pačiame Wi-Fi arba prisijungęs prie jo viešosios interneto prieigos taško."
+    "backend_error": "Knowledge to Go serveris neatsako. Įsitikinkite, kad Knowledge to Go veikia pagrindiniame įrenginyje ir kad jūsų įrenginys yra tame pačiame Wi-Fi arba prisijungęs prie jo viešosios interneto prieigos taško."
 };

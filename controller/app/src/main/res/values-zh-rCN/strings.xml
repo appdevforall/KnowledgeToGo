@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS 正常 — 已保存</string>
     <string name="user_initiated_conn">用户发起的连接</string>
     <string name="watchdog_channel_desc">确保屏幕关闭时服务保持活动。</string>
-    <string name="watchdog_channel_name">K2Go 看门狗服务</string>
-    <string name="install_channel_name">K2Go 安装程序</string>
+    <string name="watchdog_channel_name">看门狗服务</string>
+    <string name="install_channel_name">安装程序</string>
     <string name="install_channel_desc">在安装 Knowledge to Go 时显示进度。</string>
     <string name="install_notif_title">正在安装 Knowledge to Go</string>
     <string name="install_notif_cancel">取消</string>
@@ -346,10 +346,10 @@
     <string name="sync_app_status_hotspot">1. 请另一台设备连接到你的热点。\n2. 用任意普通相机扫描此二维码。</string>
     <string name="terminal_locked">终端已锁定（滚动已启用）</string>
     <string name="terminal_unlocked">终端已解锁（向下滑动隐藏）</string>
-    <string name="terminal_channel_name">K2Go 终端</string>
+    <string name="terminal_channel_name">终端</string>
     <string name="terminal_channel_desc">在后台保持终端会话运行。</string>
-    <string name="terminal_notif_title">K2Go 终端已激活</string>
-    <string name="terminal_notif_text">一个终端会话正在后台运行。</string>
+    <string name="terminal_notif_title">终端已激活</string>
+    <string name="terminal_notif_text">一个 Knowledge to Go 终端会话正在后台运行。</string>
     <string name="terminal_crash_title">终端启动崩溃</string>
     <string name="terminal_copied_toast">已复制文本</string>
     <string name="sessions_title">会话</string>
@@ -421,7 +421,7 @@
     <string name="feedback_send">发送</string>
     <string name="feedback_empty_message">请先写下你的反馈。</string>
     <string name="feedback_no_email_app">未找到邮件应用。</string>
-    <string name="crash_report_title">K2Go 意外关闭</string>
+    <string name="crash_report_title">Knowledge to Go 意外关闭</string>
     <string name="crash_report_subtitle">发送此报告以帮助我们修复？你可以在下方查看包含的内容。</string>
     <string name="crash_report_send">发送报告</string>
     <string name="crash_report_dismiss">忽略</string>
@@ -487,7 +487,7 @@
     <string name="k2go_back">返回</string>
     <string name="k2go_choose_edition">选择版本</string>
     <string name="k2go_copy_from_phone">从手机复制</string>
-    <string name="k2go_clone_subtitle">将 K2Go 应用及其图书馆复制到另一部手机</string>
+    <string name="k2go_clone_subtitle">将 Knowledge to Go 应用及其图书馆复制到另一部手机</string>
     <string name="k2go_get_started">开始</string>
     <string name="k2go_hotspot">热点</string>
     <string name="k2go_internet_download">互联网下载</string>
@@ -516,8 +516,8 @@
     <string name="k2go_storage">存储</string>
     <string name="k2go_step1_note">应用是打开内容的程序。选择您想要的应用。您可以在第 2 步中为应用添加内容。</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">允许 K2Go 发送有关下载进度的通知</string>
-    <string name="k2go_perm_keep_running_sub">允许 K2Go 继续在后台运行</string>
+    <string name="k2go_perm_notifications_sub">允许 Knowledge to Go 发送有关下载进度的通知</string>
+    <string name="k2go_perm_keep_running_sub">允许 Knowledge to Go 继续在后台运行</string>
     <string name="k2go_perm_storage_sub">在此设备上存储和共享内容</string>
     <string name="k2go_internet_download_sub">系统 + 内容 · 3 GB+</string>
     <string name="k2go_receive">接收</string>
@@ -525,15 +525,15 @@
     <string name="k2go_back_link">‹ 返回</string>
     <string name="k2go_wiz_choose_language">选择语言</string>
     <string name="k2go_wiz_language_sub">设置应用和内容的语言。</string>
-    <string name="k2go_wiz_permissions_title">授予 K2Go 权限</string>
+    <string name="k2go_wiz_permissions_title">授予 Knowledge to Go 权限</string>
     <string name="k2go_wiz_permissions_sub">需要以下权限。共享您的图书馆时，应用可能会请求额外权限。</string>
     <string name="k2go_continue">继续</string>
     <string name="k2go_wiz_setup_sub">选择如何获取你的图书馆</string>
     <string name="k2go_settings_language">语言</string>
     <string name="k2go_settings_about">关于</string>
     <string name="k2go_settings_advanced">高级</string>
-    <string name="k2go_settings_turn_off">关闭 K2Go</string>
-    <string name="k2go_settings_running_note">在您关闭之前，K2Go 会在后台持续运行。</string>
+    <string name="k2go_settings_turn_off">关闭 Knowledge to Go</string>
+    <string name="k2go_settings_running_note">在您关闭之前，Knowledge to Go 会在后台持续运行。</string>
     <string name="k2go_settings_theme">主题</string>
     <string name="k2go_settings_help">帮助</string>
     <string name="k2go_settings_send_feedback">发送反馈</string>
@@ -541,7 +541,7 @@
     <string name="k2go_theme_light">浅色</string>
     <string name="k2go_theme_system">跟随系统</string>
     <string name="k2go_theme_dark">深色</string>
-    <string name="k2go_settings_turnoff_title">关闭 K2Go？</string>
+    <string name="k2go_settings_turnoff_title">关闭 Knowledge to Go？</string>
     <string name="k2go_settings_turnoff_msg">这会停止图书馆并关闭应用。若要退出但让应用在后台继续运行，请按主屏幕或返回按钮。</string>
     <string name="k2go_settings_turnoff_confirm">关闭</string>
     <string name="k2go_settings_app_version">应用版本</string>
@@ -622,7 +622,7 @@
     <string name="deepop_notif_cancel">取消</string>
     <string name="k2go_clone_channel_name">克隆</string>
     <string name="k2go_clone_channel_desc">保持设备间传输运行</string>
-    <string name="k2go_clone_notif_text">正在将 K2Go 传输到另一部设备。</string>
+    <string name="k2go_clone_notif_text">正在将 Knowledge to Go 传输到另一部设备。</string>
     <string name="k2go_bj_finish">完成</string>
     <string name="k2go_bj_wait_title">这可能需要一些时间</string>
     <string name="k2go_bj_wait_body">请保持 K2Go 打开。点按返回或主屏幕按钮，让它在后台继续运行。传输完成后，你可以点按通知返回 K2Go。</string>
@@ -673,7 +673,7 @@
     <string name="k2go_clone_everything_note">将所有内容复制到新设备，包括所有应用和内容。</string>
     <string name="k2go_clone_exact_size">复制的确切大小将在连接后显示。</string>
     <string name="k2go_clone_from_other_hdr">来自对方手机</string>
-    <string name="k2go_clone_get_version_note">此版本的 K2Go 无法安装在这部手机上。请从硬件相似的手机安装 K2Go，或从其他来源下载 K2Go 应用。</string>
+    <string name="k2go_clone_get_version_note">此版本的 Knowledge to Go 无法安装在这部手机上。请从硬件相似的手机安装此应用，或从其他来源下载。</string>
     <string name="k2go_clone_installed_copy">已安装？现在复制图书馆。</string>
     <string name="k2go_clone_incompat_why_long">K2Go 应用包含为手机硬件构建的程序。如果两部手机硬件不相似，你就无法把 K2Go 添加到另一部设备。</string>
     <string name="k2go_clone_nothing_to_replace">没有可替换的内容</string>
@@ -773,7 +773,7 @@
     <string name="k2go_reading">正在读取</string>
     <string name="k2go_clone_chooser_send_code">发送传输代码</string>
     <string name="k2go_clone_scan_prompt_receive">扫描对方手机的传输代码</string>
-    <string name="k2go_clone_chooser_share_app">共享 K2Go 应用</string>
+    <string name="k2go_clone_chooser_share_app">共享 Knowledge to Go 应用</string>
     <string name="k2go_clone_calculating">正在计算要复制的内容…</string>
     <string name="k2go_clone_rcv_join_caption">在您手机的设置中，连接到对方手机的 Wi-Fi（或其热点）。</string>
     <string name="k2go_clone_rcv_scan_caption">现在扫描对方手机的传输代码。</string>
@@ -805,7 +805,7 @@
     <string name="k2go_lang_search_hint">搜索语言</string>
     <string name="k2go_lang_all">所有语言</string>
     <string name="k2go_lang_helper_system">你的手机已设置为 %1$s。如果想使用其他语言，请点按菜单并选择一种语言。</string>
-    <string name="k2go_lang_helper_specific">K2Go 应用和内容将使用 %1$s。</string>
+    <string name="k2go_lang_helper_specific">Knowledge to Go 应用和内容将使用 %1$s。</string>
     <string name="k2go_lang_settings_sub">分别设置应用和内容语言。</string>
     <string name="k2go_lang_app_label">应用语言</string>
     <string name="k2go_lang_content_label">内容语言</string>
@@ -1117,18 +1117,17 @@
     <string name="k2go_dash_chip_uptodate">已是最新</string>
     <string name="k2go_dash_chip_update">有可用更新</string>
     <string name="k2go_dash_uptodate_hint">您已是最新版本 — 无需重新构建。</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">重建完成 — 正在带你前往你的库…</string>
     <string name="k2go_dash_rebuild_building">正在就地构建、测试并替换…</string>
     <string name="k2go_dash_rebuild_failed">重建失败</string>
     <string name="k2go_dash_services_failed">已重建，但服务未能及时启动</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">你可以将系统保存到文件、从备份文件恢复，或从头重新安装 K2Go</string>
-    <string name="k2go_br_desc">你可以将系统保存到文件、从备份文件恢复，或从头重新安装 K2Go。在执行这些任务时，K2Go 会停止与他人共享内容。</string>
+    <string name="k2go_br_desc">你可以将系统保存到文件、从备份文件恢复，或从头重新安装 Knowledge to Go。在执行这些任务时，应用会停止与他人共享内容。</string>
     <string name="k2go_damaged_body">安装在完成前被停止，系统无法启动。若要恢复，你可以还原备份或从头重新安装系统。</string>
     <string name="k2go_damaged_recover">恢复…</string>
     <string name="k2go_reinstall_title">重新安装系统</string>
-    <string name="k2go_reinstall_sub">抹除此设备上的 K2Go 和内容，并从头安装一个全新系统</string>
+    <string name="k2go_reinstall_sub">抹除此设备上的 Knowledge to Go 和内容，并从头安装一个全新系统</string>
     <string name="k2go_reinstall_confirm_title">从头重新安装？</string>
     <string name="k2go_reinstall_confirm_msg">这会抹除当前系统，包括所有应用、内容和设置，然后安装一份干净的副本。此操作无法撤销。如果你想保留任何内容，请先备份。然后选择方式：下载它，或从另一部手机复制。</string>
     <string name="k2go_reinstall_confirm_yes">清除并重新安装</string>
@@ -1197,7 +1196,7 @@
     <string name="k2go_connect_step_open">打开</string>
     <string name="k2go_clone_join_hotspot_title">加入我的热点</string>
     <string name="k2go_clone_join_wifi_title">连接同一个 Wi-Fi</string>
-    <string name="k2go_clone_getapp_caption">将摄像头对准这里下载 K2Go。</string>
+    <string name="k2go_clone_getapp_caption">将摄像头对准这里下载 Knowledge to Go。</string>
     <string name="k2go_clone_exit_slow">服务启动时间比平时长</string>
     <string name="k2go_clone_exit_rescan">从另一部手机重新扫描以核对</string>
     <string name="k2go_clone_exit_keep_waiting">继续等待</string>
@@ -1277,8 +1276,8 @@
 
     <string name="disk_guard_notif_title">存储空间严重不足</string>
     <string name="disk_guard_notif_body">已停止服务器，以防设备空间耗尽。点按以发送报告。</string>
-    <string name="disk_guard_firehose_title">K2Go 已控制异常活动</string>
-    <string name="disk_guard_firehose_body">K2Go 处理了一个占用过多存储的进程，并保持系统运行。点按以发送报告。</string>
+    <string name="disk_guard_firehose_title">已控制异常活动</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go 处理了一个占用过多存储的进程，并保持系统运行。点按以发送报告。</string>
     <string name="k2go_maps_dl_title">正在下载地图数据</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">您似乎正在使用移动数据</string>
@@ -1535,7 +1534,7 @@
     <string name="k2go_privacy_restarting">正在重新启动 %1$s。约 30 秒后恢复。</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">此手机</string>
-    <string name="k2go_about_sec_app">K2Go 应用</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">资料库</string>
     <string name="k2go_about_processor">处理器</string>
     <string name="k2go_about_runs_32">可运行 32 位应用</string>
@@ -1684,6 +1683,18 @@
     <string name="watchdog_notif_text">Knowledge to Go 正在运行。您的图书馆可在此手机上使用。</string>
     <string name="k2go_install_refused_title">图书馆未安装</string>
     <string name="k2go_install_refused_kept">未删除任何内容。您当前的图书馆仍已安装，并照常运行。</string>
+    <string name="k2go_licenses_intro">此应用是开源软件。它使用了许多其他开源项目的成果。点按某一项可查看其许可证。</string>
+    <string name="k2go_licenses_failed">无法读取许可证列表。</string>
+    <string name="k2go_licenses_sec_self">此应用</string>
+    <string name="k2go_licenses_sec_app">应用中的代码库</string>
+    <string name="k2go_licenses_sec_native">应用运行的程序</string>
+    <string name="k2go_licenses_sec_library">您图书馆中的软件</string>
+    <string name="k2go_licenses_sec_data">内容和地图数据</string>
+    <string name="k2go_licenses_sec_assets">字体、图标和证书</string>
+    <string name="k2go_licenses_version">版本 %1$s</string>
+    <string name="k2go_licenses_source">源代码</string>
+    <string name="k2go_licenses_website">网站</string>
+    <string name="k2go_licenses_text_online">在线阅读许可证全文</string>
     <string name="k2go_clone_fail_refused">发送手机没有接受此代码。该代码可能来自之前的共享。请点按重试，并扫描发送手机现在显示的代码。</string>
     <string name="k2go_clone_fail_storage">这部手机无法保存文件。存储空间可能已满。请在这部手机上释放一些空间，然后点按重试。</string>
     <string name="k2go_clone_fail_timeout">发送手机已停止响应。请把两部手机放近并保持屏幕亮着，并确认发送手机仍在共享。然后点按重试。</string>

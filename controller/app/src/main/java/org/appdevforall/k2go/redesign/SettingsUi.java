@@ -13,21 +13,21 @@ import org.appdevforall.k2go.ui.K2GoText;
 /** Programmatic row builders shared by the Settings top level and its sub-screens.
  *  Type comes from the one {@link K2GoText} scale (row title = Body, supporting text = Label,
  *  section label = sectionLabel, value emphasis = Title). Spacing stays on the 4dp grid. */
-final class SettingsUi {
+public final class SettingsUi {
     private SettingsUi() {}
 
     interface OnToggle { void changed(boolean checked); }
 
     static int dp(Context c, int v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
 
-    static void sectionHeader(Context c, LinearLayout list, String text) {
+    public static void sectionHeader(Context c, LinearLayout list, String text) {
         TextView t = K2GoText.sectionLabel(c, text);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.topMargin = dp(c, 20); lp.bottomMargin = dp(c, 4);
         list.addView(t, lp);
     }
 
-    static void caption(Context c, LinearLayout list, String text) {
+    public static void caption(Context c, LinearLayout list, String text) {
         // Screen / section intro prose: Body scale, muted. The reserved tiny Caption scale is only
         // for a terse helper attached to one control, never for the line that introduces a screen.
         TextView t = K2GoText.body(c, text, R.color.k2go_muted);
@@ -36,7 +36,7 @@ final class SettingsUi {
         list.addView(t, lp);
     }
 
-    static View row(Context c, LinearLayout list, String title, String subtitle, String value, View.OnClickListener onClick) {
+    public static View row(Context c, LinearLayout list, String title, String subtitle, String value, View.OnClickListener onClick) {
         LinearLayout row = baseRow(c, list);
         if (onClick != null) { row.setClickable(true); row.setOnClickListener(onClick); }
         LinearLayout col = new LinearLayout(c);

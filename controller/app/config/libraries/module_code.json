@@ -1,0 +1,10 @@
+{
+  "uniqueId": "module:code",
+  "name": "Code on the Go",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright (C) AppDevForAll. The landing page of the Code on the Go module.",
+  "website": "https://www.appdevforall.org",
+  "tag": "library"
+}

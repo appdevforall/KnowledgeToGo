@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "Sistem",
     "theme_light": "Luminos",
     "theme_dark": "Întunecat",
-    "backend_error": "Serverul K2Go nu răspunde. Asigură-te că K2Go rulează pe dispozitivul gazdă și că dispozitivul tău este pe aceeași rețea Wi-Fi sau conectat la hotspotul său."
+    "backend_error": "Serverul Knowledge to Go nu răspunde. Asigură-te că Knowledge to Go rulează pe dispozitivul gazdă și că dispozitivul tău este pe aceeași rețea Wi-Fi sau conectat la hotspotul său."
 };

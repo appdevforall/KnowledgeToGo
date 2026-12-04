@@ -1,0 +1,13 @@
+{
+  "uniqueId": "assets:material-symbols",
+  "name": "Material Symbols and Material Icons",
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "description": "Copyright Google LLC.",
+  "website": "https://fonts.google.com/icons",
+  "scm": {
+    "url": "https://github.com/google/material-design-icons"
+  },
+  "tag": "assets"
+}

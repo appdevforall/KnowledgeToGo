@@ -1,0 +1,8 @@
+{
+  "uniqueId": "data:kolibri-channels",
+  "name": "Kolibri channels",
+  "licenses": [],
+  "description": "Each channel and resource has its own license. Kolibri shows it for each resource.",
+  "website": "https://studio.learningequality.org",
+  "tag": "data"
+}

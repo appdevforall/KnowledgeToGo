@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:mariadb",
+  "name": "MariaDB (with Matomo)",
+  "licenses": [
+    "GPL-2.0-only"
+  ],
+  "description": "Copyright (c) MariaDB Foundation and others.",
+  "website": "https://mariadb.org",
+  "scm": {
+    "url": "https://github.com/MariaDB/server"
+  },
+  "tag": "library"
+}

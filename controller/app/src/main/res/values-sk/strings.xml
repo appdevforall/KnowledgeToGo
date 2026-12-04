@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS funguje — uložené</string>
     <string name="user_initiated_conn">Pripojenie iniciované používateľom</string>
     <string name="watchdog_channel_desc">Zabezpečuje, že služby zostanú aktívne pri vypnutej obrazovke.</string>
-    <string name="watchdog_channel_name">Služba Watchdog K2Go</string>
-    <string name="install_channel_name">Inštalátor K2Go</string>
+    <string name="watchdog_channel_name">Služba Watchdog</string>
+    <string name="install_channel_name">Inštalátor</string>
     <string name="install_channel_desc">Zobrazuje priebeh počas inštalácie Knowledge to Go.</string>
     <string name="install_notif_title">Inštaluje sa Knowledge to Go</string>
     <string name="install_notif_cancel">Zrušiť</string>
@@ -346,10 +346,10 @@
     <string name="sync_app_status_hotspot">"1. Požiadajte druhé zariadenie, aby sa pripojilo k vášmu Hotspotu.\n2. Naskenujte tento QR ľubovoľnou bežnou kamerou."</string>
     <string name="terminal_locked">Terminál uzamknutý (rolovanie zapnuté)</string>
     <string name="terminal_unlocked">Terminál odomknutý (potiahnutím nadol skryjete)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Udržiava terminálové relácie spustené na pozadí.</string>
-    <string name="terminal_notif_title">Terminál K2Go je aktívny</string>
-    <string name="terminal_notif_text">Na pozadí beží terminálová relácia.</string>
+    <string name="terminal_notif_title">Terminál je aktívny</string>
+    <string name="terminal_notif_text">Na pozadí beží terminálová relácia Knowledge to Go.</string>
     <string name="terminal_crash_title">Zlyhanie spustenia terminálu</string>
     <string name="terminal_copied_toast">Text skopírovaný</string>
     <string name="sessions_title">RELÁCIE</string>
@@ -422,7 +422,7 @@
     <string name="feedback_send">Odoslať</string>
     <string name="feedback_empty_message">Najprv prosím napíšte svoju spätnú väzbu.</string>
     <string name="feedback_no_email_app">Nenašla sa žiadna emailová aplikácia.</string>
-    <string name="crash_report_title">K2Go sa neočakávane zatvoril</string>
+    <string name="crash_report_title">Knowledge to Go sa neočakávane zatvoril</string>
     <string name="crash_report_subtitle">Odoslať túto správu, aby ste nám pomohli opraviť to? Nižšie si môžete pozrieť, čo je zahrnuté.</string>
     <string name="crash_report_send">Odoslať správu</string>
     <string name="crash_report_dismiss">Zamietnuť</string>
@@ -493,7 +493,7 @@
     <string name="k2go_back">Späť</string>
     <string name="k2go_choose_edition">VYBERTE EDÍCIU</string>
     <string name="k2go_copy_from_phone">Kopírovať z telefónu</string>
-    <string name="k2go_clone_subtitle">Skopírujte aplikáciu K2Go a jej knižnicu do iného telefónu</string>
+    <string name="k2go_clone_subtitle">Skopírujte aplikáciu Knowledge to Go a jej knižnicu do iného telefónu</string>
     <string name="k2go_get_started">Začať</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Sťahovanie z internetu</string>
@@ -522,8 +522,8 @@
     <string name="k2go_storage">Úložisko</string>
     <string name="k2go_step1_note">Aplikácie sú programy, ktoré otvárajú obsah. Vyberte tie, ktoré chcete. Obsah pre aplikácie môžete pridať v kroku 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Umožňuje K2Go posielať upozornenia o priebehu sťahovania</string>
-    <string name="k2go_perm_keep_running_sub">Umožňuje K2Go ďalej bežať na pozadí</string>
+    <string name="k2go_perm_notifications_sub">Umožňuje Knowledge to Go posielať upozornenia o priebehu sťahovania</string>
+    <string name="k2go_perm_keep_running_sub">Umožňuje Knowledge to Go ďalej bežať na pozadí</string>
     <string name="k2go_perm_storage_sub">Ukladať a zdieľať obsah v tomto zariadení</string>
     <string name="k2go_internet_download_sub">systém + obsah · 3 GB+</string>
     <string name="k2go_receive">Prijať</string>
@@ -531,15 +531,15 @@
     <string name="k2go_back_link">‹ Späť</string>
     <string name="k2go_wiz_choose_language">Vyberte jazyk</string>
     <string name="k2go_wiz_language_sub">Nastaví jazyk aplikácie a obsahu.</string>
-    <string name="k2go_wiz_permissions_title">Udeliť oprávnenia K2Go</string>
+    <string name="k2go_wiz_permissions_title">Udeliť oprávnenia Knowledge to Go</string>
     <string name="k2go_wiz_permissions_sub">Nasledujúce povolenia sú potrebné. Aplikácia môže požiadať o ďalšie povolenia pri zdieľaní knižnice.</string>
     <string name="k2go_continue">Pokračovať</string>
     <string name="k2go_wiz_setup_sub">Vyber, ako získať knižnicu</string>
     <string name="k2go_settings_language">Jazyk</string>
     <string name="k2go_settings_about">O aplikácii</string>
     <string name="k2go_settings_advanced">Pokročilé</string>
-    <string name="k2go_settings_turn_off">Vypnúť K2Go</string>
-    <string name="k2go_settings_running_note">K2Go beží na pozadí, kým ho nevypnete.</string>
+    <string name="k2go_settings_turn_off">Vypnúť Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go beží na pozadí, kým ho nevypnete.</string>
     <string name="k2go_settings_theme">Motív</string>
     <string name="k2go_settings_help">Pomoc</string>
     <string name="k2go_settings_send_feedback">Odoslať spätnú väzbu</string>
@@ -547,7 +547,7 @@
     <string name="k2go_theme_light">Svetlý</string>
     <string name="k2go_theme_system">Podľa systému</string>
     <string name="k2go_theme_dark">Tmavý</string>
-    <string name="k2go_settings_turnoff_title">Vypnúť K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Vypnúť Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Toto zastaví knižnicu a zavrie aplikáciu. Ak ju chceš opustiť, ale nechať bežať na pozadí, stlač tlačidlo domov alebo späť.</string>
     <string name="k2go_settings_turnoff_confirm">Vypnúť</string>
     <string name="k2go_settings_app_version">Verzia aplikácie</string>
@@ -628,7 +628,7 @@
     <string name="deepop_notif_cancel">Zrušiť</string>
     <string name="k2go_clone_channel_name">Klonovanie</string>
     <string name="k2go_clone_channel_desc">Udržiava prenos medzi zariadeniami bežiaci</string>
-    <string name="k2go_clone_notif_text">Prenášanie K2Go do druhého zariadenia.</string>
+    <string name="k2go_clone_notif_text">Prenášanie Knowledge to Go do druhého zariadenia.</string>
     <string name="k2go_bj_finish">Dokončiť</string>
     <string name="k2go_bj_wait_title">Môže to chvíľu trvať</string>
     <string name="k2go_bj_wait_body">Nechaj K2Go otvorené. Ťukni na tlačidlo späť alebo domov, aby bežalo na pozadí. Po dokončení prenosu môžeš ťuknutím na oznámenie prejsť späť do K2Go.</string>
@@ -679,7 +679,7 @@
     <string name="k2go_clone_everything_note">Skopíruje všetko do nového zariadenia vrátane všetkých aplikácií a obsahu.</string>
     <string name="k2go_clone_exact_size">Presná veľkosť kópie sa zobrazí po pripojení.</string>
     <string name="k2go_clone_from_other_hdr">Z DRUHÉHO TELEFÓNU</string>
-    <string name="k2go_clone_get_version_note">Túto verziu K2Go nie je možné na tomto telefóne nainštalovať. Nainštaluj K2Go z telefónu s podobným hardvérom alebo si stiahni aplikáciu K2Go z iného zdroja.</string>
+    <string name="k2go_clone_get_version_note">Túto verziu Knowledge to Go nie je možné na tomto telefóne nainštalovať. Nainštaluj aplikáciu z telefónu s podobným hardvérom alebo si ju stiahni z iného zdroja.</string>
     <string name="k2go_clone_installed_copy">Nainštalované? Teraz skopíruj knižnicu.</string>
     <string name="k2go_clone_incompat_why_long">Aplikácia K2Go obsahuje programy vytvorené pre hardvér telefónu. Ak dva telefóny nemajú podobný hardvér, nemôžeš K2Go pridať do druhého zariadenia.</string>
     <string name="k2go_clone_nothing_to_replace">Nie je čo nahradiť</string>
@@ -779,7 +779,7 @@
     <string name="k2go_reading">načítava</string>
     <string name="k2go_clone_chooser_send_code">Odoslať kód prenosu</string>
     <string name="k2go_clone_scan_prompt_receive">Naskenujte kód prenosu druhého telefónu</string>
-    <string name="k2go_clone_chooser_share_app">Zdieľať aplikáciu K2Go</string>
+    <string name="k2go_clone_chooser_share_app">Zdieľať aplikáciu Knowledge to Go</string>
     <string name="k2go_clone_calculating">Vypočítava sa, čo kopírovať…</string>
     <string name="k2go_clone_rcv_join_caption">Pripojte sa k Wi-Fi druhého telefónu (alebo jeho hotspotu) v nastaveniach svojho telefónu.</string>
     <string name="k2go_clone_rcv_scan_caption">Teraz naskenujte kód prenosu druhého telefónu.</string>
@@ -811,7 +811,7 @@
     <string name="k2go_lang_search_hint">Hľadať jazyky</string>
     <string name="k2go_lang_all">VŠETKY JAZYKY</string>
     <string name="k2go_lang_helper_system">Tvoj telefón je nastavený na %1$s. Ak chceš použiť iný jazyk, ťukni na ponuku a vyber jazyk.</string>
-    <string name="k2go_lang_helper_specific">Aplikácia K2Go a obsah budú v jazyku %1$s.</string>
+    <string name="k2go_lang_helper_specific">Aplikácia Knowledge to Go a obsah budú v jazyku %1$s.</string>
     <string name="k2go_lang_settings_sub">Nastavte jazyk aplikácie a obsahu samostatne.</string>
     <string name="k2go_lang_app_label">JAZYK APLIKÁCIE</string>
     <string name="k2go_lang_content_label">JAZYK OBSAHU</string>
@@ -1123,18 +1123,17 @@
     <string name="k2go_dash_chip_uptodate">Aktuálne</string>
     <string name="k2go_dash_chip_update">Dostupná aktualizácia</string>
     <string name="k2go_dash_uptodate_hint">Máte najnovšiu verziu — opätovné zostavenie nie je potrebné.</string>
-    <string name="k2go_dash_license">GPL-3.0-or-later</string>
     <string name="k2go_dash_redirect">Prestavba dokončená — presmerúvame vás do knižnice…</string>
     <string name="k2go_dash_rebuild_building">Zostavovanie, testovanie a výmena na mieste…</string>
     <string name="k2go_dash_rebuild_failed">Prestavba zlyhala</string>
     <string name="k2go_dash_services_failed">Prestavané, ale služby sa nespustili včas</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Systém môžeš uložiť do súboru, obnoviť ho zo zálohy alebo K2Go preinštalovať od začiatku</string>
-    <string name="k2go_br_desc">Systém môžeš uložiť do súboru, obnoviť ho zo zálohy alebo K2Go preinštalovať od začiatku. K2Go počas týchto úloh prestane zdieľať obsah s ostatnými.</string>
+    <string name="k2go_br_desc">Systém môžeš uložiť do súboru, obnoviť ho zo zálohy alebo Knowledge to Go preinštalovať od začiatku. Aplikácia počas týchto úloh prestane zdieľať obsah s ostatnými.</string>
     <string name="k2go_damaged_body">Inštalácia bola prerušená pred dokončením a systém sa nedá spustiť. Na obnovu môžete obnoviť zálohu alebo preinštalovať systém od začiatku.</string>
     <string name="k2go_damaged_recover">Obnoviť…</string>
     <string name="k2go_reinstall_title">Preinštalovať systém</string>
-    <string name="k2go_reinstall_sub">Vymazať K2Go a obsah v tomto zariadení a nainštalovať čistý systém od začiatku</string>
+    <string name="k2go_reinstall_sub">Vymazať Knowledge to Go a obsah v tomto zariadení a nainštalovať čistý systém od začiatku</string>
     <string name="k2go_reinstall_confirm_title">Preinštalovať od začiatku?</string>
     <string name="k2go_reinstall_confirm_msg">Toto vymaže súčasný systém, vrátane všetkých aplikácií, obsahu a nastavení, a potom nainštaluje čistú kópiu. Túto akciu nemožno vrátiť späť. Ak si chceš niečo ponechať, najprv si urob zálohu. Potom zvoľ ako: stiahnuť ho alebo skopírovať z iného telefónu.</string>
     <string name="k2go_reinstall_confirm_yes">Vymazať a preinštalovať</string>
@@ -1203,7 +1202,7 @@
     <string name="k2go_connect_step_open">Otvoriť</string>
     <string name="k2go_clone_join_hotspot_title">Pripojte sa k môjmu hotspotu</string>
     <string name="k2go_clone_join_wifi_title">Pripojte sa k rovnakej Wi-Fi</string>
-    <string name="k2go_clone_getapp_caption">Namierte sem fotoaparát a stiahnite si K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Namierte sem fotoaparát a stiahnite si Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Služby trvajú dlhšie ako zvyčajne</string>
     <string name="k2go_clone_exit_rescan">Naskenujte znova z druhého telefónu na overenie</string>
     <string name="k2go_clone_exit_keep_waiting">Ďalej čakať</string>
@@ -1283,8 +1282,8 @@
 
     <string name="disk_guard_notif_title">Kriticky málo úložiska</string>
     <string name="disk_guard_notif_body">Server bol zastavený, aby zariadeniu nedošlo miesto. Klepnutím odošlite hlásenie.</string>
-    <string name="disk_guard_firehose_title">K2Go zvládol neobvyklú aktivitu</string>
-    <string name="disk_guard_firehose_body">K2Go spracoval proces, ktorý využíval priveľa úložiska, a udržal systém v chode. Klepnutím odošlite hlásenie.</string>
+    <string name="disk_guard_firehose_title">Neobvyklá aktivita bola zvládnutá</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go spracoval proces, ktorý využíval priveľa úložiska, a udržal systém v chode. Klepnutím odošlite hlásenie.</string>
     <string name="k2go_maps_dl_title">Sťahovanie údajov mapy</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Zdá sa, že používate mobilné dáta</string>
@@ -1541,7 +1540,7 @@
     <string name="k2go_privacy_restarting">%1$s sa reštartuje. Bude späť asi o 30 sekúnd.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Tento telefón</string>
-    <string name="k2go_about_sec_app">Aplikácia K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Knižnica</string>
     <string name="k2go_about_processor">Procesor</string>
     <string name="k2go_about_runs_32">Spúšťa 32-bitové aplikácie</string>
@@ -1693,6 +1692,18 @@
     <string name="watchdog_notif_text">Knowledge to Go je spustený. Vaša knižnica je dostupná v tomto telefóne.</string>
     <string name="k2go_install_refused_title">Knižnica nebola nainštalovaná</string>
     <string name="k2go_install_refused_kept">Nič nebolo odstránené. Vaša súčasná knižnica je stále nainštalovaná a funguje ako predtým.</string>
+    <string name="k2go_licenses_intro">Táto aplikácia je open source. Využíva prácu mnohých ďalších open source projektov. Klepnutím na položku zobrazíte jej licenciu.</string>
+    <string name="k2go_licenses_failed">Zoznam licencií sa nedá načítať.</string>
+    <string name="k2go_licenses_sec_self">Táto aplikácia</string>
+    <string name="k2go_licenses_sec_app">Knižnice kódu v aplikácii</string>
+    <string name="k2go_licenses_sec_native">Programy, ktoré aplikácia spúšťa</string>
+    <string name="k2go_licenses_sec_library">Softvér vo vašej knižnici</string>
+    <string name="k2go_licenses_sec_data">Obsah a mapové údaje</string>
+    <string name="k2go_licenses_sec_assets">Písma, ikony a certifikáty</string>
+    <string name="k2go_licenses_version">Verzia %1$s</string>
+    <string name="k2go_licenses_source">Zdrojový kód</string>
+    <string name="k2go_licenses_website">Web</string>
+    <string name="k2go_licenses_text_online">Prečítať celý text licencie online</string>
     <string name="k2go_clone_fail_refused">Odosielajúci telefón kód neprijal. Kód môže byť z predchádzajúceho zdieľania. Ťuknite na Skúsiť znova a naskenujte kód, ktorý odosielajúci telefón zobrazuje teraz.</string>
     <string name="k2go_clone_fail_storage">Tento telefón nemohol uložiť súbory. Úložisko môže byť plné. Uvoľnite v tomto telefóne miesto a potom ťuknite na Skúsiť znova.</string>
     <string name="k2go_clone_fail_timeout">Odosielajúci telefón prestal odpovedať. Majte oba telefóny blízko seba so zapnutými obrazovkami a overte, že odosielajúci telefón stále zdieľa. Potom ťuknite na Skúsiť znova.</string>

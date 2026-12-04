@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native:libxz.so",
+  "name": "XZ Utils",
+  "licenses": [
+    "0BSD"
+  ],
+  "description": "The xz program and liblzma are under the BSD Zero Clause License. Built from termux-packages by tools/proot-builder.",
+  "website": "https://tukaani.org/xz/",
+  "scm": {
+    "url": "https://github.com/tukaani-project/xz"
+  },
+  "tag": "native"
+}

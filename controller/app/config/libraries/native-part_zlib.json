@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:zlib",
+  "name": "zlib (in aria2)",
+  "licenses": [
+    "Zlib"
+  ],
+  "description": "Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler.",
+  "website": "https://zlib.net",
+  "scm": {
+    "url": "https://github.com/madler/zlib"
+  },
+  "tag": "native"
+}

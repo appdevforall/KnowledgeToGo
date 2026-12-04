@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:libiconv",
+  "name": "GNU libiconv (in tar and rsync)",
+  "licenses": [
+    "LGPL-2.1-or-later"
+  ],
+  "description": "Copyright (C) Free Software Foundation, Inc.",
+  "website": "https://www.gnu.org/software/libiconv/",
+  "scm": {
+    "url": "https://git.savannah.gnu.org/cgit/libiconv.git"
+  },
+  "tag": "native"
+}
