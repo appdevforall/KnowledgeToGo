@@ -44,20 +44,38 @@ public class SpaceEstimateTest {
     @Test public void peakCoversTheCopyAndTheExpansion() {
         // 1 GB archive: 1 GB staged + 2.2 GB expanded must both fit at once.
         assertEquals(1_000_000_000L + SpaceEstimate.fromCompressed(1_000_000_000L),
-                SpaceEstimate.peakForRestore(1_000_000_000L));
+                SpaceEstimate.peakForRestore(1_000_000_000L, 0L));
     }
 
     @Test public void peakIsAlwaysMoreThanTheExpansionAlone() {
         // The bug it closes: asking only about the expansion left the copy unaccounted for.
         for (long c : new long[]{1L, 1024L, 1_000_000L, 2_400_000_000L}) {
             assertTrue("peak must exceed the expansion for " + c,
-                    SpaceEstimate.peakForRestore(c) > SpaceEstimate.fromCompressed(c));
+                    SpaceEstimate.peakForRestore(c, 0L) > SpaceEstimate.fromCompressed(c));
         }
     }
 
     @Test public void peakIsZeroForNothingAndSaturatesInsteadOfWrapping() {
-        assertEquals(0L, SpaceEstimate.peakForRestore(0L));
-        assertEquals(0L, SpaceEstimate.peakForRestore(-5L));
-        assertEquals(Long.MAX_VALUE, SpaceEstimate.peakForRestore(Long.MAX_VALUE));
+        assertEquals(0L, SpaceEstimate.peakForRestore(0L, 0L));
+        assertEquals(0L, SpaceEstimate.peakForRestore(-5L, 0L));
+        assertEquals(Long.MAX_VALUE, SpaceEstimate.peakForRestore(Long.MAX_VALUE, 0L));
+    }
+
+    // ---- K2GO-603: the companion's measured tar size replaces the estimate ----
+
+    @Test public void aKnownTarSizeReplacesTheEstimate() {
+        // The Nokia backup of the report: 4,037,396,420 B archive, 6,578,124,800 B tar.
+        assertEquals(6_578_124_800L, SpaceEstimate.expandedSize(4_037_396_420L, 6_578_124_800L));
+        assertEquals(4_037_396_420L + 6_578_124_800L,
+                SpaceEstimate.peakForRestore(4_037_396_420L, 6_578_124_800L));
+    }
+
+    @Test public void noKnownTarSizeKeepsTheEstimate() {
+        assertEquals(SpaceEstimate.fromCompressed(1000L), SpaceEstimate.expandedSize(1000L, 0L));
+        assertEquals(SpaceEstimate.fromCompressed(1000L), SpaceEstimate.expandedSize(1000L, -1L));
+    }
+
+    @Test public void peakWithAKnownTarSizeSaturatesInsteadOfWrapping() {
+        assertEquals(Long.MAX_VALUE, SpaceEstimate.peakForRestore(Long.MAX_VALUE, Long.MAX_VALUE));
     }
 }
