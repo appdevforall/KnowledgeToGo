@@ -25,10 +25,10 @@ public final class LinkRule {
         WAITING_CODE, FOUND_HOTSPOT, FOUND_NETWORK, SLOW_BAND, NOT_FOUND, NOT_CHECKED,
         // Wi-Fi row, sender
         HOTSPOT_STARTING, HOTSPOT_OFF, HOTSPOT_ON, HOTSPOT_WAITING, HOTSPOT_JOINED,
-        NETWORK_WAITING, NETWORK_SHARING, PEER_ON_WIFI, PEER_DONE_WIFI,
+        NETWORK_WAITING, NETWORK_SHARING, PEER_ON_WIFI, PEER_DONE_WIFI, PEER_STOPPED_WIFI,
         // USB cable row
         CABLE_NONE, CABLE_PRESENT, CABLE_UNSUPPORTED, CABLE_SWITCHING, CABLE_ASK, CABLE_DENIED, CABLE_PEER,
-        CABLE_LINKED, CABLE_DONE
+        CABLE_LINKED, CABLE_DONE, CABLE_STOPPED
     }
 
     public enum Badge { BAND, OFF, NOT_READY, NOT_USED, STARTING, READY, LINKED, WAITING, OPTIONAL, DONE }
@@ -118,6 +118,8 @@ public final class LinkRule {
             return row(Tone.OK, Text.PEER_ON_WIFI, hotspotMode ? Badge.LINKED : Badge.BAND);
         }
         if (wifiPeer == ShareSessions.WifiPeer.ENDED) return row(Tone.NEUTRAL, Text.PEER_DONE_WIFI, Badge.DONE);
+        // K2GO-481: the receiver can retry, so the sender keeps sharing and waits.
+        if (wifiPeer == ShareSessions.WifiPeer.STOPPED) return row(Tone.NEUTRAL, Text.PEER_STOPPED_WIFI, Badge.WAITING);
         // The verdict travels only on the cable, so a "no" means the cable carries the copy.
         if (Boolean.FALSE.equals(peerReaches)) return row(Tone.NEUTRAL, Text.NOT_ON_NETWORK, Badge.NOT_USED);
         boolean peerFound = Boolean.TRUE.equals(peerReaches);
@@ -159,11 +161,13 @@ public final class LinkRule {
     /**
      * USB cable row, both phones. {@code done}: a copy finished while the cable was linked. Data on
      * the cable after that is a new copy (a second phone on the same share), so it wins.
-     * {@code present}: a USB data cable is plugged in.
+     * {@code present}: a USB data cable is plugged in. {@code stopped} (sender): the copy over the
+     * cable failed and no session is open (K2GO-481); a new link wins over it.
      */
-    public static Row cable(Cable link, boolean carrying, boolean done, boolean present) {
+    public static Row cable(Cable link, boolean carrying, boolean done, boolean present, boolean stopped) {
         boolean linked = link == Cable.LINKED;
         if (done && !(linked && carrying)) return row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE);
+        if (stopped && link == Cable.NONE) return row(Tone.NEUTRAL, Text.CABLE_STOPPED, Badge.WAITING);
         switch (link) {
             case LINKED: return row(Tone.OK, carrying ? Text.CARRYING : Text.CABLE_LINKED, Badge.LINKED);
             case ASK_HERE: return row(Tone.ACTION, Text.CABLE_ASK, Badge.WAITING);

@@ -32,6 +32,7 @@ public final class ShareLogWatch {
 
     private final File file;
     private final MutableLiveData<WifiPeer> peer = new MutableLiveData<>(WifiPeer.NONE);
+    private final MutableLiveData<Boolean> cableStopped = new MutableLiveData<>(false);
     private Thread reader;
 
     public ShareLogWatch(Context ctx) {
@@ -40,6 +41,11 @@ public final class ShareLogWatch {
 
     public LiveData<WifiPeer> peer() {
         return peer;
+    }
+
+    /** K2GO-481: the copy stopped on the cable, see {@link ShareSessions#cableStopped}. */
+    public LiveData<Boolean> cableStopped() {
+        return cableStopped;
     }
 
     public void start() {
@@ -60,6 +66,7 @@ public final class ShareLogWatch {
         long offset = 0;
         StringBuilder partial = new StringBuilder();
         WifiPeer last = null;
+        Boolean lastCable = null;
         while (!Thread.currentThread().isInterrupted()) {
             long now = System.currentTimeMillis();
             long size = file.length();   // 0 when the file does not exist
@@ -83,10 +90,16 @@ public final class ShareLogWatch {
                     // deleted between the size check and the read: the next poll resets
                 }
             }
-            WifiPeer p = size == 0 && offset == 0 ? WifiPeer.NONE : sessions.state(now);
+            boolean noLog = size == 0 && offset == 0;
+            WifiPeer p = noLog ? WifiPeer.NONE : sessions.state(now);
             if (p != last) {
                 last = p;
                 peer.postValue(p);
+            }
+            boolean c = !noLog && sessions.cableStopped(now);
+            if (lastCable == null || c != lastCable) {
+                lastCable = c;
+                cableStopped.postValue(c);
             }
             try {
                 Thread.sleep(POLL_MS);

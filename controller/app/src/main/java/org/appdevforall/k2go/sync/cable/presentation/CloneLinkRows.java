@@ -77,6 +77,7 @@ public final class CloneLinkRows {
     private Boolean peerWifi;            // sender: the receiver's verdict over the cable, null when unknown
     private long wifiRate = -1;          // receiver: bytes/s on Wi-Fi during a pull, -1 when no pull runs
     private ShareSessions.WifiPeer wifiPeer = ShareSessions.WifiPeer.NONE;   // sender: from its daemon log
+    private boolean cableStopped;        // sender: from its daemon log (K2GO-481)
 
     /** One receiver Wi-Fi check. */
     private static final class Probe {
@@ -118,6 +119,10 @@ public final class CloneLinkRows {
         shareLog.peer().observe(owner, p -> {
             wifiPeer = p;
             if (senderSide) showWifi();
+        });
+        shareLog.cableStopped().observe(owner, c -> {
+            cableStopped = Boolean.TRUE.equals(c);
+            if (senderSide) showCable();
         });
         UsbPresence presence = new UsbPresence(root.getContext());
         presence.present().observe(owner, p -> {
@@ -288,7 +293,7 @@ public final class CloneLinkRows {
         CableSession.State s = cable;
         if (s == null) return;
         LinkRule.Row row = LinkRule.cable(s.link, s.bytesPerSec > 0, s.done,
-                cablePresent);
+                cablePresent, senderSide && cableStopped);
         paint(usbIcon, usbDetail, usbBadge, row, WifiLink.Band.NONE, 0, s.bytesPerSec);
     }
 
@@ -344,6 +349,7 @@ public final class CloneLinkRows {
             case NOT_CHECKED: return R.string.k2go_clone_link_not_checked;
             case PEER_ON_WIFI: return R.string.k2go_clone_link_peer_on_wifi;
             case PEER_DONE_WIFI: return R.string.k2go_clone_link_peer_done_wifi;
+            case PEER_STOPPED_WIFI: return R.string.k2go_clone_link_peer_stopped_wifi;
             case WAITING_CODE: return R.string.k2go_clone_link_waiting_code;
             case FOUND_HOTSPOT: return R.string.k2go_clone_link_wifi_found;
             case FOUND_NETWORK: return R.string.k2go_clone_link_wifi_found_network;
@@ -363,6 +369,7 @@ public final class CloneLinkRows {
             case CABLE_DENIED: return R.string.k2go_clone_link_usb_denied;
             case CABLE_LINKED: return R.string.k2go_clone_link_usb_linked;
             case CABLE_DONE: return R.string.k2go_clone_link_usb_done;
+            case CABLE_STOPPED: return R.string.k2go_clone_link_usb_stopped;
             default: throw new IllegalArgumentException(t.name());   // CARRYING, HOTSPOT_JOINED take an argument
         }
     }

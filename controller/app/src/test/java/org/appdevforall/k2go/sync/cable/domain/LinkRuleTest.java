@@ -90,6 +90,9 @@ public class LinkRuleTest {
                 LinkRule.send(true, Hotspot.ON, 0, Band.NONE, null, false, WifiPeer.CONNECTED));
         assertEquals(row(Tone.NEUTRAL, Text.PEER_DONE_WIFI, Badge.DONE),
                 LinkRule.send(false, Hotspot.OFF, 0, Band.GHZ_5, null, false, WifiPeer.ENDED));
+        // K2GO-481: after a failed copy the sender no longer says "reached this phone".
+        assertEquals(row(Tone.NEUTRAL, Text.PEER_STOPPED_WIFI, Badge.WAITING),
+                LinkRule.send(true, Hotspot.ON, 1, Band.NONE, null, false, WifiPeer.STOPPED));
     }
 
     @Test
@@ -128,26 +131,35 @@ public class LinkRuleTest {
                 LinkRule.send(false, Hotspot.OFF, 0, Band.GHZ_5, false, true, WifiPeer.NONE));
     }
 
-    // cable(link, carrying, done, present)
+    // cable(link, carrying, done, present, stopped)
 
     @Test
     public void cableRowSaysWhatToDoAndWhere() {
-        assertEquals(row(Tone.NEUTRAL, Text.CABLE_NONE, Badge.OPTIONAL), LinkRule.cable(Cable.NONE, false, false, false));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_NONE, Badge.OPTIONAL), LinkRule.cable(Cable.NONE, false, false, false, false));
         // A plain cable (to a computer, or to a phone without Clone open) promises nothing.
-        assertEquals(row(Tone.NEUTRAL, Text.CABLE_PRESENT, Badge.OPTIONAL), LinkRule.cable(Cable.NONE, false, false, true));
-        assertEquals(row(Tone.NEUTRAL, Text.CABLE_UNSUPPORTED, Badge.NOT_USED), LinkRule.cable(Cable.UNSUPPORTED, false, false, true));
-        assertEquals(row(Tone.NEUTRAL, Text.CABLE_SWITCHING, Badge.WAITING), LinkRule.cable(Cable.SWITCHING, false, false, true));
-        assertEquals(row(Tone.ACTION, Text.CABLE_ASK, Badge.WAITING), LinkRule.cable(Cable.ASK_HERE, false, false, true));
-        assertEquals(row(Tone.ACTION, Text.CABLE_DENIED, Badge.NOT_READY), LinkRule.cable(Cable.DENIED, false, false, true));
-        assertEquals(row(Tone.ACTION, Text.CABLE_PEER, Badge.WAITING), LinkRule.cable(Cable.PEER, false, false, true));
-        assertEquals(row(Tone.OK, Text.CABLE_LINKED, Badge.LINKED), LinkRule.cable(Cable.LINKED, false, false, true));
-        assertEquals(row(Tone.OK, Text.CARRYING, Badge.LINKED), LinkRule.cable(Cable.LINKED, true, false, true));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_PRESENT, Badge.OPTIONAL), LinkRule.cable(Cable.NONE, false, false, true, false));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_UNSUPPORTED, Badge.NOT_USED), LinkRule.cable(Cable.UNSUPPORTED, false, false, true, false));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_SWITCHING, Badge.WAITING), LinkRule.cable(Cable.SWITCHING, false, false, true, false));
+        assertEquals(row(Tone.ACTION, Text.CABLE_ASK, Badge.WAITING), LinkRule.cable(Cable.ASK_HERE, false, false, true, false));
+        assertEquals(row(Tone.ACTION, Text.CABLE_DENIED, Badge.NOT_READY), LinkRule.cable(Cable.DENIED, false, false, true, false));
+        assertEquals(row(Tone.ACTION, Text.CABLE_PEER, Badge.WAITING), LinkRule.cable(Cable.PEER, false, false, true, false));
+        assertEquals(row(Tone.OK, Text.CABLE_LINKED, Badge.LINKED), LinkRule.cable(Cable.LINKED, false, false, true, false));
+        assertEquals(row(Tone.OK, Text.CARRYING, Badge.LINKED), LinkRule.cable(Cable.LINKED, true, false, true, false));
     }
 
     @Test
     public void doneWinsOverTheLinkState() {
-        assertEquals(row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE), LinkRule.cable(Cable.NONE, false, true, true));
-        assertEquals(row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE), LinkRule.cable(Cable.LINKED, false, true, true));
-        assertEquals(row(Tone.OK, Text.CARRYING, Badge.LINKED), LinkRule.cable(Cable.LINKED, true, true, true));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE), LinkRule.cable(Cable.NONE, false, true, true, false));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE), LinkRule.cable(Cable.LINKED, false, true, true, false));
+        assertEquals(row(Tone.OK, Text.CARRYING, Badge.LINKED), LinkRule.cable(Cable.LINKED, true, true, true, false));
+    }
+
+    @Test
+    public void senderCableStopWaitsForANewLink() {
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_STOPPED, Badge.WAITING), LinkRule.cable(Cable.NONE, false, false, false, true));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_STOPPED, Badge.WAITING), LinkRule.cable(Cable.NONE, false, false, true, true));
+        // A new link or a finished copy wins over an earlier stop.
+        assertEquals(row(Tone.OK, Text.CABLE_LINKED, Badge.LINKED), LinkRule.cable(Cable.LINKED, false, false, true, true));
+        assertEquals(row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE), LinkRule.cable(Cable.NONE, false, true, true, true));
     }
 }
