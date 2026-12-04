@@ -148,6 +148,11 @@ iiab_mirror_url() {
 		path="${url#https://www.samba.org/ftp/}"
 		local -a m=("https://www.samba.org/ftp/$path" "https://download.samba.org/pub/$path" "https://ftp.samba.org/pub/$path")
 		echo "${m[$(( try % ${#m[@]} ))]}" ;;
+	https://nano-editor.org/dist/*|https://www.nano-editor.org/dist/*)
+		# nano-editor.org did not answer for hours (Bins run 9). GNU has the same file.
+		local f="${url##*/}"
+		local -a m=("$url" "https://ftpmirror.gnu.org/nano/$f" "https://ftp.gnu.org/gnu/nano/$f")
+		echo "${m[$(( try % ${#m[@]} ))]}" ;;
 	*) echo "$url" ;;
 	esac
 }
@@ -159,7 +164,8 @@ MIRROR
     sed -i 's/^\([[:space:]]*\)echo "Retrying #\${try} download \${URL} in \${delay}"$/\1URL="$(iiab_mirror_url "$1" "$try")"\n&/' "$TDL"
 fi
 grep -q '^iiab_mirror_url() {' "$TDL"                  || { echo "!! [IIAB] termux_download.sh: mirror function not added"; exit 1; }
-grep -q 'local retry=8$' "$TDL"                        || { echo "!! [IIAB] termux_download.sh anchor 'local retry=2' not found"; exit 1; }
+grep -q 'ftpmirror.gnu.org/nano/' "$TDL"               || { echo "!! [IIAB] termux_download.sh: nano mirror not added"; exit 1; }
+grep -q 'local retry=8$' "$TDL"                      || { echo "!! [IIAB] termux_download.sh anchor 'local retry=2' not found"; exit 1; }
 grep -q 'URL="$(iiab_mirror_url "$1" "$try")"' "$TDL"  || { echo "!! [IIAB] termux_download.sh anchor 'Retrying #' not found"; exit 1; }
 
 # --- NCURSES PATCH ---
