@@ -80,9 +80,10 @@ public class RsyncConfigTest {
         assertEquals("--info=progress2", a.get(3));
         assertEquals("--partial", a.get(4));
         assertEquals("--password-file=/c/rsync_client.pass", a.get(5));
-        assertEquals("rsync://iiab_peer@h:8730/iiab_sync/", a.get(6));
-        assertEquals("/dest", a.get(7));
-        assertEquals(8, a.size());
+        assertEquals("--timeout=60", a.get(6));
+        assertEquals("rsync://iiab_peer@h:8730/iiab_sync/", a.get(7));
+        assertEquals("/dest", a.get(8));
+        assertEquals(9, a.size());
     }
 
     @Test
@@ -93,7 +94,8 @@ public class RsyncConfigTest {
         assertTrue(a.contains("--dry-run"));
         assertTrue(a.contains("--stats"));
         assertEquals("--password-file=/c/rsync_client.pass", a.get(5));
-        assertEquals(8, a.size());
+        assertTrue(a.contains("--timeout=60"));
+        assertEquals(9, a.size());
     }
 
     @Test
@@ -102,11 +104,11 @@ public class RsyncConfigTest {
                 "/lib/librsync.so", "/c/p", "rsync://u@h:1/m/", "/dest"), "/c/ex.rsync",
                 java.util.Collections.singletonList("P /sdcard/"));
         // The protect rule comes before the excludes: rsync uses the first rule that matches.
-        assertEquals("--filter=P /sdcard/", a.get(6));
-        assertEquals("--exclude-from=/c/ex.rsync", a.get(7));
-        assertEquals("--delete-excluded", a.get(8));
-        assertEquals("rsync://u@h:1/m/", a.get(9));
-        assertEquals("/dest", a.get(10));
+        assertEquals("--filter=P /sdcard/", a.get(7));
+        assertEquals("--exclude-from=/c/ex.rsync", a.get(8));
+        assertEquals("--delete-excluded", a.get(9));
+        assertEquals("rsync://u@h:1/m/", a.get(10));
+        assertEquals("/dest", a.get(11));
     }
 
     @Test
@@ -121,6 +123,7 @@ public class RsyncConfigTest {
     public void chunkArgsCopyOnlyTheListAndNeverDelete() {
         List<String> a = RsyncConfig.chunkArgs("/lib/librsync.so", "/c/p", "rsync://u@127.0.0.1:40001/m/", "/dest", "/c/chunk-3.txt");
         assertTrue(a.contains("--files-from=/c/chunk-3.txt"));
+        assertTrue(a.contains("--timeout=60"));
         assertTrue(a.contains("--partial"));
         assertFalse(a.contains("--delete"));
         assertEquals("/dest", a.get(a.size() - 1));

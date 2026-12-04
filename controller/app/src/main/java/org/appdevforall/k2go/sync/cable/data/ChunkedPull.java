@@ -28,6 +28,7 @@ import org.appdevforall.k2go.RsyncManager;
 import org.appdevforall.k2go.boxidentity.data.CopyExcludeFiles;
 import org.appdevforall.k2go.boxidentity.domain.CopyExcludes;
 import org.appdevforall.k2go.sync.cable.domain.ChunkQueue;
+import org.appdevforall.k2go.sync.cable.domain.CopyStall;
 import org.appdevforall.k2go.sync.cable.domain.DryRunFiles;
 import org.appdevforall.k2go.sync.cable.domain.PathLoss;
 import org.appdevforall.k2go.sync.cable.domain.TransferChunk;
@@ -50,6 +51,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.LongConsumer;
 
@@ -61,6 +63,8 @@ public final class ChunkedPull {
     /** With no path left (no Wi-Fi, no cable) the transfer fails after this wait. */
     private static final long NO_PATH_TIMEOUT_MS = 60_000;
     private static final long WIFI_RETRY_MS = 5_000;
+    /** rsync exit code 30, "timeout in data send/receive": also what a silent rsync gets here. */
+    private static final int SILENT_EXIT = 30;
 
     /** Where each path connects. The cable port changes when the cable links again. */
     public interface Paths {
@@ -159,6 +163,7 @@ public final class ChunkedPull {
 
             long lastPathAt = 0;
             long lastDone = 0;
+            CopyStall stall = new CopyStall(CopyStall.LIMIT_MS);
             long lastTick = System.currentTimeMillis();
             while (!cancelled && !queue.isFinished()) {
                 if (paths.senderStopped()) {
@@ -179,6 +184,13 @@ public final class ChunkedPull {
                     stop();
                     fail(R.string.k2go_clone_cable_err_no_path, "no data from the sender for "
                             + NO_PATH_TIMEOUT_MS / 1000 + " s");
+                    return;
+                }
+                // K2GO-481: a path that runs but moves no byte (a frozen sender, a chunk that fails
+                // again and again) must not wait with no end.
+                if (stall.stalled(now, done)) {
+                    stop();
+                    fail(R.string.k2go_clone_fail_timeout, "no new byte for " + CopyStall.LIMIT_MS / 1000 + " s");
                     return;
                 }
                 report(done, rates(now));
@@ -301,9 +313,11 @@ public final class ChunkedPull {
                 main.post(() -> listener.onComplete(app.getString(R.string.rsync_success_complete)));
                 return;
             }
+            lastFailedExit = code;
             Log.w(TAG, "final pass over " + target[0] + " failed: exit " + code);
         }
-        fail(R.string.k2go_clone_cable_err_check, "final pass failed on every path");
+        fail(lastFailedExit == SILENT_EXIT ? R.string.k2go_clone_fail_timeout : R.string.k2go_clone_cable_err_check,
+                "final pass failed on every path");
     }
 
     /** Live paths, Wi-Fi first: {host, port}. Wi-Fi only when the sender answers on it. */
@@ -325,8 +339,28 @@ public final class ChunkedPull {
         ProcessBuilder pb = new ProcessBuilder(args).redirectErrorStream(true);
         Process p = pb.start();
         processes.add(p);
+        // K2GO-481: rsync --timeout does not end a receiver whose sender is silent with the link up.
+        // An rsync with no output for the stall limit is stopped and reads as an rsync timeout.
+        AtomicLong lastLine = new AtomicLong(System.currentTimeMillis());
+        AtomicBoolean silent = new AtomicBoolean();
+        Thread watch = new Thread(() -> {
+            try {
+                while (p.isAlive()) {
+                    Thread.sleep(1000);
+                    if (System.currentTimeMillis() - lastLine.get() > CopyStall.LIMIT_MS) {
+                        silent.set(true);
+                        p.destroy();
+                        return;
+                    }
+                }
+            } catch (InterruptedException ignored) {
+                // the rsync ended
+            }
+        }, "clone-rsync-watch");
+        watch.start();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
             for (String line; (line = r.readLine()) != null; ) {
+                lastLine.set(System.currentTimeMillis());
                 if (lines != null) lines.accept(line);
                 if (bytes != null) {
                     RsyncProgress pr = RsyncProgress.parse(line);
@@ -336,8 +370,14 @@ public final class ChunkedPull {
                     LogRepository.get().append("[Rsync] " + line);
                 }
             }
-            return p.waitFor();
+            int code = p.waitFor();
+            if (silent.get() && !cancelled) {
+                Log.w(TAG, "rsync stopped: no output for " + CopyStall.LIMIT_MS / 1000 + " s (exit " + code + ")");
+                return SILENT_EXIT;
+            }
+            return code;
         } finally {
+            watch.interrupt();
             processes.remove(p);
         }
     }
@@ -379,7 +419,8 @@ public final class ChunkedPull {
         Log.e(TAG, "clone failed: " + detail + " (last failed exit " + lastFailedExit + ")");
         LogRepository.get().append("[Clone] " + detail + " (last failed exit " + lastFailedExit + ")");
         boolean generic = userText == R.string.k2go_clone_cable_err_no_path
-                || userText == R.string.k2go_clone_cable_err_list;
+                || userText == R.string.k2go_clone_cable_err_list
+                || userText == R.string.k2go_clone_fail_timeout;
         String msg = generic ? genericText(userText) : app.getString(userText);
         main.post(() -> listener.onError(msg));
     }
