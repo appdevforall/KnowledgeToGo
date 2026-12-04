@@ -119,10 +119,26 @@ for abi in arm64-v8a armeabi-v7a; do
         # The wait operations of futex_time64 carry a timeout with 64-bit fields; futex reads
         # 32-bit fields, so proot must copy the timeout (a wrong copy waits 0 s).
         ptest "$abi" futex_time64-timeout-in-proot "timeout in proot" $PROOT -r "$R" -w / /probe futex_time64-timeout
+        # Android 11 and later do not trap 403 and 407 in the app filter: on a kernel older than
+        # 5.1, proot must translate them at sysenter (K2GO-607). A program with no fallback must
+        # get the time and a real sleep on every kernel.
+        # With -k, as the app starts proot: -k fakes uname(2) for the traced programs, and the
+        # first version read the release in the traced child, so the filter had no 403 and 407.
+        ptest "$abi" clock_nanosleep_time64-in-proot "clock_nanosleep_time64 in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_nanosleep_time64
+        ptest "$abi" clock_gettime64-nofallback-in-proot "clock_gettime64 with no fallback in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_gettime64-nofallback
+        # clock_gettime64 (403) with no fallback, on the kernel: a time from Linux 5.1, else ENOSYS.
+        "/r/$abi/probe" clock_gettime64-nofallback >/tmp/out 2>&1; rc=$?
+        if [ "$KV" -ge 5001 ]; then want=0; else want=38; fi
+        [ "$rc" -eq "$want" ] && say "$abi" clock_gettime64-nofallback-native PASS "kernel result $rc as expected" \
+            || say "$abi" clock_gettime64-nofallback-native FAIL "probe exit $rc, expected $want: $(cat /tmp/out)"
+        # clock_nanosleep_time64 (407) on the kernel: it sleeps from Linux 5.1, else ENOSYS.
+        "/r/$abi/probe" clock_nanosleep_time64 >/tmp/out 2>&1; rc=$?
+        if [ "$KV" -ge 5001 ]; then want=0; else want=38; fi
+        [ "$rc" -eq "$want" ] && say "$abi" clock_nanosleep_time64-native PASS "kernel result $rc as expected" \
+            || say "$abi" clock_nanosleep_time64-native FAIL "probe exit $rc, expected $want: $(cat /tmp/out)"
         # The Android 8 to 10 app filter (K2GO-597): proot and the box inherit a filter that traps
         # clock_gettime64 (403), futex_time64 (422) and the proot avoider (222). For 403, proot
-        # must answer ENOSYS, so glibc falls back to clock_gettime; it must not swallow the SIGSYS
-        # as a syscall that it voided (the fault showed on kernels older than 4.8: 3.18 on a phone,
+        # writes the time itself (K2GO-607); it must not swallow the SIGSYS as a syscall that it voided (the fault showed on kernels older than 4.8: 3.18 on a phone,
         # 4.4 here). For 422, proot must run futex in its place (32-bit Go programs crashed).
         if "/r/$abi/probe" seccomp-trap 403 /bin/busybox true >/tmp/out 2>&1; then
             ptest "$abi" clock_gettime64-app-filter "clock_gettime64 under the app filter" \
@@ -131,9 +147,16 @@ for abi in arm64-v8a armeabi-v7a; do
                 "/r/$abi/probe" seccomp-trap 222,403,422 $PROOT -r "$R" -w / /probe futex_time64
             ptest "$abi" futex_time64-timeout-app-filter "futex_time64 timeout under the app filter" \
                 "/r/$abi/probe" seccomp-trap 222,403,422 $PROOT -r "$R" -w / /probe futex_time64-timeout
+            # For 407, proot must run clock_nanosleep in its place: a static glibc for Linux 5.4+
+            # (kiwix-serve armhf) has no fallback, and a sleep that got ENOSYS made it spin.
+            ptest "$abi" clock_nanosleep_time64-app-filter "clock_nanosleep_time64 under the app filter" \
+                "/r/$abi/probe" seccomp-trap 222,403,407,422 $PROOT -r "$R" -w / /probe clock_nanosleep_time64
+            # A program with no fallback (static glibc for Linux 5.4+) must get the time from 403.
+            ptest "$abi" clock_gettime64-nofallback-app-filter "clock_gettime64 with no fallback under the app filter" \
+                "/r/$abi/probe" seccomp-trap 222,403,407,422 $PROOT -r "$R" -w / /probe clock_gettime64-nofallback
         elif [ "$KV" -lt 3019 ]; then
             # arm64 has seccomp filters since Linux 3.19; an Android 8 phone always has them.
-            for t in clock_gettime64-app-filter futex_time64-app-filter futex_time64-timeout-app-filter; do
+            for t in clock_gettime64-app-filter futex_time64-app-filter futex_time64-timeout-app-filter clock_nanosleep_time64-app-filter clock_gettime64-nofallback-app-filter; do
                 say "$abi" "$t" SKIP "this kernel cannot install a seccomp filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
             done
         else
@@ -189,6 +212,8 @@ for mode in seccomp no-seccomp; do
     ptest "$abi" proot-launch "launch" sh -c "$PROOT -r $R -w / /prog --version | grep -q tar"
     ptest "$abi" futex_time64-in-proot "probe in proot" $PROOT -r "$R" -w / /probe futex_time64
     ptest "$abi" futex_time64-timeout-in-proot "timeout in proot" $PROOT -r "$R" -w / /probe futex_time64-timeout
+    ptest "$abi" clock_nanosleep_time64-in-proot "clock_nanosleep_time64 in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_nanosleep_time64
+    ptest "$abi" clock_gettime64-nofallback-in-proot "clock_gettime64 with no fallback in proot" $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_gettime64-nofallback
     if /r/arm64-v8a/probe seccomp-trap 403 /bin/busybox true >/tmp/out 2>&1; then
         ptest "$abi" clock_gettime64-app-filter "clock_gettime64 under the app filter" \
             /r/arm64-v8a/probe seccomp-trap 222,403 $PROOT -r "$R" -w / /probe clock_gettime64
@@ -196,8 +221,12 @@ for mode in seccomp no-seccomp; do
             /r/arm64-v8a/probe seccomp-trap 222,403,422 $PROOT -r "$R" -w / /probe futex_time64
         ptest "$abi" futex_time64-timeout-app-filter "futex_time64 timeout under the app filter" \
             /r/arm64-v8a/probe seccomp-trap 222,403,422 $PROOT -r "$R" -w / /probe futex_time64-timeout
+        ptest "$abi" clock_nanosleep_time64-app-filter "clock_nanosleep_time64 under the app filter" \
+            /r/arm64-v8a/probe seccomp-trap 222,403,407,422 $PROOT -r "$R" -w / /probe clock_nanosleep_time64
+        ptest "$abi" clock_gettime64-nofallback-app-filter "clock_gettime64 with no fallback under the app filter" \
+            /r/arm64-v8a/probe seccomp-trap 222,403,407,422 $PROOT -r "$R" -w / /probe clock_gettime64-nofallback
     elif [ "$KV" -lt 3019 ]; then
-        for t in clock_gettime64-app-filter futex_time64-app-filter futex_time64-timeout-app-filter; do
+        for t in clock_gettime64-app-filter futex_time64-app-filter futex_time64-timeout-app-filter clock_nanosleep_time64-app-filter clock_gettime64-nofallback-app-filter; do
             say "$abi" "$t" SKIP "this kernel cannot install a seccomp filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
         done
     else

@@ -148,6 +148,11 @@ iiab_mirror_url() {
 		path="${url#https://www.samba.org/ftp/}"
 		local -a m=("https://www.samba.org/ftp/$path" "https://download.samba.org/pub/$path" "https://ftp.samba.org/pub/$path")
 		echo "${m[$(( try % ${#m[@]} ))]}" ;;
+	https://nano-editor.org/dist/*|https://www.nano-editor.org/dist/*)
+		# nano-editor.org did not answer for hours (Bins run 9). GNU has the same file.
+		local f="${url##*/}"
+		local -a m=("$url" "https://ftpmirror.gnu.org/nano/$f" "https://ftp.gnu.org/gnu/nano/$f")
+		echo "${m[$(( try % ${#m[@]} ))]}" ;;
 	*) echo "$url" ;;
 	esac
 }
@@ -159,7 +164,8 @@ MIRROR
     sed -i 's/^\([[:space:]]*\)echo "Retrying #\${try} download \${URL} in \${delay}"$/\1URL="$(iiab_mirror_url "$1" "$try")"\n&/' "$TDL"
 fi
 grep -q '^iiab_mirror_url() {' "$TDL"                  || { echo "!! [IIAB] termux_download.sh: mirror function not added"; exit 1; }
-grep -q 'local retry=8$' "$TDL"                        || { echo "!! [IIAB] termux_download.sh anchor 'local retry=2' not found"; exit 1; }
+grep -q 'ftpmirror.gnu.org/nano/' "$TDL"               || { echo "!! [IIAB] termux_download.sh: nano mirror not added"; exit 1; }
+grep -q 'local retry=8$' "$TDL"                      || { echo "!! [IIAB] termux_download.sh anchor 'local retry=2' not found"; exit 1; }
 grep -q 'URL="$(iiab_mirror_url "$1" "$try")"' "$TDL"  || { echo "!! [IIAB] termux_download.sh anchor 'Retrying #' not found"; exit 1; }
 
 # --- NCURSES PATCH ---
@@ -272,9 +278,12 @@ int translate_futex_time64(Tracee *tracee)
 		return status;
 
 	/* A time after 2038 waits until 2038.  A value that futex(2) rejects
-	 * stays invalid, so the kernel still returns EINVAL.  */
+	 * stays invalid, so the kernel still returns EINVAL.  Only the low
+	 * 32 bits of nsec count, as in the kernel for a 32-bit ABI: glibc
+	 * does not set the high half (padding), so a range check made a
+	 * valid timeout invalid (EINVAL at once).  */
 	t32.sec  = t64.sec > INT32_MAX ? INT32_MAX : (t64.sec < INT32_MIN ? -1 : (int32_t) t64.sec);
-	t32.nsec = (t64.nsec > INT32_MAX || t64.nsec < INT32_MIN) ? -1 : (int32_t) t64.nsec;
+	t32.nsec = (int32_t) (uint32_t) t64.nsec;
 
 	address = alloc_mem(tracee, sizeof(t32));
 	if (address == 0)
@@ -321,6 +330,208 @@ FUTEX64
     grep -q -F 'case PR_futex_time64:' "$TRD/seccomp.c" || { echo "!! [IIAB] tracee/seccomp.c anchor 'case PR_accept:' not found"; exit 1; }
     grep -q 'K2GO-411: the SIGSYS of the faulty call' "$TRD/event.c" || { echo "!! [IIAB] tracee/event.c anchor 'Handling syscall exit from SIGSYS' not found"; exit 1; }
     grep -q 'tracee->skip_next_seccomp_signal = true;' "$TRD/event.c" || { echo "!! [IIAB] tracee/event.c anchor 'restore_sysarg1_after_sigsys = true' not found"; exit 1; }
+
+    # 7) clock_nanosleep_time64 (407) -> clock_nanosleep (265) in the SIGSYS path. The Android 8
+    #    to 10 app filter traps 407, and PRoot answered ENOSYS (also the answer of a kernel older
+    #    than 5.1). A static glibc built for Linux 5.4 or later (the upstream kiwix-tools armhf
+    #    build) has no fallback to 265: its sleep failed at once, and its main loop made about
+    #    4000 SIGSYS stops per second, so the tracer stayed at 100 % of one core and the app killed
+    #    the slow box (32-bit library, Android 9, Linux 4.9). Same path as futex_time64 (step 5):
+    #    the request goes in the 32-bit layout below the stack pointer.
+    grep -q 'SYSNUM(clock_nanosleep_time64)' "$SYSD/sysnums.list" \
+        || sed -i '/^SYSNUM(clock_nanosleep)$/a SYSNUM(clock_nanosleep_time64)' "$SYSD/sysnums.list"
+    #    Anchor on the 32-bit ARM entry of clock_nanosleep (265): only sysnums-arm.h has it.
+    for h in "$SYSD"/sysnums-*.h; do
+        grep -q 'PR_clock_nanosleep_time64' "$h" && continue
+        grep -q '\[ 265 \] = PR_clock_nanosleep,' "$h" \
+            && sed -i 's/^\([[:space:]]*\)\[ 265 \] = PR_clock_nanosleep,/&\n\1[ 407 ] = PR_clock_nanosleep_time64,/' "$h"
+    done
+    if ! grep -q 'int translate_clock_nanosleep_time64' "$TRD/seccomp.c"; then
+        sed -i 's|^int translate_futex_time64(Tracee \*tracee);$|&\nint translate_clock_nanosleep_time64(Tracee *tracee);|' "$TRD/seccomp.h"
+        cat << 'NANOSLEEP64' >> "$TRD/seccomp.c"
+
+/* clock_nanosleep_time64 -> clock_nanosleep for the 32-bit ABIs.  The
+ * request (SYSARG_3) has 64-bit fields; clock_nanosleep(2) reads 32-bit
+ * fields.  Copy it in the 32-bit layout below the stack pointer, which
+ * is restored at the end of the syscall.  The remaining time (SYSARG_4)
+ * also has 64-bit fields, and clock_nanosleep(2) would write 32-bit
+ * fields there, so it becomes NULL: after a signal handler the caller
+ * does not get the remaining time.  */
+int translate_clock_nanosleep_time64(Tracee *tracee)
+{
+	struct { int64_t sec; int64_t nsec; } t64;
+	struct { int32_t sec; int32_t nsec; } t32;
+	word_t request = peek_reg(tracee, CURRENT, SYSARG_3);
+	word_t address;
+	int status;
+
+	set_sysnum(tracee, PR_clock_nanosleep);
+	poke_reg(tracee, SYSARG_4, 0);
+
+	/* NULL: the kernel returns EFAULT.  */
+	if (request == 0)
+		return 0;
+
+	status = read_data(tracee, &t64, request, sizeof(t64));
+	if (status < 0)
+		return status;
+
+	/* A time after 2038 sleeps until 2038.  A value that the kernel
+	 * rejects stays invalid, so it still returns EINVAL.  Only the low
+	 * 32 bits of nsec count, as in the kernel for a 32-bit ABI: glibc
+	 * does not set the high half (padding).  */
+	t32.sec  = t64.sec > INT32_MAX ? INT32_MAX : (t64.sec < INT32_MIN ? -1 : (int32_t) t64.sec);
+	t32.nsec = (int32_t) (uint32_t) t64.nsec;
+
+	address = alloc_mem(tracee, sizeof(t32));
+	if (address == 0)
+		return -EFAULT;
+	status = write_data(tracee, address, &t32, sizeof(t32));
+	if (status < 0)
+		return status;
+	poke_reg(tracee, SYSARG_3, address);
+	return 0;
+}
+NANOSLEEP64
+        awk '/^\tcase PR_accept:$/ && !p { print "\tcase PR_clock_nanosleep_time64:"; print "\t\t/* The app filter of Android 8 to 10 traps it (SIGSYS).  */"; print "\t\tret = translate_clock_nanosleep_time64(tracee);"; print "\t\tif (ret < 0) {"; print "\t\t\tset_result_after_seccomp(tracee, ret);"; print "\t\t\tbreak;"; print "\t\t}"; print "\t\trestart_syscall_after_seccomp(tracee);"; print "\t\tbreak;"; print ""; p=1 } { print }' "$TRD/seccomp.c" > "$TRD/seccomp.c.tmp" && mv "$TRD/seccomp.c.tmp" "$TRD/seccomp.c"
+    fi
+    grep -q 'SYSNUM(clock_nanosleep_time64)' "$SYSD/sysnums.list" || { echo "!! [IIAB] sysnums.list anchor 'SYSNUM(clock_nanosleep)' not found"; exit 1; }
+    grep -q '\[ 407 \] = PR_clock_nanosleep_time64,' "$SYSD/sysnums-arm.h" || { echo "!! [IIAB] sysnums-arm.h anchor '[ 265 ] = PR_clock_nanosleep,' not found"; exit 1; }
+    grep -q 'int translate_clock_nanosleep_time64(Tracee \*tracee);' "$TRD/seccomp.h" || { echo "!! [IIAB] seccomp.h anchor 'translate_futex_time64' not found"; exit 1; }
+    grep -q -F 'case PR_clock_nanosleep_time64:' "$TRD/seccomp.c" || { echo "!! [IIAB] tracee/seccomp.c anchor 'case PR_accept:' not found"; exit 1; }
+
+    # 8) clock_gettime64 (403) in the SIGSYS path: PRoot reads the clock itself and writes the
+    #    64-bit time. Since K2GO-597, PRoot answered ENOSYS, so a glibc with a fallback called
+    #    clock_gettime (263). A static glibc built for Linux 5.4 or later (kiwix-serve armhf) has
+    #    no fallback: it got no time (HTTP Date in 1970, Huawei Y9, Android 9, Linux 4.9). The
+    #    system clocks are the same for PRoot and the tracee. The CPU-time clocks belong to the
+    #    caller, so they still get ENOSYS (the old behavior).
+    grep -q 'SYSNUM(clock_gettime64)' "$SYSD/sysnums.list" \
+        || sed -i '/^SYSNUM(clock_gettime)$/a SYSNUM(clock_gettime64)' "$SYSD/sysnums.list"
+    #    Anchor on the 32-bit ARM entry of clock_gettime (263): only sysnums-arm.h has it.
+    for h in "$SYSD"/sysnums-*.h; do
+        grep -q 'PR_clock_gettime64' "$h" && continue
+        grep -q '\[ 263 \] = PR_clock_gettime,' "$h" \
+            && sed -i 's/^\([[:space:]]*\)\[ 263 \] = PR_clock_gettime,/&\n\1[ 403 ] = PR_clock_gettime64,/' "$h"
+    done
+    if ! grep -q 'int emulate_clock_gettime64' "$TRD/seccomp.c"; then
+        sed -i 's|^int translate_futex_time64(Tracee \*tracee);$|&\nint emulate_clock_gettime64(Tracee *tracee);|' "$TRD/seccomp.h"
+        cat << 'GETTIME64' >> "$TRD/seccomp.c"
+
+/* clock_gettime64 for the 32-bit ABIs, emulated: read the clock here
+ * and write it with 64-bit fields at SYSARG_2.  Returns the result of
+ * the syscall.  The CPU-time clocks (CLOCK_PROCESS_CPUTIME_ID,
+ * CLOCK_THREAD_CPUTIME_ID and the negative per-process or per-thread
+ * ids) belong to the caller, and PRoot would read its own: they get
+ * ENOSYS, so a glibc with a fallback calls clock_gettime(2).  */
+int emulate_clock_gettime64(Tracee *tracee)
+{
+	struct { int64_t sec; int64_t nsec; } t64;
+	struct timespec ts;
+	int clock = (int) peek_reg(tracee, CURRENT, SYSARG_1);
+	word_t address = peek_reg(tracee, CURRENT, SYSARG_2);
+	int status;
+
+	if (clock < 0 || clock == CLOCK_PROCESS_CPUTIME_ID || clock == CLOCK_THREAD_CPUTIME_ID)
+		return -ENOSYS;
+	if (clock_gettime((clockid_t) clock, &ts) < 0)
+		return -errno;
+	t64.sec  = ts.tv_sec;
+	t64.nsec = ts.tv_nsec;
+	status = write_data(tracee, address, &t64, sizeof(t64));
+	return status < 0 ? -EFAULT : 0;
+}
+GETTIME64
+        awk '/^\tcase PR_accept:$/ && !p { print "\tcase PR_clock_gettime64:"; print "\t\t/* The app filter of Android 8 to 10 traps it (SIGSYS).  */"; print "\t\tset_result_after_seccomp(tracee, emulate_clock_gettime64(tracee));"; print "\t\tbreak;"; print ""; p=1 } { print }' "$TRD/seccomp.c" > "$TRD/seccomp.c.tmp" && mv "$TRD/seccomp.c.tmp" "$TRD/seccomp.c"
+    fi
+    grep -q 'SYSNUM(clock_gettime64)' "$SYSD/sysnums.list" || { echo "!! [IIAB] sysnums.list anchor 'SYSNUM(clock_gettime)' not found"; exit 1; }
+    grep -q '\[ 403 \] = PR_clock_gettime64,' "$SYSD/sysnums-arm.h" || { echo "!! [IIAB] sysnums-arm.h anchor '[ 263 ] = PR_clock_gettime,' not found"; exit 1; }
+    grep -q 'int emulate_clock_gettime64(Tracee \*tracee);' "$TRD/seccomp.h" || { echo "!! [IIAB] seccomp.h anchor 'translate_futex_time64' not found"; exit 1; }
+    grep -q -F 'case PR_clock_gettime64:' "$TRD/seccomp.c" || { echo "!! [IIAB] tracee/seccomp.c anchor 'case PR_accept:' not found"; exit 1; }
+
+    # 9) 403 and 407 at sysenter, on a kernel older than 5.1. Android 11 and later do not trap
+    #    them in the app filter, so steps 7 and 8 do not run there: the kernel answers ENOSYS,
+    #    and kiwix-serve armhf spun at 100 % of one core with no time (Q8, Android 12, 32-bit,
+    #    Linux 4.14). PRoot now traps both at sysenter, as futex_time64 (K2GO-411), and uses the
+    #    same functions. On Linux 5.1 or later the kernel runs them: PRoot does not change them.
+    #    When the app filter traps them (Android 8 to 10), the SIGSYS path still does the work.
+    if ! grep -q 'bool kernel_has_time64_syscalls' "$TRD/seccomp.c"; then
+        sed -i 's|^int translate_futex_time64(Tracee \*tracee);$|&\n#include <stdbool.h>\nbool kernel_has_time64_syscalls(void);|' "$TRD/seccomp.h"
+        cat << 'TIME64ENTER' >> "$TRD/seccomp.c"
+
+#include <stdio.h>       /* sscanf(3), */
+#include <sys/utsname.h> /* uname(2), */
+
+/* Linux 5.1 added the time64 syscalls of the 32-bit ABIs.  Read the
+ * release one time: it does not change while PRoot runs.  */
+bool kernel_has_time64_syscalls(void)
+{
+	static int known = -1;
+	struct utsname uts;
+	int major = 0, minor = 0;
+
+	if (known < 0) {
+		if (uname(&uts) < 0)
+			known = 1; /* the old behavior: the kernel answers */
+		else {
+			sscanf(uts.release, "%d.%d", &major, &minor);
+			known = (major > 5) || (major == 5 && minor >= 1);
+		}
+	}
+	return known == 1;
+}
+TIME64ENTER
+    fi
+    grep -q 'PR_clock_nanosleep_time64' "$SYSD/enter.c" \
+        || { awk '/^\tcase PR_getcwd:/ && !p {
+                print "\tcase PR_clock_nanosleep_time64:"
+                print "\t\t/* K2GO-607: the kernel has no 407 before Linux 5.1.  */"
+                print "\t\tif (!kernel_has_time64_syscalls())"
+                print "\t\t\tstatus = translate_clock_nanosleep_time64(tracee);"
+                print "\t\tbreak;"
+                print ""
+                print "\tcase PR_clock_gettime64:"
+                print "\t\t/* K2GO-607: the kernel has no 403 before Linux 5.1.  */"
+                print "\t\tif (kernel_has_time64_syscalls())"
+                print "\t\t\tbreak;"
+                print "\t\tstatus = emulate_clock_gettime64(tracee);"
+                print "\t\tif (status < 0)"
+                print "\t\t\tbreak;"
+                print "\t\tpoke_reg(tracee, SYSARG_RESULT, 0);"
+                print "\t\tset_sysnum(tracee, PR_void);"
+                print "\t\tbreak;"
+                print ""
+                p=1 } { print }' "$SYSD/enter.c" > "$SYSD/enter.c.tmp" && mv "$SYSD/enter.c.tmp" "$SYSD/enter.c"; }
+    #    The trace filter gets 403 and 407 only on a kernel older than 5.1, so a newer kernel
+    #    has no extra stop: glibc calls 403 on every clock read when the vDSO has no 64-bit one.
+    grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" \
+        || { awk '/^\tstatus = set_seccomp_filters\(filtered_sysnums\);$/ && !p {
+                print "\t/* K2GO-607: 403 and 407 of the 32-bit ABIs, only when the kernel"
+                print "\t * has no time64 syscalls (Linux older than 5.1): see enter.c.  */"
+                print "\tif (!kernel_has_time64_syscalls()) {"
+                print "\t\tstatic FilteredSysnum time64_sysnums[] = {"
+                print "\t\t\t{ PR_clock_nanosleep_time64, 0 },"
+                print "\t\t\t{ PR_clock_gettime64, 0 },"
+                print "\t\t\tFILTERED_SYSNUM_END,"
+                print "\t\t};"
+                print "\t\tstatus = merge_filtered_sysnums(tracee->ctx, &filtered_sysnums, time64_sysnums);"
+                print "\t\tif (status < 0)"
+                print "\t\t\treturn status;"
+                print "\t}"
+                print ""
+                p=1 } { print }' "$SYSD/seccomp.c" > "$SYSD/seccomp.c.tmp" && mv "$SYSD/seccomp.c.tmp" "$SYSD/seccomp.c"; }
+    grep -q '^bool kernel_has_time64_syscalls(void);' "$SYSD/seccomp.c" \
+        || sed -i 's|^#include "syscall/seccomp.h"$|&\nbool kernel_has_time64_syscalls(void); /* tracee/seccomp.c, K2GO-607 */|' "$SYSD/seccomp.c"
+    #    The child builds the filter after PTRACE_TRACEME, so its uname(2) is traced, and -k
+    #    (the app sets -k 6.17.0-PRoot-IIAB) makes it say 6.17: the filter then had no 403 and
+    #    no 407. Read the release in the tracer, before the fork; the child keeps that value.
+    grep -q 'K2GO-607: read the kernel release here' "$TRD/event.c" \
+        || sed -i 's|^\tmem_prepare_before_first_execve(tracee);$|&\n\n\t/* K2GO-607: read the kernel release here, in the tracer.  The child\n\t * builds the seccomp filter after PTRACE_TRACEME: its uname(2) is\n\t * traced, and -k changes the release that it gets.  */\n\t(void) kernel_has_time64_syscalls();|' "$TRD/event.c"
+    grep -q 'K2GO-607: read the kernel release here' "$TRD/event.c" || { echo "!! [IIAB] tracee/event.c anchor 'mem_prepare_before_first_execve(tracee);' not found"; exit 1; }
+    grep -q 'bool kernel_has_time64_syscalls(void);' "$TRD/seccomp.h" || { echo "!! [IIAB] seccomp.h anchor 'translate_futex_time64' not found"; exit 1; }
+    grep -q -F 'case PR_clock_gettime64:' "$SYSD/enter.c" || { echo "!! [IIAB] enter.c anchor 'case PR_getcwd:' not found"; exit 1; }
+    grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" || { echo "!! [IIAB] syscall/seccomp.c anchor 'status = set_seccomp_filters(filtered_sysnums);' not found"; exit 1; }
+    grep -q '^bool kernel_has_time64_syscalls(void);' "$SYSD/seccomp.c" || { echo "!! [IIAB] syscall/seccomp.c anchor '#include \"syscall/seccomp.h\"' not found"; exit 1; }
 
     # --- ADFA-5334 (ADR-5334): translate fchmodat2 (452) like fchmodat, mirroring faccessat2. ---
     # glibc>=2.39 restores directory modes via fchmodat2; proot passes it through untranslated, so
