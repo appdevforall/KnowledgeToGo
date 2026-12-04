@@ -1287,6 +1287,7 @@ public class LibraryActivity extends AppCompatActivity
         LocalHotspotManager.get().stop(() -> hotspotTornDown = true);
         org.appdevforall.k2go.networkpolicy.presentation.MeteredNetworkObserver.clearNotice(this);   // K2GO-580
         org.appdevforall.k2go.RsyncManager.deleteDaemonLog(this);   // K2GO-584: no share log after Turn off
+        org.appdevforall.k2go.RsyncManager.deleteSecrets(this);     // K2GO-481: no rsync password after Turn off
         // ADFA-4834: minimal shutdown feedback — a status line + the service currently stopping,
         // shown over the exit animation and kept until the environment is really stopped, so we
         // never bounce back to the Library mid-shutdown. Works with or without the Lottie.

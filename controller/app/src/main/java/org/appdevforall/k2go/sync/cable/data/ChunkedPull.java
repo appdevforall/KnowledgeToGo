@@ -140,7 +140,7 @@ public final class ChunkedPull {
     private void run() {
         try {
             rsyncBin = new File(app.getApplicationInfo().nativeLibraryDir, "librsync.so");
-            secrets = new SecretStore(app.getCacheDir());
+            secrets = new SecretStore(RsyncManager.secretsDir(app));
             passFile = secrets.writeClientPassword(pass);
 
             List<TransferChunk.FileEntry> files = list();

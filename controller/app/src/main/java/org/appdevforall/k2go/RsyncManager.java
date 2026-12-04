@@ -82,7 +82,7 @@ public class RsyncManager implements TransportEngine {
                 pidFile.delete();
             }
 
-            secretStore = new SecretStore(cacheDir);
+            secretStore = new SecretStore(secretsDir(context));
             File secretsFile = secretStore.writeServerSecrets(config.user, pass);
 
             // K2GO-549: the share is the box root. A copy never carries its records. An exception
@@ -136,7 +136,7 @@ public class RsyncManager implements TransportEngine {
                     return;
                 }
 
-                secretStore = new SecretStore(context.getCacheDir());
+                secretStore = new SecretStore(secretsDir(context));
                 File passFile = secretStore.writeClientPassword(pass);
 
                 String remoteUrl = RsyncConfig.buildRemoteUrl(user, hostIp, port, config.moduleName);
@@ -312,7 +312,7 @@ public class RsyncManager implements TransportEngine {
                     return;
                 }
 
-                secretStore = new SecretStore(context.getCacheDir());
+                secretStore = new SecretStore(secretsDir(context));
                 File passFile = secretStore.writeClientPassword(pass);
 
                 String remoteUrl = RsyncConfig.buildRemoteUrl(user, hostIp, port, config.moduleName);
@@ -387,6 +387,25 @@ public class RsyncManager implements TransportEngine {
     /** K2GO-584 (privacy): Turn off removes a share log left by a process that died while sharing. */
     public static void deleteDaemonLog(Context context) {
         new File(context.getCacheDir(), DAEMON_LOG).delete();
+    }
+
+    /**
+     * K2GO-481 (F8): the rsync password files. Not in the cache dir: Android trims the cache when
+     * the disk is low, and a copy then failed its login again and again. Not backed up.
+     */
+    public static File secretsDir(Context context) {
+        File dir = new File(context.getNoBackupFilesDir(), "clone-secrets");
+        if (!dir.isDirectory() && !dir.mkdirs()) Log.w(TAG, "could not create the secrets dir");
+        return dir;
+    }
+
+    /**
+     * K2GO-481 (F8): removes password files that a process left when it died during a share or a
+     * copy. Also the files of an older version, which kept them in the cache dir.
+     */
+    public static void deleteSecrets(Context context) {
+        new SecretStore(secretsDir(context)).clear();
+        new SecretStore(context.getCacheDir()).clear();
     }
 
     /**
