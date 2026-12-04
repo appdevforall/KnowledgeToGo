@@ -364,7 +364,8 @@ public final class ChunkedPull {
         AtomicBoolean silent = new AtomicBoolean();
         Thread watch = new Thread(() -> {
             try {
-                while (p.isAlive()) {
+                // Ends by the interrupt in the finally below (Process.isAlive needs API 26).
+                while (!Thread.currentThread().isInterrupted()) {
                     Thread.sleep(1000);
                     if (System.currentTimeMillis() - lastLine.get() > CopyStall.LIMIT_MS) {
                         silent.set(true);
