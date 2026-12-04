@@ -73,6 +73,7 @@ public final class CloneLinkRows {
     private Probe probe;                // receiver: the last Wi-Fi check, null before the first
     private boolean senderSide;
     private boolean hotspotMode;
+    private boolean sharing = true;      // sender: the share is on (CloneFragment owns it)
     private LocalHotspotManager.State hotspot;
     private Boolean peerWifi;            // sender: the receiver's verdict over the cable, null when unknown
     private long wifiRate = -1;          // receiver: bytes/s on Wi-Fi during a pull, -1 when no pull runs
@@ -152,13 +153,17 @@ public final class CloneLinkRows {
     /** Sender: the receiver's Wi-Fi verdict arrived over the cable. */
     public void showPeerWifi(Boolean reaches, boolean hotspotMode, LocalHotspotManager.State hs) {
         peerWifi = reaches;
-        showSender(hotspotMode, hs);
+        showSender(hotspotMode, hs, sharing);
     }
 
-    /** Sender: the Wi-Fi row shows its own hotspot, or that it shares over the Wi-Fi network. */
-    public void showSender(boolean hotspotMode, LocalHotspotManager.State hs) {
+    /**
+     * Sender: the Wi-Fi row shows its own hotspot, or that it shares over the Wi-Fi network.
+     * {@code sharing}: false after the user stopped sharing (K2GO-481).
+     */
+    public void showSender(boolean hotspotMode, LocalHotspotManager.State hs, boolean sharing) {
         stopChecks();
         senderSide = true;
+        this.sharing = sharing;
         this.hotspotMode = hotspotMode;
         hotspot = hs;
         showWifi();
@@ -270,8 +275,8 @@ public final class CloneLinkRows {
         if (senderSide) {
             WifiLink.Band band = hotspotMode ? WifiLink.Band.NONE : WifiLink.band(ownFrequency(c));
             int clients = hotspot != null ? hotspot.clients : -1;
-            LinkRule.Row row = LinkRule.send(hotspotMode, hotspotPhase(hotspot), clients, band, peerWifi, cableLinked(),
-                    wifiPeer);
+            LinkRule.Row row = !sharing ? LinkRule.notSharing()
+                    : LinkRule.send(hotspotMode, hotspotPhase(hotspot), clients, band, peerWifi, cableLinked(), wifiPeer);
             wifiTitle.setText(hotspotMode ? R.string.k2go_clone_link_wifi : R.string.k2go_wifi);
             paint(wifiIcon, wifiDetail, wifiBadge, row, band, clients, 0);
             return;
@@ -350,6 +355,7 @@ public final class CloneLinkRows {
             case PEER_ON_WIFI: return R.string.k2go_clone_link_peer_on_wifi;
             case PEER_DONE_WIFI: return R.string.k2go_clone_link_peer_done_wifi;
             case PEER_STOPPED_WIFI: return R.string.k2go_clone_link_peer_stopped_wifi;
+            case NOT_SHARING: return R.string.k2go_clone_link_not_sharing;
             case WAITING_CODE: return R.string.k2go_clone_link_waiting_code;
             case FOUND_HOTSPOT: return R.string.k2go_clone_link_wifi_found;
             case FOUND_NETWORK: return R.string.k2go_clone_link_wifi_found_network;

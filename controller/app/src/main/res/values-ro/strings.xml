@@ -1698,4 +1698,6 @@
     <string name="k2go_clone_cancel_msg">Dacă oprești acum, biblioteca de pe acest telefon poate rămâne copiată doar parțial și nu o poți folosi până nu se termină o copiere. Ca să continui mai târziu, scanează din nou codul telefonului care trimite. Copierea continuă de unde s-a oprit.</string>
     <string name="k2go_clone_cancel_keep">Continuă copierea</string>
     <string name="k2go_clone_cancel_confirm">Oprește copierea</string>
+    <string name="k2go_damaged_clone_body_id">Copierea %1$s de pe celălalt telefon s-a oprit înainte de final și sistemul nu poate porni. Încercați din nou copierea sau recuperați cu o copie de rezervă ori cu o instalare nouă.</string>
+    <string name="k2go_clone_link_not_sharing">Nu se partajează. Atingeți Începe partajarea pentru a partaja din nou.</string>
 </resources>

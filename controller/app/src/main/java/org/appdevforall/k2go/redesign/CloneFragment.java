@@ -609,7 +609,8 @@ public class CloneFragment extends Fragment {
             linkRows.setVisible(true);   // its Wi-Fi check follows the transfer state in renderReceive
         } else {
             linkRows.setVisible(systemPresent);
-            linkRows.showSender(hsMode.isHotspot(), LocalHotspotManager.get().state().getValue());
+            linkRows.showSender(hsMode.isHotspot(), LocalHotspotManager.get().state().getValue(),
+                    daemonStarted || daemonStarting);
         }
 
         if (side == Side.RECEIVE) {
@@ -965,6 +966,7 @@ public class CloneFragment extends Fragment {
         SyncHandshakeHelper.SyncCredentials creds = SyncHandshakeHelper.parsePayload(json);
         if (creds == null) { Toast.makeText(requireContext(), getString(R.string.k2go_clone_toast_code_invalid), Toast.LENGTH_LONG).show(); return; }
         if (!archCompatible(creds.archBits)) { showIncompat(creds.archBits); return; }   // ADFA-4784
+        pasteCode.collapse();   // K2GO-481: the code is used; do not keep its password on the screen
         CableSession.get().paired(json);   // K2GO-576: the pairing of this copy (QR or cable)
         probeOrWarnEmpty(creds);   // ADFA-4786
     }
@@ -1157,7 +1159,9 @@ public class CloneFragment extends Fragment {
                 pbar.setProgressCompat(st.percent, true);
                 pStatus.setText(getString(R.string.k2go_clone_copying));
                 pFile.setText(st.file);
-                pStats.setText(getString(R.string.k2go_clone_progress_stats, st.percent, st.speed, st.eta));
+                // K2GO-481: before the first speed report the values are empty; show no half sentence.
+                pStats.setText(st.speed.isEmpty() || st.eta.isEmpty() ? ""
+                        : getString(R.string.k2go_clone_progress_stats, st.percent, st.speed, st.eta));
             } else {
                 setBarIndeterminate(true);
                 pStatus.setText(ph == SyncTransferState.Phase.CALCULATING ? getString(R.string.k2go_clone_calculating) : getString(R.string.k2go_clone_connecting));

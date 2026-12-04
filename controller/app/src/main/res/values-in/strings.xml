@@ -1703,4 +1703,6 @@
     <string name="k2go_clone_cancel_msg">Jika Anda berhenti sekarang, perpustakaan di ponsel ini bisa tetap tersalin hanya sebagian, dan Anda tidak dapat menggunakannya sampai penyalinan selesai. Untuk melanjutkan nanti, pindai lagi kode ponsel pengirim. Penyalinan berlanjut dari tempat penyalinan berhenti.</string>
     <string name="k2go_clone_cancel_keep">Lanjutkan menyalin</string>
     <string name="k2go_clone_cancel_confirm">Hentikan penyalinan</string>
+    <string name="k2go_damaged_clone_body_id">Penyalinan %1$s dari ponsel lain berhenti sebelum selesai, dan sistem tidak dapat dimulai. Coba salin lagi, atau pulihkan dengan cadangan atau instalasi baru.</string>
+    <string name="k2go_clone_link_not_sharing">Tidak sedang berbagi. Ketuk Mulai berbagi untuk berbagi lagi.</string>
 </resources>

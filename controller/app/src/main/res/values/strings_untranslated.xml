@@ -10,6 +10,4 @@
   strings.xml.
 -->
 <resources>
-    <!-- K2GO-481: "Copy interrupted" dialog after a Clone receive did not finish. %1$s = the 4-character ID of the copy (for example K7MF). -->
-    <string name="k2go_damaged_clone_body_id" translatable="false">The copy %1$s from the other phone stopped before it finished, and the system can\'t start. Try the copy again, or recover with a backup or a new install.</string>
 </resources>

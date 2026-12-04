@@ -1774,4 +1774,6 @@
     <string name="k2go_clone_cancel_msg">Si la detienes ahora, la biblioteca de este teléfono puede quedar copiada solo en parte, y no podrás usarla hasta que una copia termine. Para continuar después, vuelve a escanear el código del teléfono que envía. La copia continúa desde donde se detuvo.</string>
     <string name="k2go_clone_cancel_keep">Seguir copiando</string>
     <string name="k2go_clone_cancel_confirm">Detener la copia</string>
+    <string name="k2go_damaged_clone_body_id">La copia %1$s desde el otro teléfono se detuvo antes de terminar y el sistema no puede iniciar. Intenta la copia de nuevo, o recupéralo con un respaldo o una instalación nueva.</string>
+    <string name="k2go_clone_link_not_sharing">No se está compartiendo. Toca Empezar a compartir para compartir de nuevo.</string>
 </resources>

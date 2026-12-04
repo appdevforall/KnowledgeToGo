@@ -1701,4 +1701,6 @@
     <string name="k2go_clone_cancel_msg">إذا أوقفت النسخ الآن، فقد تبقى المكتبة على هذا الهاتف منسوخة جزئيًا فقط، ولا يمكنك استخدامها حتى يكتمل النسخ. للمتابعة لاحقًا، امسح رمز الهاتف المُرسِل مرة أخرى. يتابع النسخ من حيث توقف.</string>
     <string name="k2go_clone_cancel_keep">متابعة النسخ</string>
     <string name="k2go_clone_cancel_confirm">إيقاف النسخ</string>
+    <string name="k2go_damaged_clone_body_id">توقف النسخ %1$s من الهاتف الآخر قبل أن ينتهي، ولا يمكن تشغيل النظام. أعد محاولة النسخ، أو استعد النظام من نسخة احتياطية أو بتثبيت جديد.</string>
+    <string name="k2go_clone_link_not_sharing">لا توجد مشاركة الآن. اضغط بدء المشاركة للمشاركة مرة أخرى.</string>
 </resources>

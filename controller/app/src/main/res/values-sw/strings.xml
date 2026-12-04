@@ -1717,4 +1717,6 @@
     <string name="k2go_clone_cancel_msg">Ukisimamisha sasa, maktaba kwenye simu hii inaweza kubaki imenakiliwa kwa sehemu tu, na huwezi kuitumia hadi kunakili kukamilike. Ili kuendelea baadaye, changanua tena msimbo wa simu inayotuma. Kunakili kunaendelea kutoka mahali kuliposimama.</string>
     <string name="k2go_clone_cancel_keep">Endelea kunakili</string>
     <string name="k2go_clone_cancel_confirm">Simamisha kunakili</string>
+    <string name="k2go_damaged_clone_body_id">Unakili %1$s kutoka simu nyingine ulisimama kabla ya kumalizika, na mfumo hauwezi kuanza. Jaribu kunakili tena, au rejesha kwa nakala rudufu au usakinishaji mpya.</string>
+    <string name="k2go_clone_link_not_sharing">Hakuna kushiriki. Gusa Anza kushiriki ili kushiriki tena.</string>
 </resources>

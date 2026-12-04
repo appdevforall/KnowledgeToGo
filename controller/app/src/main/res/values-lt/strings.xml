@@ -1716,4 +1716,6 @@
     <string name="k2go_clone_cancel_msg">Jei sustabdysite dabar, šio telefono biblioteka gali likti nukopijuota tik iš dalies, ir negalėsite jos naudoti, kol kopijavimas nebus baigtas. Norėdami tęsti vėliau, dar kartą nuskaitykite siunčiančio telefono kodą. Kopijavimas tęsiamas nuo ten, kur sustojo.</string>
     <string name="k2go_clone_cancel_keep">Tęsti kopijavimą</string>
     <string name="k2go_clone_cancel_confirm">Sustabdyti kopijavimą</string>
+    <string name="k2go_damaged_clone_body_id">Kopijavimas %1$s iš kito telefono sustojo nepasibaigęs, ir sistema negali pasileisti. Bandykite kopijuoti dar kartą arba atkurkite iš atsarginės kopijos ar nauju diegimu.</string>
+    <string name="k2go_clone_link_not_sharing">Nebendrinama. Palieskite Pradėti bendrinti, kad bendrintumėte dar kartą.</string>
 </resources>

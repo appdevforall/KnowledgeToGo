@@ -124,8 +124,12 @@ public final class CodeText {
             apply();
         }
 
-        /** Close the field, for example when the flow starts over. */
+        /**
+         * Close the field and forget its text, for example when the flow starts over. K2GO-481: the
+         * code holds a temporary password, so it must not stay on the screen after its use.
+         */
         public void collapse() {
+            field.setText("");
             expanded = false;
             apply();
         }
