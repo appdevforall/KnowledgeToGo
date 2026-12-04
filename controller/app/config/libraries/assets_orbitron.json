@@ -1,0 +1,12 @@
+{
+  "uniqueId": "assets:orbitron",
+  "name": "Orbitron",
+  "licenses": [
+    "OFL-1.1"
+  ],
+  "description": "Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: \"Orbitron\".",
+  "scm": {
+    "url": "https://github.com/theleagueof/orbitron"
+  },
+  "tag": "assets"
+}

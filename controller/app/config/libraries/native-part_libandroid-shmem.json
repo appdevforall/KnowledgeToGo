@@ -1,0 +1,12 @@
+{
+  "uniqueId": "native-part:libandroid-shmem",
+  "name": "libandroid-shmem (in PRoot)",
+  "licenses": [
+    "BSD-3-Clause"
+  ],
+  "description": "Copyright (c) 2013, Sergii Pylypenko. Copyright (c) 2017, Fredrik Fornwall.",
+  "scm": {
+    "url": "https://github.com/termux/libandroid-shmem"
+  },
+  "tag": "native"
+}

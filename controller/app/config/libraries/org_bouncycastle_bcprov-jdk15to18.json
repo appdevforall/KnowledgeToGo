@@ -1,0 +1,10 @@
+{
+  "uniqueId": "org.bouncycastle:bcprov-jdk15to18",
+  "name": "Bouncy Castle Provider",
+  "licenses": [],
+  "description": "Copyright (c) 2000-2024 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org). The Bouncy Castle License is the MIT License.",
+  "website": "https://www.bouncycastle.org",
+  "scm": {
+    "url": "https://github.com/bcgit/bc-java"
+  }
+}

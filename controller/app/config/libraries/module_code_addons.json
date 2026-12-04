@@ -1,0 +1,13 @@
+{
+  "uniqueId": "module:code_addons",
+  "name": "Code on the Go add-ons",
+  "licenses": [
+    "AGPL-3.0-or-later"
+  ],
+  "description": "Add-ons, templates and snippets for Code on the Go, from addons.appdevforall.org. Each add-on has its own source tarball in the gallery.",
+  "website": "https://addons.appdevforall.org",
+  "tag": "library",
+  "scm": {
+    "url": "https://github.com/appdevforall/plugin-examples"
+  }
+}

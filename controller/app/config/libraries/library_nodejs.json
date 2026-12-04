@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:nodejs",
+  "name": "Node.js",
+  "licenses": [
+    "MIT"
+  ],
+  "description": "Copyright Node.js contributors.",
+  "website": "https://nodejs.org",
+  "scm": {
+    "url": "https://github.com/nodejs/node"
+  },
+  "tag": "library"
+}

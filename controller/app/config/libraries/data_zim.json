@@ -1,0 +1,8 @@
+{
+  "uniqueId": "data:zim",
+  "name": "Kiwix content (ZIM files)",
+  "licenses": [],
+  "description": "Each ZIM file has its own license, for example CC BY-SA for Wikipedia. Kiwix shows it for each title.",
+  "website": "https://library.kiwix.org",
+  "tag": "data"
+}

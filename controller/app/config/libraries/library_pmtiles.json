@@ -1,0 +1,13 @@
+{
+  "uniqueId": "library:pmtiles",
+  "name": "PMTiles",
+  "licenses": [
+    "BSD-3-Clause"
+  ],
+  "description": "Copyright (c) 2021 Protomaps LLC. The maps module uses it to cut map files.",
+  "website": "https://protomaps.com",
+  "scm": {
+    "url": "https://github.com/protomaps/go-pmtiles"
+  },
+  "tag": "library"
+}

@@ -1,0 +1,13 @@
+{
+  "uniqueId": "native-part:ncurses",
+  "name": "ncurses (in nano and less)",
+  "licenses": [
+    "X11-distribute-modifications-variant"
+  ],
+  "description": "Copyright 2018-2024 Thomas E. Dickey. Copyright 1998-2017 Free Software Foundation, Inc.",
+  "website": "https://invisible-island.net/ncurses/",
+  "scm": {
+    "url": "https://github.com/ThomasDickey/ncurses-snapshots"
+  },
+  "tag": "native"
+}

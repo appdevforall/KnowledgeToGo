@@ -1,0 +1,14 @@
+{
+  "uniqueId": "native:libless.so",
+  "name": "less",
+  "licenses": [
+    "GPL-3.0-or-later",
+    "BSD-2-Clause"
+  ],
+  "description": "Copyright (C) 1984-2024 Mark Nudelman. You can use less under the GPL-3.0 or under the Less License (BSD-2-Clause style). Includes ncurses (X11 license, ncurses variant). Built from termux-packages by tools/proot-builder.",
+  "website": "https://www.greenwoodsoftware.com/less/",
+  "scm": {
+    "url": "https://github.com/gwsw/less"
+  },
+  "tag": "native"
+}
