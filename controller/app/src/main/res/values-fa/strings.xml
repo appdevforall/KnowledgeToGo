@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS کار می‌کند — ذخیره شد</string>
     <string name="user_initiated_conn">اتصال آغازشده توسط کاربر</string>
     <string name="watchdog_channel_desc">اطمینان می‌دهد که سرویس‌ها هنگام خاموش بودن صفحه فعال بمانند.</string>
-    <string name="watchdog_channel_name">سرویس Watchdog K2Go</string>
-    <string name="install_channel_name">نصب‌کننده K2Go</string>
+    <string name="watchdog_channel_name">سرویس Watchdog</string>
+    <string name="install_channel_name">نصب‌کننده</string>
     <string name="install_channel_desc">پیشرفت را در حین نصب Knowledge to Go نمایش می‌دهد.</string>
     <string name="install_notif_title">در حال نصب Knowledge to Go</string>
     <string name="install_notif_cancel">لغو</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"۱. از دستگاه دیگر بخواهید به Hotspot شما متصل شود.\n۲. این QR را با هر دوربین معمولی اسکن کنید."</string>
     <string name="terminal_locked">Terminal قفل شد (پیمایش فعال است)</string>
     <string name="terminal_unlocked">Terminal باز شد (برای پنهان کردن به پایین بکشید)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">جلسات ترمینال را در پس‌زمینه فعال نگه می‌دارد.</string>
-    <string name="terminal_notif_title">ترمینال K2Go فعال است</string>
-    <string name="terminal_notif_text">یک جلسه ترمینال در پس‌زمینه در حال اجراست.</string>
+    <string name="terminal_notif_title">ترمینال فعال است</string>
+    <string name="terminal_notif_text">یک جلسه ترمینال Knowledge to Go در پس‌زمینه در حال اجراست.</string>
     <string name="terminal_crash_title">خرابی راه‌اندازی Terminal</string>
     <string name="terminal_copied_toast">متن کپی شد</string>
     <string name="sessions_title">جلسه‌ها</string>
@@ -425,7 +425,7 @@
     <string name="feedback_send">ارسال</string>
     <string name="feedback_empty_message">لطفاً ابتدا بازخورد خود را بنویسید.</string>
     <string name="feedback_no_email_app">هیچ برنامه ایمیلی یافت نشد.</string>
-    <string name="crash_report_title">K2Go به‌طور غیرمنتظره بسته شد</string>
+    <string name="crash_report_title">Knowledge to Go به‌طور غیرمنتظره بسته شد</string>
     <string name="crash_report_subtitle">این گزارش را ارسال کنید تا به رفع آن کمک کنیم؟ می‌توانید موارد گنجانده‌شده را در پایین بررسی کنید.</string>
     <string name="crash_report_send">ارسال گزارش</string>
     <string name="crash_report_dismiss">رد کردن</string>
@@ -490,7 +490,7 @@
     <string name="k2go_back">بازگشت</string>
     <string name="k2go_choose_edition">یک نسخه انتخاب کنید</string>
     <string name="k2go_copy_from_phone">کپی از یک گوشی</string>
-    <string name="k2go_clone_subtitle">برنامه K2Go و کتابخانه‌اش را روی گوشی دیگری کپی کنید</string>
+    <string name="k2go_clone_subtitle">برنامه Knowledge to Go و کتابخانه‌اش را روی گوشی دیگری کپی کنید</string>
     <string name="k2go_get_started">شروع کنید</string>
     <string name="k2go_hotspot">هات‌اسپات</string>
     <string name="k2go_internet_download">دانلود اینترنتی</string>
@@ -519,8 +519,8 @@
     <string name="k2go_storage">حافظه</string>
     <string name="k2go_step1_note">برنامه‌ها همان نرم‌افزارهایی هستند که محتوا را باز می‌کنند. مواردی را که می‌خواهید انتخاب کنید. محتوای برنامه‌ها را می‌توانید در گام ۲ اضافه کنید.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">به K2Go اجازه می‌دهد اعلان‌هایی دربارهٔ پیشرفت دانلود ارسال کند</string>
-    <string name="k2go_perm_keep_running_sub">به K2Go اجازه می‌دهد در پس‌زمینه به اجرا ادامه دهد</string>
+    <string name="k2go_perm_notifications_sub">به Knowledge to Go اجازه می‌دهد اعلان‌هایی دربارهٔ پیشرفت دانلود ارسال کند</string>
+    <string name="k2go_perm_keep_running_sub">به Knowledge to Go اجازه می‌دهد در پس‌زمینه به اجرا ادامه دهد</string>
     <string name="k2go_perm_storage_sub">ذخیره و اشتراک‌گذاری محتوا در این دستگاه</string>
     <string name="k2go_internet_download_sub">سیستم + محتوا · بیش از ۳ گیگابایت</string>
     <string name="k2go_receive">دریافت</string>
@@ -528,15 +528,15 @@
     <string name="k2go_back_link">‹ بازگشت</string>
     <string name="k2go_wiz_choose_language">انتخاب زبان</string>
     <string name="k2go_wiz_language_sub">زبان برنامه و محتوا را تنظیم می‌کند.</string>
-    <string name="k2go_wiz_permissions_title">به K2Go مجوز بده</string>
+    <string name="k2go_wiz_permissions_title">به Knowledge to Go مجوز بده</string>
     <string name="k2go_wiz_permissions_sub">دسترسی‌های زیر ضروری هستند. ممکن است برنامه هنگام اشتراک‌گذاری کتابخانه‌تان دسترسی‌های بیشتری بخواهد.</string>
     <string name="k2go_continue">ادامه</string>
     <string name="k2go_wiz_setup_sub">انتخاب کنید چگونه کتابخانه‌تان را دریافت کنید</string>
     <string name="k2go_settings_language">زبان</string>
     <string name="k2go_settings_about">درباره</string>
     <string name="k2go_settings_advanced">پیشرفته</string>
-    <string name="k2go_settings_turn_off">خاموش کردن K2Go</string>
-    <string name="k2go_settings_running_note">K2Go تا زمانی که آن را خاموش کنید در پس‌زمینه اجرا می‌ماند.</string>
+    <string name="k2go_settings_turn_off">خاموش کردن Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go تا زمانی که آن را خاموش کنید در پس‌زمینه اجرا می‌ماند.</string>
     <string name="k2go_settings_theme">پوسته</string>
     <string name="k2go_settings_help">راهنما</string>
     <string name="k2go_settings_send_feedback">ارسال بازخورد</string>
@@ -544,7 +544,7 @@
     <string name="k2go_theme_light">روشن</string>
     <string name="k2go_theme_system">مطابق سیستم</string>
     <string name="k2go_theme_dark">تیره</string>
-    <string name="k2go_settings_turnoff_title">K2Go خاموش شود؟</string>
+    <string name="k2go_settings_turnoff_title">Knowledge to Go خاموش شود؟</string>
     <string name="k2go_settings_turnoff_msg">این کتابخانه را متوقف و برنامه را می‌بندد. برای خروج اما نگه‌داشتن برنامه در پس‌زمینه، دکمهٔ خانه یا بازگشت را بزنید.</string>
     <string name="k2go_settings_turnoff_confirm">خاموش کردن</string>
     <string name="k2go_settings_app_version">نسخه برنامه</string>
@@ -625,7 +625,7 @@
     <string name="deepop_notif_cancel">لغو</string>
     <string name="k2go_clone_channel_name">کلون</string>
     <string name="k2go_clone_channel_desc">انتقال دستگاه‌به‌دستگاه را در حال اجرا نگه می‌دارد</string>
-    <string name="k2go_clone_notif_text">در حال انتقال K2Go به دستگاه دیگر.</string>
+    <string name="k2go_clone_notif_text">در حال انتقال Knowledge to Go به دستگاه دیگر.</string>
     <string name="k2go_bj_finish">پایان</string>
     <string name="k2go_bj_wait_title">این کار ممکن است زمان‌بر باشد</string>
     <string name="k2go_bj_wait_body">K2Go را باز نگه دارید. دکمهٔ بازگشت یا خانه را بزنید تا در پس‌زمینه اجرا بماند. وقتی انتقال کامل شد، می‌توانید روی اعلان بزنید تا به K2Go بازگردید.</string>
@@ -676,7 +676,7 @@
     <string name="k2go_clone_everything_note">همه چیز را روی دستگاه جدید کپی می‌کند، از جمله همهٔ برنامه‌ها و محتوا.</string>
     <string name="k2go_clone_exact_size">اندازهٔ دقیق کپی پس از اتصال نمایش داده می‌شود.</string>
     <string name="k2go_clone_from_other_hdr">از گوشی دیگر</string>
-    <string name="k2go_clone_get_version_note">این نسخهٔ K2Go روی این تلفن نصب نمی‌شود. K2Go را از تلفنی با سخت‌افزار مشابه نصب کنید یا برنامهٔ K2Go را از منبع دیگری دانلود کنید.</string>
+    <string name="k2go_clone_get_version_note">این نسخهٔ Knowledge to Go روی این تلفن نصب نمی‌شود. برنامه را از تلفنی با سخت‌افزار مشابه نصب کنید یا آن را از منبع دیگری دانلود کنید.</string>
     <string name="k2go_clone_installed_copy">نصب شد؟ حالا کتابخانه را کپی کنید.</string>
     <string name="k2go_clone_incompat_why_long">برنامهٔ K2Go شامل برنامه‌هایی است که برای سخت‌افزار یک تلفن ساخته شده‌اند. اگر دو تلفن سخت‌افزار مشابه نداشته باشند، نمی‌توانید K2Go را به دستگاه دیگر اضافه کنید.</string>
     <string name="k2go_clone_nothing_to_replace">چیزی برای جایگزینی نیست</string>
@@ -776,7 +776,7 @@
     <string name="k2go_reading">در حال خواندن</string>
     <string name="k2go_clone_chooser_send_code">ارسال کد انتقال</string>
     <string name="k2go_clone_scan_prompt_receive">کد انتقال گوشی دیگر را اسکن کنید</string>
-    <string name="k2go_clone_chooser_share_app">اشتراک‌گذاری برنامه K2Go</string>
+    <string name="k2go_clone_chooser_share_app">اشتراک‌گذاری برنامه Knowledge to Go</string>
     <string name="k2go_clone_calculating">در حال محاسبه آنچه باید کپی شود…</string>
     <string name="k2go_clone_rcv_join_caption">در تنظیمات گوشی خود به Wi-Fi گوشی دیگر (یا هات‌اسپات آن) متصل شوید.</string>
     <string name="k2go_clone_rcv_scan_caption">اکنون کد انتقال گوشی دیگر را اسکن کنید.</string>
@@ -808,7 +808,7 @@
     <string name="k2go_lang_search_hint">جستجوی زبان‌ها</string>
     <string name="k2go_lang_all">همه زبان‌ها</string>
     <string name="k2go_lang_helper_system">گوشی شما روی %1$s تنظیم شده است. اگر می‌خواهید از زبان دیگری استفاده کنید، روی منو بزنید و یک زبان انتخاب کنید.</string>
-    <string name="k2go_lang_helper_specific">برنامهٔ K2Go و محتوا به زبان %1$s خواهد بود.</string>
+    <string name="k2go_lang_helper_specific">برنامهٔ Knowledge to Go و محتوا به زبان %1$s خواهد بود.</string>
     <string name="k2go_lang_settings_sub">زبان برنامه و محتوا را جداگانه تنظیم کنید.</string>
     <string name="k2go_lang_app_label">زبان برنامه</string>
     <string name="k2go_lang_content_label">زبان محتوا</string>
@@ -1127,11 +1127,11 @@
     <string name="k2go_dash_services_failed">بازسازی شد، اما سرویس‌ها به‌موقع راه‌اندازی نشدند</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">می‌توانید سیستم خود را در یک فایل ذخیره کنید، از یک نسخهٔ پشتیبان بازیابی کنید یا K2Go را از ابتدا دوباره نصب کنید</string>
-    <string name="k2go_br_desc">می‌توانید سیستم خود را در یک فایل ذخیره کنید، از یک نسخهٔ پشتیبان بازیابی کنید یا K2Go را از ابتدا دوباره نصب کنید. K2Go در حین انجام هر یک از این کارها اشتراک‌گذاری محتوا با دیگران را متوقف می‌کند.</string>
+    <string name="k2go_br_desc">می‌توانید سیستم خود را در یک فایل ذخیره کنید، از یک نسخهٔ پشتیبان بازیابی کنید یا Knowledge to Go را از ابتدا دوباره نصب کنید. برنامه در حین انجام هر یک از این کارها اشتراک‌گذاری محتوا با دیگران را متوقف می‌کند.</string>
     <string name="k2go_damaged_body">راه‌اندازی پیش از اتمام متوقف شد و سیستم شروع نمی‌شود. برای بازیابی می‌توانید یک نسخهٔ پشتیبان را بازیابی کنید یا سیستم را از ابتدا نصب مجدد کنید.</string>
     <string name="k2go_damaged_recover">بازیابی…</string>
     <string name="k2go_reinstall_title">نصب مجدد سیستم</string>
-    <string name="k2go_reinstall_sub">K2Go و محتوا را روی این دستگاه پاک کنید و یک سیستم تازه از ابتدا نصب کنید</string>
+    <string name="k2go_reinstall_sub">Knowledge to Go و محتوا را روی این دستگاه پاک کنید و یک سیستم تازه از ابتدا نصب کنید</string>
     <string name="k2go_reinstall_confirm_title">نصب مجدد از ابتدا؟</string>
     <string name="k2go_reinstall_confirm_msg">این سیستم فعلی، شامل همهٔ برنامه‌ها، محتوا و تنظیمات را پاک می‌کند و سپس یک نسخهٔ تمیز نصب می‌کند. این کار قابل بازگشت نیست. اگر می‌خواهید چیزی را نگه دارید، ابتدا پشتیبان بگیرید. سپس نحوه را انتخاب کنید: دانلودش کنید یا از گوشی دیگری کپی کنید.</string>
     <string name="k2go_reinstall_confirm_yes">پاک کردن و نصب مجدد</string>
@@ -1200,7 +1200,7 @@
     <string name="k2go_connect_step_open">باز کردن</string>
     <string name="k2go_clone_join_hotspot_title">به هات‌اسپات من متصل شوید</string>
     <string name="k2go_clone_join_wifi_title">به همان Wi-Fi متصل شوید</string>
-    <string name="k2go_clone_getapp_caption">برای دانلود K2Go دوربین را اینجا بگیرید.</string>
+    <string name="k2go_clone_getapp_caption">برای دانلود Knowledge to Go دوربین را اینجا بگیرید.</string>
     <string name="k2go_clone_exit_slow">سرویس‌ها بیشتر از حد معمول طول می‌کشند</string>
     <string name="k2go_clone_exit_rescan">برای بررسی، دوباره از تلفن دیگر اسکن کنید</string>
     <string name="k2go_clone_exit_keep_waiting">ادامهٔ انتظار</string>
@@ -1280,8 +1280,8 @@
 
     <string name="disk_guard_notif_title">فضای ذخیره‌سازی به‌طور بحرانی کم است</string>
     <string name="disk_guard_notif_body">برای جلوگیری از پر شدن فضای دستگاه، سرور متوقف شد. برای ارسال گزارش ضربه بزنید.</string>
-    <string name="disk_guard_firehose_title">K2Go فعالیت غیرعادی را مهار کرد</string>
-    <string name="disk_guard_firehose_body">K2Go فرایندی را که فضای زیادی مصرف می‌کرد مدیریت کرد و سیستم شما را فعال نگه داشت. برای ارسال گزارش ضربه بزنید.</string>
+    <string name="disk_guard_firehose_title">فعالیت غیرعادی مهار شد</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go فرایندی را که فضای زیادی مصرف می‌کرد مدیریت کرد و سیستم شما را فعال نگه داشت. برای ارسال گزارش ضربه بزنید.</string>
     <string name="k2go_maps_dl_title">در حال دانلود داده‌های نقشه</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">به نظر می‌رسد از داده تلفن همراه استفاده می‌کنید</string>
@@ -1538,7 +1538,7 @@
     <string name="k2go_privacy_restarting">%1$s در حال راه‌اندازی دوباره است. حدود 30 ثانیه دیگر برمی‌گردد.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">این تلفن</string>
-    <string name="k2go_about_sec_app">برنامه K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">کتابخانه</string>
     <string name="k2go_about_processor">پردازنده</string>
     <string name="k2go_about_runs_32">برنامه‌های ۳۲ بیتی را اجرا می‌کند</string>

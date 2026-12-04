@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS berfungsi — tersimpan</string>
     <string name="user_initiated_conn">Koneksi dimulai oleh pengguna</string>
     <string name="watchdog_channel_desc">Memastikan layanan tetap aktif saat layar mati.</string>
-    <string name="watchdog_channel_name">Layanan Watchdog K2Go</string>
-    <string name="install_channel_name">Pemasang K2Go</string>
+    <string name="watchdog_channel_name">Layanan Watchdog</string>
+    <string name="install_channel_name">Pemasang</string>
     <string name="install_channel_desc">Menampilkan progres saat Knowledge to Go sedang dipasang.</string>
     <string name="install_notif_title">Memasang Knowledge to Go</string>
     <string name="install_notif_cancel">Batal</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Minta perangkat lain terhubung ke Hotspot Anda.\n2. Pindai QR ini dengan kamera biasa apa pun."</string>
     <string name="terminal_locked">Terminal terkunci (Gulir diaktifkan)</string>
     <string name="terminal_unlocked">Terminal tidak terkunci (Geser ke bawah untuk menyembunyikan)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Menjaga sesi terminal tetap berjalan di latar belakang.</string>
-    <string name="terminal_notif_title">Terminal K2Go aktif</string>
-    <string name="terminal_notif_text">Sebuah sesi terminal sedang berjalan di latar belakang.</string>
+    <string name="terminal_notif_title">Terminal aktif</string>
+    <string name="terminal_notif_text">Sebuah sesi terminal Knowledge to Go sedang berjalan di latar belakang.</string>
     <string name="terminal_crash_title">Crash Pemunculan Terminal</string>
     <string name="terminal_copied_toast">Teks disalin</string>
     <string name="sessions_title">SESI</string>
@@ -426,7 +426,7 @@
     <string name="feedback_send">Kirim</string>
     <string name="feedback_empty_message">Silakan tulis masukan Anda terlebih dahulu.</string>
     <string name="feedback_no_email_app">Tidak ada aplikasi email yang ditemukan.</string>
-    <string name="crash_report_title">K2Go ditutup secara tak terduga</string>
+    <string name="crash_report_title">Knowledge to Go ditutup secara tak terduga</string>
     <string name="crash_report_subtitle">Kirim laporan ini untuk membantu kami memperbaikinya? Anda dapat meninjau apa yang disertakan di bawah.</string>
     <string name="crash_report_send">Kirim laporan</string>
     <string name="crash_report_dismiss">Abaikan</string>
@@ -497,7 +497,7 @@
     <string name="k2go_back">Kembali</string>
     <string name="k2go_choose_edition">PILIH EDISI</string>
     <string name="k2go_copy_from_phone">Salin dari ponsel</string>
-    <string name="k2go_clone_subtitle">Salin aplikasi K2Go dan pustakanya ke ponsel lain</string>
+    <string name="k2go_clone_subtitle">Salin aplikasi Knowledge to Go dan pustakanya ke ponsel lain</string>
     <string name="k2go_get_started">Mulai</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Unduhan internet</string>
@@ -526,8 +526,8 @@
     <string name="k2go_storage">Penyimpanan</string>
     <string name="k2go_step1_note">Aplikasi adalah program yang membuka konten. Pilih yang Anda inginkan. Anda bisa menambahkan konten untuk aplikasi di Langkah 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Memungkinkan K2Go mengirim notifikasi tentang progres unduhan</string>
-    <string name="k2go_perm_keep_running_sub">Memungkinkan K2Go tetap berjalan di latar belakang</string>
+    <string name="k2go_perm_notifications_sub">Memungkinkan Knowledge to Go mengirim notifikasi tentang progres unduhan</string>
+    <string name="k2go_perm_keep_running_sub">Memungkinkan Knowledge to Go tetap berjalan di latar belakang</string>
     <string name="k2go_perm_storage_sub">Simpan dan bagikan konten di perangkat ini</string>
     <string name="k2go_internet_download_sub">sistem + konten · 3 GB+</string>
     <string name="k2go_receive">Terima</string>
@@ -535,15 +535,15 @@
     <string name="k2go_back_link">‹ Kembali</string>
     <string name="k2go_wiz_choose_language">Pilih bahasa</string>
     <string name="k2go_wiz_language_sub">Menetapkan bahasa untuk aplikasi dan konten.</string>
-    <string name="k2go_wiz_permissions_title">Beri izin ke K2Go</string>
+    <string name="k2go_wiz_permissions_title">Beri izin ke Knowledge to Go</string>
     <string name="k2go_wiz_permissions_sub">Izin berikut diperlukan. Aplikasi mungkin meminta izin tambahan saat Anda membagikan perpustakaan Anda.</string>
     <string name="k2go_continue">Lanjutkan</string>
     <string name="k2go_wiz_setup_sub">Pilih cara mendapatkan pustakamu</string>
     <string name="k2go_settings_language">Bahasa</string>
     <string name="k2go_settings_about">Tentang</string>
     <string name="k2go_settings_advanced">Lanjutan</string>
-    <string name="k2go_settings_turn_off">Matikan K2Go</string>
-    <string name="k2go_settings_running_note">K2Go tetap berjalan di latar belakang sampai Anda mematikannya.</string>
+    <string name="k2go_settings_turn_off">Matikan Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go tetap berjalan di latar belakang sampai Anda mematikannya.</string>
     <string name="k2go_settings_theme">Tema</string>
     <string name="k2go_settings_help">Bantuan</string>
     <string name="k2go_settings_send_feedback">Kirim masukan</string>
@@ -551,7 +551,7 @@
     <string name="k2go_theme_light">Terang</string>
     <string name="k2go_theme_system">Ikuti sistem</string>
     <string name="k2go_theme_dark">Gelap</string>
-    <string name="k2go_settings_turnoff_title">Matikan K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Matikan Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Ini menghentikan pustaka dan menutup aplikasi. Untuk keluar tetapi menjaga aplikasi berjalan di latar belakang, tekan tombol beranda atau kembali.</string>
     <string name="k2go_settings_turnoff_confirm">Matikan</string>
     <string name="k2go_settings_app_version">Versi aplikasi</string>
@@ -632,7 +632,7 @@
     <string name="deepop_notif_cancel">Batal</string>
     <string name="k2go_clone_channel_name">Klon</string>
     <string name="k2go_clone_channel_desc">Menjaga transfer antar-perangkat tetap berjalan</string>
-    <string name="k2go_clone_notif_text">Mentransfer K2Go ke perangkat lain.</string>
+    <string name="k2go_clone_notif_text">Mentransfer Knowledge to Go ke perangkat lain.</string>
     <string name="k2go_bj_finish">Selesai</string>
     <string name="k2go_bj_wait_title">Ini bisa memakan waktu</string>
     <string name="k2go_bj_wait_body">Biarkan K2Go tetap terbuka. Ketuk tombol kembali atau beranda agar terus berjalan di latar belakang. Saat transfer selesai, kamu bisa mengetuk notifikasi untuk kembali ke K2Go.</string>
@@ -683,7 +683,7 @@
     <string name="k2go_clone_everything_note">Menyalin semuanya ke perangkat baru termasuk semua aplikasi dan konten.</string>
     <string name="k2go_clone_exact_size">Ukuran pasti salinan akan ditampilkan setelah kamu tersambung.</string>
     <string name="k2go_clone_from_other_hdr">DARI PONSEL LAIN</string>
-    <string name="k2go_clone_get_version_note">Versi K2Go ini tidak bisa dipasang di ponsel ini. Pasang K2Go dari ponsel dengan perangkat keras serupa atau unduh aplikasi K2Go dari sumber lain.</string>
+    <string name="k2go_clone_get_version_note">Versi Knowledge to Go ini tidak bisa dipasang di ponsel ini. Pasang aplikasi dari ponsel dengan perangkat keras serupa atau unduh dari sumber lain.</string>
     <string name="k2go_clone_installed_copy">Sudah terpasang? Sekarang salin pustakanya.</string>
     <string name="k2go_clone_incompat_why_long">Aplikasi K2Go menyertakan program yang dibuat untuk perangkat keras ponsel. Jika dua ponsel tidak memiliki perangkat keras serupa, kamu tidak bisa menambahkan K2Go ke perangkat lain.</string>
     <string name="k2go_clone_nothing_to_replace">Tidak ada yang perlu diganti</string>
@@ -783,7 +783,7 @@
     <string name="k2go_reading">membaca</string>
     <string name="k2go_clone_chooser_send_code">Kirim kode transfer</string>
     <string name="k2go_clone_scan_prompt_receive">Pindai kode transfer ponsel lain</string>
-    <string name="k2go_clone_chooser_share_app">Bagikan aplikasi K2Go</string>
+    <string name="k2go_clone_chooser_share_app">Bagikan aplikasi Knowledge to Go</string>
     <string name="k2go_clone_calculating">Menghitung yang akan disalin…</string>
     <string name="k2go_clone_rcv_join_caption">Sambungkan ke Wi-Fi ponsel lain (atau hotspot-nya) di setelan ponsel Anda.</string>
     <string name="k2go_clone_rcv_scan_caption">Sekarang pindai kode transfer ponsel lain.</string>
@@ -815,7 +815,7 @@
     <string name="k2go_lang_search_hint">Cari bahasa</string>
     <string name="k2go_lang_all">SEMUA BAHASA</string>
     <string name="k2go_lang_helper_system">Ponselmu disetel ke %1$s. Jika ingin memakai bahasa lain, ketuk menu dan pilih bahasa.</string>
-    <string name="k2go_lang_helper_specific">Aplikasi K2Go dan konten akan dalam bahasa %1$s.</string>
+    <string name="k2go_lang_helper_specific">Aplikasi Knowledge to Go dan konten akan dalam bahasa %1$s.</string>
     <string name="k2go_lang_settings_sub">Atur bahasa aplikasi dan konten secara terpisah.</string>
     <string name="k2go_lang_app_label">BAHASA APLIKASI</string>
     <string name="k2go_lang_content_label">BAHASA KONTEN</string>
@@ -1134,11 +1134,11 @@
     <string name="k2go_dash_services_failed">Dibangun ulang, tetapi layanan tidak dimulai tepat waktu</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Kamu bisa menyimpan sistemmu ke berkas, memulihkannya dari cadangan, atau memasang ulang K2Go dari awal</string>
-    <string name="k2go_br_desc">Kamu bisa menyimpan sistemmu ke berkas, memulihkannya dari cadangan, atau memasang ulang K2Go dari awal. K2Go berhenti membagikan konten dengan orang lain saat kamu melakukan salah satu tugas ini.</string>
+    <string name="k2go_br_desc">Kamu bisa menyimpan sistemmu ke berkas, memulihkannya dari cadangan, atau memasang ulang Knowledge to Go dari awal. Aplikasi berhenti membagikan konten dengan orang lain saat kamu melakukan salah satu tugas ini.</string>
     <string name="k2go_damaged_body">Penyiapan berhenti sebelum selesai dan sistem tidak bisa dijalankan. Untuk memulihkan, Anda dapat memulihkan cadangan atau menginstal ulang sistem dari awal.</string>
     <string name="k2go_damaged_recover">Pulihkan…</string>
     <string name="k2go_reinstall_title">Instal ulang sistem</string>
-    <string name="k2go_reinstall_sub">Hapus K2Go dan konten di perangkat ini dan pasang sistem baru dari awal</string>
+    <string name="k2go_reinstall_sub">Hapus Knowledge to Go dan konten di perangkat ini dan pasang sistem baru dari awal</string>
     <string name="k2go_reinstall_confirm_title">Instal ulang dari awal?</string>
     <string name="k2go_reinstall_confirm_msg">Ini menghapus sistem saat ini, termasuk semua aplikasi, konten, dan pengaturan, lalu memasang salinan bersih. Tindakan ini tidak bisa dibatalkan. Jika ingin menyimpan sesuatu, cadangkan dulu. Lalu pilih caranya: unduh, atau salin dari ponsel lain.</string>
     <string name="k2go_reinstall_confirm_yes">Hapus dan instal ulang</string>
@@ -1207,7 +1207,7 @@
     <string name="k2go_connect_step_open">Buka</string>
     <string name="k2go_clone_join_hotspot_title">Gabung ke hotspot saya</string>
     <string name="k2go_clone_join_wifi_title">Sambungkan ke Wi-Fi yang sama</string>
-    <string name="k2go_clone_getapp_caption">Arahkan kamera ke sini untuk mengunduh K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Arahkan kamera ke sini untuk mengunduh Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Layanan memerlukan waktu lebih lama dari biasanya</string>
     <string name="k2go_clone_exit_rescan">Pindai ulang dari ponsel lain untuk memverifikasi</string>
     <string name="k2go_clone_exit_keep_waiting">Terus menunggu</string>
@@ -1287,8 +1287,8 @@
 
     <string name="disk_guard_notif_title">Penyimpanan sangat rendah</string>
     <string name="disk_guard_notif_body">Server dihentikan agar perangkat Anda tidak kehabisan ruang. Ketuk untuk mengirim laporan.</string>
-    <string name="disk_guard_firehose_title">K2Go menahan aktivitas tidak biasa</string>
-    <string name="disk_guard_firehose_body">K2Go menangani proses yang menggunakan terlalu banyak penyimpanan dan menjaga sistem Anda tetap berjalan. Ketuk untuk mengirim laporan.</string>
+    <string name="disk_guard_firehose_title">Aktivitas tidak biasa ditahan</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go menangani proses yang menggunakan terlalu banyak penyimpanan dan menjaga sistem Anda tetap berjalan. Ketuk untuk mengirim laporan.</string>
     <string name="k2go_maps_dl_title">Mengunduh data peta</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Anda tampaknya menggunakan data seluler</string>
@@ -1545,7 +1545,7 @@
     <string name="k2go_privacy_restarting">Memulai ulang %1$s. Kembali dalam sekitar 30 detik.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Ponsel ini</string>
-    <string name="k2go_about_sec_app">Aplikasi K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Perpustakaan</string>
     <string name="k2go_about_processor">Prosesor</string>
     <string name="k2go_about_runs_32">Menjalankan aplikasi 32-bit</string>

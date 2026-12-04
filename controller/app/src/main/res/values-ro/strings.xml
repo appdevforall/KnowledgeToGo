@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS funcționează — salvat</string>
     <string name="user_initiated_conn">Conexiune inițiată de utilizator</string>
     <string name="watchdog_channel_desc">Asigură că serviciile rămân active când ecranul este stins.</string>
-    <string name="watchdog_channel_name">Serviciu Watchdog K2Go</string>
-    <string name="install_channel_name">Instalator K2Go</string>
+    <string name="watchdog_channel_name">Serviciu Watchdog</string>
+    <string name="install_channel_name">Instalator</string>
     <string name="install_channel_desc">Afișează progresul în timp ce Knowledge to Go se instalează.</string>
     <string name="install_notif_title">Se instalează Knowledge to Go</string>
     <string name="install_notif_cancel">Anulează</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Cere-i celuilalt dispozitiv să se conecteze la Hotspot-ul tău.\n2. Scanează acest QR cu orice cameră obișnuită."</string>
     <string name="terminal_locked">Terminal blocat (Derulare activată)</string>
     <string name="terminal_unlocked">Terminal deblocat (Glisează în jos pentru a ascunde)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Menține sesiunile de terminal active în fundal.</string>
-    <string name="terminal_notif_title">Terminal K2Go activ</string>
-    <string name="terminal_notif_text">O sesiune de terminal rulează în fundal.</string>
+    <string name="terminal_notif_title">Terminal activ</string>
+    <string name="terminal_notif_text">O sesiune de terminal Knowledge to Go rulează în fundal.</string>
     <string name="terminal_crash_title">Eșec la lansarea Terminalului</string>
     <string name="terminal_copied_toast">Text copiat</string>
     <string name="sessions_title">SESIUNI</string>
@@ -425,7 +425,7 @@
     <string name="feedback_send">Trimite</string>
     <string name="feedback_empty_message">Te rugăm să scrii mai întâi feedbackul tău.</string>
     <string name="feedback_no_email_app">Nu s-a găsit nicio aplicație de email.</string>
-    <string name="crash_report_title">K2Go s-a închis neașteptat</string>
+    <string name="crash_report_title">Knowledge to Go s-a închis neașteptat</string>
     <string name="crash_report_subtitle">Trimiți acest raport pentru a ne ajuta să îl reparăm? Poți verifica ce este inclus mai jos.</string>
     <string name="crash_report_send">Trimite raportul</string>
     <string name="crash_report_dismiss">Respinge</string>
@@ -490,7 +490,7 @@
     <string name="k2go_back">Înapoi</string>
     <string name="k2go_choose_edition">ALEGE O EDIȚIE</string>
     <string name="k2go_copy_from_phone">Copiază de pe un telefon</string>
-    <string name="k2go_clone_subtitle">Copiază aplicația K2Go și biblioteca ei pe alt telefon</string>
+    <string name="k2go_clone_subtitle">Copiază aplicația Knowledge to Go și biblioteca ei pe alt telefon</string>
     <string name="k2go_get_started">Începe</string>
     <string name="k2go_hotspot">Hotspot</string>
     <string name="k2go_internet_download">Descărcare prin internet</string>
@@ -519,8 +519,8 @@
     <string name="k2go_storage">Stocare</string>
     <string name="k2go_step1_note">Aplicațiile sunt programele care deschid conținutul. Selectează-le pe cele dorite. Poți adăuga conținutul pentru aplicații în Pasul 2.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Permite K2Go să trimită notificări despre progresul descărcărilor</string>
-    <string name="k2go_perm_keep_running_sub">Permite K2Go să continue să ruleze în fundal</string>
+    <string name="k2go_perm_notifications_sub">Permite Knowledge to Go să trimită notificări despre progresul descărcărilor</string>
+    <string name="k2go_perm_keep_running_sub">Permite Knowledge to Go să continue să ruleze în fundal</string>
     <string name="k2go_perm_storage_sub">Stochează și partajează conținut pe acest dispozitiv</string>
     <string name="k2go_internet_download_sub">sistem + conținut · 3 GB+</string>
     <string name="k2go_receive">Primește</string>
@@ -528,15 +528,15 @@
     <string name="k2go_back_link">‹ Înapoi</string>
     <string name="k2go_wiz_choose_language">Alege limba</string>
     <string name="k2go_wiz_language_sub">Setează limba pentru aplicație și conținut.</string>
-    <string name="k2go_wiz_permissions_title">Acordă permisiuni pentru K2Go</string>
+    <string name="k2go_wiz_permissions_title">Acordă permisiuni pentru Knowledge to Go</string>
     <string name="k2go_wiz_permissions_sub">Următoarele permisiuni sunt necesare. Aplicația poate solicita permisiuni suplimentare când îți partajezi biblioteca.</string>
     <string name="k2go_continue">Continuă</string>
     <string name="k2go_wiz_setup_sub">Alege cum să obții biblioteca</string>
     <string name="k2go_settings_language">Limbă</string>
     <string name="k2go_settings_about">Despre</string>
     <string name="k2go_settings_advanced">Avansat</string>
-    <string name="k2go_settings_turn_off">Oprește K2Go</string>
-    <string name="k2go_settings_running_note">K2Go rămâne activ în fundal până când îl oprești.</string>
+    <string name="k2go_settings_turn_off">Oprește Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go rămâne activ în fundal până când îl oprești.</string>
     <string name="k2go_settings_theme">Temă</string>
     <string name="k2go_settings_help">Ajutor</string>
     <string name="k2go_settings_send_feedback">Trimite feedback</string>
@@ -544,7 +544,7 @@
     <string name="k2go_theme_light">Luminoasă</string>
     <string name="k2go_theme_system">Urmează sistemul</string>
     <string name="k2go_theme_dark">Întunecată</string>
-    <string name="k2go_settings_turnoff_title">Oprești K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Oprești Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Aceasta oprește biblioteca și închide aplicația. Ca să ieși, dar să menții aplicația rulând în fundal, apasă butonul acasă sau înapoi.</string>
     <string name="k2go_settings_turnoff_confirm">Oprește</string>
     <string name="k2go_settings_app_version">Versiunea aplicației</string>
@@ -625,7 +625,7 @@
     <string name="deepop_notif_cancel">Anulează</string>
     <string name="k2go_clone_channel_name">Clonare</string>
     <string name="k2go_clone_channel_desc">Menține un transfer între dispozitive activ</string>
-    <string name="k2go_clone_notif_text">Se transferă K2Go pe celălalt dispozitiv.</string>
+    <string name="k2go_clone_notif_text">Se transferă Knowledge to Go pe celălalt dispozitiv.</string>
     <string name="k2go_bj_finish">Finalizează</string>
     <string name="k2go_bj_wait_title">Poate dura</string>
     <string name="k2go_bj_wait_body">Ține K2Go deschis. Apasă butoanele înapoi sau acasă ca să ruleze în fundal. Când transferul se termină, poți atinge notificarea pentru a reveni la K2Go.</string>
@@ -676,7 +676,7 @@
     <string name="k2go_clone_everything_note">Copiază tot pe noul dispozitiv, inclusiv toate aplicațiile și conținutul.</string>
     <string name="k2go_clone_exact_size">Dimensiunea exactă a copiei va fi afișată după conectare.</string>
     <string name="k2go_clone_from_other_hdr">DE PE CELĂLALT TELEFON</string>
-    <string name="k2go_clone_get_version_note">Această versiune de K2Go nu poate fi instalată pe acest telefon. Trebuie să instalezi K2Go de pe un telefon cu hardware similar sau să descarci aplicația K2Go din altă sursă.</string>
+    <string name="k2go_clone_get_version_note">Această versiune de Knowledge to Go nu poate fi instalată pe acest telefon. Trebuie să instalezi aplicația de pe un telefon cu hardware similar sau să o descarci din altă sursă.</string>
     <string name="k2go_clone_installed_copy">Instalată? Acum copiază biblioteca.</string>
     <string name="k2go_clone_incompat_why_long">Aplicația K2Go include programe create pentru hardware-ul unui telefon. Dacă două telefoane nu au hardware similar, nu poți adăuga K2Go pe celălalt dispozitiv.</string>
     <string name="k2go_clone_nothing_to_replace">Nimic de înlocuit</string>
@@ -776,7 +776,7 @@
     <string name="k2go_reading">citire</string>
     <string name="k2go_clone_chooser_send_code">Trimite codul de transfer</string>
     <string name="k2go_clone_scan_prompt_receive">Scanează codul de transfer al celuilalt telefon</string>
-    <string name="k2go_clone_chooser_share_app">Partajează aplicația K2Go</string>
+    <string name="k2go_clone_chooser_share_app">Partajează aplicația Knowledge to Go</string>
     <string name="k2go_clone_calculating">Se calculează ce trebuie copiat…</string>
     <string name="k2go_clone_rcv_join_caption">Conectează-te la Wi-Fi-ul celuilalt telefon (sau la hotspotul lui) din setările telefonului tău.</string>
     <string name="k2go_clone_rcv_scan_caption">Acum scanează codul de transfer al celuilalt telefon.</string>
@@ -808,7 +808,7 @@
     <string name="k2go_lang_search_hint">Caută limbi</string>
     <string name="k2go_lang_all">TOATE LIMBILE</string>
     <string name="k2go_lang_helper_system">Telefonul tău este setat pe %1$s. Dacă vrei să folosești altă limbă, apasă meniul și alege o limbă.</string>
-    <string name="k2go_lang_helper_specific">Aplicația K2Go și conținutul vor fi în %1$s.</string>
+    <string name="k2go_lang_helper_specific">Aplicația Knowledge to Go și conținutul vor fi în %1$s.</string>
     <string name="k2go_lang_settings_sub">Setează separat limba aplicației și a conținutului.</string>
     <string name="k2go_lang_app_label">LIMBA APLICAȚIEI</string>
     <string name="k2go_lang_content_label">LIMBA CONȚINUTULUI</string>
@@ -1127,11 +1127,11 @@
     <string name="k2go_dash_services_failed">Reconstruit, dar serviciile nu au pornit la timp</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Poți salva sistemul într-un fișier, îl poți restaura dintr-o copie de rezervă sau poți reinstala K2Go de la zero</string>
-    <string name="k2go_br_desc">Poți salva sistemul într-un fișier, îl poți restaura dintr-o copie de rezervă sau poți reinstala K2Go de la zero. K2Go nu mai partajează conținut cu alții cât timp faci oricare dintre aceste operațiuni.</string>
+    <string name="k2go_br_desc">Poți salva sistemul într-un fișier, îl poți restaura dintr-o copie de rezervă sau poți reinstala Knowledge to Go de la zero. Aplicația nu mai partajează conținut cu alții cât timp faci oricare dintre aceste operațiuni.</string>
     <string name="k2go_damaged_body">Instalarea s-a oprit înainte de a se termina și sistemul nu pornește. Pentru a recupera, poți restaura o copie de rezervă sau reinstala sistemul de la zero.</string>
     <string name="k2go_damaged_recover">Recuperează…</string>
     <string name="k2go_reinstall_title">Reinstalează sistemul</string>
-    <string name="k2go_reinstall_sub">Șterge K2Go și conținutul de pe acest dispozitiv și instalează un sistem nou de la zero</string>
+    <string name="k2go_reinstall_sub">Șterge Knowledge to Go și conținutul de pe acest dispozitiv și instalează un sistem nou de la zero</string>
     <string name="k2go_reinstall_confirm_title">Reinstalezi de la zero?</string>
     <string name="k2go_reinstall_confirm_msg">Aceasta șterge sistemul actual, inclusiv toate aplicațiile, conținutul și setările, apoi instalează o copie curată. Această acțiune nu poate fi anulată. Dacă vrei să păstrezi ceva, fă mai întâi o copie de rezervă. Apoi alege cum: descarcă-l sau copiază-l de pe alt telefon.</string>
     <string name="k2go_reinstall_confirm_yes">Șterge și reinstalează</string>
@@ -1200,7 +1200,7 @@
     <string name="k2go_connect_step_open">Deschide</string>
     <string name="k2go_clone_join_hotspot_title">Conectează-te la hotspotul meu</string>
     <string name="k2go_clone_join_wifi_title">Conectează-te la aceeași rețea Wi-Fi</string>
-    <string name="k2go_clone_getapp_caption">Îndreaptă camera aici pentru a descărca K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Îndreaptă camera aici pentru a descărca Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Serviciile durează mai mult decât de obicei</string>
     <string name="k2go_clone_exit_rescan">Scanează din nou de pe celălalt telefon pentru verificare</string>
     <string name="k2go_clone_exit_keep_waiting">Continuă să aștepți</string>
@@ -1280,8 +1280,8 @@
 
     <string name="disk_guard_notif_title">Spațiu de stocare critic de redus</string>
     <string name="disk_guard_notif_body">Serverul a fost oprit pentru a preveni epuizarea spațiului pe dispozitiv. Atinge pentru a trimite un raport.</string>
-    <string name="disk_guard_firehose_title">K2Go a limitat o activitate neobișnuită</string>
-    <string name="disk_guard_firehose_body">K2Go a gestionat un proces care folosea prea mult spațiu și a menținut sistemul în funcțiune. Atinge pentru a trimite un raport.</string>
+    <string name="disk_guard_firehose_title">Activitate neobișnuită limitată</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go a gestionat un proces care folosea prea mult spațiu și a menținut sistemul în funcțiune. Atinge pentru a trimite un raport.</string>
     <string name="k2go_maps_dl_title">Se descarcă datele hărții</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Se pare că folosești date mobile</string>
@@ -1538,7 +1538,7 @@
     <string name="k2go_privacy_restarting">Se repornește %1$s. Revine în aproximativ 30 de secunde.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Acest telefon</string>
-    <string name="k2go_about_sec_app">Aplicația K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Bibliotecă</string>
     <string name="k2go_about_processor">Procesor</string>
     <string name="k2go_about_runs_32">Rulează aplicații pe 32 de biți</string>

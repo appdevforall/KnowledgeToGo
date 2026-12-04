@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS veikia — išsaugota</string>
     <string name="user_initiated_conn">Vartotojo inicijuotas ryšys</string>
     <string name="watchdog_channel_desc">Užtikrina, kad paslaugos liktų aktyvios, kai ekranas išjungtas.</string>
-    <string name="watchdog_channel_name">K2Go Watchdog paslauga</string>
-    <string name="install_channel_name">K2Go diegimo įrankis</string>
+    <string name="watchdog_channel_name">Watchdog paslauga</string>
+    <string name="install_channel_name">Diegimo įrankis</string>
     <string name="install_channel_desc">Rodo eigą, kol diegiama Knowledge to Go.</string>
     <string name="install_notif_title">Diegiama Knowledge to Go</string>
     <string name="install_notif_cancel">Atšaukti</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Paprašykite kito įrenginio prisijungti prie jūsų Hotspot.\n2. Nuskaitykite šį QR bet kuria įprasta kamera."</string>
     <string name="terminal_locked">Terminalas užrakintas (slinkimas įjungtas)</string>
     <string name="terminal_unlocked">Terminalas atrakintas (braukite žemyn, kad paslėptumėte)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Palaiko terminalo seansus veikiančius fone.</string>
-    <string name="terminal_notif_title">K2Go terminalas aktyvus</string>
-    <string name="terminal_notif_text">Terminalo seansas veikia fone.</string>
+    <string name="terminal_notif_title">Terminalas aktyvus</string>
+    <string name="terminal_notif_text">Knowledge to Go terminalo seansas veikia fone.</string>
     <string name="terminal_crash_title">Terminalo paleidimo gedimas</string>
     <string name="terminal_copied_toast">Tekstas nukopijuotas</string>
     <string name="sessions_title">SESIJOS</string>
@@ -426,7 +426,7 @@
     <string name="feedback_send">Siųsti</string>
     <string name="feedback_empty_message">Pirmiausia parašykite savo atsiliepimą.</string>
     <string name="feedback_no_email_app">Nerasta el. pašto programa.</string>
-    <string name="crash_report_title">K2Go netikėtai užsidarė</string>
+    <string name="crash_report_title">Knowledge to Go netikėtai užsidarė</string>
     <string name="crash_report_subtitle">Siųsti šią ataskaitą, kad padėtumėte mums ją pataisyti? Toliau galite peržiūrėti, kas įtraukta.</string>
     <string name="crash_report_send">Siųsti ataskaitą</string>
     <string name="crash_report_dismiss">Atmesti</string>
@@ -497,7 +497,7 @@
     <string name="k2go_back">Atgal</string>
     <string name="k2go_choose_edition">PASIRINKITE LEIDIMĄ</string>
     <string name="k2go_copy_from_phone">Kopijuoti iš telefono</string>
-    <string name="k2go_clone_subtitle">Nukopijuokite K2Go programą ir jos biblioteką į kitą telefoną</string>
+    <string name="k2go_clone_subtitle">Nukopijuokite Knowledge to Go programą ir jos biblioteką į kitą telefoną</string>
     <string name="k2go_get_started">Pradėti</string>
     <string name="k2go_hotspot">Prieigos taškas</string>
     <string name="k2go_internet_download">Atsisiuntimas internetu</string>
@@ -526,8 +526,8 @@
     <string name="k2go_storage">Saugykla</string>
     <string name="k2go_step1_note">Programos atveria turinį. Pasirinkite norimas. Turinį programoms galėsite pridėti 2 žingsnyje.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Leidžia „K2Go“ siųsti pranešimus apie atsisiuntimo eigą</string>
-    <string name="k2go_perm_keep_running_sub">Leidžia „K2Go“ toliau veikti fone</string>
+    <string name="k2go_perm_notifications_sub">Leidžia „Knowledge to Go“ siųsti pranešimus apie atsisiuntimo eigą</string>
+    <string name="k2go_perm_keep_running_sub">Leidžia „Knowledge to Go“ toliau veikti fone</string>
     <string name="k2go_perm_storage_sub">Saugoti ir bendrinti turinį šiame įrenginyje</string>
     <string name="k2go_internet_download_sub">sistema + turinys · 3 GB+</string>
     <string name="k2go_receive">Gauti</string>
@@ -535,15 +535,15 @@
     <string name="k2go_back_link">‹ Atgal</string>
     <string name="k2go_wiz_choose_language">Pasirinkite kalbą</string>
     <string name="k2go_wiz_language_sub">Nustato programos ir turinio kalbą.</string>
-    <string name="k2go_wiz_permissions_title">Suteik „K2Go“ leidimus</string>
+    <string name="k2go_wiz_permissions_title">Suteik „Knowledge to Go“ leidimus</string>
     <string name="k2go_wiz_permissions_sub">Toliau nurodyti leidimai yra reikalingi. Programa gali paprašyti papildomų leidimų, kai bendrinate biblioteką.</string>
     <string name="k2go_continue">Tęsti</string>
     <string name="k2go_wiz_setup_sub">Pasirink, kaip gauti biblioteką</string>
     <string name="k2go_settings_language">Kalba</string>
     <string name="k2go_settings_about">Apie</string>
     <string name="k2go_settings_advanced">Išplėstiniai</string>
-    <string name="k2go_settings_turn_off">Išjungti K2Go</string>
-    <string name="k2go_settings_running_note">K2Go toliau veikia fone, kol jos neišjungsite.</string>
+    <string name="k2go_settings_turn_off">Išjungti Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go toliau veikia fone, kol jos neišjungsite.</string>
     <string name="k2go_settings_theme">Tema</string>
     <string name="k2go_settings_help">Pagalba</string>
     <string name="k2go_settings_send_feedback">Siųsti atsiliepimą</string>
@@ -551,7 +551,7 @@
     <string name="k2go_theme_light">Šviesi</string>
     <string name="k2go_theme_system">Kaip sistemoje</string>
     <string name="k2go_theme_dark">Tamsi</string>
-    <string name="k2go_settings_turnoff_title">Išjungti K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Išjungti Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Tai sustabdo biblioteką ir uždaro programą. Norėdamas išeiti, bet palikti programą veikti fone, paspauskite pradžios arba atgal mygtuką.</string>
     <string name="k2go_settings_turnoff_confirm">Išjungti</string>
     <string name="k2go_settings_app_version">Programos versija</string>
@@ -633,7 +633,7 @@
     <string name="deepop_notif_cancel">Atšaukti</string>
     <string name="k2go_clone_channel_name">Klonavimas</string>
     <string name="k2go_clone_channel_desc">Vykdo perkėlimą iš įrenginio į įrenginį</string>
-    <string name="k2go_clone_notif_text">„K2Go“ perkeliama į kitą įrenginį.</string>
+    <string name="k2go_clone_notif_text">„Knowledge to Go“ perkeliama į kitą įrenginį.</string>
     <string name="k2go_bj_finish">Baigti</string>
     <string name="k2go_bj_wait_title">Tai gali užtrukti</string>
     <string name="k2go_bj_wait_body">Palik „K2Go“ atvertą. Paspauskite atgal arba pradžios mygtuką, kad ji veiktų fone. Perkėlimui pasibaigus, gali paliesti pranešimą ir grįžti į „K2Go“.</string>
@@ -684,7 +684,7 @@
     <string name="k2go_clone_everything_note">Nukopijuoja viską į naują įrenginį, įskaitant visas programas ir turinį.</string>
     <string name="k2go_clone_exact_size">Tikslus kopijos dydis bus parodytas prisijungus.</string>
     <string name="k2go_clone_from_other_hdr">IŠ KITO TELEFONO</string>
-    <string name="k2go_clone_get_version_note">Šios „K2Go“ versijos negalima įdiegti šiame telefone. Įdiekite „K2Go“ iš telefono su panašia aparatine įranga arba atsisiųskite „K2Go“ programą iš kito šaltinio.</string>
+    <string name="k2go_clone_get_version_note">Šios „Knowledge to Go“ versijos negalima įdiegti šiame telefone. Įdiekite programėlę iš telefono su panašia aparatine įranga arba atsisiųskite ją iš kito šaltinio.</string>
     <string name="k2go_clone_installed_copy">Įdiegta? Dabar nukopijuokite biblioteką.</string>
     <string name="k2go_clone_incompat_why_long">„K2Go“ programa turi programų, sukurtų telefono aparatinei įrangai. Jei du telefonai neturi panašios aparatinės įrangos, „K2Go“ pridėti prie kito įrenginio negalėsite.</string>
     <string name="k2go_clone_nothing_to_replace">Nėra ką pakeisti</string>
@@ -785,7 +785,7 @@
     <string name="k2go_reading">skaitoma</string>
     <string name="k2go_clone_chooser_send_code">Siųsti perkėlimo kodą</string>
     <string name="k2go_clone_scan_prompt_receive">Nuskaitykite kito telefono perkėlimo kodą</string>
-    <string name="k2go_clone_chooser_share_app">Bendrinti K2Go programą</string>
+    <string name="k2go_clone_chooser_share_app">Bendrinti Knowledge to Go programą</string>
     <string name="k2go_clone_calculating">Skaičiuojama, ką kopijuoti…</string>
     <string name="k2go_clone_rcv_join_caption">Savo telefono nustatymuose prisijunkite prie kito telefono Wi-Fi (arba jo prieigos taško).</string>
     <string name="k2go_clone_rcv_scan_caption">Dabar nuskaitykite kito telefono perkėlimo kodą.</string>
@@ -817,7 +817,7 @@
     <string name="k2go_lang_search_hint">Ieškoti kalbų</string>
     <string name="k2go_lang_all">VISOS KALBOS</string>
     <string name="k2go_lang_helper_system">Tavo telefonas nustatytas į %1$s. Jei nori naudoti kitą kalbą, palieskite meniu ir pasirinkite kalbą.</string>
-    <string name="k2go_lang_helper_specific">„K2Go“ programa ir turinys bus %1$s kalba.</string>
+    <string name="k2go_lang_helper_specific">„Knowledge to Go“ programa ir turinys bus %1$s kalba.</string>
     <string name="k2go_lang_settings_sub">Nustatykite programos ir turinio kalbas atskirai.</string>
     <string name="k2go_lang_app_label">PROGRAMOS KALBA</string>
     <string name="k2go_lang_content_label">TURINIO KALBA</string>
@@ -1144,11 +1144,11 @@
     <string name="k2go_dash_services_failed">Atkurta, bet paslaugos nepasileido laiku</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Sistemą gali įrašyti į failą, atkurti iš atsarginės kopijos arba iš naujo įdiegti K2Go nuo nulio</string>
-    <string name="k2go_br_desc">Sistemą gali įrašyti į failą, atkurti iš atsarginės kopijos arba iš naujo įdiegti K2Go nuo nulio. Atliekant bet kurią iš šių užduočių, K2Go nustoja bendrinti turinį su kitais.</string>
+    <string name="k2go_br_desc">Sistemą gali įrašyti į failą, atkurti iš atsarginės kopijos arba iš naujo įdiegti Knowledge to Go nuo nulio. Atliekant bet kurią iš šių užduočių, programėlė nustoja bendrinti turinį su kitais.</string>
     <string name="k2go_damaged_body">Diegimas buvo nutrauktas prieš pabaigą ir sistema nepasileidžia. Norėdami atkurti, galite atkurti atsarginę kopiją arba iš naujo įdiegti sistemą nuo nulio.</string>
     <string name="k2go_damaged_recover">Atkurti…</string>
     <string name="k2go_reinstall_title">Įdiegti sistemą iš naujo</string>
-    <string name="k2go_reinstall_sub">Ištrinti „K2Go“ ir turinį šiame įrenginyje ir įdiegti naują sistemą nuo nulio</string>
+    <string name="k2go_reinstall_sub">Ištrinti „Knowledge to Go“ ir turinį šiame įrenginyje ir įdiegti naują sistemą nuo nulio</string>
     <string name="k2go_reinstall_confirm_title">Įdiegti iš naujo nuo nulio?</string>
     <string name="k2go_reinstall_confirm_msg">Tai ištrina dabartinę sistemą, įskaitant visas programas, turinį ir nustatymus, o tada įdiegia švarią kopiją. Šio veiksmo anuliuoti negalima. Jei nori ką nors išsaugoti, pirma sukurk atsarginę kopiją. Tada pasirink kaip: atsisiųsti ją arba nukopijuoti iš kito telefono.</string>
     <string name="k2go_reinstall_confirm_yes">Ištrinti ir įdiegti iš naujo</string>
@@ -1217,7 +1217,7 @@
     <string name="k2go_connect_step_open">Atverti</string>
     <string name="k2go_clone_join_hotspot_title">Prisijunkite prie mano viešosios prieigos taško</string>
     <string name="k2go_clone_join_wifi_title">Prisijunkite prie to paties „Wi-Fi“</string>
-    <string name="k2go_clone_getapp_caption">Nukreipkite kamerą čia, kad atsisiųstumėte K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Nukreipkite kamerą čia, kad atsisiųstumėte Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Paslaugos užtrunka ilgiau nei įprastai</string>
     <string name="k2go_clone_exit_rescan">Nuskaitykite dar kartą iš kito telefono patikrai</string>
     <string name="k2go_clone_exit_keep_waiting">Toliau laukti</string>
@@ -1297,8 +1297,8 @@
 
     <string name="disk_guard_notif_title">Kritiškai mažai saugyklos</string>
     <string name="disk_guard_notif_body">Serveris sustabdytas, kad įrenginyje nepritrūktų vietos. Palieskite, kad išsiųstumėte ataskaitą.</string>
-    <string name="disk_guard_firehose_title">K2Go suvaldė neįprastą veiklą</string>
-    <string name="disk_guard_firehose_body">K2Go sutvarkė procesą, naudojusį per daug saugyklos, ir išlaikė jūsų sistemą veikiančią. Palieskite, kad išsiųstumėte ataskaitą.</string>
+    <string name="disk_guard_firehose_title">Neįprasta veikla suvaldyta</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go sutvarkė procesą, naudojusį per daug saugyklos, ir išlaikė jūsų sistemą veikiančią. Palieskite, kad išsiųstumėte ataskaitą.</string>
     <string name="k2go_maps_dl_title">Atsisiunčiami žemėlapio duomenys</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Panašu, kad naudojate mobiliuosius duomenis</string>
@@ -1555,7 +1555,7 @@
     <string name="k2go_privacy_restarting">%1$s paleidžiama iš naujo. Grįš maždaug po 30 sekundžių.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Šis telefonas</string>
-    <string name="k2go_about_sec_app">K2Go programėlė</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Biblioteka</string>
     <string name="k2go_about_processor">Procesorius</string>
     <string name="k2go_about_runs_32">Paleidžia 32 bitų programėles</string>

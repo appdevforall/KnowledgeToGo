@@ -77,8 +77,8 @@
     <string name="dns_status_ok">DNS ради — сачувано</string>
     <string name="user_initiated_conn">Веза коју је покренуо корисник</string>
     <string name="watchdog_channel_desc">Обезбеђује да услуге остану активне када је екран искључен.</string>
-    <string name="watchdog_channel_name">K2Go Watchdog услуга</string>
-    <string name="install_channel_name">K2Go инсталер</string>
+    <string name="watchdog_channel_name">Watchdog услуга</string>
+    <string name="install_channel_name">Инсталер</string>
     <string name="install_channel_desc">Приказује напредак док се Knowledge to Go инсталира.</string>
     <string name="install_notif_title">Инсталирање Knowledge to Go</string>
     <string name="install_notif_cancel">Откажи</string>
@@ -350,10 +350,10 @@
     <string name="sync_app_status_hotspot">"1. Замолите други уређај да се повеже на ваш Hotspot.\n2. Скенирајте овај QR било којом обичном камером."</string>
     <string name="terminal_locked">Терминал закључан (скроловање омогућено)</string>
     <string name="terminal_unlocked">Терминал откључан (превуците надоле за сакривање)</string>
-    <string name="terminal_channel_name">K2Go Terminal</string>
+    <string name="terminal_channel_name">Terminal</string>
     <string name="terminal_channel_desc">Одржава терминалске сесије активним у позадини.</string>
-    <string name="terminal_notif_title">K2Go терминал је активан</string>
-    <string name="terminal_notif_text">Терминалска сесија је покренута у позадини.</string>
+    <string name="terminal_notif_title">Терминал је активан</string>
+    <string name="terminal_notif_text">Терминалска сесија Knowledge to Go је покренута у позадини.</string>
     <string name="terminal_crash_title">Пад при покретању терминала</string>
     <string name="terminal_copied_toast">Текст копиран</string>
     <string name="sessions_title">СЕСИЈЕ</string>
@@ -425,7 +425,7 @@
     <string name="feedback_send">Пошаљи</string>
     <string name="feedback_empty_message">Прво напишите своје повратне информације.</string>
     <string name="feedback_no_email_app">Није пронађена имејл апликација.</string>
-    <string name="crash_report_title">K2Go се неочекивано затворио</string>
+    <string name="crash_report_title">Knowledge to Go се неочекивано затворио</string>
     <string name="crash_report_subtitle">Послати овај извештај да нам помогнете да то поправимо? Можете прегледати шта је укључено испод.</string>
     <string name="crash_report_send">Пошаљи извештај</string>
     <string name="crash_report_dismiss">Одбаци</string>
@@ -503,7 +503,7 @@
     <string name="k2go_back">Назад</string>
     <string name="k2go_choose_edition">ИЗАБЕРИТЕ ИЗДАЊЕ</string>
     <string name="k2go_copy_from_phone">Копирај са телефона</string>
-    <string name="k2go_clone_subtitle">Копирајте K2Go апликацију и њену библиотеку на други телефон</string>
+    <string name="k2go_clone_subtitle">Копирајте Knowledge to Go апликацију и њену библиотеку на други телефон</string>
     <string name="k2go_get_started">Започните</string>
     <string name="k2go_hotspot">Хотспот</string>
     <string name="k2go_internet_download">Преузимање са интернета</string>
@@ -532,8 +532,8 @@
     <string name="k2go_storage">Складиште</string>
     <string name="k2go_step1_note">Апликације су програми који отварају садржај. Изаберите оне које желите. Садржај за апликације можете додати у 2. кораку.</string>
     <string name="k2go_wifi">Wi-Fi</string>
-    <string name="k2go_perm_notifications_sub">Омогућава K2Go да шаље обавештења о напретку преузимања</string>
-    <string name="k2go_perm_keep_running_sub">Омогућава K2Go да настави да ради у позадини</string>
+    <string name="k2go_perm_notifications_sub">Омогућава Knowledge to Go да шаље обавештења о напретку преузимања</string>
+    <string name="k2go_perm_keep_running_sub">Омогућава Knowledge to Go да настави да ради у позадини</string>
     <string name="k2go_perm_storage_sub">Чувај и дели садржај на овом уређају</string>
     <string name="k2go_internet_download_sub">систем + садржај · 3 GB+</string>
     <string name="k2go_receive">Прими</string>
@@ -541,15 +541,15 @@
     <string name="k2go_back_link">‹ Назад</string>
     <string name="k2go_wiz_choose_language">Изаберите језик</string>
     <string name="k2go_wiz_language_sub">Поставља језик апликације и садржаја.</string>
-    <string name="k2go_wiz_permissions_title">Дај дозволе за K2Go</string>
+    <string name="k2go_wiz_permissions_title">Дај дозволе за Knowledge to Go</string>
     <string name="k2go_wiz_permissions_sub">Следеће дозволе су неопходне. Апликација може затражити додатне дозволе када делите своју библиотеку.</string>
     <string name="k2go_continue">Настави</string>
     <string name="k2go_wiz_setup_sub">Изабери како да добијеш библиотеку</string>
     <string name="k2go_settings_language">Језик</string>
     <string name="k2go_settings_about">О апликацији</string>
     <string name="k2go_settings_advanced">Напредно</string>
-    <string name="k2go_settings_turn_off">Искључи K2Go</string>
-    <string name="k2go_settings_running_note">K2Go наставља да ради у позадини док га не искључите.</string>
+    <string name="k2go_settings_turn_off">Искључи Knowledge to Go</string>
+    <string name="k2go_settings_running_note">Knowledge to Go наставља да ради у позадини док га не искључите.</string>
     <string name="k2go_settings_theme">Тема</string>
     <string name="k2go_settings_help">Помоћ</string>
     <string name="k2go_settings_send_feedback">Пошаљи повратне информације</string>
@@ -557,7 +557,7 @@
     <string name="k2go_theme_light">Светла</string>
     <string name="k2go_theme_system">Прати систем</string>
     <string name="k2go_theme_dark">Тамна</string>
-    <string name="k2go_settings_turnoff_title">Искључити K2Go?</string>
+    <string name="k2go_settings_turnoff_title">Искључити Knowledge to Go?</string>
     <string name="k2go_settings_turnoff_msg">Ово зауставља библиотеку и затвара апликацију. Да изађеш али да апликација настави да ради у позадини, притисни дугме почетни екран или назад.</string>
     <string name="k2go_settings_turnoff_confirm">Искључи</string>
     <string name="k2go_settings_app_version">Верзија апликације</string>
@@ -638,7 +638,7 @@
     <string name="deepop_notif_cancel">Откажи</string>
     <string name="k2go_clone_channel_name">Клонирање</string>
     <string name="k2go_clone_channel_desc">Одржава пренос са уређаја на уређај</string>
-    <string name="k2go_clone_notif_text">Пренос K2Go на други уређај.</string>
+    <string name="k2go_clone_notif_text">Пренос Knowledge to Go на други уређај.</string>
     <string name="k2go_bj_finish">Заврши</string>
     <string name="k2go_bj_wait_title">Ово може потрајати</string>
     <string name="k2go_bj_wait_body">Држи K2Go отворено. Притисни дугме назад или почетни екран да настави да ради у позадини. Када се пренос заврши, можеш да додирнеш обавештење да се вратиш у K2Go.</string>
@@ -689,7 +689,7 @@
     <string name="k2go_clone_everything_note">Копира све на нови уређај, укључујући све апликације и садржај.</string>
     <string name="k2go_clone_exact_size">Тачна величина копије биће приказана након повезивања.</string>
     <string name="k2go_clone_from_other_hdr">СА ДРУГОГ ТЕЛЕФОНА</string>
-    <string name="k2go_clone_get_version_note">Ова верзија K2Go не може да се инсталира на овом телефону. Инсталирајте K2Go са телефона са сличним хардвером или преузмите K2Go апликацију из другог извора.</string>
+    <string name="k2go_clone_get_version_note">Ова верзија Knowledge to Go не може да се инсталира на овом телефону. Инсталирајте апликацију са телефона са сличним хардвером или је преузмите из другог извора.</string>
     <string name="k2go_clone_installed_copy">Инсталирано? Сада копирајте библиотеку.</string>
     <string name="k2go_clone_incompat_why_long">K2Go апликација садржи програме направљене за хардвер телефона. Ако два телефона немају сличан хардвер, не можете да додате K2Go на други уређај.</string>
     <string name="k2go_clone_nothing_to_replace">Нема шта да се замени</string>
@@ -789,7 +789,7 @@
     <string name="k2go_reading">читање</string>
     <string name="k2go_clone_chooser_send_code">Пошаљи код за пренос</string>
     <string name="k2go_clone_scan_prompt_receive">Скенирајте код за пренос другог телефона</string>
-    <string name="k2go_clone_chooser_share_app">Подели K2Go апликацију</string>
+    <string name="k2go_clone_chooser_share_app">Подели Knowledge to Go апликацију</string>
     <string name="k2go_clone_calculating">Израчунавање шта треба копирати…</string>
     <string name="k2go_clone_rcv_join_caption">Повежите се на Wi-Fi другог телефона (или његов хотспот) у подешавањима вашег телефона.</string>
     <string name="k2go_clone_rcv_scan_caption">Сада скенирајте код за пренос другог телефона.</string>
@@ -821,7 +821,7 @@
     <string name="k2go_lang_search_hint">Претражи језике</string>
     <string name="k2go_lang_all">СВИ ЈЕЗИЦИ</string>
     <string name="k2go_lang_helper_system">Твој телефон је подешен на %1$s. Ако желиш други језик, додирни мени и изабери језик.</string>
-    <string name="k2go_lang_helper_specific">Апликација K2Go и садржај биће на језику %1$s.</string>
+    <string name="k2go_lang_helper_specific">Апликација Knowledge to Go и садржај биће на језику %1$s.</string>
     <string name="k2go_lang_settings_sub">Поставите језик апликације и садржаја одвојено.</string>
     <string name="k2go_lang_app_label">ЈЕЗИК АПЛИКАЦИЈЕ</string>
     <string name="k2go_lang_content_label">ЈЕЗИК САДРЖАЈА</string>
@@ -1140,11 +1140,11 @@
     <string name="k2go_dash_services_failed">Поново изграђено, али услуге нису покренуте на време</string>
     <!-- ADFA-5023: reinstall-from-scratch + damaged-system recovery -->
     <string name="k2go_br_row_sub">Систем можеш да сачуваш у датотеку, вратиш из резервне копије или поново инсталираш K2Go испочетка</string>
-    <string name="k2go_br_desc">Систем можеш да сачуваш у датотеку, вратиш из резервне копије или поново инсталираш K2Go испочетка. K2Go престаје да дели садржај са другима док радиш било који од ових задатака.</string>
+    <string name="k2go_br_desc">Систем можеш да сачуваш у датотеку, вратиш из резервне копије или поново инсталираш Knowledge to Go испочетка. Апликација престаје да дели садржај са другима док радиш било који од ових задатака.</string>
     <string name="k2go_damaged_body">Инсталација је заустављена пре завршетка и систем не може да се покрене. За опоравак можете да вратите резервну копију или да поново инсталирате систем из почетка.</string>
     <string name="k2go_damaged_recover">Опорави…</string>
     <string name="k2go_reinstall_title">Поново инсталирај систем</string>
-    <string name="k2go_reinstall_sub">Обриши K2Go и садржај на овом уређају и инсталирај нови систем испочетка</string>
+    <string name="k2go_reinstall_sub">Обриши Knowledge to Go и садржај на овом уређају и инсталирај нови систем испочетка</string>
     <string name="k2go_reinstall_confirm_title">Поново инсталирати из почетка?</string>
     <string name="k2go_reinstall_confirm_msg">Ово брише тренутни систем, укључујући све апликације, садржај и подешавања, а затим инсталира чисту копију. Ова радња не може да се опозове. Ако желиш нешто да сачуваш, прво направи резервну копију. Затим изабери како: преузми га или копирај са другог телефона.</string>
     <string name="k2go_reinstall_confirm_yes">Обриши и поново инсталирај</string>
@@ -1213,7 +1213,7 @@
     <string name="k2go_connect_step_open">Отвори</string>
     <string name="k2go_clone_join_hotspot_title">Придружите се мојој приступној тачки</string>
     <string name="k2go_clone_join_wifi_title">Повежите се на исти Wi-Fi</string>
-    <string name="k2go_clone_getapp_caption">Усмерите камеру овде да преузмете K2Go.</string>
+    <string name="k2go_clone_getapp_caption">Усмерите камеру овде да преузмете Knowledge to Go.</string>
     <string name="k2go_clone_exit_slow">Услуге се покрећу дуже него обично</string>
     <string name="k2go_clone_exit_rescan">Скенирајте поново са другог телефона ради провере</string>
     <string name="k2go_clone_exit_keep_waiting">Настави да чекаш</string>
@@ -1293,8 +1293,8 @@
 
     <string name="disk_guard_notif_title">Простор за складиштење критично мали</string>
     <string name="disk_guard_notif_body">Сервер је заустављен да уређају не понестане простора. Додирните да пошаљете извештај.</string>
-    <string name="disk_guard_firehose_title">K2Go је обуздао необичну активност</string>
-    <string name="disk_guard_firehose_body">K2Go је обрадио процес који је користио превише простора и одржао систем у раду. Додирните да пошаљете извештај.</string>
+    <string name="disk_guard_firehose_title">Необична активност је обуздана</string>
+    <string name="disk_guard_firehose_body">Knowledge to Go је обрадио процес који је користио превише простора и одржао систем у раду. Додирните да пошаљете извештај.</string>
     <string name="k2go_maps_dl_title">Преузимање података мапе</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Изгледа да користите мобилне податке</string>
@@ -1551,7 +1551,7 @@
     <string name="k2go_privacy_restarting">%1$s се поново покреће. Враћа се за око 30 секунди.</string>
     <!-- About > App version details. Machine-translated: needs human review -->
     <string name="k2go_about_sec_phone">Овај телефон</string>
-    <string name="k2go_about_sec_app">Апликација K2Go</string>
+    <string name="k2go_about_sec_app">Knowledge to Go</string>
     <string name="k2go_about_sec_library">Библиотека</string>
     <string name="k2go_about_processor">Процесор</string>
     <string name="k2go_about_runs_32">Покреће 32-битне апликације</string>
