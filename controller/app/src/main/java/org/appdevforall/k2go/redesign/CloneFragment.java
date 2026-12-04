@@ -1376,6 +1376,10 @@ public class CloneFragment extends Fragment {
                         CableSession.get().finishCopy();
                         SyncProgressRepository.get().postSuccess(message);
                     }
+                    @Override public void onFailed(String error, boolean newCodeNeeded) {
+                        if (newCodeNeeded) syncVm.pairingDone();   // K2GO-481: Retry then scans again
+                        onError(error);
+                    }
                     @Override public void onError(String error) {
                         SyncProgressRepository.get().postFailed(error);
                         CableSession.get().stop();
@@ -1433,13 +1437,18 @@ public class CloneFragment extends Fragment {
         // K2GO-481: the message names the cause and the phone that must act (RsyncManager.failureText).
         String body = (message != null) ? message : "";
         // ADFA-5151: fail -> the user chooses, never stranded and never dropped onto a systemless Home.
-        // Retry re-scans (rsync resumes from the half-written tree — the resume the maintainer relies on);
+        // Retry continues with the same pairing code while it works (K2GO-481, D5), else it re-scans;
+        // rsync resumes from the half-written tree either way.
         // Recover goes to the hub (restore / install over internet / clone again). The Back guard has
         // already turned off (FAILED is not active), so leaving the app is free too.
         new BrandDialog(requireContext())
                 .setTitle(R.string.k2go_clone_copy_stopped)
                 .setMessage(body)
-                .setPositive(R.string.k2go_home_retry, () -> { SyncProgressRepository.get().postIdle(); renderReceive(); })
+                .setPositive(R.string.k2go_home_retry, () -> {
+                    SyncProgressRepository.get().postIdle();
+                    if (syncVm.getPendingCreds() != null && syncVm.getPendingDestDir() != null) startReceiveTransfer();
+                    else renderReceive();
+                })
                 .setNegative(R.string.k2go_home_recover, () -> {
                     SyncProgressRepository.get().postIdle();
                     SetupLibraryActivity.recover(requireContext());

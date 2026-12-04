@@ -149,6 +149,9 @@ public final class ChunkedPull {
             rsyncBin = new File(app.getApplicationInfo().nativeLibraryDir, "librsync.so");
             secrets = new SecretStore(RsyncManager.secretsDir(app));
             passFile = secrets.writeClientPassword(pass);
+            // A Retry starts here with no new probe (K2GO-481, D5): pin the sockets to the network
+            // that reaches the sender, as the probe did for the first try.
+            if (paths.wifiHost() != null) WifiNetworkBinder.bindToHostNetwork(app, paths.wifiHost());
 
             List<TransferChunk.FileEntry> files = list();
             if (files == null) {
@@ -433,8 +436,12 @@ public final class ChunkedPull {
         boolean generic = userText == R.string.k2go_clone_cable_err_no_path
                 || userText == R.string.k2go_clone_cable_err_list
                 || userText == R.string.k2go_clone_fail_timeout;
-        String msg = generic ? genericText(userText) : app.getString(userText);
-        main.post(() -> listener.onError(msg));
+        int res = generic ? genericRes(userText) : userText;
+        String msg = app.getString(res);
+        // K2GO-481 (D5): only a refused code or a stopped share needs a new scan for the next try.
+        boolean newCode = res == R.string.k2go_clone_fail_refused
+                || res == R.string.k2go_clone_cable_err_sender_stopped;
+        main.post(() -> listener.onFailed(msg, newCode));
     }
 
     /**
@@ -442,17 +449,17 @@ public final class ChunkedPull {
      * the one that the last rsync exit names, then what this phone knows about its own paths. A
      * stopped sender or a failed final check keeps its own text.
      */
-    private String genericText(int userText) {
+    private int genericRes(int userText) {
         RsyncOutcome.Transfer t = RsyncOutcome.classifyTransfer(lastFailedExit);
         boolean pathDrop = t == RsyncOutcome.Transfer.HOST_DROPPED || t == RsyncOutcome.Transfer.ERROR
                 || t == RsyncOutcome.Transfer.COMPLETE;
-        if (!pathDrop) return RsyncManager.failureText(app, lastFailedExit);
+        if (!pathDrop) return RsyncManager.failureRes(lastFailedExit);
         switch (PathLoss.of(paths.ownWifiOn(), wifiRan, cableRan, paths.cablePort() > 0)) {
-            case WIFI_OFF_HERE: return app.getString(R.string.k2go_clone_fail_wifi_off_here);
-            case CABLE_LOST: return app.getString(R.string.k2go_clone_fail_cable_lost);
+            case WIFI_OFF_HERE: return R.string.k2go_clone_fail_wifi_off_here;
+            case CABLE_LOST: return R.string.k2go_clone_fail_cable_lost;
             default:
                 return t == RsyncOutcome.Transfer.HOST_DROPPED
-                        ? RsyncManager.failureText(app, lastFailedExit) : app.getString(userText);
+                        ? RsyncManager.failureRes(lastFailedExit) : userText;
         }
     }
 

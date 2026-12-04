@@ -280,13 +280,18 @@ public class RsyncManager implements TransportEngine {
      * only to the log (the callers log it).
      */
     public static String failureText(Context context, int exitCode) {
+        return context.getString(failureRes(exitCode));
+    }
+
+    /** The string resource of {@link #failureText}. */
+    public static int failureRes(int exitCode) {
         switch (RsyncOutcome.classifyTransfer(exitCode)) {
-            case HOST_DROPPED: return context.getString(R.string.k2go_clone_cable_err_no_path);
-            case KILLED: return context.getString(R.string.rsync_error_process_killed);
-            case REFUSED: return context.getString(R.string.k2go_clone_fail_refused);
-            case FILE_IO: return context.getString(R.string.k2go_clone_fail_storage);
-            case TIMEOUT: return context.getString(R.string.k2go_clone_fail_timeout);
-            default: return context.getString(R.string.k2go_clone_fail_other);
+            case HOST_DROPPED: return R.string.k2go_clone_cable_err_no_path;
+            case KILLED: return R.string.rsync_error_process_killed;
+            case REFUSED: return R.string.k2go_clone_fail_refused;
+            case FILE_IO: return R.string.k2go_clone_fail_storage;
+            case TIMEOUT: return R.string.k2go_clone_fail_timeout;
+            default: return R.string.k2go_clone_fail_other;
         }
     }
 
