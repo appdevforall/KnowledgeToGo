@@ -28,6 +28,7 @@ import org.appdevforall.k2go.RsyncManager;
 import org.appdevforall.k2go.boxidentity.data.CopyExcludeFiles;
 import org.appdevforall.k2go.boxidentity.domain.CopyExcludes;
 import org.appdevforall.k2go.sync.cable.domain.ChunkQueue;
+import org.appdevforall.k2go.sync.cable.domain.CopyStall;
 import org.appdevforall.k2go.sync.cable.domain.DryRunFiles;
 import org.appdevforall.k2go.sync.cable.domain.PathLoss;
 import org.appdevforall.k2go.sync.cable.domain.TransferChunk;
@@ -50,6 +51,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.LongConsumer;
 
@@ -61,6 +63,12 @@ public final class ChunkedPull {
     /** With no path left (no Wi-Fi, no cable) the transfer fails after this wait. */
     private static final long NO_PATH_TIMEOUT_MS = 60_000;
     private static final long WIFI_RETRY_MS = 5_000;
+    /** rsync exit code 30, "timeout in data send/receive": also what a silent rsync gets here. */
+    private static final int SILENT_EXIT = 30;
+    /** Refused connects in a row, about 5 s apart, that mean the sender stopped sharing. */
+    private static final int REFUSED_TO_STOP = 2;
+    /** Seconds the file list waits for a first path (Wi-Fi or cable). */
+    private static final int FIRST_PATH_WAIT_S = 10;
 
     /** Where each path connects. The cable port changes when the cable links again. */
     public interface Paths {
@@ -104,6 +112,7 @@ public final class ChunkedPull {
     private volatile boolean wifiRan;
     private volatile boolean cableRan;
     private long lastWifiTry;
+    private volatile int refusedInRow;
     private int lastPct;
     private volatile ChunkQueue queue;
     private volatile Thread wifiWorker;
@@ -140,8 +149,11 @@ public final class ChunkedPull {
     private void run() {
         try {
             rsyncBin = new File(app.getApplicationInfo().nativeLibraryDir, "librsync.so");
-            secrets = new SecretStore(app.getCacheDir());
+            secrets = new SecretStore(RsyncManager.secretsDir(app));
             passFile = secrets.writeClientPassword(pass);
+            // A Retry starts here with no new probe (K2GO-481, D5): pin the sockets to the network
+            // that reaches the sender, as the probe did for the first try.
+            if (paths.wifiHost() != null) WifiNetworkBinder.bindToHostNetwork(app, paths.wifiHost());
 
             List<TransferChunk.FileEntry> files = list();
             if (files == null) {
@@ -159,6 +171,7 @@ public final class ChunkedPull {
 
             long lastPathAt = 0;
             long lastDone = 0;
+            CopyStall stall = new CopyStall(CopyStall.LIMIT_MS);
             long lastTick = System.currentTimeMillis();
             while (!cancelled && !queue.isFinished()) {
                 if (paths.senderStopped()) {
@@ -167,6 +180,13 @@ public final class ChunkedPull {
                     return;
                 }
                 startWorkers();
+                // K2GO-481: the host answers but nothing listens on the share port. On a router network
+                // this is a sender that stopped sharing (or whose app stopped), not a lost link.
+                if (refusedInRow >= REFUSED_TO_STOP && !alive(wifiWorker) && !alive(cableWorker)) {
+                    stop();
+                    fail(R.string.k2go_clone_cable_err_sender_stopped, "the sender port refused " + refusedInRow + " connects");
+                    return;
+                }
                 long now = System.currentTimeMillis();
                 long done = queue.doneBytes() + wifiBytes.get() + cableBytes.get();
                 // No byte moved for a while (no path, or every path keeps failing): give up instead
@@ -179,6 +199,13 @@ public final class ChunkedPull {
                     stop();
                     fail(R.string.k2go_clone_cable_err_no_path, "no data from the sender for "
                             + NO_PATH_TIMEOUT_MS / 1000 + " s");
+                    return;
+                }
+                // K2GO-481: a path that runs but moves no byte (a frozen sender, a chunk that fails
+                // again and again) must not wait with no end.
+                if (stall.stalled(now, done)) {
+                    stop();
+                    fail(R.string.k2go_clone_fail_timeout, "no new byte for " + CopyStall.LIMIT_MS / 1000 + " s");
                     return;
                 }
                 report(done, rates(now));
@@ -201,6 +228,8 @@ public final class ChunkedPull {
 
     /** The dry-run file list, over Wi-Fi first, else over the cable. Null when both fail. */
     private List<TransferChunk.FileEntry> list() throws IOException, InterruptedException {
+        // K2GO-481: a Retry starts at once; the cable relay can need a few seconds to come back.
+        for (int i = 0; i < FIRST_PATH_WAIT_S && !cancelled && targets().isEmpty(); i++) Thread.sleep(1000);
         for (String[] target : targets()) {
             List<TransferChunk.FileEntry> files = new ArrayList<>();
             List<String> args = RsyncConfig.withExcludes(RsyncConfig.listArgs(rsyncBin.getAbsolutePath(),
@@ -226,7 +255,9 @@ public final class ChunkedPull {
             // network is gone and every app socket would fail (rsync children are not pinned).
             // No network reaches it (Wi-Fi off): drop a pin to a network that is gone.
             if (!WifiNetworkBinder.bindToHostNetwork(app, paths.wifiHost())) WifiNetworkBinder.unbind(app);
-            if (reachable(paths.wifiHost(), paths.wifiPort())) {
+            Probe p = probe(paths.wifiHost(), paths.wifiPort());
+            refusedInRow = p == Probe.REFUSED ? refusedInRow + 1 : 0;
+            if (p == Probe.REACHED) {
                 wifiRan = true;
                 wifiWorker = worker(false);
             }
@@ -301,9 +332,11 @@ public final class ChunkedPull {
                 main.post(() -> listener.onComplete(app.getString(R.string.rsync_success_complete)));
                 return;
             }
+            lastFailedExit = code;
             Log.w(TAG, "final pass over " + target[0] + " failed: exit " + code);
         }
-        fail(R.string.k2go_clone_cable_err_check, "final pass failed on every path");
+        fail(lastFailedExit == SILENT_EXIT ? R.string.k2go_clone_fail_timeout : R.string.k2go_clone_cable_err_check,
+                "final pass failed on every path");
     }
 
     /** Live paths, Wi-Fi first: {host, port}. Wi-Fi only when the sender answers on it. */
@@ -325,8 +358,29 @@ public final class ChunkedPull {
         ProcessBuilder pb = new ProcessBuilder(args).redirectErrorStream(true);
         Process p = pb.start();
         processes.add(p);
+        // K2GO-481: rsync --timeout does not end a receiver whose sender is silent with the link up.
+        // An rsync with no output for the stall limit is stopped and reads as an rsync timeout.
+        AtomicLong lastLine = new AtomicLong(System.currentTimeMillis());
+        AtomicBoolean silent = new AtomicBoolean();
+        Thread watch = new Thread(() -> {
+            try {
+                // Ends by the interrupt in the finally below (Process.isAlive needs API 26).
+                while (!Thread.currentThread().isInterrupted()) {
+                    Thread.sleep(1000);
+                    if (System.currentTimeMillis() - lastLine.get() > CopyStall.LIMIT_MS) {
+                        silent.set(true);
+                        p.destroy();
+                        return;
+                    }
+                }
+            } catch (InterruptedException ignored) {
+                // the rsync ended
+            }
+        }, "clone-rsync-watch");
+        watch.start();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
             for (String line; (line = r.readLine()) != null; ) {
+                lastLine.set(System.currentTimeMillis());
                 if (lines != null) lines.accept(line);
                 if (bytes != null) {
                     RsyncProgress pr = RsyncProgress.parse(line);
@@ -336,8 +390,14 @@ public final class ChunkedPull {
                     LogRepository.get().append("[Rsync] " + line);
                 }
             }
-            return p.waitFor();
+            int code = p.waitFor();
+            if (silent.get() && !cancelled) {
+                Log.w(TAG, "rsync stopped: no output for " + CopyStall.LIMIT_MS / 1000 + " s (exit " + code + ")");
+                return SILENT_EXIT;
+            }
+            return code;
         } finally {
+            watch.interrupt();
             processes.remove(p);
         }
     }
@@ -379,9 +439,14 @@ public final class ChunkedPull {
         Log.e(TAG, "clone failed: " + detail + " (last failed exit " + lastFailedExit + ")");
         LogRepository.get().append("[Clone] " + detail + " (last failed exit " + lastFailedExit + ")");
         boolean generic = userText == R.string.k2go_clone_cable_err_no_path
-                || userText == R.string.k2go_clone_cable_err_list;
-        String msg = generic ? genericText(userText) : app.getString(userText);
-        main.post(() -> listener.onError(msg));
+                || userText == R.string.k2go_clone_cable_err_list
+                || userText == R.string.k2go_clone_fail_timeout;
+        int res = generic ? genericRes(userText) : userText;
+        String msg = app.getString(res);
+        // K2GO-481 (D5): only a refused code or a stopped share needs a new scan for the next try.
+        boolean newCode = res == R.string.k2go_clone_fail_refused
+                || res == R.string.k2go_clone_cable_err_sender_stopped;
+        main.post(() -> listener.onFailed(msg, newCode));
     }
 
     /**
@@ -389,26 +454,36 @@ public final class ChunkedPull {
      * the one that the last rsync exit names, then what this phone knows about its own paths. A
      * stopped sender or a failed final check keeps its own text.
      */
-    private String genericText(int userText) {
+    private int genericRes(int userText) {
         RsyncOutcome.Transfer t = RsyncOutcome.classifyTransfer(lastFailedExit);
         boolean pathDrop = t == RsyncOutcome.Transfer.HOST_DROPPED || t == RsyncOutcome.Transfer.ERROR
                 || t == RsyncOutcome.Transfer.COMPLETE;
-        if (!pathDrop) return RsyncManager.failureText(app, lastFailedExit);
+        if (!pathDrop) return RsyncManager.failureRes(lastFailedExit);
         switch (PathLoss.of(paths.ownWifiOn(), wifiRan, cableRan, paths.cablePort() > 0)) {
-            case WIFI_OFF_HERE: return app.getString(R.string.k2go_clone_fail_wifi_off_here);
-            case CABLE_LOST: return app.getString(R.string.k2go_clone_fail_cable_lost);
+            case WIFI_OFF_HERE: return R.string.k2go_clone_fail_wifi_off_here;
+            case CABLE_LOST: return R.string.k2go_clone_fail_cable_lost;
             default:
                 return t == RsyncOutcome.Transfer.HOST_DROPPED
-                        ? RsyncManager.failureText(app, lastFailedExit) : app.getString(userText);
+                        ? RsyncManager.failureRes(lastFailedExit) : userText;
         }
     }
 
+    private enum Probe { REACHED, REFUSED, NO_ANSWER }
+
     private static boolean reachable(String host, int port) {
+        return probe(host, port) == Probe.REACHED;
+    }
+
+    /** One connect to the share port. REFUSED: the host is up, and no program listens on the port. */
+    private static Probe probe(String host, int port) {
         try (java.net.Socket s = new java.net.Socket()) {
             s.connect(new java.net.InetSocketAddress(host, port), 1500);
-            return true;
+            return Probe.REACHED;
+        } catch (java.net.ConnectException e) {
+            String m = String.valueOf(e.getMessage());
+            return m.contains("ECONNREFUSED") || m.contains("Connection refused") ? Probe.REFUSED : Probe.NO_ANSWER;
         } catch (IOException e) {
-            return false;
+            return Probe.NO_ANSWER;
         }
     }
 

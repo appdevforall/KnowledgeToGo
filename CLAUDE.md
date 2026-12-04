@@ -361,8 +361,14 @@ Each known failure names its cause and the phone that must act.
 - `sync/cable/domain/ShareSessions`: the sender's "stopped" state (the last session failed, none
   open) on Wi-Fi or on the cable, read from its daemon log (one source with the Wi-Fi state).
 - **Seams:** `ChunkedPull.fail` (receiver text), `CloneLinkRows` (sender rows), the Cancel
-  confirmation in `CloneFragment`. Next: PR 2 (one marker with a copy ID, recovery), PR 3 (status
-  channel).
+  confirmation in `CloneFragment`.
+- PR 2 (recovery on the receiver): `sync/domain/CopyId` (4-character ID per share, in the QR) and
+  `sync/domain/CloneMark` (the Clone part of the `InstallGuard` marker: live "CLONE <ID>", failed
+  "DAMAGED:CLONE:<ID>:<cause>"; a dead receive reads as a failed copy). `sync/cable/domain/CopyStall`
+  (no new byte for 120 s stops the copy) with `--timeout=60` and a silence watchdog per rsync in
+  `ChunkedPull`. The rsync password files live in `noBackupFilesDir` (`RsyncManager.secretsDir`).
+  Retry keeps the pairing code until it is refused or the share stops (`SyncListener.onFailed`).
+  Next: PR 3 (status channel, decisions D1 to D3 and D6 taken on 2026-12-04).
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above

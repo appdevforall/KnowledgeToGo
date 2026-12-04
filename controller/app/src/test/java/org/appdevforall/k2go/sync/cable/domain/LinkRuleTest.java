@@ -162,4 +162,10 @@ public class LinkRuleTest {
         assertEquals(row(Tone.OK, Text.CABLE_LINKED, Badge.LINKED), LinkRule.cable(Cable.LINKED, false, false, true, true));
         assertEquals(row(Tone.NEUTRAL, Text.CABLE_DONE, Badge.DONE), LinkRule.cable(Cable.NONE, false, true, true, true));
     }
+
+    // K2GO-481: after Stop sharing, the sender Wi-Fi row must not say that it shares.
+    @Test
+    public void senderNotSharingRowIsOff() {
+        assertEquals(row(Tone.NEUTRAL, Text.NOT_SHARING, Badge.OFF), LinkRule.notSharing());
+    }
 }

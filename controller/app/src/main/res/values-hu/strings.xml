@@ -1708,4 +1708,6 @@
     <string name="k2go_clone_cancel_msg">Ha most leállítja, a telefonon lévő könyvtár csak részben másolva maradhat, és nem használhatja, amíg egy másolás be nem fejeződik. A későbbi folytatáshoz olvassa be újra a küldő telefon kódját. A másolás onnan folytatódik, ahol leállt.</string>
     <string name="k2go_clone_cancel_keep">Másolás folytatása</string>
     <string name="k2go_clone_cancel_confirm">Másolás leállítása</string>
+    <string name="k2go_damaged_clone_body_id">A másik telefonról indított %1$s másolás a befejezés előtt leállt, és a rendszer nem tud elindulni. Próbálja újra a másolást, vagy állítsa helyre biztonsági mentésből vagy új telepítéssel.</string>
+    <string name="k2go_clone_link_not_sharing">Nincs megosztás. Az újbóli megosztáshoz koppintson a Megosztás indítása gombra.</string>
 </resources>

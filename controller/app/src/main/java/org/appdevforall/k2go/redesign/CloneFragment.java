@@ -609,7 +609,8 @@ public class CloneFragment extends Fragment {
             linkRows.setVisible(true);   // its Wi-Fi check follows the transfer state in renderReceive
         } else {
             linkRows.setVisible(systemPresent);
-            linkRows.showSender(hsMode.isHotspot(), LocalHotspotManager.get().state().getValue());
+            // "Not sharing" only after Stop sharing; before the first share the daemon is off too.
+            linkRows.showSender(hsMode.isHotspot(), LocalHotspotManager.get().state().getValue(), !userStopped);
         }
 
         if (side == Side.RECEIVE) {
@@ -860,7 +861,8 @@ public class CloneFragment extends Fragment {
         }
         long sysB = (librarySplit != null) ? librarySplit.systemBytes : 0L;
         long contentB = (librarySplit != null) ? librarySplit.contentBytes : 0L;
-        String payload = SyncHandshakeHelper.createPayload(ip, shareConfig.rsyncPort, shareConfig.user, tempPass, hostHasRootfs, libraryBits(), sysB, contentB);
+        String payload = SyncHandshakeHelper.createPayload(ip, shareConfig.rsyncPort, shareConfig.user, tempPass, hostHasRootfs, libraryBits(), sysB, contentB,
+                CloneSendSession.copyId());
         // K2GO-576: a cable to the receiving phone carries the same payload, so it replaces the scan.
         CableSession.get().watch(requireContext(), CableSession.Role.SEND, shareConfig.rsyncPort, payload, null);
         // ADFA-5236: encode at the rendered QR size (@dimen/k2go_qr_size) so it stays crisp per bucket.
@@ -964,6 +966,7 @@ public class CloneFragment extends Fragment {
         SyncHandshakeHelper.SyncCredentials creds = SyncHandshakeHelper.parsePayload(json);
         if (creds == null) { Toast.makeText(requireContext(), getString(R.string.k2go_clone_toast_code_invalid), Toast.LENGTH_LONG).show(); return; }
         if (!archCompatible(creds.archBits)) { showIncompat(creds.archBits); return; }   // ADFA-4784
+        pasteCode.collapse();   // K2GO-481: the code is used; do not keep its password on the screen
         CableSession.get().paired(json);   // K2GO-576: the pairing of this copy (QR or cable)
         probeOrWarnEmpty(creds);   // ADFA-4786
     }
@@ -1156,7 +1159,9 @@ public class CloneFragment extends Fragment {
                 pbar.setProgressCompat(st.percent, true);
                 pStatus.setText(getString(R.string.k2go_clone_copying));
                 pFile.setText(st.file);
-                pStats.setText(getString(R.string.k2go_clone_progress_stats, st.percent, st.speed, st.eta));
+                // K2GO-481: before the first speed report the values are empty; show no half sentence.
+                pStats.setText(st.speed.isEmpty() || st.eta.isEmpty() ? ""
+                        : getString(R.string.k2go_clone_progress_stats, st.percent, st.speed, st.eta));
             } else {
                 setBarIndeterminate(true);
                 pStatus.setText(ph == SyncTransferState.Phase.CALCULATING ? getString(R.string.k2go_clone_calculating) : getString(R.string.k2go_clone_connecting));
@@ -1363,7 +1368,7 @@ public class CloneFragment extends Fragment {
             // K2GO-576: the pull runs on Wi-Fi and the cable at once (ChunkedPull lists, then splits).
             syncVm.startPull(app, shareConfig, fcreds, destPath,
                 new TransportEngine.SyncListener() {
-                    @Override public void onWriteStarting() { org.appdevforall.k2go.InstallGuard.begin(app); }
+                    @Override public void onWriteStarting() { org.appdevforall.k2go.InstallGuard.beginClone(app, fcreds.copyId); }
                     @Override public void onProgress(int pct, String speed, String eta, String file) { SyncProgressRepository.get().postTransferring(pct, speed, eta, file); }
                     @Override public void onComplete(String message) {
                         // The local rootfs is now the other device's, so anything this
@@ -1374,6 +1379,10 @@ public class CloneFragment extends Fragment {
                         // state, so the success dialog knows whether the cable was used.
                         CableSession.get().finishCopy();
                         SyncProgressRepository.get().postSuccess(message);
+                    }
+                    @Override public void onFailed(String error, boolean newCodeNeeded) {
+                        if (newCodeNeeded) syncVm.pairingDone();   // K2GO-481: Retry then scans again
+                        onError(error);
                     }
                     @Override public void onError(String error) {
                         SyncProgressRepository.get().postFailed(error);
@@ -1432,13 +1441,18 @@ public class CloneFragment extends Fragment {
         // K2GO-481: the message names the cause and the phone that must act (RsyncManager.failureText).
         String body = (message != null) ? message : "";
         // ADFA-5151: fail -> the user chooses, never stranded and never dropped onto a systemless Home.
-        // Retry re-scans (rsync resumes from the half-written tree — the resume the maintainer relies on);
+        // Retry continues with the same pairing code while it works (K2GO-481, D5), else it re-scans;
+        // rsync resumes from the half-written tree either way.
         // Recover goes to the hub (restore / install over internet / clone again). The Back guard has
         // already turned off (FAILED is not active), so leaving the app is free too.
         new BrandDialog(requireContext())
                 .setTitle(R.string.k2go_clone_copy_stopped)
                 .setMessage(body)
-                .setPositive(R.string.k2go_home_retry, () -> { SyncProgressRepository.get().postIdle(); renderReceive(); })
+                .setPositive(R.string.k2go_home_retry, () -> {
+                    SyncProgressRepository.get().postIdle();
+                    renderReceive();   // also starts the cable watch again (the failure stopped it)
+                    if (syncVm.getPendingCreds() != null && syncVm.getPendingDestDir() != null) startReceiveTransfer();
+                })
                 .setNegative(R.string.k2go_home_recover, () -> {
                     SyncProgressRepository.get().postIdle();
                     SetupLibraryActivity.recover(requireContext());

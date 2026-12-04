@@ -1708,4 +1708,6 @@
     <string name="k2go_clone_cancel_msg">Şimdi durdurursanız, bu telefondaki kitaplık yalnızca kısmen kopyalanmış kalabilir ve bir kopyalama tamamlanana kadar onu kullanamazsınız. Daha sonra devam etmek için gönderen telefonun kodunu yeniden tarayın. Kopyalama durduğu yerden devam eder.</string>
     <string name="k2go_clone_cancel_keep">Kopyalamaya devam et</string>
     <string name="k2go_clone_cancel_confirm">Kopyalamayı durdur</string>
+    <string name="k2go_damaged_clone_body_id">Diğer telefondan %1$s kopyalaması bitmeden durdu ve sistem başlatılamıyor. Kopyalamayı yeniden deneyin ya da bir yedekle veya yeni bir kurulumla kurtarın.</string>
+    <string name="k2go_clone_link_not_sharing">Paylaşım yapılmıyor. Yeniden paylaşmak için Paylaşımı başlat düğmesine dokunun.</string>
 </resources>

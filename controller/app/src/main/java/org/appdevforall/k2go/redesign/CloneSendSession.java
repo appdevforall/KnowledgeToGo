@@ -23,6 +23,7 @@ public final class CloneSendSession {
     private static boolean hostHasRootfs;
     private static boolean shareAnyway;          // ADFA-4786 empty-library override
     private static LibrarySize.Split split;      // approx system/content sizes for the QR + size card
+    private static String copyId;                // K2GO-481: one ID per share, in the QR
 
     private CloneSendSession() {}
 
@@ -33,12 +34,14 @@ public final class CloneSendSession {
         CloneSendSession.hostHasRootfs = hostHasRootfs;
         CloneSendSession.shareAnyway = shareAnyway;
         CloneSendSession.split = split;
+        CloneSendSession.copyId = org.appdevforall.k2go.sync.domain.CopyId.generate(new java.security.SecureRandom());
         CloneSendSession.active = true;   // volatile publish LAST so a reader seeing active=true sees the rest
     }
 
     public static synchronized void clear() {
         active = false;
         tempPass = null;
+        copyId = null;
         split = null;
         hostHasRootfs = false;
         shareAnyway = false;
@@ -50,4 +53,5 @@ public final class CloneSendSession {
     public static boolean hostHasRootfs()   { return hostHasRootfs; }
     public static boolean shareAnyway()     { return shareAnyway; }
     public static LibrarySize.Split split() { return split; }
+    public static String copyId()           { return copyId; }
 }

@@ -1707,4 +1707,6 @@
     <string name="k2go_clone_cancel_msg">Nếu bạn dừng bây giờ, thư viện trên điện thoại này có thể chỉ được sao chép một phần, và bạn không thể dùng nó cho đến khi một lần sao chép hoàn tất. Để tiếp tục sau, hãy quét lại mã của điện thoại gửi. Việc sao chép sẽ tiếp tục từ chỗ đã dừng.</string>
     <string name="k2go_clone_cancel_keep">Tiếp tục sao chép</string>
     <string name="k2go_clone_cancel_confirm">Dừng sao chép</string>
+    <string name="k2go_damaged_clone_body_id">Việc sao chép %1$s từ điện thoại kia đã dừng trước khi hoàn tất và hệ thống không thể khởi động. Hãy thử sao chép lại, hoặc khôi phục bằng bản sao lưu hay cài đặt mới.</string>
+    <string name="k2go_clone_link_not_sharing">Không chia sẻ. Nhấn Bắt đầu chia sẻ để chia sẻ lại.</string>
 </resources>

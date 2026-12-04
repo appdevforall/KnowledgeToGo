@@ -1708,4 +1708,6 @@
     <string name="k2go_clone_cancel_msg">如果现在停止，这部手机上的资料库可能只复制了一部分，在复制完成前无法使用。如需稍后继续，请再次扫描发送手机的代码。复制会从停止的地方继续。</string>
     <string name="k2go_clone_cancel_keep">继续复制</string>
     <string name="k2go_clone_cancel_confirm">停止复制</string>
+    <string name="k2go_damaged_clone_body_id">从另一部手机的复制 %1$s 在完成前停止了，系统无法启动。请重试复制，或使用备份或全新安装来恢复。</string>
+    <string name="k2go_clone_link_not_sharing">未在共享。点按开始共享即可再次共享。</string>
 </resources>

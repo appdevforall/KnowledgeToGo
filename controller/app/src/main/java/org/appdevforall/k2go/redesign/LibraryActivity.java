@@ -1130,8 +1130,10 @@ public class LibraryActivity extends AppCompatActivity
         };
         if (org.appdevforall.k2go.InstallGuard.isCloneDamaged(this)) {
             // K2GO-562: the user knows what stopped (their copy), so retrying it comes first; no report.
+            String copyId = org.appdevforall.k2go.InstallGuard.cloneCopyId(this);   // K2GO-481: name the copy
             d.setTitle(R.string.k2go_damaged_clone_title)
-                    .setMessage(R.string.k2go_damaged_clone_body)
+                    .setMessage(copyId != null ? getString(R.string.k2go_damaged_clone_body_id, copyId)
+                            : getString(R.string.k2go_damaged_clone_body))
                     .setPositive(R.string.k2go_damaged_clone_retry, () -> {
                         startActivity(cloneSetupIntent(this));
                         finish();
@@ -1287,6 +1289,7 @@ public class LibraryActivity extends AppCompatActivity
         LocalHotspotManager.get().stop(() -> hotspotTornDown = true);
         org.appdevforall.k2go.networkpolicy.presentation.MeteredNetworkObserver.clearNotice(this);   // K2GO-580
         org.appdevforall.k2go.RsyncManager.deleteDaemonLog(this);   // K2GO-584: no share log after Turn off
+        org.appdevforall.k2go.RsyncManager.deleteSecrets(this);     // K2GO-481: no rsync password after Turn off
         // ADFA-4834: minimal shutdown feedback — a status line + the service currently stopping,
         // shown over the exit animation and kept until the environment is really stopped, so we
         // never bounce back to the Library mid-shutdown. Works with or without the Lottie.

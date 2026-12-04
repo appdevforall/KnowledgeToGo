@@ -1720,4 +1720,6 @@
     <string name="k2go_clone_cancel_msg">Jeśli zatrzymasz teraz, biblioteka w tym telefonie może pozostać skopiowana tylko częściowo i nie będzie można jej używać, dopóki kopiowanie się nie zakończy. Aby kontynuować później, zeskanuj ponownie kod telefonu wysyłającego. Kopiowanie będzie kontynuowane od miejsca, w którym się zatrzymało.</string>
     <string name="k2go_clone_cancel_keep">Kopiuj dalej</string>
     <string name="k2go_clone_cancel_confirm">Zatrzymaj kopiowanie</string>
+    <string name="k2go_damaged_clone_body_id">Kopiowanie %1$s z drugiego telefonu zatrzymało się przed zakończeniem i system nie może się uruchomić. Spróbuj skopiować ponownie albo odzyskaj system z kopii zapasowej lub przez nową instalację.</string>
+    <string name="k2go_clone_link_not_sharing">Brak udostępniania. Kliknij Rozpocznij udostępnianie, aby udostępnić ponownie.</string>
 </resources>

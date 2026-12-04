@@ -25,7 +25,7 @@ public final class LinkRule {
         WAITING_CODE, FOUND_HOTSPOT, FOUND_NETWORK, SLOW_BAND, NOT_FOUND, NOT_CHECKED,
         // Wi-Fi row, sender
         HOTSPOT_STARTING, HOTSPOT_OFF, HOTSPOT_ON, HOTSPOT_WAITING, HOTSPOT_JOINED,
-        NETWORK_WAITING, NETWORK_SHARING, PEER_ON_WIFI, PEER_DONE_WIFI, PEER_STOPPED_WIFI,
+        NETWORK_WAITING, NETWORK_SHARING, PEER_ON_WIFI, PEER_DONE_WIFI, PEER_STOPPED_WIFI, NOT_SHARING,
         // USB cable row
         CABLE_NONE, CABLE_PRESENT, CABLE_UNSUPPORTED, CABLE_SWITCHING, CABLE_ASK, CABLE_DENIED, CABLE_PEER,
         CABLE_LINKED, CABLE_DONE, CABLE_STOPPED
@@ -139,6 +139,11 @@ public final class LinkRule {
         }
         return peerFound ? row(Tone.OK, Text.NETWORK_SHARING, Badge.BAND)
                 : row(Tone.NEUTRAL, Text.NETWORK_WAITING, Badge.BAND);
+    }
+
+    /** K2GO-481: sender Wi-Fi row while the user stopped sharing. No other input changes it. */
+    public static Row notSharing() {
+        return row(Tone.NEUTRAL, Text.NOT_SHARING, Badge.OFF);
     }
 
     /** The cable link, as the session sees it on this phone. */

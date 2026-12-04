@@ -1956,4 +1956,8 @@
     <string name="k2go_clone_cancel_keep">Keep copying</string>
     <!-- K2GO-481: Clone receive Cancel dialog: button that stops the copy. -->
     <string name="k2go_clone_cancel_confirm">Stop the copy</string>
+    <!-- K2GO-481: "Copy interrupted" dialog after a Clone receive did not finish. %1$s = the 4-character ID of the copy (for example K7MF). -->
+    <string name="k2go_damaged_clone_body_id">The copy %1$s from the other phone stopped before it finished, and the system can\'t start. Try the copy again, or recover with a backup or a new install.</string>
+    <!-- K2GO-481: Clone sender, Wi-Fi row, after the user stopped sharing. "Start sharing" is the button below. -->
+    <string name="k2go_clone_link_not_sharing">Not sharing. Tap Start sharing to share again.</string>
 </resources>

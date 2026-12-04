@@ -1728,4 +1728,6 @@
     <string name="k2go_clone_cancel_msg">İndi dayandırsanız, bu telefondakı kitabxana yalnız qismən kopyalanmış qala bilər və kopyalama tamamlanana qədər ondan istifadə edə bilməzsiniz. Sonra davam etmək üçün göndərən telefonun kodunu yenidən skan edin. Kopyalama dayandığı yerdən davam edir.</string>
     <string name="k2go_clone_cancel_keep">Kopyalamaya davam et</string>
     <string name="k2go_clone_cancel_confirm">Kopyalamanı dayandır</string>
+    <string name="k2go_damaged_clone_body_id">Digər telefondan %1$s kopyalaması başa çatmadan dayandı və sistem işə düşə bilmir. Kopyalamanı yenidən cəhd edin və ya ehtiyat nüsxə, yaxud yeni quraşdırma ilə bərpa edin.</string>
+    <string name="k2go_clone_link_not_sharing">Paylaşma yoxdur. Yenidən paylaşmaq üçün Paylaşmağa başla düyməsinə toxunun.</string>
 </resources>

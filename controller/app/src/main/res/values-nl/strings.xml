@@ -1708,4 +1708,6 @@
     <string name="k2go_clone_cancel_msg">Als je nu stopt, kan de bibliotheek op deze telefoon maar gedeeltelijk gekopieerd blijven, en je kunt hem pas gebruiken als een kopie klaar is. Scan later opnieuw de code van de verzendende telefoon om verder te gaan. Het kopiëren gaat verder waar het stopte.</string>
     <string name="k2go_clone_cancel_keep">Doorgaan met kopiëren</string>
     <string name="k2go_clone_cancel_confirm">Kopiëren stoppen</string>
+    <string name="k2go_damaged_clone_body_id">De kopie %1$s van de andere telefoon is gestopt voordat deze klaar was, en het systeem kan niet starten. Probeer de kopie opnieuw, of herstel met een back-up of een nieuwe installatie.</string>
+    <string name="k2go_clone_link_not_sharing">Er wordt niet gedeeld. Tik op Delen starten om opnieuw te delen.</string>
 </resources>

@@ -35,6 +35,14 @@ public interface TransportEngine {
         void onError(String error);
 
         /**
+         * K2GO-481: a failure, and whether the pairing code no longer works (refused, or the sender
+         * stopped sharing). Then the next try needs a new scan.
+         */
+        default void onFailed(String error, boolean newCodeNeeded) {
+            onError(error);
+        }
+
+        /**
          * The pull is about to write into the destination for the first time. Before this, a failure
          * leaves the destination as it was. Called once, on the pull thread, before the first write.
          */

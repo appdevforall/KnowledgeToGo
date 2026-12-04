@@ -82,7 +82,7 @@ public class RsyncManager implements TransportEngine {
                 pidFile.delete();
             }
 
-            secretStore = new SecretStore(cacheDir);
+            secretStore = new SecretStore(secretsDir(context));
             File secretsFile = secretStore.writeServerSecrets(config.user, pass);
 
             // K2GO-549: the share is the box root. A copy never carries its records. An exception
@@ -136,7 +136,7 @@ public class RsyncManager implements TransportEngine {
                     return;
                 }
 
-                secretStore = new SecretStore(context.getCacheDir());
+                secretStore = new SecretStore(secretsDir(context));
                 File passFile = secretStore.writeClientPassword(pass);
 
                 String remoteUrl = RsyncConfig.buildRemoteUrl(user, hostIp, port, config.moduleName);
@@ -280,13 +280,18 @@ public class RsyncManager implements TransportEngine {
      * only to the log (the callers log it).
      */
     public static String failureText(Context context, int exitCode) {
+        return context.getString(failureRes(exitCode));
+    }
+
+    /** The string resource of {@link #failureText}. */
+    public static int failureRes(int exitCode) {
         switch (RsyncOutcome.classifyTransfer(exitCode)) {
-            case HOST_DROPPED: return context.getString(R.string.k2go_clone_cable_err_no_path);
-            case KILLED: return context.getString(R.string.rsync_error_process_killed);
-            case REFUSED: return context.getString(R.string.k2go_clone_fail_refused);
-            case FILE_IO: return context.getString(R.string.k2go_clone_fail_storage);
-            case TIMEOUT: return context.getString(R.string.k2go_clone_fail_timeout);
-            default: return context.getString(R.string.k2go_clone_fail_other);
+            case HOST_DROPPED: return R.string.k2go_clone_cable_err_no_path;
+            case KILLED: return R.string.rsync_error_process_killed;
+            case REFUSED: return R.string.k2go_clone_fail_refused;
+            case FILE_IO: return R.string.k2go_clone_fail_storage;
+            case TIMEOUT: return R.string.k2go_clone_fail_timeout;
+            default: return R.string.k2go_clone_fail_other;
         }
     }
 
@@ -312,7 +317,7 @@ public class RsyncManager implements TransportEngine {
                     return;
                 }
 
-                secretStore = new SecretStore(context.getCacheDir());
+                secretStore = new SecretStore(secretsDir(context));
                 File passFile = secretStore.writeClientPassword(pass);
 
                 String remoteUrl = RsyncConfig.buildRemoteUrl(user, hostIp, port, config.moduleName);
@@ -387,6 +392,25 @@ public class RsyncManager implements TransportEngine {
     /** K2GO-584 (privacy): Turn off removes a share log left by a process that died while sharing. */
     public static void deleteDaemonLog(Context context) {
         new File(context.getCacheDir(), DAEMON_LOG).delete();
+    }
+
+    /**
+     * K2GO-481 (F8): the rsync password files. Not in the cache dir: Android trims the cache when
+     * the disk is low, and a copy then failed its login again and again. Not backed up.
+     */
+    public static File secretsDir(Context context) {
+        File dir = new File(context.getNoBackupFilesDir(), "clone-secrets");
+        if (!dir.isDirectory() && !dir.mkdirs()) Log.w(TAG, "could not create the secrets dir");
+        return dir;
+    }
+
+    /**
+     * K2GO-481 (F8): removes password files that a process left when it died during a share or a
+     * copy. Also the files of an older version, which kept them in the cache dir.
+     */
+    public static void deleteSecrets(Context context) {
+        new SecretStore(secretsDir(context)).clearAll();
+        new SecretStore(context.getCacheDir()).clearAll();
     }
 
     /**

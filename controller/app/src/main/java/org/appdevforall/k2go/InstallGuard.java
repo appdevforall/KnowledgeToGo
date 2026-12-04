@@ -3,6 +3,7 @@ package org.appdevforall.k2go;
 import android.content.Context;
 
 import org.appdevforall.k2go.env.ProcessSession;
+import org.appdevforall.k2go.sync.domain.CloneMark;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -58,9 +59,6 @@ public final class InstallGuard {
      */
     private static final String DAMAGED_TOKEN = "DAMAGED";
 
-    /** K2GO-562: known damage left by a Clone receive that did not finish. Still reads {@link #isDamaged}. */
-    private static final String CLONE_DAMAGED_TOKEN = DAMAGED_TOKEN + ":CLONE";
-
     private InstallGuard() {
     }
 
@@ -96,9 +94,22 @@ public final class InstallGuard {
         write(ctx, DAMAGED_TOKEN);
     }
 
+    /**
+     * K2GO-481: like {@link #begin}, and the marker names the Clone receive and its copy ID. If this
+     * process dies, the marker reads as a failed copy ({@link #isCloneDamaged}), not as a stale install.
+     */
+    public static void beginClone(Context ctx, String copyId) {
+        write(ctx, ProcessSession.ID + "\n" + CloneMark.liveLine(copyId));
+    }
+
     /** K2GO-562: like {@link #markDamaged}, and the damaged dialog offers to retry the copy. */
     public static void markCloneDamaged(Context ctx) {
-        write(ctx, CLONE_DAMAGED_TOKEN);
+        markCloneDamaged(ctx, CloneMark.CAUSE_FAILED);
+    }
+
+    /** K2GO-481: keeps the copy ID that {@link #beginClone} wrote, and adds why the copy stopped. */
+    public static void markCloneDamaged(Context ctx, String cause) {
+        write(ctx, CloneMark.damagedToken(cloneCopyId(ctx), cause));
     }
 
     private static void write(Context ctx, String token) {
@@ -142,12 +153,28 @@ public final class InstallGuard {
      */
     public static boolean isDamaged(Context ctx) {
         String token = read(ctx);
-        return token != null && token.startsWith(DAMAGED_TOKEN);
+        return (token != null && token.startsWith(DAMAGED_TOKEN)) || isCloneDamaged(ctx);
     }
 
-    /** K2GO-562: the damage came from a Clone receive that did not finish. */
+    /**
+     * K2GO-562: the damage came from a Clone receive that did not finish. K2GO-481: also when the
+     * process died during the receive.
+     */
     public static boolean isCloneDamaged(Context ctx) {
-        return CLONE_DAMAGED_TOKEN.equals(read(ctx));
+        String[] m = readBoth(ctx);
+        return m != null && CloneMark.damaged(m[0], m[1], ProcessSession.ID);
+    }
+
+    /** K2GO-481: the ID of the Clone copy that the marker names, or null. */
+    public static String cloneCopyId(Context ctx) {
+        String[] m = readBoth(ctx);
+        return m == null ? null : CloneMark.copyId(m[0], m[1]);
+    }
+
+    /** K2GO-481: why the Clone copy did not finish ({@link CloneMark} causes), or null. */
+    public static String cloneCause(Context ctx) {
+        String[] m = readBoth(ctx);
+        return m == null ? null : CloneMark.cause(m[0], m[1], ProcessSession.ID);
     }
 
     /**
@@ -159,6 +186,21 @@ public final class InstallGuard {
      */
     public static boolean inProgress(Context ctx) {
         return read(ctx) != null;
+    }
+
+    /** The token line and the second line (or null), or null if the marker is absent/unreadable. */
+    private static String[] readBoth(Context ctx) {
+        File f = marker(ctx);
+        if (!f.exists()) {
+            return null;
+        }
+        try (BufferedReader r = new BufferedReader(new FileReader(f))) {
+            String t = r.readLine();
+            String second = r.readLine();
+            return new String[]{t == null ? "" : t.trim(), second == null ? null : second.trim()};
+        } catch (IOException ignored) {
+            return null;
+        }
     }
 
     /** The marker's token line, or null if the marker is absent/unreadable. Never deletes. */

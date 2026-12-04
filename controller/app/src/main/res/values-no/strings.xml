@@ -1718,4 +1718,6 @@
     <string name="k2go_clone_cancel_msg">Hvis du stopper nå, kan biblioteket på denne telefonen bli bare delvis kopiert, og du kan ikke bruke det før en kopiering er fullført. For å fortsette senere, skann koden til den sendende telefonen på nytt. Kopieringen fortsetter der den stoppet.</string>
     <string name="k2go_clone_cancel_keep">Fortsett kopieringen</string>
     <string name="k2go_clone_cancel_confirm">Stopp kopieringen</string>
+    <string name="k2go_damaged_clone_body_id">Kopieringen %1$s fra den andre telefonen stoppet før den var ferdig, og systemet kan ikke starte. Prøv kopieringen på nytt, eller gjenopprett med en sikkerhetskopi eller en ny installasjon.</string>
+    <string name="k2go_clone_link_not_sharing">Deler ikke. Trykk på Start deling for å dele igjen.</string>
 </resources>

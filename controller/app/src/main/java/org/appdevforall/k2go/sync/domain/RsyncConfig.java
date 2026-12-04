@@ -21,6 +21,13 @@ import java.util.List;
 
 public final class RsyncConfig {
 
+    /**
+     * K2GO-481: the client --timeout in seconds. The daemon uses the lower of this and its own
+     * {@code timeout = 300}, so a silent receiver ends on the sender in about this time. A draft
+     * value (decision D4).
+     */
+    public static final int CLIENT_TIMEOUT_S = 60;
+
     private RsyncConfig() {
     }
 
@@ -98,6 +105,7 @@ public final class RsyncConfig {
                 "--info=progress2",
                 "--partial",
                 "--password-file=" + passFilePath,
+                "--timeout=" + CLIENT_TIMEOUT_S,
                 remoteUrl,
                 destDir));
     }
@@ -145,6 +153,7 @@ public final class RsyncConfig {
                 "--info=progress2",
                 "--files-from=" + filesFromPath,
                 "--password-file=" + passFilePath,
+                "--timeout=" + CLIENT_TIMEOUT_S,
                 remoteUrl,
                 destDir));
     }
@@ -159,6 +168,7 @@ public final class RsyncConfig {
                 "--dry-run",
                 "--stats",
                 "--password-file=" + passFilePath,
+                "--timeout=" + CLIENT_TIMEOUT_S,
                 remoteUrl,
                 destDir));
     }
