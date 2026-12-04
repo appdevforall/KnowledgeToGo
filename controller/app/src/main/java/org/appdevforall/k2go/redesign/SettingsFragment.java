@@ -159,6 +159,8 @@ public class SettingsFragment extends Fragment {
         com.google.android.material.button.MaterialButton off = new com.google.android.material.button.MaterialButton(
                 new android.view.ContextThemeWrapper(ctx, R.style.ThemeOverlay_K2Go_Button_Destructive), null);
         off.setText(getString(R.string.k2go_settings_turn_off));
+        // K2GO-606: the label has the full app name; in some languages it is wider than a small phone.
+        org.appdevforall.k2go.ui.text.FitToOneLine.apply(off);
         off.setOnClickListener(v -> confirmTurnOff());
         footer.addView(off, new LinearLayout.LayoutParams(-1, -2));
     }
