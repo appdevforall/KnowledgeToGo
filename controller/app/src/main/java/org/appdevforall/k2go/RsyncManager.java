@@ -409,8 +409,8 @@ public class RsyncManager implements TransportEngine {
      * copy. Also the files of an older version, which kept them in the cache dir.
      */
     public static void deleteSecrets(Context context) {
-        new SecretStore(secretsDir(context)).clear();
-        new SecretStore(context.getCacheDir()).clear();
+        new SecretStore(secretsDir(context)).clearAll();
+        new SecretStore(context.getCacheDir()).clearAll();
     }
 
     /**
