@@ -443,6 +443,90 @@ GETTIME64
     grep -q 'int emulate_clock_gettime64(Tracee \*tracee);' "$TRD/seccomp.h" || { echo "!! [IIAB] seccomp.h anchor 'translate_futex_time64' not found"; exit 1; }
     grep -q -F 'case PR_clock_gettime64:' "$TRD/seccomp.c" || { echo "!! [IIAB] tracee/seccomp.c anchor 'case PR_accept:' not found"; exit 1; }
 
+    # 9) 403 and 407 at sysenter, on a kernel older than 5.1. Android 11 and later do not trap
+    #    them in the app filter, so steps 7 and 8 do not run there: the kernel answers ENOSYS,
+    #    and kiwix-serve armhf spun at 100 % of one core with no time (Q8, Android 12, 32-bit,
+    #    Linux 4.14). PRoot now traps both at sysenter, as futex_time64 (K2GO-411), and uses the
+    #    same functions. On Linux 5.1 or later the kernel runs them: PRoot does not change them.
+    #    When the app filter traps them (Android 8 to 10), the SIGSYS path still does the work.
+    if ! grep -q 'bool kernel_has_time64_syscalls' "$TRD/seccomp.c"; then
+        sed -i 's|^int translate_futex_time64(Tracee \*tracee);$|&\n#include <stdbool.h>\nbool kernel_has_time64_syscalls(void);|' "$TRD/seccomp.h"
+        cat << 'TIME64ENTER' >> "$TRD/seccomp.c"
+
+#include <stdio.h>       /* sscanf(3), */
+#include <sys/utsname.h> /* uname(2), */
+
+/* Linux 5.1 added the time64 syscalls of the 32-bit ABIs.  Read the
+ * release one time: it does not change while PRoot runs.  */
+bool kernel_has_time64_syscalls(void)
+{
+	static int known = -1;
+	struct utsname uts;
+	int major = 0, minor = 0;
+
+	if (known < 0) {
+		if (uname(&uts) < 0)
+			known = 1; /* the old behavior: the kernel answers */
+		else {
+			sscanf(uts.release, "%d.%d", &major, &minor);
+			known = (major > 5) || (major == 5 && minor >= 1);
+		}
+	}
+	return known == 1;
+}
+TIME64ENTER
+    fi
+    grep -q 'PR_clock_nanosleep_time64' "$SYSD/enter.c" \
+        || { awk '/^\tcase PR_getcwd:/ && !p {
+                print "\tcase PR_clock_nanosleep_time64:"
+                print "\t\t/* K2GO-607: the kernel has no 407 before Linux 5.1.  */"
+                print "\t\tif (!kernel_has_time64_syscalls())"
+                print "\t\t\tstatus = translate_clock_nanosleep_time64(tracee);"
+                print "\t\tbreak;"
+                print ""
+                print "\tcase PR_clock_gettime64:"
+                print "\t\t/* K2GO-607: the kernel has no 403 before Linux 5.1.  */"
+                print "\t\tif (kernel_has_time64_syscalls())"
+                print "\t\t\tbreak;"
+                print "\t\tstatus = emulate_clock_gettime64(tracee);"
+                print "\t\tif (status < 0)"
+                print "\t\t\tbreak;"
+                print "\t\tpoke_reg(tracee, SYSARG_RESULT, 0);"
+                print "\t\tset_sysnum(tracee, PR_void);"
+                print "\t\tbreak;"
+                print ""
+                p=1 } { print }' "$SYSD/enter.c" > "$SYSD/enter.c.tmp" && mv "$SYSD/enter.c.tmp" "$SYSD/enter.c"; }
+    #    The trace filter gets 403 and 407 only on a kernel older than 5.1, so a newer kernel
+    #    has no extra stop: glibc calls 403 on every clock read when the vDSO has no 64-bit one.
+    grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" \
+        || { awk '/^\tstatus = set_seccomp_filters\(filtered_sysnums\);$/ && !p {
+                print "\t/* K2GO-607: 403 and 407 of the 32-bit ABIs, only when the kernel"
+                print "\t * has no time64 syscalls (Linux older than 5.1): see enter.c.  */"
+                print "\tif (!kernel_has_time64_syscalls()) {"
+                print "\t\tstatic FilteredSysnum time64_sysnums[] = {"
+                print "\t\t\t{ PR_clock_nanosleep_time64, 0 },"
+                print "\t\t\t{ PR_clock_gettime64, 0 },"
+                print "\t\t\tFILTERED_SYSNUM_END,"
+                print "\t\t};"
+                print "\t\tstatus = merge_filtered_sysnums(tracee->ctx, &filtered_sysnums, time64_sysnums);"
+                print "\t\tif (status < 0)"
+                print "\t\t\treturn status;"
+                print "\t}"
+                print ""
+                p=1 } { print }' "$SYSD/seccomp.c" > "$SYSD/seccomp.c.tmp" && mv "$SYSD/seccomp.c.tmp" "$SYSD/seccomp.c"; }
+    grep -q '^bool kernel_has_time64_syscalls(void);' "$SYSD/seccomp.c" \
+        || sed -i 's|^#include "syscall/seccomp.h"$|&\nbool kernel_has_time64_syscalls(void); /* tracee/seccomp.c, K2GO-607 */|' "$SYSD/seccomp.c"
+    #    The child builds the filter after PTRACE_TRACEME, so its uname(2) is traced, and -k
+    #    (the app sets -k 6.17.0-PRoot-IIAB) makes it say 6.17: the filter then had no 403 and
+    #    no 407. Read the release in the tracer, before the fork; the child keeps that value.
+    grep -q 'K2GO-607: read the kernel release here' "$TRD/event.c" \
+        || sed -i 's|^\tmem_prepare_before_first_execve(tracee);$|&\n\n\t/* K2GO-607: read the kernel release here, in the tracer.  The child\n\t * builds the seccomp filter after PTRACE_TRACEME: its uname(2) is\n\t * traced, and -k changes the release that it gets.  */\n\t(void) kernel_has_time64_syscalls();|' "$TRD/event.c"
+    grep -q 'K2GO-607: read the kernel release here' "$TRD/event.c" || { echo "!! [IIAB] tracee/event.c anchor 'mem_prepare_before_first_execve(tracee);' not found"; exit 1; }
+    grep -q 'bool kernel_has_time64_syscalls(void);' "$TRD/seccomp.h" || { echo "!! [IIAB] seccomp.h anchor 'translate_futex_time64' not found"; exit 1; }
+    grep -q -F 'case PR_clock_gettime64:' "$SYSD/enter.c" || { echo "!! [IIAB] enter.c anchor 'case PR_getcwd:' not found"; exit 1; }
+    grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" || { echo "!! [IIAB] syscall/seccomp.c anchor 'status = set_seccomp_filters(filtered_sysnums);' not found"; exit 1; }
+    grep -q '^bool kernel_has_time64_syscalls(void);' "$SYSD/seccomp.c" || { echo "!! [IIAB] syscall/seccomp.c anchor '#include \"syscall/seccomp.h\"' not found"; exit 1; }
+
     # --- ADFA-5334 (ADR-5334): translate fchmodat2 (452) like fchmodat, mirroring faccessat2. ---
     # glibc>=2.39 restores directory modes via fchmodat2; proot passes it through untranslated, so
     # recursive perms-preserving copies (tar -x / cp -a) fail under proot on kernel>=6.6 build hosts.
