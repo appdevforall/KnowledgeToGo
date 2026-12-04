@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Native rsync-Binärdatei nicht gefunden!</string>
     <string name="rsync_error_cancelled">Übertragung vom Nutzer abgebrochen.</string>
-    <string name="rsync_error_host_dropped">Der Host hat die Verbindung beendet oder das Netzwerk ist abgebrochen.</string>
-    <string name="rsync_error_exit_code">Rsync fehlgeschlagen mit Exit-Code: %1$d</string>
     <string name="rsync_error_fatal">Schwerwiegender Fehler: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Berechnung vom Nutzer abgebrochen.</string>
-    <string name="rsync_error_dry_run_failed">Probelauf fehlgeschlagen. Exit-Code: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Schwerwiegender Fehler bei der Größenberechnung: %1$s</string>
     <string name="rsync_success_complete">Übertragung erfolgreich abgeschlossen!</string>
     <string name="sync_msg_calculating">Systemunterschiede werden analysiert…\nDies kann ein paar Minuten dauern.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Du bist dabei, %.2f GB herunterzuladen.\nDu hast genügend Speicherplatz.\n\nMöchtest du die Übertragung jetzt starten?</string>
     <string name="sync_btn_start_transfer">Übertragung starten</string>
     <string name="sync_error_calc_title">Berechnung fehlgeschlagen</string>
-    <string name="sync_error_calc_msg">Systemunterschiede konnten nicht berechnet werden: %1$s</string>
     <string name="sync_success_title">Erfolg</string>
     <string name="sync_error_title">Übertragungsfehler</string>
     <string name="sync_error_body">Rsync ist auf ein Problem gestoßen:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Diesen Bericht senden, um uns bei der Behebung zu helfen? Du kannst unten prüfen, was enthalten ist.</string>
     <string name="crash_report_send">Bericht senden</string>
     <string name="crash_report_dismiss">Verwerfen</string>
-    <string name="rsync_error_process_killed">Android hat den Übertragungsprozess gestoppt (Systemlimit für Hintergrundprozesse). Um dies zu verhindern, aktiviere „Kindprozess-Beschränkungen deaktivieren“ in den Entwickleroptionen oder richte die ADB-Optimierung ein.</string>
+    <string name="rsync_error_process_killed">Android hat das Kopieren auf diesem Telefon gestoppt. Lass den Bildschirm dieses Telefons an und diese App geöffnet, bis das Kopieren endet, und tippe dann auf Erneut versuchen. Wenn es wieder passiert, aktiviere „Kindprozess-Beschränkungen deaktivieren“ in den Entwickleroptionen oder richte die ADB-Optimierung ein.</string>
     <string name="analytics_enroll_decline">Offline behalten</string>
     <string name="phantom_warn_title">Übertragung könnte unterbrochen werden</string>
     <string name="phantom_warn_body">Ab Android 12 kann das System die Übertragung stoppen, während sie im Hintergrund läuft (Phantomprozess-Limit). Um dies zu verhindern, deaktiviere „Kindprozess-Beschränkungen“ oder fahre trotzdem fort — große Übertragungen könnten unterbrochen werden.</string>
@@ -1562,8 +1558,8 @@
     <string name="k2go_cx_share_cancelled">Das andere Telefon hat die Übertragung beendet.</string>
     <string name="k2go_cx_share_ended">Die Freigabe wurde beendet.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Die Dateiliste des sendenden Telefons konnte nicht gelesen werden.</string>
-    <string name="k2go_clone_cable_err_no_path">Die Verbindung zum sendenden Telefon ist unterbrochen. Verbinde dich mit seinem Hotspot oder schließe das USB-Kabel an.</string>
+    <string name="k2go_clone_cable_err_list">Dieses Telefon konnte die Dateiliste vom sendenden Telefon nicht abrufen. Prüfe, ob das sendende Telefon unter Klonen noch teilt, und tippe dann auf Erneut versuchen.</string>
+    <string name="k2go_clone_cable_err_no_path">Die Verbindung zum sendenden Telefon ist unterbrochen. Lege beide Telefone nah beieinander in dasselbe WLAN. Wenn das WLAN die Telefone blockiert, verbinde dich mit dem Hotspot des sendenden Telefons oder schließe ein USB-Kabel an. Tippe dann auf Erneut versuchen.</string>
     <string name="k2go_clone_cable_err_check">Die letzte Prüfung der Kopie ist fehlgeschlagen. Starte die Übertragung neu.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi-Hotspot</string>
     <string name="k2go_clone_link_usb">USB-Kabel</string>
@@ -1592,7 +1588,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Scanne jetzt den Übertragungscode des anderen Telefons oder schließe ein USB-Kabel an.</string>
     <string name="k2go_clone_link_wifi_found_network">Sender in diesem Wi-Fi-Netzwerk gefunden</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Das sendende Telefon hat die Freigabe beendet.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Das sendende Telefon teilt nicht mehr. Öffne auf dem sendenden Telefon Klonen und teile erneut. Tippe dann auf diesem Telefon auf Erneut versuchen.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi ist aus. Schalte es ein oder schließe ein USB-Kabel an.</string>
     <string name="k2go_clone_link_no_network">Nicht mit einem Wi-Fi-Netzwerk verbunden</string>
     <string name="k2go_clone_link_cable_only">Nicht verwendet. Die Kopie läuft über das USB-Kabel.</string>
@@ -1685,4 +1681,17 @@
     <string name="k2go_dl_held_metered">Warten auf WLAN. Der Download nutzt keine mobilen Daten, bis Sie es erlauben.</string>
     <string name="k2go_dl_held_offline">Wartet. Die App bleibt offline, daher stellt der Download keine Verbindung her, bis Sie es erlauben.</string>
     <string name="k2go_mod_phase_downloading">Wird heruntergeladen…</string>
+    <string name="k2go_clone_fail_refused">Das sendende Telefon hat den Code nicht angenommen. Der Code kann von einer früheren Freigabe stammen. Tippe auf Erneut versuchen und scanne den Code, den das sendende Telefon jetzt zeigt.</string>
+    <string name="k2go_clone_fail_storage">Dieses Telefon konnte die Dateien nicht speichern. Der Speicher kann voll sein. Gib auf diesem Telefon Speicherplatz frei und tippe dann auf Erneut versuchen.</string>
+    <string name="k2go_clone_fail_timeout">Das sendende Telefon antwortet nicht mehr. Lass beide Telefone nah beieinander mit eingeschaltetem Bildschirm und prüfe, ob das sendende Telefon noch teilt. Tippe dann auf Erneut versuchen.</string>
+    <string name="k2go_clone_fail_other">Das Kopieren wurde wegen eines unerwarteten Fehlers gestoppt. Tippe auf Erneut versuchen. Wenn der Fehler wiederkommt, starte beide Telefone neu und versuche es erneut.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% mit %2$s, noch %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Das Kopieren über WLAN wurde gestoppt. Lass die Freigabe an, damit das andere Telefon es erneut versuchen kann.</string>
+    <string name="k2go_clone_fail_wifi_off_here">WLAN ist auf diesem Telefon ausgeschaltet. Schalte WLAN ein oder schließe ein USB-Kabel an. Tippe dann auf Erneut versuchen.</string>
+    <string name="k2go_clone_fail_cable_lost">Die Verbindung über das USB-Kabel wurde unterbrochen. Prüfe, ob das Kabel angeschlossen ist und das sendende Telefon unter Klonen noch teilt, oder verbinde beide Telefone mit demselben WLAN. Tippe dann auf Erneut versuchen.</string>
+    <string name="k2go_clone_link_usb_stopped">Das Kopieren über das Kabel wurde gestoppt. Lass die Freigabe an, damit das andere Telefon es erneut versuchen kann.</string>
+    <string name="k2go_clone_cancel_title">Kopieren stoppen?</string>
+    <string name="k2go_clone_cancel_msg">Wenn du jetzt stoppst, kann die Bibliothek auf diesem Telefon nur teilweise kopiert bleiben, und du kannst sie erst nutzen, wenn ein Kopiervorgang abgeschlossen ist. Um später fortzufahren, scanne den Code des sendenden Telefons erneut. Das Kopieren setzt dort fort, wo es gestoppt wurde.</string>
+    <string name="k2go_clone_cancel_keep">Weiter kopieren</string>
+    <string name="k2go_clone_cancel_confirm">Kopieren stoppen</string>
 </resources>

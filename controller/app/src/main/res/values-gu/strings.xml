@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">નેટિવ rsync બાઇનરી મળી નથી!</string>
     <string name="rsync_error_cancelled">વપરાશકર્તાએ ટ્રાન્સફર રદ કર્યું.</string>
-    <string name="rsync_error_host_dropped">હોસ્ટે કનેક્શન સમાપ્ત કર્યું અથવા નેટવર્ક ડ્રૉપ થયું.</string>
-    <string name="rsync_error_exit_code">Rsync એક્ઝિટ કોડ સાથે નિષ્ફળ: %1$d</string>
     <string name="rsync_error_fatal">ગંભીર ભૂલ: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">વપરાશકર્તાએ ગણતરી રદ કરી.</string>
-    <string name="rsync_error_dry_run_failed">ડ્રાય રન નિષ્ફળ. એક્ઝિટ કોડ: %1$d</string>
     <string name="rsync_error_dry_run_fatal">કદ ગણવામાં ગંભીર ભૂલ: %1$s</string>
     <string name="rsync_success_complete">ટ્રાન્સફર સફળતાપૂર્વક પૂર્ણ થયું!</string>
     <string name="sync_msg_calculating">સિસ્ટમ તફાવતોનું વિશ્લેષણ થઈ રહ્યું છે…\nઆમાં થોડી મિનિટ લાગી શકે છે.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">તમે %.2f GB ડાઉનલોડ કરવા જઈ રહ્યા છો.\nતમારી પાસે પૂરતી સ્ટોરેજ જગ્યા છે.\n\nશું તમે હમણાં ટ્રાન્સફર શરૂ કરવા માગો છો?</string>
     <string name="sync_btn_start_transfer">ટ્રાન્સફર શરૂ કરો</string>
     <string name="sync_error_calc_title">ગણતરી નિષ્ફળ</string>
-    <string name="sync_error_calc_msg">સિસ્ટમ તફાવતોની ગણતરી કરી શકાઈ નહીં: %1$s</string>
     <string name="sync_success_title">સફળતા</string>
     <string name="sync_error_title">ટ્રાન્સફર ભૂલ</string>
     <string name="sync_error_body">Rsync ને સમસ્યા આવી:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">અમને તેને ઠીક કરવામાં મદદ કરવા આ અહેવાલ મોકલવો? તમે નીચે શું સમાવિષ્ટ છે તે તપાસી શકો છો.</string>
     <string name="crash_report_send">અહેવાલ મોકલો</string>
     <string name="crash_report_dismiss">રદ કરો</string>
-    <string name="rsync_error_process_killed">Android એ ટ્રાન્સફર પ્રક્રિયા બંધ કરી (સિસ્ટમ બૅકગ્રાઉન્ડ-પ્રક્રિયા મર્યાદા). આને અટકાવવા માટે, ડેવલપર વિકલ્પોમાં “ચાઇલ્ડ પ્રક્રિયા પ્રતિબંધો અક્ષમ કરો” ચાલુ કરો, અથવા ADB ઑપ્ટિમાઇઝેશન સેટ કરો.</string>
+    <string name="rsync_error_process_killed">Android એ આ ફોન પર કૉપિ બંધ કરી. કૉપિ પૂરી થાય ત્યાં સુધી આ ફોનની સ્ક્રીન ચાલુ અને આ ઍપ ખુલ્લી રાખો, પછી ફરી પ્રયાસ પર ટૅપ કરો. ફરી થાય તો, ડેવલપર વિકલ્પોમાં “ચાઇલ્ડ પ્રક્રિયા પ્રતિબંધો અક્ષમ કરો” ચાલુ કરો, અથવા ADB ઑપ્ટિમાઇઝેશન સેટ કરો.</string>
     <string name="analytics_enroll_decline">ઑફલાઇન રાખો</string>
     <string name="phantom_warn_title">ટ્રાન્સફર વિક્ષેપિત થઈ શકે છે</string>
     <string name="phantom_warn_body">Android 12+ પર સિસ્ટમ ટ્રાન્સફર બૅકગ્રાઉન્ડમાં ચાલતું હોય ત્યારે તેને બંધ કરી શકે છે (phantom-process મર્યાદા). આને અટકાવવા માટે, “ચાઇલ્ડ પ્રક્રિયા પ્રતિબંધો” અક્ષમ કરો, અથવા તેમ છતાં ચાલુ રાખો — મોટા ટ્રાન્સફર વિક્ષેપિત થઈ શકે છે.</string>
@@ -1575,8 +1571,8 @@
     <string name="k2go_cx_share_cancelled">બીજા ફોને ટ્રાન્સફર બંધ કર્યું.</string>
     <string name="k2go_cx_share_ended">શેર સમાપ્ત થયું.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">મોકલનાર ફોનમાંથી ફાઇલોની સૂચિ વાંચી શકાઈ નથી.</string>
-    <string name="k2go_clone_cable_err_no_path">મોકલનાર ફોન સાથેનું કનેક્શન તૂટી ગયું છે. તેના હૉટસ્પૉટ સાથે જોડાઓ અથવા USB કેબલ જોડો.</string>
+    <string name="k2go_clone_cable_err_list">આ ફોન મોકલતા ફોનમાંથી ફાઇલોની યાદી મેળવી શક્યો નહીં. ખાતરી કરો કે મોકલતો ફોન હજી ક્લોનમાં શેર કરે છે, પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
+    <string name="k2go_clone_cable_err_no_path">મોકલતા ફોન સાથેનું જોડાણ તૂટી ગયું. બંને ફોન એકબીજાની નજીક એક જ Wi-Fi પર રાખો. જો Wi-Fi ફોનને અવરોધે, તો મોકલતા ફોનના હૉટસ્પૉટમાં જોડાઓ અથવા USB કેબલ જોડો. પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
     <string name="k2go_clone_cable_err_check">કૉપિની છેલ્લી ચકાસણી નિષ્ફળ ગઈ. ટ્રાન્સફર ફરી શરૂ કરો.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi હૉટસ્પૉટ</string>
     <string name="k2go_clone_link_usb">USB કેબલ</string>
@@ -1605,7 +1601,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">હવે બીજા ફોનનો ટ્રાન્સફર કોડ સ્કૅન કરો, અથવા USB કેબલ જોડો.</string>
     <string name="k2go_clone_link_wifi_found_network">મોકલનાર આ Wi-Fi નેટવર્ક પર મળ્યો</string>
-    <string name="k2go_clone_cable_err_sender_stopped">મોકલનાર ફોને શેર કરવાનું બંધ કર્યું.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">મોકલતા ફોને શેર કરવાનું બંધ કર્યું. મોકલતા ફોન પર ક્લોન ખોલો અને ફરી શેર કરો. પછી આ ફોન પર ફરી પ્રયાસ પર ટૅપ કરો.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi બંધ છે. તેને ચાલુ કરો, અથવા USB કેબલ જોડો.</string>
     <string name="k2go_clone_link_no_network">કોઈ Wi-Fi નેટવર્ક સાથે જોડાયેલ નથી</string>
     <string name="k2go_clone_link_cable_only">વપરાતું નથી. કૉપિ USB કેબલ દ્વારા થાય છે.</string>
@@ -1698,4 +1694,17 @@
     <string name="k2go_dl_held_metered">Wi-Fi ની રાહ જોઈ રહ્યું છે. તમે મંજૂરી ન આપો ત્યાં સુધી ડાઉનલોડ મોબાઇલ ડેટા વાપરતું નથી.</string>
     <string name="k2go_dl_held_offline">રાહ જોઈ રહ્યું છે. ઍપ ઑફલાઇન રાખવામાં આવી છે, તેથી તમે મંજૂરી ન આપો ત્યાં સુધી ડાઉનલોડ કનેક્ટ થતું નથી.</string>
     <string name="k2go_mod_phase_downloading">ડાઉનલોડ થઈ રહ્યું છે…</string>
+    <string name="k2go_clone_fail_refused">મોકલતા ફોને કોડ સ્વીકાર્યો નહીં. કોડ અગાઉના શેરનો હોઈ શકે. ફરી પ્રયાસ પર ટૅપ કરો અને મોકલતો ફોન હમણાં બતાવે છે તે કોડ સ્કૅન કરો.</string>
+    <string name="k2go_clone_fail_storage">આ ફોન ફાઇલો સાચવી શક્યો નહીં. તે ભરાઈ ગયો હોઈ શકે. આ ફોન પર થોડી જગ્યા ખાલી કરો, પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
+    <string name="k2go_clone_fail_timeout">મોકલતા ફોને જવાબ આપવાનું બંધ કર્યું. બંને ફોન નજીક અને સ્ક્રીન ચાલુ રાખો, અને ખાતરી કરો કે મોકલતો ફોન હજી શેર કરે છે. પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
+    <string name="k2go_clone_fail_other">અણધારી ભૂલને કારણે કૉપિ બંધ થઈ. ફરી પ્રયાસ પર ટૅપ કરો. ભૂલ ફરી આવે, તો બંને ફોન ફરી શરૂ કરો અને ફરી પ્રયાસ કરો.</string>
+    <string name="k2go_clone_progress_stats">%1$d%%, %2$s ઝડપે, %3$s બાકી</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Wi-Fi પર કૉપિ બંધ થઈ. શેર ચાલુ રાખો, જેથી બીજો ફોન ફરી પ્રયાસ કરી શકે.</string>
+    <string name="k2go_clone_fail_wifi_off_here">આ ફોન પર Wi-Fi બંધ છે. Wi-Fi ચાલુ કરો, અથવા USB કેબલ જોડો. પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
+    <string name="k2go_clone_fail_cable_lost">USB કેબલ દ્વારા જોડાણ તૂટી ગયું. ખાતરી કરો કે કેબલ જોડાયેલો છે અને મોકલતો ફોન હજી ક્લોનમાં શેર કરે છે, અથવા બંને ફોનને એક જ Wi-Fi પર રાખો. પછી ફરી પ્રયાસ પર ટૅપ કરો.</string>
+    <string name="k2go_clone_link_usb_stopped">કેબલ પર કૉપિ બંધ થઈ. શેર ચાલુ રાખો, જેથી બીજો ફોન ફરી પ્રયાસ કરી શકે.</string>
+    <string name="k2go_clone_cancel_title">કૉપિ બંધ કરીએ?</string>
+    <string name="k2go_clone_cancel_msg">જો તમે હવે બંધ કરો, તો આ ફોનની લાઇબ્રેરી ફક્ત અંશતઃ કૉપિ થયેલી રહી શકે છે, અને કૉપિ પૂર્ણ ન થાય ત્યાં સુધી તમે તેનો ઉપયોગ કરી શકશો નહીં. પછી ચાલુ રાખવા માટે, મોકલતા ફોનનો કોડ ફરી સ્કૅન કરો. કૉપિ જ્યાં અટકી હતી ત્યાંથી આગળ વધે છે.</string>
+    <string name="k2go_clone_cancel_keep">કૉપિ ચાલુ રાખો</string>
+    <string name="k2go_clone_cancel_confirm">કૉપિ બંધ કરો</string>
 </resources>

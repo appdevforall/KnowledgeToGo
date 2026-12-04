@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Native rsync-binary niet gevonden!</string>
     <string name="rsync_error_cancelled">Overdracht geannuleerd door gebruiker.</string>
-    <string name="rsync_error_host_dropped">De host heeft de verbinding beëindigd of het netwerk is weggevallen.</string>
-    <string name="rsync_error_exit_code">Rsync mislukt met afsluitcode: %1$d</string>
     <string name="rsync_error_fatal">Fatale fout: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Berekening geannuleerd door gebruiker.</string>
-    <string name="rsync_error_dry_run_failed">Testrun mislukt. Afsluitcode: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Fatale fout bij het berekenen van de grootte: %1$s</string>
     <string name="rsync_success_complete">Overdracht succesvol voltooid!</string>
     <string name="sync_msg_calculating">Systeemverschillen analyseren…\nDit kan een paar minuten duren.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Je staat op het punt %.2f GB te downloaden.\nJe hebt genoeg opslagruimte.\n\nWil je de overdracht nu starten?</string>
     <string name="sync_btn_start_transfer">Overdracht starten</string>
     <string name="sync_error_calc_title">Berekening mislukt</string>
-    <string name="sync_error_calc_msg">Kan systeemverschillen niet berekenen: %1$s</string>
     <string name="sync_success_title">Succes</string>
     <string name="sync_error_title">Overdrachtsfout</string>
     <string name="sync_error_body">Rsync heeft een probleem ondervonden:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Dit rapport verzenden om ons te helpen het op te lossen? Je kunt hieronder bekijken wat er is inbegrepen.</string>
     <string name="crash_report_send">Rapport verzenden</string>
     <string name="crash_report_dismiss">Negeren</string>
-    <string name="rsync_error_process_killed">Android heeft het overdrachtsproces gestopt (systeemlimiet voor achtergrondprocessen). Om dit te voorkomen, schakel je “Beperkingen onderliggende processen uitschakelen” in bij Ontwikkelaarsopties, of stel je de ADB-optimalisatie in.</string>
+    <string name="rsync_error_process_killed">Android heeft het kopiëren op deze telefoon gestopt. Houd het scherm van deze telefoon aan en deze app open tot het kopiëren klaar is, en tik dan op Opnieuw. Als het weer gebeurt, schakel je “Beperkingen onderliggende processen uitschakelen” in bij Ontwikkelaarsopties, of stel je de ADB-optimalisatie in.</string>
     <string name="analytics_enroll_decline">Offline houden</string>
     <string name="phantom_warn_title">Overdracht kan worden onderbroken</string>
     <string name="phantom_warn_body">Op Android 12+ kan het systeem de overdracht stoppen terwijl deze op de achtergrond draait (limiet voor fantoomprocessen). Om dit te voorkomen, schakel je “beperkingen onderliggende processen” uit, of ga je toch door — grote overdrachten kunnen worden onderbroken.</string>
@@ -1562,8 +1558,8 @@
     <string name="k2go_cx_share_cancelled">De andere telefoon heeft de overdracht gestopt.</string>
     <string name="k2go_cx_share_ended">Het delen is beëindigd.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Kan de lijst met bestanden van de verzendende telefoon niet lezen.</string>
-    <string name="k2go_clone_cable_err_no_path">De verbinding met de verzendende telefoon is verbroken. Maak verbinding met de hotspot ervan of sluit de USB-kabel aan.</string>
+    <string name="k2go_clone_cable_err_list">Deze telefoon kon de lijst met bestanden niet ophalen van de verzendende telefoon. Controleer of de verzendende telefoon nog deelt in Klonen en tik dan op Opnieuw.</string>
+    <string name="k2go_clone_cable_err_no_path">De verbinding met de verzendende telefoon is verbroken. Leg beide telefoons dicht bij elkaar op hetzelfde wifi-netwerk. Als het wifi-netwerk de telefoons blokkeert, maak dan verbinding met de hotspot van de verzendende telefoon of sluit een USB-kabel aan. Tik daarna op Opnieuw.</string>
     <string name="k2go_clone_cable_err_check">De laatste controle van de kopie is mislukt. Start de overdracht opnieuw.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi-hotspot</string>
     <string name="k2go_clone_link_usb">USB-kabel</string>
@@ -1592,7 +1588,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Scan nu de overdrachtscode van de andere telefoon, of sluit een USB-kabel aan.</string>
     <string name="k2go_clone_link_wifi_found_network">Verzender gevonden op dit Wi-Fi-netwerk</string>
-    <string name="k2go_clone_cable_err_sender_stopped">De verzendende telefoon is gestopt met delen.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">De verzendende telefoon is gestopt met delen. Open op de verzendende telefoon Klonen en deel opnieuw. Tik daarna op deze telefoon op Opnieuw.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi staat uit. Zet het aan of sluit een USB-kabel aan.</string>
     <string name="k2go_clone_link_no_network">Niet verbonden met een Wi-Fi-netwerk</string>
     <string name="k2go_clone_link_cable_only">Niet gebruikt. De kopie gaat via de USB-kabel.</string>
@@ -1685,4 +1681,17 @@
     <string name="k2go_dl_held_metered">Wachten op Wi-Fi. De download gebruikt geen mobiele data totdat je het toestaat.</string>
     <string name="k2go_dl_held_offline">Wachten. De app blijft offline, dus de download maakt geen verbinding totdat je het toestaat.</string>
     <string name="k2go_mod_phase_downloading">Downloaden…</string>
+    <string name="k2go_clone_fail_refused">De verzendende telefoon heeft de code niet geaccepteerd. De code kan van een eerdere deelsessie zijn. Tik op Opnieuw en scan de code die de verzendende telefoon nu toont.</string>
+    <string name="k2go_clone_fail_storage">Deze telefoon kon de bestanden niet opslaan. De opslag kan vol zijn. Maak ruimte vrij op deze telefoon en tik dan op Opnieuw.</string>
+    <string name="k2go_clone_fail_timeout">De verzendende telefoon reageert niet meer. Houd beide telefoons dicht bij elkaar met het scherm aan en controleer of de verzendende telefoon nog deelt. Tik daarna op Opnieuw.</string>
+    <string name="k2go_clone_fail_other">Het kopiëren is gestopt door een onverwachte fout. Tik op Opnieuw. Als de fout terugkomt, start beide telefoons opnieuw op en probeer het nog eens.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% met %2$s, nog %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Het kopiëren via wifi is gestopt. Laat delen aan staan, zodat de andere telefoon het opnieuw kan proberen.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wifi staat uit op deze telefoon. Zet wifi aan of sluit een USB-kabel aan. Tik daarna op Opnieuw.</string>
+    <string name="k2go_clone_fail_cable_lost">De verbinding via de USB-kabel is verbroken. Controleer of de kabel is aangesloten en of de verzendende telefoon nog deelt in Klonen, of zet beide telefoons op hetzelfde wifi-netwerk. Tik daarna op Opnieuw.</string>
+    <string name="k2go_clone_link_usb_stopped">Het kopiëren via de kabel is gestopt. Laat delen aan staan, zodat de andere telefoon het opnieuw kan proberen.</string>
+    <string name="k2go_clone_cancel_title">Kopiëren stoppen?</string>
+    <string name="k2go_clone_cancel_msg">Als je nu stopt, kan de bibliotheek op deze telefoon maar gedeeltelijk gekopieerd blijven, en je kunt hem pas gebruiken als een kopie klaar is. Scan later opnieuw de code van de verzendende telefoon om verder te gaan. Het kopiëren gaat verder waar het stopte.</string>
+    <string name="k2go_clone_cancel_keep">Doorgaan met kopiëren</string>
+    <string name="k2go_clone_cancel_confirm">Kopiëren stoppen</string>
 </resources>

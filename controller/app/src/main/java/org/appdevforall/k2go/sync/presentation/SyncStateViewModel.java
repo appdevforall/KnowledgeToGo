@@ -14,6 +14,7 @@
 package org.appdevforall.k2go.sync.presentation;
 
 import android.content.Context;
+import android.net.wifi.WifiManager;
 import android.util.Log;
 
 import androidx.lifecycle.ViewModel;
@@ -164,8 +165,8 @@ public class SyncStateViewModel extends ViewModel {
 
                         @Override
                         public void onError(String error) {
-                            repo.postAborted(appCtx.getString(R.string.sync_error_calc_title),
-                                    appCtx.getString(R.string.sync_error_calc_msg, error));
+                            // K2GO-481: the error already names the cause in a whole sentence.
+                            repo.postAborted(appCtx.getString(R.string.sync_error_calc_title), error);
                         }
                     });
         });
@@ -184,6 +185,10 @@ public class SyncStateViewModel extends ViewModel {
                     @Override public int wifiPort() { return creds.port; }
                     @Override public int cablePort() { return CableSession.get().relayPort(); }
                     @Override public boolean senderStopped() { return CableSession.get().senderStopped(); }
+                    @Override public boolean ownWifiOn() {
+                        WifiManager wm = (WifiManager) appCtx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                        return wm != null && wm.isWifiEnabled();
+                    }
                     @Override public void onRates(long wifiBps, long cableBps) {
                         pathRates.postValue(wifiBps < 0 ? null : new long[]{wifiBps, cableBps});
                     }

@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">维基百科 (%1$s)</string>
     <string name="rsync_error_binary_missing">未找到原生 rsync 二进制文件！</string>
     <string name="rsync_error_cancelled">传输已被用户取消。</string>
-    <string name="rsync_error_host_dropped">主机终止了连接或网络中断。</string>
-    <string name="rsync_error_exit_code">rsync 失败，退出代码: %1$d</string>
     <string name="rsync_error_fatal">致命错误: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">计算已被用户取消。</string>
-    <string name="rsync_error_dry_run_failed">试运行失败。退出代码: %1$d</string>
     <string name="rsync_error_dry_run_fatal">计算大小时发生致命错误: %1$s</string>
     <string name="rsync_success_complete">传输成功完成！</string>
     <string name="sync_msg_calculating">正在分析系统差异…\n这可能需要几分钟。</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">你即将下载 %.2f GB。\n你有足够的存储空间。\n\n是否现在开始传输？</string>
     <string name="sync_btn_start_transfer">开始传输</string>
     <string name="sync_error_calc_title">计算失败</string>
-    <string name="sync_error_calc_msg">无法计算系统差异: %1$s</string>
     <string name="sync_success_title">成功</string>
     <string name="sync_error_title">传输错误</string>
     <string name="sync_error_body">rsync 遇到问题:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">发送此报告以帮助我们修复？你可以在下方查看包含的内容。</string>
     <string name="crash_report_send">发送报告</string>
     <string name="crash_report_dismiss">忽略</string>
-    <string name="rsync_error_process_killed">Android 停止了传输进程（系统后台进程限制）。为防止此情况，请在开发者选项中启用“禁用子进程限制”，或设置 ADB 优化。</string>
+    <string name="rsync_error_process_killed">Android 停止了这部手机上的复制。在复制结束前，请保持这部手机的屏幕亮着、本应用保持打开，然后点按重试。如果再次发生，请在开发者选项中启用“禁用子进程限制”，或设置 ADB 优化。</string>
     <string name="analytics_enroll_decline">保持离线</string>
     <string name="phantom_warn_title">传输可能被中断</string>
     <string name="phantom_warn_body">在 Android 12+ 上，系统可能会在传输于后台运行时将其停止（幻影进程限制）。为防止此情况，请禁用“子进程限制”，或仍然继续 — 大型传输可能会被中断。</string>
@@ -1563,8 +1559,8 @@
     <string name="k2go_cx_share_cancelled">另一部手机停止了传输。</string>
     <string name="k2go_cx_share_ended">共享已结束。</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">无法从发送方手机读取文件列表。</string>
-    <string name="k2go_clone_cable_err_no_path">与发送方手机的连接已断开。请加入其热点或连接 USB 数据线。</string>
+    <string name="k2go_clone_cable_err_list">这部手机无法从发送手机获取文件列表。请确认发送手机仍在克隆中共享，然后点按重试。</string>
+    <string name="k2go_clone_cable_err_no_path">与发送手机的连接已断开。请把两部手机放近，连接到同一个 Wi-Fi。如果该 Wi-Fi 阻止手机之间通信，请连接发送手机的热点或接上 USB 线。然后点按重试。</string>
     <string name="k2go_clone_cable_err_check">副本的最后检查失败。请重新开始传输。</string>
     <string name="k2go_clone_link_wifi">Wi-Fi 热点</string>
     <string name="k2go_clone_link_usb">USB 数据线</string>
@@ -1593,7 +1589,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">现在扫描对方手机的传输代码，或连接 USB 数据线。</string>
     <string name="k2go_clone_link_wifi_found_network">已在此 Wi-Fi 网络上找到发送方</string>
-    <string name="k2go_clone_cable_err_sender_stopped">发送方手机已停止共享。</string>
+    <string name="k2go_clone_cable_err_sender_stopped">发送手机已停止共享。请在发送手机上打开克隆并重新共享。然后在这部手机上点按重试。</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi 已关闭。请打开 Wi-Fi，或连接 USB 数据线。</string>
     <string name="k2go_clone_link_no_network">未连接到 Wi-Fi 网络</string>
     <string name="k2go_clone_link_cable_only">未使用。复制通过 USB 数据线进行。</string>
@@ -1685,4 +1681,17 @@
     <string name="k2go_dl_held_metered">正在等待 Wi-Fi。在您允许之前，下载不会使用移动数据。</string>
     <string name="k2go_dl_held_offline">正在等待。应用保持离线，因此在您允许之前，下载不会联网。</string>
     <string name="k2go_mod_phase_downloading">正在下载…</string>
+    <string name="k2go_clone_fail_refused">发送手机没有接受此代码。该代码可能来自之前的共享。请点按重试，并扫描发送手机现在显示的代码。</string>
+    <string name="k2go_clone_fail_storage">这部手机无法保存文件。存储空间可能已满。请在这部手机上释放一些空间，然后点按重试。</string>
+    <string name="k2go_clone_fail_timeout">发送手机已停止响应。请把两部手机放近并保持屏幕亮着，并确认发送手机仍在共享。然后点按重试。</string>
+    <string name="k2go_clone_fail_other">复制因意外错误而停止。请点按重试。如果错误再次出现，请重启两部手机后再试。</string>
+    <string name="k2go_clone_progress_stats">%1$d%%，%2$s，剩余 %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">通过 Wi-Fi 的复制已停止。请保持共享开启，以便另一部手机重试。</string>
+    <string name="k2go_clone_fail_wifi_off_here">这部手机的 Wi-Fi 已关闭。请打开 Wi-Fi，或连接 USB 线。然后点按重试。</string>
+    <string name="k2go_clone_fail_cable_lost">通过 USB 线的连接已断开。请确认 USB 线已连接，并且发送手机仍在克隆中共享，或者让两部手机连接同一个 Wi-Fi。然后点按重试。</string>
+    <string name="k2go_clone_link_usb_stopped">通过数据线的复制已停止。请保持共享开启，以便另一部手机重试。</string>
+    <string name="k2go_clone_cancel_title">要停止复制吗？</string>
+    <string name="k2go_clone_cancel_msg">如果现在停止，这部手机上的资料库可能只复制了一部分，在复制完成前无法使用。如需稍后继续，请再次扫描发送手机的代码。复制会从停止的地方继续。</string>
+    <string name="k2go_clone_cancel_keep">继续复制</string>
+    <string name="k2go_clone_cancel_confirm">停止复制</string>
 </resources>

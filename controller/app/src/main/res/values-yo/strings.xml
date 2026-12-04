@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">A kò rí fáìlì àdánidá rsync!</string>
     <string name="rsync_error_cancelled">Olùmúlò fagilé gbígbé lọ.</string>
-    <string name="rsync_error_host_dropped">Alápèjọ dá ìsopọ̀ dúró tàbí nẹ́tíwọ̀ọ̀kì já.</string>
-    <string name="rsync_error_exit_code">Rsync kùnà pẹ̀lú kóòdù ìjáde: %1$d</string>
     <string name="rsync_error_fatal">Àṣìṣe Apani: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Olùmúlò fagilé ìṣírò.</string>
-    <string name="rsync_error_dry_run_failed">Ìdánwò gbígbẹ kùnà. Kóòdù ìjáde: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Àṣìṣe Apani nígbà ìṣírò ìwọ̀n: %1$s</string>
     <string name="rsync_success_complete">Gbígbé lọ parí ní àṣeyọrí!</string>
     <string name="sync_msg_calculating">Ń ṣàyẹ̀wò àwọn ìyàtọ̀ ètò…\nÈyí lè gba ìṣẹ́jú díẹ̀.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">O fẹ́ gba %.2f GB sílẹ̀.\nO ní àyè ìpamọ́ tí ó tó.\n\nṢé o fẹ́ bẹ̀rẹ̀ gbígbé lọ nísinsìnyí?</string>
     <string name="sync_btn_start_transfer">Bẹ̀rẹ̀ Gbígbé Lọ</string>
     <string name="sync_error_calc_title">Ìṣírò Kùnà</string>
-    <string name="sync_error_calc_msg">A kò lè ṣírò àwọn ìyàtọ̀ ètò: %1$s</string>
     <string name="sync_success_title">Àṣeyọrí</string>
     <string name="sync_error_title">Àṣìṣe Gbígbé Lọ</string>
     <string name="sync_error_body">Rsync ní ìṣòro:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Fi ìròyìn yìí ránṣẹ́ láti ràn wá lọ́wọ́ láti tún un ṣe? O lè ṣàyẹ̀wò ohun tí a fi sínú rẹ̀ nísàlẹ̀.</string>
     <string name="crash_report_send">Fi ìròyìn ránṣẹ́</string>
     <string name="crash_report_dismiss">Kọ̀ ọ́ sílẹ̀</string>
-    <string name="rsync_error_process_killed">Android dá iṣẹ́ gbígbé lọ dúró (ààlà iṣẹ́ ẹ̀yìn ètò). Láti dènà èyí, tan “Pa àwọn ìdíwọ́ iṣẹ́ ọmọ” nínú Àwọn Àṣàyàn Olùdàgbàsókè, tàbí ṣàgbékalẹ̀ ìdàgbàsókè ADB.</string>
+    <string name="rsync_error_process_killed">Android dá ẹ̀dà dúró lórí fóònù yìí. Jẹ́ kí ojú fóònù yìí wà ní títàn àti kí áàpù yìí wà ní ṣíṣí títí ẹ̀dà yóò fi parí, lẹ́yìn náà tẹ Tún gbìyànjú. Bí ó bá tún ṣẹlẹ̀, tan “Pa àwọn ìdíwọ́ iṣẹ́ ọmọ” nínú Àwọn Àṣàyàn Olùdàgbàsókè, tàbí ṣàgbékalẹ̀ ìdàgbàsókè ADB.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Pa á mọ́ àìsí-íńtánẹ́ẹ̀tì</string>
     <string name="phantom_warn_title">Gbígbé lọ lè dídùró</string>
@@ -1582,8 +1578,8 @@
     <string name="k2go_cx_share_cancelled">Fóònù kejì dá gbígbé dúró.</string>
     <string name="k2go_cx_share_ended">Pínpín ti parí.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">A kò lè ka àkójọ àwọn fáìlì láti inú fóònù tí ń fi ránṣẹ́.</string>
-    <string name="k2go_clone_cable_err_no_path">Ìsopọ̀ pẹ̀lú fóònù tí ń fi ránṣẹ́ ti sọnù. Darapọ̀ mọ́ hotspot rẹ̀ tàbí so wáyà USB pọ̀.</string>
+    <string name="k2go_clone_cable_err_list">Fóònù yìí kò lè gba àkójọ àwọn fáìlì láti ọ̀dọ̀ fóònù tó ń fi ránṣẹ́. Rí i dájú pé fóònù tó ń fi ránṣẹ́ ṣì ń pín nínú Ẹ̀dà, lẹ́yìn náà tẹ Tún gbìyànjú.</string>
+    <string name="k2go_clone_cable_err_no_path">Ìsopọ̀ pẹ̀lú fóònù tó ń fi ránṣẹ́ ti já. Gbé fóònù méjèèjì súnmọ́ ara wọn lórí Wi-Fi kan náà. Bí Wi-Fi bá dí àwọn fóònù lọ́wọ́, darapọ̀ mọ́ hotspot fóònù tó ń fi ránṣẹ́ tàbí so okùn USB pọ̀. Lẹ́yìn náà tẹ Tún gbìyànjú.</string>
     <string name="k2go_clone_cable_err_check">Àyẹ̀wò ìkẹyìn ẹ̀dà náà kùnà. Bẹ̀rẹ̀ ìgbésẹ̀ náà lẹ́ẹ̀kan sí i.</string>
     <string name="k2go_clone_link_wifi">Hotspot Wi-Fi</string>
     <string name="k2go_clone_link_usb">Wáyà USB</string>
@@ -1612,7 +1608,7 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Nísinsìnyí ya kóòdù ìgbésẹ̀ fóònù mìíràn, tàbí so wáyà USB pọ̀.</string>
     <string name="k2go_clone_link_wifi_found_network">A rí olùfiránṣẹ́ lórí nẹ́tíwọ̀ọ̀kì Wi-Fi yìí</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Fóònù tí ń fi ránṣẹ́ ti dá pínpín dúró.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Fóònù tó ń fi ránṣẹ́ ti dá pínpín dúró. Lórí fóònù tó ń fi ránṣẹ́, ṣí Ẹ̀dà kí o sì tún pín. Lẹ́yìn náà tẹ Tún gbìyànjú lórí fóònù yìí.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi wà ní pípa. Tàn án, tàbí so wáyà USB pọ̀.</string>
     <string name="k2go_clone_link_no_network">Kò sopọ̀ mọ́ nẹ́tíwọ̀ọ̀kì Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">A kò lò ó. Ẹ̀dà ń lọ nípasẹ̀ wáyà USB.</string>
@@ -1704,4 +1700,17 @@
     <string name="k2go_dl_held_metered">Ń dúró de Wi-Fi. Ìgbàsílẹ̀ kò ní lo data alagbeka títí o fi gbà á láàyè.</string>
     <string name="k2go_dl_held_offline">Ń dúró. A pa ìṣàmúlò mọ́ àìsí-íńtánẹ́ẹ̀tì, nítorí náà ìgbàsílẹ̀ kò ní sopọ̀ títí o fi gbà á láàyè.</string>
     <string name="k2go_mod_phase_downloading">Ń gba sílẹ̀…</string>
+    <string name="k2go_clone_fail_refused">Fóònù tó ń fi ránṣẹ́ kò gba kóòdù náà. Kóòdù náà lè jẹ́ ti pínpín àtẹ̀yìnwá. Tẹ Tún gbìyànjú kí o sì ṣàyẹ̀wò kóòdù tí fóònù tó ń fi ránṣẹ́ ń fihàn báyìí.</string>
+    <string name="k2go_clone_fail_storage">Fóònù yìí kò lè fi àwọn fáìlì pamọ́. Ó lè ti kún. Ṣe àyè díẹ̀ sílẹ̀ lórí fóònù yìí, lẹ́yìn náà tẹ Tún gbìyànjú.</string>
+    <string name="k2go_clone_fail_timeout">Fóònù tó ń fi ránṣẹ́ ti dá ìdáhùn dúró. Jẹ́ kí fóònù méjèèjì súnmọ́ ara wọn pẹ̀lú ojú wọn ní títàn, kí o sì rí i dájú pé fóònù tó ń fi ránṣẹ́ ṣì ń pín. Lẹ́yìn náà tẹ Tún gbìyànjú.</string>
+    <string name="k2go_clone_fail_other">Ẹ̀dà dúró nítorí àṣìṣe àìròtẹ́lẹ̀ kan. Tẹ Tún gbìyànjú. Bí àṣìṣe náà bá padà, tún fóònù méjèèjì bẹ̀rẹ̀ kí o sì tún gbìyànjú.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% ní %2$s, %3$s ló kù</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Ẹ̀dà lórí Wi-Fi ti dúró. Jẹ́ kí pínpín wà ní títàn, kí fóònù kejì lè tún gbìyànjú.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi ti wà ní pípa lórí fóònù yìí. Tan Wi-Fi, tàbí so okùn USB pọ̀. Lẹ́yìn náà tẹ Tún gbìyànjú.</string>
+    <string name="k2go_clone_fail_cable_lost">Ìsopọ̀ lórí okùn USB ti sọnù. Rí i dájú pé okùn náà wà ní sísopọ̀ àti pé fóònù tó ń fi ránṣẹ́ ṣì ń pín nínú Ẹ̀dà, tàbí fi fóònù méjèèjì sórí Wi-Fi kan náà. Lẹ́yìn náà tẹ Tún gbìyànjú.</string>
+    <string name="k2go_clone_link_usb_stopped">Ẹ̀dà lórí okùn ti dúró. Jẹ́ kí pínpín wà ní títàn, kí fóònù kejì lè tún gbìyànjú.</string>
+    <string name="k2go_clone_cancel_title">Dá ẹ̀dà dúró?</string>
+    <string name="k2go_clone_cancel_msg">Tí o bá dá a dúró báyìí, ilé-ìkàwé tó wà lórí fóònù yìí lè wà ní ẹ̀dà apá kan nìkan, o kò sì lè lò ó títí ẹ̀dà kan yóò fi parí. Láti tẹ̀síwájú lẹ́yìn náà, tún ṣe àyẹ̀wò kóòdù fóònù tó ń fi ránṣẹ́. Ẹ̀dà náà yóò tẹ̀síwájú láti ibi tí ó dúró sí.</string>
+    <string name="k2go_clone_cancel_keep">Máa ṣe ẹ̀dà lọ</string>
+    <string name="k2go_clone_cancel_confirm">Dá ẹ̀dà dúró</string>
 </resources>

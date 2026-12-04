@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Natívny binárny súbor rsync sa nenašiel!</string>
     <string name="rsync_error_cancelled">Prenos zrušený používateľom.</string>
-    <string name="rsync_error_host_dropped">Hostiteľ ukončil pripojenie alebo sieť vypadla.</string>
-    <string name="rsync_error_exit_code">Rsync zlyhal s výstupným kódom: %1$d</string>
     <string name="rsync_error_fatal">Závažná chyba: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Výpočet zrušený používateľom.</string>
-    <string name="rsync_error_dry_run_failed">Skúšobné spustenie zlyhalo. Výstupný kód: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Závažná chyba pri výpočte veľkosti: %1$s</string>
     <string name="rsync_success_complete">Prenos úspešne dokončený!</string>
     <string name="sync_msg_calculating">Analyzujú sa rozdiely systému…\nToto môže trvať niekoľko minút.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Chystáte sa stiahnuť %.2f GB.\nMáte dostatok úložného priestoru.\n\nChcete začať prenos teraz?</string>
     <string name="sync_btn_start_transfer">Začať prenos</string>
     <string name="sync_error_calc_title">Výpočet zlyhal</string>
-    <string name="sync_error_calc_msg">Nepodarilo sa vypočítať rozdiely systému: %1$s</string>
     <string name="sync_success_title">Úspech</string>
     <string name="sync_error_title">Chyba prenosu</string>
     <string name="sync_error_body">Rsync narazil na problém:\n\n%1$s</string>
@@ -430,7 +426,7 @@
     <string name="crash_report_subtitle">Odoslať túto správu, aby ste nám pomohli opraviť to? Nižšie si môžete pozrieť, čo je zahrnuté.</string>
     <string name="crash_report_send">Odoslať správu</string>
     <string name="crash_report_dismiss">Zamietnuť</string>
-    <string name="rsync_error_process_killed">Android zastavil proces prenosu (systémový limit procesov na pozadí). Aby ste tomu predišli, zapnite „Vypnúť obmedzenia podriadených procesov“ v Možnostiach pre vývojárov alebo nastavte optimalizáciu ADB.</string>
+    <string name="rsync_error_process_killed">Android zastavil kopírovanie v tomto telefóne. Nechajte obrazovku tohto telefónu zapnutú a túto aplikáciu otvorenú, kým sa kopírovanie neskončí, a potom ťuknite na Skúsiť znova. Ak sa to stane znova, zapnite „Vypnúť obmedzenia podriadených procesov“ v Možnostiach pre vývojárov alebo nastavte optimalizáciu ADB.</string>
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Ponechať offline</string>
     <string name="phantom_warn_title">Prenos môže byť prerušený</string>
@@ -1569,8 +1565,8 @@
     <string name="k2go_cx_share_cancelled">Druhý telefón zastavil prenos.</string>
     <string name="k2go_cx_share_ended">Zdieľanie skončilo.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Zoznam súborov z odosielajúceho telefónu sa nepodarilo načítať.</string>
-    <string name="k2go_clone_cable_err_no_path">Spojenie s odosielajúcim telefónom sa stratilo. Pripojte sa k jeho hotspotu alebo pripojte kábel USB.</string>
+    <string name="k2go_clone_cable_err_list">Tento telefón nemohol získať zoznam súborov z odosielajúceho telefónu. Overte, že odosielajúci telefón stále zdieľa v sekcii Klonovať, a potom ťuknite na Skúsiť znova.</string>
+    <string name="k2go_clone_cable_err_no_path">Spojenie s odosielajúcim telefónom sa prerušilo. Dajte oba telefóny blízko seba do rovnakej siete Wi-Fi. Ak sieť Wi-Fi telefóny blokuje, pripojte sa k hotspotu odosielajúceho telefónu alebo pripojte kábel USB. Potom ťuknite na Skúsiť znova.</string>
     <string name="k2go_clone_cable_err_check">Posledná kontrola kópie zlyhala. Spustite prenos znova.</string>
     <string name="k2go_clone_link_wifi">Hotspot Wi-Fi</string>
     <string name="k2go_clone_link_usb">Kábel USB</string>
@@ -1599,7 +1595,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Teraz naskenujte kód prenosu druhého telefónu alebo pripojte kábel USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Odosielateľ nájdený v tejto sieti Wi-Fi</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Odosielajúci telefón prestal zdieľať.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Odosielajúci telefón prestal zdieľať. V odosielajúcom telefóne otvorte Klonovať a zdieľajte znova. Potom ťuknite na Skúsiť znova v tomto telefóne.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi je vypnutá. Zapnite ju alebo pripojte kábel USB.</string>
     <string name="k2go_clone_link_no_network">Nepripojené k sieti Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">Nepoužíva sa. Kópia ide cez kábel USB.</string>
@@ -1694,4 +1690,17 @@
     <string name="k2go_dl_held_metered">Čaká sa na Wi-Fi. Sťahovanie nepoužije mobilné dáta, kým to nepovolíte.</string>
     <string name="k2go_dl_held_offline">Čaká sa. Aplikácia je ponechaná offline, preto sa sťahovanie nepripojí, kým to nepovolíte.</string>
     <string name="k2go_mod_phase_downloading">Sťahuje sa…</string>
+    <string name="k2go_clone_fail_refused">Odosielajúci telefón kód neprijal. Kód môže byť z predchádzajúceho zdieľania. Ťuknite na Skúsiť znova a naskenujte kód, ktorý odosielajúci telefón zobrazuje teraz.</string>
+    <string name="k2go_clone_fail_storage">Tento telefón nemohol uložiť súbory. Úložisko môže byť plné. Uvoľnite v tomto telefóne miesto a potom ťuknite na Skúsiť znova.</string>
+    <string name="k2go_clone_fail_timeout">Odosielajúci telefón prestal odpovedať. Majte oba telefóny blízko seba so zapnutými obrazovkami a overte, že odosielajúci telefón stále zdieľa. Potom ťuknite na Skúsiť znova.</string>
+    <string name="k2go_clone_fail_other">Kopírovanie sa zastavilo pre neočakávanú chybu. Ťuknite na Skúsiť znova. Ak sa chyba vráti, reštartujte oba telefóny a skúste to znova.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% rýchlosťou %2$s, zostáva %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Kopírovanie cez Wi-Fi sa zastavilo. Nechajte zdieľanie zapnuté, aby to druhý telefón mohol skúsiť znova.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi v tomto telefóne je vypnuté. Zapnite Wi-Fi alebo pripojte kábel USB. Potom ťuknite na Skúsiť znova.</string>
+    <string name="k2go_clone_fail_cable_lost">Spojenie cez kábel USB sa stratilo. Overte, že je kábel pripojený a že odosielajúci telefón stále zdieľa v sekcii Klonovať, alebo pripojte oba telefóny k rovnakej sieti Wi-Fi. Potom ťuknite na Skúsiť znova.</string>
+    <string name="k2go_clone_link_usb_stopped">Kopírovanie cez kábel sa zastavilo. Nechajte zdieľanie zapnuté, aby to druhý telefón mohol skúsiť znova.</string>
+    <string name="k2go_clone_cancel_title">Zastaviť kopírovanie?</string>
+    <string name="k2go_clone_cancel_msg">Ak kopírovanie teraz zastavíte, knižnica v tomto telefóne môže zostať skopírovaná len čiastočne a nebudete ju môcť používať, kým sa kopírovanie nedokončí. Ak chcete pokračovať neskôr, znova naskenujte kód odosielajúceho telefónu. Kopírovanie bude pokračovať tam, kde sa zastavilo.</string>
+    <string name="k2go_clone_cancel_keep">Pokračovať v kopírovaní</string>
+    <string name="k2go_clone_cancel_confirm">Zastaviť kopírovanie</string>
 </resources>

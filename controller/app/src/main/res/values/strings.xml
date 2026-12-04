@@ -372,11 +372,8 @@
 
     <string name="rsync_error_binary_missing">Native rsync binary not found!</string>
     <string name="rsync_error_cancelled">Transfer cancelled by user.</string>
-    <string name="rsync_error_host_dropped">The host terminated the connection or the network dropped.</string>
-    <string name="rsync_error_exit_code">Rsync failed with exit code: %1$d</string>
     <string name="rsync_error_fatal">Fatal Error: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Calculation cancelled by user.</string>
-    <string name="rsync_error_dry_run_failed">Dry run failed. Exit code: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Fatal Error calculating size: %1$s</string>
     <string name="rsync_success_complete">Transfer completed successfully!</string>
 
@@ -388,7 +385,6 @@
     <string name="sync_msg_confirm_transfer">You are about to download %.2f GB.\nYou have enough storage space.\n\nDo you want to start the transfer now?</string>
     <string name="sync_btn_start_transfer">Start Transfer</string>
     <string name="sync_error_calc_title">Calculation Failed</string>
-    <string name="sync_error_calc_msg">Could not calculate system differences: %1$s</string>
     <string name="sync_success_title">Success</string>
     <string name="sync_error_title">Transfer Error</string>
     <string name="sync_error_body">Rsync encountered a problem:\n\n%1$s</string>
@@ -519,7 +515,8 @@
     <string name="crash_report_send">Send report</string>
     <string name="crash_report_dismiss">Dismiss</string>
     <string name="feedback_force_crash">Force test crash (debug)</string>
-    <string name="rsync_error_process_killed">Android stopped the transfer process (system background-process limit). To prevent this, enable “Disable child process restrictions” in Developer options, or set up the ADB optimization.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: Android killed the copy process (rsync exit 137). The quoted text is the name of the Android setting. -->
+    <string name="rsync_error_process_killed">Android stopped the copy on this phone. Keep the screen of this phone on and this app open until the copy ends, then tap Retry. If it happens again, turn on \"Disable child process restrictions\" in Developer options, or set up the ADB optimization.</string>
 
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Keep offline</string>
@@ -1759,8 +1756,10 @@
     <string name="k2go_cx_share_cancelled">The other phone stopped the transfer.</string>
     <string name="k2go_cx_share_ended">The share ended.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Could not read the list of files from the sending phone.</string>
-    <string name="k2go_clone_cable_err_no_path">The connection to the sending phone is lost. Join its hotspot or connect the USB cable.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: the file list did not arrive and the cause is not known. -->
+    <string name="k2go_clone_cable_err_list">This phone could not get the list of files from the sending phone. Make sure that the sending phone still shares in Clone, then tap Retry.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: no path to the sending phone (rsync exit 10, 12, 20, or no data for 60 s). -->
+    <string name="k2go_clone_cable_err_no_path">The connection to the sending phone was lost. Put both phones near each other on the same Wi-Fi. If the Wi-Fi blocks the phones, join the hotspot of the sending phone or connect a USB cable. Then tap Retry.</string>
     <string name="k2go_clone_cable_err_check">The last check of the copy failed. Start the transfer again.</string>
     <string name="k2go_clone_link_wifi">Wi-Fi hotspot</string>
     <string name="k2go_clone_link_usb">USB cable</string>
@@ -1789,7 +1788,8 @@
     <string name="k2go_clone_link_band_24">2.4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Now scan the other phone\'s transfer code, or connect a USB cable.</string>
     <string name="k2go_clone_link_wifi_found_network">Sender found on this Wi-Fi network</string>
-    <string name="k2go_clone_cable_err_sender_stopped">The sending phone stopped sharing.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: the sending phone said over the USB cable that it stopped sharing. -->
+    <string name="k2go_clone_cable_err_sender_stopped">The sending phone stopped sharing. On the sending phone, open Clone and share again. Then tap Retry on this phone.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi is off. Turn it on, or connect a USB cable.</string>
     <string name="k2go_clone_link_no_network">Not connected to a Wi-Fi network</string>
     <string name="k2go_clone_link_cable_only">Not used. The copy uses the USB cable.</string>
@@ -1901,4 +1901,30 @@
     <string name="k2go_dl_held_offline">Waiting. The app is kept offline, so the download does not connect until you allow it.</string>
     <!-- K2GO-593: status line of a module while it downloads before its install. -->
     <string name="k2go_mod_phase_downloading">Downloading...</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: the sending phone refused the pairing code (rsync exit 5). "Retry" is the dialog button. -->
+    <string name="k2go_clone_fail_refused">The sending phone did not accept the code. The code can be from an earlier share. Tap Retry and scan the code that the sending phone shows now.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: a file could not be written, usually a full disk (rsync exit 11). -->
+    <string name="k2go_clone_fail_storage">This phone could not save the files. It can be full. Free some space on this phone, then tap Retry.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: no data from the sending phone in time (rsync exit 30 or 35). -->
+    <string name="k2go_clone_fail_timeout">The sending phone stopped answering. Keep both phones near each other with their screens on, and make sure that the sending phone still shares. Then tap Retry.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: an error with no known cause. The error code goes only to the log. -->
+    <string name="k2go_clone_fail_other">The copy stopped because of an unexpected error. Tap Retry. If the error comes back, restart both phones and try again.</string>
+    <!-- K2GO-481: Clone receive progress line under the bar. %1$d = percent done, %2$s = speed (for example 12.3MB/s), %3$s = time left (h:mm:ss). -->
+    <string name="k2go_clone_progress_stats">%1$d%% at %2$s, %3$s left</string>
+    <!-- K2GO-481: Clone Wi-Fi row on the sending phone: the copy over Wi-Fi failed or was cancelled, and the receiver can retry. -->
+    <string name="k2go_clone_link_peer_stopped_wifi">The copy over Wi-Fi stopped. Keep sharing on, so the other phone can try again.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: no path is left and the Wi-Fi of this phone is off. "Retry" is the dialog button. -->
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi is off on this phone. Turn on Wi-Fi, or connect a USB cable. Then tap Retry.</string>
+    <!-- K2GO-481: Clone "Copy stopped" dialog on the receiving phone: the USB cable was the only path and its link closed (cable pulled, or the sending phone stopped). -->
+    <string name="k2go_clone_fail_cable_lost">The connection over the USB cable was lost. Make sure that the cable is connected and that the sending phone still shares in Clone, or put both phones on the same Wi-Fi. Then tap Retry.</string>
+    <!-- K2GO-481: Clone USB cable row on the sending phone: the copy over the cable failed or was cancelled, and the receiver can retry. -->
+    <string name="k2go_clone_link_usb_stopped">The copy over the cable stopped. Keep sharing on, so the other phone can try again.</string>
+    <!-- K2GO-481: Clone receive: title of the dialog that asks before Cancel stops a running copy. -->
+    <string name="k2go_clone_cancel_title">Stop the copy?</string>
+    <!-- K2GO-481: Clone receive: body of the dialog that asks before Cancel stops a running copy. -->
+    <string name="k2go_clone_cancel_msg">If you stop now, the library on this phone can stay only partly copied, and you cannot use it until a copy completes. To continue later, scan the code of the sending phone again. The copy continues from where it stopped.</string>
+    <!-- K2GO-481: Clone receive Cancel dialog: button that closes the dialog, and the copy continues. -->
+    <string name="k2go_clone_cancel_keep">Keep copying</string>
+    <!-- K2GO-481: Clone receive Cancel dialog: button that stops the copy. -->
+    <string name="k2go_clone_cancel_confirm">Stop the copy</string>
 </resources>

@@ -347,11 +347,8 @@
 
     <string name="rsync_error_binary_missing">¡No se encontró el binario nativo de rsync!</string>
     <string name="rsync_error_cancelled">Transferencia cancelada por el usuario.</string>
-    <string name="rsync_error_host_dropped">El anfitrión terminó la conexión o la red se cayó.</string>
-    <string name="rsync_error_exit_code">Rsync falló con código de salida: %1$d</string>
     <string name="rsync_error_fatal">Error Fatal: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Cálculo cancelado por el usuario.</string>
-    <string name="rsync_error_dry_run_failed">La ejecución de prueba (dry run) falló. Código de salida: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Error fatal al calcular el tamaño: %1$s</string>
     <string name="rsync_success_complete">¡Transferencia completada con éxito!</string>
 
@@ -363,7 +360,6 @@
     <string name="sync_msg_confirm_transfer">Está a punto de descargar %.2f GB.\nTiene suficiente espacio de almacenamiento.\n\n¿Desea iniciar la transferencia ahora?</string>
     <string name="sync_btn_start_transfer">Iniciar Transferencia</string>
     <string name="sync_error_calc_title">Cálculo Fallido</string>
-    <string name="sync_error_calc_msg">No se pudieron calcular las diferencias del sistema: %1$s</string>
     <string name="sync_success_title">Éxito</string>
     <string name="sync_error_title">Error de Transferencia</string>
     <string name="sync_error_body">Rsync encontró un problema:\n\n%1$s</string>
@@ -496,7 +492,7 @@
     <string name="crash_report_subtitle">¿Enviar este reporte para ayudarnos a corregirlo? Puedes revisar abajo qué se incluye.</string>
     <string name="crash_report_send">Enviar reporte</string>
     <string name="crash_report_dismiss">Descartar</string>
-    <string name="rsync_error_process_killed">Android detuvo el proceso de transferencia (límite de procesos en segundo plano). Para evitarlo, activa «Desactivar restricciones de procesos secundarios» en Opciones de desarrollador, o configura ADB.</string>
+    <string name="rsync_error_process_killed">Android detuvo la copia en este teléfono. Mantén la pantalla de este teléfono encendida y esta app abierta hasta que termine la copia, y luego toca Reintentar. Si vuelve a pasar, activa «Desactivar restricciones de procesos secundarios» en Opciones de desarrollador, o configura la optimización de ADB.</string>
 
     <!-- Analytics enrollment + settings toggle (ADFA-4466) -->
     <string name="analytics_enroll_decline">Mantener sin conexión</string>
@@ -1638,8 +1634,8 @@
     <string name="k2go_cx_share_cancelled">El otro teléfono detuvo la transferencia.</string>
     <string name="k2go_cx_share_ended">El uso compartido terminó.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">No se pudo leer la lista de archivos del teléfono emisor.</string>
-    <string name="k2go_clone_cable_err_no_path">Se perdió la conexión con el teléfono emisor. Únete a su punto de acceso o conecta el cable USB.</string>
+    <string name="k2go_clone_cable_err_list">Este teléfono no pudo obtener la lista de archivos del teléfono que envía. Comprueba que el teléfono que envía sigue compartiendo en Clonar y luego toca Reintentar.</string>
+    <string name="k2go_clone_cable_err_no_path">Se perdió la conexión con el teléfono que envía. Pon los dos teléfonos cerca, en la misma red Wi-Fi. Si la Wi-Fi bloquea los teléfonos, conéctate a la zona Wi-Fi del teléfono que envía o conecta un cable USB. Luego toca Reintentar.</string>
     <string name="k2go_clone_cable_err_check">Falló la última comprobación de la copia. Vuelve a iniciar la transferencia.</string>
     <string name="k2go_clone_link_wifi">Punto de acceso Wi-Fi</string>
     <string name="k2go_clone_link_usb">Cable USB</string>
@@ -1668,7 +1664,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Ahora escanea el código de transferencia del otro teléfono o conecta un cable USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Emisor encontrado en esta red Wi-Fi</string>
-    <string name="k2go_clone_cable_err_sender_stopped">El teléfono emisor dejó de compartir.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">El teléfono que envía dejó de compartir. En el teléfono que envía, abre Clonar y vuelve a compartir. Luego toca Reintentar en este teléfono.</string>
     <string name="k2go_clone_link_wifi_off_action">La Wi-Fi está desactivada. Actívala o conecta un cable USB.</string>
     <string name="k2go_clone_link_no_network">No conectado a una red Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">No se usa. La copia usa el cable USB.</string>
@@ -1762,4 +1758,17 @@
     <string name="k2go_dl_held_metered">Esperando Wi-Fi. La descarga no usa datos móviles hasta que lo permitas.</string>
     <string name="k2go_dl_held_offline">En espera. La app se mantiene sin conexión, así que la descarga no se conecta hasta que lo permitas.</string>
     <string name="k2go_mod_phase_downloading">Descargando…</string>
+    <string name="k2go_clone_fail_refused">El teléfono que envía no aceptó el código. Puede ser un código de un envío anterior. Toca Reintentar y escanea el código que muestra ahora el teléfono que envía.</string>
+    <string name="k2go_clone_fail_storage">Este teléfono no pudo guardar los archivos. Puede estar lleno. Libera espacio en este teléfono y luego toca Reintentar.</string>
+    <string name="k2go_clone_fail_timeout">El teléfono que envía dejó de responder. Mantén los dos teléfonos cerca, con la pantalla encendida, y comprueba que el teléfono que envía sigue compartiendo. Luego toca Reintentar.</string>
+    <string name="k2go_clone_fail_other">La copia se detuvo por un error inesperado. Toca Reintentar. Si el error vuelve, reinicia los dos teléfonos e inténtalo de nuevo.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% a %2$s, faltan %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">La copia por Wi-Fi se detuvo. Sigue compartiendo para que el otro teléfono pueda intentarlo de nuevo.</string>
+    <string name="k2go_clone_fail_wifi_off_here">El Wi-Fi de este teléfono está apagado. Activa el Wi-Fi o conecta un cable USB. Luego toca Reintentar.</string>
+    <string name="k2go_clone_fail_cable_lost">Se perdió la conexión por el cable USB. Comprueba que el cable está conectado y que el teléfono que envía sigue compartiendo en Clonar, o pon los dos teléfonos en la misma Wi-Fi. Luego toca Reintentar.</string>
+    <string name="k2go_clone_link_usb_stopped">La copia por el cable se detuvo. Sigue compartiendo para que el otro teléfono pueda intentarlo de nuevo.</string>
+    <string name="k2go_clone_cancel_title">¿Detener la copia?</string>
+    <string name="k2go_clone_cancel_msg">Si la detienes ahora, la biblioteca de este teléfono puede quedar copiada solo en parte, y no podrás usarla hasta que una copia termine. Para continuar después, vuelve a escanear el código del teléfono que envía. La copia continúa desde donde se detuvo.</string>
+    <string name="k2go_clone_cancel_keep">Seguir copiando</string>
+    <string name="k2go_clone_cancel_confirm">Detener la copia</string>
 </resources>

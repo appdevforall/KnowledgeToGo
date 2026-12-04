@@ -1138,7 +1138,7 @@ public class CloneFragment extends Fragment {
                 pbar.setProgressCompat(st.percent, true);
                 pStatus.setText(getString(R.string.k2go_clone_copying));
                 pFile.setText(st.file);
-                pStats.setText(st.percent + "%    " + st.speed + "    ETA " + st.eta);
+                pStats.setText(getString(R.string.k2go_clone_progress_stats, st.percent, st.speed, st.eta));
             } else {
                 setBarIndeterminate(true);
                 pStatus.setText(ph == SyncTransferState.Phase.CALCULATING ? getString(R.string.k2go_clone_calculating) : getString(R.string.k2go_clone_connecting));
@@ -1411,14 +1411,10 @@ public class CloneFragment extends Fragment {
             return;
         }
 
+        // K2GO-481: the message names the cause and the phone that must act (RsyncManager.failureText).
         String body = (message != null) ? message : "";
-        // ADFA-4782: if rsync was SIGKILLed (exit 137, phantom-process killer), guide the user.
-        if (body.contains("137")) {
-            body += "\n\nThe copy was stopped by the system. Keep this screen on and the app in the "
-                  + "foreground during a transfer, then scan again to resume.";
-        }
         // ADFA-5151: fail -> the user chooses, never stranded and never dropped onto a systemless Home.
-        // Retry re-scans (rsync resumes from the half-written tree — the maravilla Luis relies on);
+        // Retry re-scans (rsync resumes from the half-written tree — the resume the maintainer relies on);
         // Recover goes to the hub (restore / install over internet / clone again). The Back guard has
         // already turned off (FAILED is not active), so leaving the app is free too.
         new BrandDialog(requireContext())

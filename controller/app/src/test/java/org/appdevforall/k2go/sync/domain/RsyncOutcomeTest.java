@@ -30,10 +30,18 @@ public class RsyncOutcomeTest {
 
     @Test
     public void otherCodesAreError() {
-        for (int c : new int[]{1, 5, 11, 30, 255}) {
+        for (int c : new int[]{-1, 1, 2, 3, 13, 255}) {
             assertFalse(RsyncOutcome.isSuccess(c));
             assertEquals(RsyncOutcome.Transfer.ERROR, RsyncOutcome.classifyTransfer(c));
         }
+    }
+
+    @Test
+    public void causesTheUserCanActOn() {
+        assertEquals(RsyncOutcome.Transfer.REFUSED, RsyncOutcome.classifyTransfer(5));
+        assertEquals(RsyncOutcome.Transfer.FILE_IO, RsyncOutcome.classifyTransfer(11));
+        assertEquals(RsyncOutcome.Transfer.TIMEOUT, RsyncOutcome.classifyTransfer(30));
+        assertEquals(RsyncOutcome.Transfer.TIMEOUT, RsyncOutcome.classifyTransfer(35));
     }
 
     @Test

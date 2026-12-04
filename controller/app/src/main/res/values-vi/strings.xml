@@ -303,11 +303,8 @@
     <string name="install_legend_wiki_lang">Wikipedia (%1$s)</string>
     <string name="rsync_error_binary_missing">Không tìm thấy tệp nhị phân rsync gốc!</string>
     <string name="rsync_error_cancelled">Người dùng đã hủy truyền.</string>
-    <string name="rsync_error_host_dropped">Máy chủ đã kết thúc kết nối hoặc mạng bị rớt.</string>
-    <string name="rsync_error_exit_code">Rsync thất bại với mã thoát: %1$d</string>
     <string name="rsync_error_fatal">Lỗi nghiêm trọng: %1$s</string>
     <string name="rsync_error_dry_run_cancelled">Người dùng đã hủy tính toán.</string>
-    <string name="rsync_error_dry_run_failed">Chạy thử thất bại. Mã thoát: %1$d</string>
     <string name="rsync_error_dry_run_fatal">Lỗi nghiêm trọng khi tính kích thước: %1$s</string>
     <string name="rsync_success_complete">Truyền hoàn tất thành công!</string>
     <string name="sync_msg_calculating">Đang phân tích khác biệt hệ thống…\nViệc này có thể mất vài phút.</string>
@@ -318,7 +315,6 @@
     <string name="sync_msg_confirm_transfer">Bạn sắp tải %.2f GB.\nBạn có đủ dung lượng lưu trữ.\n\nBạn có muốn bắt đầu truyền ngay bây giờ không?</string>
     <string name="sync_btn_start_transfer">Bắt đầu truyền</string>
     <string name="sync_error_calc_title">Tính toán thất bại</string>
-    <string name="sync_error_calc_msg">Không thể tính khác biệt hệ thống: %1$s</string>
     <string name="sync_success_title">Thành công</string>
     <string name="sync_error_title">Lỗi truyền</string>
     <string name="sync_error_body">Rsync gặp sự cố:\n\n%1$s</string>
@@ -429,7 +425,7 @@
     <string name="crash_report_subtitle">Gửi báo cáo này để giúp chúng tôi sửa lỗi? Bạn có thể xem những gì được bao gồm bên dưới.</string>
     <string name="crash_report_send">Gửi báo cáo</string>
     <string name="crash_report_dismiss">Bỏ qua</string>
-    <string name="rsync_error_process_killed">Android đã dừng tiến trình truyền (giới hạn tiến trình nền của hệ thống). Để tránh điều này, bật “Tắt hạn chế tiến trình con” trong Tùy chọn nhà phát triển, hoặc thiết lập tối ưu hóa ADB.</string>
+    <string name="rsync_error_process_killed">Android đã dừng sao chép trên điện thoại này. Giữ màn hình điện thoại này bật và ứng dụng này mở cho đến khi sao chép xong, rồi nhấn Thử lại. Nếu xảy ra lần nữa, bật “Tắt hạn chế tiến trình con” trong Tùy chọn nhà phát triển, hoặc thiết lập tối ưu hóa ADB.</string>
     <string name="analytics_enroll_decline">Giữ ngoại tuyến</string>
     <string name="phantom_warn_title">Việc truyền có thể bị gián đoạn</string>
     <string name="phantom_warn_body">Trên Android 12+, hệ thống có thể dừng việc truyền khi nó chạy nền (giới hạn tiến trình ảo). Để tránh điều này, hãy tắt “hạn chế tiến trình con”, hoặc vẫn tiếp tục — các lần truyền lớn có thể bị gián đoạn.</string>
@@ -1562,8 +1558,8 @@
     <string name="k2go_cx_share_cancelled">Điện thoại kia đã dừng chuyển.</string>
     <string name="k2go_cx_share_ended">Chia sẻ đã kết thúc.</string>
     <!-- K2GO-576: Clone over Wi-Fi and the USB cable -->
-    <string name="k2go_clone_cable_err_list">Không thể đọc danh sách tệp từ điện thoại gửi.</string>
-    <string name="k2go_clone_cable_err_no_path">Mất kết nối với điện thoại gửi. Hãy tham gia điểm phát sóng của nó hoặc cắm cáp USB.</string>
+    <string name="k2go_clone_cable_err_list">Điện thoại này không lấy được danh sách tệp từ điện thoại gửi. Hãy chắc chắn rằng điện thoại gửi vẫn đang chia sẻ trong Sao chép, rồi nhấn Thử lại.</string>
+    <string name="k2go_clone_cable_err_no_path">Mất kết nối với điện thoại gửi. Đặt hai điện thoại gần nhau trên cùng một mạng Wi-Fi. Nếu Wi-Fi chặn các điện thoại, hãy kết nối với điểm phát sóng của điện thoại gửi hoặc cắm cáp USB. Rồi nhấn Thử lại.</string>
     <string name="k2go_clone_cable_err_check">Lần kiểm tra cuối cùng của bản sao không thành công. Hãy bắt đầu chuyển lại.</string>
     <string name="k2go_clone_link_wifi">Điểm phát sóng Wi-Fi</string>
     <string name="k2go_clone_link_usb">Cáp USB</string>
@@ -1592,7 +1588,7 @@
     <string name="k2go_clone_link_band_24">2,4 GHz</string>
     <string name="k2go_clone_rcv_scan_or_cable">Bây giờ quét mã chuyển của điện thoại kia, hoặc cắm cáp USB.</string>
     <string name="k2go_clone_link_wifi_found_network">Đã tìm thấy máy gửi trên mạng Wi-Fi này</string>
-    <string name="k2go_clone_cable_err_sender_stopped">Điện thoại gửi đã ngừng chia sẻ.</string>
+    <string name="k2go_clone_cable_err_sender_stopped">Điện thoại gửi đã dừng chia sẻ. Trên điện thoại gửi, mở Sao chép và chia sẻ lại. Rồi nhấn Thử lại trên điện thoại này.</string>
     <string name="k2go_clone_link_wifi_off_action">Wi-Fi đang tắt. Hãy bật Wi-Fi hoặc cắm cáp USB.</string>
     <string name="k2go_clone_link_no_network">Chưa kết nối mạng Wi-Fi</string>
     <string name="k2go_clone_link_cable_only">Không dùng. Bản sao đi qua cáp USB.</string>
@@ -1684,4 +1680,17 @@
     <string name="k2go_dl_held_metered">Đang chờ Wi-Fi. Bản tải xuống không dùng dữ liệu di động cho đến khi bạn cho phép.</string>
     <string name="k2go_dl_held_offline">Đang chờ. Ứng dụng được giữ ngoại tuyến, vì vậy bản tải xuống không kết nối cho đến khi bạn cho phép.</string>
     <string name="k2go_mod_phase_downloading">Đang tải xuống…</string>
+    <string name="k2go_clone_fail_refused">Điện thoại gửi không chấp nhận mã. Mã có thể thuộc lần chia sẻ trước. Nhấn Thử lại và quét mã mà điện thoại gửi đang hiển thị bây giờ.</string>
+    <string name="k2go_clone_fail_storage">Điện thoại này không lưu được tệp. Bộ nhớ có thể đã đầy. Giải phóng dung lượng trên điện thoại này, rồi nhấn Thử lại.</string>
+    <string name="k2go_clone_fail_timeout">Điện thoại gửi đã ngừng phản hồi. Giữ hai điện thoại gần nhau và bật màn hình, và chắc chắn rằng điện thoại gửi vẫn đang chia sẻ. Rồi nhấn Thử lại.</string>
+    <string name="k2go_clone_fail_other">Sao chép đã dừng do một lỗi không mong muốn. Nhấn Thử lại. Nếu lỗi quay lại, hãy khởi động lại cả hai điện thoại và thử lại.</string>
+    <string name="k2go_clone_progress_stats">%1$d%% ở %2$s, còn %3$s</string>
+    <string name="k2go_clone_link_peer_stopped_wifi">Sao chép qua Wi-Fi đã dừng. Giữ chia sẻ bật để điện thoại kia có thể thử lại.</string>
+    <string name="k2go_clone_fail_wifi_off_here">Wi-Fi trên điện thoại này đang tắt. Bật Wi-Fi, hoặc cắm cáp USB. Rồi nhấn Thử lại.</string>
+    <string name="k2go_clone_fail_cable_lost">Kết nối qua cáp USB đã bị mất. Hãy chắc chắn rằng cáp đã được cắm và điện thoại gửi vẫn đang chia sẻ trong Sao chép, hoặc kết nối cả hai điện thoại vào cùng một Wi-Fi. Rồi nhấn Thử lại.</string>
+    <string name="k2go_clone_link_usb_stopped">Sao chép qua cáp đã dừng. Giữ chia sẻ bật để điện thoại kia có thể thử lại.</string>
+    <string name="k2go_clone_cancel_title">Dừng sao chép?</string>
+    <string name="k2go_clone_cancel_msg">Nếu bạn dừng bây giờ, thư viện trên điện thoại này có thể chỉ được sao chép một phần, và bạn không thể dùng nó cho đến khi một lần sao chép hoàn tất. Để tiếp tục sau, hãy quét lại mã của điện thoại gửi. Việc sao chép sẽ tiếp tục từ chỗ đã dừng.</string>
+    <string name="k2go_clone_cancel_keep">Tiếp tục sao chép</string>
+    <string name="k2go_clone_cancel_confirm">Dừng sao chép</string>
 </resources>
