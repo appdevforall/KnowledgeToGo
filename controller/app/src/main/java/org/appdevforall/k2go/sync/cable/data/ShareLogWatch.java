@@ -5,7 +5,8 @@
  * Copyright   : Copyright (c) 2026 AppDevForAll
  * Description : Follows the share daemon log (RsyncManager.DAEMON_LOG) so the
  *               sending phone sees a receiver on Wi-Fi (K2GO-584). Reads only;
- *               RsyncManager creates and deletes the file.
+ *               RsyncManager creates and deletes the file. K2GO-481: also
+ *               reads the status that the receiver pushed (RsyncManager.statusFile).
  *               Lifecycle: start() starts one reader thread, stop() ends it;
  *               the Clone screen owns both.
  * ============================================================================
@@ -20,23 +21,30 @@ import androidx.lifecycle.MutableLiveData;
 import org.appdevforall.k2go.RsyncManager;
 import org.appdevforall.k2go.sync.cable.domain.ShareSessions;
 import org.appdevforall.k2go.sync.cable.domain.ShareSessions.WifiPeer;
+import org.appdevforall.k2go.sync.domain.CloneStatus;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
+import java.util.function.Supplier;
 
 public final class ShareLogWatch {
 
     private static final long POLL_MS = 1_000;
 
     private final File file;
+    private final File statusFile;
+    private final Supplier<String> shareCopyId;
     private final MutableLiveData<WifiPeer> peer = new MutableLiveData<>(WifiPeer.NONE);
     private final MutableLiveData<Boolean> cableStopped = new MutableLiveData<>(false);
     private Thread reader;
 
-    public ShareLogWatch(Context ctx) {
+    /** {@code shareCopyId}: the copy ID of the share that runs now (null: none). */
+    public ShareLogWatch(Context ctx, Supplier<String> shareCopyId) {
         file = new File(ctx.getApplicationContext().getCacheDir(), RsyncManager.DAEMON_LOG);
+        statusFile = RsyncManager.statusFile(ctx.getApplicationContext());
+        this.shareCopyId = shareCopyId;
     }
 
     public LiveData<WifiPeer> peer() {
@@ -67,6 +75,7 @@ public final class ShareLogWatch {
         StringBuilder partial = new StringBuilder();
         WifiPeer last = null;
         Boolean lastCable = null;
+        long statusTime = 0;
         while (!Thread.currentThread().isInterrupted()) {
             long now = System.currentTimeMillis();
             long size = file.length();   // 0 when the file does not exist
@@ -74,6 +83,13 @@ public final class ShareLogWatch {
                 sessions = new ShareSessions();
                 offset = 0;
                 partial.setLength(0);
+                statusTime = 0;
+            }
+            // Before the log lines: a session that starts after the status is a new copy.
+            long t = statusFile.lastModified();   // 0 when there is no status; each push writes a new file
+            if (t != statusTime) {
+                statusTime = t;
+                if (t != 0) sessions.status(readStatus(), shareCopyId.get());
             }
             if (size > offset) {
                 try (RandomAccessFile f = new RandomAccessFile(file, "r")) {
@@ -106,6 +122,17 @@ public final class ShareLogWatch {
             } catch (InterruptedException e) {
                 return;
             }
+        }
+    }
+
+    /** The other phone wrote this file: read a few bytes only, and parse() checks the exact form. */
+    private CloneStatus readStatus() {
+        try (RandomAccessFile f = new RandomAccessFile(statusFile, "r")) {
+            byte[] b = new byte[(int) Math.min(f.length(), CloneStatus.MAX_BYTES + 1L)];
+            f.readFully(b);
+            return CloneStatus.parse(new String(b, StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            return null;
         }
     }
 }

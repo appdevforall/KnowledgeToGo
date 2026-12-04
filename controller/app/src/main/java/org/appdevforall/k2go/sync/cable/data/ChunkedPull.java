@@ -32,6 +32,8 @@ import org.appdevforall.k2go.sync.cable.domain.CopyStall;
 import org.appdevforall.k2go.sync.cable.domain.DryRunFiles;
 import org.appdevforall.k2go.sync.cable.domain.PathLoss;
 import org.appdevforall.k2go.sync.cable.domain.TransferChunk;
+import org.appdevforall.k2go.sync.domain.CloneStatus;
+import org.appdevforall.k2go.sync.domain.CopyId;
 import org.appdevforall.k2go.sync.domain.RsyncConfig;
 import org.appdevforall.k2go.sync.domain.RsyncOutcome;
 import org.appdevforall.k2go.sync.domain.RsyncProgress;
@@ -69,6 +71,8 @@ public final class ChunkedPull {
     private static final int REFUSED_TO_STOP = 2;
     /** Seconds the file list waits for a first path (Wi-Fi or cable). */
     private static final int FIRST_PATH_WAIT_S = 10;
+    /** K2GO-481: the exit code in the status of a copy that the user cancelled on this phone. */
+    private static final int CANCELLED_EXIT = -1;
 
     /** Where each path connects. The cable port changes when the cable links again. */
     public interface Paths {
@@ -94,6 +98,7 @@ public final class ChunkedPull {
     private final ShareConfig config;
     private final String user;
     private final String pass;
+    private final String copyId;
     private final String destDir;
     private final Paths paths;
     private final TransportEngine.SyncListener listener;
@@ -120,13 +125,17 @@ public final class ChunkedPull {
     private File rsyncBin;
     private File passFile;
     private SecretStore secrets;
+    /** K2GO-481 (D1): how this copy ended, for the sender. Set once by the end that comes first. */
+    private volatile CloneStatus endStatus;
+    private boolean statusSent;
 
-    public ChunkedPull(Context app, ShareConfig config, String user, String pass, String destDir,
-                       Paths paths, TransportEngine.SyncListener listener) {
+    public ChunkedPull(Context app, ShareConfig config, String user, String pass, String copyId,
+                       String destDir, Paths paths, TransportEngine.SyncListener listener) {
         this.app = app.getApplicationContext();
         this.config = config;
         this.user = user;
         this.pass = pass;
+        this.copyId = copyId;
         this.destDir = destDir;
         this.paths = paths;
         this.listener = listener;
@@ -222,6 +231,10 @@ public final class ChunkedPull {
             if (!cancelled) fail(R.string.k2go_clone_fail_other, String.valueOf(e));
         } finally {
             paths.onRates(-1, -1);   // no pull: the rows stop showing rates
+            CloneStatus end = endStatus;
+            if (end == null && cancelled) end = CloneStatus.stopped(copyId, lastPct, CANCELLED_EXIT);
+            // A failure shows on this phone first; then the push, before the password file goes.
+            if (end != null && !statusSent) pushStatus(end);
             if (secrets != null) secrets.deleteClientPassword();
         }
     }
@@ -329,6 +342,11 @@ public final class ChunkedPull {
             int code = runRsync(args, null, null);
             if (cancelled) return;
             if (RsyncOutcome.isSuccess(code)) {
+                endStatus = CloneStatus.done(copyId);
+                // Before onComplete: the receiver then closes the cable link, and a cable-only copy
+                // has no other path for the push.
+                pushStatus(endStatus);
+                statusSent = true;
                 main.post(() -> listener.onComplete(app.getString(R.string.rsync_success_complete)));
                 return;
             }
@@ -437,6 +455,7 @@ public final class ChunkedPull {
      */
     private void fail(int userText, String detail) {
         Log.e(TAG, "clone failed: " + detail + " (last failed exit " + lastFailedExit + ")");
+        if (endStatus == null) endStatus = CloneStatus.stopped(copyId, lastPct, lastFailedExit);
         LogRepository.get().append("[Clone] " + detail + " (last failed exit " + lastFailedExit + ")");
         boolean generic = userText == R.string.k2go_clone_cable_err_no_path
                 || userText == R.string.k2go_clone_cable_err_list
@@ -465,6 +484,49 @@ public final class ChunkedPull {
             default:
                 return t == RsyncOutcome.Transfer.HOST_DROPPED
                         ? RsyncManager.failureRes(lastFailedExit) : userText;
+        }
+    }
+
+    /**
+     * K2GO-481 (decision D1): tell the sender how this copy ended. One try, over the first path
+     * that is up. A push that fails is not retried: the sender then sees the lost link. An older
+     * sender has no status module and refuses the push; nothing changes for it.
+     */
+    private void pushStatus(CloneStatus status) {
+        if (!CopyId.isValid(status.copyId) || rsyncBin == null || passFile == null) return;
+        List<String[]> t = targets();
+        if (t.isEmpty()) return;
+        // The daemon filters by the name in the file list, so the local file has the module's name.
+        File dir = new File(app.getCacheDir(), "clone-status-out");
+        File out = new File(dir, CloneStatus.FILE);
+        Process p = null;
+        try {
+            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no dir " + dir);
+            try (Writer w = new FileWriter(out)) {
+                w.write(status.format());
+            }
+            String url = RsyncConfig.buildRemoteUrl(user, t.get(0)[0], Integer.parseInt(t.get(0)[1]),
+                    CloneStatus.MODULE);
+            p = new ProcessBuilder(RsyncConfig.statusPushArgs(rsyncBin.getAbsolutePath(),
+                    passFile.getAbsolutePath(), out.getAbsolutePath(), url)).redirectErrorStream(true).start();
+            StringBuilder said = new StringBuilder();
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+                for (String line; (line = r.readLine()) != null; ) {
+                    if (said.length() < 300) said.append(line).append(' ');
+                }
+            }
+            int code = p.waitFor();
+            Log.i(TAG, "status " + status.state + " to the sender: exit " + code + (code == 0 ? "" : ", " + said));
+        } catch (IOException e) {
+            Log.w(TAG, "status push failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } finally {
+            if (p != null) p.destroy();   // no push outlives this copy
+            //noinspection ResultOfMethodCallIgnored
+            out.delete();
+            //noinspection ResultOfMethodCallIgnored
+            dir.delete();
         }
     }
 

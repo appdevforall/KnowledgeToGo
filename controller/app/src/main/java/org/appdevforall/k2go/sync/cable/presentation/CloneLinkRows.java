@@ -100,7 +100,8 @@ public final class CloneLinkRows {
         }
     }
 
-    public CloneLinkRows(View root, LifecycleOwner owner) {
+    /** {@code shareCopyId}: the copy ID of this phone's share, for the receiver's status (K2GO-481). */
+    public CloneLinkRows(View root, LifecycleOwner owner, java.util.function.Supplier<String> shareCopyId) {
         this.root = root;
         wifiIcon = root.findViewById(R.id.k2go_link_wifi_icon);
         wifiTitle = root.findViewById(R.id.k2go_link_wifi_title);
@@ -116,7 +117,7 @@ public final class CloneLinkRows {
             // The Wi-Fi row depends on whether the cable can carry the copy; the state repeats every second.
             if (cableLinked() != wasLinked) showWifi();
         });
-        ShareLogWatch shareLog = new ShareLogWatch(root.getContext());
+        ShareLogWatch shareLog = new ShareLogWatch(root.getContext(), shareCopyId);
         shareLog.peer().observe(owner, p -> {
             wifiPeer = p;
             if (senderSide) showWifi();
