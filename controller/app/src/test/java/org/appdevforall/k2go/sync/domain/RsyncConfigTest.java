@@ -46,11 +46,37 @@ public class RsyncConfigTest {
         String conf = RsyncConfig.buildDaemonConf("/c/rsyncd.pid", "/c/rsyncd.lock", 8730,
                 "iiab_sync", "/data/share", "iiab_peer", "/c/rsyncd.secrets", null, "/c/rsyncd.log");
         assertTrue(conf.contains("log file = /c/rsyncd.log\n"));
-        assertTrue(conf.contains("log format = %o\n"));
+        assertTrue(conf.contains("log format = %o %b\n"));
+        assertFalse(conf.contains(CloneStatus.MODULE));
         String none = RsyncConfig.buildDaemonConf("/c/rsyncd.pid", "/c/rsyncd.lock", 8730,
                 "iiab_sync", "/data/share", "iiab_peer", "/c/rsyncd.secrets");
         assertTrue(none.contains("log file = /dev/null\n"));
         assertFalse(none.contains("transfer logging"));
+    }
+
+    // K2GO-481: the status module takes one file, is write only, and has its own lock.
+    @Test
+    public void statusModuleIsWriteOnlyWithItsOwnLock() {
+        String conf = RsyncConfig.buildDaemonConf("/c/rsyncd.pid", "/c/rsyncd.lock", 8730,
+                "iiab_sync", "/data/share", "iiab_peer", "/c/rsyncd.secrets", null, "/c/rsyncd.log",
+                "/c/clone-status", "/c/rsyncd-status.lock");
+        int at = conf.indexOf("[" + CloneStatus.MODULE + "]");
+        assertTrue(conf.indexOf("[iiab_sync]") < at);
+        String status = conf.substring(at);
+        assertTrue(status.contains("path = /c/clone-status\n"));
+        assertTrue(status.contains("write only = yes\n"));
+        assertTrue(status.contains("read only = no\n"));
+        assertTrue(status.contains("lock file = /c/rsyncd-status.lock\n"));
+        assertTrue(status.contains("auth users = iiab_peer\n"));
+        assertTrue(status.indexOf("include = /status\n") < status.indexOf("exclude = *\n"));
+    }
+
+    @Test
+    public void statusPushHasAShortTimeout() {
+        List<String> a = RsyncConfig.statusPushArgs("/b/rsync", "/s/p", "/c/status",
+                "rsync://u@10.0.0.1:8730/k2go_status/");
+        assertEquals("--timeout=" + RsyncConfig.STATUS_TIMEOUT_S, a.get(1));
+        assertEquals("rsync://u@10.0.0.1:8730/k2go_status/", a.get(a.size() - 1));
     }
 
     @Test

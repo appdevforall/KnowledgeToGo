@@ -86,6 +86,8 @@ existing Wi-Fi session, and the library is split between the two.
      to a log file in the app cache. This gives the sender its own progress.
    The app watches both files with a `FileObserver` (no polling). On the cable path the relay
    also counts the bytes it forwards.
+   (Changed by Amendment 1: the daemon log and a status pushed by the receiver, no
+   `post-xfer exec`.)
 
 ## User interface
 
@@ -172,3 +174,24 @@ picks the colour and the text for both rows on both phones (K2GO-584):
 - How much the receiver's storage writes reduce the total at 60+ MB/s.
 - Whether the hotspot plus cable path should be the default when both phones support it, or an
   option.
+
+## Amendment 1 (2026-12-04, K2GO-481): the daemon log and a receiver status replace post-xfer exec
+
+Item 8 is changed. The facts and the reasons:
+
+- The sender reads its own daemon log (`transfer logging = yes`, `log format = %o %b`): one
+  `send <bytes>` line per file sent, with no file names and no addresses. The log also gives the
+  start, the end and the exit of each session. `post-xfer exec` gives only the exit code that the
+  log already gives, so it is not used.
+- The log cannot tell "the copy is complete" from "the receiver stopped between two chunks": each
+  chunk is a separate session that ends normally. So the receiver tells the sender. When its copy
+  ends, the receiver pushes one line (`state=done|stopped id=<copy ID> pct=<n> exit=<code>`) to a
+  second module of the sender's daemon, `k2go_status`. That module is write only, takes only the
+  file `status`, has its own lock file, and uses the same user and secret as the share.
+- The sender shows "complete" only from a `done` status with the copy ID of its share. A new
+  session clears the status: it is a new copy or a retry.
+- An older receiver does not push a status. Then the sender keeps the log rules as the fallback:
+  5 s with no session after a copy on Wi-Fi is "done".
+- On the cable, the DONE frame stays. It says that the cable can be removed. The receiver pushes
+  its `done` status before it sends DONE and closes the link.
+- The app reads the log and the status file with a 1 s poll, not with a `FileObserver`.

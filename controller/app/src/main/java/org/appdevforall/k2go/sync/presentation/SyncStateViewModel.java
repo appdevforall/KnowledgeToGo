@@ -179,7 +179,7 @@ public class SyncStateViewModel extends ViewModel {
     public void startPull(Context appCtx, ShareConfig shareConfig, SyncHandshakeHelper.SyncCredentials creds,
                           String destDir, TransportEngine.SyncListener listener) {
         stopPull();
-        ChunkedPull p = new ChunkedPull(appCtx, shareConfig, creds.user, creds.pass, destDir,
+        ChunkedPull p = new ChunkedPull(appCtx, shareConfig, creds.user, creds.pass, creds.copyId, destDir,
                 new ChunkedPull.Paths() {
                     @Override public String wifiHost() { return creds.ip; }
                     @Override public int wifiPort() { return creds.port; }

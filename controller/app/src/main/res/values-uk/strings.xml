@@ -1712,4 +1712,6 @@
     <string name="k2go_clone_cancel_confirm">Зупинити копіювання</string>
     <string name="k2go_damaged_clone_body_id">Копіювання %1$s з іншого телефона зупинилося до завершення, і система не може запуститися. Повторіть копіювання або відновіть систему з резервної копії чи новим встановленням.</string>
     <string name="k2go_clone_link_not_sharing">Надсилання вимкнено. Торкніться Почати надсилання, щоб надсилати знову.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Інший телефон копіює через Wi-Fi: надіслано %1$s, у середньому %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Передавання даних: надіслано %1$s, %2$s</string>
 </resources>

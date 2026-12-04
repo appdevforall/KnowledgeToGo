@@ -16,6 +16,7 @@ import android.util.Log;
 
 import org.appdevforall.k2go.boxidentity.data.CopyExcludeFiles;
 import org.appdevforall.k2go.boxidentity.domain.CopyExcludes;
+import org.appdevforall.k2go.sync.domain.CloneStatus;
 import org.appdevforall.k2go.sync.domain.RsyncConfig;
 import org.appdevforall.k2go.sync.domain.RsyncOutcome;
 import org.appdevforall.k2go.sync.domain.RsyncProgress;
@@ -37,6 +38,7 @@ public class RsyncManager implements TransportEngine {
     private static final String TAG = "IIAB-RsyncManager";
     /** K2GO-584: the share daemon log, in the cache dir (DaemonLog reads it). */
     public static final String DAEMON_LOG = "rsyncd.log";
+    private static final String STATUS_DIR = "clone-status";
     private volatile File daemonLog;   // deleted by stop(): it names the receiver's address
     private volatile Process rsyncProcess;
     private volatile String rsyncBinPath; // ADFA-4539: so stop() can find our per-connection children in /proc
@@ -77,6 +79,11 @@ public class RsyncManager implements TransportEngine {
             File logFile = new File(cacheDir, DAEMON_LOG);
             logFile.delete();   // K2GO-584: the log holds only this share's sessions
             daemonLog = logFile;
+            // K2GO-481: the status module holds only the status of this share.
+            deleteStatus(cacheDir);
+            File statusDir = new File(cacheDir, STATUS_DIR);
+            if (!statusDir.mkdirs()) Log.w(TAG, "could not create the status dir");
+            File statusLock = new File(cacheDir, "rsyncd-status.lock");
 
             if (pidFile.exists()) {
                 pidFile.delete();
@@ -94,7 +101,8 @@ public class RsyncManager implements TransportEngine {
             String configContent = RsyncConfig.buildDaemonConf(
                     pidFile.getAbsolutePath(), lockFile.getAbsolutePath(), config.rsyncPort,
                     config.moduleName, dirToShare, config.user, secretsFile.getAbsolutePath(),
-                    excludes.getAbsolutePath(), logFile.getAbsolutePath());
+                    excludes.getAbsolutePath(), logFile.getAbsolutePath(),
+                    statusDir.getAbsolutePath(), statusLock.getAbsolutePath());
 
             writeTextToFile(configFile, configContent);
 
@@ -382,16 +390,34 @@ public class RsyncManager implements TransportEngine {
         deleteDaemonLog();
     }
 
-    /** K2GO-584 (privacy): the share log does not outlive the share. */
+    /** K2GO-584 (privacy): the share log does not outlive the share. K2GO-481: nor its status. */
     private void deleteDaemonLog() {
         File f = daemonLog;
         daemonLog = null;
-        if (f != null && f.exists() && !f.delete()) Log.w(TAG, "could not delete the share log");
+        if (f == null) return;   // this manager did not share
+        if (f.exists() && !f.delete()) Log.w(TAG, "could not delete the share log");
+        deleteStatus(f.getParentFile());
     }
 
     /** K2GO-584 (privacy): Turn off removes a share log left by a process that died while sharing. */
     public static void deleteDaemonLog(Context context) {
         new File(context.getCacheDir(), DAEMON_LOG).delete();
+        deleteStatus(context.getCacheDir());
+    }
+
+    /**
+     * K2GO-481 (decision D1): the status that the receiver pushed to this phone's share. The daemon
+     * writes it; {@code ShareLogWatch} reads it; the share start and stop delete it.
+     */
+    public static File statusFile(Context context) {
+        return new File(new File(context.getCacheDir(), STATUS_DIR), CloneStatus.FILE);
+    }
+
+    private static void deleteStatus(File cacheDir) {
+        File dir = new File(cacheDir, STATUS_DIR);
+        File[] files = dir.listFiles();   // rsync can leave a temporary file of a push that broke
+        if (files != null) for (File x : files) x.delete();
+        dir.delete();
     }
 
     /**

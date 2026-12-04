@@ -1960,4 +1960,8 @@
     <string name="k2go_damaged_clone_body_id">The copy %1$s from the other phone stopped before it finished, and the system can\'t start. Try the copy again, or recover with a backup or a new install.</string>
     <!-- K2GO-481: Clone sender, Wi-Fi row, after the user stopped sharing. "Start sharing" is the button below. -->
     <string name="k2go_clone_link_not_sharing">Not sharing. Tap Start sharing to share again.</string>
+    <!-- K2GO-481: Clone sender, Wi-Fi row, while the receiver copies over Wi-Fi. %1$s = the size sent (for example 1.2 GB), %2$s = the average speed (for example 8.5MB/s). -->
+    <string name="k2go_clone_link_peer_sending_wifi">The other phone is copying over Wi-Fi: %1$s sent, %2$s on average.</string>
+    <!-- K2GO-481: Clone sender, USB cable row, while the cable carries the copy. %1$s = the size sent (for example 1.2 GB), %2$s = the speed now (for example 8.5MB/s). -->
+    <string name="k2go_clone_link_usb_sending">Carrying data: %1$s sent, %2$s</string>
 </resources>

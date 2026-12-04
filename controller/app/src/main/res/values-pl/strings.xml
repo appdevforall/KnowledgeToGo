@@ -1722,4 +1722,6 @@
     <string name="k2go_clone_cancel_confirm">Zatrzymaj kopiowanie</string>
     <string name="k2go_damaged_clone_body_id">Kopiowanie %1$s z drugiego telefonu zatrzymało się przed zakończeniem i system nie może się uruchomić. Spróbuj skopiować ponownie albo odzyskaj system z kopii zapasowej lub przez nową instalację.</string>
     <string name="k2go_clone_link_not_sharing">Brak udostępniania. Kliknij Rozpocznij udostępnianie, aby udostępnić ponownie.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Drugi telefon kopiuje przez Wi-Fi: wysłano %1$s, średnio %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Przesyłanie danych: wysłano %1$s, %2$s</string>
 </resources>

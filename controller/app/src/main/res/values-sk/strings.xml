@@ -1719,4 +1719,6 @@
     <string name="k2go_clone_cancel_confirm">Zastaviť kopírovanie</string>
     <string name="k2go_damaged_clone_body_id">Kopírovanie %1$s z druhého telefónu sa zastavilo pred dokončením a systém sa nemôže spustiť. Skúste kopírovanie znova alebo obnovte systém zo zálohy či novou inštaláciou.</string>
     <string name="k2go_clone_link_not_sharing">Nezdieľa sa. Klepnutím na Začať zdieľať budete znova zdieľať.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Druhý telefón kopíruje cez Wi-Fi: odoslané %1$s, v priemere %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Prenos dát: odoslané %1$s, %2$s</string>
 </resources>

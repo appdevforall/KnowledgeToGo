@@ -1710,4 +1710,6 @@
     <string name="k2go_clone_cancel_confirm">停止复制</string>
     <string name="k2go_damaged_clone_body_id">从另一部手机的复制 %1$s 在完成前停止了，系统无法启动。请重试复制，或使用备份或全新安装来恢复。</string>
     <string name="k2go_clone_link_not_sharing">未在共享。点按开始共享即可再次共享。</string>
+    <string name="k2go_clone_link_peer_sending_wifi">另一部手机正在通过 Wi-Fi 复制：已发送 %1$s，平均 %2$s。</string>
+    <string name="k2go_clone_link_usb_sending">正在传输数据：已发送 %1$s，%2$s</string>
 </resources>

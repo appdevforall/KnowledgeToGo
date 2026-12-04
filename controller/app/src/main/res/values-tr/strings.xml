@@ -1710,4 +1710,6 @@
     <string name="k2go_clone_cancel_confirm">Kopyalamayı durdur</string>
     <string name="k2go_damaged_clone_body_id">Diğer telefondan %1$s kopyalaması bitmeden durdu ve sistem başlatılamıyor. Kopyalamayı yeniden deneyin ya da bir yedekle veya yeni bir kurulumla kurtarın.</string>
     <string name="k2go_clone_link_not_sharing">Paylaşım yapılmıyor. Yeniden paylaşmak için Paylaşımı başlat düğmesine dokunun.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Diğer telefon Wi-Fi üzerinden kopyalıyor: %1$s gönderildi, ortalama %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Veri taşınıyor: %1$s gönderildi, %2$s</string>
 </resources>

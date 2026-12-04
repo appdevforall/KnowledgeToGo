@@ -186,7 +186,8 @@ public class CloneFragment extends Fragment {
         tabSend = v.findViewById(R.id.k2go_clone_send);
         tabReceive = v.findViewById(R.id.k2go_clone_receive);
         netRow = v.findViewById(R.id.k2go_clone_net);
-        linkRows = new CloneLinkRows(v.findViewById(R.id.k2go_clone_link), getViewLifecycleOwner());
+        linkRows = new CloneLinkRows(v.findViewById(R.id.k2go_clone_link), getViewLifecycleOwner(),
+                CloneSendSession::copyId);
         tabHotspot = v.findViewById(R.id.k2go_clone_hotspot);
         tabWifi = v.findViewById(R.id.k2go_clone_wifi);
         steps = v.findViewById(R.id.k2go_clone_steps);

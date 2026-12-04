@@ -27,6 +27,8 @@ public final class RsyncConfig {
      * value (decision D4).
      */
     public static final int CLIENT_TIMEOUT_S = 60;
+    /** K2GO-481: the status push, and the status module of the daemon. */
+    public static final int STATUS_TIMEOUT_S = 15;
 
     private RsyncConfig() {
     }
@@ -61,13 +63,26 @@ public final class RsyncConfig {
                                          String moduleName, String sharePath,
                                          String user, String secretsPath, String excludeFromPath,
                                          String logPath) {
+        return buildDaemonConf(pidPath, lockPath, port, moduleName, sharePath, user, secretsPath,
+                excludeFromPath, logPath, null, null);
+    }
+
+    /**
+     * Same, plus the status module (K2GO-481, decision D1): the receiver pushes one status line
+     * there when its copy ends. Write only, so nobody reads the sender's files through it; its own
+     * lock file, so it does not take the slots of the share. Null paths: no status module.
+     */
+    public static String buildDaemonConf(String pidPath, String lockPath, int port,
+                                         String moduleName, String sharePath,
+                                         String user, String secretsPath, String excludeFromPath,
+                                         String logPath, String statusPath, String statusLockPath) {
         return "pid file = " + pidPath + "\n" +
                 "lock file = " + lockPath + "\n" +
                 "port = " + port + "\n" +
                 "use chroot = no\n" +
                 "log file = " + (logPath != null ? logPath : "/dev/null") + "\n" +
-                // One bare "send" per sent file: no file names, no addresses. A dry run logs none.
-                (logPath != null ? "transfer logging = yes\nlog format = %o\n" : "") +
+                // One "send <bytes>" per sent file: no file names, no addresses. A dry run logs none.
+                (logPath != null ? "transfer logging = yes\nlog format = %o %b\n" : "") +
                 "reverse lookup = no\n" +
                 "\n" +
                 "[" + moduleName + "]\n" +
@@ -78,7 +93,34 @@ public final class RsyncConfig {
                 "max connections = 3\n" +
                 "auth users = " + user + "\n" +
                 "secrets file = " + secretsPath + "\n" +
-                (excludeFromPath != null ? "exclude from = " + excludeFromPath + "\n" : "");
+                (excludeFromPath != null ? "exclude from = " + excludeFromPath + "\n" : "") +
+                (statusPath != null && statusLockPath != null ? "\n" +
+                        "[" + CloneStatus.MODULE + "]\n" +
+                        "path = " + statusPath + "\n" +
+                        "read only = no\n" +
+                        "write only = yes\n" +
+                        "lock file = " + statusLockPath + "\n" +
+                        "max connections = 1\n" +
+                        "timeout = " + STATUS_TIMEOUT_S + "\n" +
+                        "auth users = " + user + "\n" +
+                        "secrets file = " + secretsPath + "\n" +
+                        "include = /" + CloneStatus.FILE + "\n" +
+                        "exclude = *\n" : "");
+    }
+
+    /**
+     * K2GO-481: push the status file to the sender's status module. A short timeout: the copy is
+     * over, and a push that cannot go through is not retried (the sender sees the lost link).
+     */
+    public static List<String> statusPushArgs(String rsyncBinPath, String passFilePath,
+                                              String localStatusFile, String statusUrl) {
+        return new ArrayList<>(Arrays.asList(
+                rsyncBinPath,
+                "--timeout=" + STATUS_TIMEOUT_S,
+                "--contimeout=" + STATUS_TIMEOUT_S,
+                "--password-file=" + passFilePath,
+                localStatusFile,
+                statusUrl));
     }
 
     /** Builds the {@code rsync://user@host:port/module/} client URL. */

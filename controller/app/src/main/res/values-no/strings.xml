@@ -1720,4 +1720,6 @@
     <string name="k2go_clone_cancel_confirm">Stopp kopieringen</string>
     <string name="k2go_damaged_clone_body_id">Kopieringen %1$s fra den andre telefonen stoppet før den var ferdig, og systemet kan ikke starte. Prøv kopieringen på nytt, eller gjenopprett med en sikkerhetskopi eller en ny installasjon.</string>
     <string name="k2go_clone_link_not_sharing">Deler ikke. Trykk på Start deling for å dele igjen.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Den andre telefonen kopierer over Wi-Fi: %1$s sendt, i snitt %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Overfører data: %1$s sendt, %2$s</string>
 </resources>

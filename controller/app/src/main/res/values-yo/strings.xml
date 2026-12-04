@@ -1729,4 +1729,6 @@
     <string name="k2go_clone_cancel_confirm">Dá ẹ̀dà dúró</string>
     <string name="k2go_damaged_clone_body_id">Ìdàkọ %1$s láti fóònù kejì dúró kí ó tó parí, ètò náà kò sì lè bẹ̀rẹ̀. Gbìyànjú ìdàkọ náà lẹ́ẹ̀kan sí i, tàbí gbà á padà pẹ̀lú àfẹ̀yìntì tàbí ìfisórí tuntun.</string>
     <string name="k2go_clone_link_not_sharing">Kò sí pípínni. Tẹ Bẹ̀rẹ̀ pípínni láti pín lẹ́ẹ̀kan sí i.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Fóònù kejì ń dàkọ nípasẹ̀ Wi-Fi: a ti fi %1$s ránṣẹ́, ìwọ̀n àárín %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Ó ń gbé dátà: a ti fi %1$s ránṣẹ́, %2$s</string>
 </resources>

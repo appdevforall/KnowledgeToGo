@@ -1710,4 +1710,6 @@
     <string name="k2go_clone_cancel_confirm">Másolás leállítása</string>
     <string name="k2go_damaged_clone_body_id">A másik telefonról indított %1$s másolás a befejezés előtt leállt, és a rendszer nem tud elindulni. Próbálja újra a másolást, vagy állítsa helyre biztonsági mentésből vagy új telepítéssel.</string>
     <string name="k2go_clone_link_not_sharing">Nincs megosztás. Az újbóli megosztáshoz koppintson a Megosztás indítása gombra.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">A másik telefon Wi-Fin keresztül másol: %1$s elküldve, átlagosan %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Adatátvitel: %1$s elküldve, %2$s</string>
 </resources>
