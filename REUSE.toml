@@ -73,3 +73,35 @@ path = "controller/app/src/main/res/font/orbitron.ttf"
 precedence = "override"
 SPDX-FileCopyrightText = "2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron)"
 SPDX-License-Identifier = "OFL-1.1"
+
+# K2GO-605: Third-party icons from Google Material Symbols / Material Icons (Apache-2.0).
+# Only the icons that are marked as Material in the file or that use the Material Symbols
+# 960 viewport. Do not stamp GPL.
+[[annotations]]
+path = [
+    "controller/app/src/main/res/drawable/ic_archive.xml",
+    "controller/app/src/main/res/drawable/ic_unarchive.xml",
+    "controller/app/src/main/res/drawable/ic_card_addons.xml",
+    "controller/app/src/main/res/drawable/ic_card_assets.xml",
+    "controller/app/src/main/res/drawable/ic_more_vert.xml",
+    "controller/app/src/main/res/drawable/ic_stat_error.xml",
+    "controller/app/src/main/res/drawable/ic_stat_shield.xml",
+    "controller/app/src/main/res/drawable/ic_stat_storage.xml",
+    "controller/app/src/main/res/drawable/outline_visibility_24.xml",
+    "controller/app/src/main/res/drawable/outline_visibility_off_24.xml",
+    "controller/app/src/main/res/drawable/outline_android_wifi_3_bar_24.xml",
+    "controller/app/src/main/res/drawable/outline_battery_4_bar_24.xml",
+    "controller/app/src/main/res/drawable/outline_clock_arrow_up_24.xml",
+    "controller/app/src/main/res/drawable/outline_connect_without_contact_24.xml",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Google LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
+# K2GO-605: Third-party: the CA certificate bundle extracted from Mozilla NSS (curl
+# mk-ca-bundle). It comes from the pinned binaries release. Do not stamp GPL.
+[[annotations]]
+path = "controller/app/src/main/assets/cacert.pem"
+precedence = "override"
+SPDX-FileCopyrightText = "Mozilla Foundation"
+SPDX-License-Identifier = "MPL-2.0"
