@@ -643,8 +643,21 @@ public final class DeepOpService extends Service {
                         final int at = org.appdevforall.k2go.deploy.domain.ExtractProgress
                                 .unifiedPercent(0, extractPass, passes);
                         main.post(() -> setStep(wiping, at));
-                        org.appdevforall.k2go.install.data.RootfsWipe.wipe(
-                                org.appdevforall.k2go.SystemStateEvaluator.rootfsDir(DeepOpService.this), "restore");
+                        if (org.appdevforall.k2go.install.data.RootfsWipe.wipe(
+                                org.appdevforall.k2go.SystemStateEvaluator.rootfsDir(DeepOpService.this), "restore")) {
+                            return;
+                        }
+                        // K2GO-603: the space checks can count the old tree as free space. The wipe failed, so
+                        // that credit may not be real: ask again with the real free space now, and with no
+                        // credit. Stop before the first write when the tree does not fit, so the extraction
+                        // does not fill the disk. The throw goes to onError, which marks the system damaged.
+                        long needed = org.appdevforall.k2go.storage.SpaceEstimate.expandedSize(
+                                new File(path).length(), fast == null ? 0L : fast.tarBytes);
+                        org.appdevforall.k2go.storage.FreeSpacePreflight.Result pf =
+                                org.appdevforall.k2go.storage.FreeSpacePreflight.check(DeepOpService.this, needed);
+                        Log.w(TAG, "restore wipe failed; space check: need=" + needed
+                                + " ok=" + pf.ok + " short=" + pf.shortfallBytes);
+                        if (!pf.ok) throw new IllegalStateException(noStorageMessage(pf));
                     }
                     // K2GO-384: cancelled before any write (Option B) -- the rootfs is untouched and no marker
                     // was planted. Delete the staged temp and end (the screen returns to the bifurcation, so
