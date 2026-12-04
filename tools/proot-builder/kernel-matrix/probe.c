@@ -10,8 +10,18 @@
  *   probe fchmodat2 <path>      syscall 452, mode 0640
  *   probe clock_gettime64       syscall 403 (32-bit ARM only) as glibc calls it: on ENOSYS, fall
  *                               back to clock_gettime. Exit 0 only for a real time.
+ *   probe clock_gettime64-nofallback
+ *                               syscall 403 (32-bit ARM only) as a static glibc for Linux 5.4+
+ *                               calls it: no fallback. Exit 0 only when the realtime and the
+ *                               monotonic time are within 2 s of clock_gettime (263).
  *   probe futex_time64-timeout  syscall 422 FUTEX_WAIT, 3 times with a 0.9 s timeout; exit 0 only
- *                               when the 3 waits take 2 to 5 s (a wrong timespec waits 0 s)
+ *                               when the 3 waits take 2 to 5 s (a wrong timespec waits 0 s).
+ *                               The timespecs of the time64 tests have a high half of nsec that
+ *                               is not 0, as glibc leaves it: proot must ignore it, as the kernel.
+ *   probe clock_nanosleep_time64
+ *                               syscall 407 (32-bit ARM only), 2 relative and 1 absolute sleep of
+ *                               0.9 s; exit 0 only when they take 2 to 5 s (a sleep that fails or
+ *                               returns at once is the busy loop of a static glibc for Linux 5.4+)
  *   probe seccomp-trap <n,n> <command...>
  *                               install a filter that traps (SIGSYS) these 32-bit ARM syscalls,
  *                               as the Android app filter does, then run the command in its place
@@ -35,6 +45,10 @@
 #define NR_FCHMODAT2 452    /* Linux 6.6 */
 #define NR_CLOCK_GETTIME64 403 /* 32-bit ABIs only; Linux 5.1 */
 #define NR_CLOCK_GETTIME_ARM 263
+#define NR_CLOCK_NANOSLEEP_TIME64 407 /* 32-bit ABIs only; Linux 5.1 */
+/* The nsec field of a 64-bit timespec, with a high half that is not 0. For a 32-bit ABI the kernel
+ * reads only the low 32 bits, and glibc does not set the high half (padding). */
+#define NSEC_PADDED(n) ((int64_t)(((uint64_t)0x5eadbeef << 32) | (uint32_t)(n)))
 #define FUTEX_WAKE_OP_CODE 1
 #define MAX_TRAPS 8
 
@@ -76,6 +90,19 @@ static int result(long r) {
   return errno == ENOSYS ? 38 : 1;
 }
 
+#if defined(__arm__)
+/* The layout that clock_gettime (263) writes: 32-bit fields. The libc struct timespec can have a
+ * 64-bit time_t (Ubuntu 24.04 armhf builds with _TIME_BITS=64), and then the kernel fills only its
+ * first half: the times were wrong as soon as the nanoseconds were not 0. */
+struct ts32 { int32_t sec; int32_t nsec; };
+static int mono32(struct ts32* t) {
+  return syscall(NR_CLOCK_GETTIME_ARM, CLOCK_MONOTONIC, t) == 0 ? 0 : -1;
+}
+static long ms_between(const struct ts32* a, const struct ts32* b) {
+  return (b->sec - a->sec) * 1000L + (b->nsec - a->nsec) / 1000000L;
+}
+#endif
+
 int main(int argc, char** argv) {
   if (argc == 2 && strcmp(argv[1], "futex_time64") == 0) {
 #if defined(__arm__)
@@ -97,10 +124,10 @@ int main(int argc, char** argv) {
     struct { int64_t sec; int64_t nsec; } ts64 = {0, 0};
     long r = syscall(NR_CLOCK_GETTIME64, CLOCK_MONOTONIC, &ts64);
     if (r == -1 && errno == ENOSYS) {
-      struct timespec ts = {0, 0};
-      if (syscall(NR_CLOCK_GETTIME_ARM, CLOCK_MONOTONIC, &ts) != 0) return result(-1);
-      ts64.sec = ts.tv_sec;
-      ts64.nsec = ts.tv_nsec;
+      struct ts32 ts = {0, 0};
+      if (mono32(&ts) != 0) return result(-1);
+      ts64.sec = ts.sec;
+      ts64.nsec = ts.nsec;
     } else if (r != 0) {
       printf("clock_gettime64 returned %ld, not 0 or ENOSYS (a swallowed SIGSYS)\n", r);
       return 1;
@@ -115,24 +142,51 @@ int main(int argc, char** argv) {
     return 2;
 #endif
   }
+  if (argc == 2 && strcmp(argv[1], "clock_gettime64-nofallback") == 0) {
+#if defined(__arm__)
+    /* syscall 403 as a static glibc for Linux 5.4+ calls it (kiwix-serve armhf): no fallback, so
+     * the time must come from 403 itself. Exit 0 only when CLOCK_REALTIME and CLOCK_MONOTONIC are
+     * within 2 s of the 32-bit clock_gettime (263) and nsec is a valid value. */
+    static const int clocks[2] = {CLOCK_REALTIME, CLOCK_MONOTONIC};
+    for (int i = 0; i < 2; i++) {
+      struct { int64_t sec; int64_t nsec; } ts64 = {0x5eadbeef, NSEC_PADDED(0x5eadbeef)};
+      struct ts32 ref = {0, 0};
+      long r = syscall(NR_CLOCK_GETTIME64, clocks[i], &ts64);
+      if (r == -1 && errno == ENOSYS) {
+        printf("clock_gettime64 clock %d: ENOSYS (a program with no fallback gets no time)\n", clocks[i]);
+        return 38;
+      }
+      if (r != 0) return result(-1);
+      if (syscall(NR_CLOCK_GETTIME_ARM, clocks[i], &ref) != 0) return result(-1);
+      long long diff = ts64.sec - ref.sec;
+      printf("clock_gettime64 clock %d: %lld.%09lld, clock_gettime %ld.%09ld\n", clocks[i],
+             (long long)ts64.sec, (long long)ts64.nsec, (long)ref.sec, (long)ref.nsec);
+      if (diff < -2 || diff > 2 || ts64.nsec < 0 || ts64.nsec >= 1000000000LL) return 1;
+    }
+    return 0;
+#else
+    printf("clock_gettime64 exists only on 32-bit ABIs\n");
+    return 2;
+#endif
+  }
   if (argc == 2 && strcmp(argv[1], "futex_time64-timeout") == 0) {
 #if defined(__arm__)
     /* FUTEX_WAIT with a 0.9 s timeout (64-bit timespec), 3 times, timed with the 32-bit
      * clock_gettime, so the result does not depend on clock_gettime64. The clock of a test VM can
      * step by 1 s, so one short wait cannot be timed. A wrong timespec conversion waits 0 s. */
     int word = 0;
-    struct timespec t0, t1;
+    struct ts32 t0, t1;
     long r = 0;
     int err = 0;
-    if (syscall(NR_CLOCK_GETTIME_ARM, CLOCK_MONOTONIC, &t0) != 0) return result(-1);
+    if (mono32(&t0) != 0) return result(-1);
     for (int i = 0; i < 3; i++) {
-      struct { int64_t sec; int64_t nsec; } timeout = {0, 900000000};
+      struct { int64_t sec; int64_t nsec; } timeout = {0, NSEC_PADDED(900000000)};
       r = syscall(NR_FUTEX_TIME64, &word, 0 /* FUTEX_WAIT */, 0, &timeout, NULL, 0);
       err = errno;
       if (r != -1 || err != ETIMEDOUT) break;
     }
-    if (syscall(NR_CLOCK_GETTIME_ARM, CLOCK_MONOTONIC, &t1) != 0) return result(-1);
-    long ms = (t1.tv_sec - t0.tv_sec) * 1000L + (t1.tv_nsec - t0.tv_nsec) / 1000000L;
+    if (mono32(&t1) != 0) return result(-1);
+    long ms = ms_between(&t0, &t1);
     printf("futex_time64 wait 3 x 900 ms: result %ld errno %d, elapsed %ld ms\n", r, r == -1 ? err : 0, ms);
     if (r == -1 && err == ENOSYS) return 38;
     if (r != -1 || err != ETIMEDOUT) return 1;
@@ -142,9 +196,42 @@ int main(int argc, char** argv) {
     return 2;
 #endif
   }
+  if (argc == 2 && strcmp(argv[1], "clock_nanosleep_time64") == 0) {
+#if defined(__arm__)
+    /* The sleep of kiwix-serve armhf (static glibc for Linux 5.4+, no fallback to 265). Timed with
+     * the 32-bit clock_gettime, as futex_time64-timeout. The 3rd sleep is absolute (TIMER_ABSTIME),
+     * as Python and glibc sleep with a deadline. */
+    struct ts32 t0, t1, now;
+    long r = 0;
+    int err = 0;
+    if (mono32(&t0) != 0) return result(-1);
+    for (int i = 0; i < 3; i++) {
+      struct { int64_t sec; int64_t nsec; } req = {0, NSEC_PADDED(900000000)};
+      int flags = 0;
+      if (i == 2) {
+        if (mono32(&now) != 0) return result(-1);
+        req.sec = now.sec + (now.nsec + 900000000L) / 1000000000L;
+        req.nsec = NSEC_PADDED((now.nsec + 900000000L) % 1000000000L);
+        flags = TIMER_ABSTIME;
+      }
+      r = syscall(NR_CLOCK_NANOSLEEP_TIME64, CLOCK_MONOTONIC, flags, &req, NULL);
+      err = errno;
+      if (r != 0) break;
+    }
+    if (mono32(&t1) != 0) return result(-1);
+    long ms = ms_between(&t0, &t1);
+    printf("clock_nanosleep_time64 3 x 900 ms: result %ld errno %d, elapsed %ld ms\n", r, r != 0 ? err : 0, ms);
+    if (r == -1 && err == ENOSYS) return 38;
+    if (r != 0) return 1;
+    return (ms >= 2000 && ms <= 5000) ? 0 : 1;
+#else
+    printf("clock_nanosleep_time64 exists only on 32-bit ABIs\n");
+    return 2;
+#endif
+  }
   if (argc >= 4 && strcmp(argv[1], "seccomp-trap") == 0) {
     return seccomp_trap(argv[2], argv + 3);
   }
-  fprintf(stderr, "usage: probe futex_time64 | futex_time64-timeout | fchmodat2 <path> | clock_gettime64 | seccomp-trap <n,n> <command...>\n");
+  fprintf(stderr, "usage: probe futex_time64 | futex_time64-timeout | fchmodat2 <path> | clock_gettime64 | clock_gettime64-nofallback | clock_nanosleep_time64 | seccomp-trap <n,n> <command...>\n");
   return 2;
 }
