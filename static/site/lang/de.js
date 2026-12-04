@@ -17,5 +17,5 @@ window.i18n = {
     "theme_system": "System",
     "theme_light": "Hell",
     "theme_dark": "Dunkel",
-    "backend_error": "Der K2Go-Server antwortet nicht. Stelle sicher, dass K2Go auf dem Host-Gerät läuft und dass dein Gerät im selben WLAN ist oder mit seinem Hotspot verbunden ist."
+    "backend_error": "Der Knowledge-to-Go-Server antwortet nicht. Stelle sicher, dass Knowledge to Go auf dem Host-Gerät läuft und dass dein Gerät im selben WLAN ist oder mit seinem Hotspot verbunden ist."
 };
