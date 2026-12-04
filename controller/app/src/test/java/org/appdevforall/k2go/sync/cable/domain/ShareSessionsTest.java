@@ -290,7 +290,25 @@ public class ShareSessionsTest {
         s.status(CloneStatus.stopped("K7MF", 10, 30), "K7MF");
         assertEquals(900, s.sentBytes(true));   // a retry continues the count
         s.status(CloneStatus.done("K7MF"), "K7MF");
+        assertEquals(900, s.sentBytes(true));   // still this copy until a new session starts
+        s.feed("2026/12/04 10:05:00 [8770] rsync on iiab_sync/ from iiab_peer@UNDETERMINED (127.0.0.1)", 0);
         assertEquals(0, s.sentBytes(true));
         assertEquals(-1, s.sendRate(true));
+    }
+
+    // Found on the phones: a cable-only copy after a Wi-Fi copy of the same share said "done on Wi-Fi".
+    @Test
+    public void aCableCopyAfterAWifiCopyIsNotDoneOnWifi() {
+        ShareSessions s = new ShareSessions();
+        // First copy: data on Wi-Fi, and its last session ends on the cable.
+        s.feed(T + "[8760] rsync on iiab_sync/ from iiab_peer@UNDETERMINED (192.168.1.151)", 10_000);
+        s.feed(T + "[8760] send 500", 11_000);
+        s.feed(T + "[8760] sent 600 bytes  received 20 bytes  total size 500", 12_000);
+        session(s, "8765", "127.0.0.1", false, 20_000);
+        s.status(CloneStatus.done("K7MF"), "K7MF");
+        assertEquals(WifiPeer.ENDED, s.state(20_001));
+        session(s, "8770", "127.0.0.1", true, 40_000);       // second copy, cable only
+        s.status(CloneStatus.done("K7MF"), "K7MF");
+        assertEquals(WifiPeer.NONE, s.state(40_001));
     }
 }

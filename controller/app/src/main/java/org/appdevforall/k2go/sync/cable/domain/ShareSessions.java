@@ -76,10 +76,6 @@ public final class ShareSessions {
     public void status(CloneStatus s, String shareCopyId) {
         if (s == null || !s.copyId.equals(shareCopyId)) return;
         status = s;
-        if (s.state == CloneStatus.State.DONE) {   // the next receiver is a new copy
-            wifiSent.reset();
-            cableSent.reset();
-        }
     }
 
     /** K2GO-481 (D3): the bytes this phone sent on the path in the current copy. */
@@ -102,6 +98,10 @@ public final class ShareSessions {
         Matcher s = START.matcher(msg);
         if (s.find()) {
             boolean wifi = !isLoopback(s.group(1));
+            if (status != null && status.state == CloneStatus.State.DONE) {   // a new copy starts
+                wifiSent.reset();
+                cableSent.reset();
+            }
             open.put(pid, new Session(wifi));
             (wifi ? wifiSent : cableSent).sessionStart(sec);
             if (wifi) wifiSeen = true;
@@ -150,9 +150,10 @@ public final class ShareSessions {
             if (x.wifi) return WifiPeer.CONNECTED;
         }
         if (status != null && open.isEmpty()) {
-            // The receiver said it: no settle time. Done on Wi-Fi only when Wi-Fi carried the copy.
+            // The receiver said it: no settle time. Done on Wi-Fi only when Wi-Fi carried this copy.
             if (status.state == CloneStatus.State.DONE) {
-                return wifiCopied || lastEndWifi ? WifiPeer.ENDED : WifiPeer.NONE;
+                // wifiSent counts this copy only; wifiCopied counts the whole share.
+                return wifiSent.bytes() > 0 || lastEndWifi ? WifiPeer.ENDED : WifiPeer.NONE;
             }
             return lastEndWifi ? WifiPeer.STOPPED : WifiPeer.NONE;
         }
