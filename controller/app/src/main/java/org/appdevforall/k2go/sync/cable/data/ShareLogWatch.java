@@ -38,6 +38,8 @@ public final class ShareLogWatch {
     private final Supplier<String> shareCopyId;
     private final MutableLiveData<WifiPeer> peer = new MutableLiveData<>(WifiPeer.NONE);
     private final MutableLiveData<Boolean> cableStopped = new MutableLiveData<>(false);
+    // K2GO-481 (D3): {Wi-Fi bytes sent, Wi-Fi average bytes/s or -1, cable bytes sent}
+    private final MutableLiveData<long[]> sent = new MutableLiveData<>(new long[]{0, -1, 0});
     private Thread reader;
 
     /** {@code shareCopyId}: the copy ID of the share that runs now (null: none). */
@@ -54,6 +56,11 @@ public final class ShareLogWatch {
     /** K2GO-481: the copy stopped on the cable, see {@link ShareSessions#cableStopped}. */
     public LiveData<Boolean> cableStopped() {
         return cableStopped;
+    }
+
+    /** K2GO-481 (D3): {Wi-Fi bytes sent, Wi-Fi average bytes/s or -1, cable bytes sent}. */
+    public LiveData<long[]> sent() {
+        return sent;
     }
 
     public void start() {
@@ -75,6 +82,7 @@ public final class ShareLogWatch {
         StringBuilder partial = new StringBuilder();
         WifiPeer last = null;
         Boolean lastCable = null;
+        long[] lastSent = null;
         long statusTime = 0;
         while (!Thread.currentThread().isInterrupted()) {
             long now = System.currentTimeMillis();
@@ -116,6 +124,11 @@ public final class ShareLogWatch {
             if (lastCable == null || c != lastCable) {
                 lastCable = c;
                 cableStopped.postValue(c);
+            }
+            long[] s = {sessions.sentBytes(true), sessions.sendRate(true), sessions.sentBytes(false)};
+            if (!java.util.Arrays.equals(s, lastSent)) {
+                lastSent = s;
+                sent.postValue(s);
             }
             try {
                 Thread.sleep(POLL_MS);

@@ -1698,4 +1698,6 @@
     <string name="k2go_clone_cancel_confirm">Dừng sao chép</string>
     <string name="k2go_damaged_clone_body_id">Việc sao chép %1$s từ điện thoại kia đã dừng trước khi hoàn tất và hệ thống không thể khởi động. Hãy thử sao chép lại, hoặc khôi phục bằng bản sao lưu hay cài đặt mới.</string>
     <string name="k2go_clone_link_not_sharing">Không chia sẻ. Nhấn Bắt đầu chia sẻ để chia sẻ lại.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Điện thoại kia đang sao chép qua Wi-Fi: đã gửi %1$s, trung bình %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Đang truyền dữ liệu: đã gửi %1$s, %2$s</string>
 </resources>

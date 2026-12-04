@@ -1719,4 +1719,6 @@
     <string name="k2go_clone_cancel_confirm">Simamisha kunakili</string>
     <string name="k2go_damaged_clone_body_id">Unakili %1$s kutoka simu nyingine ulisimama kabla ya kumalizika, na mfumo hauwezi kuanza. Jaribu kunakili tena, au rejesha kwa nakala rudufu au usakinishaji mpya.</string>
     <string name="k2go_clone_link_not_sharing">Hakuna kushiriki. Gusa Anza kushiriki ili kushiriki tena.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Simu nyingine inanakili kupitia Wi-Fi: %1$s zimetumwa, wastani wa %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Inabeba data: %1$s zimetumwa, %2$s</string>
 </resources>

@@ -1700,4 +1700,6 @@
     <string name="k2go_clone_cancel_confirm">Interrompi la copia</string>
     <string name="k2go_damaged_clone_body_id">La copia %1$s dall\'altro telefono si è fermata prima di finire e il sistema non può avviarsi. Riprova la copia, oppure ripristina con un backup o una nuova installazione.</string>
     <string name="k2go_clone_link_not_sharing">Nessuna condivisione. Tocca Avvia condivisione per condividere di nuovo.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">L\'altro telefono sta copiando tramite Wi-Fi: %1$s inviati, in media %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Trasferimento dati: %1$s inviati, %2$s</string>
 </resources>

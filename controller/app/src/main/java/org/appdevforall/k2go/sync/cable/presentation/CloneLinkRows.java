@@ -41,6 +41,7 @@ import org.appdevforall.k2go.sync.cable.domain.LinkRule;
 import org.appdevforall.k2go.sync.cable.domain.ShareSessions;
 import org.appdevforall.k2go.sync.cable.domain.WifiLink;
 import org.appdevforall.k2go.util.AppExecutors;
+import org.appdevforall.k2go.util.ByteFormatter;
 
 
 public final class CloneLinkRows {
@@ -79,6 +80,7 @@ public final class CloneLinkRows {
     private long wifiRate = -1;          // receiver: bytes/s on Wi-Fi during a pull, -1 when no pull runs
     private ShareSessions.WifiPeer wifiPeer = ShareSessions.WifiPeer.NONE;   // sender: from its daemon log
     private boolean cableStopped;        // sender: from its daemon log (K2GO-481)
+    private long[] sent = {0, -1, 0};    // sender: ShareLogWatch.sent(), K2GO-481 (D3)
 
     /** One receiver Wi-Fi check. */
     private static final class Probe {
@@ -125,6 +127,13 @@ public final class CloneLinkRows {
         shareLog.cableStopped().observe(owner, c -> {
             cableStopped = Boolean.TRUE.equals(c);
             if (senderSide) showCable();
+        });
+        shareLog.sent().observe(owner, s -> {
+            sent = s;
+            if (senderSide) {
+                showWifi();
+                showCable();
+            }
         });
         UsbPresence presence = new UsbPresence(root.getContext());
         presence.present().observe(owner, p -> {
@@ -319,7 +328,13 @@ public final class CloneLinkRows {
         icon.setColorFilter(color);
         badge.setTextColor(color);
         badge.setText(badgeText(c, row.badge, band));
-        detail.setText(row.text == LinkRule.Text.CARRYING ? c.getString(R.string.k2go_clone_link_usb_active, rate(bytesPerSec))
+        long[] out = sent;
+        // K2GO-481 (D3): the sender shows what it sent; the cable speed is the relay's live speed.
+        detail.setText(row.text == LinkRule.Text.CARRYING && senderSide && out[2] > 0
+                ? c.getString(R.string.k2go_clone_link_usb_sending, ByteFormatter.humanBytes(out[2]), rate(bytesPerSec))
+                : row.text == LinkRule.Text.CARRYING ? c.getString(R.string.k2go_clone_link_usb_active, rate(bytesPerSec))
+                : row.text == LinkRule.Text.PEER_ON_WIFI && out[0] > 0 && out[1] > 0
+                ? c.getString(R.string.k2go_clone_link_peer_sending_wifi, ByteFormatter.humanBytes(out[0]), rate(out[1]))
                 : row.text == LinkRule.Text.HOTSPOT_JOINED ? c.getString(R.string.k2go_clone_link_hotspot_on, clients)
                 // The cable is plugged in: do not ask the user to connect one.
                 : row.text == LinkRule.Text.NOT_FOUND && cablePresent ? c.getString(R.string.k2go_clone_link_not_found_cable)

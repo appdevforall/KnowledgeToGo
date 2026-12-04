@@ -266,4 +266,31 @@ public class ShareSessionsTest {
         s.feed(T + "[8760] sent 5000 bytes  received 20 bytes  total size 4096", 2);
         assertEquals(WifiPeer.ENDED, s.state(2 + ShareSessions.SETTLE_MS));
     }
+
+    // K2GO-481 (D3): the bytes sent per path, from "send <bytes>" lines.
+    @Test
+    public void bytesAndSpeedPerPath() {
+        ShareSessions s = new ShareSessions();
+        s.feed("2026/12/04 10:00:00 [8760] rsync on iiab_sync/ from iiab_peer@UNDETERMINED (192.168.1.151)", 0);
+        s.feed("2026/12/04 10:00:00 [8761] rsync on iiab_sync/ from iiab_peer@UNDETERMINED (127.0.0.1)", 0);
+        s.feed("2026/12/04 10:00:05 [8760] send 50000000", 0);
+        s.feed("2026/12/04 10:00:10 [8760] send 50000000", 0);
+        s.feed("2026/12/04 10:00:10 [8761] send 7", 0);
+        s.feed("2026/12/04 10:00:10 [8761] send", 0);   // the old log format has no bytes
+        assertEquals(100_000_000, s.sentBytes(true));
+        assertEquals(10_000_000, s.sendRate(true));
+        assertEquals(7, s.sentBytes(false));
+    }
+
+    @Test
+    public void aDoneStatusStartsANewCount() {
+        ShareSessions s = new ShareSessions();
+        s.feed("2026/12/04 10:00:00 [8760] rsync on iiab_sync/ from iiab_peer@UNDETERMINED (192.168.1.151)", 0);
+        s.feed("2026/12/04 10:00:09 [8760] send 900", 0);
+        s.status(CloneStatus.stopped("K7MF", 10, 30), "K7MF");
+        assertEquals(900, s.sentBytes(true));   // a retry continues the count
+        s.status(CloneStatus.done("K7MF"), "K7MF");
+        assertEquals(0, s.sentBytes(true));
+        assertEquals(-1, s.sendRate(true));
+    }
 }

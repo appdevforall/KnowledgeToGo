@@ -1705,4 +1705,6 @@
     <string name="k2go_clone_cancel_confirm">Hentikan penyalinan</string>
     <string name="k2go_damaged_clone_body_id">Penyalinan %1$s dari ponsel lain berhenti sebelum selesai, dan sistem tidak dapat dimulai. Coba salin lagi, atau pulihkan dengan cadangan atau instalasi baru.</string>
     <string name="k2go_clone_link_not_sharing">Tidak sedang berbagi. Ketuk Mulai berbagi untuk berbagi lagi.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Ponsel lain sedang menyalin melalui Wi-Fi: %1$s terkirim, rata-rata %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Membawa data: %1$s terkirim, %2$s</string>
 </resources>

@@ -1718,4 +1718,6 @@
     <string name="k2go_clone_cancel_confirm">Sustabdyti kopijavimą</string>
     <string name="k2go_damaged_clone_body_id">Kopijavimas %1$s iš kito telefono sustojo nepasibaigęs, ir sistema negali pasileisti. Bandykite kopijuoti dar kartą arba atkurkite iš atsarginės kopijos ar nauju diegimu.</string>
     <string name="k2go_clone_link_not_sharing">Nebendrinama. Palieskite Pradėti bendrinti, kad bendrintumėte dar kartą.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Kitas telefonas kopijuoja per Wi-Fi: išsiųsta %1$s, vidutiniškai %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Perduodami duomenys: išsiųsta %1$s, %2$s</string>
 </resources>

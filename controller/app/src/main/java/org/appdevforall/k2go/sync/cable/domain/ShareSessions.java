@@ -65,13 +65,31 @@ public final class ShareSessions {
     private boolean copiedBeforeLastEnd;    // wifiCopied before that session ended
     // K2GO-481: how the receiver says its copy ended. Null: no status since the last session start.
     private CloneStatus status;
+    // K2GO-481 (D3): what this phone sent on each path in the current copy.
+    private final SendMeter wifiSent = new SendMeter();
+    private final SendMeter cableSent = new SendMeter();
 
     /**
      * K2GO-481 (D1): the receiver pushed a status. Only a status of this share counts. Give it
      * before the log lines read in the same poll: a session that starts after it is a new copy.
      */
     public void status(CloneStatus s, String shareCopyId) {
-        if (s != null && s.copyId.equals(shareCopyId)) status = s;
+        if (s == null || !s.copyId.equals(shareCopyId)) return;
+        status = s;
+        if (s.state == CloneStatus.State.DONE) {   // the next receiver is a new copy
+            wifiSent.reset();
+            cableSent.reset();
+        }
+    }
+
+    /** K2GO-481 (D3): the bytes this phone sent on the path in the current copy. */
+    public long sentBytes(boolean wifi) {
+        return (wifi ? wifiSent : cableSent).bytes();
+    }
+
+    /** K2GO-481 (D3): the average speed on the path in the current copy, or -1 (see SendMeter). */
+    public long sendRate(boolean wifi) {
+        return (wifi ? wifiSent : cableSent).rate();
     }
 
     /** One log line; {@code now} is when it was read. */
@@ -80,10 +98,12 @@ public final class ShareSessions {
         if (!m.find()) return;
         String pid = m.group(1);
         String msg = m.group(2);
+        long sec = SendMeter.logSeconds(line);
         Matcher s = START.matcher(msg);
         if (s.find()) {
             boolean wifi = !isLoopback(s.group(1));
             open.put(pid, new Session(wifi));
+            (wifi ? wifiSent : cableSent).sessionStart(sec);
             if (wifi) wifiSeen = true;
             status = null;   // a new copy (or a retry): the old status is about the copy before
             return;
@@ -101,6 +121,7 @@ public final class ShareSessions {
         // One line per sent file: "send" (log format %o), "send <bytes>" since K2GO-481 (%o %b).
         if (msg.equals("send") || msg.startsWith("send ")) {
             x.sent = true;
+            (x.wifi ? wifiSent : cableSent).sent(sentBytes(msg), sec);
         } else if (msg.startsWith("sent ") && msg.contains(" bytes")) {   // normal end, unless an error follows
             open.remove(pid);
             copiedBeforeLastEnd = wifiCopied;
@@ -150,6 +171,14 @@ public final class ShareSessions {
 
     private boolean stopped(long now) {
         return open.isEmpty() && lastEndFailed && now - lastEnd >= SETTLE_MS;
+    }
+
+    private static long sentBytes(String sendLine) {
+        try {
+            return sendLine.length() > 5 ? Long.parseLong(sendLine.substring(5).trim()) : 0;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     private static boolean isLoopback(String ip) {

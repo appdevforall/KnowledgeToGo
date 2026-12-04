@@ -1776,4 +1776,6 @@
     <string name="k2go_clone_cancel_confirm">कॉपी रोकें</string>
     <string name="k2go_damaged_clone_body_id">दूसरे फ़ोन से कॉपी %1$s पूरी होने से पहले रुक गई, और सिस्टम शुरू नहीं हो सकता। कॉपी फिर से आज़माएँ, या बैकअप या नए इंस्टॉल से रिकवर करें।</string>
     <string name="k2go_clone_link_not_sharing">शेयर नहीं हो रहा है। फिर से शेयर करने के लिए शेयर करना शुरू करें पर टैप करें।</string>
+    <string name="k2go_clone_link_peer_sending_wifi">दूसरा फ़ोन Wi-Fi पर कॉपी कर रहा है: %1$s भेजे गए, औसतन %2$s।</string>
+    <string name="k2go_clone_link_usb_sending">डेटा भेजा जा रहा है: %1$s भेजे गए, %2$s</string>
 </resources>

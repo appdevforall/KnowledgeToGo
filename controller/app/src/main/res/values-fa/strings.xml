@@ -1699,4 +1699,6 @@
     <string name="k2go_clone_cancel_confirm">توقف کپی</string>
     <string name="k2go_damaged_clone_body_id">کپی %1$s از گوشی دیگر پیش از پایان متوقف شد و سیستم نمی‌تواند راه‌اندازی شود. کپی را دوباره امتحان کنید، یا با یک نسخه پشتیبان یا نصب تازه بازیابی کنید.</string>
     <string name="k2go_clone_link_not_sharing">اشتراک‌گذاری انجام نمی‌شود. برای اشتراک‌گذاری دوباره، روی شروع اشتراک‌گذاری ضربه بزنید.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">گوشی دیگر از طریق Wi-Fi کپی می‌کند: %1$s ارسال شد، به‌طور میانگین %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">انتقال داده: %1$s ارسال شد، %2$s</string>
 </resources>

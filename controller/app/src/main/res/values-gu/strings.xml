@@ -1712,4 +1712,6 @@
     <string name="k2go_clone_cancel_confirm">કૉપિ બંધ કરો</string>
     <string name="k2go_damaged_clone_body_id">બીજા ફોનમાંથી કૉપિ %1$s પૂરી થાય તે પહેલાં અટકી ગઈ, અને સિસ્ટમ શરૂ થઈ શકતી નથી. ફરીથી કૉપિ કરવાનો પ્રયાસ કરો, અથવા બેકઅપ કે નવા ઇન્સ્ટોલથી પુનઃપ્રાપ્ત કરો.</string>
     <string name="k2go_clone_link_not_sharing">શેર થઈ રહ્યું નથી. ફરીથી શેર કરવા માટે શેર કરવાનું શરૂ કરો પર ટૅપ કરો.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">બીજો ફોન Wi-Fi દ્વારા કૉપિ કરી રહ્યો છે: %1$s મોકલ્યા, સરેરાશ %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">ડેટા લઈ જઈ રહ્યું છે: %1$s મોકલ્યા, %2$s</string>
 </resources>

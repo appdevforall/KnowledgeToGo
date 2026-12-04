@@ -1700,4 +1700,6 @@
     <string name="k2go_clone_cancel_confirm">Oprește copierea</string>
     <string name="k2go_damaged_clone_body_id">Copierea %1$s de pe celălalt telefon s-a oprit înainte de final și sistemul nu poate porni. Încercați din nou copierea sau recuperați cu o copie de rezervă ori cu o instalare nouă.</string>
     <string name="k2go_clone_link_not_sharing">Nu se partajează. Atingeți Începe partajarea pentru a partaja din nou.</string>
+    <string name="k2go_clone_link_peer_sending_wifi">Celălalt telefon copiază prin Wi-Fi: %1$s trimiși, în medie %2$s.</string>
+    <string name="k2go_clone_link_usb_sending">Transfer de date: %1$s trimiși, %2$s</string>
 </resources>
