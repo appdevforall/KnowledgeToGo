@@ -1003,18 +1003,36 @@ public class CloneFragment extends Fragment {
     }
 
     private void onReceiveCancel() {
-        SyncTransferState st = SyncProgressRepository.get().current();
-        if (st != null && st.phase == SyncTransferState.Phase.TRANSFERRING) {
-            syncVm.stopPull();   // K2GO-576: first, so no new chunk starts after the sweep below
-            transport.stop();
-            // After stopPull the marker is final: present only when the pull started to write.
-            cloneGuardHeld = org.appdevforall.k2go.InstallGuard.isLive(requireContext());
-            releaseCloneEnv(false);   // ADFA-4956: overwrite aborted mid-pull, drop lock
-            syncVm.releaseNetwork();
-            SyncProgressRepository.get().postIdle();
-        } else {
+        if (!transferring()) {
             syncVm.cancelProbe();
+            renderReceive();
+            return;
         }
+        // K2GO-481: a stop mid-copy leaves the library partly replaced, so ask first and say so.
+        new BrandDialog(requireContext())
+                .setTitle(R.string.k2go_clone_cancel_title)
+                .setMessage(R.string.k2go_clone_cancel_msg)
+                .setNegative(R.string.k2go_clone_cancel_keep, null)
+                .setDestructive(R.string.k2go_clone_cancel_confirm, () -> {
+                    if (isAdded()) stopReceive();   // the copy can end while the dialog is open
+                })
+                .show();
+    }
+
+    private boolean transferring() {
+        SyncTransferState st = SyncProgressRepository.get().current();
+        return st != null && st.phase == SyncTransferState.Phase.TRANSFERRING;
+    }
+
+    private void stopReceive() {
+        if (!transferring()) return;   // it ended while the dialog was open: its own dialog shows
+        syncVm.stopPull();   // K2GO-576: first, so no new chunk starts after the sweep below
+        transport.stop();
+        // After stopPull the marker is final: present only when the pull started to write.
+        cloneGuardHeld = org.appdevforall.k2go.InstallGuard.isLive(requireContext());
+        releaseCloneEnv(false);   // ADFA-4956: overwrite aborted mid-pull, drop lock
+        syncVm.releaseNetwork();
+        SyncProgressRepository.get().postIdle();
         renderReceive();
     }
 
