@@ -8,8 +8,8 @@
 # the first build-package.sh (build_static.sh does it through run-docker.sh).
 # Some NDK r30 libc.a members fail on old kernels (see each C file), so libc.a
 # of both ARM ABIs must have our object in place of them (PATCHES below):
-#   static-arc4random.o  arc4random aborts on Linux older than 4.14.
-#   static-rename.o      rename uses renameat2 only: ENOSYS on Linux older
+#   static-arc4random.c  arc4random aborts on Linux older than 4.14.
+#   static-rename.c      rename uses renameat2 only: ENOSYS on Linux older
 #                        than 3.15.
 #
 # The restricted AppArmor profile of run-docker.sh denies writes to
