@@ -1719,4 +1719,10 @@
     <string name="k2go_clone_link_not_sharing">Δεν γίνεται κοινή χρήση. Πατήστε Έναρξη κοινής χρήσης για να κάνετε ξανά κοινή χρήση.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Το άλλο τηλέφωνο αντιγράφει μέσω Wi-Fi: στάλθηκαν %1$s, κατά μέσο όρο %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Μεταφορά δεδομένων: στάλθηκαν %1$s, %2$s</string>
+    <string name="k2go_theme_sec_colors">Χρώματα</string>
+    <string name="k2go_screensaver_title">Προφύλαξη οθόνης</string>
+    <string name="k2go_screensaver_sub">Όταν κανείς δεν χρησιμοποιεί την εφαρμογή, μια κινούμενη εικόνα προστατεύει την οθόνη.</string>
+    <string name="k2go_screensaver_sub2">Ένα άγγιγμα σας επαναφέρει. Το τηλέφωνο δεν κλειδώνει.</string>
+    <string name="k2go_screensaver_delay">Έναρξη μετά από: %1$d λεπ.</string>
+    <string name="k2go_screensaver_delay_desc">Λεπτά χωρίς χρήση πριν ξεκινήσει η προφύλαξη οθόνης</string>
 </resources>

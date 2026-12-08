@@ -1721,4 +1721,10 @@
     <string name="k2go_clone_link_not_sharing">Nezdieľa sa. Klepnutím na Začať zdieľať budete znova zdieľať.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Druhý telefón kopíruje cez Wi-Fi: odoslané %1$s, v priemere %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Prenos dát: odoslané %1$s, %2$s</string>
+    <string name="k2go_theme_sec_colors">Farby</string>
+    <string name="k2go_screensaver_title">Šetrič obrazovky</string>
+    <string name="k2go_screensaver_sub">Keď aplikáciu nikto nepoužíva, pohyblivý obraz chráni obrazovku.</string>
+    <string name="k2go_screensaver_sub2">Jedno ťuknutie vás vráti späť. Telefón sa nezamkne.</string>
+    <string name="k2go_screensaver_delay">Spustiť po: %1$d min</string>
+    <string name="k2go_screensaver_delay_desc">Minúty bez použitia pred spustením šetriča obrazovky</string>
 </resources>

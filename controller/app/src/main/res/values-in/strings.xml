@@ -1718,4 +1718,10 @@
     <string name="k2go_clone_link_not_sharing">Tidak sedang berbagi. Ketuk Mulai berbagi untuk berbagi lagi.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Ponsel lain sedang menyalin melalui Wi-Fi: %1$s terkirim, rata-rata %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Membawa data: %1$s terkirim, %2$s</string>
+    <string name="k2go_theme_sec_colors">Warna</string>
+    <string name="k2go_screensaver_title">Screensaver</string>
+    <string name="k2go_screensaver_sub">Saat tidak ada yang memakai aplikasi, gambar bergerak melindungi layar.</string>
+    <string name="k2go_screensaver_sub2">Satu sentuhan membawa Anda kembali. Ponsel tidak terkunci.</string>
+    <string name="k2go_screensaver_delay">Mulai setelah: %1$d mnt</string>
+    <string name="k2go_screensaver_delay_desc">Menit tanpa penggunaan sebelum screensaver dimulai</string>
 </resources>

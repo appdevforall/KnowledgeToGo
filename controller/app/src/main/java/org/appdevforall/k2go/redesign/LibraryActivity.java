@@ -68,6 +68,8 @@ public class LibraryActivity extends AppCompatActivity
      *  API and the same menu; we just toggle which one is visible by window width. */
     private static final int MEDIUM_MIN_DP = 600;
     private static final String STATE_TAB = "k2go_tab";
+    private static final String STATE_SETTINGS_SUB = "k2go_settings_sub";
+    private static final String STATE_SETTINGS_SUB_ARGS = "k2go_settings_sub_args";
     private NavigationBarView bottomNav, railNav;
     private int currentTab = R.id.nav_library;
     private boolean navSyncing = false;
@@ -177,6 +179,7 @@ public class LibraryActivity extends AppCompatActivity
         }
         showTab(currentTab);
         syncSelection(currentTab);
+        reopenSettingsSub(savedInstanceState);
 
         bootGate = findViewById(R.id.k2go_boot_gate);
         preparing = new org.appdevforall.k2go.boxidentity.presentation.PreparingSystemScreen(
@@ -919,6 +922,22 @@ public class LibraryActivity extends AppCompatActivity
     protected void onSaveInstanceState(@NonNull Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt(STATE_TAB, currentTab);
+        // A recreate (theme or language change) rebuilds the tab: keep the open Settings sub-screen.
+        androidx.fragment.app.Fragment sub = getSupportFragmentManager().findFragmentById(R.id.k2go_nav_host);
+        if (sub != null && getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            out.putString(STATE_SETTINGS_SUB, sub.getClass().getName());
+            out.putBundle(STATE_SETTINGS_SUB_ARGS, sub.getArguments());
+        }
+    }
+
+    /** Opens the Settings sub-screen that was open before a recreate, if any. */
+    private void reopenSettingsSub(@androidx.annotation.Nullable Bundle saved) {
+        String name = saved == null ? null : saved.getString(STATE_SETTINGS_SUB);
+        if (name == null || currentTab != R.id.nav_settings) return;
+        androidx.fragment.app.Fragment f = getSupportFragmentManager().getFragmentFactory()
+                .instantiate(getClassLoader(), name);
+        f.setArguments(saved.getBundle(STATE_SETTINGS_SUB_ARGS));
+        openSettingsSub(f);
     }
 
     /** Push a Settings sub-screen (Language/About/Advanced/Feedback) keeping the bottom nav. */

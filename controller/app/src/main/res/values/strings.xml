@@ -1964,4 +1964,16 @@
     <string name="k2go_clone_link_peer_sending_wifi">The other phone is copying over Wi-Fi: %1$s sent, %2$s on average.</string>
     <!-- K2GO-481: Clone sender, USB cable row, while the cable carries the copy. %1$s = the size sent (for example 1.2 GB), %2$s = the speed now (for example 8.5MB/s). -->
     <string name="k2go_clone_link_usb_sending">Carrying data: %1$s sent, %2$s</string>
+    <!-- Settings > Theme: section label above the light / system / dark choices. -->
+    <string name="k2go_theme_sec_colors">Colors</string>
+    <!-- Settings > Theme: section label and switch title of the screensaver. -->
+    <string name="k2go_screensaver_title">Screensaver</string>
+    <!-- Settings > Theme: what the screensaver does, under its switch. -->
+    <string name="k2go_screensaver_sub">When nobody uses the app, a moving image protects the screen.</string>
+    <!-- Settings > Theme: second line under the screensaver description. -->
+    <string name="k2go_screensaver_sub2">One touch brings you back. The phone does not lock.</string>
+    <!-- Settings > Theme: the idle time above the slider. %1$d = minutes (15, 30, 45 or 60). -->
+    <string name="k2go_screensaver_delay">Start after: %1$d min</string>
+    <!-- Settings > Theme: accessibility description of the idle time slider. -->
+    <string name="k2go_screensaver_delay_desc">Minutes with no use before the screensaver starts</string>
 </resources>

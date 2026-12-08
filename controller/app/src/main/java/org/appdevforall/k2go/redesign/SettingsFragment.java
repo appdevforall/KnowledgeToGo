@@ -19,7 +19,8 @@ import org.appdevforall.k2go.feedback.presentation.FeedbackFragment;
 
 /** Settings v3 top level: Language · Theme · Help · Send feedback · About · Advanced, with a
  *  pinned "Turn off K2Go" footer that stays visible outside the scroll. Advanced/About/Language
- *  open as sub-screens (bottom nav stays); Theme + Language + Send feedback are functional. */
+ *  open as sub-screens (bottom nav stays); Theme + Language + Send feedback are functional.
+ *  Theme opens a sub-screen too: the colour theme and the screensaver. */
 public class SettingsFragment extends Fragment {
 
     // ADFA-5169: kept so onResume can refresh its count when Settings becomes visible.
@@ -34,7 +35,7 @@ public class SettingsFragment extends Fragment {
         LinearLayout footer = root.findViewById(R.id.k2go_settings_footer);
 
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_language), null, null, v -> openSub("language"));
-        SettingsUi.row(ctx, list, getString(R.string.k2go_settings_theme), null, themeLabel(), v -> chooseTheme());
+        SettingsUi.row(ctx, list, getString(R.string.k2go_settings_theme), null, themeLabel(), v -> openTheme());
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_help), null, getString(R.string.k2go_help_manual), v -> openHelp());
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_send_feedback), null, null, v -> openFeedback());
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_about), null, versionName(), v -> openSub("about"));
@@ -116,25 +117,12 @@ public class SettingsFragment extends Fragment {
         }
     }
 
-    private void chooseTheme() {
-        final String[] labels = {getString(R.string.k2go_theme_light), getString(R.string.k2go_theme_system), getString(R.string.k2go_theme_dark)};
-        // Labels follow AppThemeController.MODES order.
-        final int[] modes = AppThemeController.MODES;
-        int cur = AppThemeController.current(requireContext());
-        int checked = 0;
-        for (int i = 0; i < modes.length; i++) {
-            if (modes[i] == cur) checked = i;
+    /** Theme is a sub-screen: the colour theme and the screensaver. */
+    private void openTheme() {
+        if (getActivity() instanceof LibraryActivity) {
+            ((LibraryActivity) getActivity()).openSettingsSub(
+                    new org.appdevforall.k2go.apptheme.presentation.ThemeSettingsFragment());
         }
-        // K2GO-385 (pill roles Q3): a single-choice list picker -- a themed M3 dialog with a leading
-        // filled radio on the current theme, not a bare setItems list. Tap applies and closes, as before.
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(
-                new android.view.ContextThemeWrapper(requireContext(), R.style.Theme_K2Go))
-                .setTitle(getString(R.string.k2go_settings_theme))
-                .setSingleChoiceItems(labels, checked, (d, w) -> {
-                    AppThemeController.apply(requireContext(), modes[w]);
-                    d.dismiss();
-                })
-                .show();
     }
 
     private String themeLabel() {

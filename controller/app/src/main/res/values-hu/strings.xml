@@ -1712,4 +1712,10 @@
     <string name="k2go_clone_link_not_sharing">Nincs megosztás. Az újbóli megosztáshoz koppintson a Megosztás indítása gombra.</string>
     <string name="k2go_clone_link_peer_sending_wifi">A másik telefon Wi-Fin keresztül másol: %1$s elküldve, átlagosan %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Adatátvitel: %1$s elküldve, %2$s</string>
+    <string name="k2go_theme_sec_colors">Színek</string>
+    <string name="k2go_screensaver_title">Képernyővédő</string>
+    <string name="k2go_screensaver_sub">Ha senki sem használja az alkalmazást, egy mozgó kép védi a képernyőt.</string>
+    <string name="k2go_screensaver_sub2">Egy érintés visszahozza. A telefon nem zárolódik.</string>
+    <string name="k2go_screensaver_delay">Indítás ennyi után: %1$d perc</string>
+    <string name="k2go_screensaver_delay_desc">Használat nélküli percek a képernyővédő indulása előtt</string>
 </resources>

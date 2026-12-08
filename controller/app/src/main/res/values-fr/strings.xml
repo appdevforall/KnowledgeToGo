@@ -1800,4 +1800,10 @@
     <string name="k2go_clone_link_not_sharing">Pas de partage en cours. Touchez Démarrer le partage pour partager à nouveau.</string>
     <string name="k2go_clone_link_peer_sending_wifi">L\'autre téléphone copie via Wi-Fi : %1$s envoyés, %2$s en moyenne.</string>
     <string name="k2go_clone_link_usb_sending">Transfert de données : %1$s envoyés, %2$s</string>
+    <string name="k2go_theme_sec_colors">Couleurs</string>
+    <string name="k2go_screensaver_title">Économiseur d\'écran</string>
+    <string name="k2go_screensaver_sub">Quand personne n\'utilise l\'application, une image animée protège l\'écran.</string>
+    <string name="k2go_screensaver_sub2">Un toucher vous ramène. Le téléphone ne se verrouille pas.</string>
+    <string name="k2go_screensaver_delay">Démarrer après : %1$d min</string>
+    <string name="k2go_screensaver_delay_desc">Minutes sans utilisation avant le démarrage de l\'économiseur d\'écran</string>
 </resources>

@@ -1711,4 +1711,10 @@
     <string name="k2go_clone_link_not_sharing">Không chia sẻ. Nhấn Bắt đầu chia sẻ để chia sẻ lại.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Điện thoại kia đang sao chép qua Wi-Fi: đã gửi %1$s, trung bình %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Đang truyền dữ liệu: đã gửi %1$s, %2$s</string>
+    <string name="k2go_theme_sec_colors">Màu sắc</string>
+    <string name="k2go_screensaver_title">Trình bảo vệ màn hình</string>
+    <string name="k2go_screensaver_sub">Khi không ai dùng ứng dụng, một hình ảnh chuyển động sẽ bảo vệ màn hình.</string>
+    <string name="k2go_screensaver_sub2">Một lần chạm đưa bạn trở lại. Điện thoại không bị khóa.</string>
+    <string name="k2go_screensaver_delay">Bắt đầu sau: %1$d phút</string>
+    <string name="k2go_screensaver_delay_desc">Số phút không sử dụng trước khi trình bảo vệ màn hình bắt đầu</string>
 </resources>

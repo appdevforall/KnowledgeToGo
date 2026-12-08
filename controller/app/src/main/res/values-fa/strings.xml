@@ -1712,4 +1712,10 @@
     <string name="k2go_clone_link_not_sharing">اشتراک‌گذاری انجام نمی‌شود. برای اشتراک‌گذاری دوباره، روی شروع اشتراک‌گذاری ضربه بزنید.</string>
     <string name="k2go_clone_link_peer_sending_wifi">گوشی دیگر از طریق Wi-Fi کپی می‌کند: %1$s ارسال شد، به‌طور میانگین %2$s.</string>
     <string name="k2go_clone_link_usb_sending">انتقال داده: %1$s ارسال شد، %2$s</string>
+    <string name="k2go_theme_sec_colors">رنگ‌ها</string>
+    <string name="k2go_screensaver_title">محافظ صفحه</string>
+    <string name="k2go_screensaver_sub">وقتی کسی از برنامه استفاده نمی‌کند، یک تصویر متحرک از صفحه محافظت می‌کند.</string>
+    <string name="k2go_screensaver_sub2">یک لمس شما را برمی‌گرداند. تلفن قفل نمی‌شود.</string>
+    <string name="k2go_screensaver_delay">شروع پس از: %1$d دقیقه</string>
+    <string name="k2go_screensaver_delay_desc">دقیقه‌های بدون استفاده پیش از شروع محافظ صفحه</string>
 </resources>

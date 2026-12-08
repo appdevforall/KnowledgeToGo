@@ -1712,4 +1712,10 @@
     <string name="k2go_clone_link_not_sharing">Es wird nicht geteilt. Tippen Sie auf Teilen starten, um erneut zu teilen.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Das andere Telefon kopiert über WLAN: %1$s gesendet, durchschnittlich %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Datenübertragung: %1$s gesendet, %2$s</string>
+    <string name="k2go_theme_sec_colors">Farben</string>
+    <string name="k2go_screensaver_title">Bildschirmschoner</string>
+    <string name="k2go_screensaver_sub">Wenn niemand die App benutzt, schützt ein bewegtes Bild den Bildschirm.</string>
+    <string name="k2go_screensaver_sub2">Eine Berührung bringt Sie zurück. Das Telefon wird nicht gesperrt.</string>
+    <string name="k2go_screensaver_delay">Starten nach: %1$d Min.</string>
+    <string name="k2go_screensaver_delay_desc">Minuten ohne Nutzung, bevor der Bildschirmschoner startet</string>
 </resources>

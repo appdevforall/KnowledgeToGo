@@ -1712,4 +1712,10 @@
     <string name="k2go_clone_link_not_sharing">Paylaşım yapılmıyor. Yeniden paylaşmak için Paylaşımı başlat düğmesine dokunun.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Diğer telefon Wi-Fi üzerinden kopyalıyor: %1$s gönderildi, ortalama %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Veri taşınıyor: %1$s gönderildi, %2$s</string>
+    <string name="k2go_theme_sec_colors">Renkler</string>
+    <string name="k2go_screensaver_title">Ekran koruyucu</string>
+    <string name="k2go_screensaver_sub">Uygulamayı kimse kullanmadığında hareketli bir görüntü ekranı korur.</string>
+    <string name="k2go_screensaver_sub2">Tek dokunuş sizi geri getirir. Telefon kilitlenmez.</string>
+    <string name="k2go_screensaver_delay">Başlama süresi: %1$d dk</string>
+    <string name="k2go_screensaver_delay_desc">Ekran koruyucu başlamadan önce kullanılmayan dakika</string>
 </resources>
