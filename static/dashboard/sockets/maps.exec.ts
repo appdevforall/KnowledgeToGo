@@ -5,7 +5,7 @@
 import { jobs, Job, RunnerContext, CanceledError, PausedError, classifyStop, throwIfStopped, JobUpdate } from './jobs';
 import {
     parseBox, listFqrRegions, REGION_NAME_RE, extractArgs, deleteArgs, installedHasModernCli,
-    classifyExtractEnd, LOCK_BUSY_RE, jobOwnsRegion,
+    classifyExtractEnd, ExtractEnd, LOCK_BUSY_RE, jobOwnsRegion,
 } from './maps.socket';
 import { delay } from './net-retry';
 import { spawn, StdioOptions } from 'child_process';
@@ -321,10 +321,11 @@ async function runRegion(ctx: RunnerContext, name: string, box: string, estBytes
             throw e;
         }
         if (end.code === 0) break;
-        const verdict = classifyExtractEnd({
+        const extractEnd: ExtractEnd = {
             stop: classifyStop(ctx), stalled: end.stalled, lastJsonExit: end.lastJsonExit,
             exitCode: end.code, stderrTail: end.stderrTail,
-        });
+        };
+        const verdict = classifyExtractEnd(extractEnd);
         if (verdict === 'busy') {
             ctx.log('[maps] another Full Quality Region download or delete is running on the box; waiting');
             ctx.update({ phase: 'queued', percent: overall > 0 ? overall : -1, detail: name });
@@ -337,9 +338,15 @@ async function runRegion(ctx: RunnerContext, name: string, box: string, estBytes
         // The custom go-pmtiles build keeps an on-disk resume journal (<output>.resume, the single owner
         // of the checkpoint), so re-running tile-extract continues from it instead of re-extracting from 0.
         if (verdict === 'paused') throw new PausedError();
+        // K2GO-619: a region of this name, or an overlapping one, exists, so the script downloaded
+        // nothing. The region is not this job's: the purge keeps it and removes only unfinished files.
+        if (verdict === 'conflict') {
+            await purgeRegion(name, false, ctx.log);
+            throw new Error(`nothing was downloaded for "${name}": a region with this name, or an overlapping region, exists`);
+        }
         // A cancel or a hard error discards this job's work: its unfinished download, and the region
         // dir only if this job made it (a cancel or a failure during the final move).
-        await purgeRegion(name, jobOwnsRegion(existedAtStart, end.stderrTail), ctx.log);
+        await purgeRegion(name, jobOwnsRegion(existedAtStart, extractEnd), ctx.log);
         if (verdict === 'canceled') throw new CanceledError();
         const last = end.stderrTail.trim().split('\n').pop() ?? '';
         throw new Error(end.signal ? `tile-extract killed by ${end.signal}`
@@ -353,9 +360,9 @@ async function runRegion(ctx: RunnerContext, name: string, box: string, estBytes
     if (lateStop === 'canceled') { await purgeRegion(name, !existedAtStart, ctx.log); throw new CanceledError(); }
     if (lateStop === 'paused') throw new PausedError();
 
-    // With --yes the script exits 0 and downloads nothing when the box overlaps a region (a queued
-    // job meets the region an earlier job made). Report that, not 'done'. Current CLI only: an older
-    // rootfs can keep its regions in a layout that listFqrRegions does not read.
+    // A script baked before EXIT_CONFLICT exits 0 with --yes and downloads nothing when the box
+    // overlaps a region (a queued job meets the region an earlier job made). Report that, not 'done'.
+    // Current CLI only: an older rootfs can keep its regions in a layout that listFqrRegions does not read.
     if (modern && !(name in listFqrRegions())) {
         await purgeRegion(name, false, ctx.log);   // no region: this removes only unfinished files
         throw new Error(`nothing was downloaded for "${name}": the box overlaps a downloaded region`);

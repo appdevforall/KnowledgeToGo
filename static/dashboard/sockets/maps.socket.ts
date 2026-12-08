@@ -13,7 +13,8 @@ const HOSTING_DIR = '/library/www/maps';   // where tile-extract.py keeps the <n
 //     delete  <name> [--yes]
 //   --yes asks no questions. Without it, `delete` can ask twice (unfinished files, then the
 //   region). One Full Quality Region download or delete runs at a time (a lock file); a second
-//   one exits 1 with LOCK_BUSY_RE. Exit 3 = paused (the .resume journal is saved).
+//   one exits 1 with LOCK_BUSY_RE. Exit 3 = paused (the .resume journal is saved). Exit 5 =
+//   EXIT_CONFLICT: a region of this name, or an overlapping one, exists (nothing downloaded).
 //   Older CLI (a rootfs baked before iiab#4574): extract <name> <box> [noninteractive] with the
 //   IIAB_PMTILES_* env vars, and an interactive `delete <name>` that asks once and does not
 //   remove an unfinished download. hasModernCli() tells them apart.
@@ -184,14 +185,14 @@ export const NET_ERR_RE = new RegExp([
     'from any of the available mirrors',
 ].join('|'), 'i');
 
-// The script refused because a region of this name (or an overlapping one) appeared under its lock.
-export const REGION_CONFLICT_RE = /a region with this name, or an overlapping region, now exists/;
-
-/** Whether a job made the region dir that a purge would delete: the dir was not there when the job
- *  took its turn, and the script did not stop because another run made it in the meantime. */
-export function jobOwnsRegion(existedAtStart: boolean, stderrTail: string): boolean {
-    return !existedAtStart && !REGION_CONFLICT_RE.test(stderrTail);
-}
+// K2GO-619: the script stops with this exit code, before pmtiles runs, when a region of this name or
+// an overlapping region exists (its check_for_conflicts). Nothing was downloaded. The exit code is
+// the signal; the messages are for people and can change.
+export const EXIT_CONFLICT = 5;
+// The same refusal from a script baked before EXIT_CONFLICT: it exits 1 with this message when the
+// conflict appears under its lock. Keep it while boxes with that script exist: dash-node updates
+// itself, the rootfs does not. (Its first check exits 0 with --yes; runRegion in maps.exec.ts handles that case.)
+export const LEGACY_REGION_CONFLICT_RE = /a region with this name, or an overlapping region, now exists/;
 
 export interface ExtractEnd {
     stop: 'paused' | 'canceled' | null;   // the engine's own flags (classifyStop)
@@ -201,15 +202,29 @@ export interface ExtractEnd {
     stderrTail: string;
 }
 
+/** The script refused because a region of this name, or an overlapping one, exists. pmtiles did not
+ *  run (no JSON exit_code), so a pmtiles exit code that the script passes on is not read as one. */
+export function isRegionConflict(e: Pick<ExtractEnd, 'lastJsonExit' | 'exitCode' | 'stderrTail'>): boolean {
+    if (e.lastJsonExit !== null) return false;
+    return e.exitCode === EXIT_CONFLICT || LEGACY_REGION_CONFLICT_RE.test(e.stderrTail);
+}
+
+/** Whether a job made the region dir that a purge would delete: the dir was not there when the job
+ *  took its turn, and the script did not stop because another run made it in the meantime. */
+export function jobOwnsRegion(existedAtStart: boolean, end: Pick<ExtractEnd, 'lastJsonExit' | 'exitCode' | 'stderrTail'>): boolean {
+    return !existedAtStart && !isRegionConflict(end);
+}
+
 /**
  * What the runner does after a non-zero end of tile-extract.py:
  *  canceled : the user canceled: discard the job's own work.
  *  paused   : keep the partial and its .resume journal; Resume continues from it.
  *  busy     : another Full Quality Region operation held the box lock; nothing ran, retry later.
+ *  conflict : a region of this name, or an overlapping one, exists; nothing ran, a retry cannot help.
  *  error    : a real failure.
  * Exit code 2 is read from the JSON line only: argparse also exits 2 (usage error).
  */
-export function classifyExtractEnd(e: ExtractEnd): 'canceled' | 'paused' | 'busy' | 'error' {
+export function classifyExtractEnd(e: ExtractEnd): 'canceled' | 'paused' | 'busy' | 'conflict' | 'error' {
     if (e.stop === 'canceled') return 'canceled';
     if (e.stop === 'paused' || e.stalled) return 'paused';
     if (e.lastJsonExit === 2) return 'paused';      // go-pmtiles gave up on the network
@@ -217,6 +232,7 @@ export function classifyExtractEnd(e: ExtractEnd): 'canceled' | 'paused' | 'busy
     // go-pmtiles itself failed for another cause (1 error, 4 file on the server changed): a network
     // line earlier in the log (a retried reset) must not turn that into a pause that cannot resume.
     if (e.lastJsonExit !== null && e.lastJsonExit !== 0) return 'error';
+    if (isRegionConflict(e)) return 'conflict';
     if (LOCK_BUSY_RE.test(e.stderrTail)) return 'busy';
     if (NET_ERR_RE.test(e.stderrTail)) return 'paused';
     return 'error';

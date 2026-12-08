@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
     parseBox, displayBounds, parseEstimate, parseEstimateFrom, listFqrRegions, hasModernCli, installedHasModernCli,
     extractArgs, estimateArgs, deleteArgs, classifyExtractEnd, ExtractEnd, NET_ERR_RE, LOCK_BUSY_RE, REGION_NAME_RE, TILE_EXTRACT,
-    jobOwnsRegion,
+    jobOwnsRegion, isRegionConflict, EXIT_CONFLICT,
 } from './maps.socket';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -173,7 +173,11 @@ const end = (o: Partial<ExtractEnd>): ExtractEnd =>
 const BUSY = 'Error: another Full Quality Region download or delete is running.';
 const CATALOG = "Exception: Cannot download the map data catalog: HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Read timed out. (read timeout=100)";
 const MIRRORS = 'Exception: Failed to download https://example.org/maps/terrarium.2026-10-01.z00-z12.pmtiles from any of the available mirrors.';
-const CONFLICT = 'Error: a region with this name, or an overlapping region, now exists. Nothing was downloaded.';
+// K2GO-619: the current script exits EXIT_CONFLICT (5) with one of these messages.
+const NAME_TAKEN = 'It looks like you already have a Full Quality Region called "ttest". To delete this region, run:\n\nsudo /opt/iiab/maps/tile-extract/tile-extract.py delete ttest';
+const OVERLAPS = 'It looks like you have a Full Quality Region that overlaps the one you are trying to create.';
+// A script baked before EXIT_CONFLICT: exit 1 with this message when the conflict appears under its lock.
+const LEGACY_CONFLICT = 'Error: a region with this name, or an overlapping region, now exists. Nothing was downloaded.';
 
 test('classifyExtractEnd: the engine flags and the watchdog come first', () => {
     assert.equal(classifyExtractEnd(end({ stop: 'canceled', stderrTail: BUSY })), 'canceled');
@@ -198,7 +202,6 @@ test('classifyExtractEnd: a held box lock is busy (nothing ran)', () => {
 test('classifyExtractEnd: real failures are errors', () => {
     assert.equal(classifyExtractEnd(end({ exitCode: 2, stderrTail: 'usage: tile-extract.py' })), 'error');   // argparse, not the network
     assert.equal(classifyExtractEnd(end({ lastJsonExit: 4, exitCode: 4 })), 'error');    // file on the server changed
-    assert.equal(classifyExtractEnd(end({ stderrTail: CONFLICT })), 'error');
     assert.equal(classifyExtractEnd(end({ stderrTail: 'Region download failed: signal 9 stopped pmtiles.' })), 'error');
     assert.equal(classifyExtractEnd(end({ exitCode: null })), 'error');
 });
@@ -211,10 +214,30 @@ test('classifyExtractEnd: a pmtiles failure code wins over an earlier retried ne
     assert.equal(classifyExtractEnd(end({ lastJsonExit: 0, stderrTail: MIRRORS })), 'paused');
 });
 
+test('classifyExtractEnd: a region conflict is its own end, from the exit code (K2GO-619)', () => {
+    assert.equal(EXIT_CONFLICT, 5);
+    assert.equal(classifyExtractEnd(end({ exitCode: EXIT_CONFLICT, stderrTail: NAME_TAKEN })), 'conflict');
+    assert.equal(classifyExtractEnd(end({ exitCode: EXIT_CONFLICT, stderrTail: OVERLAPS })), 'conflict');
+    assert.equal(classifyExtractEnd(end({ exitCode: EXIT_CONFLICT })), 'conflict');            // the code, not the words
+    assert.equal(classifyExtractEnd(end({ exitCode: 1, stderrTail: LEGACY_CONFLICT })), 'conflict');   // older script
+    // the user's cancel still wins
+    assert.equal(classifyExtractEnd(end({ stop: 'canceled', exitCode: EXIT_CONFLICT })), 'canceled');
+});
+
+test('isRegionConflict: a pmtiles exit code that the script passes on is not a conflict', () => {
+    assert.equal(isRegionConflict(end({ exitCode: EXIT_CONFLICT })), true);
+    assert.equal(isRegionConflict(end({ lastJsonExit: 5, exitCode: 5 })), false);
+    assert.equal(classifyExtractEnd(end({ lastJsonExit: 5, exitCode: 5 })), 'error');
+    assert.equal(isRegionConflict(end({ exitCode: 1, stderrTail: OVERLAPS })), false);     // current script: the code decides
+    assert.equal(isRegionConflict(end({ exitCode: 1 })), false);
+});
+
 test('jobOwnsRegion: only a region dir the job made is purged', () => {
-    assert.equal(jobOwnsRegion(false, ''), true);          // made during the final move
-    assert.equal(jobOwnsRegion(true, ''), false);          // it was there before the job
-    assert.equal(jobOwnsRegion(false, CONFLICT), false);   // another run made it under the lock
+    assert.equal(jobOwnsRegion(false, end({})), true);                                   // made during the final move
+    assert.equal(jobOwnsRegion(true, end({})), false);                                   // it was there before the job
+    assert.equal(jobOwnsRegion(false, end({ exitCode: EXIT_CONFLICT, stderrTail: NAME_TAKEN })), false);   // another run made it under the lock
+    assert.equal(jobOwnsRegion(false, end({ exitCode: 1, stderrTail: LEGACY_CONFLICT })), false);         // the same, older script
+    assert.equal(jobOwnsRegion(false, end({ stop: 'canceled', exitCode: null })), true); // a cancel during the final move
 });
 
 test('the busy and network patterns do not overlap', () => {
