@@ -382,8 +382,9 @@ front, a dark moving drawing covers the screen against burn-in. It never locks t
   of the choices. Settings > Theme writes it; a debug build can store a short time with `run-as`.
 - `presentation/`: `IdleWatcher` (the one owner of "last input"; it wraps each window callback and
   takes the screen in front from `ForegroundActivityHolder`), `ScreensaverActivity` (window
-  brightness 0.03, lowest refresh rate, no system bars, a tap closes it), `TraceView` (reads the
-  logo paths from `splash_logo.xml`, no copy) with `TraceCycle` and `LogoRoles` (pure, tested).
+  brightness 0.03, lowest refresh rate, no system bars, the screen kept on only on a charger,
+  a tap closes it), `TraceView` (reads the logo paths from `splash_logo.xml`, no copy) with
+  `TraceCycle` and `LogoRoles` (pure, tested).
 - Settings: `apptheme/presentation/ThemeSettingsFragment` (Theme is a sub-screen: colour theme, then
   `ScreensaverSettingsSection` with `ScreensaverSettingsViewModel`: a switch and a 15-60 min slider).
 - **Seams:** `IIABApplication` registers the watcher; a screen that must not be covered implements
