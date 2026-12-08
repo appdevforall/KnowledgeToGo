@@ -18,7 +18,7 @@
 #                (the profile allows writes there), and <dir>/install.list
 #                with one "<file> <NDK libc.a>" line for each. The host copies
 #                the files in with docker cp. A libc.a that already has all
-#                our objects gets no line.
+#                our objects (the current build of each C file) gets no line.
 #   check        stops with an error unless each NDK libc.a has the symbols
 #                of each patch from our object only.
 # Termux builds through a fuse-overlayfs view of this NDK folder, and it does
@@ -28,11 +28,17 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# <our member>|<NDK members it replaces>|<symbols: one definition each, by our member>
+# <our C file, no .c>|<NDK members it replaces>|<symbols: one definition each, by our member>
 PATCHES=(
-    "static-arc4random.o|arc4random.o arc4random_uniform.o|arc4random arc4random_buf arc4random_uniform arc4random_mutex_lock arc4random_mutex_unlock"
-    "static-rename.o|rename.o|rename renameat"
+    "static-arc4random|arc4random.o arc4random_uniform.o|arc4random arc4random_buf arc4random_uniform arc4random_mutex_lock arc4random_mutex_unlock"
+    "static-rename|rename.o|rename renameat"
 )
+# The libc.a member of our object: <C file>-<first 12 hex digits of its SHA-256>.o. The builder
+# container is used again from run to run and keeps the changed libc.a, so a changed C file must
+# give a new member name: build then replaces the old member, and check fails until it does.
+member_of() {
+    echo "$1-$(sha256sum < "$HERE/$1.c" | cut -c1-12).o"
+}
 # NDK: termux properties.sh gives its path (it holds the NDK version of the pinned commit).
 set +u
 . ./scripts/properties.sh
@@ -49,7 +55,7 @@ verify() {
     local a="$1" nm p member syms sym n all
     nm="$("$TC/bin/llvm-nm" -A "$a" 2>/dev/null || true)"
     for p in "${PATCHES[@]}"; do
-        member="${p%%|*}"; syms="${p##*|}"
+        member="$(member_of "${p%%|*}")"; syms="${p##*|}"
         for sym in $syms; do
             n="$(grep -cE ":$member:.* T $sym\$" <<< "$nm" || true)"
             all="$(grep -cE " T $sym\$" <<< "$nm" || true)"
@@ -74,19 +80,27 @@ build)
             || { echo "!! [IIAB] $lib is not a valid archive: remove the builder container and run again"; exit 1; }
         changed=0
         for p in "${PATCHES[@]}"; do
-            member="${p%%|*}"; rest="${p#*|}"; old="${rest%%|*}"
+            src="${p%%|*}"; rest="${p#*|}"; old="${rest%%|*}"
+            member="$(member_of "$src")"
             if grep -qx "$member" <<< "$members"; then
                 echo ">> [IIAB] $lib already has $member"
                 continue
             fi
-            for o in $old; do
-                grep -qx "$o" <<< "$members" \
-                    || { echo "!! [IIAB] $lib has no $o: the NDK changed, check this patch"; exit 1; }
-            done
+            # An earlier build of our object (other hash, or no hash) is in place of the NDK members.
+            prev="$(grep -xE "$src(-[0-9a-f]{12})?\.o" <<< "$members" || true)"
+            if [ -n "$prev" ]; then
+                echo ">> [IIAB] $lib: replace $(echo $prev), an old build of $src.c"
+                old="$prev"
+            else
+                for o in $old; do
+                    grep -qx "$o" <<< "$members" \
+                        || { echo "!! [IIAB] $lib has no $o: the NDK changed, check this patch"; exit 1; }
+                done
+            fi
             mkdir -p "$OUT/$abi"
             [ "$changed" = 1 ] || cp "$lib" "$OUT/$abi/libc.a"
             changed=1
-            "$TC/bin/clang" --target="${pair##*:}" -O2 -fPIC -Wall -Werror -c "$HERE/${member%.o}.c" -o "$OUT/$abi/$member"
+            "$TC/bin/clang" --target="${pair##*:}" -O2 -fPIC -Wall -Werror -c "$HERE/$src.c" -o "$OUT/$abi/$member"
             # shellcheck disable=SC2086 # one argument per member
             "$TC/bin/llvm-ar" d "$OUT/$abi/libc.a" $old
             "$TC/bin/llvm-ar" r "$OUT/$abi/libc.a" "$OUT/$abi/$member"
