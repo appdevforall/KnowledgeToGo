@@ -80,6 +80,8 @@ public final class ScreensaverSettingsSection {
         slider.setValueFrom(IdlePolicy.MIN_CHOICE_MIN);
         slider.setValueTo(IdlePolicy.MAX_CHOICE_MIN);
         slider.setStepSize(IdlePolicy.STEP_MIN);
+        // A Slider starts at 0, out of this range: give it a valid value before the first draw.
+        slider.setValue(IdlePolicy.MIN_CHOICE_MIN);
         slider.setLabelBehavior(LabelFormatter.LABEL_GONE);
         slider.setContentDescription(ctx.getString(R.string.k2go_screensaver_delay_desc));
         delayBox.addView(slider, new LinearLayout.LayoutParams(-1, -2));
@@ -92,7 +94,6 @@ public final class ScreensaverSettingsSection {
             delay.setText(ctx.getString(R.string.k2go_screensaver_delay, st.minutes));
         });
         onOff.setOnCheckedChangeListener((b, checked) -> vm.setEnabled(checked));
-        about.setOnClickListener(v -> onOff.toggle());
         slider.addOnChangeListener((s, value, fromUser) -> {
             if (fromUser) vm.setMinutes(Math.round(value));
         });
