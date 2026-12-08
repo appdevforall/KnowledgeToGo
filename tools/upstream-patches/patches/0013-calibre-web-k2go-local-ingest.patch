@@ -2,31 +2,32 @@ Upstream-PR:     not yet submitted (K2Go carry; offer upstream only on the maint
 Upstream-Status: open
 Applies-to:      roles/calibre-web/tasks/install.yml
 Summary:         Install the K2Go local-ingest route (POST /k2go/ingest) into the Calibre-Web checkout: copy files/k2go/k2go_ingest.py and apply files/k2go/register-k2go-ingest.patch after the clone or pull, and take the registration out before a pull. The two files come from the overlays/ tree.
+Rebased:         on iiab master of 2026-12-07, where the Calibre-Web venv moved into the .venv subdirectory: the checkout is now calibreweb_src_path (stat: calibreweb_src), and calibreweb_venv_path is the .venv directory.
 
 diff --git a/roles/calibre-web/tasks/install.yml b/roles/calibre-web/tasks/install.yml
-index 964b48c..6b02b24 100644
+index b75941644..384100a74 100644
 --- a/roles/calibre-web/tasks/install.yml
 +++ b/roles/calibre-web/tasks/install.yml
-@@ -98,12 +98,38 @@
+@@ -121,12 +121,38 @@
      version: "{{ calibreweb_version }}"    # e.g. master, 0.6.22
-   when: not calibreweb_venv.stat.exists
+   when: not calibreweb_src.stat.exists
  
 +# K2Go local ingest (POST /k2go/ingest): files/k2go/README.md. The registration edits the
 +# tracked cps/main.py, so take it out before the pull and put it back after.
-+- name: "K2Go: remove the local-ingest registration from cps/main.py before git pull -- if {{ calibreweb_venv_path }} exists"
++- name: "K2Go: remove the local-ingest registration from cps/main.py before git pull -- if {{ calibreweb_src_path }} exists"
 +  shell: |
 +    if git apply -R --check "{{ role_path }}/files/k2go/register-k2go-ingest.patch" 2>/dev/null; then
 +      git apply -R "{{ role_path }}/files/k2go/register-k2go-ingest.patch"
 +    fi
 +  args:
-+    chdir: "{{ calibreweb_venv_path }}"
-+  when: calibreweb_venv.stat.exists
++    chdir: "{{ calibreweb_src_path }}"
++  when: calibreweb_src.stat.exists
 +
- - name: cd {{ calibreweb_venv_path }} ; git pull {{ calibreweb_repo_url }} {{ calibreweb_version }} --no-rebase --no-edit -- if {{ calibreweb_venv_path }} exists
+ - name: cd {{ calibreweb_src_path }} ; git pull {{ calibreweb_repo_url }} {{ calibreweb_version }} --no-rebase --no-edit -- if {{ calibreweb_src_path }} exists
    command: git pull "{{ calibreweb_repo_url }}" "{{ calibreweb_version }}" --no-rebase --no-edit
    args:
-     chdir: "{{ calibreweb_venv_path }}"
-   when: calibreweb_venv.stat.exists
+     chdir: "{{ calibreweb_src_path }}"
+   when: calibreweb_src.stat.exists
  
 +- name: "K2Go: add the local-ingest route to Calibre-Web (fails if the registration no longer fits cps/main.py)"
 +  shell: |
@@ -39,7 +40,7 @@ index 964b48c..6b02b24 100644
 +      echo "registration applied"
 +    fi
 +  args:
-+    chdir: "{{ calibreweb_venv_path }}"
++    chdir: "{{ calibreweb_src_path }}"
 +  register: k2go_ingest_route
 +  changed_when: "'registration applied' in k2go_ingest_route.stdout"
 +
