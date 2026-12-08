@@ -8,7 +8,7 @@
 # line per test: K2GO-TEST|<kernel>|<abi>|<test>|PASS|FAIL|SKIP|<detail>. The last line is
 # K2GO-END. run-kernel-matrix.sh builds the initramfs and reads the lines. Each test names the
 # build_static.sh customization it covers. proot runs with the options of the app (PRootEngine)
-# and its seccomp fallback (ADFA-5362).
+# in its two modes: seccomp on, and seccomp off (its fallback, ADFA-5362). Both must pass.
 # =============================================================================
 /bin/busybox --install -s /bin
 mount -t proc proc /proc
@@ -32,25 +32,32 @@ check() { # abi test detail-on-fail command...
     local abi="$1" t="$2" d="$3"; shift 3
     if "$@" >/tmp/out 2>&1; then say "$abi" "$t" PASS ""; else say "$abi" "$t" FAIL "$d: $(head -c 200 /tmp/out | tr '\n|' '  ')"; fi
 }
-# A proot test, with the seccomp fallback of the app (ADFA-5362, PRootEngine + SeccompFailure):
-# when proot aborts with one of its seccomp markers, the app remembers PROOT_NO_SECCOMP=1 for the
-# next launches. Here the same ABI keeps it for its next tests, and the failed test runs again.
-# A PASS with seccomp off says so in its detail. Any other failure stays a FAIL. The markers come
-# from SeccompFailure.java (run-kernel-matrix.sh writes them to /k2go/seccomp-markers).
+# A proot test, in the two modes of the app (ADFA-5362, PRootEngine + SeccompFailure):
+# 1. Seccomp on (<abi>): the app starts proot so. When proot aborts with one of its seccomp
+#    markers, the app falls back to mode 2 for the next launches, and the box runs slower. That
+#    abort is a FAIL: the fallback hid a proot bug on Linux older than 4.8 (K2GO-608).
+# 2. Seccomp off (<abi>-nosec, PROOT_NO_SECCOMP=1): the fallback of the app. Phones with a vendor
+#    kernel can still need it, so it must also pass. Its result lines say "seccomp off".
+# The markers come from SeccompFailure.java (run-kernel-matrix.sh writes them to
+# /k2go/seccomp-markers).
 SECCOMP_NOTE="seccomp off: the app fallback (ADFA-5362)"
 seccomp_abort() {
     grep -q -F -f /k2go/seccomp-markers /tmp/pout
 }
-ptest() { # abi test detail-on-fail command... (the command prints its failure detail)
+ptest_mode() { # abi test detail-on-fail command... (the command prints its failure detail)
     local abi="$1" t="$2" d="$3" note=""; shift 3
     [ -n "$PROOT_NO_SECCOMP" ] && note="$SECCOMP_NOTE"
     if "$@" >/tmp/pout 2>&1; then say "$abi" "$t" PASS "$note"; return; fi
     if [ -z "$PROOT_NO_SECCOMP" ] && seccomp_abort; then
-        export PROOT_NO_SECCOMP=1
-        note="$SECCOMP_NOTE, after: $(grep -m 1 -F -f /k2go/seccomp-markers /tmp/pout | head -c 80 | tr '|' ' ')"
-        if "$@" >/tmp/pout 2>&1; then say "$abi" "$t" PASS "$note"; return; fi
+        say "$abi" "$t" FAIL "$d: proot aborted with seccomp on, so the app falls back to seccomp off: $(grep -m 1 -F -f /k2go/seccomp-markers /tmp/pout | head -c 80 | tr '\n|' '  ')"
+        return
     fi
     say "$abi" "$t" FAIL "$d: $(head -c 200 /tmp/pout | tr '\n|' '  ')${note:+ ($note)}"
+}
+ptest() { # abi test detail-on-fail command...
+    local abi="$1"; shift
+    ptest_mode "$abi" "$@"
+    (export PROOT_NO_SECCOMP=1; ptest_mode "$abi-nosec" "$@")
 }
 
 for abi in arm64-v8a armeabi-v7a; do
@@ -158,6 +165,7 @@ for abi in arm64-v8a armeabi-v7a; do
             # arm64 has seccomp filters since Linux 3.19; an Android 8 phone always has them.
             for t in clock_gettime64-app-filter futex_time64-app-filter futex_time64-timeout-app-filter clock_nanosleep_time64-app-filter clock_gettime64-nofallback-app-filter; do
                 say "$abi" "$t" SKIP "this kernel cannot install a seccomp filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
+                say "$abi-nosec" "$t" SKIP "this kernel cannot install a seccomp filter"
             done
         else
             say "$abi" clock_gettime64-app-filter FAIL "the probe could not install the filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
@@ -173,8 +181,8 @@ for abi in arm64-v8a armeabi-v7a; do
             >/tmp/ek.log 2>&1 &
         p=$!
         i=0; while [ ! -s "$R/d.pid" ] && [ "$i" -lt 200 ]; do sleep 0.1; i=$((i + 1)); done
-        d="$(cat "$R/d.pid" 2>/dev/null)"
-        if [ -z "$d" ] || [ ! -d "/proc/$d" ]; then
+        dpid="$(cat "$R/d.pid" 2>/dev/null)"
+        if [ -z "$dpid" ] || [ ! -d "/proc/$dpid" ]; then
             kill -9 "$p" 2>/dev/null
             echo "the daemon did not start: $(tail -n 3 /tmp/ek.log)"
             return 1
@@ -182,12 +190,12 @@ for abi in arm64-v8a armeabi-v7a; do
         kill -9 "$p"
         # The emulated CPU is slow: give the kernel up to 5 s to kill the tracee. Gone or zombie = dead.
         i=0; while [ "$i" -lt 50 ]; do
-            st="$(sed -n 's/^State:[[:space:]]*//p' "/proc/$d/status" 2>/dev/null)"
+            st="$(sed -n 's/^State:[[:space:]]*//p' "/proc/$dpid/status" 2>/dev/null)"
             case "$st" in ""|Z*) return 0 ;; esac
             sleep 0.1; i=$((i + 1))
         done
-        kill -9 "$d"
-        echo "daemon $d survived proot (State $st)"
+        kill -9 "$dpid"
+        echo "daemon $dpid survived proot (State $st)"
         return 1
     }
     ptest "$abi" proot-exitkill "exitkill" proot_exitkill
@@ -196,18 +204,16 @@ done
 
 # A 32-bit library on the arm64 app (K2GO-571): the arm64 proot runs the 32-bit programs with its
 # 32-bit loader. The app filter of Android 8 to 10 has a 32-bit part, so the same futex_time64
-# tests apply. Before Linux 4.8, seccomp acts before the sysenter stop, so here only the SIGSYS
-# path of proot can translate futex_time64.
+# tests apply. On arm64 Linux older than 3.19, proot cannot change the syscall number of a 32-bit
+# program and uses its chained-syscall workaround (K2GO-608: build_static.sh step 10).
 B=/k2go/arm64-v8a
 R=/r/armeabi-v7a
-# The app keeps PROOT_NO_SECCOMP=1 for all programs once the arm64 proot aborts on a kernel (the
-# Nokia 6, Linux 3.18), so the pass runs in both modes.
-for mode in seccomp no-seccomp; do
-    [ -f "$B/libproot-loader32.so" ] && [ -d "$R" ] || break
+# ptest runs each test in both modes (arm64-lib32 and arm64-lib32-nosec).
+if [ -f "$B/libproot-loader32.so" ] && [ -d "$R" ]; then
     abi=arm64-lib32
     mkdir -p "/tmp/pt-$abi"
     export PROOT_LOADER="$B/libproot-loader.so" PROOT_LOADER_32="$B/libproot-loader32.so" PROOT_TMP_DIR="/tmp/pt-$abi"
-    if [ "$mode" = seccomp ]; then unset PROOT_NO_SECCOMP; else export PROOT_NO_SECCOMP=1; abi=arm64-lib32-nosec; fi
+    unset PROOT_NO_SECCOMP
     PROOT="$B/libproot.so --sysvipc -0 --link2symlink --kill-on-exit -b /dev -b /proc -b /sys"
     ptest "$abi" proot-launch "launch" sh -c "$PROOT -r $R -w / /prog --version | grep -q tar"
     ptest "$abi" futex_time64-in-proot "probe in proot" $PROOT -r "$R" -w / /probe futex_time64
@@ -228,11 +234,12 @@ for mode in seccomp no-seccomp; do
     elif [ "$KV" -lt 3019 ]; then
         for t in clock_gettime64-app-filter futex_time64-app-filter futex_time64-timeout-app-filter clock_nanosleep_time64-app-filter clock_gettime64-nofallback-app-filter; do
             say "$abi" "$t" SKIP "this kernel cannot install a seccomp filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
+            say "$abi-nosec" "$t" SKIP "this kernel cannot install a seccomp filter"
         done
     else
         say "$abi" clock_gettime64-app-filter FAIL "the probe could not install the filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
     fi
-done
+fi
 
 echo "K2GO-END|$KNAME"
 poweroff -f
