@@ -389,7 +389,8 @@ front, a dark moving drawing covers the screen against burn-in. It never locks t
   `ScreensaverSettingsSection` with `ScreensaverSettingsViewModel`: a switch and a 15-60 min slider).
 - **Seams:** `IIABApplication` registers the watcher; a screen that must not be covered implements
   `ScreensaverBlocker` (today `PortalActivity` during a full-screen video; audio does not block, by
-  decision). `LibraryActivity` reopens the open Settings sub-screen after a recreate.
+  decision). On a recreate `LibraryActivity` keeps the back stack that FragmentManager restores (it
+  builds the tab only on a fresh start), so a Settings sub-screen comes back with its whole path.
 - Known limits: input on a Dialog window or text from the soft keyboard (`commitText`) does not
   restart the idle time.
 
