@@ -385,8 +385,10 @@ front, a dark moving drawing covers the screen against burn-in. It never locks t
   brightness 0.03, lowest refresh rate, no system bars, the screen kept on only on a charger,
   a tap closes it), `TraceView` (reads the logo paths from `splash_logo.xml`, no copy) with
   `TraceCycle` and `LogoRoles` (pure, tested).
-- Settings: `apptheme/presentation/ThemeSettingsFragment` (Theme is a sub-screen: colour theme, then
-  `ScreensaverSettingsSection` with `ScreensaverSettingsViewModel`: a switch and a 15-60 min slider).
+- Settings: `apptheme/presentation/ThemeSettingsFragment` (Theme is a sub-screen: colour theme with
+  `ThemeSettingsViewModel` over the `apptheme/domain` port `ThemePreference` (`data/AppThemePreference`
+  on `AppThemeController`), then `ScreensaverSettingsSection` with `ScreensaverSettingsViewModel`: a
+  switch and a 15-60 min slider).
 - **Seams:** `IIABApplication` registers the watcher; a screen that must not be covered implements
   `ScreensaverBlocker` (today `PortalActivity` during a full-screen video; audio does not block, by
   decision). On a recreate `LibraryActivity` keeps the back stack that FragmentManager restores (it
