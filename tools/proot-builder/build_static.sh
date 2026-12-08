@@ -824,17 +824,17 @@ if [ "${#ARCHS[@]}" -eq 0 ]; then
 fi
 echo ">> Building architectures: ${ARCHS[*]##*:}"
 
-# --- NDK libc.a: an arc4random that does not abort on Linux older than 4.14 ---
-# Before the first build-package.sh, so every static link takes it. See ndk-static-arc4random.sh.
+# --- NDK libc.a: arc4random and rename that work on old kernels (Linux 3.10 to 4.13) ---
+# Before the first build-package.sh, so every static link takes it. See ndk-static-libc.sh.
 mkdir -p "$TERMUX_REPO/iiab-ndk"
-cp "$SCRIPT_DIR/ndk-static-arc4random.sh" "$SCRIPT_DIR/static-arc4random.c" "$TERMUX_REPO/iiab-ndk/"
+cp "$SCRIPT_DIR/ndk-static-libc.sh" "$SCRIPT_DIR/static-arc4random.c" "$SCRIPT_DIR/static-rename.c" "$TERMUX_REPO/iiab-ndk/"
 # The container cannot write to the NDK (AppArmor), so the host copies the changed libc.a in.
 NDK_LIBC="output/iiab-ndk-libc"
-./scripts/run-docker.sh bash ./iiab-ndk/ndk-static-arc4random.sh build "$NDK_LIBC"
+./scripts/run-docker.sh bash ./iiab-ndk/ndk-static-libc.sh build "$NDK_LIBC"
 while read -r file target; do
     $DOCKER cp "$TERMUX_REPO/$NDK_LIBC/$file" "$BUILDER:$target"
 done < "$TERMUX_REPO/$NDK_LIBC/install.list"
-./scripts/run-docker.sh bash ./iiab-ndk/ndk-static-arc4random.sh check
+./scripts/run-docker.sh bash ./iiab-ndk/ndk-static-libc.sh check
 ./scripts/run-docker.sh rm -rf "$NDK_LIBC"
 
 echo "[4/4] Starting compilation process..."

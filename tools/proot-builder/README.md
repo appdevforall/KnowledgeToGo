@@ -21,15 +21,18 @@ the newest termux-packages, and an upstream change came in with no review: rsync
 (K2GO-414), and NDK r30 on 2026-09-23 (the abort below). Move a pin in its own commit,
 and test the new bundle on a phone with Linux older than 4.14 and on a new kernel.
 
-## Old kernels: the NDK r30 arc4random
+## Old kernels: the NDK r30 arc4random and rename
 A static binary carries the libc.a of the NDK, not the libc of the phone. The NDK r30
 `arc4random` aborts when `madvise(MADV_WIPEONFORK)` fails (Linux older than 4.14), and
 every static program calls it before `main()`: all static binaries stop at start (exit
-134) on those phones. `ndk-static-arc4random.sh` runs in the builder container before
+134) on those phones. `ndk-static-libc.sh` runs in the builder container before
 the first build and puts `static-arc4random.c` in libc.a in place of the two arc4random
 members. The restricted AppArmor profile of termux denies writes to the NDK from the
 container, so the script writes the changed libc.a to `output/` and `build_static.sh`
 copies it in with `docker cp`. The smoke test fails a bundle that still has the abort text.
+The NDK r30 `rename` and `renameat` use the `renameat2` syscall only (Linux 3.15), so on
+Linux 3.10 rsync cannot finish a copy (ENOSYS). The same script puts `static-rename.c` in
+place of `rename.o`: it falls back to the `renameat` syscall on ENOSYS.
 
 ## Static-linking policy
 Goal: binaries are statically linked so they don't depend on system libraries.
