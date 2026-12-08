@@ -49,7 +49,8 @@ import android.os.Environment;
 import android.webkit.URLUtil;
 import android.widget.Toast;
 
-public class PortalActivity extends AppCompatActivity {
+public class PortalActivity extends AppCompatActivity
+        implements org.appdevforall.k2go.screensaver.presentation.ScreensaverBlocker {
     private static final String TAG = "IIAB-Portal";
 
     /**
@@ -575,6 +576,12 @@ public class PortalActivity extends AppCompatActivity {
             Log.e(TAG, "APK download failed to start: " + uri, e);
             Toast.makeText(this, R.string.portal_download_failed, Toast.LENGTH_LONG).show();
         }
+    }
+
+    /** Screensaver: a full-screen video plays with no touch for a long time; do not cover it. */
+    @Override
+    public boolean blocksScreensaver() {
+        return customView != null;
     }
 
     /** Leaves HTML5 video fullscreen: remove the player view, restore the bars and orientation. One

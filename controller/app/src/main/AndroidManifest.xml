@@ -171,6 +171,14 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:theme="@style/Theme.K2Go.Transparent" />
+        <!-- Screensaver: opened by IdleWatcher after the idle time; a touch closes it. -->
+        <activity
+            android:name=".screensaver.presentation.ScreensaverActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:theme="@style/Theme.K2Go.Screensaver" />
 
         <receiver
             android:name=".AdbPairingReceiver"

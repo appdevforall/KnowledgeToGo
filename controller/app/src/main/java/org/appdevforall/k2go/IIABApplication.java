@@ -79,6 +79,9 @@ public class IIABApplication extends Application {
         // K2GO-557: one app-scoped holder of the foreground Activity. Exposes current() (a reusable
         // handle for app-wide work) and re-shows a pending dash-node update failure on the next resume.
         registerActivityLifecycleCallbacks(new org.appdevforall.k2go.ui.ForegroundActivityHolder());
+        // Screensaver: after the idle time with no input on any screen, it covers the app in front.
+        registerActivityLifecycleCallbacks(new org.appdevforall.k2go.screensaver.presentation.IdleWatcher(
+                new org.appdevforall.k2go.screensaver.data.ScreensaverPrefs(this)));
     }
 
     /**

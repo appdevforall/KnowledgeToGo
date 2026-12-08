@@ -98,6 +98,13 @@
     <color name="chrome_surface">#1A1A1A</color>
     <color name="chrome_on_surface">#FFFFFF</color>
     <color name="chrome_ripple">#40FFFFFF</color>
+    <!-- Screensaver: dark in both themes by design (a black screen with thin lines protects the
+         panel), fixed like splash_bg, so there is no values-night twin. -->
+    <color name="screensaver_background">#000000</color>
+    <color name="screensaver_frame">#3346B8</color>
+    <color name="screensaver_head">#1FC43A</color>
+    <color name="screensaver_detail">#9AA1AB</color>
+    <color name="screensaver_name">#D6DAE0</color>
 </resources>
 
 
