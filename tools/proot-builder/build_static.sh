@@ -533,6 +533,58 @@ TIME64ENTER
     grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" || { echo "!! [IIAB] syscall/seccomp.c anchor 'status = set_seccomp_filters(filtered_sysnums);' not found"; exit 1; }
     grep -q '^bool kernel_has_time64_syscalls(void);' "$SYSD/seccomp.c" || { echo "!! [IIAB] syscall/seccomp.c anchor '#include \"syscall/seccomp.h\"' not found"; exit 1; }
 
+    # 10) K2GO-617: the syscall number workaround needs its sysexit stop. An arm64 kernel older
+    #     than 3.19 has no NT_ARM_SYSTEM_CALL, so PRoot cannot change the syscall number: it runs
+    #     the original syscall with bad arguments and starts the new one as a chained syscall at
+    #     the sysexit stop. With seccomp, PRoot can handle the sysenter at the seccomp event and
+    #     restart with PTRACE_CONT. Then no sysexit stop comes, the next syscall of the tracee is
+    #     read as the sysexit, PRoot writes old registers back, and the tracee gets SIGSEGV
+    #     (AOSP goldfish 3.18 in QEMU, 32-bit tracee: futex_time64, clock_gettime64,
+    #     clock_nanosleep_time64; the Nokia 6 has the same kernel regime). PRoot now asks for the
+    #     sysexit stop and keeps the status and the stack pointer of the sysexit.
+    grep -q 'K2GO-617: the chained syscall' "$SYSD/syscall.c" \
+        || { awk '/^\t\t\t\trestart_current_syscall_as_chained\(tracee\);$/ && !p {
+                print
+                print ""
+                print "\t\t\t\t/* K2GO-617: the chained syscall starts at the"
+                print "\t\t\t\t * sysexit stop of this syscall, so ask for that"
+                print "\t\t\t\t * stop.  With seccomp, the sysenter can come from"
+                print "\t\t\t\t * the seccomp event with PTRACE_CONT: the status"
+                print "\t\t\t\t * and the stack pointer were then reset above, no"
+                print "\t\t\t\t * sysexit stop came, and the next syscall of the"
+                print "\t\t\t\t * tracee was read as this sysexit (arm64 Linux"
+                print "\t\t\t\t * older than 3.19, 32-bit tracee).  */"
+                print "\t\t\t\tif (suppressed_syscall_status) {"
+                print "\t\t\t\t\ttracee->status = suppressed_syscall_status;"
+                print "\t\t\t\t\tpoke_reg(tracee, STACK_POINTER, peek_reg(tracee, MODIFIED, STACK_POINTER));"
+                print "\t\t\t\t}"
+                print "\t\t\t\ttracee->restart_how = PTRACE_SYSCALL;"
+                p=1; next } { print }' "$SYSD/syscall.c" > "$SYSD/syscall.c.tmp" && mv "$SYSD/syscall.c.tmp" "$SYSD/syscall.c"; }
+    grep -q 'K2GO-617: the chained syscall' "$SYSD/syscall.c" || { echo "!! [IIAB] syscall/syscall.c anchor 'restart_current_syscall_as_chained(tracee);' not found"; exit 1; }
+
+    # 11) K2GO-617: keep the sysexit stop after a sysenter that the seccomp event handled. On a
+    #     kernel older than 4.8 the seccomp stop comes before the sysenter stop, and PRoot skips
+    #     that sysenter stop. An event stop between the two stages (PTRACE_EVENT_FORK of clone)
+    #     then restarted the tracee with PTRACE_CONT, the sysexit of clone was lost, and the
+    #     seccomp event of the next syscall failed the IS_IN_SYSENTER assertion. PRoot aborted,
+    #     and the app started it again with seccomp off (3.18 and 4.4 in QEMU, Nokia 6).
+    grep -q 'K2GO-617: the sysexit stop of this' "$TRD/event.c" \
+        || { awk '{ print }
+            prev ~ /^\t\t\t\t\ttracee->seccomp_already_handled_enter = false;$/ && /^\t\t\t\t\ttracee->restart_how = PTRACE_SYSCALL;$/ && !p {
+                print ""
+                print "\t\t\t\t\t/* K2GO-617: the sysexit stop of this syscall"
+                print "\t\t\t\t\t * is still to come.  Without this, an event"
+                print "\t\t\t\t\t * stop between the two stages (PTRACE_EVENT_FORK"
+                print "\t\t\t\t\t * of clone) restarted the tracee with"
+                print "\t\t\t\t\t * PTRACE_CONT, the sysexit was lost, and the"
+                print "\t\t\t\t\t * seccomp event of the next syscall failed the"
+                print "\t\t\t\t\t * IS_IN_SYSENTER assertion (Linux older than"
+                print "\t\t\t\t\t * 4.8).  */"
+                print "\t\t\t\t\ttracee->sysexit_pending = true;"
+                p=1 }
+            { prev = $0 }' "$TRD/event.c" > "$TRD/event.c.tmp" && mv "$TRD/event.c.tmp" "$TRD/event.c"; }
+    grep -q 'K2GO-617: the sysexit stop of this' "$TRD/event.c" || { echo "!! [IIAB] tracee/event.c anchor 'seccomp_already_handled_enter = false;' not found"; exit 1; }
+
     # --- ADFA-5334 (ADR-5334): translate fchmodat2 (452) like fchmodat, mirroring faccessat2. ---
     # glibc>=2.39 restores directory modes via fchmodat2; proot passes it through untranslated, so
     # recursive perms-preserving copies (tar -x / cp -a) fail under proot on kernel>=6.6 build hosts.

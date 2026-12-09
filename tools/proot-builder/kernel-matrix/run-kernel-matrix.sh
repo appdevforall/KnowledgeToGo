@@ -121,9 +121,9 @@ for k in $KERNELS; do
 done
 
 # --- Report ---
-printf '%-6s %-12s %-24s %-5s %s\n' KERNEL ABI TEST RESULT DETAIL
+printf '%-6s %-18s %-24s %-5s %s\n' KERNEL ABI TEST RESULT DETAIL
 while IFS='|' read -r _ kern abi test res detail; do
-    printf '%-6s %-12s %-24s %-5s %s\n' "$kern" "$abi" "$test" "$res" "$detail"
+    printf '%-6s %-18s %-24s %-5s %s\n' "$kern" "$abi" "$test" "$res" "$detail"
     [ "$res" = FAIL ] && FAILED=$((FAILED + 1))
 done < "$RESULTS"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
