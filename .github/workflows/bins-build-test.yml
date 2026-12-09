@@ -183,7 +183,7 @@ jobs:
 
   # K2GO-595: gate on real kernels. The runners have a new kernel, and proot only fakes uname, so a
   # fault for old phones (the NDK r30 arc4random, K2GO-594) passed the smoke test. This job boots
-  # pinned kernels from 3.16 to 6.12 in QEMU and runs the bundle and each build customization on
+  # pinned kernels from 3.10 to 6.12 in QEMU and runs the bundle and each build customization on
   # both ABIs. A failure blocks the publish job of bins-1-build.yml.
   kernel-matrix:
     name: Native binaries on real kernels (K2GO-595)

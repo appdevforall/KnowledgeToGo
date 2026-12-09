@@ -46,7 +46,11 @@ fetch() {
     [ -n "${sha:-}" ] || { echo "ERROR: $name is not in kernels.lock" >&2; exit 2; }
     f="$CACHE/$name.deb"
     if [ ! -f "$f" ] || [ "$(sha256sum < "$f" | cut -d' ' -f1)" != "$sha" ]; then
-        curl -sSfL --retry 3 -o "$f.part" "$url"
+        # fetch runs in $(...), where set -e does not apply: check each step.
+        case "$url" in
+            *'?format=TEXT') curl -sSfL --retry 3 "$url" | base64 -d > "$f.part" ;;   # googlesource
+            *) curl -sSfL --retry 3 -o "$f.part" "$url" ;;
+        esac || { rm -f "$f.part"; echo "ERROR: download of $name failed: $url" >&2; exit 1; }
         mv "$f.part" "$f"
     fi
     [ "$(sha256sum < "$f" | cut -d' ' -f1)" = "$sha" ] \
@@ -105,7 +109,11 @@ FAILED=0
 for k in $KERNELS; do
     deb="$(fetch "$k")"
     rm -rf "$WORK/k"; mkdir -p "$WORK/k"
-    dpkg-deb --fsys-tarfile "$deb" | tar -x -C "$WORK/k" --wildcards './boot/vmlinuz-*'
+    if dpkg-deb --info "$deb" >/dev/null 2>&1; then
+        dpkg-deb --fsys-tarfile "$deb" | tar -x -C "$WORK/k" --wildcards './boot/vmlinuz-*'
+    else
+        mkdir -p "$WORK/k/boot"; cp "$deb" "$WORK/k/boot/vmlinuz-$k-raw"   # raw Image (AOSP prebuilt)
+    fi
     vmlinuz="$(ls "$WORK"/k/boot/vmlinuz-*)"
     log="$WORK/vm-$k.log"
     echo ">> kernel $k: booting $(basename "$vmlinuz")"

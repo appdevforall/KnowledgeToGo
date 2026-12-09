@@ -15,6 +15,13 @@ mount -t proc proc /proc
 mount -t sysfs sys /sys
 mount -t devtmpfs dev /dev 2>/dev/null
 mount -t tmpfs tmp /tmp
+# A kernel with no devtmpfs (the AOSP emulator kernels: on Android, ueventd makes the nodes) gives
+# an empty /dev. bionic arc4random then aborts: getrandom has no entropy yet in a new VM, and the
+# fallback /dev/urandom is missing. Make the nodes that ueventd makes on a phone.
+[ -c /dev/urandom ] || {
+    mknod -m 666 /dev/null c 1 3; mknod -m 666 /dev/zero c 1 5; mknod -m 666 /dev/random c 1 8
+    mknod -m 666 /dev/urandom c 1 9; mknod -m 666 /dev/tty c 5 0; mknod -m 600 /dev/console c 5 1
+} 2>/dev/null
 
 KNAME="$(sed -n 's/.*k2go\.kernel=\([^ ]*\).*/\1/p' /proc/cmdline)"
 REL="$(uname -r)"
