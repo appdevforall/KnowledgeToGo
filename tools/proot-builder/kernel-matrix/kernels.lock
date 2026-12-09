@@ -1,11 +1,23 @@
 # kernels.lock: the pinned inputs of run-kernel-matrix.sh (K2GO-595).
 # <name> <sha256> <url>
-# Kernels: arm64 kernel packages of Debian and Ubuntu, used only for their vmlinuz. Each one is a
-# real Linux version that phones in the support range run: 3.16 (older than 3.18), 4.4 and 4.9
-# (older than 4.14, no MADV_WIPEONFORK), 4.15 (older than 5.1, no futex_time64), 6.12 (newer than
-# 6.6, has fchmodat2). The arm64 kernels also run armeabi-v7a programs (32-bit compat), as phones do.
-# URLs are archives that do not delete files (archive.debian.org, snapshot.debian.org, ports.ubuntu.com).
+# Kernels: arm64 kernel packages of Debian and Ubuntu, used only for their vmlinuz, and 2 Android
+# kernels (3.10, 3.18, below). Each one is a real Linux version that phones in the support range
+# run: 3.16 (older than 3.18), 4.4 and 4.9 (older than 4.14, no MADV_WIPEONFORK), 4.15 (older than
+# 5.1, no futex_time64), 6.12 (newer than 6.6, has fchmodat2). The arm64 kernels also run
+# armeabi-v7a programs (32-bit compat), as phones do.
+# URLs are archives that do not delete files (archive.debian.org, snapshot.debian.org,
+# ports.ubuntu.com, android.googlesource.com commit ids: android-7.1.2_r1 and android-8.1.0_r1).
+# 3.10: the arm64 kernel of the Android 7.1.2 emulator (AOSP prebuilts/qemu-kernel), a raw Image.
+# It is an Android kernel: the only 3.10 in the matrix, the oldest kernel that minSdk 24 admits.
+# rsync-copy on it tests the rename fallback (K2GO-617: renameat2 needs Linux 3.15).
+# googlesource gives a file as base64 (?format=TEXT); the SHA-256 is of the decoded Image.
+3.10 37fad4fc6c513a6baa54314a818b849d76b2bce66e2452036de73b28077508b2 https://android.googlesource.com/platform/prebuilts/qemu-kernel/+/370cf705185dd0d7cd4284a765f8dbe509387396/arm64/kernel-qemu?format=TEXT
 3.16 3700cbd91e48468843a2d5041b32a8ad0f56b15864fcb0bab5398016c639a981 http://archive.debian.org/debian/pool/main/l/linux/linux-image-3.16.0-6-arm64_3.16.56-1+deb8u1_arm64.deb
+# 3.18: the arm64 kernel of the Android 8.1 emulator (AOSP, 3.18.74), a raw Image. An Android kernel
+# with the arm64 seccomp backport and no NT_ARM_SYSTEM_CALL (upstream 3.19), as on Android 7 to 9
+# phones with 3.18 (Nokia 6). No Debian or Ubuntu arm64 kernel has this pair. The arm64-lib32 tests
+# on it test the PRoot sysexit fix (K2GO-617, build_static.sh step 10).
+3.18 569f594d7f8d0ff02165ede187e40a801dea442c03b8ccef7d59c93b89fa9a06 https://android.googlesource.com/platform/prebuilts/qemu-kernel/+/87e7c6027290300bfb92c082c4fa622e78b03359/arm64/3.18/kernel-qemu2?format=TEXT
 4.4 6a379a0d4d1d329a839c15c1656bb498301707d00dd35a227b58cb42b41392df http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-image-4.4.0-210-generic_4.4.0-210.242_arm64.deb
 4.9 100871e08955bc1d4f7d15faaa2a23c4a7345fb30ca2ed84434cebef87ba538f http://archive.debian.org/debian/pool/main/l/linux/linux-image-4.9.0-13-arm64_4.9.228-1_arm64.deb
 4.15 64bcc0255f9dfbc69365bf44ccbe32419b9ebddb9c39309256755a085a90dd0a http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-image-4.15.0-213-generic_4.15.0-213.224_arm64.deb

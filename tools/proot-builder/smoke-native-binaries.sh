@@ -150,7 +150,7 @@ fi
 
 # 1c) Old-kernel contract: the NDK r30 libc.a arc4random aborts at start when
 # madvise(MADV_WIPEONFORK) fails (Linux older than 4.14). build_static.sh replaces it
-# (ndk-static-arc4random.sh), so its abort text must not be in a static binary. This
+# (ndk-static-libc.sh), so its abort text must not be in a static binary. This
 # host has a new kernel and cannot show the abort, so the check reads the file: the
 # abort text, or the ChaCha constant that only the NDK arc4random carries.
 no_wipeonfork_abort() {

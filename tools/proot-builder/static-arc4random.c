@@ -3,7 +3,7 @@
  * Author    : AppDevForAll
  * Copyright : Copyright (c) 2026 AppDevForAll
  *
- * ndk-static-arc4random.sh puts this object in the NDK libc.a in place of
+ * ndk-static-libc.sh puts this object in the NDK libc.a in place of
  * arc4random.o and arc4random_uniform.o. Why: the NDK r30 bionic calls
  * madvise(MADV_WIPEONFORK) in arc4random and aborts when the call fails.
  * MADV_WIPEONFORK needs Linux 4.14, and every static program calls arc4random
