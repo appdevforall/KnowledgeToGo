@@ -94,7 +94,7 @@ async function accountPresent(service: ServiceName, username: string): Promise<b
         return s.reachable ? s.adminExists : null;
     }
     if (service !== 'calibre') return null;   // Kolibri answers it in the sign-in itself (above)
-    const code = await exitCode(CALIBRE_PY, ['-c', CALIBRE_HAS, CALIBRE_DB], { K2GO_USER: username });
+    const code = await exitCode(calibrePython(), ['-c', CALIBRE_HAS, CALIBRE_DB], { K2GO_USER: username });
     return code === 0 ? true : code === 3 ? false : null;
 }
 
@@ -122,7 +122,20 @@ function run(cmd: string, args: string[], env: Record<string, string> = {}): Pro
     });
 }
 
-const CALIBRE_PY = '/usr/local/calibre-web-py3/bin/python3';
+// The Calibre-Web venv is in the .venv subdirectory of the checkout. A box that was installed
+// before that change has the venv in the checkout itself, until the role runs again and moves it.
+// The two paths do not exist together, so the file on the disk tells which layout the box has.
+const CALIBRE_PY_PATHS = [
+    '/usr/local/calibre-web-py3/.venv/bin/python3',
+    '/usr/local/calibre-web-py3/bin/python3',
+];
+
+/** The python of the Calibre-Web venv on this box. When neither exists, the first path: the run
+ *  then fails with ENOENT, and the caller reports it. */
+export function calibrePython(exists: (p: string) => boolean = fs.existsSync): string {
+    return CALIBRE_PY_PATHS.find((p) => exists(p)) ?? CALIBRE_PY_PATHS[0];
+}
+
 const CALIBRE_DB = '/library/calibre-web/config/app.db';
 // Same hash function as Calibre-Web's own `cps.py -s`, but it also sets the factory password, which
 // Calibre-Web's password policy refuses. The password comes in the environment, not in argv.
@@ -160,7 +173,7 @@ export const setServicePassword: SetPassword = (service, username, password) => 
         return run('kolibri', ['manage', 'shell', '-c', KOLIBRI_SET],
             { ...secret, KOLIBRI_HOME: process.env.KOLIBRI_HOME || '/library/kolibri/' });
     }
-    if (service === 'calibre') return run(CALIBRE_PY, ['-c', CALIBRE_SET, CALIBRE_DB], secret);
+    if (service === 'calibre') return run(calibrePython(), ['-c', CALIBRE_SET, CALIBRE_DB], secret);
     // The Forgejo CLI takes the password only in argv. Without --must-change-password=false it forces
     // a change at the next sign-in, and auto-login stops working.
     return run('/usr/sbin/runuser', ['-u', 'forgejo', '--', '/library/forgejo/forgejo',

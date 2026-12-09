@@ -168,3 +168,12 @@ test('http status per error code', () => {
     assert.equal(pw.httpStatusFor('unreachable'), 503);
     assert.equal(pw.httpStatusFor('set_failed'), 500);
 });
+
+test('calibrePython: the .venv layout first, the old in-checkout venv second (K2GO-618)', () => {
+    const only = (p: string) => (q: string) => q === p;
+    assert.equal(pw.calibrePython(only('/usr/local/calibre-web-py3/.venv/bin/python3')),
+        '/usr/local/calibre-web-py3/.venv/bin/python3');
+    assert.equal(pw.calibrePython(only('/usr/local/calibre-web-py3/bin/python3')),
+        '/usr/local/calibre-web-py3/bin/python3');
+    assert.equal(pw.calibrePython(() => false), '/usr/local/calibre-web-py3/.venv/bin/python3');
+});
