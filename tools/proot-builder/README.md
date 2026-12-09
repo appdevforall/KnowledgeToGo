@@ -98,7 +98,7 @@ proot runs with the options of the app (`PRootEngine`), and each proot test runs
 modes of the app. Both must pass:
 - Seccomp on (`<abi>`). When proot aborts with one of the markers of `SeccompFailure.java`, the
   app falls back to `PROOT_NO_SECCOMP=1` (ADFA-5362) and the box runs slower. Here that abort is
-  a FAIL (K2GO-608: the fallback hid a proot bug on 3.18 and 4.4).
+  a FAIL (K2GO-617: the fallback hid a proot bug on 3.18 and 4.4).
 - Seccomp off (`<abi>-nosec`): the fallback of the app. A phone with a vendor kernel can still
   need it. Its result lines say "seccomp off".
 

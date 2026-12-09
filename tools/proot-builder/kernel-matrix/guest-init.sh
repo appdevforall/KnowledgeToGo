@@ -35,7 +35,7 @@ check() { # abi test detail-on-fail command...
 # A proot test, in the two modes of the app (ADFA-5362, PRootEngine + SeccompFailure):
 # 1. Seccomp on (<abi>): the app starts proot so. When proot aborts with one of its seccomp
 #    markers, the app falls back to mode 2 for the next launches, and the box runs slower. That
-#    abort is a FAIL: the fallback hid a proot bug on Linux older than 4.8 (K2GO-608).
+#    abort is a FAIL: the fallback hid a proot bug on Linux older than 4.8 (K2GO-617).
 # 2. Seccomp off (<abi>-nosec, PROOT_NO_SECCOMP=1): the fallback of the app. Phones with a vendor
 #    kernel can still need it, so it must also pass. Its result lines say "seccomp off".
 # The markers come from SeccompFailure.java (run-kernel-matrix.sh writes them to
@@ -205,7 +205,7 @@ done
 # A 32-bit library on the arm64 app (K2GO-571): the arm64 proot runs the 32-bit programs with its
 # 32-bit loader. The app filter of Android 8 to 10 has a 32-bit part, so the same futex_time64
 # tests apply. On arm64 Linux older than 3.19, proot cannot change the syscall number of a 32-bit
-# program and uses its chained-syscall workaround (K2GO-608: build_static.sh step 10).
+# program and uses its chained-syscall workaround (K2GO-617: build_static.sh step 10).
 B=/k2go/arm64-v8a
 R=/r/armeabi-v7a
 # ptest runs each test in both modes (arm64-lib32 and arm64-lib32-nosec).
