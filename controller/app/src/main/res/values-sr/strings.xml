@@ -1726,4 +1726,10 @@
     <string name="k2go_clone_link_not_sharing">Дељење није укључено. Додирните Започни дељење да бисте поново делили.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Други телефон копира преко Wi-Fi мреже: послато %1$s, у просеку %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Пренос података: послато %1$s, %2$s</string>
+    <string name="k2go_theme_sec_colors">Боје</string>
+    <string name="k2go_screensaver_title">Чувар екрана</string>
+    <string name="k2go_screensaver_sub">Када нико не користи апликацију, покретна слика штити екран.</string>
+    <string name="k2go_screensaver_sub2">Један додир вас враћа назад. Телефон се не закључава.</string>
+    <string name="k2go_screensaver_delay">Покрени након: %1$d мин</string>
+    <string name="k2go_screensaver_delay_desc">Минути без коришћења пре покретања чувара екрана</string>
 </resources>

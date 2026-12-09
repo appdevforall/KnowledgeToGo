@@ -1731,4 +1731,10 @@
     <string name="k2go_clone_link_not_sharing">Kò sí pípínni. Tẹ Bẹ̀rẹ̀ pípínni láti pín lẹ́ẹ̀kan sí i.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Fóònù kejì ń dàkọ nípasẹ̀ Wi-Fi: a ti fi %1$s ránṣẹ́, ìwọ̀n àárín %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Ó ń gbé dátà: a ti fi %1$s ránṣẹ́, %2$s</string>
+    <string name="k2go_theme_sec_colors">Àwọn àwọ̀</string>
+    <string name="k2go_screensaver_title">Ààbò ojú-ìbòjú</string>
+    <string name="k2go_screensaver_sub">Nígbà tí kò sí ẹni tó ń lo áàpù, àwòrán tó ń rìn ń dáàbò bo ojú-ìbòjú.</string>
+    <string name="k2go_screensaver_sub2">Ìfọwọ́kàn kan yóò mú ọ padà. Fóònù kò ní tì.</string>
+    <string name="k2go_screensaver_delay">Bẹ̀rẹ̀ lẹ́yìn: ìṣẹ́jú %1$d</string>
+    <string name="k2go_screensaver_delay_desc">Ìṣẹ́jú láìlò kí ààbò ojú-ìbòjú tó bẹ̀rẹ̀</string>
 </resources>

@@ -1731,4 +1731,10 @@
     <string name="k2go_clone_link_not_sharing">Nebendrinama. Palieskite Pradėti bendrinti, kad bendrintumėte dar kartą.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Kitas telefonas kopijuoja per Wi-Fi: išsiųsta %1$s, vidutiniškai %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Perduodami duomenys: išsiųsta %1$s, %2$s</string>
+    <string name="k2go_theme_sec_colors">Spalvos</string>
+    <string name="k2go_screensaver_title">Ekrano užsklanda</string>
+    <string name="k2go_screensaver_sub">Kai programos niekas nenaudoja, judantis vaizdas saugo ekraną.</string>
+    <string name="k2go_screensaver_sub2">Vienas palietimas jus sugrąžina. Telefonas neužrakinamas.</string>
+    <string name="k2go_screensaver_delay">Pradėti po: %1$d min.</string>
+    <string name="k2go_screensaver_delay_desc">Minutės be naudojimo, kol įsijungs ekrano užsklanda</string>
 </resources>

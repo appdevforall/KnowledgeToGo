@@ -1722,4 +1722,10 @@
     <string name="k2go_clone_link_not_sharing">Deler ikke. Trykk på Start deling for å dele igjen.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Den andre telefonen kopierer over Wi-Fi: %1$s sendt, i snitt %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Overfører data: %1$s sendt, %2$s</string>
+    <string name="k2go_theme_sec_colors">Farger</string>
+    <string name="k2go_screensaver_title">Skjermsparer</string>
+    <string name="k2go_screensaver_sub">Når ingen bruker appen, beskytter et bilde i bevegelse skjermen.</string>
+    <string name="k2go_screensaver_sub2">Ett trykk tar deg tilbake. Telefonen låses ikke.</string>
+    <string name="k2go_screensaver_delay">Start etter: %1$d min</string>
+    <string name="k2go_screensaver_delay_desc">Minutter uten bruk før skjermspareren starter</string>
 </resources>

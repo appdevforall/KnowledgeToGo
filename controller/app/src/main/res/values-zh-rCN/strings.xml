@@ -1712,4 +1712,10 @@
     <string name="k2go_clone_link_not_sharing">未在共享。点按开始共享即可再次共享。</string>
     <string name="k2go_clone_link_peer_sending_wifi">另一部手机正在通过 Wi-Fi 复制：已发送 %1$s，平均 %2$s。</string>
     <string name="k2go_clone_link_usb_sending">正在传输数据：已发送 %1$s，%2$s</string>
+    <string name="k2go_theme_sec_colors">颜色</string>
+    <string name="k2go_screensaver_title">屏幕保护程序</string>
+    <string name="k2go_screensaver_sub">无人使用应用时，移动的图像会保护屏幕。</string>
+    <string name="k2go_screensaver_sub2">轻触一次即可返回。手机不会锁定。</string>
+    <string name="k2go_screensaver_delay">开始时间：%1$d 分钟后</string>
+    <string name="k2go_screensaver_delay_desc">屏幕保护程序启动前的未使用分钟数</string>
 </resources>

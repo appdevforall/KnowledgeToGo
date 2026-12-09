@@ -1725,4 +1725,10 @@
     <string name="k2go_clone_link_not_sharing">શેર થઈ રહ્યું નથી. ફરીથી શેર કરવા માટે શેર કરવાનું શરૂ કરો પર ટૅપ કરો.</string>
     <string name="k2go_clone_link_peer_sending_wifi">બીજો ફોન Wi-Fi દ્વારા કૉપિ કરી રહ્યો છે: %1$s મોકલ્યા, સરેરાશ %2$s.</string>
     <string name="k2go_clone_link_usb_sending">ડેટા લઈ જઈ રહ્યું છે: %1$s મોકલ્યા, %2$s</string>
+    <string name="k2go_theme_sec_colors">રંગો</string>
+    <string name="k2go_screensaver_title">સ્ક્રીનસેવર</string>
+    <string name="k2go_screensaver_sub">જ્યારે કોઈ એપનો ઉપયોગ ન કરે, ત્યારે એક ફરતી છબી સ્ક્રીનનું રક્ષણ કરે છે.</string>
+    <string name="k2go_screensaver_sub2">એક સ્પર્શ તમને પાછા લાવે છે. ફોન લૉક થતો નથી.</string>
+    <string name="k2go_screensaver_delay">આ પછી શરૂ કરો: %1$d મિનિટ</string>
+    <string name="k2go_screensaver_delay_desc">સ્ક્રીનસેવર શરૂ થાય તે પહેલાં ઉપયોગ વિનાની મિનિટો</string>
 </resources>

@@ -1732,4 +1732,10 @@
     <string name="k2go_clone_link_not_sharing">Hakuna kushiriki. Gusa Anza kushiriki ili kushiriki tena.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Simu nyingine inanakili kupitia Wi-Fi: %1$s zimetumwa, wastani wa %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Inabeba data: %1$s zimetumwa, %2$s</string>
+    <string name="k2go_theme_sec_colors">Rangi</string>
+    <string name="k2go_screensaver_title">Kiokoa skrini</string>
+    <string name="k2go_screensaver_sub">Mtu yeyote asipotumia programu, picha inayosogea hulinda skrini.</string>
+    <string name="k2go_screensaver_sub2">Mguso mmoja unakurudisha. Simu haifungwi.</string>
+    <string name="k2go_screensaver_delay">Anza baada ya: dakika %1$d</string>
+    <string name="k2go_screensaver_delay_desc">Dakika bila matumizi kabla kiokoa skrini kuanza</string>
 </resources>

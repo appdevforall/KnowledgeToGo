@@ -1713,4 +1713,10 @@
     <string name="k2go_clone_link_not_sharing">Nu se partajează. Atingeți Începe partajarea pentru a partaja din nou.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Celălalt telefon copiază prin Wi-Fi: %1$s trimiși, în medie %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Transfer de date: %1$s trimiși, %2$s</string>
+    <string name="k2go_theme_sec_colors">Culori</string>
+    <string name="k2go_screensaver_title">Economizor de ecran</string>
+    <string name="k2go_screensaver_sub">Când nimeni nu folosește aplicația, o imagine în mișcare protejează ecranul.</string>
+    <string name="k2go_screensaver_sub2">O atingere te aduce înapoi. Telefonul nu se blochează.</string>
+    <string name="k2go_screensaver_delay">Pornește după: %1$d min</string>
+    <string name="k2go_screensaver_delay_desc">Minute fără utilizare înainte de pornirea economizorului de ecran</string>
 </resources>

@@ -1712,4 +1712,10 @@
     <string name="k2go_clone_link_not_sharing">공유하고 있지 않습니다. 다시 공유하려면 공유 시작을 탭하세요.</string>
     <string name="k2go_clone_link_peer_sending_wifi">다른 휴대폰이 Wi-Fi로 복사 중: %1$s 전송됨, 평균 %2$s.</string>
     <string name="k2go_clone_link_usb_sending">데이터 전송 중: %1$s 전송됨, %2$s</string>
+    <string name="k2go_theme_sec_colors">색상</string>
+    <string name="k2go_screensaver_title">화면 보호기</string>
+    <string name="k2go_screensaver_sub">아무도 앱을 사용하지 않으면 움직이는 이미지가 화면을 보호합니다.</string>
+    <string name="k2go_screensaver_sub2">한 번 터치하면 돌아옵니다. 휴대폰은 잠기지 않습니다.</string>
+    <string name="k2go_screensaver_delay">시작: %1$d분 후</string>
+    <string name="k2go_screensaver_delay_desc">화면 보호기가 시작되기 전까지 사용하지 않은 시간(분)</string>
 </resources>

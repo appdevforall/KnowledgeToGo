@@ -175,7 +175,9 @@ public class LibraryActivity extends AppCompatActivity
                     || CloneSendSession.isActive())) {   // ADFA-4960: also a live SEND
             currentTab = R.id.nav_clone;
         }
-        showTab(currentTab);
+        // A recreate (theme, language, process restore) keeps the fragments and the back stack that
+        // FragmentManager restored, so an open Settings sub-screen comes back with its whole path.
+        if (savedInstanceState == null) showTab(currentTab);
         syncSelection(currentTab);
 
         bootGate = findViewById(R.id.k2go_boot_gate);

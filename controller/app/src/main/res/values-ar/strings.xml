@@ -1716,4 +1716,10 @@
     <string name="k2go_clone_link_not_sharing">لا توجد مشاركة الآن. اضغط بدء المشاركة للمشاركة مرة أخرى.</string>
     <string name="k2go_clone_link_peer_sending_wifi">الهاتف الآخر ينسخ عبر Wi-Fi: تم إرسال %1$s، بمتوسط %2$s.</string>
     <string name="k2go_clone_link_usb_sending">نقل البيانات: تم إرسال %1$s، %2$s</string>
+    <string name="k2go_theme_sec_colors">الألوان</string>
+    <string name="k2go_screensaver_title">شاشة التوقف</string>
+    <string name="k2go_screensaver_sub">عندما لا يستخدم أحد التطبيق، تحمي صورة متحركة الشاشة.</string>
+    <string name="k2go_screensaver_sub2">لمسة واحدة تعيدك. لا يُقفل الهاتف.</string>
+    <string name="k2go_screensaver_delay">البدء بعد: %1$d د</string>
+    <string name="k2go_screensaver_delay_desc">عدد الدقائق دون استخدام قبل بدء شاشة التوقف</string>
 </resources>

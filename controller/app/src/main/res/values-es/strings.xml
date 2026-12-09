@@ -1789,4 +1789,10 @@
     <string name="k2go_clone_link_not_sharing">No se está compartiendo. Toca Empezar a compartir para compartir de nuevo.</string>
     <string name="k2go_clone_link_peer_sending_wifi">El otro teléfono está copiando por Wi-Fi: %1$s enviados, %2$s en promedio.</string>
     <string name="k2go_clone_link_usb_sending">Transfiriendo datos: %1$s enviados, %2$s</string>
+    <string name="k2go_theme_sec_colors">Colores</string>
+    <string name="k2go_screensaver_title">Protector de pantalla</string>
+    <string name="k2go_screensaver_sub">Cuando nadie usa la app, una imagen en movimiento protege la pantalla.</string>
+    <string name="k2go_screensaver_sub2">Un toque te regresa. El teléfono no se bloquea.</string>
+    <string name="k2go_screensaver_delay">Empezar después de: %1$d min</string>
+    <string name="k2go_screensaver_delay_desc">Minutos sin uso antes de que empiece el protector de pantalla</string>
 </resources>
