@@ -12,13 +12,17 @@ Remove the Calibre-Web checkout /usr/local/calibre-web-py3 -- if 'calibreweb_src
 Does the Calibre-Web checkout /usr/local/calibre-web-py3 exist?
 Migrate an old in-checkout virtual environment to /usr/local/calibre-web-py3/.venv
 Remove previous virtual environment /usr/local/calibre-web-py3/.venv -- if 'calibreweb_venv_wipe: True'
+Remove previous virtual environment /usr/local/calibre-web-py3 -- if 'calibreweb_venv_wipe: True'
+Does /usr/local/calibre-web-py3 exist?
 git clone Calibre-Web (master) from https://github.com/iiab/calibre-web to /usr/local/calibre-web-py3 (~217 MB initially, ~384+ MB later) -- if /usr/local/calibre-web-py3 doesn't exist
+git clone Calibre-Web (master) from https://github.com/iiab/calibre-web to /usr/local/calibre-web-py3 (~217 MB initially, ~384+ MB later) -- if /usr/local/calibre-web-py3 doesns't exist
 K2Go: remove the local-ingest registration from cps/main.py before git pull -- if /usr/local/calibre-web-py3 exists
 cd /usr/local/calibre-web-py3 ; git pull https://github.com/iiab/calibre-web master --no-rebase --no-edit -- if /usr/local/calibre-web-py3 exists
 K2Go: add the local-ingest route to Calibre-Web (fails if the registration no longer fits cps/main.py)
 debug
 If Calibre-Web is being enhanced with audio/video "books" too, install/upgrade additional prereqs -- SEE https://github.com/iiab/calibre-web/wiki
 Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment /usr/local/calibre-web-py3/.venv
+Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment /usr/local/calibre-web-py3
 Install /etc/systemd/system/calibre-web.service from template
 Update the pdsm Calibre-Web wrapper for the .venv layout (proot)
 Ensure log dir exists for Calibre-Web (proot)
