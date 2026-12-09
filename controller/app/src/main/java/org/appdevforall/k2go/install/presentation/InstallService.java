@@ -978,9 +978,12 @@ public final class InstallService extends Service {
         // K2GO-464: refresh the stale rootfs apt index before the runrole, or a pinned dep 404s as the
         // box ages. Best-effort (short timeout, || true) so an offline/local-only install still runs.
         // K2GO-593: a Cancel SIGKILLs the runrole, also during dpkg; finish any interrupted dpkg first.
+        // K2GO-618: on a rootfs with the old calibre-web role, let the role's git pull run (Retry).
+        final String preStep = org.appdevforall.k2go.install.domain.CalibreWebGitignore.preStep(nextModule);
         final String installCmd =
                 "DEBIAN_FRONTEND=noninteractive dpkg --force-confdef --force-confold --configure -a < /dev/null || true ; "
-                + "apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 update || true ; " + runroleCmd;
+                + "apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 update || true ; "
+                + (preStep == null ? "" : preStep + " ; ") + runroleCmd;
 
         // K2GO-394: the runrole (post-processing) as a deferred step. For maps it runs only AFTER the
         // base maps are downloaded through dash-node (the gate below); other modules run it at once.
