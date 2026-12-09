@@ -370,6 +370,32 @@ Each known failure names its cause and the phone that must act.
   Retry keeps the pairing code until it is refused or the share stops (`SyncListener.onFailed`).
   Next: PR 3 (status channel, decisions D1 to D3 and D6 taken on 2026-12-04).
 
+**Slice: screensaver (`org.appdevforall.k2go.screensaver`)**
+A phone that runs as a server keeps its screen on for hours: after an idle time with the app in
+front, a dark moving drawing covers the screen against burn-in. It never locks the phone.
+
+- `domain/`: `IdlePolicy` (the idle time: 15 to 60 min in steps of 15, 15 by default; show, restart
+  the timer, or wait),
+  `ScreenPlaces` (12 places of the drawing that reach every edge), `ScreensaverSettings` (port).
+  Pure JVM, unit-tested.
+- `data/ScreensaverPrefs`: SharedPreferences "screensaver" (`enabled`, `timeout_ms`), the one source
+  of the choices. Settings > Theme writes it; a debug build can store a short time with `run-as`.
+- `presentation/`: `IdleWatcher` (the one owner of "last input"; it wraps each window callback and
+  takes the screen in front from `ForegroundActivityHolder`), `ScreensaverActivity` (window
+  brightness 0.03, lowest refresh rate, no system bars, the screen kept on only on a charger,
+  a tap closes it), `TraceView` (reads the logo paths from `splash_logo.xml`, no copy) with
+  `TraceCycle` and `LogoRoles` (pure, tested).
+- Settings: `apptheme/presentation/ThemeSettingsFragment` (Theme is a sub-screen: colour theme with
+  `ThemeSettingsViewModel` over the `apptheme/domain` port `ThemePreference` (`data/AppThemePreference`
+  on `AppThemeController`), then `ScreensaverSettingsSection` with `ScreensaverSettingsViewModel`: a
+  switch and a 15-60 min slider).
+- **Seams:** `IIABApplication` registers the watcher; a screen that must not be covered implements
+  `ScreensaverBlocker` (today `PortalActivity` during a full-screen video; audio does not block, by
+  decision). On a recreate `LibraryActivity` keeps the back stack that FragmentManager restores (it
+  builds the tab only on a fresh start), so a Settings sub-screen comes back with its whole path.
+- Known limits: input on a Dialog window or text from the soft keyboard (`commitText`) does not
+  restart the idle time.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

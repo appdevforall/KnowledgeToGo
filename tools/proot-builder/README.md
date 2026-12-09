@@ -88,16 +88,21 @@ futex in place of the trapped call (32-bit Go programs crashed). `futex_time64-t
 wait must last its full timeout (3 x 0.9 s), so proot must copy the timeout in the 32-bit layout.
 arm64 3.16 has no seccomp filters, so the filter tests are a SKIP there.
 The `arm64-lib32` pass runs the 32-bit programs with the arm64 proot and its 32-bit loader (a
-32-bit library on the arm64 app, K2GO-571), once with seccomp and once with
-`PROOT_NO_SECCOMP=1` (`arm64-lib32-nosec`).
+32-bit library on the arm64 app, K2GO-571), in both modes (`arm64-lib32` and
+`arm64-lib32-nosec`, see below).
 Not covered here: an arm64 kernel older than 3.19 with seccomp filters (a vendor 3.18 on a phone).
 On such a kernel proot cannot change the syscall number of a 32-bit program, so it runs the call
 with arguments that fail and chains the translated call. Check that case on a real phone.
 
-proot runs with the options of the app (`PRootEngine`) and with its seccomp fallback
-(ADFA-5362): when proot aborts with one of the markers of `SeccompFailure.java`, the test
-runs again with `PROOT_NO_SECCOMP=1`, and the result line says "seccomp off". The kernel
-4.4 needs it. Any other failure, or a VM that does not end, fails the script. In
+proot runs with the options of the app (`PRootEngine`), and each proot test runs in the two
+modes of the app. Both must pass:
+- Seccomp on (`<abi>`). When proot aborts with one of the markers of `SeccompFailure.java`, the
+  app falls back to `PROOT_NO_SECCOMP=1` (ADFA-5362) and the box runs slower. Here that abort is
+  a FAIL (K2GO-617: the fallback hid a proot bug on 3.18 and 4.4).
+- Seccomp off (`<abi>-nosec`): the fallback of the app. A phone with a vendor kernel can still
+  need it. Its result lines say "seccomp off".
+
+Any other failure, or a VM that does not end, fails the script. In
 `bins-1-build.yml` the job `kernel-matrix` (in `bins-build-test.yml`) must pass before `publish`.
 
 Needs: `qemu-system-aarch64`, `cpio`, `dpkg-deb`, `curl`, `aarch64-linux-gnu-gcc` and

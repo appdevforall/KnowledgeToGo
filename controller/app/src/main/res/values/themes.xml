@@ -48,4 +48,12 @@
         <item name="android:navigationBarColor">@color/splash_bg</item>
         <item name="android:windowNoTitle">true</item>
     </style>
+
+    <style name="Theme.K2Go.Screensaver" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/screensaver_background</item>
+        <item name="android:statusBarColor">@color/screensaver_background</item>
+        <item name="android:navigationBarColor">@color/screensaver_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
 </resources>

@@ -1714,4 +1714,10 @@
     <string name="k2go_clone_link_not_sharing">Надсилання вимкнено. Торкніться Почати надсилання, щоб надсилати знову.</string>
     <string name="k2go_clone_link_peer_sending_wifi">Інший телефон копіює через Wi-Fi: надіслано %1$s, у середньому %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Передавання даних: надіслано %1$s, %2$s</string>
+    <string name="k2go_theme_sec_colors">Кольори</string>
+    <string name="k2go_screensaver_title">Заставка</string>
+    <string name="k2go_screensaver_sub">Коли застосунком ніхто не користується, рухоме зображення захищає екран.</string>
+    <string name="k2go_screensaver_sub2">Один дотик повертає вас назад. Телефон не блокується.</string>
+    <string name="k2go_screensaver_delay">Запуск через: %1$d хв</string>
+    <string name="k2go_screensaver_delay_desc">Хвилини без використання до запуску заставки</string>
 </resources>

@@ -1713,4 +1713,10 @@
     <string name="k2go_clone_link_not_sharing">Nessuna condivisione. Tocca Avvia condivisione per condividere di nuovo.</string>
     <string name="k2go_clone_link_peer_sending_wifi">L\'altro telefono sta copiando tramite Wi-Fi: %1$s inviati, in media %2$s.</string>
     <string name="k2go_clone_link_usb_sending">Trasferimento dati: %1$s inviati, %2$s</string>
+    <string name="k2go_theme_sec_colors">Colori</string>
+    <string name="k2go_screensaver_title">Salvaschermo</string>
+    <string name="k2go_screensaver_sub">Quando nessuno usa l\'app, un\'immagine in movimento protegge lo schermo.</string>
+    <string name="k2go_screensaver_sub2">Un tocco ti riporta indietro. Il telefono non si blocca.</string>
+    <string name="k2go_screensaver_delay">Avvia dopo: %1$d min</string>
+    <string name="k2go_screensaver_delay_desc">Minuti senza utilizzo prima che parta il salvaschermo</string>
 </resources>
