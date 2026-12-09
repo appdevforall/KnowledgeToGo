@@ -39,12 +39,15 @@ CLI = [
     (r'"--threads"', 'the --threads option'),
     (r"full-region\.\{extract_name\}\.pmtiles\*", "delete removes the files of an unfinished download"),
     (r"sys\.exit\(3\)", "exit 3 = paused (the .resume journal is saved)"),
+    # K2GO-619: a region of this name, or an overlapping one, exists (isRegionConflict, EXIT_CONFLICT).
+    (r"EXIT_CONFLICT = 5\b", "exit 5 = conflict: EXIT_CONFLICT = 5 (dash-node EXIT_CONFLICT)"),
+    (r"sys\.exit\(EXIT_CONFLICT\)", "exit 5 = conflict: sys.exit(EXIT_CONFLICT)"),
 ]
 
-# The messages dash-node classifies (LOCK_BUSY_RE, NET_ERR_RE, parseEstimate).
+# The messages dash-node classifies (LOCK_BUSY_RE, NET_ERR_RE, parseEstimate, the estimate overlap).
 MESSAGES = [
     (r"another Full Quality Region download or delete is running", "the lock message (LOCK_BUSY_RE)"),
-    (r"a region with this name, or an overlapping region, now exists", "the conflict message (REGION_CONFLICT_RE)"),
+    (r"Full Quality Region that overlaps", "the overlap message (the /maps/estimate route reads /overlap/)"),
     (r"Cannot download the map data catalog", "the catalog network error (NET_ERR_RE)"),
     (r"from any of the available mirrors", "the mirror network error (NET_ERR_RE)"),
     (r"New region will be \{display\(transfer_total\)\} downloaded, ", "the size prompt, transfer part (parseEstimate)"),

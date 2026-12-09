@@ -10,7 +10,9 @@ import fs from 'fs';
 import path from 'path';
 import { jobs, Job, JobType } from './sockets/jobs';
 import { searchCatalog, listLibrary, removeBook, listLanguages, getCalibreSession, verifyCalibreCredentials } from './sockets/books.query';
-import { parseBox, parseEstimateFrom, listFqrRegions, REGION_NAME_RE, estimateArgs, installedHasModernCli } from './sockets/maps.socket';
+import {
+    parseBox, parseEstimateFrom, listFqrRegions, REGION_NAME_RE, estimateArgs, installedHasModernCli, EXIT_CONFLICT,
+} from './sockets/maps.socket';
 import { deleteRegion } from './sockets/maps.exec';
 import {
     preflight, listInstalledChannels, browseRemoteChannels, resolveIdentifier,
@@ -169,8 +171,11 @@ apiRouter.post('/maps/estimate', (req: Request, res: Response): void => {
     p.stdout.on('data', (d: Buffer) => { out += d.toString(); check(); });
     p.stderr.on('data', (d: Buffer) => { err += d.toString(); check(); });
     p.on('error', (e) => finish(() => { if (!res.headersSent) res.status(500).json({ error: String(e) }); }));
-    p.on('exit', () => finish(() => {
+    p.on('exit', (code) => finish(() => {
         if (res.headersSent) return;
+        // K2GO-619: the probe name is new, so a conflict is an overlap. The text check above covers a
+        // script baked before EXIT_CONFLICT (it exits 1 with an "overlapping" message).
+        if (code === EXIT_CONFLICT) { res.status(409).json({ error: 'overlaps an existing region' }); return; }
         const est = parseEstimateFrom(out, err);
         if (est) res.json({ ok: true, ...est });
         else res.status(500).json({ error: err.trim() || 'no size estimate in output', raw: out.slice(-200) });
