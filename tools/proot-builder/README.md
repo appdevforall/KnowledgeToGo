@@ -66,7 +66,9 @@ Runs the contract / "answer sheet":
 - **integrity** (sha256 vs `ninja_manifest.json`).
 
 Run it on a **matching-arch host** for a faithful proot launch (native arm64 → the
-real launch; foreign arch under QEMU → proot is version-only). A dynamic binary
+real launch; foreign arch under QEMU → proot is version-only). On an arm64 host,
+armeabi-v7a runs on the CPU's 32-bit mode when `runner-aarch32-probe.sh` says yes
+(proot is version-only there too); when it says no, the test stops. A dynamic binary
 (e.g. aria2c) can't execute on a plain runner, so its behavioral rows become
 integrity-only; **aria2c's real download (TLS+DNS) is validated on-device or in an
 Android-emulator job**, never on a plain runner.
@@ -123,6 +125,10 @@ agree (personality `PER_LINUX32`, and the exec of a 96-byte static ARM program),
 entries off during the check. With `--require`, a 64-bit-only node stops the job with the
 annotation "RUNNER NOT CAPABLE (not a code failure)": re-run the failed job to get another node.
 The workflow `Bins: 32-bit GHA runner capable probe` samples the fleet.
+
+The probe is the one source for this fact. It is the first step of the jobs that need 32-bit
+code (the Bins smoke job, the armeabi-v7a rootfs bake), and `smoke-native-binaries.sh` and
+`build-iiab-rootfs.sh` ask it before they run armeabi-v7a code on an arm64 host.
 
 Node types seen (2026-12-10, 3 trial runs, 48 samples):
 
