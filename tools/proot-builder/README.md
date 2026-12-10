@@ -130,14 +130,16 @@ The probe is the one source for this fact. It is the first step of the jobs that
 code (the Bins smoke job, the armeabi-v7a rootfs bake), and `smoke-native-binaries.sh` and
 `build-iiab-rootfs.sh` ask it before they run armeabi-v7a code on an arm64 host.
 
-Node types seen (2026-12-10, 3 trial runs, 48 samples):
+Node types seen (2026-12-10, 4 trial runs, 68 samples):
 
 | CPU (implementer/part) | Azure size | AArch32 | personality | exec | libtar direct | after setup-qemu-action | Samples |
 |---|---|---|---|---|---|---|---|
-| Neoverse-N2 (0x41/0xd49) | Standard_D4pds_v6 | yes | yes | rc 42 | rc 0 | no arm entry; native, rc 0 | 41 |
-| Neoverse-V3 (0x41/0xd84) | Standard_D4pds_v7 | no | EINVAL | ENOEXEC (126) | 126 | `qemu-arm` entry; aborts, rc 134 | 7 |
+| Neoverse-N2 (0x41/0xd49) | Standard_D4pds_v6 | yes | yes | rc 42 | rc 0 | no arm entry; native, rc 0 | 60 |
+| Neoverse-V3 (0x41/0xd84) | Standard_D4pds_v7 | no | EINVAL | ENOEXEC (126) | 126 | `qemu-arm` entry; aborts, rc 134 | 8 |
 
 QEMU user mode does not run our static armv7 binaries on a V3 node, so it is not a fallback.
+In trial run 4, the armeabi-v7a smoke test ran natively on all 19 N2 samples (11 passed, 0
+failed, mode aarch32), and it stopped on the V3 sample.
 
 ## Retention and archive: `binaries-lifecycle.sh`
 ```

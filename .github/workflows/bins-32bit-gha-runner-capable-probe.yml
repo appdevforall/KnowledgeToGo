@@ -22,13 +22,6 @@ on:
         type: choice
         options: [ubuntu-24.04-arm, ubuntu-22.04-arm]
         default: ubuntu-24.04-arm
-  # Trial runs from the work branch. Remove before merge.
-  push:
-    branches: ["fix/K2GO-635-arm32-runner-probe"]
-    paths:
-      - ".github/workflows/bins-32bit-gha-runner-capable-probe.yml"
-      - "tools/proot-builder/runner-aarch32-probe.sh"
-      - "tools/proot-builder/smoke-native-binaries.sh"
 
 permissions:
   contents: read
