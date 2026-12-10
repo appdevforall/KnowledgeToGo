@@ -78,7 +78,8 @@ run-kernel-matrix.sh --jnilibs <dir> [--cache <dir>] [--kernels "3.16 4.4"]
 The smoke test runs on the new kernel of the runner, and proot only fakes what `uname`
 says. A fault that shows only on an old phone kernel passes it (K2GO-594: the NDK r30
 `arc4random` aborted on Linux older than 4.14). This script boots the real kernels of
-`kernel-matrix/kernels.lock` (3.10, 3.16, 3.18, 4.4, 4.9, 4.15, 6.12, pinned by SHA-256;
+`kernel-matrix/kernels.lock` (3.10, 3.16, 3.18, 4.4, 4.9, 4.15, 4.19, 5.4, 5.10, 5.15, 6.1,
+6.6, 6.12, pinned by SHA-256;
 the lock file says why each kernel is there) in QEMU and
 runs the bundle on both ABIs (armeabi-v7a through the 32-bit compat mode of the arm64
 kernel, as on a phone). `guest-init.sh` is the test list. Each test names the
