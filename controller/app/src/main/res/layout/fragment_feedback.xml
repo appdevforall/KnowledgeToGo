@@ -24,11 +24,12 @@
             android:paddingRight="16dp"
             android:paddingBottom="16dp">
 
-            <LinearLayout
-                android:id="@+id/feedback_button_box"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:text="@string/k2go_settings_send_feedback_sub"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="@color/k2go_muted"
                 android:layout_marginBottom="24dp" />
 
             <TextView
@@ -73,6 +74,31 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/feedback_force_crash"
                 android:textAllCaps="false"
+                android:visibility="gone" />
+
+            <!-- K2GO-486: secondary choices stay folded under "More options", below the form. -->
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:dividerColor="@color/k2go_hairline" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/feedback_more"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/k2go_sheet_more"
+                android:textAllCaps="false"
+                app:icon="@drawable/ic_expand_more"
+                app:iconGravity="end" />
+
+            <LinearLayout
+                android:id="@+id/feedback_button_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

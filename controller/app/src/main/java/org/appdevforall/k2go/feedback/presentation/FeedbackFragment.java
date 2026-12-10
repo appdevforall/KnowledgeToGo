@@ -8,12 +8,15 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
 
 import org.appdevforall.k2go.BuildConfig;
 import org.appdevforall.k2go.R;
@@ -49,11 +52,16 @@ public class FeedbackFragment extends Fragment {
 
         // K2GO-486: the user's choice to show the feedback button; FeedbackFab is its one reader.
         FeedbackButtonSettings button = new FeedbackButtonPrefs(requireContext());
-        SettingsUi.toggle(requireContext(), v.findViewById(R.id.feedback_button_box),
+        LinearLayout moreBox = v.findViewById(R.id.feedback_button_box);
+        SettingsUi.toggle(requireContext(), moreBox,
                 getString(R.string.k2go_feedback_show_button), button.isShown(), shown -> {
                     button.setShown(shown);
                     FeedbackFab.refresh(requireActivity());
                 });
+        // Folded by default; open when the button is hidden, so the way back is in view.
+        MaterialButton more = v.findViewById(R.id.feedback_more);
+        showMore(more, moreBox, !button.isShown());
+        more.setOnClickListener(x -> showMore(more, moreBox, moreBox.getVisibility() != View.VISIBLE));
 
         Spinner category = v.findViewById(R.id.feedback_category);
         EditText message = v.findViewById(R.id.feedback_message);
@@ -116,6 +124,11 @@ public class FeedbackFragment extends Fragment {
                 Toast.makeText(requireContext(), R.string.feedback_no_email_app, Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private static void showMore(MaterialButton more, View box, boolean open) {
+        box.setVisibility(open ? View.VISIBLE : View.GONE);
+        more.setIconResource(open ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
     }
 
     private void explainKeptOffline(View anchor) {
