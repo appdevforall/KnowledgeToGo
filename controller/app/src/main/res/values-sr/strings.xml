@@ -1732,4 +1732,6 @@
     <string name="k2go_screensaver_sub2">Један додир вас враћа назад. Телефон се не закључава.</string>
     <string name="k2go_screensaver_delay">Покрени након: %1$d мин</string>
     <string name="k2go_screensaver_delay_desc">Минути без коришћења пре покретања чувара екрана</string>
+    <string name="k2go_settings_send_feedback_sub">Пријавите проблем или нам пошаљите идеју</string>
+    <string name="k2go_feedback_show_button">Прикажи дугме за повратне информације на сваком екрану</string>
 </resources>

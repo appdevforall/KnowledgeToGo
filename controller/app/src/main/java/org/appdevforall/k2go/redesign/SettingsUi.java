@@ -16,7 +16,7 @@ import org.appdevforall.k2go.ui.K2GoText;
 public final class SettingsUi {
     private SettingsUi() {}
 
-    interface OnToggle { void changed(boolean checked); }
+    public interface OnToggle { void changed(boolean checked); }
 
     static int dp(Context c, int v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
 
@@ -124,7 +124,7 @@ public final class SettingsUi {
         row.addView(sub(c, c.getString(R.string.k2go_soon)));
     }
 
-    static void toggle(Context c, LinearLayout list, String titleText, boolean checked, OnToggle cb) {
+    public static void toggle(Context c, LinearLayout list, String titleText, boolean checked, OnToggle cb) {
         LinearLayout row = baseRow(c, list);
         TextView t = title(c, titleText);
         t.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
@@ -136,6 +136,7 @@ public final class SettingsUi {
         MaterialSwitch sw = new MaterialSwitch(c);
         sw.setChecked(checked);
         sw.setMinimumHeight(0);
+        sw.setContentDescription(titleText);
         sw.setOnCheckedChangeListener((b, isChk) -> cb.changed(isChk));
         row.addView(sw, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));

@@ -396,6 +396,15 @@ front, a dark moving drawing covers the screen against burn-in. It never locks t
 - Known limits: input on a Dialog window or text from the soft keyboard (`commitText`) does not
   restart the idle time.
 
+**Slice (K2GO-486): feedback button choice (`org.appdevforall.k2go.feedback`)**
+The user can hide the round feedback button in Settings > Send feedback. One source for the choice.
+
+- `domain/`: `FeedbackButtonSettings` (port; the button shows by default) and `FeedbackButtonRule`
+  (add, remove or keep the button on a screen). Pure JVM, unit-tested.
+- `data/FeedbackButtonPrefs`: SharedPreferences "feedback_button" (`shown`).
+- **Seams:** `FeedbackFab.installOn` keeps the placement of the screen and calls `refresh`, the one
+  reader of the choice. The switch in `FeedbackFragment` writes the choice and calls `refresh`.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

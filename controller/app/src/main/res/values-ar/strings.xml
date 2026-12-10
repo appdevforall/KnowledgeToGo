@@ -1722,4 +1722,6 @@
     <string name="k2go_screensaver_sub2">لمسة واحدة تعيدك. لا يُقفل الهاتف.</string>
     <string name="k2go_screensaver_delay">البدء بعد: %1$d د</string>
     <string name="k2go_screensaver_delay_desc">عدد الدقائق دون استخدام قبل بدء شاشة التوقف</string>
+    <string name="k2go_settings_send_feedback_sub">أبلغ عن مشكلة أو أرسل لنا فكرة</string>
+    <string name="k2go_feedback_show_button">إظهار زر الملاحظات في كل شاشة</string>
 </resources>

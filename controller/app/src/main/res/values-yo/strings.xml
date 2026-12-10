@@ -1737,4 +1737,6 @@
     <string name="k2go_screensaver_sub2">Ìfọwọ́kàn kan yóò mú ọ padà. Fóònù kò ní tì.</string>
     <string name="k2go_screensaver_delay">Bẹ̀rẹ̀ lẹ́yìn: ìṣẹ́jú %1$d</string>
     <string name="k2go_screensaver_delay_desc">Ìṣẹ́jú láìlò kí ààbò ojú-ìbòjú tó bẹ̀rẹ̀</string>
+    <string name="k2go_settings_send_feedback_sub">Jábọ̀ ìṣòro kan tàbí fi èrò kan ránṣẹ́ sí wa</string>
+    <string name="k2go_feedback_show_button">Fi bọ́tìnnì èsì hàn lórí ojú-ìwé kọ̀ọ̀kan</string>
 </resources>

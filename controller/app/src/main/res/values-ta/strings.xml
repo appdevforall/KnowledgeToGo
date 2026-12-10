@@ -1738,4 +1738,6 @@
     <string name="k2go_screensaver_sub2">ஒரு தொடுதல் உங்களைத் திரும்பக் கொண்டுவரும். தொலைபேசி பூட்டப்படாது.</string>
     <string name="k2go_screensaver_delay">தொடங்கும் நேரம்: %1$d நிமி.</string>
     <string name="k2go_screensaver_delay_desc">திரைக்காப்பு தொடங்கும் முன் பயன்பாடு இல்லாத நிமிடங்கள்</string>
+    <string name="k2go_settings_send_feedback_sub">சிக்கலைப் புகாரளிக்கவும் அல்லது எங்களுக்கு ஒரு யோசனையை அனுப்பவும்</string>
+    <string name="k2go_feedback_show_button">ஒவ்வொரு திரையிலும் கருத்து பொத்தானைக் காட்டு</string>
 </resources>
