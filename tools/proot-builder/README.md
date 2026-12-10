@@ -124,12 +124,12 @@ entries off during the check. With `--require`, a 64-bit-only node stops the job
 annotation "RUNNER NOT CAPABLE (not a code failure)": re-run the failed job to get another node.
 The workflow `Bins: 32-bit GHA runner capable probe` samples the fleet.
 
-Node types seen (2026-12-10, 28 samples):
+Node types seen (2026-12-10, 3 trial runs, 48 samples):
 
 | CPU (implementer/part) | Azure size | AArch32 | personality | exec | libtar direct | after setup-qemu-action | Samples |
 |---|---|---|---|---|---|---|---|
-| Neoverse-N2 (0x41/0xd49) | Standard_D4pds_v6 | yes | yes | rc 42 | rc 0 | no arm entry; native, rc 0 | 23 |
-| Neoverse-V3 (0x41/0xd84) | Standard_D4pds_v7 | no | EINVAL | ENOEXEC (126) | 126 | `qemu-arm` entry; aborts, rc 134 | 5 |
+| Neoverse-N2 (0x41/0xd49) | Standard_D4pds_v6 | yes | yes | rc 42 | rc 0 | no arm entry; native, rc 0 | 41 |
+| Neoverse-V3 (0x41/0xd84) | Standard_D4pds_v7 | no | EINVAL | ENOEXEC (126) | 126 | `qemu-arm` entry; aborts, rc 134 | 7 |
 
 QEMU user mode does not run our static armv7 binaries on a V3 node, so it is not a fallback.
 
