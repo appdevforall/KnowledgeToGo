@@ -12,31 +12,32 @@
 package org.appdevforall.k2go.sync.transport;
 
 import android.graphics.Bitmap;
-import android.graphics.Color;
 
 import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public final class QrCodec {
 
     private QrCodec() {
     }
 
-    /** Encodes {@code data} as a square QR bitmap of {@code size} px; null on failure. */
+    /**
+     * Encodes {@code data} as a square QR bitmap of {@code size} px; null on failure.
+     * K2GO-634: the bitmap is written in one call from one pixel array (QrPixels). One
+     * Bitmap.setPixel call per pixel blocked the main thread for seconds on Connect.
+     */
     public static Bitmap encode(String data, int size) {
         try {
-            QRCodeWriter writer = new QRCodeWriter();
-            BitMatrix bitMatrix = writer.encode(data, BarcodeFormat.QR_CODE, size, size);
-            int width = bitMatrix.getWidth();
-            int height = bitMatrix.getHeight();
-            Bitmap bmp = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565);
-            for (int x = 0; x < width; x++) {
-                for (int y = 0; y < height; y++) {
-                    bmp.setPixel(x, y, bitMatrix.get(x, y) ? Color.BLACK : Color.WHITE);
-                }
-            }
-            return bmp;
+            Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
+            hints.put(EncodeHintType.MARGIN, 0);
+            BitMatrix modules = new QRCodeWriter().encode(data, BarcodeFormat.QR_CODE, 0, 0, hints);
+            QrPixels.Image image = QrPixels.render(modules, size);
+            return Bitmap.createBitmap(image.pixels, image.side, image.side, Bitmap.Config.RGB_565);
         } catch (Exception e) {
             return null;
         }
