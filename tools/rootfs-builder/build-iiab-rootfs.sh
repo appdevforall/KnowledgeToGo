@@ -782,6 +782,20 @@ chk "no Kolibri facility key ships"             "test \"\$(db_rows '$ROOTFS/libr
 chk "no machine-id or IIAB uuid ships"          "test ! -s '$ROOTFS/etc/machine-id' && test ! -e '$ROOTFS/var/lib/dbus/machine-id' && test ! -e '$ROOTFS/etc/iiab/uuid'"
 chk "no per-phone binding ships"                "test ! -e '$ROOTFS/etc/k2go/binding'"
 
+# K2GO-626: the nginx access log must not identify who used the server (K2GO-559). The allowed
+# variables live in nginx_log_privacy.py; a patch that applies does not prove this.
+if [[ -e "$ROOTFS/usr/sbin/nginx" ]]; then
+  if NGX_OUT="$(python3 "$(dirname "$SELF")/nginx_log_privacy.py" --root "$ROOTFS" 2>&1)"; then
+    ok "OK  - nginx access log has no client ID (${NGX_OUT})"
+  else
+    warn "FAIL - nginx access log can identify a user:"
+    printf '%s\n' "$NGX_OUT" | sed 's/^/         /' >&2
+    PASS=0
+  fi
+else
+  log "No nginx in this image: no access log check (K2GO-626)."
+fi
+
 # Ansible result: use the PLAY RECAP (authoritative). We do NOT count loose
 # 'fatal:'/'FAILED!' lines, because block/rescue tasks (e.g. the WiFi-AP probe
 # 'iw list', absent under proot) print those but end up rescued/ignored ->
