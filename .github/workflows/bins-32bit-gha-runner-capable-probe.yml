@@ -15,7 +15,7 @@ on:
     inputs:
       samples:
         description: "Number of parallel samples (1-20)"
-        default: "8"
+        default: "20"
       runner:
         description: "Runner label"
         type: choice
@@ -39,7 +39,7 @@ jobs:
     steps:
       - id: p
         env:
-          N: ${{ inputs.samples || '8' }}
+          N: ${{ inputs.samples || '20' }}
         run: |
           case "$N" in ''|*[!0-9]*) echo "samples must be a number" >&2; exit 1 ;; esac
           [ "$N" -ge 1 ] && [ "$N" -le 20 ] || { echo "samples must be 1-20" >&2; exit 1; }
@@ -86,12 +86,14 @@ jobs:
       - name: Real binary after the QEMU setup
         if: always()
         run: |
+          set +e
           arm=""
           for e in /proc/sys/fs/binfmt_misc/*; do
+            case "$(basename "$e")" in register|status) continue ;; esac
             m="$(sed -n 's/^magic //p' "$e" 2>/dev/null)"
             case "$m" in 7f454c4601*) [ "${m:36:4}" = 2800 ] && arm="$arm$(basename "$e")($(sed -n 's/^interpreter //p' "$e"); $(sed -n 's/^flags: //p' "$e")) " ;; esac
           done
-          set +e; out="$(bins/jniLibs/armeabi-v7a/libtar.so --version 2>&1)"; rc=$?; set -e
+          out="$(bins/jniLibs/armeabi-v7a/libtar.so --version 2>&1)"; rc=$?
           { echo "after_qemu_binfmt_arm=${arm:-none}"; echo "after_qemu_libtar_rc=$rc"
             echo "after_qemu_libtar_out=$(printf '%s' "$out" | head -1 | cut -c1-80)"; } | tee -a probe.txt
 
