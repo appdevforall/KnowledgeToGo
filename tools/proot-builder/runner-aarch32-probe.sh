@@ -58,7 +58,7 @@ put lscpu_model "$(LC_ALL=C lscpu 2>/dev/null | sed -n 's/^Model name:[[:space:]
 # On aarch64, lscpu gets "32-bit" from the same personality call as signal 1.
 put lscpu_op_modes "$(LC_ALL=C lscpu 2>/dev/null | sed -n 's/^CPU op-mode(s):[[:space:]]*//p' | head -1)"
 # The 64-bit hwcaps; the compat (32-bit) hwcaps show only to a 32-bit reader.
-put auxv_hwcap "$(LD_SHOW_AUXV=1 /bin/true 2>/dev/null | sed -n 's/^AT_HWCAP:[[:space:]]*//p')"
+put auxv_hwcap "$(LD_SHOW_AUXV=1 /bin/true 2>/dev/null | sed -n 's/^AT_HWCAP:[[:space:]]*\(0x\)\{0,1\}/0x/p')"
 put auxv_hwcap2 "$(LD_SHOW_AUXV=1 /bin/true 2>/dev/null | sed -n 's/^AT_HWCAP2:[[:space:]]*//p')"
 put cpu_features "$(first 'Features' /proc/cpuinfo)"
 put runner_name "${RUNNER_NAME:-}"
@@ -87,7 +87,7 @@ finish() {
 case "$(uname -m)" in
   aarch64|arm64) ;;
   armv7l|armv8l) finish yes "the host itself is 32-bit ARM" ;;
-  *)             finish no "the host is not ARM" ;;
+  *)             finish unknown "the host is not ARM: wrong runner label (a re-run does not help)" ;;
 esac
 
 # --- Signal 1: personality(PER_LINUX32) -------------------------------------
@@ -149,9 +149,9 @@ fi
 put signal_exec "$SIG_EXEC"
 
 # --- Verdict -----------------------------------------------------------------
-if [ "$SIG_EXEC" = yes ] && [ "$SIG_PERS" != no ]; then
+if [ "$SIG_EXEC" = yes ] && [ "$SIG_PERS" = yes ]; then
   finish yes "the CPU runs AArch32 at EL0 (personality=$SIG_PERS, exec rc 42)"
-elif [ "$SIG_EXEC" = no ] && [ "$SIG_PERS" != yes ]; then
+elif [ "$SIG_EXEC" = no ] && [ "$SIG_PERS" = no ]; then
   finish no "64-bit-only CPU (personality=$SIG_PERS, exec ENOEXEC)"
 else
   finish unknown "the signals disagree or failed (personality=$SIG_PERS, exec=$SIG_EXEC rc $RC)"
