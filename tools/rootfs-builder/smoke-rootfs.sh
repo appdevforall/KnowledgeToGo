@@ -168,7 +168,7 @@ smoke_rootfs() {
   fi
   # PHP is not tested: no K2Go service uses it, and it must stay disabled (tests/README.md).
   local pat='nginx|kolibri|kiwix-serve|calibre|forgejo|conex_core|dist/server.js'
-  local left; left="$(pgrep -f "$pat" | xargs -r ps -o pid=,ppid=,lstart=,args= -p 2>/dev/null | grep -v -e pgrep -e smoke-rootfs || true)"
+  local left; left="$(pgrep -f "$pat" | xargs -r ps -o pid=,ppid=,lstart=,args= -p 2>/dev/null | grep -v -e pgrep -e smoke-rootfs -e build-iiab-rootfs || true)"
   if [[ -n "$left" ]]; then s_fail "processes left after pdsm stop (pid ppid start args): $(echo "$left" | head -5 | tr '\n' ';')"
   else s_ok "no service process left after pdsm stop"; fi
   s_note "stop: $((SECONDS - t0)) s"
