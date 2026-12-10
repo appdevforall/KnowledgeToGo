@@ -446,7 +446,7 @@ if [[ "$DEB_ARCH" == "arm" && "$HOST_ARCH" == "aarch64" ]]; then
 fi
 # --------- Native first, probe, fall back to QEMU only if the CPU refuses ------
 # Do NOT assume a 64-bit host can't run 32-bit guests (many can). We try NATIVE
-# first and probe the actual target binary; only if the CPU rejects it (ENOEXEC)
+# first (native_ok asks the AArch32 probe); only if the CPU cannot run the target
 # do we emulate the guest with QEMU user-mode via 'proot -q'. The fallback is
 # confirmed (default NO; no TTY aborts) unless --accept-force-emulate-qemu is given.
 # proot runs on the HOST, so PROOT_ABI picks the host's proot for the emulated case.
@@ -458,26 +458,31 @@ case "$HOST_ARCH" in
 esac
 QEMU_BIN=""    # set only if we fall back to emulation
 
-# Arch-family heuristic (used for the --proot-bin / --system-proot paths, where
-# there is no target binary to probe).
+# True if this host runs ${ARCH} code natively. Same arch family: yes. armeabi-v7a
+# on aarch64: only when the CPU has a 32-bit mode (some arm64 CPUs are 64-bit only).
 native_ok() {
   case "${HOST_ARCH}:${ARCH}" in
     aarch64:arm64-v8a) return 0 ;;
     armv7l:armeabi-v7a|armv6l:armeabi-v7a) return 0 ;;
     x86_64:x86_64|amd64:x86_64) return 0 ;;
+    aarch64:armeabi-v7a) aarch32_ok ;;
     *) return 1 ;;
   esac
 }
 
-# True if the host can natively exec the given TARGET ELF (ENOEXEC -> false).
-host_can_exec() {
-  local elf="$1" out rc
-  [[ -f "$elf" ]] || return 1
-  chmod +x "$elf" 2>/dev/null || true
-  set +e; out="$("$elf" --version 2>&1)"; rc=$?; set -e
-  printf '%s' "$out" | grep -qiE 'exec format error|cannot execute' && return 1
-  [[ $rc -eq 126 ]] && return 1
-  return 0
+# K2GO-635: runner-aarch32-probe.sh is the one source for "this CPU runs 32-bit ARM code".
+aarch32_ok() {
+  local probe out verdict
+  probe="$(dirname "$SELF")/../proot-builder/runner-aarch32-probe.sh"
+  [[ -f "$probe" ]] || die "missing $probe (it tells if this CPU runs 32-bit ARM code)."
+  out="$(GITHUB_OUTPUT='' GITHUB_STEP_SUMMARY='' bash "$probe" 2>&1 || true)"
+  verdict="$(printf '%s\n' "$out" | sed -n 's/^aarch32=//p' | tail -1)"
+  log "AArch32 probe: ${verdict:-no verdict}, $(printf '%s\n' "$out" | sed -n 's/^reason=//p' | tail -1)"
+  case "$verdict" in
+    yes) return 0 ;;
+    no)  return 1 ;;
+    *)   die "the AArch32 probe gave no verdict: $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-400)" ;;
+  esac
 }
 
 # Fall back to QEMU for the current ARCH: confirm (unless --accept-force-emulate-qemu),
@@ -547,13 +552,13 @@ if [[ -n "$PROOT_BIN" ]]; then
   LOADER32="$(dirname "$PROOT")/libproot-loader32.so"
   [[ -f "$LOADER32" ]] && export PROOT_LOADER_32="$LOADER32"
   log "Using local proot: $PROOT"
-  native_ok || enter_qemu_fallback "user-supplied proot; host arch differs from target (no probe)"
+  native_ok || enter_qemu_fallback "user-supplied proot; this ${HOST_ARCH} CPU cannot run ${ARCH} code"
 elif [[ "$USE_SYSTEM_PROOT" -eq 1 ]]; then
   # (3) System proot -- NOT recommended (often 5.1.0, old and segfaults)
   command -v proot >/dev/null 2>&1 || { apt-get update -y && apt-get install -y proot; }
   PROOT="$(command -v proot)"
   warn "Using system proot ($PROOT). If it segfaults or lacks flags, drop --system-proot."
-  native_ok || enter_qemu_fallback "system proot; host arch differs from target"
+  native_ok || enter_qemu_fallback "system proot; this ${HOST_ARCH} CPU cannot run ${ARCH} code"
 else
   # (2) DEFAULT: download the native binaries from the release (same as the APK)
   TAG="$BINARIES_TAG"
@@ -573,14 +578,13 @@ else
   rm -rf "$BIN_DIR"; mkdir -p "$BIN_DIR"
   unzip -oq "$ZIP_LOCAL" -d "$BIN_DIR"
   # The zip ships jniLibs/<arch>/lib*.so + ninja_manifest.json + cacert.pem
-  # Try NATIVE first: probe the actual TARGET proot binary. If the CPU runs it,
-  # use the target-arch proot (no emulation). If it refuses (ENOEXEC), fall back
-  # to the HOST-arch proot + QEMU on the guest.
-  if host_can_exec "${BIN_DIR}/jniLibs/${ARCH}/libproot.so"; then
+  # Try NATIVE first. If the CPU runs ${ARCH} code, use the target-arch proot (no
+  # emulation). If not, fall back to the HOST-arch proot + QEMU on the guest.
+  if native_ok; then
     log "Native ${ARCH} confirmed on this host; using proot from jniLibs/${ARCH}."
     setup_proot_from_dir "${BIN_DIR}/jniLibs/${ARCH}"
   else
-    enter_qemu_fallback "the CPU refused a ${ARCH} test binary"
+    enter_qemu_fallback "this ${HOST_ARCH} CPU cannot run ${ARCH} code"
     [[ -d "${BIN_DIR}/jniLibs/${PROOT_ABI}" ]] || die "No host proot jniLibs/${PROOT_ABI} in the zip (contents: $(ls "$BIN_DIR/jniLibs" 2>/dev/null))"
     setup_proot_from_dir "${BIN_DIR}/jniLibs/${PROOT_ABI}"
   fi

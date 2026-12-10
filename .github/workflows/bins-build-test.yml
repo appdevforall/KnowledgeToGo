@@ -149,9 +149,10 @@ jobs:
         retention-days: ${{ inputs.retention-days }}
 
   # Gate: run the binary contract/smoke tests on the freshly built bundle.
-  # arm64-v8a runs natively on the ARM runner (faithful proot launch); the
-  # 32-bit arch is emulated via QEMU (proot is version-only there). A failure
-  # here blocks the publish job of bins-1-build.yml, so a broken rebuild is never released.
+  # Both arches run natively on the ARM runner: arm64-v8a with a faithful proot
+  # launch, armeabi-v7a on the CPU's 32-bit mode (proot is version-only there).
+  # No QEMU: it aborts our static armv7 binaries (K2GO-635). A failure here blocks
+  # the publish job of bins-1-build.yml, so a broken rebuild is never released.
   smoke-test:
     name: Smoke/contract test (ADFA-4465)
     needs: assemble
@@ -160,25 +161,27 @@ jobs:
     - name: Checkout project code
       uses: actions/checkout@v5
 
+    # K2GO-635: some arm64 runner nodes are 64-bit only. Stop in seconds on such a node;
+    # "Re-run failed jobs" gets another node and reuses the built binaries.
+    - name: Gate - this runner runs 32-bit ARM code
+      run: bash tools/proot-builder/runner-aarch32-probe.sh --require
+
     - name: Download freshly built binaries
       uses: actions/download-artifact@v7
       with:
         name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
         path: ${{ github.workspace }}/artifacts
 
-    - name: Tools for the proot launch + emulation fallback
+    - name: Tools for the proot launch
       run: |
         sudo apt-get update -qq
-        sudo apt-get install -y binutils qemu-user-static binfmt-support busybox-static
+        sudo apt-get install -y binutils busybox-static
         chmod +x tools/proot-builder/smoke-native-binaries.sh
-
-    - name: Register binfmt (QEMU) for foreign-arch binaries
-      uses: docker/setup-qemu-action@v4
 
     - name: Contract test - arm64-v8a (native)
       run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch arm64-v8a
 
-    - name: Contract test - armeabi-v7a (emulated)
+    - name: Contract test - armeabi-v7a (native AArch32)
       run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch armeabi-v7a
 
   # K2GO-595: gate on real kernels. The runners have a new kernel, and proot only fakes uname, so a
