@@ -113,6 +113,26 @@ Needs: `qemu-system-aarch64`, `cpio`, `dpkg-deb`, `curl`, `aarch64-linux-gnu-gcc
 `arm-linux-gnueabihf-gcc` (for the static probes of `probe.c`). aria2c is dynamic and does
 not run in the VM: check it on a device.
 
+## 32-bit ARM on the arm64 runners: `runner-aarch32-probe.sh`
+```
+runner-aarch32-probe.sh [--require] [--out <file>]
+```
+The GitHub arm64 runners (`ubuntu-24.04-arm`) are of two node types, and only one runs 32-bit
+ARM (AArch32) code. The probe tells in seconds which type the job got: two signals that must
+agree (personality `PER_LINUX32`, and the exec of a 96-byte static ARM program), with QEMU binfmt
+entries off during the check. With `--require`, a 64-bit-only node stops the job with the
+annotation "RUNNER NOT CAPABLE (not a code failure)": re-run the failed job to get another node.
+The workflow `Bins: 32-bit GHA runner capable probe` samples the fleet.
+
+Node types seen (2026-12-10, 28 samples):
+
+| CPU (implementer/part) | Azure size | AArch32 | personality | exec | libtar direct | after setup-qemu-action | Samples |
+|---|---|---|---|---|---|---|---|
+| Neoverse-N2 (0x41/0xd49) | Standard_D4pds_v6 | yes | yes | rc 42 | rc 0 | no arm entry; native, rc 0 | 23 |
+| Neoverse-V3 (0x41/0xd84) | Standard_D4pds_v7 | no | EINVAL | ENOEXEC (126) | 126 | `qemu-arm` entry; aborts, rc 134 | 5 |
+
+QEMU user mode does not run our static armv7 binaries on a V3 node, so it is not a fallback.
+
 ## Retention and archive: `binaries-lifecycle.sh`
 ```
 binaries-lifecycle.sh sync|prune      # DRY_RUN=1 reports only
@@ -127,3 +147,4 @@ the script; see `controller/docs/UPDATING_NATIVE_BINARIES.md`.
 Epic **ADFA-1028** · gate **ADFA-4465** · xz static fix **ADFA-4468** ·
 version-adoption umbrella **ADFA-4464**.
 Retention and R2 archive: **K2GO-506**. Real-kernel matrix: **K2GO-595**.
+32-bit runner probe: **K2GO-635**.
