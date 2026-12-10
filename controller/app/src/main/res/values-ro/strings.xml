@@ -1719,4 +1719,5 @@
     <string name="k2go_screensaver_sub2">O atingere te aduce înapoi. Telefonul nu se blochează.</string>
     <string name="k2go_screensaver_delay">Pornește după: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minute fără utilizare înainte de pornirea economizorului de ecran</string>
+    <string name="k2go_settings_send_feedback_sub">Raportează o problemă sau trimite-ne o idee</string>
 </resources>

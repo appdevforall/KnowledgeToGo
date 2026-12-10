@@ -1737,4 +1737,5 @@
     <string name="k2go_screensaver_sub2">Vienas palietimas jus sugrąžina. Telefonas neužrakinamas.</string>
     <string name="k2go_screensaver_delay">Pradėti po: %1$d min.</string>
     <string name="k2go_screensaver_delay_desc">Minutės be naudojimo, kol įsijungs ekrano užsklanda</string>
+    <string name="k2go_settings_send_feedback_sub">Praneškite apie problemą arba atsiųskite mums idėją</string>
 </resources>

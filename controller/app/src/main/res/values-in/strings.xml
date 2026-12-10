@@ -1724,4 +1724,5 @@
     <string name="k2go_screensaver_sub2">Satu sentuhan membawa Anda kembali. Ponsel tidak terkunci.</string>
     <string name="k2go_screensaver_delay">Mulai setelah: %1$d mnt</string>
     <string name="k2go_screensaver_delay_desc">Menit tanpa penggunaan sebelum screensaver dimulai</string>
+    <string name="k2go_settings_send_feedback_sub">Laporkan masalah atau kirimkan ide kepada kami</string>
 </resources>

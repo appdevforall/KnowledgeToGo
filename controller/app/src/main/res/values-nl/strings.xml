@@ -1718,4 +1718,5 @@
     <string name="k2go_screensaver_sub2">Eén aanraking brengt je terug. De telefoon wordt niet vergrendeld.</string>
     <string name="k2go_screensaver_delay">Starten na: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minuten zonder gebruik voordat de schermbeveiliging start</string>
+    <string name="k2go_settings_send_feedback_sub">Meld een probleem of stuur ons een idee</string>
 </resources>

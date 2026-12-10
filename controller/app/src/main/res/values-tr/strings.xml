@@ -1718,4 +1718,5 @@
     <string name="k2go_screensaver_sub2">Tek dokunuş sizi geri getirir. Telefon kilitlenmez.</string>
     <string name="k2go_screensaver_delay">Başlama süresi: %1$d dk</string>
     <string name="k2go_screensaver_delay_desc">Ekran koruyucu başlamadan önce kullanılmayan dakika</string>
+    <string name="k2go_settings_send_feedback_sub">Bir sorun bildirin veya bize bir fikir gönderin</string>
 </resources>

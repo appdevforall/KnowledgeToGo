@@ -1719,4 +1719,5 @@
     <string name="k2go_screensaver_sub2">Un tocco ti riporta indietro. Il telefono non si blocca.</string>
     <string name="k2go_screensaver_delay">Avvia dopo: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minuti senza utilizzo prima che parta il salvaschermo</string>
+    <string name="k2go_settings_send_feedback_sub">Segnala un problema o inviaci un\'idea</string>
 </resources>

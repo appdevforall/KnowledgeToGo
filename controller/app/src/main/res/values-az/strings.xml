@@ -1738,4 +1738,5 @@
     <string name="k2go_screensaver_sub2">Bir toxunuş sizi geri qaytarır. Telefon kilidlənmir.</string>
     <string name="k2go_screensaver_delay">Başlama vaxtı: %1$d dəq</string>
     <string name="k2go_screensaver_delay_desc">Ekran qoruyucu başlamazdan əvvəl istifadəsiz dəqiqələr</string>
+    <string name="k2go_settings_send_feedback_sub">Problem barədə bildirin və ya bizə ideya göndərin</string>
 </resources>

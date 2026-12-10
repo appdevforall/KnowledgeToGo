@@ -1727,4 +1727,5 @@
     <string name="k2go_screensaver_sub2">Jedno klepnutí vás vrátí zpět. Telefon se nezamkne.</string>
     <string name="k2go_screensaver_delay">Spustit po: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minuty bez použití před spuštěním spořiče obrazovky</string>
+    <string name="k2go_settings_send_feedback_sub">Nahlaste problém nebo nám pošlete nápad</string>
 </resources>

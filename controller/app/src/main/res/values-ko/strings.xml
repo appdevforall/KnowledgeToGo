@@ -1718,4 +1718,5 @@
     <string name="k2go_screensaver_sub2">한 번 터치하면 돌아옵니다. 휴대폰은 잠기지 않습니다.</string>
     <string name="k2go_screensaver_delay">시작: %1$d분 후</string>
     <string name="k2go_screensaver_delay_desc">화면 보호기가 시작되기 전까지 사용하지 않은 시간(분)</string>
+    <string name="k2go_settings_send_feedback_sub">문제를 신고하거나 아이디어를 보내 주세요</string>
 </resources>

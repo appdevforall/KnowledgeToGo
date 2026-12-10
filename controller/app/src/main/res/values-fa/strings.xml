@@ -1718,4 +1718,5 @@
     <string name="k2go_screensaver_sub2">یک لمس شما را برمی‌گرداند. تلفن قفل نمی‌شود.</string>
     <string name="k2go_screensaver_delay">شروع پس از: %1$d دقیقه</string>
     <string name="k2go_screensaver_delay_desc">دقیقه‌های بدون استفاده پیش از شروع محافظ صفحه</string>
+    <string name="k2go_settings_send_feedback_sub">گزارش یک مشکل یا ارسال یک ایده برای ما</string>
 </resources>

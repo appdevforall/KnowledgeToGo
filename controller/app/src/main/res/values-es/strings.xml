@@ -1795,4 +1795,5 @@
     <string name="k2go_screensaver_sub2">Un toque te regresa. El teléfono no se bloquea.</string>
     <string name="k2go_screensaver_delay">Empezar después de: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minutos sin uso antes de que empiece el protector de pantalla</string>
+    <string name="k2go_settings_send_feedback_sub">Reporta un problema o envíanos una idea</string>
 </resources>

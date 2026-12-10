@@ -1731,4 +1731,5 @@
     <string name="k2go_screensaver_sub2">એક સ્પર્શ તમને પાછા લાવે છે. ફોન લૉક થતો નથી.</string>
     <string name="k2go_screensaver_delay">આ પછી શરૂ કરો: %1$d મિનિટ</string>
     <string name="k2go_screensaver_delay_desc">સ્ક્રીનસેવર શરૂ થાય તે પહેલાં ઉપયોગ વિનાની મિનિટો</string>
+    <string name="k2go_settings_send_feedback_sub">સમસ્યાની જાણ કરો અથવા અમને વિચાર મોકલો</string>
 </resources>

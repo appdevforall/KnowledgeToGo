@@ -1725,4 +1725,5 @@
     <string name="k2go_screensaver_sub2">Едно докосване ви връща обратно. Телефонът не се заключва.</string>
     <string name="k2go_screensaver_delay">Стартиране след: %1$d мин</string>
     <string name="k2go_screensaver_delay_desc">Минути без използване преди стартиране на скрийнсейвъра</string>
+    <string name="k2go_settings_send_feedback_sub">Съобщете за проблем или ни изпратете идея</string>
 </resources>

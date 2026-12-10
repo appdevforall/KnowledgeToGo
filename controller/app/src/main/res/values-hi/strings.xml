@@ -1795,4 +1795,5 @@
     <string name="k2go_screensaver_sub2">एक स्पर्श आपको वापस ले आता है। फ़ोन लॉक नहीं होता।</string>
     <string name="k2go_screensaver_delay">इसके बाद शुरू करें: %1$d मिनट</string>
     <string name="k2go_screensaver_delay_desc">स्क्रीनसेवर शुरू होने से पहले बिना उपयोग के मिनट</string>
+    <string name="k2go_settings_send_feedback_sub">कोई समस्या बताएँ या हमें कोई सुझाव भेजें</string>
 </resources>
