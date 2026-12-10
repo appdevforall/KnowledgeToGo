@@ -552,13 +552,13 @@ if [[ -n "$PROOT_BIN" ]]; then
   LOADER32="$(dirname "$PROOT")/libproot-loader32.so"
   [[ -f "$LOADER32" ]] && export PROOT_LOADER_32="$LOADER32"
   log "Using local proot: $PROOT"
-  native_ok || enter_qemu_fallback "user-supplied proot; host arch differs from target (no probe)"
+  native_ok || enter_qemu_fallback "user-supplied proot; this ${HOST_ARCH} CPU cannot run ${ARCH} code"
 elif [[ "$USE_SYSTEM_PROOT" -eq 1 ]]; then
   # (3) System proot -- NOT recommended (often 5.1.0, old and segfaults)
   command -v proot >/dev/null 2>&1 || { apt-get update -y && apt-get install -y proot; }
   PROOT="$(command -v proot)"
   warn "Using system proot ($PROOT). If it segfaults or lacks flags, drop --system-proot."
-  native_ok || enter_qemu_fallback "system proot; host arch differs from target"
+  native_ok || enter_qemu_fallback "system proot; this ${HOST_ARCH} CPU cannot run ${ARCH} code"
 else
   # (2) DEFAULT: download the native binaries from the release (same as the APK)
   TAG="$BINARIES_TAG"

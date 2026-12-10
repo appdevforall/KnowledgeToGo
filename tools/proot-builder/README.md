@@ -65,8 +65,8 @@ Runs the contract / "answer sheet":
   real **proot** launch (probed with the bundle's static `libtar`, so no busybox needed);
 - **integrity** (sha256 vs `ninja_manifest.json`).
 
-Run it on a **matching-arch host** for a faithful proot launch (native arm64 → the
-real launch; foreign arch under QEMU → proot is version-only). On an arm64 host,
+Run it on a **matching-arch host** for a faithful proot launch (native arm64 -> the
+real launch; foreign arch under QEMU -> proot is version-only). On an arm64 host,
 armeabi-v7a runs on the CPU's 32-bit mode when `runner-aarch32-probe.sh` says yes
 (proot is version-only there too); when it says no, the test stops. A dynamic binary
 (e.g. aria2c) can't execute on a plain runner, so its behavioral rows become
