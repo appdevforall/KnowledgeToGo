@@ -1,0 +1,125 @@
+name: "Bins: 32-bit GHA runner capable probe"
+
+# The GitHub arm64 runners are of two node types: some CPUs run 32-bit ARM (AArch32) code, some
+# are 64-bit only. A job that needs 32-bit code (the armeabi-v7a smoke test, the armeabi-v7a
+# rootfs bake) fails late on a 64-bit-only node, or runs under QEMU. This workflow samples the
+# fleet with tools/proot-builder/runner-aarch32-probe.sh. Each sample records:
+# - probe: the verdict before any QEMU setup. This is the gate for the 32-bit jobs: a sample on a
+#   64-bit-only node fails at this step on purpose, in seconds.
+# - real binary: the pinned armeabi-v7a libtar.so, run directly. It must agree with the probe.
+# - after QEMU: the same binary after docker/setup-qemu-action, as the smoke test runs it.
+# The summary job puts all samples in one table. It publishes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Number of parallel samples (1-20)"
+        default: "8"
+      runner:
+        description: "Runner label"
+        type: choice
+        options: [ubuntu-24.04-arm, ubuntu-22.04-arm]
+        default: ubuntu-24.04-arm
+  # Trial runs from the work branch. Remove before merge.
+  push:
+    branches: ["fix/K2GO-635-arm32-runner-probe"]
+    paths:
+      - ".github/workflows/bins-32bit-gha-runner-capable-probe.yml"
+      - "tools/proot-builder/runner-aarch32-probe.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      samples: ${{ steps.p.outputs.samples }}
+    steps:
+      - id: p
+        env:
+          N: ${{ inputs.samples || '8' }}
+        run: |
+          case "$N" in ''|*[!0-9]*) echo "samples must be a number" >&2; exit 1 ;; esac
+          [ "$N" -ge 1 ] && [ "$N" -le 20 ] || { echo "samples must be 1-20" >&2; exit 1; }
+          echo "samples=[$(seq -s, 1 "$N")]" >> "$GITHUB_OUTPUT"
+
+  probe:
+    needs: plan
+    name: Sample ${{ matrix.sample }}
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: ${{ fromJSON(needs.plan.outputs.samples) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/proot-builder
+            controller/binary_version.txt
+          sparse-checkout-cone-mode: false
+
+      - name: Probe AArch32 (before any QEMU setup)
+        run: bash tools/proot-builder/runner-aarch32-probe.sh --require --out probe.txt
+
+      - name: Real binary (pinned armeabi-v7a libtar.so, direct exec)
+        if: always()
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          tag="$(tr -d '[:space:]' < controller/binary_version.txt)"
+          curl -fsSL --retry 3 -o bins.zip "https://github.com/$REPO/releases/download/$tag/termux-binaries-latest.zip"
+          unzip -q bins.zip 'jniLibs/armeabi-v7a/libtar.so' -d bins
+          lib=bins/jniLibs/armeabi-v7a/libtar.so; chmod +x "$lib"
+          set +e; out="$("$lib" --version 2>&1)"; rc=$?; set -e
+          { echo "bins_tag=$tag"; echo "libtar_rc=$rc"
+            echo "libtar_out=$(printf '%s' "$out" | head -1 | cut -c1-80)"; } | tee -a probe.txt
+
+      - name: Register binfmt (QEMU), as the smoke test does
+        if: always()
+        uses: docker/setup-qemu-action@v4
+
+      - name: Real binary after the QEMU setup
+        if: always()
+        run: |
+          arm=""
+          for e in /proc/sys/fs/binfmt_misc/*; do
+            m="$(sed -n 's/^magic //p' "$e" 2>/dev/null)"
+            case "$m" in 7f454c4601*) [ "${m:36:4}" = 2800 ] && arm="$arm$(basename "$e")($(sed -n 's/^interpreter //p' "$e"); $(sed -n 's/^flags: //p' "$e")) " ;; esac
+          done
+          set +e; out="$(bins/jniLibs/armeabi-v7a/libtar.so --version 2>&1)"; rc=$?; set -e
+          { echo "after_qemu_binfmt_arm=${arm:-none}"; echo "after_qemu_libtar_rc=$rc"
+            echo "after_qemu_libtar_out=$(printf '%s' "$out" | head -1 | cut -c1-80)"; } | tee -a probe.txt
+
+      - name: Save the sample
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: probe-${{ matrix.sample }}
+          path: probe.txt
+          retention-days: 7
+
+  summary:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: probe-*
+          path: samples
+      - name: One table of all samples
+        run: |
+          keys="aarch32 cpu_implementer cpu_parts_all lscpu_model lscpu_op_modes sysfs_aarch32_el0 auxv_hwcap vm_size kernel image signal_personality signal_exec exec_signal binfmt_arm_entries libtar_rc after_qemu_binfmt_arm after_qemu_libtar_rc runner_name"
+          { echo "### AArch32 probe: node types of this run"; echo
+            printf '| sample |'; for k in $keys; do printf ' %s |' "$k"; done; echo
+            printf '|---|'; for k in $keys; do printf -- '---|'; done; echo
+            for d in samples/probe-*; do
+              f="$d/probe.txt"; printf '| %s |' "${d##*-}"
+              for k in $keys; do printf ' %s |' "$(sed -n "s/^$k=//p" "$f" 2>/dev/null | head -1 | tr '|' '/')"; done; echo
+            done; } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"

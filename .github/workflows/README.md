@@ -14,6 +14,7 @@ means a chain: run the steps in order, or one step calls the next. `Test+` marks
 | App: Firebase distribution | `app-firebase.yml` | Each push to `main` or to a branch with a ticket key | Tester build on Firebase |
 | Bins: 1. build static (PRoot) | `bins-1-build.yml` | Manual, when `build_static.sh` or `termux-pins.env` changes | New `binaries-*` release (a run on main only); then calls step 2 |
 | Bins: 2. archive + retention | `bins-2-archive.yml` | Called by step 1, or manual (dry run option) | Archives binaries to R2, prunes old releases |
+| Bins: 32-bit GHA runner capable probe | `bins-32bit-gha-runner-capable-probe.yml` | Manual | Nothing (samples the arm64 runners: can each node run 32-bit ARM code; one table of the node types) |
 | Bins: build + test (called) | `bins-build-test.yml` | Called by Bins step 1 (pinned sources) and by the Bins canary (pinned and newest upstream) | Nothing (build, smoke test, kernel matrix; the bundle is a run artifact) |
 | Bins: weekly canary | `bins-canary.yml` | Weekly (Sunday) and manual | Nothing (builds and tests two times: with the pins, and with termux-packages HEAD and the newest builder image; a failed run is the alert) |
 | Content: publish catalogs | `content-catalogs.yml` | Weekly (Monday) and manual | Content catalogs on R2 |
