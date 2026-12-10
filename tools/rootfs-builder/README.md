@@ -15,6 +15,9 @@ device or emulator needed).
 - **`iiab_tree_hash.py`** — reference implementation of the rootfs integrity
   digest (`iiab-tree-sha256-v1`); spec frozen in `docs/ROOTFS_MANIFEST.md`.
   Byte-parity with the in-app `deploy/domain/RootfsTreeHash`.
+- **`nginx_log_privacy.py`** (K2GO-626): the build validation runs it on the rendered
+  nginx config. It fails when an `access_log` can write a variable that is not in its
+  `ALLOWED_VARS` list (the one source of what the access log can record).
 
 Sibling of [`tools/proot-builder/`](../proot-builder/), which builds the native
 binaries the APK ships.

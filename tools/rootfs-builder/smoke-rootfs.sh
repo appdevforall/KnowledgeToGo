@@ -62,6 +62,28 @@ smoke_rootfs() {
     fi
   }
 
+  # K2GO-626: the access log keeps no client ID (K2GO-559). One request with a marker path, a
+  # marker User-Agent and a marker X-Forwarded-For; its log line must start with "- -" (no client
+  # address) and hold neither 127.0.0.1 nor a marker. The path is the one dash-node purges
+  # (static/dashboard/sockets/log-less.ts).
+  s_access_log() {
+    local log="$root/var/log/nginx/access.log" id="k2go-smoke-$$-$RANDOM" line="" i
+    local ua="k2go-smoke-agent-$RANDOM" xff="203.0.113.$((RANDOM % 254 + 1))"
+    s_code -A "$ua" -H "X-Forwarded-For: $xff" "http://127.0.0.1:8085/$id" >/dev/null
+    for i in 1 2 3 4 5; do
+      line="$(grep -F "/$id " "$log" 2>/dev/null | tail -n 1)"
+      [[ -n "$line" ]] && break
+      sleep 1
+    done
+    if [[ -z "$line" ]]; then
+      s_fail "nginx: no access.log line for the marker request (${log#"$root"})"
+    elif [[ "$line" != "- - "* ]] || [[ "$line" == *127.0.0.1* || "$line" == *"$ua"* || "$line" == *"$xff"* ]]; then
+      s_fail "nginx: the access log can identify a user: $line"
+    else
+      s_ok "nginx: the access log keeps no client address, User-Agent or X-Forwarded-For"
+    fi
+  }
+
   log "[smoke] K2GO-542: smoke test of ${tarball##*/}"
   t0=$SECONDS
   rm -rf "$dir"; mkdir -p "$dir"
@@ -100,7 +122,8 @@ smoke_rootfs() {
         else s_fail "$svc: no machine-id after the first start"; fi ;;
       nginx)
         c="$(s_wait "http://127.0.0.1:8085/")"
-        [[ "$c" =~ ^[234] ]] && s_ok "nginx: front page answers ($c)" || s_fail "nginx: front page (HTTP $c)" ;;
+        if [[ "$c" =~ ^[234] ]]; then s_ok "nginx: front page answers ($c)"; s_access_log
+        else s_fail "nginx: front page (HTTP $c)"; fi ;;
       dash-node)
         c="$(s_wait "http://127.0.0.1:4000/api/system/version")"
         local pkg; pkg="$(grep -oE '"version"[^,}]*' "$root/library/dashboard/package.json" | head -1 | cut -d'"' -f4)"

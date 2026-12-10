@@ -11,6 +11,7 @@ directory and fixtures.
       maps/fqr/          - maps Full Quality Region (FQR) contract (K2GO-566)
       kiwix/arch/        - kiwix-tools build follows the userland arch (32-bit libraries)
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
+      privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
 
 Conventions:
 
@@ -31,7 +32,8 @@ app does (`pdsm start`), probes each service in `usr/local/pdsm/services-enabled
 runs `pdsm stop`, and checks that no service process is left. A failed probe fails
 the build, so the bake publishes nothing. About 1 minute for each node.
 
-Probes: the identity step of the first start, nginx, dash-node (`/system/version`,
+Probes: the identity step of the first start, nginx (front page, and an access log
+line with no client address, User-Agent or X-Forwarded-For, K2GO-626), dash-node (`/system/version`,
 `tools/dashboard-smoketest.sh`, `POST /maps/estimate`), the seeded admin accounts
 through dash-node (Kolibri, Calibre-Web, Forgejo), conex-core, Kolibri, Calibre-Web,
 Forgejo and Kiwix.
