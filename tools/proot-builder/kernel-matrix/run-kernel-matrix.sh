@@ -71,6 +71,8 @@ SECCOMP_SRC="$HERE/../../../controller/app/src/main/java/org/appdevforall/k2go/p
 sed -n 's/^ *private static final String [A-Z_]*_MARKER = "\(.*\)";$/\1/p' "$SECCOMP_SRC" > "$ROOT/k2go/seccomp-markers"
 [ "$(wc -l < "$ROOT/k2go/seccomp-markers")" -ge 1 ] \
     || { echo "ERROR: no seccomp markers in $SECCOMP_SRC" >&2; exit 2; }
+# The syscall lists of the Android 8 to 10 app filter (gen-app-filters.py writes them).
+cp "$HERE/app-filters.txt" "$ROOT/k2go/app-filters.txt"
 aarch64-linux-gnu-gcc -static -O2 -Wall -Werror -o "$WORK/probe-arm64" "$HERE/probe.c"
 arm-linux-gnueabihf-gcc -static -O2 -Wall -Werror -o "$WORK/probe-armhf" "$HERE/probe.c"
 ABIS=""
