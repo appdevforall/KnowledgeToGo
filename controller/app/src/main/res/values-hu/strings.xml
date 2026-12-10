@@ -1719,4 +1719,5 @@
     <string name="k2go_screensaver_delay">Indítás ennyi után: %1$d perc</string>
     <string name="k2go_screensaver_delay_desc">Használat nélküli percek a képernyővédő indulása előtt</string>
     <string name="k2go_settings_send_feedback_sub">Jelentsen egy problémát, vagy küldjön nekünk ötletet</string>
+    <string name="k2go_feedback_show_button">A visszajelzés gomb megjelenítése minden képernyőn</string>
 </resources>

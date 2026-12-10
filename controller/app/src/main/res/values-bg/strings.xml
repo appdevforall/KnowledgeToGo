@@ -1726,4 +1726,5 @@
     <string name="k2go_screensaver_delay">Стартиране след: %1$d мин</string>
     <string name="k2go_screensaver_delay_desc">Минути без използване преди стартиране на скрийнсейвъра</string>
     <string name="k2go_settings_send_feedback_sub">Съобщете за проблем или ни изпратете идея</string>
+    <string name="k2go_feedback_show_button">Показване на бутона за обратна връзка на всеки екран</string>
 </resources>

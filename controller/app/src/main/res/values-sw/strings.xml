@@ -1739,4 +1739,5 @@
     <string name="k2go_screensaver_delay">Anza baada ya: dakika %1$d</string>
     <string name="k2go_screensaver_delay_desc">Dakika bila matumizi kabla kiokoa skrini kuanza</string>
     <string name="k2go_settings_send_feedback_sub">Ripoti tatizo au ututumie wazo</string>
+    <string name="k2go_feedback_show_button">Onyesha kitufe cha maoni kwenye kila skrini</string>
 </resources>

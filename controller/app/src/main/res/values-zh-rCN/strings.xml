@@ -1719,4 +1719,5 @@
     <string name="k2go_screensaver_delay">开始时间：%1$d 分钟后</string>
     <string name="k2go_screensaver_delay_desc">屏幕保护程序启动前的未使用分钟数</string>
     <string name="k2go_settings_send_feedback_sub">报告问题或向我们发送想法</string>
+    <string name="k2go_feedback_show_button">在每个屏幕上显示反馈按钮</string>
 </resources>

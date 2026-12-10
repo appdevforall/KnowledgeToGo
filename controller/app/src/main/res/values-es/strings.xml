@@ -1796,4 +1796,5 @@
     <string name="k2go_screensaver_delay">Empezar después de: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minutos sin uso antes de que empiece el protector de pantalla</string>
     <string name="k2go_settings_send_feedback_sub">Reporta un problema o envíanos una idea</string>
+    <string name="k2go_feedback_show_button">Mostrar el botón de comentarios en cada pantalla</string>
 </resources>

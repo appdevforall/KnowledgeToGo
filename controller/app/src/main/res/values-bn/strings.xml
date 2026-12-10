@@ -1732,4 +1732,5 @@
     <string name="k2go_screensaver_delay">শুরু হবে: %1$d মিনিট পরে</string>
     <string name="k2go_screensaver_delay_desc">স্ক্রিনসেভার শুরু হওয়ার আগে ব্যবহারহীন মিনিট</string>
     <string name="k2go_settings_send_feedback_sub">সমস্যা জানান বা আমাদের একটি ধারণা পাঠান</string>
+    <string name="k2go_feedback_show_button">প্রতিটি স্ক্রিনে মতামত বোতাম দেখান</string>
 </resources>

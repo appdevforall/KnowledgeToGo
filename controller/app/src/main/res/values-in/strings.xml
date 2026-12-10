@@ -1725,4 +1725,5 @@
     <string name="k2go_screensaver_delay">Mulai setelah: %1$d mnt</string>
     <string name="k2go_screensaver_delay_desc">Menit tanpa penggunaan sebelum screensaver dimulai</string>
     <string name="k2go_settings_send_feedback_sub">Laporkan masalah atau kirimkan ide kepada kami</string>
+    <string name="k2go_feedback_show_button">Tampilkan tombol masukan di setiap layar</string>
 </resources>

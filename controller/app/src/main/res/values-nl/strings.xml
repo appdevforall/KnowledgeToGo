@@ -1719,4 +1719,5 @@
     <string name="k2go_screensaver_delay">Starten na: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minuten zonder gebruik voordat de schermbeveiliging start</string>
     <string name="k2go_settings_send_feedback_sub">Meld een probleem of stuur ons een idee</string>
+    <string name="k2go_feedback_show_button">Feedbackknop op elk scherm tonen</string>
 </resources>

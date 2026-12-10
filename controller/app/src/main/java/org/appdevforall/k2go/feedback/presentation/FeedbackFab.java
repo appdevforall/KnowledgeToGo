@@ -172,9 +172,57 @@ public final class FeedbackFab {
     public static void installOn(android.app.Activity activity, String screenTag, int bottomMarginDp,
                                  int topExclusionDp, int bottomExclusionDp) {
         android.view.ViewGroup root = activity.findViewById(android.R.id.content);
-        if (root == null || root.findViewById(org.appdevforall.k2go.R.id.fab_feedback) != null) {
+        if (root == null) {
             return;
         }
+        // K2GO-486: the screen keeps where its button goes, so refresh can add it again later.
+        root.setTag(org.appdevforall.k2go.R.id.fab_feedback_placement,
+                new Placement(screenTag, bottomMarginDp, topExclusionDp, bottomExclusionDp));
+        refresh(activity);
+    }
+
+    /**
+     * K2GO-486: adds or removes the button on this screen to match the choice in Settings > Send
+     * feedback. A screen that did not call {@code installOn} gets no button.
+     */
+    public static void refresh(android.app.Activity activity) {
+        android.view.ViewGroup root = activity.findViewById(android.R.id.content);
+        if (root == null) {
+            return;
+        }
+        Object placement = root.getTag(org.appdevforall.k2go.R.id.fab_feedback_placement);
+        if (!(placement instanceof Placement)) {
+            return;
+        }
+        View fab = root.findViewById(org.appdevforall.k2go.R.id.fab_feedback);
+        switch (org.appdevforall.k2go.feedback.domain.FeedbackButtonRule.action(
+                new org.appdevforall.k2go.feedback.data.FeedbackButtonPrefs(activity).isShown(), fab != null)) {
+            case ADD:
+                add(activity, root, (Placement) placement);
+                break;
+            case REMOVE:
+                ((ViewGroup) fab.getParent()).removeView(fab);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private static final class Placement {
+        final String screenTag;
+        final int bottomMarginDp;
+        final int topExclusionDp;
+        final int bottomExclusionDp;
+
+        Placement(String screenTag, int bottomMarginDp, int topExclusionDp, int bottomExclusionDp) {
+            this.screenTag = screenTag;
+            this.bottomMarginDp = bottomMarginDp;
+            this.topExclusionDp = topExclusionDp;
+            this.bottomExclusionDp = bottomExclusionDp;
+        }
+    }
+
+    private static void add(android.app.Activity activity, android.view.ViewGroup root, Placement p) {
         float d = activity.getResources().getDisplayMetrics().density;
         FloatingActionButton fab = new FloatingActionButton(activity);
         fab.setId(org.appdevforall.k2go.R.id.fab_feedback);
@@ -200,10 +248,10 @@ public final class FeedbackFab {
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
                 android.view.Gravity.BOTTOM | android.view.Gravity.END);
-        lp.setMargins(m, m, m, Math.round(bottomMarginDp * d));
+        lp.setMargins(m, m, m, Math.round(p.bottomMarginDp * d));
         root.addView(fab, lp);
         org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(fab);
-        attach(fab, () -> sendFeedback(activity, screenTag), topExclusionDp, bottomExclusionDp);
+        attach(fab, () -> sendFeedback(activity, p.screenTag), p.topExclusionDp, p.bottomExclusionDp);
     }
 
     /** ADFA-4538/4932: capture a screenshot, build the diagnostics payload, and hand it off.

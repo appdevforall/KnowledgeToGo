@@ -1720,4 +1720,5 @@
     <string name="k2go_screensaver_delay">Avvia dopo: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minuti senza utilizzo prima che parta il salvaschermo</string>
     <string name="k2go_settings_send_feedback_sub">Segnala un problema o inviaci un\'idea</string>
+    <string name="k2go_feedback_show_button">Mostra il pulsante del feedback in ogni schermata</string>
 </resources>

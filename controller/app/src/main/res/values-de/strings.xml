@@ -1719,4 +1719,5 @@
     <string name="k2go_screensaver_delay">Starten nach: %1$d Min.</string>
     <string name="k2go_screensaver_delay_desc">Minuten ohne Nutzung, bevor der Bildschirmschoner startet</string>
     <string name="k2go_settings_send_feedback_sub">Ein Problem melden oder uns eine Idee senden</string>
+    <string name="k2go_feedback_show_button">Feedback-Schaltfläche auf jedem Bildschirm anzeigen</string>
 </resources>

@@ -1731,4 +1731,5 @@
     <string name="k2go_screensaver_delay">Uruchom po: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minuty bez użycia przed uruchomieniem wygaszacza ekranu</string>
     <string name="k2go_settings_send_feedback_sub">Zgłoś problem lub wyślij nam pomysł</string>
+    <string name="k2go_feedback_show_button">Pokazuj przycisk opinii na każdym ekranie</string>
 </resources>

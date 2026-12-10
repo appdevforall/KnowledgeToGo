@@ -19,11 +19,14 @@ import org.appdevforall.k2go.BuildConfig;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.deviceinfo.data.BuildDeviceAbiProvider;
 import org.appdevforall.k2go.deviceinfo.domain.GetDeviceArchUseCase;
+import org.appdevforall.k2go.feedback.data.FeedbackButtonPrefs;
 import org.appdevforall.k2go.feedback.data.FeedbackTransport;
 import org.appdevforall.k2go.feedback.data.FeedbackDiagnostics;
 import org.appdevforall.k2go.feedback.data.MailtoFeedbackTransport;
+import org.appdevforall.k2go.feedback.domain.FeedbackButtonSettings;
 import org.appdevforall.k2go.feedback.domain.FeedbackPayload;
 import org.appdevforall.k2go.feedback.domain.FeedbackType;
+import org.appdevforall.k2go.redesign.SettingsUi;
 
 /**
  * "Send feedback" form (operator v1): category + message. Builds a {@link FeedbackPayload} and
@@ -43,6 +46,14 @@ public class FeedbackFragment extends Fragment {
     public void onViewCreated(@NonNull View v, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(v, savedInstanceState);
         org.appdevforall.k2go.help.TooltipWiring.wireAll(v);
+
+        // K2GO-486: the user's choice to show the feedback button; FeedbackFab is its one reader.
+        FeedbackButtonSettings button = new FeedbackButtonPrefs(requireContext());
+        SettingsUi.toggle(requireContext(), v.findViewById(R.id.feedback_button_box),
+                getString(R.string.k2go_feedback_show_button), button.isShown(), shown -> {
+                    button.setShown(shown);
+                    FeedbackFab.refresh(requireActivity());
+                });
 
         Spinner category = v.findViewById(R.id.feedback_category);
         EditText message = v.findViewById(R.id.feedback_message);

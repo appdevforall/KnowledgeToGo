@@ -1796,4 +1796,5 @@
     <string name="k2go_screensaver_delay">इसके बाद शुरू करें: %1$d मिनट</string>
     <string name="k2go_screensaver_delay_desc">स्क्रीनसेवर शुरू होने से पहले बिना उपयोग के मिनट</string>
     <string name="k2go_settings_send_feedback_sub">कोई समस्या बताएँ या हमें कोई सुझाव भेजें</string>
+    <string name="k2go_feedback_show_button">हर स्क्रीन पर फ़ीडबैक बटन दिखाएँ</string>
 </resources>
