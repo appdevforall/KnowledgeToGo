@@ -7,7 +7,8 @@ name: "Bins: 32-bit GHA runner capable probe"
 # - probe: the verdict before any QEMU setup. This is the gate for the 32-bit jobs: a sample on a
 #   64-bit-only node fails at this step on purpose, in seconds.
 # - real binary: the pinned armeabi-v7a libtar.so, run directly. It must agree with the probe.
-# - after QEMU: the same binary after docker/setup-qemu-action, as the smoke test runs it.
+# - smoke: the armeabi-v7a smoke test of the pinned bundle, native, as the Bins smoke job runs it.
+# - after QEMU: the same binary after docker/setup-qemu-action, as the smoke test ran it before.
 # The summary job puts all samples in one table. It publishes nothing.
 
 on:
@@ -27,6 +28,7 @@ on:
     paths:
       - ".github/workflows/bins-32bit-gha-runner-capable-probe.yml"
       - "tools/proot-builder/runner-aarch32-probe.sh"
+      - "tools/proot-builder/smoke-native-binaries.sh"
 
 permissions:
   contents: read
@@ -73,13 +75,22 @@ jobs:
         run: |
           tag="$(tr -d '[:space:]' < controller/binary_version.txt)"
           curl -fsSL --retry 3 -o bins.zip "https://github.com/$REPO/releases/download/$tag/termux-binaries-latest.zip"
-          unzip -q bins.zip 'jniLibs/armeabi-v7a/libtar.so' -d bins
+          unzip -q bins.zip -d bins
           lib=bins/jniLibs/armeabi-v7a/libtar.so; chmod +x "$lib"
           set +e; out="$("$lib" --version 2>&1)"; rc=$?; set -e
           { echo "bins_tag=$tag"; echo "libtar_rc=$rc"
             echo "libtar_out=$(printf '%s' "$out" | head -1 | cut -c1-80)"; } | tee -a probe.txt
 
-      - name: Register binfmt (QEMU), as the smoke test does
+      - name: Smoke test armeabi-v7a (native, as the Bins smoke job)
+        if: always()
+        run: |
+          set +e
+          bash tools/proot-builder/smoke-native-binaries.sh --jnilibs bins --arch armeabi-v7a 2>&1 | tee smoke.log
+          rc=${PIPESTATUS[0]}
+          { echo "smoke_v7a_rc=$rc"
+            echo "smoke_v7a_result=$(sed -n 's/.*Result: //p' smoke.log | sed 's/\x1b\[[0-9;]*m//g' | tail -1)"; } | tee -a probe.txt
+
+      - name: Register binfmt (QEMU), as the smoke test did before K2GO-635
         if: always()
         uses: docker/setup-qemu-action@v4
 
@@ -116,7 +127,7 @@ jobs:
           path: samples
       - name: One table of all samples
         run: |
-          keys="aarch32 cpu_implementer cpu_parts_all lscpu_model lscpu_op_modes sysfs_aarch32_el0 auxv_hwcap vm_size kernel image signal_personality signal_exec exec_signal binfmt_arm_entries libtar_rc after_qemu_binfmt_arm after_qemu_libtar_rc runner_name"
+          keys="aarch32 cpu_implementer cpu_parts_all lscpu_model lscpu_op_modes sysfs_aarch32_el0 auxv_hwcap vm_size kernel image signal_personality signal_exec exec_signal binfmt_arm_entries libtar_rc smoke_v7a_rc smoke_v7a_result after_qemu_binfmt_arm after_qemu_libtar_rc runner_name"
           { echo "### AArch32 probe: node types of this run"; echo
             printf '| sample |'; for k in $keys; do printf ' %s |' "$k"; done; echo
             printf '|---|'; for k in $keys; do printf -- '---|'; done; echo
