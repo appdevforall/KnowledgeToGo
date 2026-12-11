@@ -1717,4 +1717,6 @@
     <string name="k2go_screensaver_sub2">Một lần chạm đưa bạn trở lại. Điện thoại không bị khóa.</string>
     <string name="k2go_screensaver_delay">Bắt đầu sau: %1$d phút</string>
     <string name="k2go_screensaver_delay_desc">Số phút không sử dụng trước khi trình bảo vệ màn hình bắt đầu</string>
+    <string name="k2go_settings_send_feedback_sub">Báo cáo sự cố hoặc gửi cho chúng tôi một ý tưởng</string>
+    <string name="k2go_feedback_show_button">Hiện nút phản hồi trên mỗi màn hình</string>
 </resources>

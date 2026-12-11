@@ -5,8 +5,9 @@ installs, by replicating the APK's PRoot environment on a Linux host (no Android
 device or emulator needed).
 
 - **`build-iiab-rootfs.sh`** — runs the IIAB Ansible installer under the real
-  `libproot.so` with the same flags as `PRootEngine.java` (native arm64 when the
-  host CPU can run it, else a QEMU user-static fallback). Validates a clean build
+  `libproot.so` with the same flags as `PRootEngine.java` (native when the host CPU
+  can run the target, else a QEMU user-static fallback that must be confirmed; for
+  armeabi-v7a on arm64 it asks `tools/proot-builder/runner-aarch32-probe.sh`). Validates a clean build
   (Ansible `PLAY RECAP`, key files, `chk` answer-sheet) and packages the rootfs
   plus an integrity manifest.
 - **`smoke-rootfs.sh`** (K2GO-542): after a clean build, boots the packed tarball in

@@ -45,6 +45,7 @@ import androidx.core.app.NotificationManagerCompat;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.SystemStateEvaluator;
 import org.appdevforall.k2go.delivery.data.OnlineConsent;
+import org.appdevforall.k2go.diskguard.data.DiskGuardReporter;
 import org.appdevforall.k2go.diskguard.data.FirehoseSignalSource;
 import org.appdevforall.k2go.diskguard.domain.DiskGuardEscalation;
 import org.appdevforall.k2go.diskguard.domain.DiskGuardPolicy;
@@ -54,9 +55,6 @@ import org.appdevforall.k2go.env.EnvironmentProcess;
 import org.appdevforall.k2go.env.ServerLifecycleReconciler;
 import org.appdevforall.k2go.storage.StorageProbe;
 import org.appdevforall.k2go.system.domain.Operation;
-
-import io.sentry.Sentry;
-import io.sentry.SentryLevel;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -319,18 +317,7 @@ public final class DiskGuard {
                               long reclaimed, int count, List<String> paths) {
         try {
             if (!OnlineConsent.isEnabled(ctx)) return;
-            Sentry.withScope(scope -> {
-                scope.setLevel(SentryLevel.WARNING);
-                scope.setTag("event", "disk_guard");
-                scope.setTag("action", action);
-                scope.setTag("source", source);
-                scope.setTag("reaped", String.valueOf(reaped));
-                scope.setExtra("floor_bytes", String.valueOf(floorBytes));
-                scope.setExtra("reclaimed_bytes", String.valueOf(reclaimed));
-                scope.setExtra("trip_or_streak", String.valueOf(count));
-                scope.setExtra("firehose_paths", formatPaths(paths));
-                Sentry.captureMessage("K2GO-386 disk-guard " + action);
-            });
+            DiskGuardReporter.report(source, action, floorBytes, reaped, reclaimed, count, formatPaths(paths));
         } catch (Throwable t) {
             Log.w(TAG, "K2GO-386: could not report disk-guard event", t);
         }

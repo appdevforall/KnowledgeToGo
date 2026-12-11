@@ -65,8 +65,10 @@ Runs the contract / "answer sheet":
   real **proot** launch (probed with the bundle's static `libtar`, so no busybox needed);
 - **integrity** (sha256 vs `ninja_manifest.json`).
 
-Run it on a **matching-arch host** for a faithful proot launch (native arm64 → the
-real launch; foreign arch under QEMU → proot is version-only). A dynamic binary
+Run it on a **matching-arch host** for a faithful proot launch (native arm64 -> the
+real launch; foreign arch under QEMU -> proot is version-only). On an arm64 host,
+armeabi-v7a runs on the CPU's 32-bit mode when `runner-aarch32-probe.sh` says yes
+(proot is version-only there too); when it says no, the test stops. A dynamic binary
 (e.g. aria2c) can't execute on a plain runner, so its behavioral rows become
 integrity-only; **aria2c's real download (TLS+DNS) is validated on-device or in an
 Android-emulator job**, never on a plain runner.
@@ -124,6 +126,32 @@ Needs: `qemu-system-aarch64`, `cpio`, `dpkg-deb`, `curl`, `aarch64-linux-gnu-gcc
 `arm-linux-gnueabihf-gcc` (for the static probes of `probe.c`). aria2c is dynamic and does
 not run in the VM: check it on a device.
 
+## 32-bit ARM on the arm64 runners: `runner-aarch32-probe.sh`
+```
+runner-aarch32-probe.sh [--require] [--out <file>]
+```
+The GitHub arm64 runners (`ubuntu-24.04-arm`) are of two node types, and only one runs 32-bit
+ARM (AArch32) code. The probe tells in seconds which type the job got: two signals that must
+agree (personality `PER_LINUX32`, and the exec of a 96-byte static ARM program), with QEMU binfmt
+entries off during the check. With `--require`, a 64-bit-only node stops the job with the
+annotation "RUNNER NOT CAPABLE (not a code failure)": re-run the failed job to get another node.
+The workflow `Bins: 32-bit GHA runner capable probe` samples the fleet.
+
+The probe is the one source for this fact. It is the first step of the jobs that need 32-bit
+code (the Bins smoke job, the armeabi-v7a rootfs bake), and `smoke-native-binaries.sh` and
+`build-iiab-rootfs.sh` ask it before they run armeabi-v7a code on an arm64 host.
+
+Node types seen (2026-12-10, 4 trial runs, 68 samples):
+
+| CPU (implementer/part) | Azure size | AArch32 | personality | exec | libtar direct | after setup-qemu-action | Samples |
+|---|---|---|---|---|---|---|---|
+| Neoverse-N2 (0x41/0xd49) | Standard_D4pds_v6 | yes | yes | rc 42 | rc 0 | no arm entry; native, rc 0 | 60 |
+| Neoverse-V3 (0x41/0xd84) | Standard_D4pds_v7 | no | EINVAL | ENOEXEC (126) | 126 | `qemu-arm` entry; aborts, rc 134 | 8 |
+
+QEMU user mode does not run our static armv7 binaries on a V3 node, so it is not a fallback.
+In trial run 4, the armeabi-v7a smoke test ran natively on all 19 N2 samples (11 passed, 0
+failed, mode aarch32), and it stopped on the V3 sample.
+
 ## Retention and archive: `binaries-lifecycle.sh`
 ```
 binaries-lifecycle.sh sync|prune      # DRY_RUN=1 reports only
@@ -138,3 +166,4 @@ the script; see `controller/docs/UPDATING_NATIVE_BINARIES.md`.
 Epic **ADFA-1028** · gate **ADFA-4465** · xz static fix **ADFA-4468** ·
 version-adoption umbrella **ADFA-4464**.
 Retention and R2 archive: **K2GO-506**. Real-kernel matrix: **K2GO-595**.
+32-bit runner probe: **K2GO-635**.

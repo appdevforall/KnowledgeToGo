@@ -199,6 +199,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      # K2GO-635: some arm64 runner nodes are 64-bit only. Stop in seconds on such a node, not
+      # after the build; "Re-run failed jobs" gets another node.
+      - name: Gate - this runner runs 32-bit ARM code
+        if: matrix.arch == 'armeabi-v7a'
+        run: bash tools/proot-builder/runner-aarch32-probe.sh --require
+
       - name: Ensure AWS CLI is available
         if: inputs.mode != 'test'
         run: aws --version || { sudo apt-get update && sudo apt-get install -y awscli; }

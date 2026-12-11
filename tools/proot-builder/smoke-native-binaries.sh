@@ -12,6 +12,8 @@
 #   - NATIVE is decided by ARCH FAMILY (uname -m vs target), not by whether exec
 #     happens to work: binfmt/QEMU can exec a foreign binary transparently, but
 #     proot under emulation is unreliable, so the real situation must be known.
+#   - armeabi-v7a on an aarch64 host runs on the CPU's 32-bit mode when
+#     runner-aarch32-probe.sh says yes; when it says no, the test stops (no QEMU).
 #   - Some bundle binaries are bionic/termux-linked (not static): they cannot be
 #     executed on a generic Linux host (no loader). Such a binary's BEHAVIORAL
 #     row is SKIPPED (still covered by the integrity/sha256 row); it is exercised
@@ -48,6 +50,7 @@ elif [ -d "$JNILIBS/$ARCH" ];        then BIN="$JNILIBS/$ARCH"
 elif [ -f "$JNILIBS/libtar.so" ];    then BIN="$JNILIBS"
 else echo "ERROR: cannot find jniLibs for $ARCH under $JNILIBS" >&2; exit 2; fi
 BIN="$(cd "$BIN" && pwd)"
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
 MANIFEST=""
 for m in "$JNILIBS/ninja_manifest.json" "$BIN/../ninja_manifest.json" "$BIN/../../ninja_manifest.json"; do
   [ -f "$m" ] && { MANIFEST="$m"; break; }
@@ -66,10 +69,20 @@ esac
 NATIVE=0; for f in $FAMILY; do [ "$HOST_ARCH" = "$f" ] && NATIVE=1; done
 chmod +x "$BIN"/*.so 2>/dev/null || true
 
-QEMU=""
+QEMU=""; MODE=native
 if [ "$NATIVE" -eq 1 ]; then
   log "Native: host $HOST_ARCH runs $ARCH directly."
+elif [ "$ARCH" = armeabi-v7a ] && { [ "$HOST_ARCH" = aarch64 ] || [ "$HOST_ARCH" = arm64 ]; }; then
+  # K2GO-635: runner-aarch32-probe.sh is the one source for "this CPU runs 32-bit ARM code".
+  # QEMU is not a fallback here: on a 64-bit-only CPU it aborts our static armv7 binaries.
+  AARCH32="$(GITHUB_OUTPUT='' GITHUB_STEP_SUMMARY='' bash "$SELF_DIR/runner-aarch32-probe.sh" 2>&1 | sed -n 's/^aarch32=//p' | tail -1)"
+  case "$AARCH32" in
+    yes) MODE=aarch32; log "Native AArch32: this $HOST_ARCH CPU runs $ARCH directly." ;;
+    no)  echo "ERROR: this $HOST_ARCH CPU cannot run 32-bit ARM code. Use a runner that can (QEMU is not a fallback)." >&2; exit 2 ;;
+    *)   echo "ERROR: the AArch32 probe gave no verdict. Run $SELF_DIR/runner-aarch32-probe.sh to see why." >&2; exit 2 ;;
+  esac
 else
+  MODE=qemu
   if [ -f "$BIN/libtar.so" ] && "$BIN/libtar.so" --version >/dev/null 2>&1; then
     log "Emulated: foreign $ARCH on $HOST_ARCH via registered binfmt/QEMU."
   elif [ -n "$QEMU_WANT" ] && command -v "$QEMU_WANT" >/dev/null 2>&1; then
@@ -252,13 +265,13 @@ if [ "$NATIVE" -eq 1 ] && bin_runs "$BIN/libproot.so"; then
     skip "EXITKILL check: no host busybox (install busybox-static)"
   fi
 elif bin_runs "$BIN/libproot.so"; then
-  skip "proot launch (emulated $ARCH); version OK — full launch verified on native arch / device"
+  skip "proot launch ($ARCH on $HOST_ARCH, mode $MODE); version OK: full launch verified on native arch / device"
 else
   bad "proot is not executable on this host (--version failed)"; FAIL=$((FAIL+1))
 fi
 
 # ============================== VERDICT ======================================
 echo
-log "Result: ${PASS} passed, ${FAIL} failed (arch=$ARCH, mode=$([ "$NATIVE" -eq 1 ] && echo native || echo qemu))."
+log "Result: ${PASS} passed, ${FAIL} failed (arch=$ARCH, mode=$MODE)."
 [ "$FAIL" -eq 0 ] || { bad "Contract NOT satisfied — do not publish/adopt this build."; exit 1; }
 ok "All applicable native-binary contracts satisfied."

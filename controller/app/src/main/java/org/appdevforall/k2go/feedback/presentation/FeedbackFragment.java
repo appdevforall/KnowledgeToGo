@@ -5,25 +5,35 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityEvent;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.AccessibilityDelegateCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
 
 import org.appdevforall.k2go.BuildConfig;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.deviceinfo.data.BuildDeviceAbiProvider;
 import org.appdevforall.k2go.deviceinfo.domain.GetDeviceArchUseCase;
+import org.appdevforall.k2go.feedback.data.FeedbackButtonPrefs;
 import org.appdevforall.k2go.feedback.data.FeedbackTransport;
 import org.appdevforall.k2go.feedback.data.FeedbackDiagnostics;
 import org.appdevforall.k2go.feedback.data.MailtoFeedbackTransport;
+import org.appdevforall.k2go.feedback.domain.FeedbackButtonSettings;
 import org.appdevforall.k2go.feedback.domain.FeedbackPayload;
 import org.appdevforall.k2go.feedback.domain.FeedbackType;
+import org.appdevforall.k2go.redesign.SettingsUi;
 
 /**
  * "Send feedback" form (operator v1): category + message. Builds a {@link FeedbackPayload} and
@@ -43,6 +53,40 @@ public class FeedbackFragment extends Fragment {
     public void onViewCreated(@NonNull View v, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(v, savedInstanceState);
         org.appdevforall.k2go.help.TooltipWiring.wireAll(v);
+
+        // K2GO-486: the user's choice to show the feedback button; FeedbackFab is its one reader.
+        FeedbackButtonSettings button = new FeedbackButtonPrefs(requireContext());
+        LinearLayout moreBox = v.findViewById(R.id.feedback_button_box);
+        SettingsUi.toggle(requireContext(), moreBox,
+                getString(R.string.k2go_feedback_show_button), button.isShown(), shown -> {
+                    button.setShown(shown);
+                    FeedbackFab.refresh(requireActivity());
+                });
+        // Folded by default; open when the button is hidden, so the way back is in view.
+        MaterialButton more = v.findViewById(R.id.feedback_more);
+        showMore(more, moreBox, !button.isShown());
+        more.setOnClickListener(x -> toggleMore(more, moreBox, moreBox.getVisibility() != View.VISIBLE));
+        // TalkBack says "expanded" or "collapsed" from these standard actions, in the user's language.
+        ViewCompat.setAccessibilityDelegate(more, new AccessibilityDelegateCompat() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(@NonNull View host,
+                                                          @NonNull AccessibilityNodeInfoCompat info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.addAction(moreBox.getVisibility() == View.VISIBLE
+                        ? AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_COLLAPSE
+                        : AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_EXPAND);
+            }
+
+            @Override
+            public boolean performAccessibilityAction(@NonNull View host, int action, Bundle args) {
+                if (action == AccessibilityNodeInfoCompat.ACTION_EXPAND
+                        || action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE) {
+                    toggleMore(more, moreBox, action == AccessibilityNodeInfoCompat.ACTION_EXPAND);
+                    return true;
+                }
+                return super.performAccessibilityAction(host, action, args);
+            }
+        });
 
         Spinner category = v.findViewById(R.id.feedback_category);
         EditText message = v.findViewById(R.id.feedback_message);
@@ -105,6 +149,17 @@ public class FeedbackFragment extends Fragment {
                 Toast.makeText(requireContext(), R.string.feedback_no_email_app, Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private static void showMore(MaterialButton more, View box, boolean open) {
+        box.setVisibility(open ? View.VISIBLE : View.GONE);
+        more.setIconResource(open ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
+    }
+
+    /** A change by the user: TalkBack reads the new state at once. */
+    private static void toggleMore(MaterialButton more, View box, boolean open) {
+        showMore(more, box, open);
+        more.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
     }
 
     private void explainKeptOffline(View anchor) {

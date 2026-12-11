@@ -37,7 +37,7 @@ public class SettingsFragment extends Fragment {
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_language), null, null, v -> openSub("language"));
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_theme), null, themeLabel(), v -> openTheme());
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_help), null, getString(R.string.k2go_help_manual), v -> openHelp());
-        SettingsUi.row(ctx, list, getString(R.string.k2go_settings_send_feedback), null, null, v -> openFeedback());
+        SettingsUi.row(ctx, list, getString(R.string.k2go_settings_send_feedback), getString(R.string.k2go_settings_send_feedback_sub), null, v -> openFeedback());
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_about), null, versionName(), v -> openSub("about"));
         // ADFA-4968: promote the System block (was inside Advanced) to the top level, below About.
         SettingsUi.sectionHeader(ctx, list, getString(R.string.k2go_settings_sec_system));

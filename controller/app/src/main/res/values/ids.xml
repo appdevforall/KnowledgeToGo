@@ -7,4 +7,7 @@
     <!-- K2GO-406: WizardHelpButton adds the top-right help icon programmatically to the wizard
          screens (idempotency check + setId), so the id is declared standalone here. -->
     <item name="k2go_help_button" type="id" />
+    <!-- K2GO-486: FeedbackFab keeps the placement of a screen's feedback button as a tag on the
+         content root, so the button can come back when the user turns it on again. -->
+    <item name="fab_feedback_placement" type="id" />
 </resources>

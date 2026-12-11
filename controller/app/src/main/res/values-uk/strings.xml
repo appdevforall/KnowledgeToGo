@@ -1720,4 +1720,6 @@
     <string name="k2go_screensaver_sub2">Один дотик повертає вас назад. Телефон не блокується.</string>
     <string name="k2go_screensaver_delay">Запуск через: %1$d хв</string>
     <string name="k2go_screensaver_delay_desc">Хвилини без використання до запуску заставки</string>
+    <string name="k2go_settings_send_feedback_sub">Повідомте про проблему або надішліть нам ідею</string>
+    <string name="k2go_feedback_show_button">Показувати кнопку відгуку на кожному екрані</string>
 </resources>

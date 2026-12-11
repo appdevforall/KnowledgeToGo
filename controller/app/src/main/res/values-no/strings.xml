@@ -1728,4 +1728,6 @@
     <string name="k2go_screensaver_sub2">Ett trykk tar deg tilbake. Telefonen låses ikke.</string>
     <string name="k2go_screensaver_delay">Start etter: %1$d min</string>
     <string name="k2go_screensaver_delay_desc">Minutter uten bruk før skjermspareren starter</string>
+    <string name="k2go_settings_send_feedback_sub">Rapporter et problem eller send oss en idé</string>
+    <string name="k2go_feedback_show_button">Vis tilbakemeldingsknappen på hver skjerm</string>
 </resources>

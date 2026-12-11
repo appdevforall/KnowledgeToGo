@@ -1976,4 +1976,8 @@
     <string name="k2go_screensaver_delay">Start after: %1$d min</string>
     <!-- Settings > Theme: accessibility description of the idle time slider. -->
     <string name="k2go_screensaver_delay_desc">Minutes with no use before the screensaver starts</string>
+    <!-- Settings: the line under the "Send feedback" row. -->
+    <string name="k2go_settings_send_feedback_sub">Report a problem or send us an idea</string>
+    <!-- Settings > Send feedback: the switch that shows or hides the round feedback button on the app screens. -->
+    <string name="k2go_feedback_show_button">Show the feedback button on each screen</string>
 </resources>
