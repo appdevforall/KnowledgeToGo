@@ -288,6 +288,7 @@ jobs:
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
         try: "4 of 6"
+        trial: ${{ inputs.trial }}
 
   smoke-5:
     name: Smoke/contract test (ADFA-4465), try 5
@@ -325,7 +326,6 @@ jobs:
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
         try: "6 of 6"
-        trial: ${{ inputs.trial }}
         trial: ${{ inputs.trial }}
         last: "true"
 
