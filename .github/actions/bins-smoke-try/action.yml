@@ -90,6 +90,11 @@ runs:
       path: ${{ runner.temp }}/arm-signal.txt
       retention-days: 1
 
+  # Which bundle this try tests. When the build runs in this run attempt (the first attempt, or
+  # "Re-run all jobs"), only a bundle made after the attempt started counts, so the try waits for
+  # the new build. After "Re-run failed jobs" when the build passed, GitHub copies the assemble job
+  # of the earlier attempt into this attempt with its old start time: then the bundle of that
+  # attempt is the right one. The try finds the assemble job of its own caller by the job name.
   - name: Wait for the built bundle
     if: steps.gate.outputs.aarch32 == 'yes'
     shell: bash
@@ -100,8 +105,22 @@ runs:
       WAIT_MIN: ${{ inputs.wait-minutes }}
       NODE: ${{ steps.gate.outputs.node }}
       TRY: ${{ inputs.try }}
+      ASSEMBLE_JOB: "Assemble the bundle (manifest + CA)"
     run: |
-      found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" "$BUNDLE" "$NO_BUNDLE")" && rc=0 || rc=$?
+      after=""; copied=""
+      if [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ]; then
+        api="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        started="$(gh api "$api" --jq '.run_started_at')" || started=""
+        jobs="$(gh api "$api/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100")" || jobs=""
+        me="$(jq -r --arg r "${RUNNER_NAME:-}" '.jobs[]? | select(.runner_name == $r and .status == "in_progress") | .name' <<<"$jobs" | head -1)"
+        if [ -z "$started" ] || [ -z "$me" ]; then
+          echo "::error title=CANNOT READ THE RUN JOBS, try $TRY (not a code failure)::This try cannot read the start time or the jobs of run attempt $GITHUB_RUN_ATTEMPT, so it cannot tell which bundle to test. No test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs."
+          exit 1
+        fi
+        made_at="$(jq -r --arg n "${me%%Smoke/contract test*}$ASSEMBLE_JOB" '.jobs[]? | select(.name == $n) | .started_at // ""' <<<"$jobs" | head -1)"
+        if [ -n "$made_at" ] && [[ "$made_at" < "$started" ]]; then copied="$made_at"; else after="$started"; fi
+      fi
+      found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" ${after:+--after "$after"} "$BUNDLE" "$NO_BUNDLE")" && rc=0 || rc=$?
       case "$rc" in
         0) ;;
         1) echo "::error title=NO BUNDLE IN $WAIT_MIN MIN, try $TRY (no test ran)::This try held a capable node ($NODE) for $WAIT_MIN min, and in that time the build sent no bundle and no failure signal. The build took longer than that, or the build jobs stopped before the job Signal no-bundle could run. Look at the build jobs of this run, then use Re-run failed jobs."
@@ -113,14 +132,8 @@ runs:
         echo "::error title=BUILD STOPPED WITHOUT A BUNDLE, try $TRY (no test ran)::This try held a capable node ($NODE), but the build jobs stopped without a bundle: a compile error, or the compile stopped waiting before this try got its node. No test ran on this node. The first failed build job tells which. Use Re-run failed jobs when the cause is fixed."
         exit 1
       fi
-      # After "Re-run failed jobs" a bundle of an earlier attempt is correct (that build passed).
-      # After "Re-run all jobs" it is not the new build: say so on the run page.
-      if [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ]; then
-        made="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$BUNDLE" --jq '[.artifacts[].created_at] | max')" || made=""
-        started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at')" || started=""
-        if [ -z "$made" ] || [ -z "$started" ] || [[ "$made" < "$started" ]]; then
-          echo "::warning title=BUNDLE OF AN EARLIER ATTEMPT, try $TRY::This try tests the bundle made at ${made:-unknown}, before this attempt started (${started:-unknown}). That is correct after Re-run failed jobs when the build passed. After Re-run all jobs, it is not the new build."
-        fi
+      if [ -n "$copied" ]; then
+        echo "::notice title=BUNDLE OF AN EARLIER ATTEMPT, try $TRY::Only the tests run again in this attempt, so this try tests the bundle that the build of an earlier attempt made (assemble job started at $copied). That is the bundle of this run."
       fi
 
   - name: Download freshly built binaries

@@ -137,6 +137,7 @@ jobs:
         path: ${{ github.workspace }}/termux-artifacts/jniLibs/
         retention-days: ${{ inputs.retention-days }}
 
+  # K2GO-635: the smoke try finds this job by its name (.github/actions/bins-smoke-try, ASSEMBLE_JOB).
   assemble:
     name: Assemble the bundle (manifest + CA)
     needs: [sources, build-binaries]
