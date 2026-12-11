@@ -33,6 +33,7 @@ DF_1_PIE = 0x08000000
 NT_GNU_ABI_TAG = 1
 NT_ANDROID_IDENT = 1
 GO_MAGIC = b"\xff Go buildinf:"
+UNREAD_LIST = 20    # the summary lists at most this many files that the scan could not read
 
 # Go release notes: Go 1.24 and later need Linux 3.2; Go 1.18 to 1.23 need 2.6.32. A Go file
 # whose version cannot be read gets the newest floor.
@@ -59,9 +60,9 @@ def read_config(path):
     minimum, allow = None, []
     with open(path, encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
-            words = line.split("#", 1)[0].split()
-            if not words:
-                continue
+            words = line.split()
+            if not words or words[0].startswith("#"):
+                continue    # only a full line is a comment, so a reason can contain '#'
             try:
                 if words[0] == "minimum" and len(words) == 2:
                     if minimum is not None:
@@ -229,14 +230,26 @@ def allowed(rel, info, allow):
     return None
 
 
+def is_elf(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read(4) == b"\x7fELF"
+    except OSError:
+        return False
+
+
 def scan(root, minimum, allow):
-    """(groups, rows): groups[(abi, link, kind, need)] = [count, example]; rows for files above
-    the minimum: (abi, rel, need, reason or None)."""
-    groups, rows = {}, []
+    """(groups, rows, unread): groups[(abi, link, kind, need)] = [count, example]; rows for files
+    above the minimum: (abi, rel, need, reason or None); unread: files that the scan could not read
+    (an ARM ELF file with a bad header, or a file with no read permission). They do not fail:
+    the summary lists them."""
+    groups, rows, unread = {}, [], []
     for rel, path in walk(root):
         try:
             info = scan_elf(path)
         except (OSError, struct.error):
+            if is_elf(path) or not os.access(path, os.R_OK):
+                unread.append(rel)
             continue
         if info is None:
             continue
@@ -245,7 +258,12 @@ def scan(root, minimum, allow):
         g[0] += 1
         if info["need"] and info["need"] > minimum:
             rows.append((info["abi"], rel, info["need"], allowed(rel, info, allow)))
-    return groups, sorted(rows)
+    return groups, sorted(rows), sorted(unread)
+
+
+def cell(path):
+    """A path in a code span of a Markdown table cell: a '|' or a backtick cannot break the row."""
+    return "`%s`" % path.replace("`", "'").replace("|", "\\|")
 
 
 def need_text(link, kind, need):
@@ -256,7 +274,7 @@ def need_text(link, kind, need):
     return "not known"
 
 
-def report(title, root, minimum, groups, rows):
+def report(title, root, minimum, groups, rows, unread=()):
     """The Markdown table for the job summary."""
     fails = sum(1 for r in rows if r[3] is None)
     if fails:
@@ -265,19 +283,29 @@ def report(title, root, minimum, groups, rows):
         verdict = "%d file(s) need a newer kernel; an allow line accepts each one (known risk, see below)." % len(rows)
     else:
         verdict = "No file needs a newer kernel."
+    no_note = sum(c for (_, link, kind, _), (c, _) in groups.items() if link == "static" and kind == "no note")
+    if no_note:
+        verdict += " %d static file(s) have no kernel note: the scan cannot check them." % no_note
+    if unread:
+        verdict += " %d file(s) could not be read: the scan did not check them (see below)." % len(unread)
     out = ["### %s" % title, "",
            "Minimum supported kernel: %s (`tools/rootfs-builder/min-kernel.txt`). Tree: `%s`. %s"
            % (fmt_version(minimum), root, verdict),
            "", "| ABI | Link | Kind | Needs kernel | Files | Example |", "|---|---|---|---|---|---|"]
     for (abi, link, kind, need), (count, example) in sorted(
             groups.items(), key=lambda kv: (kv[0][0], kv[0][3] or (0, 0, 0), kv[0][1], kv[0][2])):
-        out.append("| %s | %s | %s | %s | %d | `%s` |" % (abi, link, kind, need_text(link, kind, need),
-                                                           count, example))
+        out.append("| %s | %s | %s | %s | %d | %s |" % (abi, link, kind, need_text(link, kind, need),
+                                                         count, cell(example)))
     if rows:
         out += ["", "| ABI | File above the minimum | Needs kernel | Result |", "|---|---|---|---|"]
         for abi, rel, need, reason in rows:
-            out.append("| %s | `%s` | %s | %s |" % (abi, rel, fmt_version(need),
-                                                     "accepted: " + reason if reason else "**FAIL**"))
+            out.append("| %s | %s | %s | %s |" % (abi, cell(rel), fmt_version(need),
+                                                   "accepted: " + reason if reason else "**FAIL**"))
+    if unread:
+        out += ["", "| File that the scan could not read (bad ELF header or no read permission) |", "|---|"]
+        out += ["| %s |" % cell(rel) for rel in unread[:UNREAD_LIST]]
+        if len(unread) > UNREAD_LIST:
+            out.append("| ... and %d more |" % (len(unread) - UNREAD_LIST))
     return "\n".join(out) + "\n"
 
 
@@ -296,8 +324,8 @@ def main(argv=None):
     except (OSError, ConfigError) as e:
         print("ERROR: %s" % e, file=sys.stderr)
         return 2
-    groups, rows = scan(args.root, minimum, allow)
-    text = report(args.title, args.root, minimum, groups, rows)
+    groups, rows, unread = scan(args.root, minimum, allow)
+    text = report(args.title, args.root, minimum, groups, rows, unread)
     # A file name that is not UTF-8 comes back from os.scandir with surrogates.
     sys.stdout.write(text.encode("utf-8", "backslashreplace").decode("utf-8"))
     if args.summary:

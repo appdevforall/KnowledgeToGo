@@ -188,6 +188,35 @@ class MinKernelScanTest(unittest.TestCase):
             self.write_config(text)
             self.assertEqual(self.run_scan()[0], 2, text)
 
+    def test_hash_in_a_reason_stays(self):
+        self.write_config("# comment\nminimum 3.10\nallow armeabi-v7a /opt/x 5.4.255 fixed in PR #850\n")
+        self.put("/opt/x", elf(EM_ARM, 2, notes=abi_tag(5, 4, 255)))
+        rc, out = self.run_scan()
+        self.assertEqual(rc, 0)
+        self.assertIn("accepted: fixed in PR #850", out)
+
+    def test_bad_elf_is_listed_not_dropped(self):
+        self.put("/usr/bin/ok", elf(EM_ARM, 3, interp=True, notes=abi_tag(3, 2, 0)))
+        good = elf(EM_ARM, 3, interp=True, notes=abi_tag(3, 2, 0))
+        self.put("/usr/bin/cut", good[:60])    # an ARM ELF header with no room for its 64-bit fields
+        self.put("/usr/bin/cut64", elf(EM_AARCH64, 2, notes=abi_tag(3, 2, 0))[:56])
+        rc, out = self.run_scan()
+        self.assertEqual(rc, 0)
+        self.assertIn("file(s) could not be read", out)
+        self.assertIn("| `/usr/bin/cut64` |", out)
+
+    def test_static_file_with_no_note_is_named(self):
+        self.put("/usr/bin/ok", elf(EM_ARM, 3, interp=True, notes=abi_tag(3, 2, 0)))
+        self.put("/usr/bin/musl", elf(EM_ARM, 2))
+        rc, out = self.run_scan()
+        self.assertEqual(rc, 0)
+        self.assertIn("1 static file(s) have no kernel note: the scan cannot check them.", out)
+
+    def test_path_cannot_break_the_table(self):
+        # Windows refuses '|' in a file name, so this test calls report() with the path.
+        out = mks.report("t", "/r", (3, 10, 0), {}, [("armeabi-v7a", "/usr/bin/a|b`c", (5, 4, 0), None)])
+        self.assertIn("| armeabi-v7a | `/usr/bin/a\\|b'c` | 5.4.0 | **FAIL** |", out)
+
     def test_shipped_config_reads(self):
         minimum, allow = mks.read_config(mks.DEFAULT_CONFIG)
         self.assertGreaterEqual(minimum, (3, 10, 0))
