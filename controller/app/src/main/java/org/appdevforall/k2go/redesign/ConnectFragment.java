@@ -22,7 +22,7 @@ import org.appdevforall.k2go.hotspot.HotspotMode.Mode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
-import org.appdevforall.k2go.sync.transport.NetworkInterfaces;
+import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
 
@@ -32,7 +32,7 @@ import org.appdevforall.k2go.ui.dialog.BrandDialog;
  * <p>On the app's LocalOnly hotspot the flow is two codes — (1) Join, (2) Open — and the redesign
  * shows BOTH at once on one scrollable page (no vanishing wizard step): the user builds a stable
  * spatial map instead of chasing a code that swaps in place. On a shared Wi-Fi it stays one code
- * (Open), shown in the single container. Reuses LocalHotspotManager, NetworkInterfaces and the shared
+ * (Open), shown in the single container. Reuses LocalHotspotManager, ApAddressResolver and the shared
  * QrSection (ADFA-5157).
  *
  * <p>Both hotspot codes need the hotspot ON (ssid/pass for Join, the IP for Open), and the manager
@@ -115,7 +115,7 @@ public class ConnectFragment extends Fragment {
 
         hs.state().observe(getViewLifecycleOwner(), st -> render());
         // ADFA-5064: redraw when the device's network changes from outside the app (e.g. the user
-        // turns Wi-Fi on after landing on a blank QR); render() re-reads the IP via discover().
+        // turns Wi-Fi on after landing on a blank QR); render() re-reads the IP via ApAddressResolver.
         NetworkStateLiveData.get(requireContext()).observe(getViewLifecycleOwner(), net -> render());
 
         setMode(Mode.HOTSPOT);
@@ -289,7 +289,7 @@ public class ConnectFragment extends Fragment {
     private void renderWifi() {
         showSingle();
         steps.setVisibility(View.GONE);
-        String ip = NetworkInterfaces.discover().wifiIp;
+        String ip = ApAddressResolver.resolveStationWifiIp(requireContext());
         if (ip == null) {
             singleStatus(getString(R.string.k2go_connect_no_wifi), getString(R.string.k2go_connect_join_wifi));
             return;

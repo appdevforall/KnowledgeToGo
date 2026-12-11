@@ -5,7 +5,7 @@
  * Copyright   : Copyright (c) 2026 AppDevForAll
  * Description : App-scoped LiveData that emits whenever the device's default
  *               network changes (ADFA-5064). The Connect and Clone tabs build
- *               their QR from NetworkInterfaces.discover(), which is only re-read
+ *               their QR from ApAddressResolver, which is only re-read
  *               inside render(); render() previously ran on hotspot-state changes
  *               and taps but never on a radio-driven change (Wi-Fi turned on/off
  *               from outside the app), so a QR drawn with no network stayed blank
@@ -75,7 +75,7 @@ public final class NetworkStateLiveData extends LiveData<Long> {
         callback = new ConnectivityManager.NetworkCallback() {
             @Override public void onAvailable(@NonNull Network n) { schedule(); }
             @Override public void onLost(@NonNull Network n) { schedule(); }
-            // The IP appears here (DHCP lease), which is exactly when discover() starts
+            // The IP appears here (DHCP lease), which is exactly when ApAddressResolver starts
             // returning a wifiIp — the signal that lets a blank QR finally draw.
             @Override public void onLinkPropertiesChanged(@NonNull Network n, @NonNull LinkProperties lp) { schedule(); }
         };

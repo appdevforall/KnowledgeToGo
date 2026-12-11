@@ -49,7 +49,7 @@ import org.appdevforall.k2go.sync.domain.ShareConfig;
 import org.appdevforall.k2go.sync.presentation.SyncProgressRepository;
 import org.appdevforall.k2go.sync.presentation.SyncStateViewModel;
 import org.appdevforall.k2go.sync.presentation.SyncTransferState;
-import org.appdevforall.k2go.sync.transport.NetworkInterfaces;
+import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.sync.transport.QrCodec;
 import org.appdevforall.k2go.sync.cable.data.CableSession;
@@ -319,7 +319,7 @@ public class CloneFragment extends Fragment {
         hs.state().observe(getViewLifecycleOwner(), st -> render());
         // ADFA-5064: same rescue as Connect — redraw the handshake/URL QR when the device's network
         // changes from outside the app (Wi-Fi turned on/off, roam, new IP lease). render() re-reads
-        // the IP via discover(), so a QR that was blank for "no network" fills in once one appears.
+        // the IP via ApAddressResolver, so a QR that was blank for "no network" fills in once one appears.
         NetworkStateLiveData.get(requireContext()).observe(getViewLifecycleOwner(), net -> render());
         SyncTransferState cur = SyncProgressRepository.get().current();
         lastSeq = (cur != null) ? cur.seq : -1L;   // only fire dialogs on NEW transitions
@@ -827,7 +827,7 @@ public class CloneFragment extends Fragment {
             LocalHotspotManager.State st = hs.state().getValue();
             return (st != null) ? st.hotspotIp : null;
         }
-        return NetworkInterfaces.discover().wifiIp;
+        return ApAddressResolver.resolveStationWifiIp(requireContext());
     }
 
     /** Copy state: nothing-to-share -> starting -> stopped (Start sharing) -> running (QR + Stop). */

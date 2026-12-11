@@ -154,10 +154,9 @@ public class QrActivity extends AppCompatActivity {
      * Strictly categorizes network interfaces to avoid Hotspot being labeled as Wi-Fi.
      */
     private void fetchNetworkInterfaces() {
-        // EX3: single source of LAN IP discovery (shared with SyncFragment).
-        org.appdevforall.k2go.sync.transport.NetworkInterfaces.LanIps ips = org.appdevforall.k2go.sync.transport.NetworkInterfaces.discover();
-        wifiIp = ips.wifiIp;
-        hotspotIp = ips.hotspotIp;
+        // EX3: single source of LAN IP discovery (shared with Connect and Clone).
+        wifiIp = org.appdevforall.k2go.hotspot.data.ApAddressResolver.resolveStationWifiIp(this);
+        hotspotIp = org.appdevforall.k2go.hotspot.data.ApAddressResolver.resolveOnce(this, null);
     }
 
     /**

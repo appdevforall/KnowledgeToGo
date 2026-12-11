@@ -27,17 +27,6 @@ public final class NetworkInterfaces {
     private NetworkInterfaces() {
     }
 
-    /** The device's current Wi-Fi and hotspot IPv4 addresses (either may be null). */
-    public static final class LanIps {
-        public final String wifiIp;
-        public final String hotspotIp;
-
-        public LanIps(String wifiIp, String hotspotIp) {
-            this.wifiIp = wifiIp;
-            this.hotspotIp = hotspotIp;
-        }
-    }
-
     /** Every up/down IPv4 interface flattened to ApAddress candidates (the java.net source). */
     public static List<ApAddress.Candidate> candidates() {
         List<ApAddress.Candidate> out = new ArrayList<>();
@@ -57,7 +46,11 @@ public final class NetworkInterfaces {
         return out;
     }
 
-    /** The station Wi-Fi (wlan0) IPv4 from a candidate list, or null. One source for this rule. */
+    /**
+     * The wlan0 IPv4 from a candidate list, or null. Only the fallback of
+     * {@code ApAddressResolver.resolveStationWifiIp}, when ConnectivityManager cannot be read: some
+     * phones run the LocalOnlyHotspot on wlan0 (K2GO-615).
+     */
     public static String stationWifiIp(List<ApAddress.Candidate> cs) {
         if (cs == null) return null;
         for (ApAddress.Candidate c : cs) {
@@ -82,16 +75,5 @@ public final class NetworkInterfaces {
         } catch (Exception ignored) {
         }
         return false;
-    }
-
-    /**
-     * Scans the interfaces and returns the station Wi-Fi (wlan0) and the AP IPv4. The AP choice goes
-     * through {@link ApAddress}, the single decision. For the full producer (which also consults
-     * ConnectivityManager/LinkProperties), use {@code ApAddressResolver.resolveOnce}.
-     */
-    public static LanIps discover() {
-        List<ApAddress.Candidate> cs = candidates();
-        String wifiIp = stationWifiIp(cs);
-        return new LanIps(wifiIp, ApAddress.pick(cs, null, wifiIp));
     }
 }
