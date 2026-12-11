@@ -3,8 +3,9 @@
 # Kernels: arm64 kernel packages of Debian and Ubuntu, used only for their vmlinuz, and 2 Android
 # kernels (3.10, 3.18, below). Each one is a real Linux version that phones in the support range
 # run: 3.16 (older than 3.18), 4.4 and 4.9 (older than 4.14, no MADV_WIPEONFORK), 4.15 (older than
-# 5.1, no futex_time64), 6.12 (newer than 6.6, has fchmodat2). The arm64 kernels also run
-# armeabi-v7a programs (32-bit compat), as phones do.
+# 5.1, no futex_time64), 4.19, 5.4, 5.10, 5.15 and 6.1 (the kernels of Android 10 to 16 phones;
+# 5.10 and later are the GKI base), 6.6, 6.12 (newer than 6.6, has fchmodat2). The arm64 kernels
+# also run armeabi-v7a programs (32-bit compat), as phones do.
 # URLs are archives that do not delete files (archive.debian.org, snapshot.debian.org,
 # ports.ubuntu.com, android.googlesource.com commit ids: android-7.1.2_r1 and android-8.1.0_r1).
 # 3.10: the arm64 kernel of the Android 7.1.2 emulator (AOSP prebuilts/qemu-kernel), a raw Image.
@@ -21,6 +22,14 @@
 4.4 6a379a0d4d1d329a839c15c1656bb498301707d00dd35a227b58cb42b41392df http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-image-4.4.0-210-generic_4.4.0-210.242_arm64.deb
 4.9 100871e08955bc1d4f7d15faaa2a23c4a7345fb30ca2ed84434cebef87ba538f http://archive.debian.org/debian/pool/main/l/linux/linux-image-4.9.0-13-arm64_4.9.228-1_arm64.deb
 4.15 64bcc0255f9dfbc69365bf44ccbe32419b9ebddb9c39309256755a085a90dd0a http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-image-4.15.0-213-generic_4.15.0-213.224_arm64.deb
+# 4.19: the stretch backport (4.19.118). The buster builds 4.19.235 and 4.19.249 print nothing and
+# hang in QEMU virt (no early console), so they cannot test anything.
+4.19 a8ea8c730a55238eb07164e6fc1d7a99173ca977f3da79e31a04be6e0bdbc5c6 http://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-0.bpo.9-arm64-unsigned_4.19.118-2+deb10u1~bpo9+1_arm64.deb
+5.4 220b702fb7f52cdd50c634acbbe841762c75dd038630b0ff4ccf9945e5bd6c00 http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-image-unsigned-5.4.0-216-generic_5.4.0-216.236_arm64.deb
+5.10 8dcc7d1dd1af865cab1e7313bb42a82864d24910f14859ecb0f8738e5cf2da81 http://archive.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-arm64-unsigned_5.10.223-1_arm64.deb
+5.15 46d78c8671512666ef372499518e9edac5864a55ef4daf02c4b906c39b3ebb68 http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-image-unsigned-5.15.0-208-generic_5.15.0-208.218_arm64.deb
+6.1 31ba9c41615c6e3a2c5397671ecd169af9822871cf19a6ac711d56b39833bd08 https://snapshot.debian.org/file/7da7f622dacc706e04f6dd88ba271ebd6e9df976
+6.6 4350ac606bb574325b58c35a1b846d6c6bf815a495f008ed3edf0d295649f36c https://snapshot.debian.org/file/0b7697a3493572d53b7ba46c3635468632933230
 6.12 e0261b7e2ab499379b8b2c384fc28d9a51f762f40d071c8ed51e05e6e83ba879 https://snapshot.debian.org/file/8abcd3ef0af7a4d299094b77e9f9f187b927d62c
 # Static busybox: the shell of the VM (arm64) and of the proot test rootfs (one per ABI).
 busybox-arm64 253b6111898747d64c20aa255c20f5d1bbd3e9547e38bb12a550cd1ca5793e36 http://archive.debian.org/debian/pool/main/b/busybox/busybox-static_1.30.1-4_arm64.deb

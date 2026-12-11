@@ -67,6 +67,57 @@ ptest() { # abi test detail-on-fail command...
     (export PROOT_NO_SECCOMP=1; ptest_mode "$abi-nosec" "$@")
 }
 
+# The app filter of Android 8 to 10 (K2GO-595): bionic seccomp_policy.cpp with the syscall lists
+# of app-filters.txt (8.0 has the same lists as 8.1). Android puts it on the app process, so the
+# app-side programs (tar, gzip, xz, rsync) and proot run under it. A syscall that is not on the
+# list gets SIGSYS: on the app side that kills the program; in proot, proot must turn it into
+# ENOSYS, so the program uses its fallback (statx, rseq, clone3, the 32-bit time64 calls).
+# Android 11 and later do not trap these calls.
+APPF=/k2go/app-filters.txt
+APP_FILTER_VERSIONS="8.1 9 10"
+app_filter_tests() { # abi probe app-side-bundle-dir (empty: no app-side tests) rootfs
+    local abi="$1" P="$2" AB="$3" R="$4" v t b rc af
+    if ! "$P" app-filter "$APPF" 10 /bin/busybox true >/tmp/out 2>&1; then
+        if [ "$KV" -lt 3019 ]; then
+            # arm64 has seccomp filters since Linux 3.19; an Android 8 phone always has them.
+            for v in $APP_FILTER_VERSIONS; do
+                say "$abi" "app$v-filter" SKIP "this kernel cannot install a seccomp filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
+            done
+        else
+            say "$abi" app-filter FAIL "the probe could not install the app filter: $(head -c 120 /tmp/out | tr '\n|' '  ')"
+        fi
+        return
+    fi
+    for v in $APP_FILTER_VERSIONS; do
+        af="$P app-filter $APPF $v"
+        # The filter is on: the glibc 2.39 probe calls rseq at its start, which is not on the
+        # list, so it gets SIGSYS (159 in sh) before it gets to statx.
+        $af "$P" statx >/tmp/out 2>&1; rc=$?
+        [ "$rc" -eq 159 ] && say "$abi" "app$v-filter" PASS "a syscall outside the list (rseq at the start of glibc) gets SIGSYS" \
+            || say "$abi" "app$v-filter" FAIL "exit $rc, expected 159 (SIGSYS): $(head -c 120 /tmp/out | tr '\n|' '  ')"
+        if [ -n "$AB" ]; then
+            t=""
+            for b in tar gzip xz proot rsync nano less; do
+                $af "$AB/lib$b.so" --version >/tmp/out 2>&1 </dev/null; rc=$?
+                [ "$rc" -eq 0 ] || { t="lib$b.so exit $rc: $(head -n 1 /tmp/out)"; break; }
+            done
+            [ -z "$t" ] && say "$abi" "app$v-start" PASS "" || say "$abi" "app$v-start" FAIL "$t"
+            check "$abi" "app$v-gzip-tar" "round-trip under the app filter" sh -c "$af $AB/libtar.so -cf f$v.tar -C src . && $af $AB/libgzip.so -c f$v.tar > f$v.tgz && mkdir g$v && $af $AB/libgzip.so -dc f$v.tgz | $af $AB/libtar.so -xvf - --no-same-owner -C g$v >/dev/null && cmp src/sub/b.bin g$v/sub/b.bin && [ \"\$(readlink g$v/link)\" = a.txt ]"
+            check "$abi" "app$v-xz-tar" "round-trip under the app filter" sh -c "$af $AB/libxz.so -z -c f$v.tar > f$v.txz && mkdir x$v && $af $AB/libxz.so -dc f$v.txz | $af $AB/libtar.so -xvf - --no-same-owner -C x$v >/dev/null && cmp src/sub/b.bin x$v/sub/b.bin"
+            check "$abi" "app$v-rsync-copy" "copy under the app filter" sh -c "$af $AB/librsync.so -a src/ r$v/ && cmp src/sub/b.bin r$v/sub/b.bin && [ \"\$(readlink r$v/link)\" = a.txt ] && [ \"\$(stat -c %a r$v/a.txt)\" = 640 ]"
+        fi
+        ptest "$abi" "app$v-proot-fork" "fork in proot under the app filter" sh -c "$af $PROOT -r $R -w / /bin/busybox sh -c '/bin/busybox true & wait; echo forked' | grep -q forked"
+        # Each newer syscall in a glibc 2.39 program in proot: ENOSYS or a result, never SIGSYS.
+        ptest "$abi" "app$v-proot-sweep" "newer syscalls in proot under the app filter" $af $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe sweep
+        case "$abi" in armeabi-v7a|arm64-lib32)
+            ptest "$abi" "app$v-futex_time64-timeout" "futex_time64 timeout under the app filter" $af $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe futex_time64-timeout
+            ptest "$abi" "app$v-clock_nanosleep_time64" "clock_nanosleep_time64 under the app filter" $af $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_nanosleep_time64
+            ptest "$abi" "app$v-clock_gettime64-nofallback" "clock_gettime64 with no fallback under the app filter" $af $PROOT -k 6.17.0-PRoot-IIAB -r "$R" -w / /probe clock_gettime64-nofallback
+            ;;
+        esac
+    done
+}
+
 for abi in arm64-v8a armeabi-v7a; do
     B="/k2go/$abi"
     R="/r/$abi"
@@ -206,6 +257,7 @@ for abi in arm64-v8a armeabi-v7a; do
         return 1
     }
     ptest "$abi" proot-exitkill "exitkill" proot_exitkill
+    app_filter_tests "$abi" "$R/probe" "$B" "$R"
     cd /
 done
 
@@ -246,6 +298,7 @@ if [ -f "$B/libproot-loader32.so" ] && [ -d "$R" ]; then
     else
         say "$abi" clock_gettime64-app-filter FAIL "the probe could not install the filter: $(head -c 80 /tmp/out | tr '\n|' '  ')"
     fi
+    app_filter_tests "$abi" "$R/probe" "" "$R"
 fi
 
 echo "K2GO-END|$KNAME"

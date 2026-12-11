@@ -80,7 +80,8 @@ run-kernel-matrix.sh --jnilibs <dir> [--cache <dir>] [--kernels "3.16 4.4"]
 The smoke test runs on the new kernel of the runner, and proot only fakes what `uname`
 says. A fault that shows only on an old phone kernel passes it (K2GO-594: the NDK r30
 `arc4random` aborted on Linux older than 4.14). This script boots the real kernels of
-`kernel-matrix/kernels.lock` (3.10, 3.16, 3.18, 4.4, 4.9, 4.15, 6.12, pinned by SHA-256;
+`kernel-matrix/kernels.lock` (3.10, 3.16, 3.18, 4.4, 4.9, 4.15, 4.19, 5.4, 5.10, 5.15, 6.1,
+6.6, 6.12, pinned by SHA-256;
 the lock file says why each kernel is there) in QEMU and
 runs the bundle on both ABIs (armeabi-v7a through the 32-bit compat mode of the arm64
 kernel, as on a phone). `guest-init.sh` is the test list. Each test names the
@@ -93,6 +94,16 @@ the fault showed on kernels older than 4.8 (4.4 here). `futex_time64-app-filter`
 futex in place of the trapped call (32-bit Go programs crashed). `futex_time64-timeout-*`: a
 wait must last its full timeout (3 x 0.9 s), so proot must copy the timeout in the 32-bit layout.
 arm64 3.16 has no seccomp filters, so the filter tests are a SKIP there.
+The `app<version>-*` tests (8.1, 9, 10) run under the real app filter of that Android version:
+the syscall lists of `kernel-matrix/app-filters.txt` (8.0 has the same lists as 8.1), installed
+as bionic `seccomp_policy.cpp` does. `app<version>-filter` checks that the filter traps (a
+syscall outside the list gets SIGSYS). `app<version>-start`, `-gzip-tar`, `-xz-tar` and
+`-rsync-copy` run the app-side programs under it, as the app runs them. `app<version>-proot-sweep`
+calls each newer syscall that the filter traps (statx, rseq, clone3, the 32-bit time64 calls and
+others) in proot: each call must give a result or ENOSYS, never SIGSYS. The sweep does not check
+the values; the time64 tests under each filter check that a trapped call gives the right time. To make
+`app-filters.txt` again from the bionic sources of each release, run
+`kernel-matrix/gen-app-filters.py` (its header says how).
 The `arm64-lib32` pass runs the 32-bit programs with the arm64 proot and its 32-bit loader (a
 32-bit library on the arm64 app, K2GO-571), in both modes (`arm64-lib32` and
 `arm64-lib32-nosec`, see below).
