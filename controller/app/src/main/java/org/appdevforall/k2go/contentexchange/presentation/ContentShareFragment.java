@@ -161,6 +161,7 @@ public class ContentShareFragment extends Fragment {
                 render();
             }
         });
+        mode().allowNewStart();   // K2GO-615: a failed hotspot may start again once on return
         render();
     }
 
