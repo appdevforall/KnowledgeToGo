@@ -8,6 +8,7 @@ name: "Bins: weekly canary"
 #   something that breaks our build. Fix it before you move a pin.
 # No release, no tag, nothing in R2: the token can only read. The artifacts expire after 3 days.
 # After the run, "Deps: mirror upstream to R2" copies the sources of both builds to R2 (K2GO-622).
+# The job "Pinned and newest sources" shows the source of each package in both builds (K2GO-622).
 # Alert: the run fails. GitHub sends the failure notice of a scheduled run to the user who last
 # changed its cron line. The summary of the jobs "Sources (...)" gives the commit and the image.
 
@@ -34,3 +35,27 @@ jobs:
       upstream: newest
       artifact-prefix: newest-
       retention-days: 3
+
+  # K2GO-622: the pinned and the newest source of each package, so we see when to move the pin
+  # (for example for a security release). Also after a failed build: its list is partial.
+  versions:
+    name: Pinned and newest sources
+    needs: [pinned, newest]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Self-test of source-versions.sh
+        run: bash tools/proot-builder/test-source-versions.sh
+
+      - name: Download the source lists of both builds
+        uses: actions/download-artifact@v7
+        with:
+          pattern: "*termux-sources-*"
+          path: lists
+
+      - name: Write the table to the run summary
+        run: bash tools/proot-builder/source-versions.sh lists >> "$GITHUB_STEP_SUMMARY"
