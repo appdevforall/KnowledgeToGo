@@ -15,7 +15,7 @@ means a chain: run the steps in order, or one step calls the next. `Test+` marks
 | Bins: 1. build static (PRoot) | `bins-1-build.yml` | Manual, when `build_static.sh` or `termux-pins.env` changes | New `binaries-*` release (a run on main only); then calls step 2 |
 | Bins: 2. archive + retention | `bins-2-archive.yml` | Called by step 1, or manual (dry run option) | Archives binaries to R2, prunes old releases |
 | Bins: 32-bit GHA runner capable probe | `bins-32bit-gha-runner-capable-probe.yml` | Manual | Nothing (samples the arm64 runners: can each node run 32-bit ARM code, and the armeabi-v7a smoke test natively; one table of the node types) |
-| Bins: build + test (called) | `bins-build-test.yml` | Called by Bins step 1 (pinned sources) and by the Bins canary (pinned and newest upstream) | Nothing (build, smoke test, kernel matrix; the bundle is a run artifact) |
+| Bins: build + test (called) | `bins-build-test.yml` | Called by Bins step 1 (pinned sources) and by the Bins canary (pinned and newest upstream) | Nothing (build, smoke test, kernel matrix; the bundle is a run artifact. The smoke test takes an arm64 node that runs 32-bit ARM code first, up to 4 tries, and the build starts only then) |
 | Bins: weekly canary | `bins-canary.yml` | Weekly (Sunday) and manual | Nothing (builds and tests two times: with the pins, and with termux-packages HEAD and the newest builder image; a failed run is the alert) |
 | Content: publish catalogs | `content-catalogs.yml` | Weekly (Monday) and manual | Content catalogs on R2 |
 | Deps: mirror upstream to R2 | `deps-upstream-mirror.yml` | Weekly (Sunday) and manual | Backup copy of upstream build deps on R2 |
