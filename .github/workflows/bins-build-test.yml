@@ -70,6 +70,50 @@ jobs:
           echo "- builder image: \`$image\`"
         } >> "$GITHUB_STEP_SUMMARY"
 
+  # K2GO-622: the R2 copy of the sources works. Block the original host of krb5 and get krb5 from
+  # the copy, with the recipe SHA-256 check. Pinned only: the copy has the sources of the pins.
+  source-copy:
+    name: Source copy fallback (krb5)
+    if: inputs.upstream == 'pinned'
+    needs: sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Self-test of source-copy.sh
+      run: bash tools/proot-builder/test-source-copy.sh
+
+    - name: Block the krb5 host and get krb5 from the copy
+      env:
+        COMMIT: ${{ needs.sources.outputs.commit }}
+      run: |
+        set -euo pipefail
+        raw="https://raw.githubusercontent.com/termux/termux-packages/$COMMIT"
+        w="$RUNNER_TEMP/source-copy"; mkdir -p "$w/tmp"; cd "$w"
+        curl -fsSL -o termux_download.sh "$raw/scripts/build/termux_download.sh"
+        curl -fsSL -o krb5.sh "$raw/packages/krb5/build.sh"
+        read -r url sha < <(bash -c '. ./krb5.sh; echo "$TERMUX_PKG_SRCURL $TERMUX_PKG_SHA256"')
+        bash "$GITHUB_WORKSPACE/tools/proot-builder/patch-termux-download.sh" termux_download.sh on
+        # The first build of a new pin: Deps copies its krb5 only after this run, so a 404 is no
+        # test and no block. Any other answer than 200 (a wrong copy URL, R2 down) fails the job.
+        copy="$(bash -c '. ./termux_download.sh; iiab_copy_url "$1" "$2"' _ "$url" "$sha")"
+        code="$(curl -sI -m 30 --retry 3 -o /dev/null -w '%{http_code}' "$copy" || true)"
+        if [ "$code" = 404 ]; then
+          echo "::warning::The K2Go copy of krb5 is not on R2 yet ($copy). No test in this run."
+          echo "Not tested: the K2Go copy of krb5 is not on R2 yet. Deps copies it after this run." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        [ "$code" = 200 ] || { echo "::error::The K2Go copy answers $code, not 200: $copy"; exit 1; }
+        host="$(echo "$url" | cut -d/ -f3)"
+        printf '0.0.0.0 %s\n:: %s\n' "$host" "$host" | sudo tee -a /etc/hosts
+        if curl -fsS -m 20 -o /dev/null "$url"; then echo "::error::the block of $host does not work"; exit 1; fi
+        TERMUX_PKG_TMPDIR="$w/tmp" TERMUX_SCRIPTDIR="$w" TERMUX_PKG_NAME=krb5 TERMUX_QUIET_BUILD=true \
+          bash termux_download.sh "$url" "$w/$(basename "$url")" "$sha"
+        cut -f1,2 output/iiab-sources/copies.tsv | grep -qxF "$(printf 'krb5\t%s' "$url")"
+        echo "krb5 came from the copy: $(cut -f3 output/iiab-sources/copies.tsv)" >> "$GITHUB_STEP_SUMMARY"
+
   # K2GO-548: parallel (default) = one runner per ABI.
   # serial = one runner builds both ABIs ("--arch all"). Either way the assemble job joins the
   # jniLibs trees into the same bundle. In parallel, one ABI failing cancels the other.
@@ -125,10 +169,37 @@ jobs:
       run: chmod +x tools/proot-builder/build_static.sh
 
     - name: Run Compilation (this will take awhile)
+      env:
+        # K2GO-622: the newest upstream uses the original hosts only, so the canary sees their health.
+        TERMUX_SOURCE_COPY: ${{ inputs.upstream == 'pinned' && 'on' || 'off' }}
       run: |
         ./tools/proot-builder/build_static.sh --rebuild-all --arch ${{ matrix.abi }} \
           --build-dir ${{ github.workspace }}/termux-build \
           --out-dir ${{ github.workspace }}/termux-artifacts
+
+    - name: Show the sources that came from the K2Go copy
+      if: always()
+      run: |
+        f="${{ github.workspace }}/termux-build/termux-packages/output/iiab-sources/copies.tsv"
+        [ -s "$f" ] || exit 0
+        printf '%s\n' "### Sources from the K2Go copy (${{ matrix.abi }})" \
+          "| Package | Original host | Copy used |" "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+        sort -u "$f" | while IFS=$'\t' read -r pkg url copy; do
+          host="$(echo "$url" | cut -d/ -f3)"
+          echo "| $pkg | $host | $copy |" >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::$pkg: $host failed, the build used the K2Go copy"
+        done
+
+    # K2GO-622: "Deps: mirror upstream to R2" reads this list after the run and copies each new
+    # source to R2. Also after a failed build: the sources that came are already on the list.
+    - name: Save the list of the sources of this ABI
+      if: always()
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ inputs.artifact-prefix }}termux-sources-${{ matrix.abi }}
+        path: ${{ github.workspace }}/termux-build/termux-packages/output/iiab-sources/sources.tsv
+        if-no-files-found: ignore
+        retention-days: ${{ inputs.retention-days }}
 
     - name: Save this ABI's binaries
       uses: actions/upload-artifact@v6

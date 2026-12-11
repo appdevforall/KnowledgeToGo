@@ -7,6 +7,7 @@ name: "Bins: weekly canary"
 # - newest: termux-packages master HEAD and the newest builder image. A failure: upstream changed
 #   something that breaks our build. Fix it before you move a pin.
 # No release, no tag, nothing in R2: the token can only read. The artifacts expire after 3 days.
+# After the run, "Deps: mirror upstream to R2" copies the sources of both builds to R2 (K2GO-622).
 # Alert: the run fails. GitHub sends the failure notice of a scheduled run to the user who last
 # changed its cron line. The summary of the jobs "Sources (...)" gives the commit and the image.
 

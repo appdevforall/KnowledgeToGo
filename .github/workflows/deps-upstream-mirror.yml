@@ -1,15 +1,32 @@
-# Keep a known-good copy of upstream build deps on the K2Go R2 bucket, so the bake can fall
-# back to it when the upstream host is down (K2GO-563). R2 layout: upstream/<project>/<element>/<content>.
+# Keep a known-good copy of upstream build deps on R2, so a build can fall back to it when the
+# upstream host is down.
+# - kiwix-tools for the rootfs bake (K2GO-563): bucket k2go-rootfs, upstream/kiwix/kiwix-tools/.
+#   Weekly and manual.
+# - termux sources for the native binaries build (K2GO-622): bucket k2go-apk-repo, next to the
+#   binaries archive, sources/termux-src/<sha256>/<file>. After each run of "Bins: 1" and of
+#   "Bins: weekly canary" (any branch, also a failed run), the sources that the run downloaded.
+#   The canary of the newest upstream copies the sources of a future pin before the pin moves.
+#   Manual with run_id: the sources of that Bins run.
 
 name: "Deps: mirror upstream to R2"
 
 on:
   workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Empty = kiwix-tools. A Bins run ID = copy the termux sources of that run."
+        type: string
+        default: ""
+  workflow_run:
+    workflows: ["Bins: 1. build static (PRoot)", "Bins: weekly canary"]
+    types: [completed]
   schedule:
     - cron: "0 4 * * 0"   # Sundays, like the static-binaries canary
 
+# kiwix-tools: one run at a time. termux sources: one group per Bins run, because GitHub keeps only
+# one waiting run per group and drops the others; two copies of the same file write the same bytes.
 concurrency:
-  group: upstream-mirror
+  group: upstream-mirror-${{ (github.event_name == 'workflow_run' || inputs.run_id != '') && format('termux-{0}', github.event.workflow_run.id || inputs.run_id) || 'kiwix' }}
   cancel-in-progress: false
 
 permissions:
@@ -24,6 +41,7 @@ jobs:
   # One job per arch so the slow downloads run in parallel, not one after another.
   kiwix-tools:
     name: Mirror kiwix-tools (${{ matrix.arch }})
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_id == '')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -92,3 +110,48 @@ jobs:
           echo "${sha_now}  ${generic}" > "${generic}.sha256"
           aws s3 cp "${versioned}"       "s3://${BUCKET_NAME}/${gkey}"        --endpoint-url "${ENDPOINT}"
           aws s3 cp "${generic}.sha256"  "s3://${BUCKET_NAME}/${gkey}.sha256" --endpoint-url "${ENDPOINT}"
+
+  # K2GO-622: R2 key sources/termux-src/<sha256>/<file>. The build jobs have no write secret:
+  # they save the list as an artifact (bins-build-test.yml), and this job copies.
+  termux-sources:
+    name: Mirror termux sources
+    if: github.event_name == 'workflow_run' || inputs.run_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BUCKET_NAME: k2go-apk-repo
+    permissions:
+      contents: read
+      actions: read            # the artifacts of the Bins run
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Self-test of mirror-sources.sh
+        run: bash tools/proot-builder/test-mirror-sources.sh
+
+      - name: Download the source lists of the Bins run
+        uses: actions/download-artifact@v7
+        with:
+          run-id: ${{ github.event.workflow_run.id || inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: "*termux-sources-*"
+          path: lists
+
+      - name: Ensure AWS CLI is available
+        run: aws --version || { sudo apt-get update && sudo apt-get install -y awscli; }
+
+      - name: Copy each new source to R2 (no deletion), then check that all are there
+        env:
+          AWS_ACCESS_KEY_ID: ${{ vars.CLOUDFLARE_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          set -euo pipefail
+          mapfile -t lists < <(find lists -name sources.tsv 2>/dev/null)
+          [ "${#lists[@]}" -gt 0 ] || { echo "No source list in the run: nothing to copy."; exit 0; }
+          rc=0
+          bash tools/proot-builder/mirror-sources.sh "${lists[@]}" > mirror.log 2>&1 || rc=$?
+          cat mirror.log
+          tail -n 1 mirror.log >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
