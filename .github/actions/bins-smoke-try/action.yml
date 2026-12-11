@@ -20,10 +20,6 @@ inputs:
     description: "true = the last try: on a 64-bit-only node, send arm-none and fail."
     required: false
     default: "false"
-  trial:
-    description: "TRIAL ONLY (K2GO-635 phase 1)."
-    required: false
-    default: ""
   wait-minutes:
     description: "Time to wait for the bundle after the signal arm-ready."
     required: false
@@ -40,26 +36,7 @@ runs:
   - name: Gate - this runner runs 32-bit ARM code
     id: gate
     shell: bash
-    env:
-      TRIAL: ${{ inputs.trial }}
-      TRY: ${{ inputs.try }}
-    run: |
-      # TRIAL ONLY (K2GO-635 phase 1): forced verdicts on run attempt 1.
-      if [ "$TRIAL" = slow-arm ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then echo "TRIAL: sleep 180 s"; sleep 180; fi
-      case "$GITHUB_RUN_ATTEMPT:$TRIAL:${TRY%% *}" in
-        1:force-no-1:1|1:force-no-123:[123]|1:force-no-all:*) force=no ;;
-        1:probe-error-1:1) force=unknown ;;
-        *) force="" ;;
-      esac
-      if [ -z "$force" ]; then
-        bash tools/proot-builder/runner-aarch32-probe.sh
-      else
-        GITHUB_OUTPUT="$RUNNER_TEMP/probe.out" bash tools/proot-builder/runner-aarch32-probe.sh || true
-        echo "TRIAL: real verdict $(sed -n 's/^aarch32=//p' "$RUNNER_TEMP/probe.out"), forced to $force"
-        grep -E '^(node|reason)=' "$RUNNER_TEMP/probe.out" | sed "s/^reason=.*/reason=TRIAL: forced to $force/" >> "$GITHUB_OUTPUT"
-        echo "aarch32=$force" >> "$GITHUB_OUTPUT"
-        if [ "$force" = unknown ]; then exit 2; fi
-      fi
+    run: bash tools/proot-builder/runner-aarch32-probe.sh
 
   # Each message: the title says what happened, which try, and if the code is at fault. The text
   # gives the node facts, what the run does now, and what to do. The probe step summary has all
@@ -125,7 +102,7 @@ runs:
       GH_TOKEN: ${{ github.token }}
       BUNDLE: ${{ inputs.artifact-prefix }}termux-ninja-binaries
       NO_BUNDLE: ${{ inputs.artifact-prefix }}no-bundle-${{ github.run_attempt }}
-      WAIT_MIN: ${{ (inputs.trial == 'bundle-timeout' && github.run_attempt == 1) && '2' || inputs.wait-minutes }}
+      WAIT_MIN: ${{ inputs.wait-minutes }}
       NODE: ${{ steps.gate.outputs.node }}
       TRY: ${{ inputs.try }}
       ASSEMBLE_JOB: "Assemble the bundle (manifest + CA)"
@@ -159,29 +136,12 @@ runs:
         echo "::notice title=BUNDLE OF AN EARLIER ATTEMPT - try $TRY::Only the tests run again in this attempt, so this try tests the bundle that the build of an earlier attempt made (assemble job started at $copied). That is the bundle of this run."
       fi
 
-  - name: TRIAL ONLY - test failure
-    if: steps.gate.outputs.aarch32 == 'yes' && inputs.trial == 'test-fail' && github.run_attempt == 1
-    shell: bash
-    run: |
-      echo "TRIAL: test failure forced"
-      exit 1
-
   - name: Download freshly built binaries
     if: steps.gate.outputs.aarch32 == 'yes'
     uses: actions/download-artifact@v7
     with:
       name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
       path: ${{ github.workspace }}/artifacts
-
-  - name: TRIAL ONLY - which build made the bundle, and a missing binary
-    if: steps.gate.outputs.aarch32 == 'yes' && inputs.trial != ''
-    shell: bash
-    run: |
-      echo "TRIAL: bundle built in attempt $(cat "$GITHUB_WORKSPACE/artifacts/BUILT_IN_ATTEMPT" 2>/dev/null || echo unknown); this is attempt $GITHUB_RUN_ATTEMPT"
-      if [ "${{ inputs.trial }}" = contract-fail ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
-        f="$(ls "$GITHUB_WORKSPACE/artifacts/jniLibs/armeabi-v7a/" | head -1)"
-        echo "TRIAL: remove armeabi-v7a/$f"; rm -f "$GITHUB_WORKSPACE/artifacts/jniLibs/armeabi-v7a/$f"
-      fi
 
   - name: Tools for the proot launch
     if: steps.gate.outputs.aarch32 == 'yes'
