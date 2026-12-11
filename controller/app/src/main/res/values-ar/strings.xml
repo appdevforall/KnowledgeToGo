@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">مساحة التخزين منخفضة بشكل حرج</string>
     <string name="disk_guard_notif_body">تم إيقاف الخادم لمنع نفاد المساحة على جهازك. انقر لإرسال تقرير.</string>
-    <string name="disk_guard_firehose_title">تم احتواء نشاط غير معتاد</string>
-    <string name="disk_guard_firehose_body">تعامل Knowledge to Go مع عملية كانت تستخدم مساحة تخزين كبيرة وأبقى نظامك يعمل. انقر لإرسال تقرير.</string>
+    <string name="disk_guard_firehose_title">أعاد Knowledge to Go تشغيل المكتبة</string>
+    <string name="disk_guard_firehose_body">كانت إحدى خدمات المكتبة تملأ مساحة التخزين بسرعة كبيرة. أوقفها Knowledge to Go وأعاد تشغيل المكتبة. لا تحتاج إلى فعل أي شيء. انقر لإرسال تقرير.</string>
     <string name="k2go_maps_dl_title">جارٍ تنزيل بيانات الخريطة</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">يبدو أنك تستخدم بيانات الجوال</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">المتابعة عبر البيانات</string>
     <string name="k2go_netpolicy_not_now">ليس الآن</string>
     <string name="k2go_netpolicy_offline">لا توجد شبكة. اتصل بشبكة Wi-Fi للتنزيل.</string>
-    <string name="k2go_netpolicy_switched_title">يبدو أنك انتقلت إلى بيانات الجوال</string>
-    <string name="k2go_netpolicy_switched_msg">تستخدم التنزيلات الجديدة الآن بيانات الجوال. قد يترتب على ذلك تكلفة أو يستنفد باقة بياناتك.</string>
+    <string name="k2go_netpolicy_switched_title">انتقل جهازك إلى بيانات الجوال</string>
+    <string name="k2go_netpolicy_switched_msg">تستخدم التنزيلات الجديدة هذا الاتصال. قد يترتب على ذلك تكلفة أو يستنفد باقة بياناتك.</string>
     <string name="k2go_netpolicy_channel">تنبيهات تكلفة البيانات</string>
     <string name="k2go_help_manual">الدليل</string>
     <string name="k2go_card_forgejo">استضف الشيفرة</string>
@@ -1684,7 +1684,7 @@
     <string name="k2go_dl_held_metered">في انتظار شبكة الواي فاي. لن يستخدم التنزيل بيانات الجوال حتى تسمح بذلك.</string>
     <string name="k2go_dl_held_offline">في الانتظار. التطبيق مضبوط على البقاء دون اتصال، لذلك لن يتصل التنزيل حتى تسمح بذلك.</string>
     <string name="k2go_mod_phase_downloading">جارٍ التنزيل…</string>
-    <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
+    <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. يمكن للآخرين الاتصال بالمكتبة على هذا الهاتف.</string>
     <string name="k2go_install_refused_title">لم يتم تثبيت المكتبة</string>
     <string name="k2go_install_refused_kept">لم يُحذف أي شيء. مكتبتك الحالية ما زالت مثبتة وتعمل كما كانت من قبل.</string>
     <string name="k2go_licenses_intro">هذا التطبيق مفتوح المصدر. ويستخدم عمل العديد من المشاريع الأخرى مفتوحة المصدر. اضغط على عنصر لعرض ترخيصه.</string>
@@ -1724,4 +1724,7 @@
     <string name="k2go_screensaver_delay_desc">عدد الدقائق دون استخدام قبل بدء شاشة التوقف</string>
     <string name="k2go_settings_send_feedback_sub">أبلغ عن مشكلة أو أرسل لنا فكرة</string>
     <string name="k2go_feedback_show_button">إظهار زر الملاحظات في كل شاشة</string>
+    <string name="k2go_netpolicy_switched_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
+    <string name="k2go_netpolicy_switched_title_other">جهازك على اتصال له حد للبيانات</string>
+    <string name="k2go_mod_install_failed_notif_title">تعذّر تثبيت بعض الوحدات:</string>
 </resources>

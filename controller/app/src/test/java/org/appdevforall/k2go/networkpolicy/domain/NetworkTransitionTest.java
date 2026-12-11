@@ -10,21 +10,37 @@ public class NetworkTransitionTest {
 
     @Test
     public void unmeteredToMetered_warns() {
-        assertTrue(NetworkTransition.shouldWarn(NetworkClass.UNMETERED, NetworkClass.METERED));
+        assertTrue(NetworkTransition.shouldWarn(
+                NetworkClass.UNMETERED, null, NetworkClass.METERED, MeteredLink.MOBILE_DATA));
     }
 
     @Test
     public void noneToMetered_warns() {
-        assertTrue(NetworkTransition.shouldWarn(NetworkClass.NONE, NetworkClass.METERED));
+        assertTrue(NetworkTransition.shouldWarn(
+                NetworkClass.NONE, null, NetworkClass.METERED, MeteredLink.WIFI));
     }
 
     @Test
-    public void meteredToMetered_doesNotWarn() {
-        assertFalse(NetworkTransition.shouldWarn(NetworkClass.METERED, NetworkClass.METERED));
+    public void meteredToMetered_sameLink_doesNotWarn() {
+        assertFalse(NetworkTransition.shouldWarn(
+                NetworkClass.METERED, MeteredLink.MOBILE_DATA, NetworkClass.METERED, MeteredLink.MOBILE_DATA));
+    }
+
+    @Test
+    public void meteredToMetered_otherLink_warns() {
+        assertTrue(NetworkTransition.shouldWarn(
+                NetworkClass.METERED, MeteredLink.MOBILE_DATA, NetworkClass.METERED, MeteredLink.WIFI));
     }
 
     @Test
     public void meteredToUnmetered_doesNotWarn() {
-        assertFalse(NetworkTransition.shouldWarn(NetworkClass.METERED, NetworkClass.UNMETERED));
+        assertFalse(NetworkTransition.shouldWarn(
+                NetworkClass.METERED, MeteredLink.WIFI, NetworkClass.UNMETERED, null));
+    }
+
+    @Test
+    public void meteredToNone_doesNotWarn() {
+        assertFalse(NetworkTransition.shouldWarn(
+                NetworkClass.METERED, MeteredLink.WIFI, NetworkClass.NONE, null));
     }
 }

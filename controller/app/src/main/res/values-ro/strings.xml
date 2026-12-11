@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">Spațiu de stocare critic de redus</string>
     <string name="disk_guard_notif_body">Serverul a fost oprit pentru a preveni epuizarea spațiului pe dispozitiv. Atinge pentru a trimite un raport.</string>
-    <string name="disk_guard_firehose_title">Activitate neobișnuită limitată</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go a gestionat un proces care folosea prea mult spațiu și a menținut sistemul în funcțiune. Atinge pentru a trimite un raport.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go a repornit biblioteca</string>
+    <string name="disk_guard_firehose_body">Un serviciu al bibliotecii umplea spațiul de stocare prea repede. Knowledge to Go l-a oprit și a pornit din nou biblioteca. Nu trebuie să faci nimic. Atinge pentru a trimite un raport.</string>
     <string name="k2go_maps_dl_title">Se descarcă datele hărții</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Se pare că folosești date mobile</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">Continuă pe date mobile</string>
     <string name="k2go_netpolicy_not_now">Nu acum</string>
     <string name="k2go_netpolicy_offline">Fără rețea. Conectează-te la Wi-Fi pentru a descărca.</string>
-    <string name="k2go_netpolicy_switched_title">Se pare că ai trecut la date mobile</string>
-    <string name="k2go_netpolicy_switched_msg">Descărcările noi folosesc acum date mobile. Acest lucru poate genera costuri sau îți poate epuiza planul de date.</string>
+    <string name="k2go_netpolicy_switched_title">Dispozitivul tău a trecut la date mobile</string>
+    <string name="k2go_netpolicy_switched_msg">Descărcările noi folosesc această conexiune. Acest lucru poate genera costuri sau îți poate epuiza planul de date.</string>
     <string name="k2go_netpolicy_channel">Alerte privind costul datelor</string>
     <string name="k2go_help_manual">Manual</string>
     <string name="k2go_card_forgejo">Găzduiește cod</string>
@@ -1681,7 +1681,7 @@
     <string name="k2go_dl_held_metered">Se așteaptă Wi-Fi. Descărcarea nu folosește date mobile până nu permiți.</string>
     <string name="k2go_dl_held_offline">În așteptare. Aplicația este păstrată offline, așa că descărcarea nu se conectează până nu permiți.</string>
     <string name="k2go_mod_phase_downloading">Se descarcă…</string>
-    <string name="watchdog_notif_text">Knowledge to Go rulează. Biblioteca ta este disponibilă pe acest telefon.</string>
+    <string name="watchdog_notif_text">Knowledge to Go rulează. Alte persoane se pot conecta la biblioteca de pe acest telefon.</string>
     <string name="k2go_install_refused_title">Biblioteca nu a fost instalată</string>
     <string name="k2go_install_refused_kept">Nu s-a șters nimic. Biblioteca ta actuală este încă instalată și funcționează ca înainte.</string>
     <string name="k2go_licenses_intro">Această aplicație este open source. Folosește munca multor alte proiecte open source. Atinge un element pentru a vedea licența.</string>
@@ -1721,4 +1721,7 @@
     <string name="k2go_screensaver_delay_desc">Minute fără utilizare înainte de pornirea economizorului de ecran</string>
     <string name="k2go_settings_send_feedback_sub">Raportează o problemă sau trimite-ne o idee</string>
     <string name="k2go_feedback_show_button">Afișează butonul de feedback pe fiecare ecran</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Această rețea Wi-Fi are o limită de date</string>
+    <string name="k2go_netpolicy_switched_title_other">Dispozitivul tău folosește o conexiune cu limită de date</string>
+    <string name="k2go_mod_install_failed_notif_title">Unele module nu s-au putut instala:</string>
 </resources>

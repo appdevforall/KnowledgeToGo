@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">Opslag kritiek laag</string>
     <string name="disk_guard_notif_body">De server is gestopt om te voorkomen dat uw apparaat geen ruimte meer heeft. Tik om een rapport te sturen.</string>
-    <string name="disk_guard_firehose_title">Ongebruikelijke activiteit ingeperkt</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go heeft een proces afgehandeld dat te veel opslag gebruikte en uw systeem draaiende gehouden. Tik om een rapport te sturen.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go heeft de bibliotheek opnieuw gestart</string>
+    <string name="disk_guard_firehose_body">Een dienst van de bibliotheek vulde je opslag te snel. Knowledge to Go heeft die gestopt en de bibliotheek opnieuw gestart. Je hoeft niets te doen. Tik om een rapport te sturen.</string>
     <string name="k2go_maps_dl_title">Kaartgegevens downloaden</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Je lijkt mobiele data te gebruiken</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">Doorgaan met mobiele data</string>
     <string name="k2go_netpolicy_not_now">Niet nu</string>
     <string name="k2go_netpolicy_offline">Geen netwerk. Maak verbinding met wifi om te downloaden.</string>
-    <string name="k2go_netpolicy_switched_title">Je lijkt overgeschakeld te zijn naar mobiele data</string>
-    <string name="k2go_netpolicy_switched_msg">Nieuwe downloads gebruiken nu mobiele data. Dit kan kosten opleveren of je databundel opmaken.</string>
+    <string name="k2go_netpolicy_switched_title">Je apparaat is overgeschakeld op mobiele data</string>
+    <string name="k2go_netpolicy_switched_msg">Nieuwe downloads gebruiken deze verbinding. Dit kan kosten opleveren of je databundel opmaken.</string>
     <string name="k2go_netpolicy_channel">Waarschuwingen datakosten</string>
     <string name="k2go_help_manual">Handleiding</string>
     <string name="k2go_card_forgejo">Code hosten</string>
@@ -1680,7 +1680,7 @@
     <string name="k2go_dl_held_metered">Wachten op Wi-Fi. De download gebruikt geen mobiele data totdat je het toestaat.</string>
     <string name="k2go_dl_held_offline">Wachten. De app blijft offline, dus de download maakt geen verbinding totdat je het toestaat.</string>
     <string name="k2go_mod_phase_downloading">Downloaden…</string>
-    <string name="watchdog_notif_text">Knowledge to Go is actief. Je bibliotheek is beschikbaar op deze telefoon.</string>
+    <string name="watchdog_notif_text">Knowledge to Go is actief. Anderen kunnen verbinding maken met de bibliotheek op deze telefoon.</string>
     <string name="k2go_install_refused_title">De bibliotheek is niet geïnstalleerd</string>
     <string name="k2go_install_refused_kept">Er is niets verwijderd. Je huidige bibliotheek is nog steeds geïnstalleerd en werkt zoals voorheen.</string>
     <string name="k2go_licenses_intro">Deze app is open source. Hij gebruikt het werk van veel andere opensourceprojecten. Tik op een item om de licentie te zien.</string>
@@ -1720,4 +1720,7 @@
     <string name="k2go_screensaver_delay_desc">Minuten zonder gebruik voordat de schermbeveiliging start</string>
     <string name="k2go_settings_send_feedback_sub">Meld een probleem of stuur ons een idee</string>
     <string name="k2go_feedback_show_button">Feedbackknop op elk scherm tonen</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Dit wifi-netwerk heeft een datalimiet</string>
+    <string name="k2go_netpolicy_switched_title_other">Je apparaat gebruikt een verbinding met een datalimiet</string>
+    <string name="k2go_mod_install_failed_notif_title">Sommige modules konden niet worden geïnstalleerd:</string>
 </resources>

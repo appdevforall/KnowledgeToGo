@@ -1292,8 +1292,8 @@
 
     <string name="disk_guard_notif_title">Kritiškai mažai saugyklos</string>
     <string name="disk_guard_notif_body">Serveris sustabdytas, kad įrenginyje nepritrūktų vietos. Palieskite, kad išsiųstumėte ataskaitą.</string>
-    <string name="disk_guard_firehose_title">Neįprasta veikla suvaldyta</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go sutvarkė procesą, naudojusį per daug saugyklos, ir išlaikė jūsų sistemą veikiančią. Palieskite, kad išsiųstumėte ataskaitą.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go iš naujo paleido biblioteką</string>
+    <string name="disk_guard_firehose_body">Viena bibliotekos paslauga per greitai pildė jūsų saugyklą. Knowledge to Go ją sustabdė ir vėl paleido biblioteką. Jums nieko nereikia daryti. Palieskite, kad išsiųstumėte ataskaitą.</string>
     <string name="k2go_maps_dl_title">Atsisiunčiami žemėlapio duomenys</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Panašu, kad naudojate mobiliuosius duomenis</string>
@@ -1301,8 +1301,8 @@
     <string name="k2go_netpolicy_continue">Tęsti su mobiliaisiais duomenimis</string>
     <string name="k2go_netpolicy_not_now">Ne dabar</string>
     <string name="k2go_netpolicy_offline">Nėra tinklo. Prisijunkite prie Wi-Fi, kad atsisiųstumėte.</string>
-    <string name="k2go_netpolicy_switched_title">Panašu, kad perjungėte į mobiliuosius duomenis</string>
-    <string name="k2go_netpolicy_switched_msg">Nauji atsisiuntimai dabar naudoja mobiliuosius duomenis. Tai gali kainuoti arba išnaudoti duomenų planą.</string>
+    <string name="k2go_netpolicy_switched_title">Jūsų įrenginys perjungtas į mobiliuosius duomenis</string>
+    <string name="k2go_netpolicy_switched_msg">Nauji atsisiuntimai naudoja šį ryšį. Tai gali kainuoti arba išnaudoti duomenų planą.</string>
     <string name="k2go_netpolicy_channel">Duomenų sąnaudų įspėjimai</string>
     <string name="k2go_help_manual">Vadovas</string>
     <string name="k2go_card_forgejo">Talpinti kodą</string>
@@ -1699,7 +1699,7 @@
     <string name="k2go_dl_held_metered">Laukiama Wi-Fi. Atsisiuntimas nenaudoja mobiliųjų duomenų, kol to neleisite.</string>
     <string name="k2go_dl_held_offline">Laukiama. Programa paliekama neprisijungus, todėl atsisiuntimas neprisijungia, kol to neleisite.</string>
     <string name="k2go_mod_phase_downloading">Atsisiunčiama…</string>
-    <string name="watchdog_notif_text">Knowledge to Go veikia. Jūsų biblioteka pasiekiama šiame telefone.</string>
+    <string name="watchdog_notif_text">Knowledge to Go veikia. Kiti gali prisijungti prie šio telefono bibliotekos.</string>
     <string name="k2go_install_refused_title">Biblioteka nebuvo įdiegta</string>
     <string name="k2go_install_refused_kept">Niekas nebuvo ištrinta. Jūsų dabartinė biblioteka vis dar įdiegta ir veikia kaip anksčiau.</string>
     <string name="k2go_licenses_intro">Ši programėlė yra atvirojo kodo. Ji naudoja daugelio kitų atvirojo kodo projektų darbą. Palieskite elementą, kad pamatytumėte jo licenciją.</string>
@@ -1739,4 +1739,7 @@
     <string name="k2go_screensaver_delay_desc">Minutės be naudojimo, kol įsijungs ekrano užsklanda</string>
     <string name="k2go_settings_send_feedback_sub">Praneškite apie problemą arba atsiųskite mums idėją</string>
     <string name="k2go_feedback_show_button">Rodyti atsiliepimo mygtuką kiekviename ekrane</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Šis Wi-Fi tinklas turi duomenų limitą</string>
+    <string name="k2go_netpolicy_switched_title_other">Jūsų įrenginys naudoja ryšį su duomenų limitu</string>
+    <string name="k2go_mod_install_failed_notif_title">Nepavyko įdiegti kai kurių modulių:</string>
 </resources>

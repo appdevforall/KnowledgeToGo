@@ -1295,8 +1295,8 @@
 
     <string name="disk_guard_notif_title">சேமிப்பு மிகக் குறைவாக உள்ளது</string>
     <string name="disk_guard_notif_body">உங்கள் சாதனத்தில் இடம் தீர்ந்துபோகாமல் இருக்க சேவையகம் நிறுத்தப்பட்டது. அறிக்கை அனுப்ப தட்டவும்.</string>
-    <string name="disk_guard_firehose_title">அசாதாரண செயல்பாடு கட்டுப்படுத்தப்பட்டது</string>
-    <string name="disk_guard_firehose_body">அதிக சேமிப்பைப் பயன்படுத்திய ஒரு செயல்முறையை Knowledge to Go கையாண்டு உங்கள் கணினியை இயங்க வைத்தது. அறிக்கை அனுப்ப தட்டவும்.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go நூலகத்தை மீண்டும் தொடங்கியது</string>
+    <string name="disk_guard_firehose_body">நூலகத்தின் ஒரு சேவை உங்கள் சேமிப்பகத்தை மிக வேகமாக நிரப்பிக்கொண்டிருந்தது. Knowledge to Go அதை நிறுத்தி நூலகத்தை மீண்டும் தொடங்கியது. நீங்கள் எதுவும் செய்ய வேண்டியதில்லை. அறிக்கை அனுப்ப தட்டவும்.</string>
     <string name="k2go_maps_dl_title">வரைபடத் தரவைப் பதிவிறக்குகிறது</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">நீங்கள் மொபைல் டேட்டாவைப் பயன்படுத்துவது போல் தெரிகிறது</string>
@@ -1304,8 +1304,8 @@
     <string name="k2go_netpolicy_continue">டேட்டாவில் தொடரவும்</string>
     <string name="k2go_netpolicy_not_now">இப்போது வேண்டாம்</string>
     <string name="k2go_netpolicy_offline">நெட்வொர்க் இல்லை. பதிவிறக்க Wi-Fi உடன் இணைக்கவும்.</string>
-    <string name="k2go_netpolicy_switched_title">நீங்கள் மொபைல் டேட்டாவிற்கு மாறியது போல் தெரிகிறது</string>
-    <string name="k2go_netpolicy_switched_msg">புதிய பதிவிறக்கங்கள் இப்போது மொபைல் டேட்டாவைப் பயன்படுத்துகின்றன. இதனால் கட்டணம் ஏற்படலாம் அல்லது உங்கள் தரவுத் திட்டம் தீர்ந்துபோகலாம்.</string>
+    <string name="k2go_netpolicy_switched_title">உங்கள் சாதனம் மொபைல் டேட்டாவுக்கு மாறியது</string>
+    <string name="k2go_netpolicy_switched_msg">புதிய பதிவிறக்கங்கள் இந்த இணைப்பைப் பயன்படுத்துகின்றன. இதனால் கட்டணம் ஏற்படலாம் அல்லது உங்கள் தரவுத் திட்டம் தீர்ந்துபோகலாம்.</string>
     <string name="k2go_netpolicy_channel">டேட்டா செலவு எச்சரிக்கைகள்</string>
     <string name="k2go_help_manual">கையேடு</string>
     <string name="k2go_card_forgejo">குறியீட்டை ஹோஸ்ட் செய்</string>
@@ -1700,7 +1700,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi க்காகக் காத்திருக்கிறது. நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் மொபைல் டேட்டாவைப் பயன்படுத்தாது.</string>
     <string name="k2go_dl_held_offline">காத்திருக்கிறது. பயன்பாடு ஆஃப்லைனில் வைக்கப்பட்டுள்ளது, எனவே நீங்கள் அனுமதிக்கும் வரை பதிவிறக்கம் இணைக்காது.</string>
     <string name="k2go_mod_phase_downloading">பதிவிறக்கப்படுகிறது…</string>
-    <string name="watchdog_notif_text">Knowledge to Go இயங்குகிறது. உங்கள் நூலகம் இந்த ஃபோனில் கிடைக்கிறது.</string>
+    <string name="watchdog_notif_text">Knowledge to Go இயங்குகிறது. மற்றவர்கள் இந்த ஃபோனில் உள்ள நூலகத்துடன் இணையலாம்.</string>
     <string name="k2go_install_refused_title">நூலகம் நிறுவப்படவில்லை</string>
     <string name="k2go_install_refused_kept">எதுவும் நீக்கப்படவில்லை. உங்கள் தற்போதைய நூலகம் இன்னும் நிறுவப்பட்டுள்ளது, முன்பு போலவே செயல்படுகிறது.</string>
     <string name="k2go_licenses_intro">இந்த ஆப் திறந்த மூலமாகும். இது பல பிற திறந்த மூல திட்டங்களின் உழைப்பைப் பயன்படுத்துகிறது. ஒரு உருப்படியின் உரிமத்தைப் பார்க்க அதைத் தட்டவும்.</string>
@@ -1740,4 +1740,7 @@
     <string name="k2go_screensaver_delay_desc">திரைக்காப்பு தொடங்கும் முன் பயன்பாடு இல்லாத நிமிடங்கள்</string>
     <string name="k2go_settings_send_feedback_sub">சிக்கலைப் புகாரளிக்கவும் அல்லது எங்களுக்கு ஒரு யோசனையை அனுப்பவும்</string>
     <string name="k2go_feedback_show_button">ஒவ்வொரு திரையிலும் கருத்து பொத்தானைக் காட்டு</string>
+    <string name="k2go_netpolicy_switched_title_wifi">இந்த Wi-Fi நெட்வொர்க்கில் டேட்டா வரம்பு உள்ளது</string>
+    <string name="k2go_netpolicy_switched_title_other">உங்கள் சாதனம் டேட்டா வரம்புள்ள இணைப்பில் உள்ளது</string>
+    <string name="k2go_mod_install_failed_notif_title">சில தொகுதிகளை நிறுவ முடியவில்லை:</string>
 </resources>

@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">Depolama alanı kritik düzeyde düşük</string>
     <string name="disk_guard_notif_body">Cihazınızın alanı tükenmesin diye sunucu durduruldu. Rapor göndermek için dokunun.</string>
-    <string name="disk_guard_firehose_title">Olağan dışı etkinlik kontrol altına alındı</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go çok fazla depolama kullanan bir işlemi yönetti ve sisteminizi çalışır durumda tuttu. Rapor göndermek için dokunun.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go kitaplığı yeniden başlattı</string>
+    <string name="disk_guard_firehose_body">Kitaplığın bir hizmeti depolama alanınızı çok hızlı dolduruyordu. Knowledge to Go onu durdurdu ve kitaplığı yeniden başlattı. Bir şey yapmanız gerekmez. Rapor göndermek için dokunun.</string>
     <string name="k2go_maps_dl_title">Harita verileri indiriliyor</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Mobil veri kullanıyor gibisiniz</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">Mobil veriyle devam et</string>
     <string name="k2go_netpolicy_not_now">Şimdi değil</string>
     <string name="k2go_netpolicy_offline">Ağ yok. İndirmek için Wi-Fi\'ye bağlanın.</string>
-    <string name="k2go_netpolicy_switched_title">Mobil veriye geçmiş gibisiniz</string>
-    <string name="k2go_netpolicy_switched_msg">Yeni indirmeler artık mobil veri kullanıyor. Bu, ücretlendirilebilir veya veri paketinizi tüketebilir.</string>
+    <string name="k2go_netpolicy_switched_title">Cihazınız mobil veriye geçti</string>
+    <string name="k2go_netpolicy_switched_msg">Yeni indirmeler bu bağlantıyı kullanır. Bu, ücretlendirilebilir veya veri paketinizi tüketebilir.</string>
     <string name="k2go_netpolicy_channel">Veri maliyeti uyarıları</string>
     <string name="k2go_help_manual">Kılavuz</string>
     <string name="k2go_card_forgejo">Kodu barındır</string>
@@ -1680,7 +1680,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi bekleniyor. Siz izin verene kadar indirme mobil veri kullanmaz.</string>
     <string name="k2go_dl_held_offline">Bekleniyor. Uygulama çevrimdışı tutuluyor, bu yüzden siz izin verene kadar indirme bağlanmaz.</string>
     <string name="k2go_mod_phase_downloading">İndiriliyor…</string>
-    <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Kitaplığınız bu telefonda kullanılabilir.</string>
+    <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Başkaları bu telefondaki kitaplığa bağlanabilir.</string>
     <string name="k2go_install_refused_title">Kitaplık yüklenmedi</string>
     <string name="k2go_install_refused_kept">Hiçbir şey silinmedi. Mevcut kitaplığınız hâlâ yüklü ve eskisi gibi çalışıyor.</string>
     <string name="k2go_licenses_intro">Bu uygulama açık kaynaklıdır. Birçok başka açık kaynak projenin emeğini kullanır. Lisansını görmek için bir öğeye dokunun.</string>
@@ -1720,4 +1720,7 @@
     <string name="k2go_screensaver_delay_desc">Ekran koruyucu başlamadan önce kullanılmayan dakika</string>
     <string name="k2go_settings_send_feedback_sub">Bir sorun bildirin veya bize bir fikir gönderin</string>
     <string name="k2go_feedback_show_button">Geri bildirim düğmesini her ekranda göster</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Bu Wi-Fi ağının veri sınırı var</string>
+    <string name="k2go_netpolicy_switched_title_other">Cihazınız veri sınırı olan bir bağlantıda</string>
+    <string name="k2go_mod_install_failed_notif_title">Bazı modüller kurulamadı:</string>
 </resources>

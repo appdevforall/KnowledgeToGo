@@ -1351,8 +1351,8 @@
 
     <string name="disk_guard_notif_title">Almacenamiento críticamente bajo</string>
     <string name="disk_guard_notif_body">El servidor se detuvo para evitar que tu dispositivo se quede sin espacio. Toca para enviar un reporte.</string>
-    <string name="disk_guard_firehose_title">Actividad inusual contenida</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go manejó un proceso que usaba demasiado almacenamiento y mantuvo tu sistema funcionando. Toca para enviar un reporte.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go reinició la biblioteca</string>
+    <string name="disk_guard_firehose_body">Un servicio de la biblioteca estaba llenando tu almacenamiento demasiado rápido. Knowledge to Go lo detuvo y volvió a iniciar la biblioteca. No necesitas hacer nada. Toca para enviar un reporte.</string>
     <string name="k2go_maps_dl_title">Descargando datos del mapa</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Parece que estás usando datos móviles</string>
@@ -1360,8 +1360,8 @@
     <string name="k2go_netpolicy_continue">Continuar con datos</string>
     <string name="k2go_netpolicy_not_now">Ahora no</string>
     <string name="k2go_netpolicy_offline">Sin red. Conéctate a Wi-Fi para descargar.</string>
-    <string name="k2go_netpolicy_switched_title">Parece que cambiaste a datos móviles</string>
-    <string name="k2go_netpolicy_switched_msg">Las nuevas descargas ahora usan datos móviles. Esto puede tener costo o agotar tu plan de datos.</string>
+    <string name="k2go_netpolicy_switched_title">Tu dispositivo cambió a datos móviles</string>
+    <string name="k2go_netpolicy_switched_msg">Las nuevas descargas usan esta conexión. Esto puede tener costo o agotar tu plan de datos.</string>
     <string name="k2go_netpolicy_channel">Alertas de costo de datos</string>
     <string name="k2go_help_manual">Manual</string>
     <string name="k2go_card_forgejo">Aloja tu código</string>
@@ -1757,7 +1757,7 @@
     <string name="k2go_dl_held_metered">Esperando Wi-Fi. La descarga no usa datos móviles hasta que lo permitas.</string>
     <string name="k2go_dl_held_offline">En espera. La app se mantiene sin conexión, así que la descarga no se conecta hasta que lo permitas.</string>
     <string name="k2go_mod_phase_downloading">Descargando…</string>
-    <string name="watchdog_notif_text">Knowledge to Go está en marcha. Tu biblioteca está disponible en este teléfono.</string>
+    <string name="watchdog_notif_text">Knowledge to Go está en marcha. Otras personas pueden conectarse a la biblioteca de este teléfono.</string>
     <string name="k2go_install_refused_title">No se instaló la biblioteca</string>
     <string name="k2go_install_refused_kept">No se borró nada. Tu biblioteca actual sigue instalada y funciona como antes.</string>
     <string name="k2go_licenses_intro">Esta app es de código abierto. Usa el trabajo de muchos otros proyectos de código abierto. Toca un elemento para ver su licencia.</string>
@@ -1797,4 +1797,7 @@
     <string name="k2go_screensaver_delay_desc">Minutos sin uso antes de que empiece el protector de pantalla</string>
     <string name="k2go_settings_send_feedback_sub">Reporta un problema o envíanos una idea</string>
     <string name="k2go_feedback_show_button">Mostrar el botón de comentarios en cada pantalla</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Esta red Wi-Fi tiene un límite de datos</string>
+    <string name="k2go_netpolicy_switched_title_other">Tu dispositivo está en una conexión con límite de datos</string>
+    <string name="k2go_mod_install_failed_notif_title">No se pudieron instalar algunos módulos:</string>
 </resources>

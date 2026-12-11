@@ -1470,8 +1470,8 @@
 
     <string name="disk_guard_notif_title">Storage critically low</string>
     <string name="disk_guard_notif_body">The server was stopped to protect your device from running out of space. Tap to send a report.</string>
-    <string name="disk_guard_firehose_title">Unusual activity contained</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go handled a process that was using too much storage and kept your system running. Tap to send a report.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go restarted the library</string>
+    <string name="disk_guard_firehose_body">A library service was filling your storage too fast. Knowledge to Go stopped it and started the library again. You do not need to do anything. Tap to send a report.</string>
     <string name="k2go_maps_dl_title">Downloading map data</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">You seem to be on mobile data</string>
@@ -1479,8 +1479,8 @@
     <string name="k2go_netpolicy_continue">Continue on data</string>
     <string name="k2go_netpolicy_not_now">Not now</string>
     <string name="k2go_netpolicy_offline">No network. Connect to Wi-Fi to download.</string>
-    <string name="k2go_netpolicy_switched_title">You seem to have switched to mobile data</string>
-    <string name="k2go_netpolicy_switched_msg">New downloads now use mobile data. This can add cost or use up your data plan.</string>
+    <string name="k2go_netpolicy_switched_title">Your device has switched to mobile data</string>
+    <string name="k2go_netpolicy_switched_msg">New downloads use this connection. This can add cost or use up your data plan.</string>
     <string name="k2go_netpolicy_channel">Data cost alerts</string>
     <string name="k2go_help_manual">Manual</string>
     <string name="k2go_forgejo_include_repos">Include example code repositories</string>
@@ -1901,7 +1901,7 @@
     <!-- K2GO-593: status line of a module while it downloads before its install. -->
     <string name="k2go_mod_phase_downloading">Downloading...</string>
     <!-- K2GO-590: body of the ongoing notification while K2Go runs (Watchdog). -->
-    <string name="watchdog_notif_text">Knowledge to Go is running. Your library is available on this phone.</string>
+    <string name="watchdog_notif_text">Knowledge to Go is running. Others can connect to the library on this phone.</string>
     <!-- K2GO-601: title of the dialog when an install stops before it changed the library. -->
     <string name="k2go_install_refused_title">The library was not installed</string>
     <!-- K2GO-601: second paragraph of that dialog, below the reason. -->
@@ -1980,4 +1980,10 @@
     <string name="k2go_settings_send_feedback_sub">Report a problem or send us an idea</string>
     <!-- Settings > Send feedback: the switch that shows or hides the round feedback button on the app screens. -->
     <string name="k2go_feedback_show_button">Show the feedback button on each screen</string>
+    <!-- K2GO-590: title of the metered network notice when the metered network is a Wi-Fi (usually the hotspot of another phone, or a Wi-Fi that the user marked as metered). -->
+    <string name="k2go_netpolicy_switched_title_wifi">This Wi-Fi network has a data limit</string>
+    <!-- K2GO-590: title of the metered network notice when the phone cannot tell the kind of network. -->
+    <string name="k2go_netpolicy_switched_title_other">Your device is on a connection with a data limit</string>
+    <!-- K2GO-590: title of the notification after a module install with failures. The body line under it lists the module names, so the title ends with a colon. -->
+    <string name="k2go_mod_install_failed_notif_title">Couldn\'t install some modules:</string>
 </resources>
