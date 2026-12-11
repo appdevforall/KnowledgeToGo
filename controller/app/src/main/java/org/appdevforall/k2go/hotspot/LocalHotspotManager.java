@@ -274,6 +274,7 @@ public final class LocalHotspotManager {
             return;
         }
         Handler handler = new Handler(Looper.getMainLooper());
+        final int gen = generation;
         try {
             wifi.startLocalOnlyHotspot(new WifiManager.LocalOnlyHotspotCallback() {
                 @Override
@@ -305,6 +306,7 @@ public final class LocalHotspotManager {
                 @Override
                 public void onStopped() {
                     Log.d(TAG, "LocalOnlyHotspot stopped");
+                    if (gen != generation) return;   // K2GO-615: a reservation this manager already let go
                     reservation = null;
                     generation++;   // K2GO-375: stop any in-flight AP-IP poll
                     publish(State.off());
@@ -313,6 +315,7 @@ public final class LocalHotspotManager {
                 @Override
                 public void onFailed(int reason) {
                     Log.w(TAG, "LocalOnlyHotspot failed, reason=" + reason);
+                    if (gen != generation) return;
                     reservation = null;
                     generation++;   // K2GO-375: stop any in-flight AP-IP poll
                     publish(State.failed(reason));
@@ -402,7 +405,9 @@ public final class LocalHotspotManager {
                 }
                 if (++tries >= AP_IP_MAX_POLLS) {                    // K2GO-471: terminal, not a silent stop
                     // K2GO-615: a terminal gives the reservation back. Else the system keeps it, and each
-                    // later start fails at once with "Caller already has an active request".
+                    // later start fails at once with "Caller already has an active request". The new
+                    // generation makes a late onStopped of this reservation unable to replace FAILED.
+                    generation++;
                     closeReservation();
                     publish(State.failed(REASON_ADDRESS_UNRESOLVED));
                     return;
