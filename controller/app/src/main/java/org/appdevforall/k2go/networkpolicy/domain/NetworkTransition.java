@@ -6,10 +6,10 @@ public final class NetworkTransition {
     private NetworkTransition() {}
 
     /**
-     * True when the default network just crossed INTO a metered state from a
-     * non-metered one -- the moment to warn the user that further activity spends
-     * data. Any change back to unmetered never warns. A metered-to-metered change
-     * warns only when the kind of link changes (for example from mobile data to the
+     * True when the default network is metered and it was not metered before, or
+     * when it stays metered but the kind of link changes -- the moment to warn the
+     * user that further activity spends data. Any change back to unmetered never
+     * warns. A metered-to-metered change warns only when the kind of link changes (for example from mobile data to the
      * hotspot of another phone), so the notice never names the wrong link (K2GO-590).
      *
      * @param previousLink the link of the previous network, or null when it was not metered

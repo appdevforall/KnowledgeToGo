@@ -51,9 +51,11 @@ public final class MeteredNetworkObserver {
         if (started) return;   // guard: a second call must not add a second observeForever
         started = true;
         ensureChannel(app);
-        last = AndroidNetworkClassifier.classify(app);
-        lastLink = meteredLink(app, last);
-        // K2GO-580: a notice left by a process the system killed is stale once we start off mobile data.
+        AndroidNetworkClassifier.Reading now = AndroidNetworkClassifier.read(app);
+        last = now.cls;
+        lastLink = now.link;
+        // K2GO-580: a notice left by a process the system killed is stale once we start on a network
+        // that is not metered.
         if (last != NetworkClass.METERED) clearNotice(app);
         // observeForever keeps NetworkStateLiveData active for the process lifetime,
         // which is exactly the scope we want; no separate registration.
@@ -63,22 +65,19 @@ public final class MeteredNetworkObserver {
     private static void onNetworkChanged(@NonNull Application app) {
         NetworkClass previous = last;
         MeteredLink previousLink = lastLink;
-        NetworkClass next = AndroidNetworkClassifier.classify(app);
-        MeteredLink nextLink = meteredLink(app, next);
+        AndroidNetworkClassifier.Reading now = AndroidNetworkClassifier.read(app);
+        NetworkClass next = now.cls;
+        MeteredLink nextLink = now.link;
         if (next == previous && nextLink == previousLink) return;
         last = next;
         lastLink = nextLink;
         if (next != NetworkClass.METERED) {
             SessionMeteredConsentStore.get().clear();
-            clearNotice(app);   // K2GO-580: the notice is true only while on mobile data
+            clearNotice(app);   // K2GO-580: the notice is true only while the network is metered
         }
         if (NetworkTransition.shouldWarn(previous, previousLink, next, nextLink)) {
             notifyMetered(app, nextLink);
         }
-    }
-
-    private static MeteredLink meteredLink(@NonNull Context ctx, NetworkClass cls) {
-        return cls == NetworkClass.METERED ? AndroidNetworkClassifier.link(ctx) : null;
     }
 
     /** K2GO-590: the title names the link only when the phone knows it (a metered Wi-Fi is usually
@@ -91,7 +90,7 @@ public final class MeteredNetworkObserver {
         }
     }
 
-    /** Removes the mobile data notice (K2GO-580): off mobile data, at start, and when K2Go turns off. */
+    /** Removes the metered network notice (K2GO-580): off a metered network, at start, and when K2Go turns off. */
     public static void clearNotice(@NonNull Context ctx) {
         NotificationManagerCompat.from(ctx).cancel(NOTIF_ID);
     }

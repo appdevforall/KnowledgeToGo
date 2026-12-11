@@ -6,6 +6,7 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import org.appdevforall.k2go.networkpolicy.domain.MeteredLink;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkClass;
@@ -29,31 +30,43 @@ public final class AndroidNetworkClassifier {
 
     @NonNull
     public static NetworkClass classify(@NonNull Context ctx) {
-        ConnectivityManager cm =
-                (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm == null) return NetworkClass.NONE;
-        Network net = cm.getActiveNetwork();
-        if (net == null) return NetworkClass.NONE;
-        NetworkCapabilities caps = cm.getNetworkCapabilities(net);
-        if (caps == null) return NetworkClass.NONE;
-        boolean hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-        boolean notMetered = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
-        return NetworkClass.from(hasInternet, notMetered);
+        return read(ctx).cls;
     }
 
-    /** K2GO-590: the link kind of the active default network, only for the words of the metered
-     *  notice. The pure mapping lives in {@link MeteredLink#from(boolean, boolean)}. */
+    /** One read of the active default network: its cost class and, when it is metered, its link. */
+    public static final class Reading {
+        static final Reading NONE = new Reading(NetworkClass.NONE, null);
+
+        @NonNull public final NetworkClass cls;
+        /** The link kind, only for the words of the metered notice (K2GO-590); null when not metered. */
+        @Nullable public final MeteredLink link;
+
+        Reading(@NonNull NetworkClass cls, @Nullable MeteredLink link) {
+            this.cls = cls;
+            this.link = link;
+        }
+    }
+
+    /** K2GO-590: the class and the link come from the same NetworkCapabilities, so during a network
+     *  change they always describe the same network. The pure mappings live in
+     *  {@link NetworkClass#from(boolean, boolean)} and {@link MeteredLink#from(boolean, boolean)}. */
     @NonNull
-    public static MeteredLink link(@NonNull Context ctx) {
+    public static Reading read(@NonNull Context ctx) {
         ConnectivityManager cm =
                 (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm == null) return MeteredLink.OTHER;
+        if (cm == null) return Reading.NONE;
         Network net = cm.getActiveNetwork();
-        if (net == null) return MeteredLink.OTHER;
+        if (net == null) return Reading.NONE;
         NetworkCapabilities caps = cm.getNetworkCapabilities(net);
-        if (caps == null) return MeteredLink.OTHER;
-        return MeteredLink.from(caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
-                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI));
+        if (caps == null) return Reading.NONE;
+        boolean hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        boolean notMetered = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+        NetworkClass cls = NetworkClass.from(hasInternet, notMetered);
+        MeteredLink link = cls == NetworkClass.METERED
+                ? MeteredLink.from(caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
+                        caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI))
+                : null;
+        return new Reading(cls, link);
     }
 
     /** The single "is there internet" reader (K2GO-404: folds DashboardRebuild.hasInternet). A null
