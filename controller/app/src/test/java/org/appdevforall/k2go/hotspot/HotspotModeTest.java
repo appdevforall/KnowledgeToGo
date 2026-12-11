@@ -13,6 +13,7 @@ public class HotspotModeTest {
         boolean supported = true;
         boolean permitted = true;
         boolean on;
+        boolean failed;
         int acquires;
         int releases;
         boolean dropsClients;
@@ -20,6 +21,7 @@ public class HotspotModeTest {
         @Override public boolean supported() { return supported; }
         @Override public boolean permitted() { return permitted; }
         @Override public boolean isOn() { return on; }
+        @Override public boolean failed() { return failed; }
         @Override public void acquire() { acquires++; on = true; }
         @Override public void release() { releases++; }
         @Override public boolean releaseDropsClients() { return dropsClients; }
@@ -95,5 +97,35 @@ public class HotspotModeTest {
         m.choose(HotspotMode.Mode.HOTSPOT);
         m.release();
         assertEquals(1, port.releases);
+    }
+
+    @Test
+    public void aRenderDoesNotStartAFailedHotspotAgain() {
+        // K2GO-615: each start failed at once, the failure re-rendered the screen, and the render
+        // started again (about 57 starts a second on the LG K8).
+        FakePort port = new FakePort();
+        HotspotMode m = new HotspotMode(port, HotspotMode.Mode.HOTSPOT);
+        m.ensure();
+        assertEquals(1, port.acquires);
+        port.on = false;
+        port.failed = true;
+        m.ensure();
+        m.ensure();
+        assertEquals(1, port.acquires);
+        m.resume();                       // back on the screen: one new attempt
+        assertEquals(2, port.acquires);
+        m.ensure();
+        assertEquals(2, port.acquires);
+        m.choose(HotspotMode.Mode.HOTSPOT);   // the user picks the hotspot again: one new attempt
+        assertEquals(3, port.acquires);
+    }
+
+    @Test
+    public void aRenderKeepsHoldingAHotspotThatIsUp() {
+        FakePort port = new FakePort();
+        HotspotMode m = new HotspotMode(port, HotspotMode.Mode.HOTSPOT);
+        m.ensure();
+        m.ensure();
+        assertEquals(2, port.acquires);   // also when another holder started it (K2GO-561)
     }
 }

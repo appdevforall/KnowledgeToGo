@@ -19,8 +19,10 @@ import android.net.ConnectivityManager;
 import android.net.LinkAddress;
 import android.net.LinkProperties;
 import android.net.Network;
+import android.net.NetworkCapabilities;
 
 import org.appdevforall.k2go.hotspot.domain.ApAddress;
+import org.appdevforall.k2go.hotspot.domain.StationWifi;
 import org.appdevforall.k2go.sync.transport.NetworkInterfaces;
 
 import java.net.Inet4Address;
@@ -38,7 +40,7 @@ public final class ApAddressResolver {
      */
     public static String resolveOnce(Context ctx, String ifaceHint) {
         List<ApAddress.Candidate> candidates = new ArrayList<>(NetworkInterfaces.candidates());  // one scan
-        String wifiIp = NetworkInterfaces.stationWifiIp(candidates);  // excluded so we never serve the join net
+        String wifiIp = stationWifiIp(ctx, candidates);              // excluded so we never serve the join net
         candidates.addAll(linkPropertyCandidates(ctx));              // framework-authoritative source
         return ApAddress.pick(candidates, ifaceHint, wifiIp);
     }
@@ -48,11 +50,53 @@ public final class ApAddressResolver {
      * K2GO-376: the Share address selector offers this as the alternative to the hotspot AP IP, so two
      * peers already on the same Wi-Fi pull over it instead of the finicky Wi-Fi Direct link. Same
      * producer as resolveOnce (one interface scan plus the framework source), so both addresses agree.
+     * K2GO-615: the one source of this address for Connect, Clone and Share.
      */
     public static String resolveStationWifiIp(Context ctx) {
-        List<ApAddress.Candidate> candidates = new ArrayList<>(NetworkInterfaces.candidates());
-        candidates.addAll(linkPropertyCandidates(ctx));
-        return NetworkInterfaces.stationWifiIp(candidates);
+        return stationWifiIp(ctx, null);
+    }
+
+    /**
+     * The IPv4 of the Wi-Fi network this phone is a client on, as ConnectivityManager reports it
+     * (rule: StationWifi), or null when it is on no Wi-Fi network. K2GO-615: not the wlan0 name,
+     * because some phones run the LocalOnlyHotspot on wlan0 (LG K8, Android 8.1). Uses the name rule
+     * when the framework cannot be read, or when a Wi-Fi network is up but has no IPv4 there yet
+     * (java.net can see the DHCP address first).
+     */
+    private static String stationWifiIp(Context ctx, List<ApAddress.Candidate> scanned) {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) ctx.getApplicationContext()
+                    .getSystemService(Context.CONNECTIVITY_SERVICE);
+            Network[] nets = (cm == null) ? null : cm.getAllNetworks();
+            if (nets != null) {
+                List<StationWifi.Net> flat = new ArrayList<>();
+                for (Network n : nets) {
+                    NetworkCapabilities nc = cm.getNetworkCapabilities(n);
+                    if (nc == null) continue;
+                    LinkProperties lp = cm.getLinkProperties(n);
+                    flat.add(new StationWifi.Net(
+                            nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI),
+                            nc.hasTransport(NetworkCapabilities.TRANSPORT_VPN),
+                            nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
+                            firstIpv4(lp)));
+                }
+                StationWifi.Result r = StationWifi.pick(flat);
+                if (!r.onWifi) return null;
+                if (r.ipv4 != null) return r.ipv4;
+            }
+        } catch (Exception ignored) {
+            // A locked-down build may deny this: use the name rule below.
+        }
+        return NetworkInterfaces.stationWifiIp(scanned != null ? scanned : NetworkInterfaces.candidates());
+    }
+
+    private static String firstIpv4(LinkProperties lp) {
+        if (lp == null) return null;
+        for (LinkAddress la : lp.getLinkAddresses()) {
+            InetAddress a = la.getAddress();
+            if (a instanceof Inet4Address && !a.isLoopbackAddress()) return a.getHostAddress();
+        }
+        return null;
     }
 
     /** ConnectivityManager/LinkProperties candidates. Best-effort: any failure yields an empty list. */

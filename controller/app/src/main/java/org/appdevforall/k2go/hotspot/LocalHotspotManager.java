@@ -161,6 +161,11 @@ public final class LocalHotspotManager {
         return s != null && s.phase == Phase.ON;
     }
 
+    public boolean isFailed() {
+        State s = state.getValue();
+        return s != null && s.phase == Phase.FAILED;
+    }
+
     /**
      * Starts a LocalOnlyHotspot. Caller must have already granted CHANGE_WIFI_STATE and the
      * hotspot permission (see HotspotPermissions); on API 32 and below that also needs Location
@@ -269,6 +274,7 @@ public final class LocalHotspotManager {
             return;
         }
         Handler handler = new Handler(Looper.getMainLooper());
+        final int gen = generation;
         try {
             wifi.startLocalOnlyHotspot(new WifiManager.LocalOnlyHotspotCallback() {
                 @Override
@@ -300,6 +306,7 @@ public final class LocalHotspotManager {
                 @Override
                 public void onStopped() {
                     Log.d(TAG, "LocalOnlyHotspot stopped");
+                    if (gen != generation) return;   // K2GO-615: a reservation this manager already let go
                     reservation = null;
                     generation++;   // K2GO-375: stop any in-flight AP-IP poll
                     publish(State.off());
@@ -308,6 +315,7 @@ public final class LocalHotspotManager {
                 @Override
                 public void onFailed(int reason) {
                     Log.w(TAG, "LocalOnlyHotspot failed, reason=" + reason);
+                    if (gen != generation) return;
                     reservation = null;
                     generation++;   // K2GO-375: stop any in-flight AP-IP poll
                     publish(State.failed(reason));
@@ -357,17 +365,7 @@ public final class LocalHotspotManager {
         // so an explicit removeGroup matters). WifiDirectHotspotManager.stop() is safe when idle.
         Object wd = wifiDirect;
         wifiDirect = null;
-        // Close the LocalOnlyHotspot reservation (synchronous; the reservation is process-bound).
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                    && reservation instanceof WifiManager.LocalOnlyHotspotReservation) {
-                ((WifiManager.LocalOnlyHotspotReservation) reservation).close();
-            }
-        } catch (Throwable t) {
-            Log.w(TAG, "Error closing reservation: " + t.getMessage());
-        } finally {
-            reservation = null;
-        }
+        closeReservation();
         // The Wi-Fi Direct removeGroup is async; onDone fires once it has really completed (K2GO-470).
         if (Build.VERSION.SDK_INT >= 29 && wd instanceof WifiDirectHotspotManager) {
             final Runnable done = onDone;
@@ -406,12 +404,32 @@ public final class LocalHotspotManager {
                     return;
                 }
                 if (++tries >= AP_IP_MAX_POLLS) {                    // K2GO-471: terminal, not a silent stop
+                    // K2GO-615: a terminal gives the reservation back. Else the system keeps it, and each
+                    // later start fails at once with "Caller already has an active request". The new
+                    // generation makes a late onStopped of this reservation unable to replace FAILED.
+                    generation++;
+                    closeReservation();
                     publish(State.failed(REASON_ADDRESS_UNRESOLVED));
                     return;
                 }
                 pollHandler.postDelayed(this, AP_IP_POLL_MS);
             }
         });
+    }
+
+    /** Closes the LocalOnlyHotspot reservation, if any (synchronous; the reservation is process-bound). */
+    @SuppressLint("NewApi")
+    private void closeReservation() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    && reservation instanceof WifiManager.LocalOnlyHotspotReservation) {
+                ((WifiManager.LocalOnlyHotspotReservation) reservation).close();
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "Error closing reservation: " + t.getMessage());
+        } finally {
+            reservation = null;
+        }
     }
 
     private static String unquote(String s) {

@@ -149,6 +149,11 @@ public class ContentShareFragment extends Fragment {
         // Wi-Fi-transport QR never advertises a stale station address. Same reactive trigger Connect and
         // Clone use (ADFA-5064); renderInvite() re-resolves the station IP and redraws the QR.
         NetworkStateLiveData.get(requireContext()).observe(getViewLifecycleOwner(), t -> render());
+        // K2GO-615: Location turned on from the quick settings does not resume this screen.
+        new org.appdevforall.k2go.hotspot.LocationModeLiveData(requireContext()).observe(getViewLifecycleOwner(), t -> {
+            if (session.hasSession() && !session.isEnded()) mode().allowNewStart();
+            render();
+        });
         return root;
     }
 
@@ -161,6 +166,7 @@ public class ContentShareFragment extends Fragment {
                 render();
             }
         });
+        mode().allowNewStart();   // K2GO-615: a failed hotspot may start again once on return
         render();
     }
 

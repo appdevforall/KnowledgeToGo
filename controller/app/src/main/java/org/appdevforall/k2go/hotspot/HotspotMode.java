@@ -26,6 +26,8 @@ public final class HotspotMode {
         boolean supported();
         boolean permitted();
         boolean isOn();
+        /** The last start ended in a failure (it stays so until a new start). */
+        boolean failed();
         void acquire();
         void release();
         boolean releaseDropsClients();
@@ -36,6 +38,9 @@ public final class HotspotMode {
     /** The permission was asked for the current choice: a re-render must not ask again. Some OEMs
      *  deny synchronously, so a re-ask from the result's re-render recursed until overflow (ADFA-5146). */
     private boolean asked;
+    /** A start may run: true for a new choice or a resume, false once a start ran. A render must not
+     *  start a failed hotspot again: each start failed at once and re-rendered the screen (K2GO-615). */
+    private boolean mayStart = true;
 
     public HotspotMode(Port port, Mode initial) {
         this.port = port;
@@ -50,6 +55,7 @@ public final class HotspotMode {
             @Override public boolean supported() { return LocalHotspotManager.isSupported(); }
             @Override public boolean permitted() { return HotspotPermissions.granted(app); }
             @Override public boolean isOn() { return hs.isOn(); }
+            @Override public boolean failed() { return hs.isFailed(); }
             @Override public void acquire() { hs.acquire(app, holder); }
             @Override public void release() { hs.release(holder); }
             @Override public boolean releaseDropsClients() { return hs.releaseDropsClients(holder); }
@@ -80,6 +86,7 @@ public final class HotspotMode {
     public boolean choose(Mode m) {
         mode = m;
         asked = false;
+        allowNewStart();
         return ensure();
     }
 
@@ -97,6 +104,8 @@ public final class HotspotMode {
             return false;
         }
         if (port.permitted()) {
+            if (port.failed() && !mayStart) return false;
+            mayStart = false;
             port.acquire();
             return false;
         }
@@ -115,9 +124,18 @@ public final class HotspotMode {
         return mode == Mode.HOTSPOT && target == Mode.WIFI && port.releaseDropsClients();
     }
 
+    /**
+     * A return to the screen is a new attempt: the user may have fixed the cause of a failure
+     * (Location, Wi-Fi). The next ensure() may start a failed hotspot one more time.
+     */
+    public void allowNewStart() {
+        mayStart = true;
+    }
+
     /** Re-apply on a return to the screen or after the permission answer; never asks again. */
     public void resume() {
         if (mode == Mode.WIFI || port.permitted()) {
+            allowNewStart();
             ensure();
         }
     }
