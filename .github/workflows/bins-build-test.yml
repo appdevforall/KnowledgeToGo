@@ -46,26 +46,6 @@ jobs:
     - name: Checkout project code
       uses: actions/checkout@v5
 
-    # K2GO-635: the build starts only when a smoke try holds an arm64 node that runs 32-bit ARM
-    # code (signal arm-ready). When no try gets such a node (arm-none), the run fails here, in
-    # minutes, and no build hour is spent.
-    - name: Wait for a capable arm64 node
-      env:
-        GH_TOKEN: ${{ github.token }}
-        READY: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
-        NONE: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
-      run: |
-        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min ${{ inputs.trial == 'slow-arm' && 2 || 30 }} "$READY" "$NONE")" && rc=0 || rc=$?
-        case "$rc" in
-          0) ;;
-          1) echo "::error::No arm64 smoke try answered in 30 min, so the build does not start."; exit 1 ;;
-          *) echo "::error::Cannot read the signal artifacts of this run."; exit 1 ;;
-        esac
-        if [ "$found" = "$NONE" ]; then
-          echo "::error title=No capable arm64 node (not a code failure)::No smoke try holds an arm64 node that runs 32-bit ARM code, so the build does not start. The smoke try jobs tell why: a 64-bit-only node on every try, or a probe error."
-          exit 1
-        fi
-
     - name: Choose the termux-packages commit and the builder image
       id: pick
       env:
@@ -109,6 +89,27 @@ jobs:
     steps:
     - name: Checkout project code
       uses: actions/checkout@v5
+
+    # K2GO-635: the compile starts only when a smoke try holds an arm64 node that runs 32-bit ARM
+    # code (signal arm-ready of this run attempt). When no try gets such a node (arm-none), the run
+    # fails here, in minutes, and no build hour is spent. This job, not the sources job, waits:
+    # "Re-run failed jobs" runs it again whenever the compile runs again.
+    - name: Wait for a capable arm64 node
+      env:
+        GH_TOKEN: ${{ github.token }}
+        READY: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
+        NONE: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
+      run: |
+        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min ${{ inputs.trial == 'slow-arm' && 2 || 30 }} "$READY" "$NONE")" && rc=0 || rc=$?
+        case "$rc" in
+          0) ;;
+          1) echo "::error::No arm64 smoke try answered in 30 min, so the build does not start."; exit 1 ;;
+          *) echo "::error::Cannot read the signal artifacts of this run."; exit 1 ;;
+        esac
+        if [ "$found" = "$NONE" ]; then
+          echo "::error title=No capable arm64 node (not a code failure)::No smoke try holds an arm64 node that runs 32-bit ARM code, so the build does not start. The smoke try jobs tell why: a 64-bit-only node on every try, or a probe error. Re-run failed jobs gives one more try; a new run gives four tries."
+          exit 1
+        fi
 
     - name: Use the sources of the sources job
       if: inputs.upstream == 'newest'
@@ -199,7 +200,7 @@ jobs:
   #
   # K2GO-635: about 1 arm64 node in 8 is 64-bit only (Neoverse-V3) and cannot run the
   # armeabi-v7a test. So the smoke test takes its node first: try 1 starts with the run, and the
-  # build (sources job) waits until a try holds a capable node. That try keeps its node, waits
+  # compile (build-binaries jobs) waits until a try holds a capable node. That try keeps its node, waits
   # for the bundle and runs the tests on it. On a 64-bit-only node a try runs no test, and the
   # next try starts at once on another node. When try 4 also gets such a node, the run fails in
   # minutes, before the build. A try is skipped only when the try before it is capable, so a green
