@@ -8,6 +8,11 @@ on:
         type: choice
         options: [parallel, serial]
         default: parallel
+      trial:
+        description: "TRIAL ONLY (K2GO-635 phase 1). none = the real build."
+        type: choice
+        options: [none, fake-build, force-no-1, force-no-123, force-no-all, probe-error-1, build-fail, test-fail, slow-arm]
+        default: none
 
 jobs:
   # The build and the tests (smoke, kernel matrix) run in bins-build-test.yml, with the pinned
@@ -20,6 +25,7 @@ jobs:
     with:
       layout: ${{ inputs.layout }}
       upstream: pinned
+      trial: ${{ inputs.trial != 'none' && inputs.trial || '' }}
 
   publish:
     name: Publish rolling release
