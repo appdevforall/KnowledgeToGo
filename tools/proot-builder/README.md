@@ -132,7 +132,7 @@ armeabi-v7a code on an arm64 host. What a job does on a 64-bit-only node:
 - Bins smoke test (`bins-build-test.yml`): the smoke test takes its node first. Try 1 starts
   with the run, and the build waits until a try holds a capable node (signal artifact
   `arm-ready`). That try keeps the node, waits for the bundle and runs the tests on it. On a
-  64-bit-only node a try runs no test and the next try starts at once on another node. When try 4
+  64-bit-only node a try runs no test and the next try starts at once on another node. When try 6
   also gets such a node (signal `arm-none`), the run fails in minutes, before the build. Steps of
   a try: `.github/actions/bins-smoke-try`. The waits: `wait-run-artifact.sh`.
   Each stop of a try or of the compile wait gives one annotation on the run page. The title says

@@ -179,11 +179,11 @@ jobs:
   # No QEMU: it aborts our static armv7 binaries (K2GO-635). A failure here blocks
   # the publish job of bins-1-build.yml, so a broken rebuild is never released.
   #
-  # K2GO-635: about 1 arm64 node in 8 is 64-bit only (Neoverse-V3) and cannot run the
-  # armeabi-v7a test. So the smoke test takes its node first: try 1 starts with the run, and the
+  # K2GO-635: about 1 arm64 node in 3 is 64-bit only (Neoverse-V3, measured 2026-12-11) and
+  # cannot run the armeabi-v7a test. So the smoke test takes its node first: try 1 starts with the run, and the
   # compile (build-binaries jobs) waits until a try holds a capable node. That try keeps its node, waits
   # for the bundle and runs the tests on it. On a 64-bit-only node a try runs no test, and the
-  # next try starts at once on another node. When try 4 also gets such a node, the run fails in
+  # next try starts at once on another node. When try 6 also gets such a node, the run fails in
   # minutes, before the build. A try is skipped only when the try before it is capable, so a green
   # run always has one complete smoke test. The steps of a try: .github/actions/bins-smoke-try.
   smoke-1:
@@ -201,7 +201,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        try: "1 of 4"
+        try: "1 of 6"
 
   smoke-2:
     name: Smoke/contract test (ADFA-4465), try 2
@@ -220,7 +220,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        try: "2 of 4"
+        try: "2 of 6"
 
   smoke-3:
     name: Smoke/contract test (ADFA-4465), try 3
@@ -239,12 +239,50 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        try: "3 of 4"
+        try: "3 of 6"
 
   smoke-4:
     name: Smoke/contract test (ADFA-4465), try 4
     needs: smoke-3
     if: needs.smoke-3.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "4 of 6"
+
+  smoke-5:
+    name: Smoke/contract test (ADFA-4465), try 5
+    needs: smoke-4
+    if: needs.smoke-4.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "5 of 6"
+
+  smoke-6:
+    name: Smoke/contract test (ADFA-4465), try 6
+    needs: smoke-5
+    if: needs.smoke-5.outputs.aarch32 == 'no'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 300
     steps:
@@ -256,7 +294,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        try: "4 of 4"
+        try: "6 of 6"
         last: "true"
 
   # K2GO-635: when the build fails, this signal stops the smoke try that waits for the bundle.
