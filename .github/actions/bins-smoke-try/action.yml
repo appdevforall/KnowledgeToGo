@@ -1,0 +1,162 @@
+name: "Bins: smoke test, one try"
+description: >-
+  One try of the Bins smoke/contract test on an arm64 runner (K2GO-635). The try starts with the
+  run, before the build, and keeps its node until the bundle is ready. The AArch32 probe runs
+  first. On a capable node the try sends the signal arm-ready, waits for the bundle and runs the
+  tests on the same node. On a 64-bit-only node no test runs and aarch32 is "no", so the caller
+  starts the next try on another node. The last try sends the signal arm-none instead, and fails.
+  The caller checks out the repository first.
+
+inputs:
+  artifact-prefix:
+    description: "Prefix of the artifact names of this call of bins-build-test.yml."
+    required: false
+    default: ""
+  try:
+    description: "Name of this try in the messages, for example 2 of 6."
+    required: false
+    default: "1 of 1"
+  last:
+    description: "true = the last try: on a 64-bit-only node, send arm-none and fail."
+    required: false
+    default: "false"
+  wait-minutes:
+    description: "Time to wait for the bundle after the signal arm-ready."
+    required: false
+    default: "270"
+
+outputs:
+  aarch32:
+    description: "yes = this node is capable and ran the tests. no = 64-bit-only node, no test ran."
+    value: ${{ steps.gate.outputs.aarch32 }}
+
+runs:
+  using: composite
+  steps:
+  - name: Gate - this runner runs 32-bit ARM code
+    id: gate
+    shell: bash
+    run: bash tools/proot-builder/runner-aarch32-probe.sh
+
+  # Each message: the title says what happened, which try, and if the code is at fault. The text
+  # gives the node facts, what the run does now, and what to do. The probe step summary has all
+  # the node facts.
+  - name: No test on this node - the next try gets another node
+    if: steps.gate.outputs.aarch32 == 'no' && inputs.last != 'true'
+    shell: bash
+    env:
+      NODE: ${{ steps.gate.outputs.node }}
+    run: echo "::warning title=RUNNER NOT CAPABLE - try ${{ inputs.try }} (not a code failure)::This node cannot run 32-bit ARM code ($NODE), so no test runs on it. The next try starts now on another node. This is NOT a failure of the code or of the binaries."
+
+  - name: Stop - the probe gave no answer
+    if: ${{ !cancelled() && steps.gate.outcome == 'failure' }}
+    shell: bash
+    env:
+      NODE: ${{ steps.gate.outputs.node }}
+      REASON: ${{ steps.gate.outputs.reason }}
+    run: |
+      echo "::error title=AARCH32 PROBE GAVE NO ANSWER - try ${{ inputs.try }} (not a code failure)::The probe cannot tell if this node runs 32-bit ARM code: ${REASON:-the probe stopped before its verdict}. Node: ${NODE:-unknown}. A node with no answer is not trusted, so no next try starts and the build does not start. This is NOT a failure of the code or of the binaries. Re-run failed jobs probes again on a new node, unless the reason says that a re-run does not help."
+      exit 1
+
+  # The compile waits for arm-ready or arm-none (the build-binaries jobs). A probe that fails gives no
+  # verdict: the build must not wait 30 min for it, so that also sends arm-none.
+  - name: Signal file
+    if: ${{ !cancelled() }}
+    shell: bash
+    run: echo "${{ steps.gate.outputs.aarch32 }}" > "$RUNNER_TEMP/arm-signal.txt"
+
+  - name: Signal arm-none - no capable arm64 node
+    if: ${{ !cancelled() && (steps.gate.outcome == 'failure' || (steps.gate.outputs.aarch32 == 'no' && inputs.last == 'true')) }}
+    uses: actions/upload-artifact@v6
+    with:
+      name: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
+      path: ${{ runner.temp }}/arm-signal.txt
+      retention-days: 1
+
+  - name: Stop - no try got a capable node
+    if: steps.gate.outputs.aarch32 == 'no' && inputs.last == 'true'
+    shell: bash
+    env:
+      NODE: ${{ steps.gate.outputs.node }}
+    run: |
+      echo "::error title=NO CAPABLE ARM64 NODE - try ${{ inputs.try }} (not a code failure)::This last try got a node that cannot run 32-bit ARM code ($NODE), and each try before it did too. So the build did not start, and no build hour was spent. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try on a new node. A new run gives all the tries again."
+      exit 1
+
+  - name: Signal arm-ready - this node keeps the smoke test
+    if: steps.gate.outputs.aarch32 == 'yes'
+    uses: actions/upload-artifact@v6
+    with:
+      name: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
+      path: ${{ runner.temp }}/arm-signal.txt
+      retention-days: 1
+
+  # Which bundle this try tests. When the build runs in this run attempt (the first attempt, or
+  # "Re-run all jobs"), only a bundle made after the attempt started counts, so the try waits for
+  # the new build. After "Re-run failed jobs" when the build passed, GitHub copies the assemble job
+  # of the earlier attempt into this attempt with its old start time: then the bundle of that
+  # attempt is the right one. The try finds the assemble job of its own caller by the job name.
+  - name: Wait for the built bundle
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUNDLE: ${{ inputs.artifact-prefix }}termux-ninja-binaries
+      NO_BUNDLE: ${{ inputs.artifact-prefix }}no-bundle-${{ github.run_attempt }}
+      WAIT_MIN: ${{ inputs.wait-minutes }}
+      NODE: ${{ steps.gate.outputs.node }}
+      TRY: ${{ inputs.try }}
+      ASSEMBLE_JOB: "Assemble the bundle (manifest + CA)"
+    run: |
+      after=""; copied=""
+      if [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ]; then
+        api="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        started="$(gh api "$api" --jq '.run_started_at')" || started=""
+        jobs="$(gh api "$api/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100")" || jobs=""
+        me="$(jq -r --arg r "${RUNNER_NAME:-}" '.jobs[]? | select(.runner_name == $r and .status == "in_progress") | .name' <<<"$jobs" | head -1)"
+        if [ -z "$started" ] || [ -z "$me" ]; then
+          echo "::error title=CANNOT READ THE RUN JOBS - try $TRY (not a code failure)::This try cannot read the start time or the jobs of run attempt $GITHUB_RUN_ATTEMPT, so it cannot tell which bundle to test. No test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs."
+          exit 1
+        fi
+        made_at="$(jq -r --arg n "${me%%Smoke/contract test*}$ASSEMBLE_JOB" '.jobs[]? | select(.name == $n) | .started_at // ""' <<<"$jobs" | head -1)"
+        if [ -n "$made_at" ] && [[ "$made_at" < "$started" ]]; then copied="$made_at"; else after="$started"; fi
+      fi
+      found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" ${after:+--after "$after"} "$BUNDLE" "$NO_BUNDLE")" && rc=0 || rc=$?
+      case "$rc" in
+        0) ;;
+        1) echo "::error title=NO BUNDLE IN $WAIT_MIN MIN - try $TRY (no test ran)::This try held a capable node ($NODE) for $WAIT_MIN min, and in that time the build sent no bundle and no failure signal. The build took longer than that, or the build jobs stopped before the job Signal no-bundle could run. Look at the build jobs of this run, then use Re-run failed jobs."
+           exit 1 ;;
+        *) echo "::error title=CANNOT READ THE RUN ARTIFACTS - try $TRY (not a code failure)::The GitHub artifacts API failed 10 times in sequence, or the caller did not give this job the permission actions: read. So this try cannot see the bundle, and no test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs; if it fails again, check the permissions of the caller workflow."
+           exit 1 ;;
+      esac
+      if [ "$found" = "$NO_BUNDLE" ]; then
+        echo "::error title=BUILD STOPPED WITHOUT A BUNDLE - try $TRY (no test ran)::This try held a capable node ($NODE), but the build jobs stopped without a bundle. No test ran on this node. The first failed build job tells why: a compile error, or its wait for the arm64 node stopped (its own message says which). Use Re-run failed jobs when the cause is fixed."
+        exit 1
+      fi
+      if [ -n "$copied" ]; then
+        echo "::notice title=BUNDLE OF AN EARLIER ATTEMPT - try $TRY::Only the tests run again in this attempt, so this try tests the bundle that the build of an earlier attempt made (assemble job started at $copied). That is the bundle of this run."
+      fi
+
+  - name: Download freshly built binaries
+    if: steps.gate.outputs.aarch32 == 'yes'
+    uses: actions/download-artifact@v7
+    with:
+      name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
+      path: ${{ github.workspace }}/artifacts
+
+  - name: Tools for the proot launch
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    run: |
+      sudo apt-get update -qq
+      sudo apt-get install -y binutils busybox-static
+      chmod +x tools/proot-builder/smoke-native-binaries.sh
+
+  - name: Contract test - arm64-v8a (native)
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch arm64-v8a
+
+  - name: Contract test - armeabi-v7a (native AArch32)
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch armeabi-v7a

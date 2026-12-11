@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  actions: read      # K2GO-635: the jobs wait for each other's signal artifacts
 
 jobs:
   # One job chooses the sources, so that all ABIs build from the same commit and image.
@@ -85,6 +86,30 @@ jobs:
     - name: Checkout project code
       uses: actions/checkout@v5
 
+    # K2GO-635: the compile starts only when a smoke try holds an arm64 node that runs 32-bit ARM
+    # code (signal arm-ready of this run attempt). When no try gets such a node (arm-none), the run
+    # fails here, in minutes, and no build hour is spent. This job, not the sources job, waits:
+    # "Re-run failed jobs" runs it again whenever the compile runs again.
+    - name: Wait for a capable arm64 node
+      env:
+        GH_TOKEN: ${{ github.token }}
+        READY: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
+        NONE: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
+        WAIT_MIN: "30"
+      run: |
+        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" "$READY" "$NONE")" && rc=0 || rc=$?
+        case "$rc" in
+          0) ;;
+          1) echo "::error title=NO ARM64 NODE IN $WAIT_MIN MIN (not a code failure)::No smoke try sent a signal in $WAIT_MIN min: no arm64 node was free in that time, or a try stopped before its signal. So the build does not start, and no build hour is spent. A try that gets its node later stops by itself. This is NOT a failure of the code or of the binaries. Look at the smoke try jobs, then use Re-run failed jobs."
+             exit 1 ;;
+          *) echo "::error title=CANNOT READ THE RUN ARTIFACTS (not a code failure)::The GitHub artifacts API failed 10 times in sequence, or the caller did not give this job the permission actions: read. So the build does not start. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs; if it fails again, check the permissions of the caller workflow."
+             exit 1 ;;
+        esac
+        if [ "$found" = "$NONE" ]; then
+          echo "::error title=NO CAPABLE ARM64 NODE (not a code failure)::No smoke try holds an arm64 node that runs 32-bit ARM code, so the build does not start, and no build hour is spent. The failed smoke try tells why: a 64-bit-only node on each try, or a probe with no answer. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try; a new run gives all the tries again."
+          exit 1
+        fi
+
     - name: Use the sources of the sources job
       if: inputs.upstream == 'newest'
       env:
@@ -112,6 +137,7 @@ jobs:
         path: ${{ github.workspace }}/termux-artifacts/jniLibs/
         retention-days: ${{ inputs.retention-days }}
 
+  # K2GO-635: the smoke try finds this job by its name (.github/actions/bins-smoke-try, ASSEMBLE_JOB).
   assemble:
     name: Assemble the bundle (manifest + CA)
     needs: [sources, build-binaries]
@@ -153,36 +179,141 @@ jobs:
   # launch, armeabi-v7a on the CPU's 32-bit mode (proot is version-only there).
   # No QEMU: it aborts our static armv7 binaries (K2GO-635). A failure here blocks
   # the publish job of bins-1-build.yml, so a broken rebuild is never released.
-  smoke-test:
-    name: Smoke/contract test (ADFA-4465)
-    needs: assemble
+  #
+  # K2GO-635: about 1 arm64 node in 3 is 64-bit only (Neoverse-V3, measured 2026-12-11) and
+  # cannot run the armeabi-v7a test. So the smoke test takes its node first: try 1 starts with the run, and the
+  # compile (build-binaries jobs) waits until a try holds a capable node. That try keeps its node, waits
+  # for the bundle and runs the tests on it. On a 64-bit-only node a try runs no test, and the
+  # next try starts at once on another node. When try 6 also gets such a node, the run fails in
+  # minutes, before the build. A try is skipped only when the try before it is capable, so a green
+  # run always has one complete smoke test. The steps of a try: .github/actions/bins-smoke-try.
+  smoke-1:
+    name: Smoke/contract test (ADFA-4465), try 1
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
     steps:
     - name: Checkout project code
       uses: actions/checkout@v5
 
-    # K2GO-635: some arm64 runner nodes are 64-bit only. Stop in seconds on such a node;
-    # "Re-run failed jobs" gets another node and reuses the built binaries.
-    - name: Gate - this runner runs 32-bit ARM code
-      run: bash tools/proot-builder/runner-aarch32-probe.sh --require
-
-    - name: Download freshly built binaries
-      uses: actions/download-artifact@v7
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
       with:
-        name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
-        path: ${{ github.workspace }}/artifacts
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "1 of 6"
 
-    - name: Tools for the proot launch
-      run: |
-        sudo apt-get update -qq
-        sudo apt-get install -y binutils busybox-static
-        chmod +x tools/proot-builder/smoke-native-binaries.sh
+  smoke-2:
+    name: Smoke/contract test (ADFA-4465), try 2
+    needs: smoke-1
+    if: needs.smoke-1.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
 
-    - name: Contract test - arm64-v8a (native)
-      run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch arm64-v8a
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "2 of 6"
 
-    - name: Contract test - armeabi-v7a (native AArch32)
-      run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch armeabi-v7a
+  smoke-3:
+    name: Smoke/contract test (ADFA-4465), try 3
+    needs: smoke-2
+    if: needs.smoke-2.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "3 of 6"
+
+  smoke-4:
+    name: Smoke/contract test (ADFA-4465), try 4
+    needs: smoke-3
+    if: needs.smoke-3.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "4 of 6"
+
+  smoke-5:
+    name: Smoke/contract test (ADFA-4465), try 5
+    needs: smoke-4
+    if: needs.smoke-4.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    outputs:
+      aarch32: ${{ steps.try.outputs.aarch32 }}
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "5 of 6"
+
+  smoke-6:
+    name: Smoke/contract test (ADFA-4465), try 6
+    needs: smoke-5
+    if: needs.smoke-5.outputs.aarch32 == 'no'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Smoke test on this node (the AArch32 gate first)
+      id: try
+      uses: ./.github/actions/bins-smoke-try
+      with:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "6 of 6"
+        last: "true"
+
+  # K2GO-635: when the build fails, this signal stops the smoke try that waits for the bundle.
+  no-bundle:
+    name: Signal no-bundle (the build failed)
+    needs: [sources, build-binaries, assemble]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+    - name: Signal file
+      run: echo "the build failed" > "$RUNNER_TEMP/no-bundle.txt"
+
+    - name: Signal no-bundle
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ inputs.artifact-prefix }}no-bundle-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/no-bundle.txt
+        retention-days: 1
 
   # K2GO-595: gate on real kernels. The runners have a new kernel, and proot only fakes uname, so a
   # fault for old phones (the NDK r30 arc4random, K2GO-594) passed the smoke test. This job boots

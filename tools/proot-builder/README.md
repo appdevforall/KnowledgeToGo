@@ -134,12 +134,23 @@ The GitHub arm64 runners (`ubuntu-24.04-arm`) are of two node types, and only on
 ARM (AArch32) code. The probe tells in seconds which type the job got: two signals that must
 agree (personality `PER_LINUX32`, and the exec of a 96-byte static ARM program), with QEMU binfmt
 entries off during the check. With `--require`, a 64-bit-only node stops the job with the
-annotation "RUNNER NOT CAPABLE (not a code failure)": re-run the failed job to get another node.
+annotation "RUNNER NOT CAPABLE (not a code failure)". Without `--require`, it only gives the answer.
 The workflow `Bins: 32-bit GHA runner capable probe` samples the fleet.
 
 The probe is the one source for this fact. It is the first step of the jobs that need 32-bit
-code (the Bins smoke job, the armeabi-v7a rootfs bake), and `smoke-native-binaries.sh` and
-`build-iiab-rootfs.sh` ask it before they run armeabi-v7a code on an arm64 host.
+code, and `smoke-native-binaries.sh` and `build-iiab-rootfs.sh` ask it before they run
+armeabi-v7a code on an arm64 host. What a job does on a 64-bit-only node:
+- Bins smoke test (`bins-build-test.yml`): the smoke test takes its node first. Try 1 starts
+  with the run, and the build waits until a try holds a capable node (signal artifact
+  `arm-ready`). That try keeps the node, waits for the bundle and runs the tests on it. On a
+  64-bit-only node a try runs no test and the next try starts at once on another node. When try 6
+  also gets such a node (signal `arm-none`), the run fails in minutes, before the build. Steps of
+  a try: `.github/actions/bins-smoke-try`. The waits: `wait-run-artifact.sh`.
+  Each stop of a try or of the compile wait gives one annotation on the run page. The title says
+  what happened, which try, and "(not a code failure)" or "(no test ran)". The text gives the node
+  facts from the probe (runner, CPU, VM size), what the run does now, and what to do.
+- RootFS bake, armeabi-v7a job (`rootfs-2-bake.yml`): the job stops in seconds, with
+  `--require`. Re-run the failed jobs to get another node.
 
 Node types seen (2026-12-10, 4 trial runs, 68 samples):
 

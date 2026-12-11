@@ -30,7 +30,8 @@ set -u
 
 RED="\033[31m"; GRN="\033[32m"; YEL="\033[33m"; BLU="\033[34m"; RST="\033[0m"
 ok()   { printf "${GRN}[smoke] PASS${RST} %s\n" "$*"; }
-bad()  { printf "${RED}[smoke] FAIL${RST} %s\n" "$*"; }
+FAILED=()
+bad()  { printf "${RED}[smoke] FAIL${RST} %s\n" "$*"; FAILED+=("$*"); }
 skip() { printf "${YEL}[smoke] SKIP${RST} %s\n" "$*"; }
 log()  { printf "${BLU}[smoke]${RST} %s\n" "$*"; }
 
@@ -273,5 +274,12 @@ fi
 # ============================== VERDICT ======================================
 echo
 log "Result: ${PASS} passed, ${FAIL} failed (arch=$ARCH, mode=$MODE)."
-[ "$FAIL" -eq 0 ] || { bad "Contract NOT satisfied — do not publish/adopt this build."; exit 1; }
+if [ "$FAIL" -ne 0 ]; then
+  # One annotation on the run page: a failed contract is a fault of the binaries, not of the node.
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then
+    list="$(printf '%s; ' "${FAILED[@]}")"
+    echo "::error title=CONTRACT TEST FAILED - $ARCH (a fault of the binaries)::$FAIL of $((PASS + FAIL)) checks failed in mode $MODE: ${list%; }. Do not publish or adopt this build. The log of this step has the detail."
+  fi
+  bad "Contract NOT satisfied: do not publish or adopt this build."; exit 1
+fi
 ok "All applicable native-binary contracts satisfied."

@@ -19,9 +19,11 @@
 #
 # Usage: runner-aarch32-probe.sh [--require] [--out <file>]
 #   --require   exit 1 when the node cannot run AArch32 (use it as a gate).
+#               Only with --require does the probe write an error annotation.
 #   --out FILE  also write the key=value lines to FILE.
-# Output: key=value lines on stdout; "aarch32=yes|no" goes to $GITHUB_OUTPUT
-# and a table to $GITHUB_STEP_SUMMARY when they are set.
+# Output: key=value lines on stdout; "aarch32=yes|no|unknown", "reason" and
+# "node" (runner, CPU, VM size, for messages) go to $GITHUB_OUTPUT and a table
+# to $GITHUB_STEP_SUMMARY when they are set.
 # Exit: 0 = yes (or no without --require), 1 = no with --require,
 #       2 = the signals disagree or the probe did not work (never trust it).
 # Copyright (c) 2026 AppDevForAll.
@@ -40,6 +42,8 @@ done
 
 LINES=()
 put() { LINES+=("$1=$2"); printf '%s=%s\n' "$1" "$2"; }
+val() { local l; for l in "${LINES[@]}"; do [ "${l%%=*}" = "$1" ] && { printf '%s' "${l#*=}"; return; }; done; }
+na() { local v; v="$(val "$1")"; printf '%s' "${v:-unknown}"; }
 first() { grep -m1 -i "^$1[[:space:]]*:" "$2" 2>/dev/null | sed 's/^[^:]*:[[:space:]]*//'; }
 SUDO=""; [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1 && SUDO="sudo -n"
 
@@ -69,7 +73,11 @@ finish() {
   # $1 = verdict (yes|no|unknown), $2 = reason
   put aarch32 "$1"; put reason "$2"
   [ -n "$OUT" ] && printf '%s\n' "${LINES[@]}" > "$OUT"
-  [ -n "${GITHUB_OUTPUT:-}" ] && echo "aarch32=$1" >> "$GITHUB_OUTPUT"
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    { echo "aarch32=$1"; echo "reason=$2"
+      echo "node=runner ${RUNNER_NAME:-unknown}, CPU $(na lscpu_model) (part $(na cpu_part)), VM $(na vm_size)"
+    } >> "$GITHUB_OUTPUT"
+  fi
   if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     { echo "### AArch32 probe: $1"; echo; echo "| key | value |"; echo "|---|---|"
       for l in "${LINES[@]}"; do echo "| ${l%%=*} | ${l#*=} |"; done; } >> "$GITHUB_STEP_SUMMARY"
@@ -80,7 +88,10 @@ finish() {
            echo "::error title=RUNNER NOT CAPABLE (not a code failure)::RUNNER NOT CAPABLE: this runner cannot run 32-bit ARM (AArch32) programs. Runner: ${RUNNER_NAME:-unknown}, CPU: implementer $(first 'CPU implementer' /proc/cpuinfo) part $(first 'CPU part' /proc/cpuinfo), $(LC_ALL=C lscpu 2>/dev/null | sed -n 's/^Model name:[[:space:]]*//p' | head -1). Signals: personality=${SIG_PERS:-n/a} (${PERS_ERR:-ok}); exec=${SIG_EXEC:-n/a} (rc ${RC:-n/a}${EXEC_SIG:+, $EXEC_SIG}). The 32-bit tests will fail on this runner, so the job stops now. This is NOT a failure of the code or of the binaries. Re-run the job (Re-run failed jobs) to get another runner." >&2
            exit 1
          fi; exit 0 ;;
-    *)   echo "::error title=AArch32 probe failed::$2" >&2; exit 2 ;;
+    # Without --require the caller gives the message (the Bins smoke try has its own annotation).
+    *)   if [ "$REQUIRE" -eq 1 ]; then echo "::error title=AArch32 probe failed::$2" >&2
+         else echo "AArch32 probe: no verdict: $2" >&2; fi
+         exit 2 ;;
   esac
 }
 
