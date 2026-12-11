@@ -96,6 +96,16 @@ jobs:
         curl -fsSL -o krb5.sh "$raw/packages/krb5/build.sh"
         read -r url sha < <(bash -c '. ./krb5.sh; echo "$TERMUX_PKG_SRCURL $TERMUX_PKG_SHA256"')
         bash "$GITHUB_WORKSPACE/tools/proot-builder/patch-termux-download.sh" termux_download.sh on
+        # The first build of a new pin: Deps copies its krb5 only after this run, so a 404 is no
+        # test and no block. Any other answer than 200 (a wrong copy URL, R2 down) fails the job.
+        copy="$(bash -c '. ./termux_download.sh; iiab_copy_url "$1" "$2"' _ "$url" "$sha")"
+        code="$(curl -sI -m 30 --retry 3 -o /dev/null -w '%{http_code}' "$copy" || true)"
+        if [ "$code" = 404 ]; then
+          echo "::warning::The K2Go copy of krb5 is not on R2 yet ($copy). No test in this run."
+          echo "Not tested: the K2Go copy of krb5 is not on R2 yet. Deps copies it after this run." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        [ "$code" = 200 ] || { echo "::error::The K2Go copy answers $code, not 200: $copy"; exit 1; }
         host="$(echo "$url" | cut -d/ -f3)"
         printf '0.0.0.0 %s\n:: %s\n' "$host" "$host" | sudo tee -a /etc/hosts
         if curl -fsS -m 20 -o /dev/null "$url"; then echo "::error::the block of $host does not work"; exit 1; fi

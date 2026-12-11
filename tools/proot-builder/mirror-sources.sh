@@ -28,8 +28,9 @@ while IFS=$'\t' read -r url sha; do
     f="$work/$(basename "$url")"
     if curl -fsSL --retry 5 --retry-all-errors --connect-timeout 30 --speed-limit 1000 --speed-time 60 \
             -o "$f" "$url" && [ "$(sha256sum "$f" | cut -d' ' -f1)" = "$sha" ]; then
-        s3 s3 cp "$f" "s3://$BUCKET_NAME/$key" --no-progress
-        added=$((added + 1))
+        # A failed upload does not stop the loop: the check below counts the source as missing.
+        if s3 s3 cp "$f" "s3://$BUCKET_NAME/$key" --no-progress; then added=$((added + 1))
+        else echo "::error::the upload of $key failed"; fi
     else
         echo "::error::$url: the download failed, or its SHA-256 is not $sha"
     fi
