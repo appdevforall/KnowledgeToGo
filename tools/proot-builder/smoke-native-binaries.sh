@@ -278,7 +278,7 @@ if [ "$FAIL" -ne 0 ]; then
   # One annotation on the run page: a failed contract is a fault of the binaries, not of the node.
   if [ -n "${GITHUB_ACTIONS:-}" ]; then
     list="$(printf '%s; ' "${FAILED[@]}")"
-    echo "::error title=CONTRACT TEST FAILED, $ARCH (a fault of the binaries)::$FAIL of $((PASS + FAIL)) checks failed in mode $MODE: ${list%; }. Do not publish or adopt this build. The log of this step has the detail."
+    echo "::error title=CONTRACT TEST FAILED - $ARCH (a fault of the binaries)::$FAIL of $((PASS + FAIL)) checks failed in mode $MODE: ${list%; }. Do not publish or adopt this build. The log of this step has the detail."
   fi
   bad "Contract NOT satisfied: do not publish or adopt this build."; exit 1
 fi

@@ -69,7 +69,7 @@ runs:
     shell: bash
     env:
       NODE: ${{ steps.gate.outputs.node }}
-    run: echo "::warning title=RUNNER NOT CAPABLE, try ${{ inputs.try }} (not a code failure)::This node cannot run 32-bit ARM code ($NODE), so no test runs on it. The next try starts now on another node. This is NOT a failure of the code or of the binaries."
+    run: echo "::warning title=RUNNER NOT CAPABLE - try ${{ inputs.try }} (not a code failure)::This node cannot run 32-bit ARM code ($NODE), so no test runs on it. The next try starts now on another node. This is NOT a failure of the code or of the binaries."
 
   - name: Stop - the probe gave no answer
     if: ${{ !cancelled() && steps.gate.outcome == 'failure' }}
@@ -78,7 +78,7 @@ runs:
       NODE: ${{ steps.gate.outputs.node }}
       REASON: ${{ steps.gate.outputs.reason }}
     run: |
-      echo "::error title=AARCH32 PROBE GAVE NO ANSWER, try ${{ inputs.try }} (not a code failure)::The probe cannot tell if this node runs 32-bit ARM code: ${REASON:-the probe stopped before its verdict}. Node: ${NODE:-unknown}. A node with no answer is not trusted, so no next try starts and the build does not start. This is NOT a failure of the code or of the binaries. Re-run failed jobs probes again on a new node, unless the reason says that a re-run does not help."
+      echo "::error title=AARCH32 PROBE GAVE NO ANSWER - try ${{ inputs.try }} (not a code failure)::The probe cannot tell if this node runs 32-bit ARM code: ${REASON:-the probe stopped before its verdict}. Node: ${NODE:-unknown}. A node with no answer is not trusted, so no next try starts and the build does not start. This is NOT a failure of the code or of the binaries. Re-run failed jobs probes again on a new node, unless the reason says that a re-run does not help."
       exit 1
 
   # The compile waits for arm-ready or arm-none (the build-binaries jobs). A probe that fails gives no
@@ -102,7 +102,7 @@ runs:
     env:
       NODE: ${{ steps.gate.outputs.node }}
     run: |
-      echo "::error title=NO CAPABLE ARM64 NODE, try ${{ inputs.try }} (not a code failure)::This last try got a node that cannot run 32-bit ARM code ($NODE), and each try before it did too. So the build did not start, and no build hour was spent. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try on a new node. A new run gives all the tries again."
+      echo "::error title=NO CAPABLE ARM64 NODE - try ${{ inputs.try }} (not a code failure)::This last try got a node that cannot run 32-bit ARM code ($NODE), and each try before it did too. So the build did not start, and no build hour was spent. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try on a new node. A new run gives all the tries again."
       exit 1
 
   - name: Signal arm-ready - this node keeps the smoke test
@@ -137,7 +137,7 @@ runs:
         jobs="$(gh api "$api/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100")" || jobs=""
         me="$(jq -r --arg r "${RUNNER_NAME:-}" '.jobs[]? | select(.runner_name == $r and .status == "in_progress") | .name' <<<"$jobs" | head -1)"
         if [ -z "$started" ] || [ -z "$me" ]; then
-          echo "::error title=CANNOT READ THE RUN JOBS, try $TRY (not a code failure)::This try cannot read the start time or the jobs of run attempt $GITHUB_RUN_ATTEMPT, so it cannot tell which bundle to test. No test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs."
+          echo "::error title=CANNOT READ THE RUN JOBS - try $TRY (not a code failure)::This try cannot read the start time or the jobs of run attempt $GITHUB_RUN_ATTEMPT, so it cannot tell which bundle to test. No test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs."
           exit 1
         fi
         made_at="$(jq -r --arg n "${me%%Smoke/contract test*}$ASSEMBLE_JOB" '.jobs[]? | select(.name == $n) | .started_at // ""' <<<"$jobs" | head -1)"
@@ -146,17 +146,17 @@ runs:
       found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" ${after:+--after "$after"} "$BUNDLE" "$NO_BUNDLE")" && rc=0 || rc=$?
       case "$rc" in
         0) ;;
-        1) echo "::error title=NO BUNDLE IN $WAIT_MIN MIN, try $TRY (no test ran)::This try held a capable node ($NODE) for $WAIT_MIN min, and in that time the build sent no bundle and no failure signal. The build took longer than that, or the build jobs stopped before the job Signal no-bundle could run. Look at the build jobs of this run, then use Re-run failed jobs."
+        1) echo "::error title=NO BUNDLE IN $WAIT_MIN MIN - try $TRY (no test ran)::This try held a capable node ($NODE) for $WAIT_MIN min, and in that time the build sent no bundle and no failure signal. The build took longer than that, or the build jobs stopped before the job Signal no-bundle could run. Look at the build jobs of this run, then use Re-run failed jobs."
            exit 1 ;;
-        *) echo "::error title=CANNOT READ THE RUN ARTIFACTS, try $TRY (not a code failure)::The GitHub artifacts API failed 10 times in sequence, or the caller did not give this job the permission actions: read. So this try cannot see the bundle, and no test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs; if it fails again, check the permissions of the caller workflow."
+        *) echo "::error title=CANNOT READ THE RUN ARTIFACTS - try $TRY (not a code failure)::The GitHub artifacts API failed 10 times in sequence, or the caller did not give this job the permission actions: read. So this try cannot see the bundle, and no test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs; if it fails again, check the permissions of the caller workflow."
            exit 1 ;;
       esac
       if [ "$found" = "$NO_BUNDLE" ]; then
-        echo "::error title=BUILD STOPPED WITHOUT A BUNDLE, try $TRY (no test ran)::This try held a capable node ($NODE), but the build jobs stopped without a bundle: a compile error, or the compile stopped waiting before this try got its node. No test ran on this node. The first failed build job tells which. Use Re-run failed jobs when the cause is fixed."
+        echo "::error title=BUILD STOPPED WITHOUT A BUNDLE - try $TRY (no test ran)::This try held a capable node ($NODE), but the build jobs stopped without a bundle. No test ran on this node. The first failed build job tells why: a compile error, or its wait for the arm64 node stopped (its own message says which). Use Re-run failed jobs when the cause is fixed."
         exit 1
       fi
       if [ -n "$copied" ]; then
-        echo "::notice title=BUNDLE OF AN EARLIER ATTEMPT, try $TRY::Only the tests run again in this attempt, so this try tests the bundle that the build of an earlier attempt made (assemble job started at $copied). That is the bundle of this run."
+        echo "::notice title=BUNDLE OF AN EARLIER ATTEMPT - try $TRY::Only the tests run again in this attempt, so this try tests the bundle that the build of an earlier attempt made (assemble job started at $copied). That is the bundle of this run."
       fi
 
   - name: TRIAL ONLY - test failure
