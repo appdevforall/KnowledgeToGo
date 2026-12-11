@@ -1,0 +1,120 @@
+name: "Bins: smoke test, one try"
+description: >-
+  One try of the Bins smoke/contract test on an arm64 runner (K2GO-635). The try starts with the
+  run, before the build, and keeps its node until the bundle is ready. The AArch32 probe runs
+  first. On a capable node the try sends the signal arm-ready, waits for the bundle and runs the
+  tests on the same node. On a 64-bit-only node no test runs and aarch32 is "no", so the caller
+  starts the next try on another node. The last try sends the signal arm-none instead, and fails.
+  The caller checks out the repository first.
+
+inputs:
+  artifact-prefix:
+    description: "Prefix of the artifact names of this call of bins-build-test.yml."
+    required: false
+    default: ""
+  last:
+    description: "true = the last try: on a 64-bit-only node, send arm-none and fail."
+    required: false
+    default: "false"
+  wait-minutes:
+    description: "Time to wait for the bundle after the signal arm-ready."
+    required: false
+    default: "270"
+
+outputs:
+  aarch32:
+    description: "yes = this node is capable and ran the tests. no = 64-bit-only node, no test ran."
+    value: ${{ steps.gate.outputs.aarch32 }}
+
+runs:
+  using: composite
+  steps:
+  - name: Gate - this runner runs 32-bit ARM code
+    id: gate
+    shell: bash
+    run: bash tools/proot-builder/runner-aarch32-probe.sh
+
+  - name: No test on this node - the next try gets another node
+    if: steps.gate.outputs.aarch32 == 'no' && inputs.last != 'true'
+    shell: bash
+    run: echo "::warning title=RUNNER NOT CAPABLE (not a code failure)::This node cannot run 32-bit ARM code, so no test runs on it. The next try starts now on another node."
+
+  # The build waits for arm-ready or arm-none (the sources job). A probe that fails gives no
+  # verdict: the build must not wait 30 min for it, so that also sends arm-none.
+  - name: Signal file
+    if: ${{ !cancelled() }}
+    shell: bash
+    run: echo "${{ steps.gate.outputs.aarch32 }}" > "$RUNNER_TEMP/arm-signal.txt"
+
+  - name: Signal arm-none - no capable arm64 node
+    if: ${{ !cancelled() && (steps.gate.outcome == 'failure' || (steps.gate.outputs.aarch32 == 'no' && inputs.last == 'true')) }}
+    uses: actions/upload-artifact@v6
+    with:
+      name: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
+      path: ${{ runner.temp }}/arm-signal.txt
+      retention-days: 1
+
+  - name: Stop - no try got a capable node
+    if: steps.gate.outputs.aarch32 == 'no' && inputs.last == 'true'
+    shell: bash
+    run: |
+      echo "::error title=RUNNER NOT CAPABLE (not a code failure)::No try got an arm64 node that runs 32-bit ARM code, so the build did not start. This is NOT a failure of the code or of the binaries. Run the workflow again later."
+      exit 1
+
+  - name: Signal arm-ready - this node keeps the smoke test
+    if: steps.gate.outputs.aarch32 == 'yes'
+    uses: actions/upload-artifact@v6
+    with:
+      name: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
+      path: ${{ runner.temp }}/arm-signal.txt
+      retention-days: 1
+
+  - name: Wait for the built bundle
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUNDLE: ${{ inputs.artifact-prefix }}termux-ninja-binaries
+      NO_BUNDLE: ${{ inputs.artifact-prefix }}no-bundle-${{ github.run_attempt }}
+      WAIT_MIN: ${{ inputs.wait-minutes }}
+    run: |
+      found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" "$BUNDLE" "$NO_BUNDLE")" \
+        || { echo "::error::No bundle and no build failure in $WAIT_MIN min."; exit 1; }
+      if [ "$found" = "$NO_BUNDLE" ]; then
+        echo "::error::The build failed, so no smoke test ran. See the failed build job."
+        exit 1
+      fi
+      # After "Re-run failed jobs" a bundle of an earlier attempt is correct (that build passed).
+      # After "Re-run all jobs" it is not the new build: say so on the run page.
+      if [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ]; then
+        made="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$BUNDLE" --jq '[.artifacts[].created_at] | max')" || made=""
+        started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at')" || started=""
+        if [ -z "$made" ] || [ -z "$started" ] || [[ "$made" < "$started" ]]; then
+          echo "::warning title=Bundle of an earlier attempt::This try tests the bundle made at ${made:-unknown}, before this attempt started (${started:-unknown}). That is correct after Re-run failed jobs when the build passed. After Re-run all jobs, it is not the new build."
+        fi
+      fi
+
+  - name: Download freshly built binaries
+    if: steps.gate.outputs.aarch32 == 'yes'
+    uses: actions/download-artifact@v7
+    with:
+      name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
+      path: ${{ github.workspace }}/artifacts
+
+  - name: Tools for the proot launch
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    run: |
+      sudo apt-get update -qq
+      sudo apt-get install -y binutils busybox-static
+      chmod +x tools/proot-builder/smoke-native-binaries.sh
+
+  - name: Contract test - arm64-v8a (native)
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch arm64-v8a
+
+  - name: Contract test - armeabi-v7a (native AArch32)
+    if: steps.gate.outputs.aarch32 == 'yes'
+    shell: bash
+    run: ./tools/proot-builder/smoke-native-binaries.sh --jnilibs "${{ github.workspace }}/artifacts" --arch armeabi-v7a

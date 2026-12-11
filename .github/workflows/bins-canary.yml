@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  actions: read      # K2GO-635: bins-build-test.yml jobs wait for signal artifacts
 
 jobs:
   pinned:
