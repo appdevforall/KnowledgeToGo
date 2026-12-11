@@ -321,6 +321,9 @@ public class CloneFragment extends Fragment {
         // changes from outside the app (Wi-Fi turned on/off, roam, new IP lease). render() re-reads
         // the IP via ApAddressResolver, so a QR that was blank for "no network" fills in once one appears.
         NetworkStateLiveData.get(requireContext()).observe(getViewLifecycleOwner(), net -> render());
+        // K2GO-615: Location turned on from the quick settings does not resume this screen.
+        new org.appdevforall.k2go.hotspot.LocationModeLiveData(requireContext()).observe(getViewLifecycleOwner(),
+                t -> { hsMode.allowNewStart(); render(); });
         SyncTransferState cur = SyncProgressRepository.get().current();
         lastSeq = (cur != null) ? cur.seq : -1L;   // only fire dialogs on NEW transitions
         SyncProgressRepository.get().state().observe(getViewLifecycleOwner(), this::onTransferState);

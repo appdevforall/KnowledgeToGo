@@ -117,6 +117,9 @@ public class ConnectFragment extends Fragment {
         // ADFA-5064: redraw when the device's network changes from outside the app (e.g. the user
         // turns Wi-Fi on after landing on a blank QR); render() re-reads the IP via ApAddressResolver.
         NetworkStateLiveData.get(requireContext()).observe(getViewLifecycleOwner(), net -> render());
+        // K2GO-615: Location turned on from the quick settings does not resume this screen.
+        new org.appdevforall.k2go.hotspot.LocationModeLiveData(requireContext()).observe(getViewLifecycleOwner(),
+                t -> { hsMode.resume(); render(); });
 
         setMode(Mode.HOTSPOT);
         return v;
