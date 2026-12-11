@@ -42,7 +42,7 @@ export PATH="$STUB:$PATH" STATE BUCKET_NAME=bucket R2_ACCOUNT_ID=account
 sha() { printf '%s' "$1" | sha256sum | cut -d' ' -f1; }
 printf 'a' > "$STATE/web/a.tar.gz"; A="$(sha a)"
 printf 'b' > "$STATE/web/b.tar.xz"; B="$(sha b)"
-echo "upstream/termux-src/$A/a.tar.gz" > "$STATE/r2"
+echo "sources/termux-src/$A/a.tar.gz" > "$STATE/r2"
 LIST="$ROOT/sources.tsv"
 {
     printf 'pa\thttps://h1.example/a.tar.gz\t%s\n' "$A"
@@ -54,14 +54,14 @@ LIST="$ROOT/sources.tsv"
 
 out="$(bash "$SCRIPT" "$LIST" 2>&1)"; rc=$?
 check "all sources on R2: rc" 0 "$rc"
-check "only the missing source is uploaded, one time" "upstream/termux-src/$B/b.tar.xz" "$(cat "$STATE/uploaded")"
+check "only the missing source is uploaded, one time" "sources/termux-src/$B/b.tar.xz" "$(cat "$STATE/uploaded")"
 check "summary" "Sources on R2: 1 were there, 1 added, 0 missing." "$(echo "$out" | tail -n 1)"
 
 : > "$STATE/uploaded"
 printf 'pe\thttps://h4.example/e.tar.gz\t%s\n' "$(sha e)" >> "$LIST"
 out="$(bash "$SCRIPT" "$LIST" 2>&1)"; rc=$?
 check "a source the host does not give: rc" 1 "$rc"
-check "a source the host does not give: error" 1 "$(echo "$out" | grep -c '^::error::not on R2: upstream/termux-src/.*/e.tar.gz')"
+check "a source the host does not give: error" 1 "$(echo "$out" | grep -c '^::error::not on R2: sources/termux-src/.*/e.tar.gz')"
 
 printf 'other' > "$STATE/web/e.tar.gz"
 out="$(bash "$SCRIPT" "$LIST" 2>&1)"; rc=$?

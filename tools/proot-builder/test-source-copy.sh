@@ -12,14 +12,14 @@ check() {  # check <name> <expected> <actual>
 
 SHA=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 IIAB_COPY_BASE="https://copy.example"
-C="https://copy.example/upstream/termux-src/$SHA"
+C="https://copy.example/sources/termux-src/$SHA"
 
 # Each URL, from any host, gives the copy of its SHA-256 with the file name of the termux cache.
 check "kerberos.org" "$C/krb5-1.22.2.tar.gz" "$(iiab_copy_url https://kerberos.org/dist/krb5/1.22/krb5-1.22.2.tar.gz "$SHA")"
 check "GitHub archive" "$C/v2.6.tar.gz" "$(iiab_copy_url https://github.com/x/y/archive/refs/tags/v2.6.tar.gz "$SHA")"
 check "samba.org" "$C/talloc-2.4.3.tar.gz" "$(iiab_copy_url https://www.samba.org/ftp/talloc/talloc-2.4.3.tar.gz "$SHA")"
 check "query string" "$C/file.tar.gz" "$(iiab_copy_url "https://h.example/x/file.tar.gz?raw=true" "$SHA")"
-check "key" "upstream/termux-src/$SHA/a.tar.xz" "$(iiab_copy_key https://h.example/p/a.tar.xz "$SHA")"
+check "key" "sources/termux-src/$SHA/a.tar.xz" "$(iiab_copy_key https://h.example/p/a.tar.xz "$SHA")"
 check "no SHA-256: no copy" "" "$(iiab_copy_url https://h.example/a.tar.gz "")"
 check "not a SHA-256: no copy" "" "$(iiab_copy_url https://h.example/a.tar.gz SKIP_CHECKSUM)"
 check "copy off: no copy" "" "$(IIAB_COPY_BASE="" iiab_copy_url https://h.example/a.tar.gz "$SHA")"

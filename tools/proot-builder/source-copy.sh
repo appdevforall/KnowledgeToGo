@@ -6,7 +6,7 @@
 # R2 key of the copy of URL $1 with SHA-256 $2: the last part of the URL path, with no query.
 iiab_copy_key() {
 	local path="${1%%[?#]*}"
-	echo "upstream/termux-src/$2/${path##*/}"
+	echo "sources/termux-src/$2/${path##*/}"
 }
 
 # URL of the copy. Nothing when there is no copy base, or no SHA-256 to check the copy with.

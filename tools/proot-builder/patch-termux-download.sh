@@ -8,7 +8,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 TDL="$1"
 case "$2" in
-    on)  COPY_BASE="https://pub-d64c885cef6c42db8c7925144d73d0ee.r2.dev" ;;  # bucket k2go-rootfs
+    on)  COPY_BASE="https://k2go-download.appdevforall.org" ;;  # bucket k2go-apk-repo
     off) COPY_BASE="" ;;
     *)   echo "Usage: $0 <termux_download.sh> on|off"; exit 1 ;;
 esac

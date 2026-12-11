@@ -1,7 +1,9 @@
-# Keep a known-good copy of upstream build deps on the K2Go R2 bucket, so a build can fall
-# back to it when the upstream host is down. R2 layout: upstream/<project>/<element>/<content>.
-# - kiwix-tools for the rootfs bake (K2GO-563): weekly and manual.
-# - termux-sources for the native binaries build (K2GO-622): after each run of "Bins: 1" and of
+# Keep a known-good copy of upstream build deps on R2, so a build can fall back to it when the
+# upstream host is down.
+# - kiwix-tools for the rootfs bake (K2GO-563): bucket k2go-rootfs, upstream/kiwix/kiwix-tools/.
+#   Weekly and manual.
+# - termux sources for the native binaries build (K2GO-622): bucket k2go-apk-repo, next to the
+#   binaries archive, sources/termux-src/<sha256>/<file>. After each run of "Bins: 1" and of
 #   "Bins: weekly canary" (any branch, also a failed run), the sources that the run downloaded.
 #   The canary of the newest upstream copies the sources of a future pin before the pin moves.
 #   Manual with run_id: the sources of that Bins run.
@@ -109,13 +111,15 @@ jobs:
           aws s3 cp "${versioned}"       "s3://${BUCKET_NAME}/${gkey}"        --endpoint-url "${ENDPOINT}"
           aws s3 cp "${generic}.sha256"  "s3://${BUCKET_NAME}/${gkey}.sha256" --endpoint-url "${ENDPOINT}"
 
-  # K2GO-622: R2 key upstream/termux-src/<sha256>/<file>. The build jobs have no write secret:
+  # K2GO-622: R2 key sources/termux-src/<sha256>/<file>. The build jobs have no write secret:
   # they save the list as an artifact (bins-build-test.yml), and this job copies.
   termux-sources:
     name: Mirror termux sources
     if: github.event_name == 'workflow_run' || inputs.run_id != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      BUCKET_NAME: k2go-apk-repo
     permissions:
       contents: read
       actions: read            # the artifacts of the Bins run

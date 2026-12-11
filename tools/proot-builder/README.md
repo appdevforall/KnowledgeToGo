@@ -24,8 +24,9 @@ and test the new bundle on a phone with Linux older than 4.14 and on a new kerne
 ## Source downloads: the K2Go copy on R2
 `patch-termux-download.sh` changes `termux_download` of the checkout. Each source comes from its
 original host first; samba.org and nano-editor.org also rotate known mirrors (K2GO-544). When the
-original fails, the source comes from the K2Go copy on R2, found by the recipe SHA-256:
-`upstream/termux-src/<sha256>/<file>` (K2GO-622, functions in `source-copy.sh`). The recipe
+original fails, the source comes from the K2Go copy on R2 (bucket `k2go-apk-repo`, next to the
+binaries archive), found by the recipe SHA-256:
+`sources/termux-src/<sha256>/<file>` (K2GO-622, functions in `source-copy.sh`). The recipe
 SHA-256 check applies to the copy too, so a file from the copy is the same file.
 - Each build writes `output/iiab-sources/sources.tsv` (package, URL, SHA-256) in the checkout,
   and `copies.tsv` for each source that came from the copy. The job summary shows the copies.
