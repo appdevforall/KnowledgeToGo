@@ -25,6 +25,7 @@ jobs:
     with:
       upstream: pinned
       artifact-prefix: pinned-
+      trial: fake-build    # TRIAL ONLY (K2GO-635 phase 1)
       retention-days: 3
 
   newest:
@@ -32,4 +33,5 @@ jobs:
     with:
       upstream: newest
       artifact-prefix: newest-
+      trial: fake-build    # TRIAL ONLY (K2GO-635 phase 1)
       retention-days: 3
