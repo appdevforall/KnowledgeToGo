@@ -110,6 +110,7 @@ class MinKernelScanTest(unittest.TestCase):
         rc, out = self.run_scan()
         self.assertEqual(rc, 1)
         self.assertIn("| armeabi-v7a | `/opt/iiab/kiwix/bin/kiwix-serve` | 5.4.255 | **FAIL** |", out)
+        self.assertIn("**1 file(s) need a newer kernel and no allow line accepts them.**", out)
 
     def test_allow_line_accepts_the_binary(self):
         self.write_config("minimum 3.10\nallow armeabi-v7a /opt/iiab/kiwix/bin/kiwix-* 5.4.255 PRoot -k\n")
@@ -117,6 +118,8 @@ class MinKernelScanTest(unittest.TestCase):
         rc, out = self.run_scan()
         self.assertEqual(rc, 0)
         self.assertIn("accepted: PRoot -k", out)
+        self.assertIn("1 file(s) need a newer kernel; an allow line accepts each one", out)
+        self.assertNotIn("No file needs a newer kernel", out)
 
     def test_allow_line_does_not_accept_a_newer_kernel(self):
         self.write_config("minimum 3.10\nallow armeabi-v7a /opt/iiab/kiwix/bin/kiwix-* 5.4.255 PRoot -k\n")

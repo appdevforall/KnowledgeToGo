@@ -259,10 +259,15 @@ def need_text(link, kind, need):
 def report(title, root, minimum, groups, rows):
     """The Markdown table for the job summary."""
     fails = sum(1 for r in rows if r[3] is None)
+    if fails:
+        verdict = "**%d file(s) need a newer kernel and no allow line accepts them.**" % fails
+    elif rows:
+        verdict = "%d file(s) need a newer kernel; an allow line accepts each one (known risk, see below)." % len(rows)
+    else:
+        verdict = "No file needs a newer kernel."
     out = ["### %s" % title, "",
            "Minimum supported kernel: %s (`tools/rootfs-builder/min-kernel.txt`). Tree: `%s`. %s"
-           % (fmt_version(minimum), root,
-              "**%d file(s) need a newer kernel.**" % fails if fails else "No file needs a newer kernel."),
+           % (fmt_version(minimum), root, verdict),
            "", "| ABI | Link | Kind | Needs kernel | Files | Example |", "|---|---|---|---|---|---|"]
     for (abi, link, kind, need), (count, example) in sorted(
             groups.items(), key=lambda kv: (kv[0][0], kv[0][3] or (0, 0, 0), kv[0][1], kv[0][2])):
