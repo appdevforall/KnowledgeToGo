@@ -16,14 +16,6 @@ inputs:
     description: "true = the last try: on a 64-bit-only node, send arm-none and fail."
     required: false
     default: "false"
-  trial:
-    description: "TRIAL ONLY (K2GO-635 phase 1)."
-    required: false
-    default: ""
-  try:
-    description: "TRIAL ONLY: the try number."
-    required: false
-    default: ""
   wait-minutes:
     description: "Time to wait for the bundle after the signal arm-ready."
     required: false
@@ -40,25 +32,7 @@ runs:
   - name: Gate - this runner runs 32-bit ARM code
     id: gate
     shell: bash
-    env:
-      TRIAL: ${{ inputs.trial }}
-      TRY: ${{ inputs.try }}
-    run: |
-      # TRIAL ONLY (K2GO-635 phase 1): forced verdicts on run attempt 1.
-      if [ "$TRIAL" = slow-arm ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then echo "TRIAL: sleep 180 s"; sleep 180; fi
-      case "$GITHUB_RUN_ATTEMPT:$TRIAL:$TRY" in
-        1:force-no-1:1|1:force-no-123:[123]|1:force-no-all:*) force=no ;;
-        1:probe-error-1:1) force=unknown ;;
-        *) force="" ;;
-      esac
-      if [ -z "$force" ]; then
-        bash tools/proot-builder/runner-aarch32-probe.sh
-      else
-        GITHUB_OUTPUT="$RUNNER_TEMP/probe.out" bash tools/proot-builder/runner-aarch32-probe.sh || true
-        echo "TRIAL: real verdict $(sed -n 's/^aarch32=//p' "$RUNNER_TEMP/probe.out"), forced to $force"
-        echo "aarch32=$force" >> "$GITHUB_OUTPUT"
-        if [ "$force" = unknown ]; then exit 2; fi
-      fi
+    run: bash tools/proot-builder/runner-aarch32-probe.sh
 
   - name: No test on this node - the next try gets another node
     if: steps.gate.outputs.aarch32 == 'no' && inputs.last != 'true'
@@ -119,13 +93,6 @@ runs:
           echo "::warning title=Bundle of an earlier attempt::This try tests the bundle made at ${made:-unknown}, before this attempt started (${started:-unknown}). That is correct after Re-run failed jobs when the build passed. After Re-run all jobs, it is not the new build."
         fi
       fi
-
-  - name: TRIAL ONLY - test failure
-    if: steps.gate.outputs.aarch32 == 'yes' && inputs.trial == 'test-fail' && github.run_attempt == 1
-    shell: bash
-    run: |
-      echo "TRIAL: test failure forced"
-      exit 1
 
   - name: Download freshly built binaries
     if: steps.gate.outputs.aarch32 == 'yes'

@@ -24,10 +24,6 @@ on:
         description: "Prefix of the artifact names, so that two calls in one run do not use the same names."
         type: string
         default: ""
-      trial:
-        description: "TRIAL ONLY (K2GO-635 phase 1). Empty = the real build."
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -100,7 +96,7 @@ jobs:
         READY: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
         NONE: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
       run: |
-        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min ${{ inputs.trial == 'slow-arm' && 2 || 30 }} "$READY" "$NONE")" && rc=0 || rc=$?
+        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min 30 "$READY" "$NONE")" && rc=0 || rc=$?
         case "$rc" in
           0) ;;
           1) echo "::error::No arm64 smoke try answered in 30 min, so the build does not start."; exit 1 ;;
@@ -125,15 +121,7 @@ jobs:
     - name: Grant execute permission to builder script
       run: chmod +x tools/proot-builder/build_static.sh
 
-    - name: TRIAL ONLY - no compile
-      if: inputs.trial != ''
-      run: |
-        if [ "${{ inputs.trial }}" = build-fail ] && [ "${{ github.run_attempt }}" = 1 ]; then echo "TRIAL: build failure forced"; exit 1; fi
-        mkdir -p ${{ github.workspace }}/termux-artifacts/jniLibs
-        echo trial > ${{ github.workspace }}/termux-artifacts/jniLibs/trial-${{ matrix.abi }}.txt
-
     - name: Run Compilation (this will take awhile)
-      if: inputs.trial == ''
       run: |
         ./tools/proot-builder/build_static.sh --rebuild-all --arch ${{ matrix.abi }} \
           --build-dir ${{ github.workspace }}/termux-build \
@@ -172,17 +160,7 @@ jobs:
         merge-multiple: true
         path: ${{ github.workspace }}/termux-artifacts/jniLibs
 
-    - name: TRIAL ONLY - the pinned release bundle
-      if: inputs.trial != ''
-      run: |
-        tag="$(tr -d '[:space:]' < controller/binary_version.txt)"
-        rm -rf termux-artifacts && mkdir -p termux-artifacts
-        curl -sSfL -o trial.zip "https://github.com/${{ github.repository }}/releases/download/$tag/termux-binaries-latest.zip"
-        unzip -q trial.zip -d termux-artifacts
-        ls termux-artifacts termux-artifacts/jniLibs
-
     - name: Write ninja_manifest.json and cacert.pem
-      if: inputs.trial == ''
       run: bash tools/proot-builder/make-manifest.sh "${{ github.workspace }}/termux-artifacts"
 
     - name: Save artifacts to GitHub panel
@@ -220,8 +198,6 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        trial: ${{ inputs.trial }}
-        try: "1"
 
   smoke-2:
     name: Smoke/contract test (ADFA-4465), try 2
@@ -240,8 +216,6 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        trial: ${{ inputs.trial }}
-        try: "2"
 
   smoke-3:
     name: Smoke/contract test (ADFA-4465), try 3
@@ -260,8 +234,6 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        trial: ${{ inputs.trial }}
-        try: "3"
 
   smoke-4:
     name: Smoke/contract test (ADFA-4465), try 4
@@ -278,8 +250,6 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
-        trial: ${{ inputs.trial }}
-        try: "4"
         last: "true"
 
   # K2GO-635: when the build fails, this signal stops the smoke try that waits for the bundle.
@@ -306,7 +276,6 @@ jobs:
   kernel-matrix:
     name: Native binaries on real kernels (K2GO-595)
     needs: assemble
-    if: inputs.trial == ''    # TRIAL ONLY (K2GO-635 phase 1)
     runs-on: ubuntu-latest
     steps:
     - name: Checkout project code
