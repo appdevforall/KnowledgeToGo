@@ -7,6 +7,7 @@ import android.net.NetworkCapabilities;
 
 import androidx.annotation.NonNull;
 
+import org.appdevforall.k2go.networkpolicy.domain.MeteredLink;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkClass;
 
 /**
@@ -38,6 +39,21 @@ public final class AndroidNetworkClassifier {
         boolean hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
         boolean notMetered = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
         return NetworkClass.from(hasInternet, notMetered);
+    }
+
+    /** K2GO-590: the link kind of the active default network, only for the words of the metered
+     *  notice. The pure mapping lives in {@link MeteredLink#from(boolean, boolean)}. */
+    @NonNull
+    public static MeteredLink link(@NonNull Context ctx) {
+        ConnectivityManager cm =
+                (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) return MeteredLink.OTHER;
+        Network net = cm.getActiveNetwork();
+        if (net == null) return MeteredLink.OTHER;
+        NetworkCapabilities caps = cm.getNetworkCapabilities(net);
+        if (caps == null) return MeteredLink.OTHER;
+        return MeteredLink.from(caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
+                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI));
     }
 
     /** The single "is there internet" reader (K2GO-404: folds DashboardRebuild.hasInternet). A null

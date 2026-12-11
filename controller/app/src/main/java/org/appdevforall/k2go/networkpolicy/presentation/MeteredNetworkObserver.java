@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier;
 import org.appdevforall.k2go.networkpolicy.data.SessionMeteredConsentStore;
+import org.appdevforall.k2go.networkpolicy.domain.MeteredLink;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkClass;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkTransition;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
@@ -42,6 +43,7 @@ public final class MeteredNetworkObserver {
     private MeteredNetworkObserver() {}
 
     private static NetworkClass last = null;
+    private static MeteredLink lastLink = null;   // K2GO-590: null when the network is not metered
     private static boolean started = false;
 
     /** Idempotent; call once from Application.onCreate on the main thread. */
@@ -50,6 +52,7 @@ public final class MeteredNetworkObserver {
         started = true;
         ensureChannel(app);
         last = AndroidNetworkClassifier.classify(app);
+        lastLink = meteredLink(app, last);
         // K2GO-580: a notice left by a process the system killed is stale once we start off mobile data.
         if (last != NetworkClass.METERED) clearNotice(app);
         // observeForever keeps NetworkStateLiveData active for the process lifetime,
@@ -59,15 +62,32 @@ public final class MeteredNetworkObserver {
 
     private static void onNetworkChanged(@NonNull Application app) {
         NetworkClass previous = last;
+        MeteredLink previousLink = lastLink;
         NetworkClass next = AndroidNetworkClassifier.classify(app);
-        if (next == previous) return;
+        MeteredLink nextLink = meteredLink(app, next);
+        if (next == previous && nextLink == previousLink) return;
         last = next;
+        lastLink = nextLink;
         if (next != NetworkClass.METERED) {
             SessionMeteredConsentStore.get().clear();
             clearNotice(app);   // K2GO-580: the notice is true only while on mobile data
         }
-        if (NetworkTransition.shouldWarn(previous, next)) {
-            notifyMetered(app);
+        if (NetworkTransition.shouldWarn(previous, previousLink, next, nextLink)) {
+            notifyMetered(app, nextLink);
+        }
+    }
+
+    private static MeteredLink meteredLink(@NonNull Context ctx, NetworkClass cls) {
+        return cls == NetworkClass.METERED ? AndroidNetworkClassifier.link(ctx) : null;
+    }
+
+    /** K2GO-590: the title names the link only when the phone knows it (a metered Wi-Fi is usually
+     *  the hotspot of another phone, but it can also be a Wi-Fi that the user marked as metered). */
+    private static int titleRes(@NonNull MeteredLink link) {
+        switch (link) {
+            case MOBILE_DATA: return R.string.k2go_netpolicy_switched_title;
+            case WIFI: return R.string.k2go_netpolicy_switched_title_wifi;
+            default: return R.string.k2go_netpolicy_switched_title_other;
         }
     }
 
@@ -76,10 +96,10 @@ public final class MeteredNetworkObserver {
         NotificationManagerCompat.from(ctx).cancel(NOTIF_ID);
     }
 
-    private static void notifyMetered(@NonNull Context ctx) {
+    private static void notifyMetered(@NonNull Context ctx, @NonNull MeteredLink link) {
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_stat_k2go)
-                .setContentTitle(ctx.getString(R.string.k2go_netpolicy_switched_title))
+                .setSmallIcon(R.drawable.ic_stat_warning)
+                .setContentTitle(ctx.getString(titleRes(link)))
                 .setContentText(ctx.getString(R.string.k2go_netpolicy_switched_msg))
                 .setStyle(new NotificationCompat.BigTextStyle()
                         .bigText(ctx.getString(R.string.k2go_netpolicy_switched_msg)))
