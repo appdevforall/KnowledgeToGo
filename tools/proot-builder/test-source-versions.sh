@@ -27,7 +27,9 @@ check "same name, new SHA-256" "| zlib | zlib-1.3.tar.xz | zlib-1.3.tar.xz | sam
 check "query string ignored" "| proot | v5.zip | v5.zip | same |" "$(echo "$out" | grep '^| proot ')"
 check "only pinned" "| old | old-1.tar.gz | - | only pinned |" "$(echo "$out" | grep '^| old ')"
 check "only newest" "| new | - | new-2.tar.gz | only newest |" "$(echo "$out" | grep '^| new ')"
-check "count" "4 of 6 packages" "$(echo "$out" | grep -o '^[0-9]* of [0-9]* packages')"
+check "count of new sources" "2 of 6 packages" "$(echo "$out" | grep -o '^[0-9]* of [0-9]* packages')"
+check "count of only pinned" "1 only in the pinned build" "$(echo "$out" | grep -o '^[0-9]* only in the pinned build')"
+check "count of only newest" "1 only in the newest build" "$(echo "$out" | grep -o '^[0-9]* only in the newest build')"
 check "changed rows first" "| krb5 |,| less |" "$(echo "$out" | grep -n '^| \(krb5\|less\) ' | sort -n | cut -d: -f2 | cut -c1-8 | paste -sd, | sed 's/ *,/,/; s/ *$//')"
 
 rm -rf "$ROOT"/newest-*

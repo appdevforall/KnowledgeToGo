@@ -32,7 +32,7 @@ side() {
     END {
         if (!seen["pinned"] || !seen["newest"]) {
             print "No pinned or no newest source list: no comparison."; exit 0 }
-        n = 0; changed = 0
+        n = 0; changed = 0; onlyp = 0; onlyn = 0
         for (p in pkgs) {
             a = files["pinned", p]; b = files["newest", p]
             if (a == "") state = "only newest"
@@ -40,12 +40,16 @@ side() {
             else if (a != b) state = "new version"
             else if (shas["pinned", p] != shas["newest", p]) state = "same name, new SHA-256"
             else state = "same"
-            if (state != "same") changed++
+            if (state == "new version" || state == "same name, new SHA-256") changed++
+            else if (state == "only pinned") onlyp++
+            else if (state == "only newest") onlyn++
             row[++n] = (state == "same" ? "1" : "0") "\t" p "\t| " p " | " (a == "" ? "-" : a) " | " (b == "" ? "-" : b) " | " state " |"
         }
         print "### Pinned and newest sources"
-        print changed " of " n " packages have a different source upstream. A newest build that stops early lists fewer packages (only pinned)."
+        print changed " of " n " packages have a new source upstream (new version or new SHA-256)."
         print ""
+        if (onlyp) { print onlyp " only in the pinned build: the newest build did not get to them, or upstream removed them."; print "" }
+        if (onlyn) { print onlyn " only in the newest build: new in upstream."; print "" }
         print "| Package | Pinned | Newest | State |"
         print "|---|---|---|---|"
         fflush()
