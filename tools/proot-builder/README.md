@@ -135,6 +135,9 @@ armeabi-v7a code on an arm64 host. What a job does on a 64-bit-only node:
   64-bit-only node a try runs no test and the next try starts at once on another node. When try 4
   also gets such a node (signal `arm-none`), the run fails in minutes, before the build. Steps of
   a try: `.github/actions/bins-smoke-try`. The waits: `wait-run-artifact.sh`.
+  Each stop of a try or of the compile wait gives one annotation on the run page. The title says
+  what happened, which try, and "(not a code failure)" or "(no test ran)". The text gives the node
+  facts from the probe (runner, CPU, VM size), what the run does now, and what to do.
 - RootFS bake, armeabi-v7a job (`rootfs-2-bake.yml`): the job stops in seconds, with
   `--require`. Re-run the failed jobs to get another node.
 

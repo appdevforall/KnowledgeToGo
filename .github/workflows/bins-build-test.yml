@@ -95,15 +95,18 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         READY: ${{ inputs.artifact-prefix }}arm-ready-${{ github.run_attempt }}
         NONE: ${{ inputs.artifact-prefix }}arm-none-${{ github.run_attempt }}
+        WAIT_MIN: "30"
       run: |
-        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min 30 "$READY" "$NONE")" && rc=0 || rc=$?
+        found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" "$READY" "$NONE")" && rc=0 || rc=$?
         case "$rc" in
           0) ;;
-          1) echo "::error::No arm64 smoke try answered in 30 min, so the build does not start."; exit 1 ;;
-          *) echo "::error::Cannot read the signal artifacts of this run."; exit 1 ;;
+          1) echo "::error title=NO ARM64 NODE IN $WAIT_MIN MIN (not a code failure)::No smoke try sent a signal in $WAIT_MIN min: no arm64 node was free in that time, or a try stopped before its signal. So the build does not start, and no build hour is spent. A try that gets its node later stops by itself. This is NOT a failure of the code or of the binaries. Look at the smoke try jobs, then use Re-run failed jobs."
+             exit 1 ;;
+          *) echo "::error title=CANNOT READ THE RUN ARTIFACTS (not a code failure)::The GitHub artifacts API failed 10 times in sequence, or the caller did not give this job the permission actions: read. So the build does not start. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs; if it fails again, check the permissions of the caller workflow."
+             exit 1 ;;
         esac
         if [ "$found" = "$NONE" ]; then
-          echo "::error title=No capable arm64 node (not a code failure)::No smoke try holds an arm64 node that runs 32-bit ARM code, so the build does not start. The smoke try jobs tell why: a 64-bit-only node on every try, or a probe error. Re-run failed jobs gives one more try; a new run gives four tries."
+          echo "::error title=NO CAPABLE ARM64 NODE (not a code failure)::No smoke try holds an arm64 node that runs 32-bit ARM code, so the build does not start, and no build hour is spent. The failed smoke try tells why: a 64-bit-only node on each try, or a probe with no answer. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try; a new run gives all the tries again."
           exit 1
         fi
 
@@ -198,6 +201,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "1 of 4"
 
   smoke-2:
     name: Smoke/contract test (ADFA-4465), try 2
@@ -216,6 +220,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "2 of 4"
 
   smoke-3:
     name: Smoke/contract test (ADFA-4465), try 3
@@ -234,6 +239,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "3 of 4"
 
   smoke-4:
     name: Smoke/contract test (ADFA-4465), try 4
@@ -250,6 +256,7 @@ jobs:
       uses: ./.github/actions/bins-smoke-try
       with:
         artifact-prefix: ${{ inputs.artifact-prefix }}
+        try: "4 of 4"
         last: "true"
 
   # K2GO-635: when the build fails, this signal stops the smoke try that waits for the bundle.

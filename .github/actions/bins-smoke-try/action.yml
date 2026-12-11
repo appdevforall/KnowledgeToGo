@@ -12,6 +12,10 @@ inputs:
     description: "Prefix of the artifact names of this call of bins-build-test.yml."
     required: false
     default: ""
+  try:
+    description: "Name of this try in the messages, for example 2 of 4."
+    required: false
+    default: "1 of 1"
   last:
     description: "true = the last try: on a 64-bit-only node, send arm-none and fail."
     required: false
@@ -34,10 +38,25 @@ runs:
     shell: bash
     run: bash tools/proot-builder/runner-aarch32-probe.sh
 
+  # Each message: the title says what happened, which try, and if the code is at fault. The text
+  # gives the node facts, what the run does now, and what to do. The probe step summary has all
+  # the node facts.
   - name: No test on this node - the next try gets another node
     if: steps.gate.outputs.aarch32 == 'no' && inputs.last != 'true'
     shell: bash
-    run: echo "::warning title=RUNNER NOT CAPABLE (not a code failure)::This node cannot run 32-bit ARM code, so no test runs on it. The next try starts now on another node."
+    env:
+      NODE: ${{ steps.gate.outputs.node }}
+    run: echo "::warning title=RUNNER NOT CAPABLE, try ${{ inputs.try }} (not a code failure)::This node cannot run 32-bit ARM code ($NODE), so no test runs on it. The next try starts now on another node. This is NOT a failure of the code or of the binaries."
+
+  - name: Stop - the probe gave no answer
+    if: ${{ !cancelled() && steps.gate.outcome == 'failure' }}
+    shell: bash
+    env:
+      NODE: ${{ steps.gate.outputs.node }}
+      REASON: ${{ steps.gate.outputs.reason }}
+    run: |
+      echo "::error title=AARCH32 PROBE GAVE NO ANSWER, try ${{ inputs.try }} (not a code failure)::The probe cannot tell if this node runs 32-bit ARM code: ${REASON:-the probe stopped before its verdict}. Node: ${NODE:-unknown}. A node with no answer is not trusted, so no next try starts and the build does not start. This is NOT a failure of the code or of the binaries. Re-run failed jobs probes again on a new node, unless the reason says that a re-run does not help."
+      exit 1
 
   # The compile waits for arm-ready or arm-none (the build-binaries jobs). A probe that fails gives no
   # verdict: the build must not wait 30 min for it, so that also sends arm-none.
@@ -57,8 +76,10 @@ runs:
   - name: Stop - no try got a capable node
     if: steps.gate.outputs.aarch32 == 'no' && inputs.last == 'true'
     shell: bash
+    env:
+      NODE: ${{ steps.gate.outputs.node }}
     run: |
-      echo "::error title=RUNNER NOT CAPABLE (not a code failure)::No try got an arm64 node that runs 32-bit ARM code, so the build did not start. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try on a new node. A new run gives four tries."
+      echo "::error title=NO CAPABLE ARM64 NODE, try ${{ inputs.try }} (not a code failure)::This last try got a node that cannot run 32-bit ARM code ($NODE), and each try before it did too. So the build did not start, and no build hour was spent. This is NOT a failure of the code or of the binaries. Re-run failed jobs gives one more try on a new node. A new run gives all the tries again."
       exit 1
 
   - name: Signal arm-ready - this node keeps the smoke test
@@ -77,11 +98,19 @@ runs:
       BUNDLE: ${{ inputs.artifact-prefix }}termux-ninja-binaries
       NO_BUNDLE: ${{ inputs.artifact-prefix }}no-bundle-${{ github.run_attempt }}
       WAIT_MIN: ${{ inputs.wait-minutes }}
+      NODE: ${{ steps.gate.outputs.node }}
+      TRY: ${{ inputs.try }}
     run: |
-      found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" "$BUNDLE" "$NO_BUNDLE")" \
-        || { echo "::error::No bundle and no build failure in $WAIT_MIN min."; exit 1; }
+      found="$(bash tools/proot-builder/wait-run-artifact.sh --timeout-min "$WAIT_MIN" "$BUNDLE" "$NO_BUNDLE")" && rc=0 || rc=$?
+      case "$rc" in
+        0) ;;
+        1) echo "::error title=NO BUNDLE IN $WAIT_MIN MIN, try $TRY (no test ran)::This try held a capable node ($NODE) for $WAIT_MIN min, and in that time the build sent no bundle and no failure signal. The build took longer than that, or the build jobs stopped before the job Signal no-bundle could run. Look at the build jobs of this run, then use Re-run failed jobs."
+           exit 1 ;;
+        *) echo "::error title=CANNOT READ THE RUN ARTIFACTS, try $TRY (not a code failure)::The GitHub artifacts API failed 10 times in sequence, or the caller did not give this job the permission actions: read. So this try cannot see the bundle, and no test ran. This is NOT a failure of the code or of the binaries. Use Re-run failed jobs; if it fails again, check the permissions of the caller workflow."
+           exit 1 ;;
+      esac
       if [ "$found" = "$NO_BUNDLE" ]; then
-        echo "::error::The build failed, so no smoke test ran. See the failed build job."
+        echo "::error title=BUILD STOPPED WITHOUT A BUNDLE, try $TRY (no test ran)::This try held a capable node ($NODE), but the build jobs stopped without a bundle: a compile error, or the compile stopped waiting before this try got its node. No test ran on this node. The first failed build job tells which. Use Re-run failed jobs when the cause is fixed."
         exit 1
       fi
       # After "Re-run failed jobs" a bundle of an earlier attempt is correct (that build passed).
@@ -90,7 +119,7 @@ runs:
         made="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$BUNDLE" --jq '[.artifacts[].created_at] | max')" || made=""
         started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at')" || started=""
         if [ -z "$made" ] || [ -z "$started" ] || [[ "$made" < "$started" ]]; then
-          echo "::warning title=Bundle of an earlier attempt::This try tests the bundle made at ${made:-unknown}, before this attempt started (${started:-unknown}). That is correct after Re-run failed jobs when the build passed. After Re-run all jobs, it is not the new build."
+          echo "::warning title=BUNDLE OF AN EARLIER ATTEMPT, try $TRY::This try tests the bundle made at ${made:-unknown}, before this attempt started (${started:-unknown}). That is correct after Re-run failed jobs when the build passed. After Re-run all jobs, it is not the new build."
         fi
       fi
 
