@@ -19,6 +19,7 @@
 #
 # Usage: runner-aarch32-probe.sh [--require] [--out <file>]
 #   --require   exit 1 when the node cannot run AArch32 (use it as a gate).
+#               Only with --require does the probe write an error annotation.
 #   --out FILE  also write the key=value lines to FILE.
 # Output: key=value lines on stdout; "aarch32=yes|no|unknown", "reason" and
 # "node" (runner, CPU, VM size, for messages) go to $GITHUB_OUTPUT and a table
@@ -87,7 +88,10 @@ finish() {
            echo "::error title=RUNNER NOT CAPABLE (not a code failure)::RUNNER NOT CAPABLE: this runner cannot run 32-bit ARM (AArch32) programs. Runner: ${RUNNER_NAME:-unknown}, CPU: implementer $(first 'CPU implementer' /proc/cpuinfo) part $(first 'CPU part' /proc/cpuinfo), $(LC_ALL=C lscpu 2>/dev/null | sed -n 's/^Model name:[[:space:]]*//p' | head -1). Signals: personality=${SIG_PERS:-n/a} (${PERS_ERR:-ok}); exec=${SIG_EXEC:-n/a} (rc ${RC:-n/a}${EXEC_SIG:+, $EXEC_SIG}). The 32-bit tests will fail on this runner, so the job stops now. This is NOT a failure of the code or of the binaries. Re-run the job (Re-run failed jobs) to get another runner." >&2
            exit 1
          fi; exit 0 ;;
-    *)   echo "::error title=AArch32 probe failed::$2" >&2; exit 2 ;;
+    # Without --require the caller gives the message (the Bins smoke try has its own annotation).
+    *)   if [ "$REQUIRE" -eq 1 ]; then echo "::error title=AArch32 probe failed::$2" >&2
+         else echo "AArch32 probe: no verdict: $2" >&2; fi
+         exit 2 ;;
   esac
 }
 
