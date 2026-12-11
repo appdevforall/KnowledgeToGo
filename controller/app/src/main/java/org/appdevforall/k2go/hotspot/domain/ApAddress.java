@@ -40,8 +40,9 @@ public final class ApAddress {
     /**
      * Pick the AP's IPv4 from [candidates]. [hint] is the interface the AP mechanism named (the
      * Wi-Fi Direct group interface, or null for LocalOnlyHotspot); [wifiIp] is this device's station
-     * Wi-Fi address, excluded so the join network is never served as the AP. Returns null when no
-     * candidate qualifies.
+     * Wi-Fi address, excluded so the join network is never served as the AP. A null [wifiIp] must mean
+     * "not a Wi-Fi client", so take it from the framework, not from the wlan0 name. Returns null when
+     * no candidate qualifies.
      */
     public static String pick(List<Candidate> candidates, String hint, String wifiIp) {
         if (candidates == null) return null;
@@ -60,7 +61,12 @@ public final class ApAddress {
         for (Candidate c : candidates) {
             if (usable(c) && isHotspotName(c.ifaceName) && notWifi(c, wifiIp)) return c.ipv4;
         }
-        // Pass 2: any up, site-local IPv4 that is not the station Wi-Fi / VPN and not the Wi-Fi address.
+        // Pass 2: wlan0 when it does not hold the station address. Some phones run the LocalOnlyHotspot
+        // on wlan0 itself (LG K8, Android 8.1, K2GO-615), so the name alone does not make it the station.
+        for (Candidate c : candidates) {
+            if (usable(c) && c.siteLocal && "wlan0".equals(c.ifaceName) && notWifi(c, wifiIp)) return c.ipv4;
+        }
+        // Pass 3: any up, site-local IPv4 that is not the station Wi-Fi / VPN and not the Wi-Fi address.
         for (Candidate c : candidates) {
             if (usable(c) && c.siteLocal && !isStation(c.ifaceName) && notWifi(c, wifiIp)) return c.ipv4;
         }

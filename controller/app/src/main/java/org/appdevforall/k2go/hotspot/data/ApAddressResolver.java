@@ -19,6 +19,7 @@ import android.net.ConnectivityManager;
 import android.net.LinkAddress;
 import android.net.LinkProperties;
 import android.net.Network;
+import android.net.NetworkCapabilities;
 
 import org.appdevforall.k2go.hotspot.domain.ApAddress;
 import org.appdevforall.k2go.sync.transport.NetworkInterfaces;
@@ -38,7 +39,7 @@ public final class ApAddressResolver {
      */
     public static String resolveOnce(Context ctx, String ifaceHint) {
         List<ApAddress.Candidate> candidates = new ArrayList<>(NetworkInterfaces.candidates());  // one scan
-        String wifiIp = NetworkInterfaces.stationWifiIp(candidates);  // excluded so we never serve the join net
+        String wifiIp = stationWifiIp(ctx, candidates);              // excluded so we never serve the join net
         candidates.addAll(linkPropertyCandidates(ctx));              // framework-authoritative source
         return ApAddress.pick(candidates, ifaceHint, wifiIp);
     }
@@ -48,11 +49,42 @@ public final class ApAddressResolver {
      * K2GO-376: the Share address selector offers this as the alternative to the hotspot AP IP, so two
      * peers already on the same Wi-Fi pull over it instead of the finicky Wi-Fi Direct link. Same
      * producer as resolveOnce (one interface scan plus the framework source), so both addresses agree.
+     * K2GO-615: the one source of this address for Connect, Clone and Share.
      */
     public static String resolveStationWifiIp(Context ctx) {
-        List<ApAddress.Candidate> candidates = new ArrayList<>(NetworkInterfaces.candidates());
-        candidates.addAll(linkPropertyCandidates(ctx));
-        return NetworkInterfaces.stationWifiIp(candidates);
+        return stationWifiIp(ctx, null);
+    }
+
+    /**
+     * The IPv4 of the Wi-Fi network this phone is a client on, as ConnectivityManager reports it, or
+     * null when it is on no Wi-Fi network. K2GO-615: not the wlan0 name, because some phones run the
+     * LocalOnlyHotspot on wlan0 (LG K8, Android 8.1). Uses the name rule only when the framework
+     * cannot be read.
+     */
+    private static String stationWifiIp(Context ctx, List<ApAddress.Candidate> scanned) {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) ctx.getApplicationContext()
+                    .getSystemService(Context.CONNECTIVITY_SERVICE);
+            Network[] nets = (cm == null) ? null : cm.getAllNetworks();
+            if (nets != null) {
+                for (Network n : nets) {
+                    NetworkCapabilities nc = cm.getNetworkCapabilities(n);
+                    if (nc == null || !nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) continue;
+                    // A VPN can also report the Wi-Fi transport it runs over: its address is not the LAN.
+                    if (nc.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) continue;
+                    LinkProperties lp = cm.getLinkProperties(n);
+                    if (lp == null) continue;
+                    for (LinkAddress la : lp.getLinkAddresses()) {
+                        InetAddress a = la.getAddress();
+                        if (a instanceof Inet4Address && !a.isLoopbackAddress()) return a.getHostAddress();
+                    }
+                }
+                return null;
+            }
+        } catch (Exception ignored) {
+            // A locked-down build may deny this: use the name rule below.
+        }
+        return NetworkInterfaces.stationWifiIp(scanned != null ? scanned : NetworkInterfaces.candidates());
     }
 
     /** ConnectivityManager/LinkProperties candidates. Best-effort: any failure yields an empty list. */

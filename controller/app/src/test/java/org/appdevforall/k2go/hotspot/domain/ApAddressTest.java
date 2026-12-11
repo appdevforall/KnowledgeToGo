@@ -102,4 +102,28 @@ public class ApAddressTest {
                 c("p2p-wlan0-0", "25.13.4.1", true, false, false));
         assertNull(ApAddress.pick(cs, null, null));
     }
+
+    @Test
+    public void hotspot_on_wlan0_when_the_phone_is_on_no_wifi_network() {
+        // K2GO-615, LG K8 (Android 8.1): the LocalOnlyHotspot runs on wlan0 and there is no ap0.
+        List<Candidate> cs = Collections.singletonList(
+                c("wlan0", "192.168.43.1", true, true, false));
+        assertEquals("192.168.43.1", ApAddress.pick(cs, null, null));
+    }
+
+    @Test
+    public void wlan0_wins_over_another_site_local_interface() {
+        List<Candidate> cs = Arrays.asList(
+                c("rmnet_data0", "10.64.12.7", true, true, false),
+                c("wlan0", "192.168.43.1", true, true, false));
+        assertEquals("192.168.43.1", ApAddress.pick(cs, null, null));
+    }
+
+    @Test
+    public void a_known_hotspot_name_wins_over_wlan0() {
+        List<Candidate> cs = Arrays.asList(
+                c("wlan0", "192.168.1.22", true, true, false),
+                c("swlan0", "192.168.43.1", true, true, false));
+        assertEquals("192.168.43.1", ApAddress.pick(cs, null, null));
+    }
 }
