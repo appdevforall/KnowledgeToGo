@@ -1276,8 +1276,8 @@
 
     <string name="disk_guard_notif_title">存储空间严重不足</string>
     <string name="disk_guard_notif_body">已停止服务器，以防设备空间耗尽。点按以发送报告。</string>
-    <string name="disk_guard_firehose_title">已控制异常活动</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go 处理了一个占用过多存储的进程，并保持系统运行。点按以发送报告。</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go 已重启图书馆</string>
+    <string name="disk_guard_firehose_body">图书馆的一项服务填满存储空间的速度过快。Knowledge to Go 已将其停止并重新启动图书馆。您无需执行任何操作。点按以发送报告。</string>
     <string name="k2go_maps_dl_title">正在下载地图数据</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">您似乎正在使用移动数据</string>
@@ -1285,8 +1285,8 @@
     <string name="k2go_netpolicy_continue">使用数据继续</string>
     <string name="k2go_netpolicy_not_now">暂不</string>
     <string name="k2go_netpolicy_offline">无网络。请连接 Wi-Fi 以下载。</string>
-    <string name="k2go_netpolicy_switched_title">您似乎已切换到移动数据</string>
-    <string name="k2go_netpolicy_switched_msg">新的下载现在会使用移动数据。这可能产生费用或用尽您的套餐流量。</string>
+    <string name="k2go_netpolicy_switched_title">您的设备已切换到移动数据</string>
+    <string name="k2go_netpolicy_switched_msg">新的下载会使用此连接。这可能产生费用或用尽您的套餐流量。</string>
     <string name="k2go_netpolicy_channel">数据费用提醒</string>
     <string name="k2go_help_manual">手册</string>
     <string name="k2go_card_forgejo">托管代码</string>
@@ -1680,7 +1680,7 @@
     <string name="k2go_dl_held_metered">正在等待 Wi-Fi。在您允许之前，下载不会使用移动数据。</string>
     <string name="k2go_dl_held_offline">正在等待。应用保持离线，因此在您允许之前，下载不会联网。</string>
     <string name="k2go_mod_phase_downloading">正在下载…</string>
-    <string name="watchdog_notif_text">Knowledge to Go 正在运行。您的图书馆可在此手机上使用。</string>
+    <string name="watchdog_notif_text">Knowledge to Go 正在运行。其他人可以连接到此手机上的图书馆。</string>
     <string name="k2go_install_refused_title">图书馆未安装</string>
     <string name="k2go_install_refused_kept">未删除任何内容。您当前的图书馆仍已安装，并照常运行。</string>
     <string name="k2go_licenses_intro">此应用是开源软件。它使用了许多其他开源项目的成果。点按某一项可查看其许可证。</string>
@@ -1720,4 +1720,7 @@
     <string name="k2go_screensaver_delay_desc">屏幕保护程序启动前的未使用分钟数</string>
     <string name="k2go_settings_send_feedback_sub">报告问题或向我们发送想法</string>
     <string name="k2go_feedback_show_button">在每个屏幕上显示反馈按钮</string>
+    <string name="k2go_netpolicy_switched_title_wifi">此 Wi-Fi 网络有流量限制</string>
+    <string name="k2go_netpolicy_switched_title_other">您的设备正在使用有流量限制的连接</string>
+    <string name="k2go_mod_install_failed_notif_title">部分模块无法安装：</string>
 </resources>

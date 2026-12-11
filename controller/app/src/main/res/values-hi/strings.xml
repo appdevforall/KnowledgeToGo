@@ -1352,8 +1352,8 @@
 
     <string name="disk_guard_notif_title">स्टोरेज गंभीर रूप से कम</string>
     <string name="disk_guard_notif_body">आपके डिवाइस में जगह खत्म होने से रोकने के लिए सर्वर रोक दिया गया। रिपोर्ट भेजने के लिए टैप करें।</string>
-    <string name="disk_guard_firehose_title">असामान्य गतिविधि रोकी गई</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go ने बहुत अधिक स्टोरेज उपयोग कर रही प्रक्रिया को संभाला और आपका सिस्टम चालू रखा। रिपोर्ट भेजने के लिए टैप करें।</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go ने लाइब्रेरी फिर से शुरू की</string>
+    <string name="disk_guard_firehose_body">लाइब्रेरी की एक सेवा आपका स्टोरेज बहुत तेज़ी से भर रही थी। Knowledge to Go ने उसे रोका और लाइब्रेरी फिर से शुरू की। आपको कुछ करने की ज़रूरत नहीं है। रिपोर्ट भेजने के लिए टैप करें।</string>
     <string name="k2go_maps_dl_title">मानचित्र डेटा डाउनलोड हो रहा है</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">ऐसा लगता है कि आप मोबाइल डेटा का उपयोग कर रहे हैं</string>
@@ -1361,8 +1361,8 @@
     <string name="k2go_netpolicy_continue">डेटा पर जारी रखें</string>
     <string name="k2go_netpolicy_not_now">अभी नहीं</string>
     <string name="k2go_netpolicy_offline">कोई नेटवर्क नहीं. डाउनलोड करने के लिए Wi-Fi से कनेक्ट करें.</string>
-    <string name="k2go_netpolicy_switched_title">ऐसा लगता है कि आप मोबाइल डेटा पर स्विच हो गए</string>
-    <string name="k2go_netpolicy_switched_msg">नए डाउनलोड अब मोबाइल डेटा का उपयोग करते हैं. इससे शुल्क लग सकता है या आपका डेटा प्लान खत्म हो सकता है.</string>
+    <string name="k2go_netpolicy_switched_title">आपका डिवाइस मोबाइल डेटा पर चला गया है</string>
+    <string name="k2go_netpolicy_switched_msg">नए डाउनलोड इस कनेक्शन का उपयोग करते हैं। इससे शुल्क लग सकता है या आपका डेटा प्लान खत्म हो सकता है।</string>
     <string name="k2go_netpolicy_channel">डेटा लागत अलर्ट</string>
     <string name="k2go_help_manual">मैनुअल</string>
     <string name="k2go_card_forgejo">कोड होस्ट करें</string>
@@ -1757,7 +1757,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi की प्रतीक्षा में। जब तक आप अनुमति नहीं देते, डाउनलोड मोबाइल डेटा का उपयोग नहीं करता।</string>
     <string name="k2go_dl_held_offline">प्रतीक्षा में। ऐप को ऑफ़लाइन रखा गया है, इसलिए जब तक आप अनुमति नहीं देते, डाउनलोड कनेक्ट नहीं होता।</string>
     <string name="k2go_mod_phase_downloading">डाउनलोड हो रहा है…</string>
-    <string name="watchdog_notif_text">Knowledge to Go चल रहा है। आपकी लाइब्रेरी इस फ़ोन पर उपलब्ध है।</string>
+    <string name="watchdog_notif_text">Knowledge to Go चल रहा है। दूसरे लोग इस फ़ोन की लाइब्रेरी से जुड़ सकते हैं।</string>
     <string name="k2go_install_refused_title">लाइब्रेरी इंस्टॉल नहीं हुई</string>
     <string name="k2go_install_refused_kept">कुछ भी डिलीट नहीं हुआ। आपकी मौजूदा लाइब्रेरी अब भी इंस्टॉल है और पहले की तरह काम करती है।</string>
     <string name="k2go_licenses_intro">यह ऐप ओपन सोर्स है। यह कई अन्य ओपन सोर्स प्रोजेक्ट के काम का उपयोग करता है। किसी आइटम का लाइसेंस देखने के लिए उस पर टैप करें।</string>
@@ -1797,4 +1797,7 @@
     <string name="k2go_screensaver_delay_desc">स्क्रीनसेवर शुरू होने से पहले बिना उपयोग के मिनट</string>
     <string name="k2go_settings_send_feedback_sub">कोई समस्या बताएँ या हमें कोई सुझाव भेजें</string>
     <string name="k2go_feedback_show_button">हर स्क्रीन पर फ़ीडबैक बटन दिखाएँ</string>
+    <string name="k2go_netpolicy_switched_title_wifi">इस Wi-Fi नेटवर्क की डेटा सीमा है</string>
+    <string name="k2go_netpolicy_switched_title_other">आपका डिवाइस डेटा सीमा वाले कनेक्शन पर है</string>
+    <string name="k2go_mod_install_failed_notif_title">कुछ मॉड्यूल इंस्टॉल नहीं हो सके:</string>
 </resources>

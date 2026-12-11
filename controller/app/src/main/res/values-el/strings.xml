@@ -1282,8 +1282,8 @@
 
     <string name="disk_guard_notif_title">Κρίσιμα χαμηλός αποθηκευτικός χώρος</string>
     <string name="disk_guard_notif_body">Ο διακομιστής σταμάτησε για να μην εξαντληθεί ο χώρος στη συσκευή σας. Πατήστε για αποστολή αναφοράς.</string>
-    <string name="disk_guard_firehose_title">Ασυνήθιστη δραστηριότητα περιορίστηκε</string>
-    <string name="disk_guard_firehose_body">Το Knowledge to Go χειρίστηκε μια διεργασία που χρησιμοποιούσε υπερβολικό χώρο και κράτησε το σύστημά σας σε λειτουργία. Πατήστε για αποστολή αναφοράς.</string>
+    <string name="disk_guard_firehose_title">Το Knowledge to Go επανεκκίνησε τη βιβλιοθήκη</string>
+    <string name="disk_guard_firehose_body">Μια υπηρεσία της βιβλιοθήκης γέμιζε τον αποθηκευτικό σας χώρο πολύ γρήγορα. Το Knowledge to Go τη σταμάτησε και ξεκίνησε ξανά τη βιβλιοθήκη. Δεν χρειάζεται να κάνετε τίποτα. Πατήστε για αποστολή αναφοράς.</string>
     <string name="k2go_maps_dl_title">Λήψη δεδομένων χάρτη</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Φαίνεται ότι χρησιμοποιείτε δεδομένα κινητής</string>
@@ -1291,8 +1291,8 @@
     <string name="k2go_netpolicy_continue">Συνέχεια με δεδομένα</string>
     <string name="k2go_netpolicy_not_now">Όχι τώρα</string>
     <string name="k2go_netpolicy_offline">Χωρίς δίκτυο. Συνδεθείτε σε Wi-Fi για λήψη.</string>
-    <string name="k2go_netpolicy_switched_title">Φαίνεται ότι μεταβήκατε σε δεδομένα κινητής</string>
-    <string name="k2go_netpolicy_switched_msg">Οι νέες λήψεις χρησιμοποιούν τώρα δεδομένα κινητής. Αυτό μπορεί να έχει κόστος ή να εξαντλήσει το πρόγραμμα δεδομένων σας.</string>
+    <string name="k2go_netpolicy_switched_title">Η συσκευή σας άλλαξε σε δεδομένα κινητής</string>
+    <string name="k2go_netpolicy_switched_msg">Οι νέες λήψεις χρησιμοποιούν αυτή τη σύνδεση. Αυτό μπορεί να έχει κόστος ή να εξαντλήσει το πρόγραμμα δεδομένων σας.</string>
     <string name="k2go_netpolicy_channel">Ειδοποιήσεις κόστους δεδομένων</string>
     <string name="k2go_help_manual">Εγχειρίδιο</string>
     <string name="k2go_card_forgejo">Φιλοξενία κώδικα</string>
@@ -1687,7 +1687,7 @@
     <string name="k2go_dl_held_metered">Αναμονή για Wi-Fi. Η λήψη δεν χρησιμοποιεί δεδομένα κινητής μέχρι να το επιτρέψετε.</string>
     <string name="k2go_dl_held_offline">Αναμονή. Η εφαρμογή διατηρείται εκτός σύνδεσης, οπότε η λήψη δεν συνδέεται μέχρι να το επιτρέψετε.</string>
     <string name="k2go_mod_phase_downloading">Λήψη…</string>
-    <string name="watchdog_notif_text">Το Knowledge to Go εκτελείται. Η βιβλιοθήκη σας είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
+    <string name="watchdog_notif_text">Το Knowledge to Go εκτελείται. Άλλοι μπορούν να συνδεθούν στη βιβλιοθήκη αυτού του τηλεφώνου.</string>
     <string name="k2go_install_refused_title">Η βιβλιοθήκη δεν εγκαταστάθηκε</string>
     <string name="k2go_install_refused_kept">Δεν διαγράφηκε τίποτα. Η τρέχουσα βιβλιοθήκη σας είναι ακόμη εγκατεστημένη και λειτουργεί όπως πριν.</string>
     <string name="k2go_licenses_intro">Αυτή η εφαρμογή είναι ανοιχτού κώδικα. Χρησιμοποιεί τη δουλειά πολλών άλλων έργων ανοιχτού κώδικα. Πατήστε ένα στοιχείο για να δείτε την άδειά του.</string>
@@ -1727,4 +1727,7 @@
     <string name="k2go_screensaver_delay_desc">Λεπτά χωρίς χρήση πριν ξεκινήσει η προφύλαξη οθόνης</string>
     <string name="k2go_settings_send_feedback_sub">Αναφέρετε ένα πρόβλημα ή στείλτε μας μια ιδέα</string>
     <string name="k2go_feedback_show_button">Εμφάνιση του κουμπιού σχολίων σε κάθε οθόνη</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Αυτό το δίκτυο Wi-Fi έχει όριο δεδομένων</string>
+    <string name="k2go_netpolicy_switched_title_other">Η συσκευή σας είναι σε σύνδεση με όριο δεδομένων</string>
+    <string name="k2go_mod_install_failed_notif_title">Δεν ήταν δυνατή η εγκατάσταση ορισμένων λειτουργικών μονάδων:</string>
 </resources>

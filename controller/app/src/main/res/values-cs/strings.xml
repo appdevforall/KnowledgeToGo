@@ -1282,8 +1282,8 @@
 
     <string name="disk_guard_notif_title">Kriticky málo úložiště</string>
     <string name="disk_guard_notif_body">Server byl zastaven, aby zařízení nedošlo místo. Klepnutím odešlete hlášení.</string>
-    <string name="disk_guard_firehose_title">Neobvyklá aktivita byla zvládnuta</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go zpracoval proces, který využíval příliš mnoho úložiště, a udržel systém v chodu. Klepnutím odešlete hlášení.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go restartoval knihovnu</string>
+    <string name="disk_guard_firehose_body">Jedna ze služeb knihovny zaplňovala úložiště příliš rychle. Knowledge to Go ji zastavil a znovu spustil knihovnu. Nemusíte nic dělat. Klepnutím odešlete hlášení.</string>
     <string name="k2go_maps_dl_title">Stahování mapových dat</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Zdá se, že používáte mobilní data</string>
@@ -1291,8 +1291,8 @@
     <string name="k2go_netpolicy_continue">Pokračovat na mobilních datech</string>
     <string name="k2go_netpolicy_not_now">Teď ne</string>
     <string name="k2go_netpolicy_offline">Žádná síť. Připojte se k Wi-Fi pro stažení.</string>
-    <string name="k2go_netpolicy_switched_title">Zdá se, že jste přepnuli na mobilní data</string>
-    <string name="k2go_netpolicy_switched_msg">Nová stahování nyní používají mobilní data. Může být zpoplatněno nebo vyčerpat váš datový limit.</string>
+    <string name="k2go_netpolicy_switched_title">Vaše zařízení přešlo na mobilní data</string>
+    <string name="k2go_netpolicy_switched_msg">Nová stahování používají toto připojení. Může být zpoplatněno nebo vyčerpat váš datový limit.</string>
     <string name="k2go_netpolicy_channel">Upozornění na náklady za data</string>
     <string name="k2go_help_manual">Příručka</string>
     <string name="k2go_card_forgejo">Hostovat kód</string>
@@ -1689,7 +1689,7 @@
     <string name="k2go_dl_held_metered">Čekání na Wi-Fi. Stahování nepoužije mobilní data, dokud to nepovolíte.</string>
     <string name="k2go_dl_held_offline">Čekání. Aplikace je ponechána offline, proto se stahování nepřipojí, dokud to nepovolíte.</string>
     <string name="k2go_mod_phase_downloading">Stahování…</string>
-    <string name="watchdog_notif_text">Knowledge to Go běží. Vaše knihovna je dostupná v tomto telefonu.</string>
+    <string name="watchdog_notif_text">Knowledge to Go běží. Ostatní se mohou připojit ke knihovně v tomto telefonu.</string>
     <string name="k2go_install_refused_title">Knihovna nebyla nainstalována</string>
     <string name="k2go_install_refused_kept">Nic nebylo smazáno. Vaše současná knihovna je stále nainstalovaná a funguje jako dříve.</string>
     <string name="k2go_licenses_intro">Tato aplikace je open source. Využívá práci mnoha dalších open source projektů. Klepnutím na položku zobrazíte její licenci.</string>
@@ -1729,4 +1729,7 @@
     <string name="k2go_screensaver_delay_desc">Minuty bez použití před spuštěním spořiče obrazovky</string>
     <string name="k2go_settings_send_feedback_sub">Nahlaste problém nebo nám pošlete nápad</string>
     <string name="k2go_feedback_show_button">Zobrazit tlačítko zpětné vazby na každé obrazovce</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Tato síť Wi-Fi má datový limit</string>
+    <string name="k2go_netpolicy_switched_title_other">Vaše zařízení je na připojení s datovým limitem</string>
+    <string name="k2go_mod_install_failed_notif_title">Některé moduly se nepodařilo nainstalovat:</string>
 </resources>

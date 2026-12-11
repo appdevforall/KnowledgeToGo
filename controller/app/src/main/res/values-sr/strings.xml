@@ -1288,8 +1288,8 @@
 
     <string name="disk_guard_notif_title">Простор за складиштење критично мали</string>
     <string name="disk_guard_notif_body">Сервер је заустављен да уређају не понестане простора. Додирните да пошаљете извештај.</string>
-    <string name="disk_guard_firehose_title">Необична активност је обуздана</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go је обрадио процес који је користио превише простора и одржао систем у раду. Додирните да пошаљете извештај.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go је поново покренуо библиотеку</string>
+    <string name="disk_guard_firehose_body">Једна услуга библиотеке је пребрзо пунила ваш простор за складиштење. Knowledge to Go ју је зауставио и поново покренуо библиотеку. Не морате ништа да радите. Додирните да пошаљете извештај.</string>
     <string name="k2go_maps_dl_title">Преузимање података мапе</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Изгледа да користите мобилне податке</string>
@@ -1297,8 +1297,8 @@
     <string name="k2go_netpolicy_continue">Настави на мобилним подацима</string>
     <string name="k2go_netpolicy_not_now">Не сада</string>
     <string name="k2go_netpolicy_offline">Нема мреже. Повежите се на Wi-Fi да бисте преузели.</string>
-    <string name="k2go_netpolicy_switched_title">Изгледа да сте прешли на мобилне податке</string>
-    <string name="k2go_netpolicy_switched_msg">Нова преузимања сада користе мобилне податке. Ово може да има трошак или да потроши ваш план за податке.</string>
+    <string name="k2go_netpolicy_switched_title">Ваш уређај је прешао на мобилне податке</string>
+    <string name="k2go_netpolicy_switched_msg">Нова преузимања користе ову везу. Ово може да има трошак или да потроши ваш план за податке.</string>
     <string name="k2go_netpolicy_channel">Обавештења о трошку података</string>
     <string name="k2go_help_manual">Приручник</string>
     <string name="k2go_card_forgejo">Хостуј код</string>
@@ -1694,7 +1694,7 @@
     <string name="k2go_dl_held_metered">Чекање на Wi-Fi. Преузимање не користи мобилне податке док то не дозволите.</string>
     <string name="k2go_dl_held_offline">Чекање. Апликација је задржана офлајн, па се преузимање не повезује док то не дозволите.</string>
     <string name="k2go_mod_phase_downloading">Преузимање…</string>
-    <string name="watchdog_notif_text">Knowledge to Go ради. Ваша библиотека је доступна на овом телефону.</string>
+    <string name="watchdog_notif_text">Knowledge to Go ради. Други могу да се повежу са библиотеком на овом телефону.</string>
     <string name="k2go_install_refused_title">Библиотека није инсталирана</string>
     <string name="k2go_install_refused_kept">Ништа није обрисано. Ваша тренутна библиотека је и даље инсталирана и ради као и раније.</string>
     <string name="k2go_licenses_intro">Ова апликација је отвореног кода. Користи рад многих других пројеката отвореног кода. Додирните ставку да видите њену лиценцу.</string>
@@ -1734,4 +1734,7 @@
     <string name="k2go_screensaver_delay_desc">Минути без коришћења пре покретања чувара екрана</string>
     <string name="k2go_settings_send_feedback_sub">Пријавите проблем или нам пошаљите идеју</string>
     <string name="k2go_feedback_show_button">Прикажи дугме за повратне информације на сваком екрану</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Ова Wi-Fi мрежа има ограничење података</string>
+    <string name="k2go_netpolicy_switched_title_other">Ваш уређај користи везу са ограничењем података</string>
+    <string name="k2go_mod_install_failed_notif_title">Неки модули нису могли да се инсталирају:</string>
 </resources>

@@ -1351,8 +1351,8 @@
 
     <string name="disk_guard_notif_title">Критически мало памяти</string>
     <string name="disk_guard_notif_body">Сервер остановлен, чтобы на устройстве не закончилось место. Нажмите, чтобы отправить отчёт.</string>
-    <string name="disk_guard_firehose_title">Необычная активность сдержана</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go обработал процесс, использовавший слишком много памяти, и сохранил работу системы. Нажмите, чтобы отправить отчёт.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go перезапустил библиотеку</string>
+    <string name="disk_guard_firehose_body">Одна из служб библиотеки слишком быстро заполняла память. Knowledge to Go остановил её и снова запустил библиотеку. Вам ничего не нужно делать. Нажмите, чтобы отправить отчёт.</string>
     <string name="k2go_maps_dl_title">Загрузка данных карты</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Похоже, вы используете мобильные данные</string>
@@ -1360,8 +1360,8 @@
     <string name="k2go_netpolicy_continue">Продолжить на мобильных данных</string>
     <string name="k2go_netpolicy_not_now">Не сейчас</string>
     <string name="k2go_netpolicy_offline">Нет сети. Подключитесь к Wi-Fi для загрузки.</string>
-    <string name="k2go_netpolicy_switched_title">Похоже, вы переключились на мобильные данные</string>
-    <string name="k2go_netpolicy_switched_msg">Новые загрузки теперь используют мобильные данные. Это может повлечь расходы или исчерпать пакет данных.</string>
+    <string name="k2go_netpolicy_switched_title">Устройство переключилось на мобильные данные</string>
+    <string name="k2go_netpolicy_switched_msg">Новые загрузки используют это подключение. Это может повлечь расходы или исчерпать пакет данных.</string>
     <string name="k2go_netpolicy_channel">Оповещения о расходе данных</string>
     <string name="k2go_help_manual">Руководство</string>
     <string name="k2go_card_forgejo">Хостинг кода</string>
@@ -1758,7 +1758,7 @@
     <string name="k2go_dl_held_metered">Ожидание Wi-Fi. Загрузка не использует мобильные данные, пока вы не разрешите.</string>
     <string name="k2go_dl_held_offline">Ожидание. Приложение оставлено офлайн, поэтому загрузка не подключается, пока вы не разрешите.</string>
     <string name="k2go_mod_phase_downloading">Загрузка…</string>
-    <string name="watchdog_notif_text">Knowledge to Go работает. Ваша библиотека доступна на этом телефоне.</string>
+    <string name="watchdog_notif_text">Knowledge to Go работает. Другие могут подключиться к библиотеке на этом телефоне.</string>
     <string name="k2go_install_refused_title">Библиотека не была установлена</string>
     <string name="k2go_install_refused_kept">Ничего не удалено. Ваша текущая библиотека по-прежнему установлена и работает как раньше.</string>
     <string name="k2go_licenses_intro">Это приложение с открытым исходным кодом. Оно использует труд многих других проектов с открытым исходным кодом. Нажмите на элемент, чтобы увидеть его лицензию.</string>
@@ -1798,4 +1798,7 @@
     <string name="k2go_screensaver_delay_desc">Минуты без использования до запуска заставки</string>
     <string name="k2go_settings_send_feedback_sub">Сообщите о проблеме или отправьте нам идею</string>
     <string name="k2go_feedback_show_button">Показывать кнопку отзыва на каждом экране</string>
+    <string name="k2go_netpolicy_switched_title_wifi">У этой сети Wi-Fi есть лимит трафика</string>
+    <string name="k2go_netpolicy_switched_title_other">Устройство использует подключение с лимитом трафика</string>
+    <string name="k2go_mod_install_failed_notif_title">Не удалось установить некоторые модули:</string>
 </resources>

@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">Критично мало сховища</string>
     <string name="disk_guard_notif_body">Сервер зупинено, щоб на пристрої не закінчилося місце. Натисніть, щоб надіслати звіт.</string>
-    <string name="disk_guard_firehose_title">Незвичну активність стримано</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go опрацював процес, що використовував забагато сховища, і зберіг роботу системи. Натисніть, щоб надіслати звіт.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go перезапустив бібліотеку</string>
+    <string name="disk_guard_firehose_body">Одна зі служб бібліотеки надто швидко заповнювала сховище. Knowledge to Go зупинив її і знову запустив бібліотеку. Вам нічого не потрібно робити. Натисніть, щоб надіслати звіт.</string>
     <string name="k2go_maps_dl_title">Завантаження даних карти</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Схоже, ви використовуєте мобільні дані</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">Продовжити на мобільних даних</string>
     <string name="k2go_netpolicy_not_now">Не зараз</string>
     <string name="k2go_netpolicy_offline">Немає мережі. Підключіться до Wi-Fi, щоб завантажити.</string>
-    <string name="k2go_netpolicy_switched_title">Схоже, ви перейшли на мобільні дані</string>
-    <string name="k2go_netpolicy_switched_msg">Нові завантаження тепер використовують мобільні дані. Це може призвести до витрат або вичерпати пакет даних.</string>
+    <string name="k2go_netpolicy_switched_title">Пристрій перейшов на мобільні дані</string>
+    <string name="k2go_netpolicy_switched_msg">Нові завантаження використовують це підключення. Це може призвести до витрат або вичерпати пакет даних.</string>
     <string name="k2go_netpolicy_channel">Сповіщення про витрати даних</string>
     <string name="k2go_help_manual">Посібник</string>
     <string name="k2go_card_forgejo">Хостинг коду</string>
@@ -1682,7 +1682,7 @@
     <string name="k2go_dl_held_metered">Очікування Wi-Fi. Завантаження не використовує мобільні дані, доки ви не дозволите.</string>
     <string name="k2go_dl_held_offline">Очікування. Застосунок залишено офлайн, тому завантаження не підключається, доки ви не дозволите.</string>
     <string name="k2go_mod_phase_downloading">Завантаження…</string>
-    <string name="watchdog_notif_text">Knowledge to Go працює. Ваша бібліотека доступна на цьому телефоні.</string>
+    <string name="watchdog_notif_text">Knowledge to Go працює. Інші можуть підключитися до бібліотеки на цьому телефоні.</string>
     <string name="k2go_install_refused_title">Бібліотеку не встановлено</string>
     <string name="k2go_install_refused_kept">Нічого не видалено. Ваша поточна бібліотека й далі встановлена та працює як раніше.</string>
     <string name="k2go_licenses_intro">Цей застосунок має відкритий код. Він використовує працю багатьох інших проєктів з відкритим кодом. Торкніться елемента, щоб побачити його ліцензію.</string>
@@ -1722,4 +1722,7 @@
     <string name="k2go_screensaver_delay_desc">Хвилини без використання до запуску заставки</string>
     <string name="k2go_settings_send_feedback_sub">Повідомте про проблему або надішліть нам ідею</string>
     <string name="k2go_feedback_show_button">Показувати кнопку відгуку на кожному екрані</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Ця мережа Wi-Fi має ліміт даних</string>
+    <string name="k2go_netpolicy_switched_title_other">Пристрій використовує підключення з лімітом даних</string>
+    <string name="k2go_mod_install_failed_notif_title">Не вдалося встановити деякі модулі:</string>
 </resources>

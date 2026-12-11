@@ -1276,8 +1276,8 @@
 
     <string name="disk_guard_notif_title">ストレージの空きが非常に少ない</string>
     <string name="disk_guard_notif_body">デバイスの空き容量がなくなるのを防ぐため、サーバーを停止しました。タップしてレポートを送信します。</string>
-    <string name="disk_guard_firehose_title">異常な動作を抑制しました</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go はストレージを過剰に使用していたプロセスを処理し、システムを稼働させ続けました。タップしてレポートを送信します。</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go がライブラリを再起動しました</string>
+    <string name="disk_guard_firehose_body">ライブラリのサービスがストレージを急速に使い続けていました。Knowledge to Go はそれを停止し、ライブラリを再起動しました。操作は不要です。タップしてレポートを送信します。</string>
     <string name="k2go_maps_dl_title">地図データをダウンロード中</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">モバイルデータを使用しているようです</string>
@@ -1285,8 +1285,8 @@
     <string name="k2go_netpolicy_continue">モバイルデータで続行</string>
     <string name="k2go_netpolicy_not_now">今はしない</string>
     <string name="k2go_netpolicy_offline">ネットワークがありません。ダウンロードするには Wi-Fi に接続してください。</string>
-    <string name="k2go_netpolicy_switched_title">モバイルデータに切り替わったようです</string>
-    <string name="k2go_netpolicy_switched_msg">新しいダウンロードはモバイルデータを使用します。料金が発生したり、データプランを使い切ったりする可能性があります。</string>
+    <string name="k2go_netpolicy_switched_title">デバイスがモバイルデータに切り替わりました</string>
+    <string name="k2go_netpolicy_switched_msg">新しいダウンロードはこの接続を使用します。料金が発生したり、データプランを使い切ったりする可能性があります。</string>
     <string name="k2go_netpolicy_channel">データ料金の通知</string>
     <string name="k2go_help_manual">マニュアル</string>
     <string name="k2go_card_forgejo">コードをホスト</string>
@@ -1680,7 +1680,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi を待機中です。許可するまで、ダウンロードにモバイルデータは使用されません。</string>
     <string name="k2go_dl_held_offline">待機中です。アプリはオフラインのままなので、許可するまでダウンロードは接続しません。</string>
     <string name="k2go_mod_phase_downloading">ダウンロード中…</string>
-    <string name="watchdog_notif_text">Knowledge to Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
+    <string name="watchdog_notif_text">Knowledge to Go は実行中です。ほかの人がこのスマートフォンのライブラリに接続できます。</string>
     <string name="k2go_install_refused_title">ライブラリはインストールされませんでした</string>
     <string name="k2go_install_refused_kept">何も削除されていません。現在のライブラリはインストールされたままで、これまでどおり動作します。</string>
     <string name="k2go_licenses_intro">このアプリはオープンソースです。ほかの多くのオープンソースプロジェクトの成果を利用しています。項目をタップするとライセンスを表示します。</string>
@@ -1720,4 +1720,7 @@
     <string name="k2go_screensaver_delay_desc">スクリーンセーバーが始まるまでの未使用の時間（分）</string>
     <string name="k2go_settings_send_feedback_sub">問題を報告するか、アイデアを送信します</string>
     <string name="k2go_feedback_show_button">各画面にフィードバックボタンを表示</string>
+    <string name="k2go_netpolicy_switched_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
+    <string name="k2go_netpolicy_switched_title_other">デバイスはデータ上限のある接続を使用しています</string>
+    <string name="k2go_mod_install_failed_notif_title">一部のモジュールをインストールできませんでした：</string>
 </resources>

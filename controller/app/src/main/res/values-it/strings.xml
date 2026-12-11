@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">Spazio di archiviazione quasi esaurito</string>
     <string name="disk_guard_notif_body">Il server è stato arrestato per evitare che il dispositivo esaurisca lo spazio. Tocca per inviare un rapporto.</string>
-    <string name="disk_guard_firehose_title">Attività insolita contenuta</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go ha gestito un processo che usava troppo spazio e ha mantenuto il sistema attivo. Tocca per inviare un rapporto.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go ha riavviato la libreria</string>
+    <string name="disk_guard_firehose_body">Un servizio della libreria riempiva lo spazio di archiviazione troppo in fretta. Knowledge to Go lo ha fermato e ha riavviato la libreria. Non devi fare nulla. Tocca per inviare un rapporto.</string>
     <string name="k2go_maps_dl_title">Download dei dati della mappa</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Sembra che tu stia usando i dati mobili</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">Continua con i dati</string>
     <string name="k2go_netpolicy_not_now">Non ora</string>
     <string name="k2go_netpolicy_offline">Nessuna rete. Connettiti al Wi-Fi per scaricare.</string>
-    <string name="k2go_netpolicy_switched_title">Sembra che tu sia passato ai dati mobili</string>
-    <string name="k2go_netpolicy_switched_msg">I nuovi download ora usano i dati mobili. Questo può comportare costi o esaurire il tuo piano dati.</string>
+    <string name="k2go_netpolicy_switched_title">Il tuo dispositivo è passato ai dati mobili</string>
+    <string name="k2go_netpolicy_switched_msg">I nuovi download usano questa connessione. Questo può comportare costi o esaurire il tuo piano dati.</string>
     <string name="k2go_netpolicy_channel">Avvisi sui costi dei dati</string>
     <string name="k2go_help_manual">Manuale</string>
     <string name="k2go_card_forgejo">Ospita il codice</string>
@@ -1681,7 +1681,7 @@
     <string name="k2go_dl_held_metered">In attesa del Wi-Fi. Il download non usa i dati mobili finché non lo consenti.</string>
     <string name="k2go_dl_held_offline">In attesa. L\'app è mantenuta offline, quindi il download non si connette finché non lo consenti.</string>
     <string name="k2go_mod_phase_downloading">Download in corso…</string>
-    <string name="watchdog_notif_text">Knowledge to Go è in esecuzione. La tua libreria è disponibile su questo telefono.</string>
+    <string name="watchdog_notif_text">Knowledge to Go è in esecuzione. Altre persone possono connettersi alla libreria di questo telefono.</string>
     <string name="k2go_install_refused_title">La libreria non è stata installata</string>
     <string name="k2go_install_refused_kept">Non è stato eliminato nulla. La tua libreria attuale è ancora installata e funziona come prima.</string>
     <string name="k2go_licenses_intro">Questa app è open source. Usa il lavoro di molti altri progetti open source. Tocca un elemento per vederne la licenza.</string>
@@ -1721,4 +1721,7 @@
     <string name="k2go_screensaver_delay_desc">Minuti senza utilizzo prima che parta il salvaschermo</string>
     <string name="k2go_settings_send_feedback_sub">Segnala un problema o inviaci un\'idea</string>
     <string name="k2go_feedback_show_button">Mostra il pulsante del feedback in ogni schermata</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Questa rete Wi-Fi ha un limite di dati</string>
+    <string name="k2go_netpolicy_switched_title_other">Il tuo dispositivo usa una connessione con un limite di dati</string>
+    <string name="k2go_mod_install_failed_notif_title">Impossibile installare alcuni moduli:</string>
 </resources>

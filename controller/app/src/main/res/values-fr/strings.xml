@@ -1362,8 +1362,8 @@
 
     <string name="disk_guard_notif_title">Espace de stockage critique</string>
     <string name="disk_guard_notif_body">Le serveur a été arrêté pour éviter que votre appareil manque d\'espace. Appuyez pour envoyer un rapport.</string>
-    <string name="disk_guard_firehose_title">Activité inhabituelle contenue</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go a géré un processus qui utilisait trop de stockage et a gardé votre système en marche. Appuyez pour envoyer un rapport.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go a redémarré la bibliothèque</string>
+    <string name="disk_guard_firehose_body">Un service de la bibliothèque remplissait votre stockage trop vite. Knowledge to Go l\'a arrêté et a redémarré la bibliothèque. Vous n\'avez rien à faire. Appuyez pour envoyer un rapport.</string>
     <string name="k2go_maps_dl_title">Téléchargement des données cartographiques</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Vous semblez utiliser les données mobiles</string>
@@ -1371,8 +1371,8 @@
     <string name="k2go_netpolicy_continue">Continuer avec les données</string>
     <string name="k2go_netpolicy_not_now">Pas maintenant</string>
     <string name="k2go_netpolicy_offline">Aucun réseau. Connectez-vous au Wi-Fi pour télécharger.</string>
-    <string name="k2go_netpolicy_switched_title">Vous semblez être passé aux données mobiles</string>
-    <string name="k2go_netpolicy_switched_msg">Les nouveaux téléchargements utilisent désormais les données mobiles. Cela peut coûter cher ou épuiser votre forfait de données.</string>
+    <string name="k2go_netpolicy_switched_title">Votre appareil est passé aux données mobiles</string>
+    <string name="k2go_netpolicy_switched_msg">Les nouveaux téléchargements utilisent cette connexion. Cela peut coûter cher ou épuiser votre forfait de données.</string>
     <string name="k2go_netpolicy_channel">Alertes de coût des données</string>
     <string name="k2go_help_manual">Manuel</string>
     <string name="k2go_card_forgejo">Héberger le code</string>
@@ -1768,7 +1768,7 @@
     <string name="k2go_dl_held_metered">En attente du Wi-Fi. Le téléchargement n\'utilise pas les données mobiles tant que vous ne l\'autorisez pas.</string>
     <string name="k2go_dl_held_offline">En attente. L\'application reste hors ligne, donc le téléchargement ne se connecte pas tant que vous ne l\'autorisez pas.</string>
     <string name="k2go_mod_phase_downloading">Téléchargement…</string>
-    <string name="watchdog_notif_text">Knowledge to Go est en cours d\'exécution. Votre bibliothèque est disponible sur ce téléphone.</string>
+    <string name="watchdog_notif_text">Knowledge to Go est en cours d\'exécution. D\'autres personnes peuvent se connecter à la bibliothèque de ce téléphone.</string>
     <string name="k2go_install_refused_title">La bibliothèque n\'a pas été installée</string>
     <string name="k2go_install_refused_kept">Rien n\'a été supprimé. Votre bibliothèque actuelle est toujours installée et fonctionne comme avant.</string>
     <string name="k2go_licenses_intro">Cette application est open source. Elle utilise le travail de nombreux autres projets open source. Touchez un élément pour voir sa licence.</string>
@@ -1808,4 +1808,7 @@
     <string name="k2go_screensaver_delay_desc">Minutes sans utilisation avant le démarrage de l\'économiseur d\'écran</string>
     <string name="k2go_settings_send_feedback_sub">Signaler un problème ou nous envoyer une idée</string>
     <string name="k2go_feedback_show_button">Afficher le bouton de commentaire sur chaque écran</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Ce réseau Wi-Fi a une limite de données</string>
+    <string name="k2go_netpolicy_switched_title_other">Votre appareil utilise une connexion avec une limite de données</string>
+    <string name="k2go_mod_install_failed_notif_title">Impossible d\'installer certains modules :</string>
 </resources>

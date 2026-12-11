@@ -1275,8 +1275,8 @@
 
     <string name="disk_guard_notif_title">فضای ذخیره‌سازی به‌طور بحرانی کم است</string>
     <string name="disk_guard_notif_body">برای جلوگیری از پر شدن فضای دستگاه، سرور متوقف شد. برای ارسال گزارش ضربه بزنید.</string>
-    <string name="disk_guard_firehose_title">فعالیت غیرعادی مهار شد</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go فرایندی را که فضای زیادی مصرف می‌کرد مدیریت کرد و سیستم شما را فعال نگه داشت. برای ارسال گزارش ضربه بزنید.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go کتابخانه را دوباره راه‌اندازی کرد</string>
+    <string name="disk_guard_firehose_body">یکی از سرویس‌های کتابخانه فضای ذخیره‌سازی شما را خیلی سریع پر می‌کرد. Knowledge to Go آن را متوقف کرد و کتابخانه را دوباره راه‌اندازی کرد. لازم نیست کاری انجام دهید. برای ارسال گزارش ضربه بزنید.</string>
     <string name="k2go_maps_dl_title">در حال دانلود داده‌های نقشه</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">به نظر می‌رسد از داده تلفن همراه استفاده می‌کنید</string>
@@ -1284,8 +1284,8 @@
     <string name="k2go_netpolicy_continue">ادامه با داده تلفن همراه</string>
     <string name="k2go_netpolicy_not_now">الان نه</string>
     <string name="k2go_netpolicy_offline">شبکه‌ای وجود ندارد. برای دانلود به Wi-Fi متصل شوید.</string>
-    <string name="k2go_netpolicy_switched_title">به نظر می‌رسد به داده تلفن همراه تغییر داده‌اید</string>
-    <string name="k2go_netpolicy_switched_msg">دانلودهای جدید اکنون از داده تلفن همراه استفاده می‌کنند. این ممکن است هزینه داشته باشد یا بسته داده شما را تمام کند.</string>
+    <string name="k2go_netpolicy_switched_title">دستگاه شما به داده تلفن همراه تغییر کرد</string>
+    <string name="k2go_netpolicy_switched_msg">دانلودهای جدید از این اتصال استفاده می‌کنند. این ممکن است هزینه داشته باشد یا بسته داده شما را تمام کند.</string>
     <string name="k2go_netpolicy_channel">هشدارهای هزینه داده</string>
     <string name="k2go_help_manual">راهنما</string>
     <string name="k2go_card_forgejo">میزبانی کد</string>
@@ -1680,7 +1680,7 @@
     <string name="k2go_dl_held_metered">در انتظار Wi-Fi. دانلود تا زمانی که اجازه ندهید از داده تلفن همراه استفاده نمی‌کند.</string>
     <string name="k2go_dl_held_offline">در انتظار. برنامه آفلاین نگه داشته شده است، بنابراین دانلود تا زمانی که اجازه ندهید وصل نمی‌شود.</string>
     <string name="k2go_mod_phase_downloading">در حال دانلود…</string>
-    <string name="watchdog_notif_text">Knowledge to Go در حال اجراست. کتابخانه شما در این تلفن در دسترس است.</string>
+    <string name="watchdog_notif_text">Knowledge to Go در حال اجراست. دیگران می‌توانند به کتابخانه این تلفن وصل شوند.</string>
     <string name="k2go_install_refused_title">کتابخانه نصب نشد</string>
     <string name="k2go_install_refused_kept">چیزی حذف نشد. کتابخانهٔ فعلی شما همچنان نصب است و مثل قبل کار می‌کند.</string>
     <string name="k2go_licenses_intro">این برنامه متن‌باز است. از کار بسیاری از پروژه‌های متن‌باز دیگر استفاده می‌کند. برای دیدن مجوز هر مورد، روی آن ضربه بزنید.</string>
@@ -1720,4 +1720,7 @@
     <string name="k2go_screensaver_delay_desc">دقیقه‌های بدون استفاده پیش از شروع محافظ صفحه</string>
     <string name="k2go_settings_send_feedback_sub">گزارش یک مشکل یا ارسال یک ایده برای ما</string>
     <string name="k2go_feedback_show_button">نمایش دکمه بازخورد در هر صفحه</string>
+    <string name="k2go_netpolicy_switched_title_wifi">این شبکه Wi-Fi محدودیت داده دارد</string>
+    <string name="k2go_netpolicy_switched_title_other">دستگاه شما به اتصالی با محدودیت داده وصل است</string>
+    <string name="k2go_mod_install_failed_notif_title">برخی ماژول‌ها نصب نشدند:</string>
 </resources>
