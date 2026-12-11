@@ -20,10 +20,10 @@ allow armeabi-v7a /opt/iiab/kiwix/bin/kiwix-* 5.4.255 static glibc for 5.4; PRoo
 # kiwix-tools aarch64 is also static glibc for Linux 5.4 (first found by the bake of 2026-12-11).
 # This line accepts a known risk; it is not a test result. Evidence: arm64 has no 32-bit time64
 # calls, PRoot -k passes the glibc start check, and real phones with the 64-bit library serve ZIM
-# pages on kernel 4.14 (OnePlus 7T) and 4.19 (OPPO CPH2477). NOT tested: kernel 3.10 to 4.9 with
-# the 64-bit library. The bake downloads the newest kiwix-tools (no version pin), so a new release
-# with the same kernel note passes here untested.
+# pages on kernel 4.9 (OnePlus 6T, Huawei Y9 2019; K2GO-612), 4.14 (OnePlus 7T) and 4.19 (OPPO
+# CPH2477). NOT tested: kernel 3.10 to 4.4 with the 64-bit library. The bake downloads the newest
+# kiwix-tools (no version pin), so a new release with the same kernel note passes here untested.
 # To replace this line with evidence: run this exact kiwix binary on the kernel matrix (QEMU 3.10 to
 # 6.12, under PRoot -k) and pin the tested binary (version or sha256). Wiki: "Native binaries: test
 # matrix on old and new kernels", section "Accepted exceptions".
-allow arm64-v8a /opt/iiab/kiwix/bin/kiwix-* 5.4.255 static glibc for 5.4; PRoot -k; real phones on 4.14 and 4.19 only, 3.10 to 4.9 not tested; risk table K2GO-608
+allow arm64-v8a /opt/iiab/kiwix/bin/kiwix-* 5.4.255 static glibc for 5.4; PRoot -k; real phones on 4.9 to 4.19, 3.10 to 4.4 not tested; risk table K2GO-608
