@@ -21,6 +21,17 @@ the newest termux-packages, and an upstream change came in with no review: rsync
 (K2GO-414), and NDK r30 on 2026-09-23 (the abort below). Move a pin in its own commit,
 and test the new bundle on a phone with Linux older than 4.14 and on a new kernel.
 
+## Source downloads: the K2Go copy on R2
+`patch-termux-download.sh` changes `termux_download` of the checkout. Each source comes from its
+original host first; samba.org and nano-editor.org also rotate known mirrors (K2GO-544). When the
+original fails, the source comes from the K2Go copy on R2, found by the recipe SHA-256:
+`upstream/termux-src/<sha256>/<file>` (K2GO-622, functions in `source-copy.sh`). The recipe
+SHA-256 check applies to the copy too, so a file from the copy is the same file.
+- Each build writes `output/iiab-sources/sources.tsv` (package, URL, SHA-256) in the checkout,
+  and `copies.tsv` for each source that came from the copy. The job summary shows the copies.
+- `TERMUX_SOURCE_COPY=off`: the original hosts only. The canary of the newest upstream uses it.
+- Self-test (no network): `test-source-copy.sh`.
+
 ## Old kernels: the NDK r30 arc4random and rename
 A static binary carries the libc.a of the NDK, not the libc of the phone. The NDK r30
 `arc4random` aborts when `madvise(MADV_WIPEONFORK)` fails (Linux older than 4.14), and
