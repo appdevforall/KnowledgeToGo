@@ -121,6 +121,10 @@ modes of the app. Both must pass:
 
 Any other failure, or a VM that does not end, fails the script. In
 `bins-1-build.yml` the job `kernel-matrix` (in `bins-build-test.yml`) must pass before `publish`.
+Its last step, `tools/rootfs-builder/min_kernel_scan.py` (K2GO-613, it runs also when the
+matrix fails), fails when a file of the
+bundle has a note that asks for a newer kernel than the minimum in
+`tools/rootfs-builder/min-kernel.txt`.
 
 Needs: `qemu-system-aarch64`, `cpio`, `dpkg-deb`, `curl`, `aarch64-linux-gnu-gcc` and
 `arm-linux-gnueabihf-gcc` (for the static probes of `probe.c`). aria2c is dynamic and does

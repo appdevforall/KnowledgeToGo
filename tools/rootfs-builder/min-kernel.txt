@@ -1,0 +1,18 @@
+# min-kernel.txt: the minimum supported Linux kernel of K2Go, and the binaries that CI accepts
+# above it (K2GO-613). min_kernel_scan.py reads this file; it is the one source of the value.
+# The value is the decision of K2GO-610.
+minimum 3.10
+
+# allow <abi> <path glob> <kernel> <reason>
+#   abi:    arm64-v8a or armeabi-v7a (from the ELF machine of the binary).
+#   glob:   the path of the binary from the root of the scanned tree, for example /usr/bin/x.
+#           A '*' also matches '/' (fnmatch).
+#   kernel: the highest kernel that this line accepts. Write the value that the scan reads now,
+#           so a new build that needs a newer kernel fails again.
+#   reason: why the binary runs on the older kernels, and what covers it (a test or a ticket).
+#
+# kiwix-tools armv6 is static glibc for Linux 5.4. PRoot -k gives it a newer release (uname), so
+# its start check passes. On Android 8 to 10 the PRoot translation covers its time64 calls
+# (K2GO-607). Not covered: Android 7 and 11+ on a kernel older than 5.1 (device risk table,
+# K2GO-608: s-kiwix407, s-time64, s-statx).
+allow armeabi-v7a /opt/iiab/kiwix/bin/kiwix-* 5.4.255 static glibc for 5.4; PRoot -k and K2GO-607; risk table K2GO-608

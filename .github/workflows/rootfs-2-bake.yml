@@ -238,6 +238,7 @@ jobs:
             echo '```'
             ls -lh dist 2>/dev/null || echo "dist/ was not created"
             echo '```'
+            cat iiab-build/min-kernel-*.md 2>/dev/null || true   # K2GO-613 table (the builder writes it)
           } >> "$GITHUB_STEP_SUMMARY"
 
       # K2GO-554: sign each dated tarball with minisign (prehashed Ed25519) BEFORE the upload, so the

@@ -12,6 +12,7 @@ directory and fixtures.
       kiwix/arch/        - kiwix-tools build follows the userland arch (32-bit libraries)
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
       privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
+      kernel/min-kernel/ - unit tests of min_kernel_scan.py, the minimum kernel check (K2GO-613)
 
 Conventions:
 

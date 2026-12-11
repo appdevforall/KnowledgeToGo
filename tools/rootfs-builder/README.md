@@ -19,6 +19,13 @@ device or emulator needed).
 - **`nginx_log_privacy.py`** (K2GO-626): the build validation runs it on the rendered
   nginx config. It fails when an `access_log` can write a variable that is not in its
   `ALLOWED_VARS` list (the one source of what the access log can record).
+- **`min_kernel_scan.py`** (K2GO-613): the build validation runs it on the rootfs tree, and
+  `bins-build-test.yml` runs it on the native bundle. It reads the minimum kernel of each ARM
+  ELF file (glibc ABI tag note, Go version) and fails when a file needs a newer kernel than
+  the minimum supported kernel. **`min-kernel.txt`** is the one source of that value and of
+  the `allow` lines that accept a binary above it (each line says what covers it). Static
+  bionic files have no kernel note: the kernel matrix tests them
+  (`tools/proot-builder/kernel-matrix`).
 
 Sibling of [`tools/proot-builder/`](../proot-builder/), which builds the native
 binaries the APK ships.

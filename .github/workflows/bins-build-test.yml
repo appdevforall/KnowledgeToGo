@@ -346,3 +346,10 @@ jobs:
 
     - name: Run the kernel matrix
       run: bash tools/proot-builder/kernel-matrix/run-kernel-matrix.sh --jnilibs "${{ github.workspace }}/artifacts"
+
+    # K2GO-613: no file of the bundle may need a newer kernel than the minimum supported kernel.
+    # Static bionic files have no kernel note: the kernel matrix above tests them. It runs also
+    # when the matrix fails, so both report.
+    - name: Minimum kernel of each binary (K2GO-613)
+      if: ${{ !cancelled() }}
+      run: python3 tools/rootfs-builder/min_kernel_scan.py --root "${{ github.workspace }}/artifacts" --summary "$GITHUB_STEP_SUMMARY" --title "Minimum kernel of each bundled binary (K2GO-613)"

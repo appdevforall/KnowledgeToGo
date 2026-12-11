@@ -800,6 +800,19 @@ else
   log "No nginx in this image: no access log check (K2GO-626)."
 fi
 
+# K2GO-613: no binary may need a newer kernel than the minimum supported kernel (min-kernel.txt).
+# The table goes to the build log and to a file that the bake workflow adds to its job summary.
+MINK_TABLE="${WORKDIR}/min-kernel-${TIER_NAME}-${ARCH}.md"
+: > "$MINK_TABLE"
+if python3 "$(dirname "$SELF")/min_kernel_scan.py" --root "$ROOTFS" --summary "$MINK_TABLE" \
+    --title "Minimum kernel of each binary: ${TIER_NAME} ${ARCH} (K2GO-613)" >> "$LOGFILE" 2>&1; then
+  ok "OK  - no binary needs a newer kernel than the minimum (table: ${MINK_TABLE})"
+else
+  warn "FAIL - a binary needs a newer kernel than the minimum supported kernel:"
+  grep -F 'FAIL' "$MINK_TABLE" | sed 's/^/         /' >&2 || tail -n 3 "$LOGFILE" | sed 's/^/         /' >&2
+  PASS=0
+fi
+
 # Ansible result: use the PLAY RECAP (authoritative). We do NOT count loose
 # 'fatal:'/'FAILED!' lines, because block/rescue tasks (e.g. the WiFi-AP probe
 # 'iw list', absent under proot) print those but end up rescued/ignored ->
