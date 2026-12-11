@@ -346,3 +346,24 @@ jobs:
 
     - name: Run the kernel matrix
       run: bash tools/proot-builder/kernel-matrix/run-kernel-matrix.sh --jnilibs "${{ github.workspace }}/artifacts"
+
+  # K2GO-613: no file of the bundle may need a newer kernel than the minimum supported kernel
+  # (tools/rootfs-builder/min-kernel.txt). It reads only the ELF notes, so it ends in seconds, before
+  # the smoke test and the kernel matrix; it does not stop them. Static bionic files have no kernel
+  # note: the kernel matrix tests them. A failure blocks the publish job of bins-1-build.yml.
+  min-kernel:
+    name: Minimum kernel of each binary (K2GO-613)
+    needs: assemble
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout project code
+      uses: actions/checkout@v5
+
+    - name: Download freshly built binaries
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ inputs.artifact-prefix }}termux-ninja-binaries
+        path: ${{ github.workspace }}/artifacts
+
+    - name: Scan the bundle
+      run: python3 tools/rootfs-builder/min_kernel_scan.py --root "${{ github.workspace }}/artifacts" --summary "$GITHUB_STEP_SUMMARY" --title "Minimum kernel of each bundled binary (K2GO-613)"
