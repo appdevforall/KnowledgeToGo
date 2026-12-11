@@ -18,7 +18,7 @@ means a chain: run the steps in order, or one step calls the next. `Test+` marks
 | Bins: build + test (called) | `bins-build-test.yml` | Called by Bins step 1 (pinned sources) and by the Bins canary (pinned and newest upstream) | Nothing (build, smoke test, kernel matrix; the bundle is a run artifact. The smoke test takes an arm64 node that runs 32-bit ARM code first, up to 6 tries, and the build starts only then) |
 | Bins: weekly canary | `bins-canary.yml` | Weekly (Sunday) and manual | Nothing (builds and tests two times: with the pins, and with termux-packages HEAD and the newest builder image; a failed run is the alert) |
 | Content: publish catalogs | `content-catalogs.yml` | Weekly (Monday) and manual | Content catalogs on R2 |
-| Deps: mirror upstream to R2 | `deps-upstream-mirror.yml` | Weekly (Sunday) and manual | Backup copy of upstream build deps on R2 |
+| Deps: mirror upstream to R2 | `deps-upstream-mirror.yml` | kiwix-tools: weekly (Sunday) and manual. termux sources: after each run of Bins step 1 and of the Bins canary, or manual with a run ID | Backup copy of upstream build deps on R2 (`upstream/`); nothing is deleted |
 | RootFS: 1. pre-build tests | `rootfs-1-prebuild-tests.yml` | Each PR to `main`; also called by step 2 | Nothing (checks only) |
 | RootFS: 2. bake + upload | `rootfs-2-bake.yml` | Manual (`test`, `dev`, `publish` modes) | `test`: nothing. `dev`: `dev_latest_*` on R2. `publish`: stable `latest_*` (production) |
 | RootFS: 3. promote | `rootfs-3-promote.yml` | Manual (dry run by default) | Copies `dev_latest_*` (or a dated image) to the stable `latest_*` |

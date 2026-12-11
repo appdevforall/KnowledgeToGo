@@ -180,6 +180,17 @@ jobs:
           echo "::warning::$pkg: $host failed, the build used the K2Go copy"
         done
 
+    # K2GO-622: "Deps: mirror upstream to R2" reads this list after the run and copies each new
+    # source to R2. Also after a failed build: the sources that came are already on the list.
+    - name: Save the list of the sources of this ABI
+      if: always()
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ inputs.artifact-prefix }}termux-sources-${{ matrix.abi }}
+        path: ${{ github.workspace }}/termux-build/termux-packages/output/iiab-sources/sources.tsv
+        if-no-files-found: ignore
+        retention-days: ${{ inputs.retention-days }}
+
     - name: Save this ABI's binaries
       uses: actions/upload-artifact@v6
       with:

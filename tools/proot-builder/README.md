@@ -30,7 +30,15 @@ SHA-256 check applies to the copy too, so a file from the copy is the same file.
 - Each build writes `output/iiab-sources/sources.tsv` (package, URL, SHA-256) in the checkout,
   and `copies.tsv` for each source that came from the copy. The job summary shows the copies.
 - `TERMUX_SOURCE_COPY=off`: the original hosts only. The canary of the newest upstream uses it.
-- Self-test (no network): `test-source-copy.sh`.
+- `mirror-sources.sh <sources.tsv>` puts each missing source on R2 and fails when a source is
+  still missing. Nothing on R2 is deleted, so the sources of every pin stay. Each Bins build
+  saves its `sources.tsv` as an artifact, and `deps-upstream-mirror.yml` runs the script after
+  each run of Bins step 1 and of the canary. So the newest canary copies the sources of a
+  future pin before the pin moves, and the first build of a new pin has the copy too.
+- The mirror downloads each new source again from its original host. A red mirror run can be
+  a host that is down at that time (the next run copies it), or an original file that changed
+  (its SHA-256 no longer matches the recipe).
+- Self-tests (no network): `test-source-copy.sh`, `test-mirror-sources.sh`.
 
 ## Old kernels: the NDK r30 arc4random and rename
 A static binary carries the libc.a of the NDK, not the libc of the phone. The NDK r30

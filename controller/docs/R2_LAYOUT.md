@@ -41,6 +41,7 @@ Public at the R2 dev URL in the repository variable `ROOTFS_PUBLIC_BASE`
 | `latest_<tier>_<abi>.meta4`, `latest_<tier>_<abi>.installed` | Stable pointers to the current image | `rootfs-2-bake.yml` | Overwritten, last |
 | `build-<tier>-<abi>.log`, `PUBLISH_QUEUE.tsv` | Installer logs (input for the size catalogs) and the publish queue | `rootfs-2-bake.yml` | Overwritten |
 | `proot-distro-v<version>/` | Debian base from the proot-distro release (+ `.sha256`) | `rootfs-2-bake.yml` (seeded once) | Static |
+| `upstream/termux-src/<sha256>/<file>` | Copy of each termux source of the native binaries build. The key carries the checksum, so there is no sidecar | `deps-upstream-mirror.yml` (K2GO-622) | Written once per file, never deleted |
 
 ## Code on the Go build assets
 
