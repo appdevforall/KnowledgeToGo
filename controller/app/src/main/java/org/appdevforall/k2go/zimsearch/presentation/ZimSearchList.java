@@ -97,7 +97,6 @@ public final class ZimSearchList {
         LinearLayout row = new LinearLayout(ctx);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(dp(ctx, 48));
         row.setBaselineAligned(false);
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -106,6 +105,7 @@ public final class ZimSearchList {
 
         LinearLayout.LayoutParams left = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.6f);
         if (s.showLanguageFilter()) {
+            row.setMinimumHeight(dp(ctx, 48));   // the touch target of the check box; no extra room without it
             MaterialCheckBox box = new MaterialCheckBox(ctx);
             box.setText(ctx.getString(R.string.k2go_zsearch_only_lang_fmt, ZimLanguageName.of(ctx, s.language)));
             K2GoText.apply(box, R.style.TextAppearance_K2Go_Label, R.color.k2go_ink, false);
