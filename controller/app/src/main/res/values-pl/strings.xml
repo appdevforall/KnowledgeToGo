@@ -1289,9 +1289,9 @@
     <string name="disk_guard_firehose_body">Jedna z usług biblioteki zbyt szybko zapełniała pamięć. Knowledge to Go ją zatrzymał i ponownie uruchomił bibliotekę. Nie musisz nic robić. Dotknij, aby wysłać raport.</string>
     <string name="k2go_maps_dl_title">Pobieranie danych mapy</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Wygląda na to, że używasz danych komórkowych</string>
-    <string name="k2go_netpolicy_metered_msg">To pobieranie używa danych komórkowych. Może wiązać się z kosztami lub wyczerpać pakiet danych. Czy chcesz kontynuować?</string>
-    <string name="k2go_netpolicy_continue">Kontynuuj na danych</string>
+    <string name="k2go_netpolicy_metered_title">Używasz danych komórkowych</string>
+    <string name="k2go_netpolicy_metered_msg">To działanie używa tego połączenia. Może wiązać się z kosztami lub wyczerpać pakiet danych. Czy chcesz kontynuować?</string>
+    <string name="k2go_netpolicy_continue">Mimo to kontynuuj</string>
     <string name="k2go_netpolicy_not_now">Nie teraz</string>
     <string name="k2go_netpolicy_offline">Brak sieci. Połącz się z Wi-Fi, aby pobrać.</string>
     <string name="k2go_netpolicy_switched_title">Twoje urządzenie przełączyło się na dane komórkowe</string>
@@ -1734,5 +1734,7 @@
     <string name="k2go_feedback_show_button">Pokazuj przycisk opinii na każdym ekranie</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ta sieć Wi-Fi ma limit danych</string>
     <string name="k2go_netpolicy_switched_title_other">Twoje urządzenie używa połączenia z limitem danych</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Ta sieć Wi-Fi ma limit danych</string>
+    <string name="k2go_netpolicy_metered_title_other">To połączenie ma limit danych</string>
     <string name="k2go_mod_install_failed_notif_title">Nie udało się zainstalować niektórych modułów:</string>
 </resources>

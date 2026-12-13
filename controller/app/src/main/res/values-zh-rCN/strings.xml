@@ -1280,9 +1280,9 @@
     <string name="disk_guard_firehose_body">图书馆的一项服务填满存储空间的速度过快。Knowledge to Go 已将其停止并重新启动图书馆。您无需执行任何操作。点按以发送报告。</string>
     <string name="k2go_maps_dl_title">正在下载地图数据</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">您似乎正在使用移动数据</string>
-    <string name="k2go_netpolicy_metered_msg">此下载会使用移动数据。可能产生费用或用尽您的套餐流量。是否继续？</string>
-    <string name="k2go_netpolicy_continue">使用数据继续</string>
+    <string name="k2go_netpolicy_metered_title">您正在使用移动数据</string>
+    <string name="k2go_netpolicy_metered_msg">此操作会使用此连接。可能产生费用或用尽您的套餐流量。是否继续？</string>
+    <string name="k2go_netpolicy_continue">仍要继续</string>
     <string name="k2go_netpolicy_not_now">暂不</string>
     <string name="k2go_netpolicy_offline">无网络。请连接 Wi-Fi 以下载。</string>
     <string name="k2go_netpolicy_switched_title">您的设备已切换到移动数据</string>
@@ -1722,5 +1722,7 @@
     <string name="k2go_feedback_show_button">在每个屏幕上显示反馈按钮</string>
     <string name="k2go_netpolicy_switched_title_wifi">此 Wi-Fi 网络有流量限制</string>
     <string name="k2go_netpolicy_switched_title_other">您的设备正在使用有流量限制的连接</string>
+    <string name="k2go_netpolicy_metered_title_wifi">此 Wi-Fi 网络有流量限制</string>
+    <string name="k2go_netpolicy_metered_title_other">此连接有流量限制</string>
     <string name="k2go_mod_install_failed_notif_title">部分模块无法安装：</string>
 </resources>

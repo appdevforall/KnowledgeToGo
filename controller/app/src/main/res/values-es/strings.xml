@@ -1355,9 +1355,9 @@
     <string name="disk_guard_firehose_body">Un servicio de la biblioteca estaba llenando tu almacenamiento demasiado rápido. Knowledge to Go lo detuvo y volvió a iniciar la biblioteca. No necesitas hacer nada. Toca para enviar un reporte.</string>
     <string name="k2go_maps_dl_title">Descargando datos del mapa</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Parece que estás usando datos móviles</string>
-    <string name="k2go_netpolicy_metered_msg">Esta descarga usa datos móviles. Puede tener costo o agotar tu plan de datos. ¿Deseas continuar?</string>
-    <string name="k2go_netpolicy_continue">Continuar con datos</string>
+    <string name="k2go_netpolicy_metered_title">Estás usando datos móviles</string>
+    <string name="k2go_netpolicy_metered_msg">Esta acción usa esta conexión. Puede tener costo o agotar tu plan de datos. ¿Deseas continuar?</string>
+    <string name="k2go_netpolicy_continue">Continuar de todos modos</string>
     <string name="k2go_netpolicy_not_now">Ahora no</string>
     <string name="k2go_netpolicy_offline">Sin red. Conéctate a Wi-Fi para descargar.</string>
     <string name="k2go_netpolicy_switched_title">Tu dispositivo cambió a datos móviles</string>
@@ -1799,5 +1799,7 @@
     <string name="k2go_feedback_show_button">Mostrar el botón de comentarios en cada pantalla</string>
     <string name="k2go_netpolicy_switched_title_wifi">Esta red Wi-Fi tiene un límite de datos</string>
     <string name="k2go_netpolicy_switched_title_other">Tu dispositivo está en una conexión con límite de datos</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Esta red Wi-Fi tiene un límite de datos</string>
+    <string name="k2go_netpolicy_metered_title_other">Esta conexión tiene un límite de datos</string>
     <string name="k2go_mod_install_failed_notif_title">No se pudieron instalar algunos módulos:</string>
 </resources>

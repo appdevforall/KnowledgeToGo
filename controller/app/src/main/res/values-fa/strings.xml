@@ -1279,9 +1279,9 @@
     <string name="disk_guard_firehose_body">یکی از سرویس‌های کتابخانه فضای ذخیره‌سازی شما را خیلی سریع پر می‌کرد. Knowledge to Go آن را متوقف کرد و کتابخانه را دوباره راه‌اندازی کرد. لازم نیست کاری انجام دهید. برای ارسال گزارش ضربه بزنید.</string>
     <string name="k2go_maps_dl_title">در حال دانلود داده‌های نقشه</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">به نظر می‌رسد از داده تلفن همراه استفاده می‌کنید</string>
-    <string name="k2go_netpolicy_metered_msg">این دانلود از داده تلفن همراه استفاده می‌کند. ممکن است هزینه داشته باشد یا بسته داده شما را تمام کند. آیا می‌خواهید ادامه دهید؟</string>
-    <string name="k2go_netpolicy_continue">ادامه با داده تلفن همراه</string>
+    <string name="k2go_netpolicy_metered_title">شما از داده تلفن همراه استفاده می‌کنید</string>
+    <string name="k2go_netpolicy_metered_msg">این کار از این اتصال استفاده می‌کند. ممکن است هزینه داشته باشد یا بسته داده شما را تمام کند. آیا می‌خواهید ادامه دهید؟</string>
+    <string name="k2go_netpolicy_continue">با این حال ادامه بده</string>
     <string name="k2go_netpolicy_not_now">الان نه</string>
     <string name="k2go_netpolicy_offline">شبکه‌ای وجود ندارد. برای دانلود به Wi-Fi متصل شوید.</string>
     <string name="k2go_netpolicy_switched_title">دستگاه شما به داده تلفن همراه تغییر کرد</string>
@@ -1722,5 +1722,7 @@
     <string name="k2go_feedback_show_button">نمایش دکمه بازخورد در هر صفحه</string>
     <string name="k2go_netpolicy_switched_title_wifi">این شبکه Wi-Fi محدودیت داده دارد</string>
     <string name="k2go_netpolicy_switched_title_other">دستگاه شما به اتصالی با محدودیت داده وصل است</string>
+    <string name="k2go_netpolicy_metered_title_wifi">این شبکه Wi-Fi محدودیت داده دارد</string>
+    <string name="k2go_netpolicy_metered_title_other">این اتصال محدودیت داده دارد</string>
     <string name="k2go_mod_install_failed_notif_title">برخی ماژول‌ها نصب نشدند:</string>
 </resources>
