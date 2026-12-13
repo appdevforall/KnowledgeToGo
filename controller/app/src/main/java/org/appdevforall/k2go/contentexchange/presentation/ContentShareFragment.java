@@ -34,6 +34,7 @@ import org.appdevforall.k2go.hotspot.HotspotMode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
+import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
 import org.appdevforall.k2go.redesign.CodeText;
 import org.appdevforall.k2go.redesign.QrSection;
 import org.appdevforall.k2go.redesign.SegmentedTabs;
@@ -65,6 +66,8 @@ public class ContentShareFragment extends Fragment {
 
     private final ShareSession session = ContentShareService.session();
     private final LocalHotspotManager hs = LocalHotspotManager.get();
+    // K2GO-641: the shared "Wi-Fi is off" prompt, shown once while the hotspot is parked on NEEDS_WIFI.
+    private BrandDialog.Handle wifiPrompt;
 
     /** One-shot guard so a re-entrant render() does not schedule the back-pop twice (K2GO-427). */
     private boolean leaving;
@@ -185,6 +188,8 @@ public class ContentShareFragment extends Fragment {
         if (secReceive != null) {
             secReceive.stopPending();
         }
+        // K2GO-641: drop the Wi-Fi-off dialog so its window cannot leak past the view.
+        if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
         leaving = false;
         super.onDestroyView();
     }
@@ -261,6 +266,23 @@ public class ContentShareFragment extends Fragment {
         if (hotspot) {
             if (!LocalHotspotManager.isSupported()) {
                 showModeStatus(R.string.k2go_cx_share_hotspot_unsupported, R.string.k2go_connect_try_wifi);
+                return;
+            }
+            // K2GO-641: Wi-Fi Direct cannot form a group with Wi-Fi off, so the manager parked on
+            // NEEDS_WIFI instead of silently falling back to a random-credential hotspot. Offer the choice.
+            if (phase == LocalHotspotManager.Phase.NEEDS_WIFI) {
+                if (LocalHotspotManager.isWifiEnabled(requireContext())) {
+                    // The user turned Wi-Fi on and came back: close the prompt and re-attempt. start()
+                    // now takes the Wi-Fi Direct path; render() reruns as the state advances.
+                    if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
+                    mode().resume();
+                    showModeStatus(R.string.k2go_cx_share_starting_hotspot, 0);
+                    return;
+                }
+                showModeStatus(R.string.k2go_hotspot_wifi_off_title, R.string.k2go_hotspot_wifi_off_hint);
+                if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                    wifiPrompt = WifiOffPrompt.show(this, hs);
+                }
                 return;
             }
             if (phase == LocalHotspotManager.Phase.FAILED) {
