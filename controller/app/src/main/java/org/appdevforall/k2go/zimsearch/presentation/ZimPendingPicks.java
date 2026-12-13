@@ -59,6 +59,13 @@ public final class ZimPendingPicks {
         return null;
     }
 
+    /** Forgets the picks of one category, for example when its own screen opens. */
+    public void dropCategory(String category) {
+        String prefix = category + "|";
+        add.keySet().removeIf(k -> k.startsWith(prefix));
+        remove.removeIf(k -> k.startsWith(prefix));
+    }
+
     /** Writes the picks into the cart and forgets them. */
     public void applyTo(Map<String, Long> cart) {
         for (String k : remove) cart.remove(k);

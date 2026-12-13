@@ -60,4 +60,18 @@ public class ZimPendingPicksTest {
         assertNull(p.take(SE));
         assertEquals(0L, p.addedBytes());
     }
+
+    @Test public void dropCategoryForgetsOnlyThatCategory() {
+        ZimPendingPicks p = new ZimPendingPicks();
+        p.toggle(SE, 401L, false);
+        p.toggle(OLD, 3000L, true);
+        p.toggle("stack_exchange_extra|en|x", 5L, false);   // a key with the same start, other category
+        p.dropCategory("other");
+        assertFalse(p.isRemoved(OLD));
+        assertTrue(p.isSelected(OLD, true));
+        p.dropCategory("stack_exchange");
+        assertFalse(p.isSelected(SE, false));
+        assertTrue("the prefix is the whole category key", p.isSelected("stack_exchange_extra|en|x", false));
+        assertEquals(5L, p.addedBytes());
+    }
 }

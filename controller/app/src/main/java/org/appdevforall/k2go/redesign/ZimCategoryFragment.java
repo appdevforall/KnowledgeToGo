@@ -65,6 +65,7 @@ public class ZimCategoryFragment extends Fragment {
 
     private static final class Entry {
         final String key, creator, flavour; final long bytes; boolean checked;
+        boolean touched;   // K2GO-546: the user changed the check on this screen (a draft, not the cart)
         Entry(String key, String creator, String flavour, long bytes) {
             this.key = key; this.creator = creator; this.flavour = flavour; this.bytes = bytes;
         }
@@ -75,6 +76,7 @@ public class ZimCategoryFragment extends Fragment {
     private final List<Entry> entries = new ArrayList<>();
     // K2GO-546: search picks of other categories or languages wait for "Add to selection" too.
     private final ZimPendingPicks pending = new ZimPendingPicks();
+    private String entriesLang;   // the language that `entries` was built for
     private String view = "size";      // "size" | "name" | "group"
     private int sizeDir = -1;          // -1 largest first, +1 smallest first
     private int nameDir = 1;           // +1 A→Z, -1 Z→A
@@ -157,7 +159,10 @@ public class ZimCategoryFragment extends Fragment {
 
     /** (Re)build the entry list for the current project + language, then render. */
     private void rebuild() {
+        // The view is built again after a back from another screen or a language change: keep the checks.
+        parkOwnChecks();
         entries.clear();
+        entriesLang = lang;
         JSONObject data = KiwixCatalog.langData(catalog, project, lang);  // strict: this language only
         LinkedHashMap<String, Long> cart = cart();
         String prefix = project + "|" + lang + "|";
@@ -170,7 +175,7 @@ public class ZimCategoryFragment extends Fragment {
                 e.checked = cart.containsKey(prefix + k);
                 // A search pick of this language becomes an own check after a language change.
                 Boolean picked = pending.take(prefix + k);
-                if (picked != null) e.checked = picked;
+                if (picked != null) { e.checked = picked; e.touched = true; }
                 entries.add(e);
             }
         }
@@ -280,6 +285,8 @@ public class ZimCategoryFragment extends Fragment {
         @Override public void setOnlyMyLanguage(boolean on) { search.setOnlyMyLanguage(on); }
         @Override public void openCategory(String key) {
             if (key.equals(project)) { searchBox.setText(""); return; }
+            // That screen owns its files now: a pick kept here could undo what the user chooses there.
+            pending.dropCategory(key);
             if (getActivity() instanceof SetupLibraryActivity) ((SetupLibraryActivity) getActivity()).openZimCategory(key);
         }
         @Override public boolean isSelected(ZimFile f) {
@@ -291,6 +298,7 @@ public class ZimCategoryFragment extends Fragment {
             Entry e = ownEntry(f);
             if (e != null) {
                 e.checked = !e.checked;
+                e.touched = true;
             } else {
                 pending.toggle(f.selectionKey(), f.bytes, cart().containsKey(f.selectionKey()));
             }
@@ -396,6 +404,7 @@ public class ZimCategoryFragment extends Fragment {
         } else {
             content.setOnClickListener(v -> {
                 e.checked = !e.checked;
+                e.touched = true;
                 cb.setChecked(e.checked);   // fits is true in this branch
                 content.setBackground(e.checked ? selectedHighlight() : null);
                 name.setTypeface(null, e.checked ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
@@ -459,15 +468,17 @@ public class ZimCategoryFragment extends Fragment {
     }
 
     /**
-     * K2GO-546: before the language changes, the checks of this screen that differ from the cart
-     * become pending picks, so they still wait for "Add to selection" and are not lost.
+     * K2GO-546: before the list is built again, the checks that the user changed on this screen
+     * become pending picks, so they still wait for "Add to selection" and are not lost. A check the
+     * user did not touch is read again from the cart, so a change made on another screen shows.
      */
     private void parkOwnChecks() {
+        if (entriesLang == null) return;
         LinkedHashMap<String, Long> cart = cart();
-        String prefix = project + "|" + lang + "|";
+        String prefix = project + "|" + entriesLang + "|";
         for (Entry en : entries) {
             boolean inCart = cart.containsKey(prefix + en.key);
-            if (en.checked != inCart) pending.toggle(prefix + en.key, en.bytes, inCart);
+            if (en.touched && en.checked != inCart) pending.toggle(prefix + en.key, en.bytes, inCart);
         }
     }
 
@@ -477,14 +488,12 @@ public class ZimCategoryFragment extends Fragment {
         if (codes.isEmpty()) return;
         ZimLanguageDialog.show(requireContext(), getString(R.string.k2go_zim_change),
                 codes, this::langDisplay, lang, code -> {
-                    parkOwnChecks();
                     lang = code;
                     if (getActivity() instanceof SetupLibraryActivity)
                         ((SetupLibraryActivity) getActivity()).setZimLang(lang);
                     search.setLanguage(lang);
                     rebuild();
                 }, getString(R.string.k2go_lang_follow_system), () -> {
-                    parkOwnChecks();
                     if (getActivity() instanceof SetupLibraryActivity)
                         ((SetupLibraryActivity) getActivity()).followSystemLang();
                     lang = (getActivity() instanceof SetupLibraryActivity)
