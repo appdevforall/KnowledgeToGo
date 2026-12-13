@@ -28,6 +28,17 @@ public class ApAddressTest {
     }
 
     @Test
+    public void group_iface_candidate_alone_resolves_without_the_last_resort() {
+        // K2GO-641: the Samsung A16 (One UI) group lands on p2p-wlan0-0, which the full interface
+        // enumeration cannot see on Android 11+, so the general scan yields nothing. The by-name read
+        // of that KNOWN interface supplies this single candidate; the hinted pass resolves the real GO
+        // IPv4, so the manager never needs its logged 192.168.49.1 last resort.
+        List<Candidate> cs = Collections.singletonList(
+                c("p2p-wlan0-0", "192.168.49.1", true, true, false));
+        assertEquals("192.168.49.1", ApAddress.pick(cs, "p2p-wlan0-0", null));
+    }
+
+    @Test
     public void hint_is_trusted_even_with_an_odd_non_site_local_subnet() {
         // The OnePlus/LineageOS lesson: read the real assigned IP, do not assume a subnet.
         List<Candidate> cs = Collections.singletonList(

@@ -47,25 +47,25 @@ import android.util.Log;
 
 import androidx.annotation.RequiresApi;
 
+import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
+
 /** Preferred on-phone AP: a fixed-credential Wi-Fi Direct group. See the file header. API 29+. */
 @RequiresApi(29)
 public final class WifiDirectHotspotManager {
 
     private static final String TAG = "IIAB-WifiDirect";
-    private static final int GROUP_POLLS = 20;            // x500ms: wait for the group owner to form
+    private static final int ADDRESS_POLLS = 20;          // x500ms: wait for the group to get its IPv4
     private static final long START_TIMEOUT_MS = 20_000;  // overall start watchdog, guarantees a terminal
 
     /**
-     * The autonomous group owner's fixed IPv4. The Wi-Fi Direct spec pins the GO at this address
-     * through the group's embedded DHCP server, so a formed group is always reachable here, whatever
-     * the per-OEM group interface is named. K2GO-641: on some OEMs (for example the Samsung A16, whose
-     * GO lands on p2p-wlan0-0) this IPv4 is not visible to ConnectivityManager or java.net during the
-     * start window, so ApAddressResolver returned null and a working group was wrongly abandoned to
-     * LocalOnlyHotspot. Reporting the spec address reverses the "never guess 192.168.49.1" rule of
-     * K2GO-471 for the Wi-Fi Direct path only; the LocalOnlyHotspot path keeps the resolver because
-     * its address varies by phone.
+     * The Wi-Fi Direct spec fixes the autonomous group owner at this IPv4 through its embedded DHCP.
+     * It is NOT the primary source of the AP address (ApAddressResolver is, per ADR-ap-ip-resolution):
+     * it is a LOGGED LAST RESORT, used only when the group HAS formed but the resolver could not read
+     * its address within budget on this OEM (K2GO-641: the group interface is not enumerable on some
+     * Android 11+ builds). The group is kept, not torn down, and the fallback is logged with the device
+     * identity so the OEMs that need it are known.
      */
-    private static final String WIFI_DIRECT_GO_ADDRESS = "192.168.49.1";
+    private static final String GO_ADDRESS_LAST_RESORT = "192.168.49.1";
 
     /** Results flow back here; all callbacks run on the main thread, exactly one terminal per start(). */
     public interface Callbacks {
@@ -156,7 +156,7 @@ public final class WifiDirectHotspotManager {
         if (runState == RunState.STOPPED || mgr == null || channel == null) return;   // stopped mid-start
         try {
             mgr.createGroup(channel, config, new WifiP2pManager.ActionListener() {
-                @Override public void onSuccess() { pollForGroup(GROUP_POLLS); }
+                @Override public void onSuccess() { pollForAddress(ADDRESS_POLLS); }
                 @Override public void onFailure(int reason) { fail(reasonText(reason)); }
             });
         } catch (SecurityException e) {
@@ -164,24 +164,38 @@ public final class WifiDirectHotspotManager {
         }
     }
 
-    // The group owner forms a beat after onSuccess; poll briefly for it, not for an enumerable address.
+    // The group reports its interface and address a beat after onSuccess; poll briefly.
     @SuppressLint("MissingPermission")
-    private void pollForGroup(final int triesLeft) {
+    private void pollForAddress(final int triesLeft) {
         if (runState == RunState.STOPPED || mgr == null || channel == null) return;   // stopped mid-start
         try {
             mgr.requestGroupInfo(channel, group -> {
                 if (runState == RunState.STOPPED) return;
-                if (group != null) {
-                    // K2GO-641: the group is formed, so it is reachable at the spec GO address. Report
-                    // that directly instead of waiting on ApAddressResolver, which cannot see the group
-                    // interface on some OEMs and would abandon a working group (see WIFI_DIRECT_GO_ADDRESS).
+                // K2GO-471: resolve through the one producer (framework-authoritative + java.net),
+                // hinting the group interface, instead of a private getByName scan here.
+                String ip = (group == null) ? null : ApAddressResolver.resolveOnce(app, group.getInterface());
+                if (group != null && ip != null) {
                     runState = RunState.UP;
                     cancelWatchdog();
                     watchGroup();
-                    Log.i(TAG, "group up: " + group.getNetworkName() + " at " + WIFI_DIRECT_GO_ADDRESS);
-                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), WIFI_DIRECT_GO_ADDRESS);
+                    Log.i(TAG, "group up: " + group.getNetworkName() + " at " + ip);
+                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), ip);
                 } else if (triesLeft > 0) {
-                    main.postDelayed(() -> pollForGroup(triesLeft - 1), 500);
+                    main.postDelayed(() -> pollForAddress(triesLeft - 1), 500);
+                } else if (group != null) {
+                    // K2GO-641: the group HAS formed but the resolver stayed blind to its address on
+                    // this OEM (the group interface is not enumerable on some Android 11+ builds). Keep
+                    // the working group and report the spec GO address as a LOGGED last resort, instead
+                    // of tearing a live group down into a LocalOnlyHotspot. Log the device identity so
+                    // the OEMs that hit this are known (ADR-ap-ip-resolution: 49.1 is logged, not silent).
+                    runState = RunState.UP;
+                    cancelWatchdog();
+                    watchGroup();
+                    Log.w(TAG, "address resolver blind on " + group.getInterface()
+                            + "; using the spec GO address " + GO_ADDRESS_LAST_RESORT
+                            + " [" + Build.MANUFACTURER + " " + Build.MODEL
+                            + ", Android " + Build.VERSION.RELEASE + " / API " + Build.VERSION.SDK_INT + "]");
+                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), GO_ADDRESS_LAST_RESORT);
                 } else {
                     // The group never formed (requestGroupInfo kept returning null). Remove any partial
                     // group FIRST, then fail: the fallback must not start a LocalOnlyHotspot while this

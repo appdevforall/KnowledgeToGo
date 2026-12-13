@@ -42,6 +42,7 @@ public final class ApAddressResolver {
         List<ApAddress.Candidate> candidates = new ArrayList<>(NetworkInterfaces.candidates());  // one scan
         String wifiIp = stationWifiIp(ctx, candidates);              // excluded so we never serve the join net
         candidates.addAll(linkPropertyCandidates(ctx));              // framework-authoritative source
+        candidates.addAll(NetworkInterfaces.namedCandidates(ifaceHint));  // K2GO-641: by-name read of the group iface
         return ApAddress.pick(candidates, ifaceHint, wifiIp);
     }
 

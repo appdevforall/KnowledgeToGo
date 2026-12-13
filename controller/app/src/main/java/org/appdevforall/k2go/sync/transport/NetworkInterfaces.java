@@ -47,6 +47,35 @@ public final class NetworkInterfaces {
     }
 
     /**
+     * The IPv4 candidates of ONE interface looked up by name with {@code NetworkInterface.getByName}.
+     * K2GO-641: the full {@link #candidates()} enumeration ({@code getNetworkInterfaces}) is blocked
+     * for the Wi-Fi Direct group interface on some Android 11+ builds (Samsung One UI: p2p-wlan0-0),
+     * but a by-name lookup of that KNOWN interface, whose name the framework handed us, can still read
+     * its address. Feeding this through {@link ApAddress#pick} lets the resolver find the real GO IPv4
+     * with no guess, so the manager's logged last resort stays a true last resort. Best-effort: any
+     * denial or missing interface yields an empty list.
+     */
+    public static List<ApAddress.Candidate> namedCandidates(String name) {
+        List<ApAddress.Candidate> out = new ArrayList<>();
+        if (name == null || name.isEmpty()) return out;
+        try {
+            NetworkInterface intf = NetworkInterface.getByName(name);
+            if (intf == null) return out;
+            // A formed group interface we were handed is up; if isUp() itself is denied, treat it as up
+            // (we only reach here after requestGroupInfo returned a formed group).
+            boolean up;
+            try { up = intf.isUp(); } catch (Exception e) { up = true; }
+            for (InetAddress addr : Collections.list(intf.getInetAddresses())) {
+                if (!(addr instanceof Inet4Address)) continue;
+                out.add(new ApAddress.Candidate(name, addr.getHostAddress(), up,
+                        addr.isSiteLocalAddress(), addr.isLoopbackAddress()));
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    /**
      * The wlan0 IPv4 from a candidate list, or null. Only the fallback of
      * {@code ApAddressResolver.resolveStationWifiIp}, when ConnectivityManager cannot be read: some
      * phones run the LocalOnlyHotspot on wlan0 (K2GO-615).
