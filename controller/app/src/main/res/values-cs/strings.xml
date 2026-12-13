@@ -1733,4 +1733,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Pouze v jazyce %1$s</string>
     <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">SOUBORY ZIM</string>
+    <string name="k2go_zsearch_count">Výsledky: %1$d</string>
 </resources>

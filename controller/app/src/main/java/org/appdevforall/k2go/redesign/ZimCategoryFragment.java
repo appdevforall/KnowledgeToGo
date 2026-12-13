@@ -203,7 +203,7 @@ public class ZimCategoryFragment extends Fragment {
         boolean searching = st != null && st.searching();
         sortRow.setVisibility(searching ? View.GONE : View.VISIBLE);
         if (searching) {
-            count.setText(getString(R.string.k2go_zc_count_results, st.resultCount()));
+            count.setText(getString(R.string.k2go_zsearch_count, st.resultCount()));
             ZimSearchList.render(requireContext(), list, st, searchActions);
             updateTotals();
             return;
@@ -418,14 +418,16 @@ public class ZimCategoryFragment extends Fragment {
         return v;
     }
 
-    private long checkedMb() {
+    private long checkedBytes() {
         long b = 0;
         for (Entry e : entries) if (e.checked) b += e.bytes;
-        return b / (1024L * 1024L);
+        return b;
     }
 
     private void updateTotals() {
-        long sel = checkedMb();
+        // K2GO-546: labels from bytes, so a file below 1 MB does not read as "0 MB".
+        long selBytes = checkedBytes();
+        long sel = selBytes / (1024L * 1024L);
         long others = 0;
         String prefix = project + "|" + lang + "|";
         for (java.util.Map.Entry<String, Long> en : cart().entrySet())
@@ -434,8 +436,8 @@ public class ZimCategoryFragment extends Fragment {
         long used = Math.max(0, totalMb - freeMb);
         int pct = totalMb > 0 ? (int) Math.min(100, Math.round((used + othersMb + sel) * 100.0 / totalMb)) : 0;
         bar.setProgress(pct);
-        freeLabel.setText(getString(R.string.k2go_zim_storage_fmt, gb(used), gb(othersMb + sel), gb(freeMb)));
-        add.setText(getString(R.string.k2go_zc_add_fmt, gb(sel)));
+        freeLabel.setText(getString(R.string.k2go_zim_storage_fmt, gb(used), ByteFormatter.humanBytes(others + selBytes), gb(freeMb)));
+        add.setText(getString(R.string.k2go_zc_add_fmt, ByteFormatter.humanBytes(selBytes)));
         add.setOnClickListener(v -> commit());
     }
 

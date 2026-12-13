@@ -1726,4 +1726,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Лише мовою %1$s</string>
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРІЇ</string>
     <string name="k2go_zsearch_hdr_files">ФАЙЛИ ZIM</string>
+    <string name="k2go_zsearch_count">Результати: %1$d</string>
 </resources>

@@ -15,9 +15,11 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -51,6 +53,7 @@ public final class ZimSearchList {
     }
 
     public static void render(Context ctx, LinearLayout list, ZimSearchUiState s, Actions actions) {
+        keepScroll(list);
         list.removeAllViews();
         ZimSearchResult r = s.result;
         if (r == null) return;
@@ -222,5 +225,20 @@ public final class ZimSearchList {
 
     private static int dp(Context ctx, int dp) {
         return Math.round(dp * ctx.getResources().getDisplayMetrics().density);
+    }
+
+    /**
+     * The list is drawn again after each change (a check, Load more). Keep the screen where the
+     * user is, so the new rows of Load more show below the button and a tap does not move the page.
+     */
+    private static void keepScroll(View list) {
+        for (ViewParent p = list.getParent(); p != null; p = p.getParent()) {
+            if (p instanceof ScrollView) {
+                ScrollView sv = (ScrollView) p;
+                int y = sv.getScrollY();
+                sv.post(() -> sv.scrollTo(0, y));
+                return;
+            }
+        }
     }
 }

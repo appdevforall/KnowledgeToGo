@@ -1801,4 +1801,5 @@
     <string name="k2go_zsearch_only_lang_fmt">केवल %1$s में</string>
     <string name="k2go_zsearch_hdr_categories">श्रेणियाँ</string>
     <string name="k2go_zsearch_hdr_files">ZIM फ़ाइलें</string>
+    <string name="k2go_zsearch_count">परिणाम: %1$d</string>
 </resources>

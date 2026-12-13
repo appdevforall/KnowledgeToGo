@@ -1724,4 +1724,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Yalnızca %1$s</string>
     <string name="k2go_zsearch_hdr_categories">KATEGORİLER</string>
     <string name="k2go_zsearch_hdr_files">ZIM DOSYALARI</string>
+    <string name="k2go_zsearch_count">Sonuçlar: %1$d</string>
 </resources>

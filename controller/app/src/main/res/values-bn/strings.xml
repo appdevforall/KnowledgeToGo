@@ -1737,4 +1737,5 @@
     <string name="k2go_zsearch_only_lang_fmt">শুধু %1$s ভাষায়</string>
     <string name="k2go_zsearch_hdr_categories">বিভাগ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ফাইল</string>
+    <string name="k2go_zsearch_count">ফলাফল: %1$d</string>
 </resources>

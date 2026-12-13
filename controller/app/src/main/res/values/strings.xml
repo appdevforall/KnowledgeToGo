@@ -1990,4 +1990,6 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIES</string>
     <!-- K2GO-546: ZIM search results: section header above the matching ZIM files (caps, like the other ZIM headers). -->
     <string name="k2go_zsearch_hdr_files">ZIM FILES</string>
+    <!-- K2GO-546: ZIM search: the number of results (categories and files). %1$d = the number. A sentence that does not depend on the number. -->
+    <string name="k2go_zsearch_count">Results: %1$d</string>
 </resources>

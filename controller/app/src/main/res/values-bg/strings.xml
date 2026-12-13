@@ -1731,4 +1731,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Само на %1$s</string>
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИИ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ФАЙЛОВЕ</string>
+    <string name="k2go_zsearch_count">Резултати: %1$d</string>
 </resources>

@@ -1737,4 +1737,5 @@
     <string name="k2go_zsearch_only_lang_fmt">ફક્ત %1$s માં</string>
     <string name="k2go_zsearch_hdr_categories">શ્રેણીઓ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ફાઇલો</string>
+    <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
 </resources>

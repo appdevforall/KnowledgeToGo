@@ -1743,4 +1743,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Tik %1$s kalba</string>
     <string name="k2go_zsearch_hdr_categories">KATEGORIJOS</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAILAI</string>
+    <string name="k2go_zsearch_count">Rezultatai: %1$d</string>
 </resources>

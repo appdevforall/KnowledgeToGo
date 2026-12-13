@@ -1738,4 +1738,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Само на језику %1$s</string>
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИЈЕ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ДАТОТЕКЕ</string>
+    <string name="k2go_zsearch_count">Резултати: %1$d</string>
 </resources>

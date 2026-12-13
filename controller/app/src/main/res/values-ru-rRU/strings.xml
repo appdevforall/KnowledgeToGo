@@ -1802,4 +1802,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Только на языке %1$s</string>
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИИ</string>
     <string name="k2go_zsearch_hdr_files">ФАЙЛЫ ZIM</string>
+    <string name="k2go_zsearch_count">Результаты: %1$d</string>
 </resources>

@@ -1801,4 +1801,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Solo en %1$s</string>
     <string name="k2go_zsearch_hdr_categories">CATEGORÍAS</string>
     <string name="k2go_zsearch_hdr_files">ARCHIVOS ZIM</string>
+    <string name="k2go_zsearch_count">Resultados: %1$d</string>
 </resources>

@@ -1728,4 +1728,5 @@
     <string name="k2go_zsearch_only_lang_fmt">فقط باللغة %1$s</string>
     <string name="k2go_zsearch_hdr_categories">الفئات</string>
     <string name="k2go_zsearch_hdr_files">ملفات ZIM</string>
+    <string name="k2go_zsearch_count">النتائج: %1$d</string>
 </resources>

@@ -34,6 +34,7 @@ import com.google.android.material.chip.Chip;
 
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.applang.data.ContentLanguage;
+import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
 import org.appdevforall.k2go.zimsearch.domain.ZimFile;
 import org.appdevforall.k2go.zimsearch.presentation.ZimLanguageName;
@@ -158,23 +159,25 @@ public class ZimLandingFragment extends Fragment {
         return ZimLanguageName.of(requireContext(), code);
     }
 
-    private long selectionMb() {
+    private long selectionBytes() {
         if (!(getActivity() instanceof SetupLibraryActivity)) return 0;
         long bytes = 0;
         for (Long b : ((SetupLibraryActivity) getActivity()).getZimCart().values()) bytes += b;
-        return bytes / (1024L * 1024L);
+        return bytes;
     }
 
     private void updateStorage() {
-        long sel = selectionMb();
+        // K2GO-546: keep the bytes for the label and the button; whole MB made a file below 1 MB read as "0 MB".
+        long selBytes = selectionBytes();
+        long sel = selBytes / (1024L * 1024L);
         long used = Math.max(0, totalMb - freeMb);
         int pct = totalMb > 0 ? (int) Math.min(100, Math.round((used + sel) * 100.0 / totalMb)) : 0;
         storageBar.setProgress(pct);
-        storageLabel.setText(getString(R.string.k2go_zim_storage_fmt, gb(used), gb(sel), gb(freeMb)));
+        storageLabel.setText(getString(R.string.k2go_zim_storage_fmt, gb(used), ByteFormatter.humanBytes(selBytes), gb(freeMb)));
         if (review != null) {
             // Always present; disabled at 0 MB until something is selected.
-            review.setEnabled(sel > 0);
-            review.setText(getString(R.string.k2go_zim_review_fmt, gb(sel)));
+            review.setEnabled(selBytes > 0);
+            review.setText(getString(R.string.k2go_zim_review_fmt, ByteFormatter.humanBytes(selBytes)));
         }
     }
 
@@ -195,6 +198,8 @@ public class ZimLandingFragment extends Fragment {
         chipScroll.setVisibility(searching ? View.GONE : View.VISIBLE);
         status.setText("");
         if (searching) {
+            // The count fills the status line, the same text as on the category screen.
+            if (st.result != null) status.setText(getString(R.string.k2go_zsearch_count, st.resultCount()));
             ZimSearchList.render(requireContext(), cats, st, searchActions);
             return;
         }

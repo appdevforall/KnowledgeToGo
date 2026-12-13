@@ -1734,4 +1734,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Bare på %1$s</string>
     <string name="k2go_zsearch_hdr_categories">KATEGORIER</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FILER</string>
+    <string name="k2go_zsearch_count">Resultater: %1$d</string>
 </resources>

@@ -1744,4 +1744,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Yalnız %1$s dilində</string>
     <string name="k2go_zsearch_hdr_categories">KATEQORİYALAR</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAYLLARI</string>
+    <string name="k2go_zsearch_count">Nəticələr: %1$d</string>
 </resources>

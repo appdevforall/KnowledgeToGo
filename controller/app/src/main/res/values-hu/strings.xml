@@ -1724,4 +1724,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Csak %1$s nyelven</string>
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIÁK</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FÁJLOK</string>
+    <string name="k2go_zsearch_count">Találatok: %1$d</string>
 </resources>

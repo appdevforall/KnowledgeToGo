@@ -1733,4 +1733,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Iba v jazyku %1$s</string>
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIE</string>
     <string name="k2go_zsearch_hdr_files">SÚBORY ZIM</string>
+    <string name="k2go_zsearch_count">Výsledky: %1$d</string>
 </resources>

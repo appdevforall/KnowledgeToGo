@@ -1724,4 +1724,5 @@
     <string name="k2go_zsearch_only_lang_fmt">%1$s만</string>
     <string name="k2go_zsearch_hdr_categories">카테고리</string>
     <string name="k2go_zsearch_hdr_files">ZIM 파일</string>
+    <string name="k2go_zsearch_count">결과: %1$d개</string>
 </resources>

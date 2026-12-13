@@ -1724,4 +1724,5 @@
     <string name="k2go_zsearch_only_lang_fmt">فقط به %1$s</string>
     <string name="k2go_zsearch_hdr_categories">دسته‌ها</string>
     <string name="k2go_zsearch_hdr_files">فایل‌های ZIM</string>
+    <string name="k2go_zsearch_count">نتایج: %1$d</string>
 </resources>

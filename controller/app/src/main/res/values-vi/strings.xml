@@ -1723,4 +1723,5 @@
     <string name="k2go_zsearch_only_lang_fmt">Chỉ bằng %1$s</string>
     <string name="k2go_zsearch_hdr_categories">DANH MỤC</string>
     <string name="k2go_zsearch_hdr_files">TỆP ZIM</string>
+    <string name="k2go_zsearch_count">Kết quả: %1$d</string>
 </resources>
