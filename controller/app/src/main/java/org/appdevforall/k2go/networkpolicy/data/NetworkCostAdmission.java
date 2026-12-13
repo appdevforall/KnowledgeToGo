@@ -3,7 +3,9 @@ package org.appdevforall.k2go.networkpolicy.data;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import org.appdevforall.k2go.networkpolicy.domain.MeteredLink;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkPolicy;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkPolicyDecision;
 
@@ -22,12 +24,36 @@ public final class NetworkCostAdmission {
 
     private static final NetworkPolicy POLICY = new NetworkPolicy();
 
+    /**
+     * K2GO-590: the decision plus, when the network is metered, its link kind, from ONE read of the
+     * active default network. The UI gate names the metered link in its prompt, so the cost class and
+     * the link must describe the same network -- they come from the same NetworkCapabilities (the race
+     * {@link AndroidNetworkClassifier#read} already closes for the metered notice).
+     */
+    public static final class Admission {
+        @NonNull public final NetworkPolicyDecision decision;
+        /** The link kind of the metered network, for the prompt wording; null when not metered. */
+        @Nullable public final MeteredLink link;
+
+        Admission(@NonNull NetworkPolicyDecision decision, @Nullable MeteredLink link) {
+            this.decision = decision;
+            this.link = link;
+        }
+    }
+
+    /** The decision and the metered link from one read (K2GO-590). */
+    @NonNull
+    public static Admission admitNow(@NonNull Context ctx) {
+        AndroidNetworkClassifier.Reading reading = AndroidNetworkClassifier.read(ctx);
+        NetworkPolicyDecision decision = POLICY.decideHeavyStart(
+                reading.cls, SessionMeteredConsentStore.get().isGranted());
+        return new Admission(decision, reading.link);
+    }
+
     /** The full decision for the active default network and the current session consent. */
     @NonNull
     public static NetworkPolicyDecision decideNow(@NonNull Context ctx) {
-        return POLICY.decideHeavyStart(
-                AndroidNetworkClassifier.classify(ctx),
-                SessionMeteredConsentStore.get().isGranted());
+        return admitNow(ctx).decision;
     }
 
     /**

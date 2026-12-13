@@ -1289,8 +1289,8 @@
     <string name="disk_guard_firehose_body">En tjeneste i biblioteket fylte lagringsplassen for raskt. Knowledge to Go stoppet den og startet biblioteket på nytt. Du trenger ikke gjøre noe. Trykk for å sende en rapport.</string>
     <string name="k2go_maps_dl_title">Laster ned kartdata</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Det ser ut til at du bruker mobildata</string>
-    <string name="k2go_netpolicy_metered_msg">Denne nedlastingen bruker mobildata. Det kan koste penger eller bruke opp datapakken din. Vil du fortsette?</string>
+    <string name="k2go_netpolicy_metered_title">Du bruker mobildata</string>
+    <string name="k2go_netpolicy_metered_msg">Denne nedlastingen bruker denne tilkoblingen. Det kan koste penger eller bruke opp datapakken din. Vil du fortsette?</string>
     <string name="k2go_netpolicy_continue">Fortsett med mobildata</string>
     <string name="k2go_netpolicy_not_now">Ikke nå</string>
     <string name="k2go_netpolicy_offline">Ingen nettverk. Koble til Wi-Fi for å laste ned.</string>
@@ -1732,5 +1732,7 @@
     <string name="k2go_feedback_show_button">Vis tilbakemeldingsknappen på hver skjerm</string>
     <string name="k2go_netpolicy_switched_title_wifi">Dette Wi-Fi-nettverket har en datagrense</string>
     <string name="k2go_netpolicy_switched_title_other">Enheten din bruker en tilkobling med datagrense</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Dette Wi-Fi-nettverket har en datagrense</string>
+    <string name="k2go_netpolicy_metered_title_other">Denne tilkoblingen har en datagrense</string>
     <string name="k2go_mod_install_failed_notif_title">Noen moduler kunne ikke installeres:</string>
 </resources>

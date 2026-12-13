@@ -1280,8 +1280,8 @@
     <string name="disk_guard_firehose_body">ライブラリのサービスがストレージを急速に使い続けていました。Knowledge to Go はそれを停止し、ライブラリを再起動しました。操作は不要です。タップしてレポートを送信します。</string>
     <string name="k2go_maps_dl_title">地図データをダウンロード中</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">モバイルデータを使用しているようです</string>
-    <string name="k2go_netpolicy_metered_msg">このダウンロードはモバイルデータを使用します。料金が発生したり、データプランを使い切ったりする可能性があります。続行しますか？</string>
+    <string name="k2go_netpolicy_metered_title">モバイルデータを使用しています</string>
+    <string name="k2go_netpolicy_metered_msg">このダウンロードはこの接続を使用します。料金が発生したり、データプランを使い切ったりする可能性があります。続行しますか？</string>
     <string name="k2go_netpolicy_continue">モバイルデータで続行</string>
     <string name="k2go_netpolicy_not_now">今はしない</string>
     <string name="k2go_netpolicy_offline">ネットワークがありません。ダウンロードするには Wi-Fi に接続してください。</string>
@@ -1722,5 +1722,7 @@
     <string name="k2go_feedback_show_button">各画面にフィードバックボタンを表示</string>
     <string name="k2go_netpolicy_switched_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
     <string name="k2go_netpolicy_switched_title_other">デバイスはデータ上限のある接続を使用しています</string>
+    <string name="k2go_netpolicy_metered_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
+    <string name="k2go_netpolicy_metered_title_other">この接続にはデータ上限があります</string>
     <string name="k2go_mod_install_failed_notif_title">一部のモジュールをインストールできませんでした：</string>
 </resources>

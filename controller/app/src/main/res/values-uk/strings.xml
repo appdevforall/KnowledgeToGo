@@ -1279,8 +1279,8 @@
     <string name="disk_guard_firehose_body">Одна зі служб бібліотеки надто швидко заповнювала сховище. Knowledge to Go зупинив її і знову запустив бібліотеку. Вам нічого не потрібно робити. Натисніть, щоб надіслати звіт.</string>
     <string name="k2go_maps_dl_title">Завантаження даних карти</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Схоже, ви використовуєте мобільні дані</string>
-    <string name="k2go_netpolicy_metered_msg">Це завантаження використовує мобільні дані. Це може призвести до витрат або вичерпати пакет даних. Продовжити?</string>
+    <string name="k2go_netpolicy_metered_title">Ви використовуєте мобільні дані</string>
+    <string name="k2go_netpolicy_metered_msg">Це завантаження використовує це підключення. Це може призвести до витрат або вичерпати пакет даних. Продовжити?</string>
     <string name="k2go_netpolicy_continue">Продовжити на мобільних даних</string>
     <string name="k2go_netpolicy_not_now">Не зараз</string>
     <string name="k2go_netpolicy_offline">Немає мережі. Підключіться до Wi-Fi, щоб завантажити.</string>
@@ -1724,5 +1724,7 @@
     <string name="k2go_feedback_show_button">Показувати кнопку відгуку на кожному екрані</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ця мережа Wi-Fi має ліміт даних</string>
     <string name="k2go_netpolicy_switched_title_other">Пристрій використовує підключення з лімітом даних</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Ця мережа Wi-Fi має ліміт даних</string>
+    <string name="k2go_netpolicy_metered_title_other">Це підключення має ліміт даних</string>
     <string name="k2go_mod_install_failed_notif_title">Не вдалося встановити деякі модулі:</string>
 </resources>

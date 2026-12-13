@@ -1292,8 +1292,8 @@
     <string name="disk_guard_firehose_body">লাইব্রেরির একটি পরিষেবা খুব দ্রুত আপনার স্টোরেজ ভরিয়ে ফেলছিল। Knowledge to Go সেটি বন্ধ করে লাইব্রেরি আবার চালু করেছে। আপনাকে কিছু করতে হবে না। রিপোর্ট পাঠাতে ট্যাপ করুন।</string>
     <string name="k2go_maps_dl_title">মানচিত্রের ডেটা ডাউনলোড হচ্ছে</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">মনে হচ্ছে আপনি মোবাইল ডেটা ব্যবহার করছেন</string>
-    <string name="k2go_netpolicy_metered_msg">এই ডাউনলোডটি মোবাইল ডেটা ব্যবহার করে। এতে খরচ হতে পারে বা আপনার ডেটা প্ল্যান শেষ হতে পারে। আপনি কি চালিয়ে যেতে চান?</string>
+    <string name="k2go_netpolicy_metered_title">আপনি মোবাইল ডেটা ব্যবহার করছেন</string>
+    <string name="k2go_netpolicy_metered_msg">এই ডাউনলোডটি এই সংযোগ ব্যবহার করে। এতে খরচ হতে পারে বা আপনার ডেটা প্ল্যান শেষ হতে পারে। আপনি কি চালিয়ে যেতে চান?</string>
     <string name="k2go_netpolicy_continue">ডেটা দিয়ে চালিয়ে যান</string>
     <string name="k2go_netpolicy_not_now">এখন নয়</string>
     <string name="k2go_netpolicy_offline">কোনো নেটওয়ার্ক নেই। ডাউনলোড করতে Wi-Fi এ সংযোগ করুন।</string>
@@ -1735,5 +1735,7 @@
     <string name="k2go_feedback_show_button">প্রতিটি স্ক্রিনে মতামত বোতাম দেখান</string>
     <string name="k2go_netpolicy_switched_title_wifi">এই Wi-Fi নেটওয়ার্কের ডেটা সীমা আছে</string>
     <string name="k2go_netpolicy_switched_title_other">আপনার ডিভাইস ডেটা সীমাযুক্ত একটি সংযোগে আছে</string>
+    <string name="k2go_netpolicy_metered_title_wifi">এই Wi-Fi নেটওয়ার্কের ডেটা সীমা আছে</string>
+    <string name="k2go_netpolicy_metered_title_other">এই সংযোগের ডেটা সীমা আছে</string>
     <string name="k2go_mod_install_failed_notif_title">কিছু মডিউল ইনস্টল করা যায়নি:</string>
 </resources>

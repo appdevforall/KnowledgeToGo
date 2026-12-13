@@ -1286,8 +1286,8 @@
     <string name="disk_guard_firehose_body">Jedna zo služieb knižnice zapĺňala úložisko príliš rýchlo. Knowledge to Go ju zastavil a znova spustil knižnicu. Nemusíte nič robiť. Klepnutím odošlite hlásenie.</string>
     <string name="k2go_maps_dl_title">Sťahovanie údajov mapy</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Zdá sa, že používate mobilné dáta</string>
-    <string name="k2go_netpolicy_metered_msg">Toto sťahovanie používa mobilné dáta. Môže byť spoplatnené alebo vyčerpať váš dátový limit. Chcete pokračovať?</string>
+    <string name="k2go_netpolicy_metered_title">Používate mobilné dáta</string>
+    <string name="k2go_netpolicy_metered_msg">Toto sťahovanie používa toto pripojenie. Môže byť spoplatnené alebo vyčerpať váš dátový limit. Chcete pokračovať?</string>
     <string name="k2go_netpolicy_continue">Pokračovať na mobilných dátach</string>
     <string name="k2go_netpolicy_not_now">Teraz nie</string>
     <string name="k2go_netpolicy_offline">Žiadna sieť. Pripojte sa k Wi-Fi na stiahnutie.</string>
@@ -1731,5 +1731,7 @@
     <string name="k2go_feedback_show_button">Zobraziť tlačidlo spätnej väzby na každej obrazovke</string>
     <string name="k2go_netpolicy_switched_title_wifi">Táto sieť Wi-Fi má dátový limit</string>
     <string name="k2go_netpolicy_switched_title_other">Vaše zariadenie je na pripojení s dátovým limitom</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Táto sieť Wi-Fi má dátový limit</string>
+    <string name="k2go_netpolicy_metered_title_other">Toto pripojenie má dátový limit</string>
     <string name="k2go_mod_install_failed_notif_title">Niektoré moduly sa nepodarilo nainštalovať:</string>
 </resources>

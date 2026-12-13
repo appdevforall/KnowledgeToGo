@@ -1358,8 +1358,8 @@
     <string name="disk_guard_firehose_body">Um serviço da biblioteca estava enchendo seu armazenamento rápido demais. O Knowledge to Go o interrompeu e iniciou a biblioteca de novo. Você não precisa fazer nada. Toque para enviar um relatório.</string>
     <string name="k2go_maps_dl_title">A transferir dados do mapa</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Parece que você está usando dados móveis</string>
-    <string name="k2go_netpolicy_metered_msg">Este download usa dados móveis. Pode gerar custos ou esgotar seu plano de dados. Deseja continuar?</string>
+    <string name="k2go_netpolicy_metered_title">Você está usando dados móveis</string>
+    <string name="k2go_netpolicy_metered_msg">Este download usa esta conexão. Pode gerar custos ou esgotar seu plano de dados. Deseja continuar?</string>
     <string name="k2go_netpolicy_continue">Continuar com dados</string>
     <string name="k2go_netpolicy_not_now">Agora não</string>
     <string name="k2go_netpolicy_offline">Sem rede. Conecte-se ao Wi-Fi para baixar.</string>
@@ -1802,5 +1802,7 @@
     <string name="k2go_feedback_show_button">Mostrar o botão de comentários em cada tela</string>
     <string name="k2go_netpolicy_switched_title_wifi">Esta rede Wi-Fi tem um limite de dados</string>
     <string name="k2go_netpolicy_switched_title_other">Seu dispositivo está em uma conexão com limite de dados</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Esta rede Wi-Fi tem um limite de dados</string>
+    <string name="k2go_netpolicy_metered_title_other">Esta conexão tem um limite de dados</string>
     <string name="k2go_mod_install_failed_notif_title">Não foi possível instalar alguns módulos:</string>
 </resources>

@@ -1286,8 +1286,8 @@
     <string name="disk_guard_firehose_body">Услуга на библиотеката запълваше хранилището ви твърде бързо. Knowledge to Go я спря и стартира библиотеката отново. Не е нужно да правите нищо. Докоснете, за да изпратите отчет.</string>
     <string name="k2go_maps_dl_title">Изтегляне на данни за картата</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Изглежда използвате мобилни данни</string>
-    <string name="k2go_netpolicy_metered_msg">Това изтегляне използва мобилни данни. Може да има такса или да изчерпи плана ви за данни. Искате ли да продължите?</string>
+    <string name="k2go_netpolicy_metered_title">Използвате мобилни данни</string>
+    <string name="k2go_netpolicy_metered_msg">Това изтегляне използва тази връзка. Може да има такса или да изчерпи плана ви за данни. Искате ли да продължите?</string>
     <string name="k2go_netpolicy_continue">Продължи с мобилни данни</string>
     <string name="k2go_netpolicy_not_now">Не сега</string>
     <string name="k2go_netpolicy_offline">Няма мрежа. Свържете се с Wi-Fi, за да изтеглите.</string>
@@ -1729,5 +1729,7 @@
     <string name="k2go_feedback_show_button">Показване на бутона за обратна връзка на всеки екран</string>
     <string name="k2go_netpolicy_switched_title_wifi">Тази Wi-Fi мрежа има лимит на данните</string>
     <string name="k2go_netpolicy_switched_title_other">Устройството ви е на връзка с лимит на данните</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Тази Wi-Fi мрежа има лимит на данните</string>
+    <string name="k2go_netpolicy_metered_title_other">Тази връзка има лимит на данните</string>
     <string name="k2go_mod_install_failed_notif_title">Някои модули не можаха да се инсталират:</string>
 </resources>

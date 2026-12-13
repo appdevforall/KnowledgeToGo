@@ -1474,8 +1474,10 @@
     <string name="disk_guard_firehose_body">A library service was filling your storage too fast. Knowledge to Go stopped it and started the library again. You do not need to do anything. Tap to send a report.</string>
     <string name="k2go_maps_dl_title">Downloading map data</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">You seem to be on mobile data</string>
-    <string name="k2go_netpolicy_metered_msg">This download uses mobile data. It can add cost or use up your data plan. Do you want to continue?</string>
+    <!-- K2GO-590: title of the metered download prompt when the metered link is the phone's own mobile data. The Wi-Fi and the other variants are k2go_netpolicy_metered_title_wifi / _other. -->
+    <string name="k2go_netpolicy_metered_title">You are on mobile data</string>
+    <!-- K2GO-590: body of the metered download prompt. "this connection" is link-neutral: the title names the link, so the body must not assume mobile data on a metered Wi-Fi. -->
+    <string name="k2go_netpolicy_metered_msg">This download uses this connection. It can add cost or use up your data plan. Do you want to continue?</string>
     <string name="k2go_netpolicy_continue">Continue on data</string>
     <string name="k2go_netpolicy_not_now">Not now</string>
     <string name="k2go_netpolicy_offline">No network. Connect to Wi-Fi to download.</string>
@@ -1984,6 +1986,10 @@
     <string name="k2go_netpolicy_switched_title_wifi">This Wi-Fi network has a data limit</string>
     <!-- K2GO-590: title of the metered network notice when the phone cannot tell the kind of network. -->
     <string name="k2go_netpolicy_switched_title_other">Your device is on a connection with a data limit</string>
+    <!-- K2GO-590: title of the metered download prompt when the metered link is a Wi-Fi (usually the hotspot of another phone, or a Wi-Fi that the user marked as metered). -->
+    <string name="k2go_netpolicy_metered_title_wifi">This Wi-Fi network has a data limit</string>
+    <!-- K2GO-590: title of the metered download prompt when the phone cannot tell the kind of network. -->
+    <string name="k2go_netpolicy_metered_title_other">This connection has a data limit</string>
     <!-- K2GO-590: title of the notification after a module install with failures. The body line under it lists the module names, so the title ends with a colon. -->
     <string name="k2go_mod_install_failed_notif_title">Couldn\'t install some modules:</string>
 </resources>

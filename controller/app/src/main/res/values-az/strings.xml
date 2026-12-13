@@ -1299,8 +1299,8 @@
     <string name="disk_guard_firehose_body">Kitabxana xidmətlərindən biri yaddaşınızı çox sürətlə doldururdu. Knowledge to Go onu dayandırdı və kitabxananı yenidən başlatdı. Heç nə etməyinizə ehtiyac yoxdur. Hesabat göndərmək üçün toxunun.</string>
     <string name="k2go_maps_dl_title">Xəritə məlumatları yüklənir</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Görünür, mobil internetdən istifadə edirsiniz</string>
-    <string name="k2go_netpolicy_metered_msg">Bu yükləmə mobil internetdən istifadə edir. Bu, xərc yarada və ya data paketinizi bitirə bilər. Davam etmək istəyirsiniz?</string>
+    <string name="k2go_netpolicy_metered_title">Mobil internetdən istifadə edirsiniz</string>
+    <string name="k2go_netpolicy_metered_msg">Bu yükləmə bu bağlantıdan istifadə edir. Bu, xərc yarada və ya data paketinizi bitirə bilər. Davam etmək istəyirsiniz?</string>
     <string name="k2go_netpolicy_continue">Mobil internetlə davam et</string>
     <string name="k2go_netpolicy_not_now">İndi yox</string>
     <string name="k2go_netpolicy_offline">Şəbəkə yoxdur. Yükləmək üçün Wi-Fi-a qoşulun.</string>
@@ -1742,5 +1742,7 @@
     <string name="k2go_feedback_show_button">Rəy düyməsini hər ekranda göstər</string>
     <string name="k2go_netpolicy_switched_title_wifi">Bu Wi-Fi şəbəkəsinin data limiti var</string>
     <string name="k2go_netpolicy_switched_title_other">Cihazınız data limiti olan bağlantıdadır</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Bu Wi-Fi şəbəkəsinin data limiti var</string>
+    <string name="k2go_netpolicy_metered_title_other">Bu bağlantının data limiti var</string>
     <string name="k2go_mod_install_failed_notif_title">Bəzi modullar quraşdırılmadı:</string>
 </resources>

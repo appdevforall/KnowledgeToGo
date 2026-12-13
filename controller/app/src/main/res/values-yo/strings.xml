@@ -1299,8 +1299,8 @@
     <string name="disk_guard_firehose_body">Iṣẹ́ kan ti ilé-ìkàwé ń kún ibi ìpamọ́ rẹ ní kíákíá jù. Knowledge to Go dá a dúró ó sì tún ilé-ìkàwé bẹ̀rẹ̀. O kò nílò láti ṣe ohunkóhun. Tẹ̀ láti fi ìròyìn ránṣẹ́.</string>
     <string name="k2go_maps_dl_title">Ń gba data maapu wọlé</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">O dabi pe o n lo data alagbeka</string>
-    <string name="k2go_netpolicy_metered_msg">Igbasilẹ yii n lo data alagbeka. O le san owo tabi lo package data rẹ tan. Ṣe o fẹ tẹsiwaju?</string>
+    <string name="k2go_netpolicy_metered_title">O n lo data alagbeka</string>
+    <string name="k2go_netpolicy_metered_msg">Igbasilẹ yii n lo ìsopọ̀ yìí. O le san owo tabi lo package data rẹ tan. Ṣe o fẹ tẹsiwaju?</string>
     <string name="k2go_netpolicy_continue">Tẹsiwaju pẹlu data</string>
     <string name="k2go_netpolicy_not_now">Kii ṣe bayii</string>
     <string name="k2go_netpolicy_offline">Ko si nẹtiwọọki. Sopọ si Wi-Fi lati gbaa wọle.</string>
@@ -1741,5 +1741,7 @@
     <string name="k2go_feedback_show_button">Fi bọ́tìnnì èsì hàn lórí ojú-ìwé kọ̀ọ̀kan</string>
     <string name="k2go_netpolicy_switched_title_wifi">Nẹ́tíwọ̀ọ̀kì Wi-Fi yìí ní ààlà data</string>
     <string name="k2go_netpolicy_switched_title_other">Ẹ̀rọ rẹ wà lórí ìsopọ̀ tí ó ní ààlà data</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Nẹ́tíwọ̀ọ̀kì Wi-Fi yìí ní ààlà data</string>
+    <string name="k2go_netpolicy_metered_title_other">Ìsopọ̀ yìí ní ààlà data</string>
     <string name="k2go_mod_install_failed_notif_title">Kò lè fi àwọn módù kan sórí ẹ̀rọ:</string>
 </resources>

@@ -1279,8 +1279,8 @@
     <string name="disk_guard_firehose_body">Một dịch vụ của thư viện đang lấp đầy bộ nhớ của bạn quá nhanh. Knowledge to Go đã dừng dịch vụ đó và khởi động lại thư viện. Bạn không cần làm gì. Nhấn để gửi báo cáo.</string>
     <string name="k2go_maps_dl_title">Đang tải dữ liệu bản đồ</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Có vẻ như bạn đang dùng dữ liệu di động</string>
-    <string name="k2go_netpolicy_metered_msg">Bản tải xuống này dùng dữ liệu di động. Có thể phát sinh chi phí hoặc dùng hết gói dữ liệu của bạn. Bạn có muốn tiếp tục không?</string>
+    <string name="k2go_netpolicy_metered_title">Bạn đang dùng dữ liệu di động</string>
+    <string name="k2go_netpolicy_metered_msg">Bản tải xuống này dùng kết nối này. Có thể phát sinh chi phí hoặc dùng hết gói dữ liệu của bạn. Bạn có muốn tiếp tục không?</string>
     <string name="k2go_netpolicy_continue">Tiếp tục bằng dữ liệu</string>
     <string name="k2go_netpolicy_not_now">Để sau</string>
     <string name="k2go_netpolicy_offline">Không có mạng. Kết nối Wi-Fi để tải xuống.</string>
@@ -1721,5 +1721,7 @@
     <string name="k2go_feedback_show_button">Hiện nút phản hồi trên mỗi màn hình</string>
     <string name="k2go_netpolicy_switched_title_wifi">Mạng Wi-Fi này có giới hạn dữ liệu</string>
     <string name="k2go_netpolicy_switched_title_other">Thiết bị của bạn đang dùng kết nối có giới hạn dữ liệu</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Mạng Wi-Fi này có giới hạn dữ liệu</string>
+    <string name="k2go_netpolicy_metered_title_other">Kết nối này có giới hạn dữ liệu</string>
     <string name="k2go_mod_install_failed_notif_title">Không thể cài một số mô-đun:</string>
 </resources>

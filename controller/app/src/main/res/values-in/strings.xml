@@ -1286,8 +1286,8 @@
     <string name="disk_guard_firehose_body">Salah satu layanan perpustakaan mengisi penyimpanan Anda terlalu cepat. Knowledge to Go menghentikannya dan memulai perpustakaan lagi. Anda tidak perlu melakukan apa pun. Ketuk untuk mengirim laporan.</string>
     <string name="k2go_maps_dl_title">Mengunduh data peta</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Anda tampaknya menggunakan data seluler</string>
-    <string name="k2go_netpolicy_metered_msg">Unduhan ini menggunakan data seluler. Ini dapat menimbulkan biaya atau menghabiskan paket data Anda. Apakah Anda ingin melanjutkan?</string>
+    <string name="k2go_netpolicy_metered_title">Anda menggunakan data seluler</string>
+    <string name="k2go_netpolicy_metered_msg">Unduhan ini menggunakan koneksi ini. Ini dapat menimbulkan biaya atau menghabiskan paket data Anda. Apakah Anda ingin melanjutkan?</string>
     <string name="k2go_netpolicy_continue">Lanjutkan dengan data</string>
     <string name="k2go_netpolicy_not_now">Nanti saja</string>
     <string name="k2go_netpolicy_offline">Tidak ada jaringan. Sambungkan ke Wi-Fi untuk mengunduh.</string>
@@ -1728,5 +1728,7 @@
     <string name="k2go_feedback_show_button">Tampilkan tombol masukan di setiap layar</string>
     <string name="k2go_netpolicy_switched_title_wifi">Jaringan Wi-Fi ini memiliki batas data</string>
     <string name="k2go_netpolicy_switched_title_other">Perangkat Anda menggunakan koneksi dengan batas data</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Jaringan Wi-Fi ini memiliki batas data</string>
+    <string name="k2go_netpolicy_metered_title_other">Koneksi ini memiliki batas data</string>
     <string name="k2go_mod_install_failed_notif_title">Tidak bisa memasang beberapa modul:</string>
 </resources>

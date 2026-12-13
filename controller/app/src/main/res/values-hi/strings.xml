@@ -1356,8 +1356,8 @@
     <string name="disk_guard_firehose_body">लाइब्रेरी की एक सेवा आपका स्टोरेज बहुत तेज़ी से भर रही थी। Knowledge to Go ने उसे रोका और लाइब्रेरी फिर से शुरू की। आपको कुछ करने की ज़रूरत नहीं है। रिपोर्ट भेजने के लिए टैप करें।</string>
     <string name="k2go_maps_dl_title">मानचित्र डेटा डाउनलोड हो रहा है</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">ऐसा लगता है कि आप मोबाइल डेटा का उपयोग कर रहे हैं</string>
-    <string name="k2go_netpolicy_metered_msg">यह डाउनलोड मोबाइल डेटा का उपयोग करता है. इससे शुल्क लग सकता है या आपका डेटा प्लान खत्म हो सकता है. क्या आप जारी रखना चाहते हैं?</string>
+    <string name="k2go_netpolicy_metered_title">आप मोबाइल डेटा का उपयोग कर रहे हैं</string>
+    <string name="k2go_netpolicy_metered_msg">यह डाउनलोड इस कनेक्शन का उपयोग करता है. इससे शुल्क लग सकता है या आपका डेटा प्लान खत्म हो सकता है. क्या आप जारी रखना चाहते हैं?</string>
     <string name="k2go_netpolicy_continue">डेटा पर जारी रखें</string>
     <string name="k2go_netpolicy_not_now">अभी नहीं</string>
     <string name="k2go_netpolicy_offline">कोई नेटवर्क नहीं. डाउनलोड करने के लिए Wi-Fi से कनेक्ट करें.</string>
@@ -1799,5 +1799,7 @@
     <string name="k2go_feedback_show_button">हर स्क्रीन पर फ़ीडबैक बटन दिखाएँ</string>
     <string name="k2go_netpolicy_switched_title_wifi">इस Wi-Fi नेटवर्क की डेटा सीमा है</string>
     <string name="k2go_netpolicy_switched_title_other">आपका डिवाइस डेटा सीमा वाले कनेक्शन पर है</string>
+    <string name="k2go_netpolicy_metered_title_wifi">इस Wi-Fi नेटवर्क की डेटा सीमा है</string>
+    <string name="k2go_netpolicy_metered_title_other">इस कनेक्शन की डेटा सीमा है</string>
     <string name="k2go_mod_install_failed_notif_title">कुछ मॉड्यूल इंस्टॉल नहीं हो सके:</string>
 </resources>

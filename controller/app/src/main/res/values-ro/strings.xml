@@ -1279,8 +1279,8 @@
     <string name="disk_guard_firehose_body">Un serviciu al bibliotecii umplea spațiul de stocare prea repede. Knowledge to Go l-a oprit și a pornit din nou biblioteca. Nu trebuie să faci nimic. Atinge pentru a trimite un raport.</string>
     <string name="k2go_maps_dl_title">Se descarcă datele hărții</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Se pare că folosești date mobile</string>
-    <string name="k2go_netpolicy_metered_msg">Această descărcare folosește date mobile. Poate genera costuri sau îți poate epuiza planul de date. Vrei să continui?</string>
+    <string name="k2go_netpolicy_metered_title">Folosești date mobile</string>
+    <string name="k2go_netpolicy_metered_msg">Această descărcare folosește această conexiune. Poate genera costuri sau îți poate epuiza planul de date. Vrei să continui?</string>
     <string name="k2go_netpolicy_continue">Continuă pe date mobile</string>
     <string name="k2go_netpolicy_not_now">Nu acum</string>
     <string name="k2go_netpolicy_offline">Fără rețea. Conectează-te la Wi-Fi pentru a descărca.</string>
@@ -1723,5 +1723,7 @@
     <string name="k2go_feedback_show_button">Afișează butonul de feedback pe fiecare ecran</string>
     <string name="k2go_netpolicy_switched_title_wifi">Această rețea Wi-Fi are o limită de date</string>
     <string name="k2go_netpolicy_switched_title_other">Dispozitivul tău folosește o conexiune cu limită de date</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Această rețea Wi-Fi are o limită de date</string>
+    <string name="k2go_netpolicy_metered_title_other">Această conexiune are o limită de date</string>
     <string name="k2go_mod_install_failed_notif_title">Unele module nu s-au putut instala:</string>
 </resources>

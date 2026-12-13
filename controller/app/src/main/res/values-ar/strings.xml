@@ -1279,8 +1279,8 @@
     <string name="disk_guard_firehose_body">كانت إحدى خدمات المكتبة تملأ مساحة التخزين بسرعة كبيرة. أوقفها Knowledge to Go وأعاد تشغيل المكتبة. لا تحتاج إلى فعل أي شيء. انقر لإرسال تقرير.</string>
     <string name="k2go_maps_dl_title">جارٍ تنزيل بيانات الخريطة</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">يبدو أنك تستخدم بيانات الجوال</string>
-    <string name="k2go_netpolicy_metered_msg">يستخدم هذا التنزيل بيانات الجوال. قد يترتب عليه تكلفة أو يستنفد باقة بياناتك. هل تريد المتابعة؟</string>
+    <string name="k2go_netpolicy_metered_title">أنت تستخدم بيانات الجوال</string>
+    <string name="k2go_netpolicy_metered_msg">يستخدم هذا التنزيل هذا الاتصال. قد يترتب عليه تكلفة أو يستنفد باقة بياناتك. هل تريد المتابعة؟</string>
     <string name="k2go_netpolicy_continue">المتابعة عبر البيانات</string>
     <string name="k2go_netpolicy_not_now">ليس الآن</string>
     <string name="k2go_netpolicy_offline">لا توجد شبكة. اتصل بشبكة Wi-Fi للتنزيل.</string>
@@ -1726,5 +1726,7 @@
     <string name="k2go_feedback_show_button">إظهار زر الملاحظات في كل شاشة</string>
     <string name="k2go_netpolicy_switched_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
     <string name="k2go_netpolicy_switched_title_other">جهازك على اتصال له حد للبيانات</string>
+    <string name="k2go_netpolicy_metered_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
+    <string name="k2go_netpolicy_metered_title_other">هذا الاتصال له حد للبيانات</string>
     <string name="k2go_mod_install_failed_notif_title">تعذّر تثبيت بعض الوحدات:</string>
 </resources>

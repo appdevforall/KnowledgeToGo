@@ -1279,8 +1279,8 @@
     <string name="disk_guard_firehose_body">A könyvtár egyik szolgáltatása túl gyorsan töltötte meg a tárhelyet. A Knowledge to Go leállította, és újraindította a könyvtárat. Nincs teendője. Koppintson a jelentés küldéséhez.</string>
     <string name="k2go_maps_dl_title">Térképadatok letöltése</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Úgy tűnik, mobiladatot használ</string>
-    <string name="k2go_netpolicy_metered_msg">Ez a letöltés mobiladatot használ. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét. Folytatja?</string>
+    <string name="k2go_netpolicy_metered_title">Mobiladatot használ</string>
+    <string name="k2go_netpolicy_metered_msg">Ez a letöltés ezt a kapcsolatot használja. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét. Folytatja?</string>
     <string name="k2go_netpolicy_continue">Folytatás mobiladaton</string>
     <string name="k2go_netpolicy_not_now">Most nem</string>
     <string name="k2go_netpolicy_offline">Nincs hálózat. Csatlakozzon Wi-Fi-hez a letöltéshez.</string>
@@ -1722,5 +1722,7 @@
     <string name="k2go_feedback_show_button">A visszajelzés gomb megjelenítése minden képernyőn</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ennek a Wi-Fi-hálózatnak adatkorlátja van</string>
     <string name="k2go_netpolicy_switched_title_other">Az eszköz adatkorlátos kapcsolatot használ</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Ennek a Wi-Fi-hálózatnak adatkorlátja van</string>
+    <string name="k2go_netpolicy_metered_title_other">Ennek a kapcsolatnak adatkorlátja van</string>
     <string name="k2go_mod_install_failed_notif_title">Néhány modult nem sikerült telepíteni:</string>
 </resources>

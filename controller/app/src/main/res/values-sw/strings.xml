@@ -1299,8 +1299,8 @@
     <string name="disk_guard_firehose_body">Huduma moja ya maktaba ilikuwa ikijaza hifadhi yako haraka mno. Knowledge to Go iliisimamisha na kuwasha maktaba tena. Huhitaji kufanya chochote. Gusa kutuma ripoti.</string>
     <string name="k2go_maps_dl_title">Inapakua data ya ramani</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Inaonekana unatumia data ya simu</string>
-    <string name="k2go_netpolicy_metered_msg">Upakuaji huu unatumia data ya simu. Inaweza kugharimu au kumaliza kifurushi chako cha data. Ungependa kuendelea?</string>
+    <string name="k2go_netpolicy_metered_title">Unatumia data ya simu</string>
+    <string name="k2go_netpolicy_metered_msg">Upakuaji huu unatumia muunganisho huu. Inaweza kugharimu au kumaliza kifurushi chako cha data. Ungependa kuendelea?</string>
     <string name="k2go_netpolicy_continue">Endelea kwa data</string>
     <string name="k2go_netpolicy_not_now">Si sasa</string>
     <string name="k2go_netpolicy_offline">Hakuna mtandao. Unganisha kwa Wi-Fi ili kupakua.</string>
@@ -1742,5 +1742,7 @@
     <string name="k2go_feedback_show_button">Onyesha kitufe cha maoni kwenye kila skrini</string>
     <string name="k2go_netpolicy_switched_title_wifi">Mtandao huu wa Wi-Fi una kikomo cha data</string>
     <string name="k2go_netpolicy_switched_title_other">Kifaa chako kiko kwenye muunganisho wenye kikomo cha data</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Mtandao huu wa Wi-Fi una kikomo cha data</string>
+    <string name="k2go_netpolicy_metered_title_other">Muunganisho huu una kikomo cha data</string>
     <string name="k2go_mod_install_failed_notif_title">Haikuweza kusakinisha baadhi ya moduli:</string>
 </resources>
