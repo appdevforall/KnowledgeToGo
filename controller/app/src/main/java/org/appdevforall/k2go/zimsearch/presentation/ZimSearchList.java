@@ -121,6 +121,8 @@ public final class ZimSearchList {
         TextView count = text(ctx, ctx.getString(R.string.k2go_zsearch_count, s.resultCount()),
                 R.style.TextAppearance_K2Go_Label, R.color.k2go_muted);
         count.setGravity(Gravity.END);
+        // TalkBack reads the new count when the query changes, without moving the focus.
+        ViewCompat.setAccessibilityLiveRegion(count, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         row.addView(count, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.4f));
         return row;
     }
