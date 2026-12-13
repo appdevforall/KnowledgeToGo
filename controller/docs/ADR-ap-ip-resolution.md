@@ -23,7 +23,12 @@ address their own way:
   no retry.
 
 A third producer existed historically: a hardcoded `192.168.49.1` guess, removed in
-K2GO-375 because that address does not exist on some devices (OnePlus / LineageOS).
+K2GO-375 on the grounds that the address did not resolve on some devices
+(OnePlus / LineageOS). K2GO-641 device testing revised this: the Wi-Fi Direct group
+owner DOES sit at `192.168.49.1` (the P2P spec fixes it; confirmed on OnePlus/LineageOS,
+ColorOS and One UI). The real failure is the resolver being blind to the p2p interface
+on some OEMs (e.g. `p2p-wlan0-0` on One UI, under the Android 11+ enumeration limits),
+not the address being absent.
 
 This is the "N states compensating for a missing owner" failure mode: one fact,
 several unaligned producers, different timeouts, different heuristics, different
@@ -52,7 +57,13 @@ The AP IPv4 has ONE producer and ONE terminal.
   leaves the user on an endless placeholder.
 - No silent guess. The dynamic calculation stays (it is correct). A fixed address
   such as `192.168.49.1` is never a silent default; if ever used it is a last
-  resort, logged, and reachability-checked.
+  resort, logged, and reachability-checked. For the Wi-Fi Direct group owner, that
+  last resort IS `192.168.49.1` (the P2P spec's own-DHCP address): when the resolver
+  cannot surface the group's address within budget, the manager reports
+  `192.168.49.1` (logged with the device and the p2p interface name) and keeps the
+  group, rather than failing over to LocalOnlyHotspot. It is the group owner's own
+  address, so no separate reachability probe applies. The LocalOnlyHotspot path has
+  no such fixed address and keeps its FAILED terminal (K2GO-641).
 - Capability and degradation are explicit. "Wi-Fi Direct unsupported" and "address
   unresolved" are first-class outcomes with defined next steps
   (Wi-Fi Direct -> LocalOnlyHotspot -> shared Wi-Fi -> terminal).
