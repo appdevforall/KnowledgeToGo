@@ -1287,7 +1287,7 @@
     <string name="k2go_maps_dl_title">Stahování mapových dat</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Používáte mobilní data</string>
-    <string name="k2go_netpolicy_metered_msg">Toto stahování používá toto připojení. Může být zpoplatněno nebo vyčerpat váš datový limit. Chcete pokračovat?</string>
+    <string name="k2go_netpolicy_metered_msg">Tato akce používá toto připojení. Může být zpoplatněno nebo vyčerpat váš datový limit. Chcete pokračovat?</string>
     <string name="k2go_netpolicy_continue">Přesto pokračovat</string>
     <string name="k2go_netpolicy_not_now">Teď ne</string>
     <string name="k2go_netpolicy_offline">Žádná síť. Připojte se k Wi-Fi pro stažení.</string>

@@ -1280,7 +1280,7 @@
     <string name="k2go_maps_dl_title">Harita verileri indiriliyor</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Mobil veri kullanıyorsunuz</string>
-    <string name="k2go_netpolicy_metered_msg">Bu indirme bu bağlantıyı kullanıyor. Ücretlendirilebilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>
+    <string name="k2go_netpolicy_metered_msg">Bu işlem bu bağlantıyı kullanıyor. Ücretlendirilebilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>
     <string name="k2go_netpolicy_continue">Yine de devam et</string>
     <string name="k2go_netpolicy_not_now">Şimdi değil</string>
     <string name="k2go_netpolicy_offline">Ağ yok. İndirmek için Wi-Fi\'ye bağlanın.</string>

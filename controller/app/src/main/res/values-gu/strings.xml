@@ -1293,7 +1293,7 @@
     <string name="k2go_maps_dl_title">નકશા ડેટા ડાઉનલોડ થઈ રહ્યો છે</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">તમે મોબાઇલ ડેટા વાપરી રહ્યા છો</string>
-    <string name="k2go_netpolicy_metered_msg">આ ડાઉનલોડ આ કનેક્શન વાપરે છે. તેનાથી ખર્ચ થઈ શકે અથવા તમારો ડેટા પ્લાન ખતમ થઈ શકે. શું તમે ચાલુ રાખવા માંગો છો?</string>
+    <string name="k2go_netpolicy_metered_msg">આ ક્રિયા આ કનેક્શન વાપરે છે. તેનાથી ખર્ચ થઈ શકે અથવા તમારો ડેટા પ્લાન ખતમ થઈ શકે. શું તમે ચાલુ રાખવા માંગો છો?</string>
     <string name="k2go_netpolicy_continue">છતાં ચાલુ રાખો</string>
     <string name="k2go_netpolicy_not_now">હમણાં નહીં</string>
     <string name="k2go_netpolicy_offline">કોઈ નેટવર્ક નથી. ડાઉનલોડ કરવા માટે Wi-Fi સાથે કનેક્ટ કરો.</string>

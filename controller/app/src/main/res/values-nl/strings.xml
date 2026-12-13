@@ -1280,7 +1280,7 @@
     <string name="k2go_maps_dl_title">Kaartgegevens downloaden</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Je gebruikt mobiele data</string>
-    <string name="k2go_netpolicy_metered_msg">Deze download gebruikt deze verbinding. Dit kan kosten opleveren of je databundel opmaken. Wil je doorgaan?</string>
+    <string name="k2go_netpolicy_metered_msg">Deze actie gebruikt deze verbinding. Dit kan kosten opleveren of je databundel opmaken. Wil je doorgaan?</string>
     <string name="k2go_netpolicy_continue">Toch doorgaan</string>
     <string name="k2go_netpolicy_not_now">Niet nu</string>
     <string name="k2go_netpolicy_offline">Geen netwerk. Maak verbinding met wifi om te downloaden.</string>

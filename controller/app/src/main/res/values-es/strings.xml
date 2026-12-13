@@ -1356,7 +1356,7 @@
     <string name="k2go_maps_dl_title">Descargando datos del mapa</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Estás usando datos móviles</string>
-    <string name="k2go_netpolicy_metered_msg">Esta descarga usa esta conexión. Puede tener costo o agotar tu plan de datos. ¿Deseas continuar?</string>
+    <string name="k2go_netpolicy_metered_msg">Esta acción usa esta conexión. Puede tener costo o agotar tu plan de datos. ¿Deseas continuar?</string>
     <string name="k2go_netpolicy_continue">Continuar de todos modos</string>
     <string name="k2go_netpolicy_not_now">Ahora no</string>
     <string name="k2go_netpolicy_offline">Sin red. Conéctate a Wi-Fi para descargar.</string>

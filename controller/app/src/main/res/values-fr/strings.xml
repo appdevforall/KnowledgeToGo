@@ -1367,7 +1367,7 @@
     <string name="k2go_maps_dl_title">Téléchargement des données cartographiques</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Vous utilisez les données mobiles</string>
-    <string name="k2go_netpolicy_metered_msg">Ce téléchargement utilise cette connexion. Il peut coûter cher ou épuiser votre forfait de données. Voulez-vous continuer ?</string>
+    <string name="k2go_netpolicy_metered_msg">Cette action utilise cette connexion. Elle peut coûter cher ou épuiser votre forfait de données. Voulez-vous continuer ?</string>
     <string name="k2go_netpolicy_continue">Continuer quand même</string>
     <string name="k2go_netpolicy_not_now">Pas maintenant</string>
     <string name="k2go_netpolicy_offline">Aucun réseau. Connectez-vous au Wi-Fi pour télécharger.</string>

@@ -1280,7 +1280,7 @@
     <string name="k2go_maps_dl_title">Térképadatok letöltése</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Mobiladatot használ</string>
-    <string name="k2go_netpolicy_metered_msg">Ez a letöltés ezt a kapcsolatot használja. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét. Folytatja?</string>
+    <string name="k2go_netpolicy_metered_msg">Ez a művelet ezt a kapcsolatot használja. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét. Folytatja?</string>
     <string name="k2go_netpolicy_continue">Folytatás mindenképp</string>
     <string name="k2go_netpolicy_not_now">Most nem</string>
     <string name="k2go_netpolicy_offline">Nincs hálózat. Csatlakozzon Wi-Fi-hez a letöltéshez.</string>

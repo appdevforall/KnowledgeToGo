@@ -1290,7 +1290,7 @@
     <string name="k2go_maps_dl_title">Pobieranie danych mapy</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Używasz danych komórkowych</string>
-    <string name="k2go_netpolicy_metered_msg">To pobieranie używa tego połączenia. Może wiązać się z kosztami lub wyczerpać pakiet danych. Czy chcesz kontynuować?</string>
+    <string name="k2go_netpolicy_metered_msg">To działanie używa tego połączenia. Może wiązać się z kosztami lub wyczerpać pakiet danych. Czy chcesz kontynuować?</string>
     <string name="k2go_netpolicy_continue">Mimo to kontynuuj</string>
     <string name="k2go_netpolicy_not_now">Nie teraz</string>
     <string name="k2go_netpolicy_offline">Brak sieci. Połącz się z Wi-Fi, aby pobrać.</string>

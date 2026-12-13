@@ -1287,7 +1287,7 @@
     <string name="k2go_maps_dl_title">Изтегляне на данни за картата</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Използвате мобилни данни</string>
-    <string name="k2go_netpolicy_metered_msg">Това изтегляне използва тази връзка. Може да има такса или да изчерпи плана ви за данни. Искате ли да продължите?</string>
+    <string name="k2go_netpolicy_metered_msg">Това действие използва тази връзка. Може да има такса или да изчерпи плана ви за данни. Искате ли да продължите?</string>
     <string name="k2go_netpolicy_continue">Продължи въпреки това</string>
     <string name="k2go_netpolicy_not_now">Не сега</string>
     <string name="k2go_netpolicy_offline">Няма мрежа. Свържете се с Wi-Fi, за да изтеглите.</string>

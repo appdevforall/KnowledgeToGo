@@ -1297,7 +1297,7 @@
     <string name="k2go_maps_dl_title">Atsisiunčiami žemėlapio duomenys</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Naudojate mobiliuosius duomenis</string>
-    <string name="k2go_netpolicy_metered_msg">Šis atsisiuntimas naudoja šį ryšį. Tai gali kainuoti arba išnaudoti duomenų planą. Ar norite tęsti?</string>
+    <string name="k2go_netpolicy_metered_msg">Šis veiksmas naudoja šį ryšį. Tai gali kainuoti arba išnaudoti duomenų planą. Ar norite tęsti?</string>
     <string name="k2go_netpolicy_continue">Vis tiek tęsti</string>
     <string name="k2go_netpolicy_not_now">Ne dabar</string>
     <string name="k2go_netpolicy_offline">Nėra tinklo. Prisijunkite prie Wi-Fi, kad atsisiųstumėte.</string>

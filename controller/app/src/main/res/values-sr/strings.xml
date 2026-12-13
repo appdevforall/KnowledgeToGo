@@ -1293,7 +1293,7 @@
     <string name="k2go_maps_dl_title">Преузимање података мапе</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Користите мобилне податке</string>
-    <string name="k2go_netpolicy_metered_msg">Ово преузимање користи ову везу. Може да има трошак или да потроши ваш план за податке. Желите ли да наставите?</string>
+    <string name="k2go_netpolicy_metered_msg">Ова радња користи ову везу. Може да има трошак или да потроши ваш план за податке. Желите ли да наставите?</string>
     <string name="k2go_netpolicy_continue">Ипак настави</string>
     <string name="k2go_netpolicy_not_now">Не сада</string>
     <string name="k2go_netpolicy_offline">Нема мреже. Повежите се на Wi-Fi да бисте преузели.</string>

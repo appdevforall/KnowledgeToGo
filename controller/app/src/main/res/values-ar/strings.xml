@@ -1280,7 +1280,7 @@
     <string name="k2go_maps_dl_title">جارٍ تنزيل بيانات الخريطة</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">أنت تستخدم بيانات الجوال</string>
-    <string name="k2go_netpolicy_metered_msg">يستخدم هذا التنزيل هذا الاتصال. قد يترتب عليه تكلفة أو يستنفد باقة بياناتك. هل تريد المتابعة؟</string>
+    <string name="k2go_netpolicy_metered_msg">يستخدم هذا الإجراء هذا الاتصال. قد يترتب عليه تكلفة أو يستنفد باقة بياناتك. هل تريد المتابعة؟</string>
     <string name="k2go_netpolicy_continue">المتابعة على أي حال</string>
     <string name="k2go_netpolicy_not_now">ليس الآن</string>
     <string name="k2go_netpolicy_offline">لا توجد شبكة. اتصل بشبكة Wi-Fi للتنزيل.</string>

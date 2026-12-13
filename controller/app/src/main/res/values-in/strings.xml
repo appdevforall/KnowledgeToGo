@@ -1287,7 +1287,7 @@
     <string name="k2go_maps_dl_title">Mengunduh data peta</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Anda menggunakan data seluler</string>
-    <string name="k2go_netpolicy_metered_msg">Unduhan ini menggunakan koneksi ini. Ini dapat menimbulkan biaya atau menghabiskan paket data Anda. Apakah Anda ingin melanjutkan?</string>
+    <string name="k2go_netpolicy_metered_msg">Tindakan ini menggunakan koneksi ini. Ini dapat menimbulkan biaya atau menghabiskan paket data Anda. Apakah Anda ingin melanjutkan?</string>
     <string name="k2go_netpolicy_continue">Tetap lanjutkan</string>
     <string name="k2go_netpolicy_not_now">Nanti saja</string>
     <string name="k2go_netpolicy_offline">Tidak ada jaringan. Sambungkan ke Wi-Fi untuk mengunduh.</string>

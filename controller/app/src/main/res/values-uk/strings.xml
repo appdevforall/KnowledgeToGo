@@ -1280,7 +1280,7 @@
     <string name="k2go_maps_dl_title">Завантаження даних карти</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Ви використовуєте мобільні дані</string>
-    <string name="k2go_netpolicy_metered_msg">Це завантаження використовує це підключення. Це може призвести до витрат або вичерпати пакет даних. Продовжити?</string>
+    <string name="k2go_netpolicy_metered_msg">Ця дія використовує це підключення. Це може призвести до витрат або вичерпати пакет даних. Продовжити?</string>
     <string name="k2go_netpolicy_continue">Усе одно продовжити</string>
     <string name="k2go_netpolicy_not_now">Не зараз</string>
     <string name="k2go_netpolicy_offline">Немає мережі. Підключіться до Wi-Fi, щоб завантажити.</string>

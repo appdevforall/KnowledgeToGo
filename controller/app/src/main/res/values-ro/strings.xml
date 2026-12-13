@@ -1280,7 +1280,7 @@
     <string name="k2go_maps_dl_title">Se descarcă datele hărții</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Folosești date mobile</string>
-    <string name="k2go_netpolicy_metered_msg">Această descărcare folosește această conexiune. Poate genera costuri sau îți poate epuiza planul de date. Vrei să continui?</string>
+    <string name="k2go_netpolicy_metered_msg">Această acțiune folosește această conexiune. Poate genera costuri sau îți poate epuiza planul de date. Vrei să continui?</string>
     <string name="k2go_netpolicy_continue">Continuă oricum</string>
     <string name="k2go_netpolicy_not_now">Nu acum</string>
     <string name="k2go_netpolicy_offline">Fără rețea. Conectează-te la Wi-Fi pentru a descărca.</string>

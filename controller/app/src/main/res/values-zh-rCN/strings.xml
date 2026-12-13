@@ -1281,7 +1281,7 @@
     <string name="k2go_maps_dl_title">正在下载地图数据</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">您正在使用移动数据</string>
-    <string name="k2go_netpolicy_metered_msg">此下载会使用此连接。可能产生费用或用尽您的套餐流量。是否继续？</string>
+    <string name="k2go_netpolicy_metered_msg">此操作会使用此连接。可能产生费用或用尽您的套餐流量。是否继续？</string>
     <string name="k2go_netpolicy_continue">仍要继续</string>
     <string name="k2go_netpolicy_not_now">暂不</string>
     <string name="k2go_netpolicy_offline">无网络。请连接 Wi-Fi 以下载。</string>

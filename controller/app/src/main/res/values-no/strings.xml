@@ -1290,7 +1290,7 @@
     <string name="k2go_maps_dl_title">Laster ned kartdata</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Du bruker mobildata</string>
-    <string name="k2go_netpolicy_metered_msg">Denne nedlastingen bruker denne tilkoblingen. Det kan koste penger eller bruke opp datapakken din. Vil du fortsette?</string>
+    <string name="k2go_netpolicy_metered_msg">Denne handlingen bruker denne tilkoblingen. Det kan koste penger eller bruke opp datapakken din. Vil du fortsette?</string>
     <string name="k2go_netpolicy_continue">Fortsett likevel</string>
     <string name="k2go_netpolicy_not_now">Ikke nå</string>
     <string name="k2go_netpolicy_offline">Ingen nettverk. Koble til Wi-Fi for å laste ned.</string>
