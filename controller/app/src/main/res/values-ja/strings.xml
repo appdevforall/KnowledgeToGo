@@ -909,10 +909,8 @@
     <string name="k2go_zim_search_hint">タイトルを検索…</string>
     <string name="k2go_zim_loading">カタログを読み込み中…</string>
     <string name="k2go_zim_unavailable">コンテンツミラーに接続できませんでした。接続を確認して再試行してください。</string>
-    <string name="k2go_zim_no_match">検索に一致するカテゴリはありません。</string>
     <string name="k2go_zc_sort_size">サイズ順</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">%1$s 内を検索</string>
     <string name="k2go_zc_add_fmt">選択に追加 · %1$s</string>
     <string name="k2go_zc_nospace">容量不足 — %1$s 必要、空き %2$s</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1276,17 +1274,17 @@
 
     <string name="disk_guard_notif_title">ストレージの空きが非常に少ない</string>
     <string name="disk_guard_notif_body">デバイスの空き容量がなくなるのを防ぐため、サーバーを停止しました。タップしてレポートを送信します。</string>
-    <string name="disk_guard_firehose_title">異常な動作を抑制しました</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go はストレージを過剰に使用していたプロセスを処理し、システムを稼働させ続けました。タップしてレポートを送信します。</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go がライブラリを再起動しました</string>
+    <string name="disk_guard_firehose_body">ライブラリのサービスがストレージを急速に使い続けていました。Knowledge to Go はそれを停止し、ライブラリを再起動しました。操作は不要です。タップしてレポートを送信します。</string>
     <string name="k2go_maps_dl_title">地図データをダウンロード中</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">モバイルデータを使用しているようです</string>
-    <string name="k2go_netpolicy_metered_msg">このダウンロードはモバイルデータを使用します。料金が発生したり、データプランを使い切ったりする可能性があります。続行しますか？</string>
-    <string name="k2go_netpolicy_continue">モバイルデータで続行</string>
+    <string name="k2go_netpolicy_metered_title">モバイルデータを使用しています</string>
+    <string name="k2go_netpolicy_metered_msg">この操作はこの接続を使用します。料金が発生したり、データプランを使い切ったりする可能性があります。続行しますか？</string>
+    <string name="k2go_netpolicy_continue">それでも続行</string>
     <string name="k2go_netpolicy_not_now">今はしない</string>
     <string name="k2go_netpolicy_offline">ネットワークがありません。ダウンロードするには Wi-Fi に接続してください。</string>
-    <string name="k2go_netpolicy_switched_title">モバイルデータに切り替わったようです</string>
-    <string name="k2go_netpolicy_switched_msg">新しいダウンロードはモバイルデータを使用します。料金が発生したり、データプランを使い切ったりする可能性があります。</string>
+    <string name="k2go_netpolicy_switched_title">デバイスがモバイルデータに切り替わりました</string>
+    <string name="k2go_netpolicy_switched_msg">新しいダウンロードはこの接続を使用します。料金が発生したり、データプランを使い切ったりする可能性があります。</string>
     <string name="k2go_netpolicy_channel">データ料金の通知</string>
     <string name="k2go_help_manual">マニュアル</string>
     <string name="k2go_card_forgejo">コードをホスト</string>
@@ -1680,7 +1678,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi を待機中です。許可するまで、ダウンロードにモバイルデータは使用されません。</string>
     <string name="k2go_dl_held_offline">待機中です。アプリはオフラインのままなので、許可するまでダウンロードは接続しません。</string>
     <string name="k2go_mod_phase_downloading">ダウンロード中…</string>
-    <string name="watchdog_notif_text">Knowledge to Go は実行中です。ライブラリはこのスマートフォンで利用できます。</string>
+    <string name="watchdog_notif_text">Knowledge to Go は実行中です。ほかの人がこのスマートフォンのライブラリに接続できます。</string>
     <string name="k2go_install_refused_title">ライブラリはインストールされませんでした</string>
     <string name="k2go_install_refused_kept">何も削除されていません。現在のライブラリはインストールされたままで、これまでどおり動作します。</string>
     <string name="k2go_licenses_intro">このアプリはオープンソースです。ほかの多くのオープンソースプロジェクトの成果を利用しています。項目をタップするとライセンスを表示します。</string>
@@ -1726,4 +1724,13 @@
     <string name="k2go_hotspot_turn_on_wifi">Wi-Fi をオンにする</string>
     <string name="k2go_hotspot_use_android">Android のホットスポットを使用</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct には Wi-Fi のオンが必要です。Wi-Fi がオフの場合、ホットスポットは一時的な名前とパスワードを使用します。</string>
+    <string name="k2go_netpolicy_switched_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
+    <string name="k2go_netpolicy_switched_title_other">デバイスはデータ上限のある接続を使用しています</string>
+    <string name="k2go_netpolicy_metered_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
+    <string name="k2go_netpolicy_metered_title_other">この接続にはデータ上限があります</string>
+    <string name="k2go_mod_install_failed_notif_title">一部のモジュールをインストールできませんでした：</string>
+    <string name="k2go_zsearch_only_lang_fmt">%1$s のみ</string>
+    <string name="k2go_zsearch_hdr_categories">カテゴリ</string>
+    <string name="k2go_zsearch_hdr_files">ZIM ファイル</string>
+    <string name="k2go_zsearch_count">結果: %1$d 件</string>
 </resources>

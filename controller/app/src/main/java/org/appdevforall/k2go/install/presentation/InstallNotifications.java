@@ -19,6 +19,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.icu.text.ListFormatter;
 import android.os.Build;
 import android.text.TextUtils;
 
@@ -27,8 +28,11 @@ import androidx.core.app.NotificationCompat;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.notifications.NotificationIds;
 import org.appdevforall.k2go.notifications.NotificationRequestCodes;
+import org.appdevforall.k2go.redesign.ModuleCards;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public final class InstallNotifications {
 
@@ -136,14 +140,27 @@ public final class InstallNotifications {
                 NotificationRequestCodes.Return.MODULE_FAILURE, open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new NotificationCompat.Builder(ctx, CHANNEL_ID)
-                .setContentTitle(ctx.getString(R.string.k2go_mod_phase_failed))
-                .setContentText(TextUtils.join(", ", failed))
+                .setContentTitle(ctx.getString(R.string.k2go_mod_install_failed_notif_title))
+                .setContentText(moduleNames(ctx, failed))
                 .setSmallIcon(R.drawable.ic_stat_error)
                 .setContentIntent(pi)
                 .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .build();
         m.notify(MODULE_FAIL_ID, n);
+    }
+
+    /** K2GO-590: the failed modules by the names the user sees, as a list in the user's language. */
+    private static String moduleNames(Context ctx, List<String> keys) {
+        List<String> names = new ArrayList<>();
+        for (String key : keys) {
+            ModuleCards.Card card = ModuleCards.byKey(key);
+            names.add(card != null ? ctx.getString(card.titleRes) : key);
+        }
+        // ListFormatter is API 26; on API 24 and 25 a comma list is the fallback.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return TextUtils.join(", ", names);
+        Locale locale = ctx.getResources().getConfiguration().getLocales().get(0);
+        return ListFormatter.getInstance(locale).format(names);
     }
 
     /** Clear a previously posted module-failure notification (a new batch supersedes the old result). */

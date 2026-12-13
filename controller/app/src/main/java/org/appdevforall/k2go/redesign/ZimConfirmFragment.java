@@ -68,10 +68,10 @@ public class ZimConfirmFragment extends Fragment {
             long bytes = e.getValue()[0];
             int count = (int) e.getValue()[1];
             total += bytes;
-            box.addView(row(name, getString(R.string.k2go_zim_items_fmt, count), gb(bytes / (1024L * 1024L)), false));
+            box.addView(row(name, getString(R.string.k2go_zim_items_fmt, count), org.appdevforall.k2go.util.ByteFormatter.humanBytes(bytes), false));   // K2GO-546: KB below 1 MB
             box.addView(divider());
         }
-        box.addView(row(getString(R.string.k2go_zim_total), "", gb(total / (1024L * 1024L)), true));
+        box.addView(row(getString(R.string.k2go_zim_total), "", org.appdevforall.k2go.util.ByteFormatter.humanBytes(total), true));
 
         long totalMb = total / (1024L * 1024L);
         // ADFA-5105: shared free-space probe instead of a per-screen StatFs copy.
@@ -80,8 +80,8 @@ public class ZimConfirmFragment extends Fragment {
         boolean fits = freeMb <= 0 || totalMb <= freeMb;
         TextView fitsView = root.findViewById(R.id.k2go_zconf_fits);
         fitsView.setText(fits
-                ? getString(R.string.k2go_zim_fits_fmt, gb(totalMb), gb(freeMb))
-                : getString(R.string.k2go_zim_nofit_fmt, gb(totalMb), gb(freeMb)));
+                ? getString(R.string.k2go_zim_fits_fmt, org.appdevforall.k2go.util.ByteFormatter.humanBytes(total), gb(freeMb))
+                : getString(R.string.k2go_zim_nofit_fmt, org.appdevforall.k2go.util.ByteFormatter.humanBytes(total), gb(freeMb)));
         fitsView.setTextColor(ContextCompat.getColor(requireContext(), fits ? R.color.k2go_ok_ink : R.color.k2go_warn_ink));
         // Filled banner (never an outline/button); a round check for the "fits" case.
         fitsView.setBackgroundResource(fits ? R.drawable.k2go_ok_bg : R.drawable.k2go_warn_bg);
@@ -100,7 +100,8 @@ public class ZimConfirmFragment extends Fragment {
                 requireContext(), org.appdevforall.k2go.system.domain.ContentType.ZIM,
                 SetupLibraryActivity.replacingSystem(this));
         Button start = root.findViewById(R.id.k2go_zconf_start);
-        start.setText(getString(banks ? R.string.k2go_zim_add_setup_fmt : R.string.k2go_zim_start_fmt, gb(totalMb)));
+        start.setText(getString(banks ? R.string.k2go_zim_add_setup_fmt : R.string.k2go_zim_start_fmt,
+                org.appdevforall.k2go.util.ByteFormatter.humanBytes(total)));
         start.setEnabled(fits && total > 0);
         if (!banks) org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(start);   // K2GO-588
         start.setOnClickListener(v -> {

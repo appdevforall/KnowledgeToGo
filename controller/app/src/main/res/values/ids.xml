@@ -10,4 +10,7 @@
     <!-- K2GO-486: FeedbackFab keeps the placement of a screen's feedback button as a tag on the
          content root, so the button can come back when the user turns it on again. -->
     <item name="fab_feedback_placement" type="id" />
+    <!-- K2GO-546: ZimSearchList keeps the result count view as a tag on the list, so TalkBack sees
+         a text change on the same view and reads the new count. -->
+    <item name="k2go_zsearch_count_view" type="id" />
 </resources>

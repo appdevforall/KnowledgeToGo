@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">ابحث في العناوين…</string>
     <string name="k2go_zim_loading">جارٍ تحميل الكتالوج…</string>
     <string name="k2go_zim_unavailable">تعذّر الوصول إلى مرآة المحتوى. تحقّق من اتصالك وحاول مجددًا.</string>
-    <string name="k2go_zim_no_match">لا توجد فئات تطابق بحثك.</string>
     <string name="k2go_zc_sort_size">حسب الحجم</string>
     <string name="k2go_zc_sort_name">أ–ي</string>
-    <string name="k2go_zc_search_hint">ابحث في %1$s</string>
     <string name="k2go_zc_add_fmt">أضف إلى الاختيار · %1$s</string>
     <string name="k2go_zc_nospace">مساحة غير كافية — يتطلّب %1$s، %2$s متاح</string>
     <string name="k2go_zc_sort_name_desc">ي–أ</string>
@@ -1275,17 +1273,17 @@
 
     <string name="disk_guard_notif_title">مساحة التخزين منخفضة بشكل حرج</string>
     <string name="disk_guard_notif_body">تم إيقاف الخادم لمنع نفاد المساحة على جهازك. انقر لإرسال تقرير.</string>
-    <string name="disk_guard_firehose_title">تم احتواء نشاط غير معتاد</string>
-    <string name="disk_guard_firehose_body">تعامل Knowledge to Go مع عملية كانت تستخدم مساحة تخزين كبيرة وأبقى نظامك يعمل. انقر لإرسال تقرير.</string>
+    <string name="disk_guard_firehose_title">أعاد Knowledge to Go تشغيل المكتبة</string>
+    <string name="disk_guard_firehose_body">كانت إحدى خدمات المكتبة تملأ مساحة التخزين بسرعة كبيرة. أوقفها Knowledge to Go وأعاد تشغيل المكتبة. لا تحتاج إلى فعل أي شيء. انقر لإرسال تقرير.</string>
     <string name="k2go_maps_dl_title">جارٍ تنزيل بيانات الخريطة</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">يبدو أنك تستخدم بيانات الجوال</string>
-    <string name="k2go_netpolicy_metered_msg">يستخدم هذا التنزيل بيانات الجوال. قد يترتب عليه تكلفة أو يستنفد باقة بياناتك. هل تريد المتابعة؟</string>
-    <string name="k2go_netpolicy_continue">المتابعة عبر البيانات</string>
+    <string name="k2go_netpolicy_metered_title">أنت تستخدم بيانات الجوال</string>
+    <string name="k2go_netpolicy_metered_msg">يستخدم هذا الإجراء هذا الاتصال. قد يترتب عليه تكلفة أو يستنفد باقة بياناتك. هل تريد المتابعة؟</string>
+    <string name="k2go_netpolicy_continue">المتابعة على أي حال</string>
     <string name="k2go_netpolicy_not_now">ليس الآن</string>
     <string name="k2go_netpolicy_offline">لا توجد شبكة. اتصل بشبكة Wi-Fi للتنزيل.</string>
-    <string name="k2go_netpolicy_switched_title">يبدو أنك انتقلت إلى بيانات الجوال</string>
-    <string name="k2go_netpolicy_switched_msg">تستخدم التنزيلات الجديدة الآن بيانات الجوال. قد يترتب على ذلك تكلفة أو يستنفد باقة بياناتك.</string>
+    <string name="k2go_netpolicy_switched_title">انتقل جهازك إلى بيانات الجوال</string>
+    <string name="k2go_netpolicy_switched_msg">تستخدم التنزيلات الجديدة هذا الاتصال. قد يترتب على ذلك تكلفة أو يستنفد باقة بياناتك.</string>
     <string name="k2go_netpolicy_channel">تنبيهات تكلفة البيانات</string>
     <string name="k2go_help_manual">الدليل</string>
     <string name="k2go_card_forgejo">استضف الشيفرة</string>
@@ -1684,7 +1682,7 @@
     <string name="k2go_dl_held_metered">في انتظار شبكة الواي فاي. لن يستخدم التنزيل بيانات الجوال حتى تسمح بذلك.</string>
     <string name="k2go_dl_held_offline">في الانتظار. التطبيق مضبوط على البقاء دون اتصال، لذلك لن يتصل التنزيل حتى تسمح بذلك.</string>
     <string name="k2go_mod_phase_downloading">جارٍ التنزيل…</string>
-    <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. مكتبتك متاحة على هذا الهاتف.</string>
+    <string name="watchdog_notif_text">Knowledge to Go قيد التشغيل. يمكن للآخرين الاتصال بالمكتبة على هذا الهاتف.</string>
     <string name="k2go_install_refused_title">لم يتم تثبيت المكتبة</string>
     <string name="k2go_install_refused_kept">لم يُحذف أي شيء. مكتبتك الحالية ما زالت مثبتة وتعمل كما كانت من قبل.</string>
     <string name="k2go_licenses_intro">هذا التطبيق مفتوح المصدر. ويستخدم عمل العديد من المشاريع الأخرى مفتوحة المصدر. اضغط على عنصر لعرض ترخيصه.</string>
@@ -1730,4 +1728,13 @@
     <string name="k2go_hotspot_turn_on_wifi">تشغيل Wi-Fi</string>
     <string name="k2go_hotspot_use_android">استخدام نقطة اتصال Android</string>
     <string name="k2go_hotspot_wifi_direct_note">يحتاج Wi-Fi Direct إلى تشغيل Wi-Fi. عند إيقاف Wi-Fi، تستخدم نقطة الاتصال اسمًا وكلمة مرور مؤقتين.</string>
+    <string name="k2go_netpolicy_switched_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
+    <string name="k2go_netpolicy_switched_title_other">جهازك على اتصال له حد للبيانات</string>
+    <string name="k2go_netpolicy_metered_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
+    <string name="k2go_netpolicy_metered_title_other">هذا الاتصال له حد للبيانات</string>
+    <string name="k2go_mod_install_failed_notif_title">تعذّر تثبيت بعض الوحدات:</string>
+    <string name="k2go_zsearch_only_lang_fmt">فقط باللغة %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">الفئات</string>
+    <string name="k2go_zsearch_hdr_files">ملفات ZIM</string>
+    <string name="k2go_zsearch_count">النتائج: %1$d</string>
 </resources>

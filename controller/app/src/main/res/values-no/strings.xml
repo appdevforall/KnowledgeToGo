@@ -914,10 +914,8 @@
     <string name="k2go_zim_search_hint">Søk i titler…</string>
     <string name="k2go_zim_loading">Laster inn katalog…</string>
     <string name="k2go_zim_unavailable">Kunne ikke nå innholdsspeilet. Sjekk tilkoblingen og prøv igjen.</string>
-    <string name="k2go_zim_no_match">Ingen kategorier samsvarer med søket ditt.</string>
     <string name="k2go_zc_sort_size">Etter størrelse</string>
     <string name="k2go_zc_sort_name">A–Å</string>
-    <string name="k2go_zc_search_hint">Søk i %1$s</string>
     <string name="k2go_zc_add_fmt">Legg til i utvalg · %1$s</string>
     <string name="k2go_zc_nospace">Ikke nok plass — trenger %1$s, %2$s ledig</string>
     <string name="k2go_zc_sort_name_desc">Å–A</string>
@@ -1285,17 +1283,17 @@
 
     <string name="disk_guard_notif_title">Kritisk lite lagringsplass</string>
     <string name="disk_guard_notif_body">Serveren ble stoppet for å hindre at enheten går tom for plass. Trykk for å sende en rapport.</string>
-    <string name="disk_guard_firehose_title">Uvanlig aktivitet begrenset</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go håndterte en prosess som brukte for mye lagringsplass, og holdt systemet i gang. Trykk for å sende en rapport.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go startet biblioteket på nytt</string>
+    <string name="disk_guard_firehose_body">En tjeneste i biblioteket fylte lagringsplassen for raskt. Knowledge to Go stoppet den og startet biblioteket på nytt. Du trenger ikke gjøre noe. Trykk for å sende en rapport.</string>
     <string name="k2go_maps_dl_title">Laster ned kartdata</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Det ser ut til at du bruker mobildata</string>
-    <string name="k2go_netpolicy_metered_msg">Denne nedlastingen bruker mobildata. Det kan koste penger eller bruke opp datapakken din. Vil du fortsette?</string>
-    <string name="k2go_netpolicy_continue">Fortsett med mobildata</string>
+    <string name="k2go_netpolicy_metered_title">Du bruker mobildata</string>
+    <string name="k2go_netpolicy_metered_msg">Denne handlingen bruker denne tilkoblingen. Det kan koste penger eller bruke opp datapakken din. Vil du fortsette?</string>
+    <string name="k2go_netpolicy_continue">Fortsett likevel</string>
     <string name="k2go_netpolicy_not_now">Ikke nå</string>
     <string name="k2go_netpolicy_offline">Ingen nettverk. Koble til Wi-Fi for å laste ned.</string>
-    <string name="k2go_netpolicy_switched_title">Det ser ut til at du byttet til mobildata</string>
-    <string name="k2go_netpolicy_switched_msg">Nye nedlastinger bruker nå mobildata. Det kan koste penger eller bruke opp datapakken din.</string>
+    <string name="k2go_netpolicy_switched_title">Enheten din har byttet til mobildata</string>
+    <string name="k2go_netpolicy_switched_msg">Nye nedlastinger bruker denne tilkoblingen. Det kan koste penger eller bruke opp datapakken din.</string>
     <string name="k2go_netpolicy_channel">Varsler om datakostnad</string>
     <string name="k2go_help_manual">Håndbok</string>
     <string name="k2go_card_forgejo">Vert for kode</string>
@@ -1690,7 +1688,7 @@
     <string name="k2go_dl_held_metered">Venter på Wi-Fi. Nedlastingen bruker ikke mobildata før du tillater det.</string>
     <string name="k2go_dl_held_offline">Venter. Appen holdes offline, så nedlastingen kobler ikke til før du tillater det.</string>
     <string name="k2go_mod_phase_downloading">Laster ned…</string>
-    <string name="watchdog_notif_text">Knowledge to Go kjører. Biblioteket ditt er tilgjengelig på denne telefonen.</string>
+    <string name="watchdog_notif_text">Knowledge to Go kjører. Andre kan koble til biblioteket på denne telefonen.</string>
     <string name="k2go_install_refused_title">Biblioteket ble ikke installert</string>
     <string name="k2go_install_refused_kept">Ingenting ble slettet. Det nåværende biblioteket ditt er fortsatt installert og fungerer som før.</string>
     <string name="k2go_licenses_intro">Denne appen er åpen kildekode. Den bruker arbeidet til mange andre åpen kildekode-prosjekter. Trykk på et element for å se lisensen.</string>
@@ -1736,4 +1734,13 @@
     <string name="k2go_hotspot_turn_on_wifi">Slå på Wi-Fi</string>
     <string name="k2go_hotspot_use_android">Bruk Wi-Fi-sonen i Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct krever at Wi-Fi er på. Når Wi-Fi er av, bruker Wi-Fi-sonen et midlertidig navn og passord.</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Dette Wi-Fi-nettverket har en datagrense</string>
+    <string name="k2go_netpolicy_switched_title_other">Enheten din bruker en tilkobling med datagrense</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Dette Wi-Fi-nettverket har en datagrense</string>
+    <string name="k2go_netpolicy_metered_title_other">Denne tilkoblingen har en datagrense</string>
+    <string name="k2go_mod_install_failed_notif_title">Noen moduler kunne ikke installeres:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Bare på %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIER</string>
+    <string name="k2go_zsearch_hdr_files">ZIM-FILER</string>
+    <string name="k2go_zsearch_count">Resultater: %1$d</string>
 </resources>

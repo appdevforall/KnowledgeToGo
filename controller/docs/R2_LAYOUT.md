@@ -26,6 +26,7 @@ Public at `https://k2go-download.appdevforall.org`.
 | `update.json` (root) | OTA manifest for the standard flavor | `app-play-2-release.yml` | Overwritten per release |
 | `catalogs/<file>`, `catalogs/<name>.manifest.json` | Content catalogs (Kolibri, Kiwix, Maps) and their manifests (sha256, url) | `content-catalogs.yml` (weekly) | Overwritten |
 | `binaries/<tag>/termux-binaries-latest.zip` (+ `.sha256`) | Native binaries archive, one folder per `binaries-*` release | `bins-2-archive.yml` (K2GO-506) | Written once per release, never deleted |
+| `sources/termux-src/<sha256>/<file>` | Copy of each upstream source of the native binaries build, found by the recipe SHA-256 (the fallback of `termux_download`). The key carries the checksum, so there is no sidecar | `deps-upstream-mirror.yml` (K2GO-622) | Written once per file, never deleted |
 
 The APKs at the root predate these rules. They stay there because the website and
 `update.json` link to them.

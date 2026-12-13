@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Címek keresése…</string>
     <string name="k2go_zim_loading">Katalógus betöltése…</string>
     <string name="k2go_zim_unavailable">Nem sikerült elérni a tartalomtükröt. Ellenőrizd a kapcsolatod, és próbáld újra.</string>
-    <string name="k2go_zim_no_match">Egy kategória sem felel meg a keresésednek.</string>
     <string name="k2go_zc_sort_size">Méret szerint</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Keresés itt: %1$s</string>
     <string name="k2go_zc_add_fmt">Hozzáadás a kiválasztáshoz · %1$s</string>
     <string name="k2go_zc_nospace">Nincs elég hely — %1$s kell, %2$s szabad</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1275,17 +1273,17 @@
 
     <string name="disk_guard_notif_title">Kritikusan kevés tárhely</string>
     <string name="disk_guard_notif_body">A kiszolgáló leállt, hogy az eszköz ne fogyjon ki a helyből. Koppintson a jelentés küldéséhez.</string>
-    <string name="disk_guard_firehose_title">Szokatlan tevékenység visszafogva</string>
-    <string name="disk_guard_firehose_body">A Knowledge to Go kezelt egy túl sok tárhelyet használó folyamatot, és működésben tartotta a rendszert. Koppintson a jelentés küldéséhez.</string>
+    <string name="disk_guard_firehose_title">A Knowledge to Go újraindította a könyvtárat</string>
+    <string name="disk_guard_firehose_body">A könyvtár egyik szolgáltatása túl gyorsan töltötte meg a tárhelyet. A Knowledge to Go leállította, és újraindította a könyvtárat. Nincs teendője. Koppintson a jelentés küldéséhez.</string>
     <string name="k2go_maps_dl_title">Térképadatok letöltése</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Úgy tűnik, mobiladatot használ</string>
-    <string name="k2go_netpolicy_metered_msg">Ez a letöltés mobiladatot használ. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét. Folytatja?</string>
-    <string name="k2go_netpolicy_continue">Folytatás mobiladaton</string>
+    <string name="k2go_netpolicy_metered_title">Mobiladatot használ</string>
+    <string name="k2go_netpolicy_metered_msg">Ez a művelet ezt a kapcsolatot használja. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét. Folytatja?</string>
+    <string name="k2go_netpolicy_continue">Folytatás mindenképp</string>
     <string name="k2go_netpolicy_not_now">Most nem</string>
     <string name="k2go_netpolicy_offline">Nincs hálózat. Csatlakozzon Wi-Fi-hez a letöltéshez.</string>
-    <string name="k2go_netpolicy_switched_title">Úgy tűnik, átváltott mobiladatra</string>
-    <string name="k2go_netpolicy_switched_msg">Az új letöltések most mobiladatot használnak. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét.</string>
+    <string name="k2go_netpolicy_switched_title">Az eszköz mobiladatra váltott</string>
+    <string name="k2go_netpolicy_switched_msg">Az új letöltések ezt a kapcsolatot használják. Ez költséggel járhat, vagy elfogyaszthatja az adatkeretét.</string>
     <string name="k2go_netpolicy_channel">Adatköltség-figyelmeztetések</string>
     <string name="k2go_help_manual">Kézikönyv</string>
     <string name="k2go_card_forgejo">Kód tárolása</string>
@@ -1680,7 +1678,7 @@
     <string name="k2go_dl_held_metered">Várakozás Wi-Fi-re. A letöltés nem használ mobiladatot, amíg nem engedélyezi.</string>
     <string name="k2go_dl_held_offline">Várakozás. Az alkalmazás offline marad, ezért a letöltés nem csatlakozik, amíg nem engedélyezi.</string>
     <string name="k2go_mod_phase_downloading">Letöltés…</string>
-    <string name="watchdog_notif_text">A Knowledge to Go fut. A könyvtárad elérhető ezen a telefonon.</string>
+    <string name="watchdog_notif_text">A Knowledge to Go fut. Mások is csatlakozhatnak a telefonon lévő könyvtárhoz.</string>
     <string name="k2go_install_refused_title">A könyvtár nem lett telepítve</string>
     <string name="k2go_install_refused_kept">Semmi sem lett törölve. A jelenlegi könyvtára továbbra is telepítve van, és ugyanúgy működik, mint korábban.</string>
     <string name="k2go_licenses_intro">Ez az alkalmazás nyílt forráskódú. Sok más nyílt forráskódú projekt munkáját használja. Koppints egy elemre a licenc megtekintéséhez.</string>
@@ -1726,4 +1724,13 @@
     <string name="k2go_hotspot_turn_on_wifi">Wi-Fi bekapcsolása</string>
     <string name="k2go_hotspot_use_android">Android hotspot használata</string>
     <string name="k2go_hotspot_wifi_direct_note">A Wi-Fi Directhez bekapcsolt Wi-Fi szükséges. Kikapcsolt Wi-Fi esetén a hotspot ideiglenes nevet és jelszót használ.</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Ennek a Wi-Fi-hálózatnak adatkorlátja van</string>
+    <string name="k2go_netpolicy_switched_title_other">Az eszköz adatkorlátos kapcsolatot használ</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Ennek a Wi-Fi-hálózatnak adatkorlátja van</string>
+    <string name="k2go_netpolicy_metered_title_other">Ennek a kapcsolatnak adatkorlátja van</string>
+    <string name="k2go_mod_install_failed_notif_title">Néhány modult nem sikerült telepíteni:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Csak %1$s nyelven</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGÓRIÁK</string>
+    <string name="k2go_zsearch_hdr_files">ZIM-FÁJLOK</string>
+    <string name="k2go_zsearch_count">Találatok: %1$d</string>
 </resources>

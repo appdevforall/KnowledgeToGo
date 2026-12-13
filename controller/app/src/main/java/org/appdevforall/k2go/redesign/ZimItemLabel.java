@@ -24,7 +24,7 @@ import java.util.Locale;
  * JVM — and they are rules, not formatting: which of creator and flavour is redundant depends
  * on the other two values.
  */
-final class ZimItemLabel {
+public final class ZimItemLabel {
 
     private ZimItemLabel() {
     }
@@ -43,7 +43,7 @@ final class ZimItemLabel {
      * bug. The condition is now "or the tail came out empty", which covers both without
      * changing any label that was already right.
      */
-    static String of(String project, String creator, String flavour) {
+    public static String of(String project, String creator, String flavour) {
         KiwixCategories.Category c = KiwixCategories.byKey(project);
         String cat = c != null ? c.title : project;
         if (creator == null) creator = "";

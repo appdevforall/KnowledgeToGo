@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Titel suchen…</string>
     <string name="k2go_zim_loading">Katalog wird geladen…</string>
     <string name="k2go_zim_unavailable">Der Inhaltsspiegel konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="k2go_zim_no_match">Keine Kategorien passen zu deiner Suche.</string>
     <string name="k2go_zc_sort_size">Nach Größe</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">In %1$s suchen</string>
     <string name="k2go_zc_add_fmt">Zur Auswahl hinzufügen · %1$s</string>
     <string name="k2go_zc_nospace">Nicht genug Speicher — benötigt %1$s, %2$s frei</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1275,17 +1273,17 @@
 
     <string name="disk_guard_notif_title">Speicher kritisch niedrig</string>
     <string name="disk_guard_notif_body">Der Server wurde gestoppt, damit auf Ihrem Gerät der Speicher nicht ausgeht. Tippen, um einen Bericht zu senden.</string>
-    <string name="disk_guard_firehose_title">Ungewöhnliche Aktivität eingedämmt</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go hat einen Prozess bewältigt, der zu viel Speicher belegte, und Ihr System am Laufen gehalten. Tippen, um einen Bericht zu senden.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go hat die Bibliothek neu gestartet</string>
+    <string name="disk_guard_firehose_body">Ein Dienst der Bibliothek hat Ihren Speicher zu schnell gefüllt. Knowledge to Go hat ihn gestoppt und die Bibliothek neu gestartet. Sie müssen nichts tun. Tippen, um einen Bericht zu senden.</string>
     <string name="k2go_maps_dl_title">Kartendaten werden heruntergeladen</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Sie scheinen mobile Daten zu nutzen</string>
-    <string name="k2go_netpolicy_metered_msg">Dieser Download nutzt mobile Daten. Das kann Kosten verursachen oder Ihr Datenvolumen aufbrauchen. Möchten Sie fortfahren?</string>
-    <string name="k2go_netpolicy_continue">Mit mobilen Daten fortfahren</string>
+    <string name="k2go_netpolicy_metered_title">Sie nutzen mobile Daten</string>
+    <string name="k2go_netpolicy_metered_msg">Diese Aktion nutzt diese Verbindung. Das kann Kosten verursachen oder Ihr Datenvolumen aufbrauchen. Möchten Sie fortfahren?</string>
+    <string name="k2go_netpolicy_continue">Trotzdem fortfahren</string>
     <string name="k2go_netpolicy_not_now">Nicht jetzt</string>
     <string name="k2go_netpolicy_offline">Kein Netzwerk. Verbinden Sie sich mit WLAN, um herunterzuladen.</string>
-    <string name="k2go_netpolicy_switched_title">Sie scheinen zu mobilen Daten gewechselt zu haben</string>
-    <string name="k2go_netpolicy_switched_msg">Neue Downloads nutzen jetzt mobile Daten. Das kann Kosten verursachen oder Ihr Datenvolumen aufbrauchen.</string>
+    <string name="k2go_netpolicy_switched_title">Ihr Gerät nutzt jetzt mobile Daten</string>
+    <string name="k2go_netpolicy_switched_msg">Neue Downloads nutzen diese Verbindung. Das kann Kosten verursachen oder Ihr Datenvolumen aufbrauchen.</string>
     <string name="k2go_netpolicy_channel">Warnungen zu Datenkosten</string>
     <string name="k2go_help_manual">Handbuch</string>
     <string name="k2go_card_forgejo">Code hosten</string>
@@ -1680,7 +1678,7 @@
     <string name="k2go_dl_held_metered">Warten auf WLAN. Der Download nutzt keine mobilen Daten, bis Sie es erlauben.</string>
     <string name="k2go_dl_held_offline">Wartet. Die App bleibt offline, daher stellt der Download keine Verbindung her, bis Sie es erlauben.</string>
     <string name="k2go_mod_phase_downloading">Wird heruntergeladen…</string>
-    <string name="watchdog_notif_text">Knowledge to Go läuft. Deine Bibliothek ist auf diesem Telefon verfügbar.</string>
+    <string name="watchdog_notif_text">Knowledge to Go läuft. Andere können sich mit der Bibliothek auf diesem Telefon verbinden.</string>
     <string name="k2go_install_refused_title">Die Bibliothek wurde nicht installiert</string>
     <string name="k2go_install_refused_kept">Es wurde nichts gelöscht. Ihre aktuelle Bibliothek ist weiterhin installiert und funktioniert wie zuvor.</string>
     <string name="k2go_licenses_intro">Diese App ist Open Source. Sie nutzt die Arbeit vieler anderer Open-Source-Projekte. Tippe auf einen Eintrag, um seine Lizenz zu sehen.</string>
@@ -1726,4 +1724,13 @@
     <string name="k2go_hotspot_turn_on_wifi">Wi-Fi einschalten</string>
     <string name="k2go_hotspot_use_android">Android-Hotspot verwenden</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct erfordert eingeschaltetes Wi-Fi. Bei ausgeschaltetem Wi-Fi verwendet der Hotspot einen temporären Namen und ein temporäres Passwort.</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Dieses WLAN hat ein Datenlimit</string>
+    <string name="k2go_netpolicy_switched_title_other">Ihr Gerät nutzt eine Verbindung mit Datenlimit</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Dieses WLAN hat ein Datenlimit</string>
+    <string name="k2go_netpolicy_metered_title_other">Diese Verbindung hat ein Datenlimit</string>
+    <string name="k2go_mod_install_failed_notif_title">Einige Module konnten nicht installiert werden:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Nur auf %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIEN</string>
+    <string name="k2go_zsearch_hdr_files">ZIM-DATEIEN</string>
+    <string name="k2go_zsearch_count">Ergebnisse: %1$d</string>
 </resources>

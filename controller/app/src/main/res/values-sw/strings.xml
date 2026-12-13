@@ -928,10 +928,8 @@
     <string name="k2go_zim_search_hint">Tafuta vichwa…</string>
     <string name="k2go_zim_loading">Inapakia katalogi…</string>
     <string name="k2go_zim_unavailable">Haikuweza kufikia kioo cha maudhui. Angalia muunganisho wako na ujaribu tena.</string>
-    <string name="k2go_zim_no_match">Hakuna kategoria zinazolingana na utafutaji wako.</string>
     <string name="k2go_zc_sort_size">Kwa ukubwa</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Tafuta katika %1$s</string>
     <string name="k2go_zc_add_fmt">Ongeza kwenye uteuzi · %1$s</string>
     <string name="k2go_zc_nospace">Nafasi haitoshi — inahitaji %1$s, %2$s wazi</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1295,17 +1293,17 @@
 
     <string name="disk_guard_notif_title">Hifadhi imepungua kwa kiwango cha hatari</string>
     <string name="disk_guard_notif_body">Seva ilisimamishwa ili kuzuia kifaa chako kuishiwa nafasi. Gusa kutuma ripoti.</string>
-    <string name="disk_guard_firehose_title">Shughuli isiyo ya kawaida imedhibitiwa</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go ilishughulikia mchakato uliokuwa ukitumia hifadhi nyingi mno na kuweka mfumo wako ukiendelea kufanya kazi. Gusa kutuma ripoti.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go imewasha upya maktaba</string>
+    <string name="disk_guard_firehose_body">Huduma moja ya maktaba ilikuwa ikijaza hifadhi yako haraka mno. Knowledge to Go iliisimamisha na kuwasha maktaba tena. Huhitaji kufanya chochote. Gusa kutuma ripoti.</string>
     <string name="k2go_maps_dl_title">Inapakua data ya ramani</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Inaonekana unatumia data ya simu</string>
-    <string name="k2go_netpolicy_metered_msg">Upakuaji huu unatumia data ya simu. Inaweza kugharimu au kumaliza kifurushi chako cha data. Ungependa kuendelea?</string>
-    <string name="k2go_netpolicy_continue">Endelea kwa data</string>
+    <string name="k2go_netpolicy_metered_title">Unatumia data ya simu</string>
+    <string name="k2go_netpolicy_metered_msg">Kitendo hiki kinatumia muunganisho huu. Inaweza kugharimu au kumaliza kifurushi chako cha data. Ungependa kuendelea?</string>
+    <string name="k2go_netpolicy_continue">Endelea hata hivyo</string>
     <string name="k2go_netpolicy_not_now">Si sasa</string>
     <string name="k2go_netpolicy_offline">Hakuna mtandao. Unganisha kwa Wi-Fi ili kupakua.</string>
-    <string name="k2go_netpolicy_switched_title">Inaonekana umebadili hadi data ya simu</string>
-    <string name="k2go_netpolicy_switched_msg">Vipakuliwa vipya sasa vinatumia data ya simu. Hii inaweza kugharimu au kumaliza kifurushi chako cha data.</string>
+    <string name="k2go_netpolicy_switched_title">Kifaa chako kimehamia kwenye data ya simu</string>
+    <string name="k2go_netpolicy_switched_msg">Vipakuliwa vipya vinatumia muunganisho huu. Hii inaweza kugharimu au kumaliza kifurushi chako cha data.</string>
     <string name="k2go_netpolicy_channel">Arifa za gharama ya data</string>
     <string name="k2go_help_manual">Mwongozo</string>
     <string name="k2go_card_forgejo">Pangisha msimbo</string>
@@ -1700,7 +1698,7 @@
     <string name="k2go_dl_held_metered">Inasubiri Wi-Fi. Upakuaji hautumii data ya simu hadi utakaporuhusu.</string>
     <string name="k2go_dl_held_offline">Inasubiri. Programu imewekwa nje ya mtandao, kwa hivyo upakuaji hauunganishi hadi utakaporuhusu.</string>
     <string name="k2go_mod_phase_downloading">Inapakua…</string>
-    <string name="watchdog_notif_text">Knowledge to Go inafanya kazi. Maktaba yako inapatikana kwenye simu hii.</string>
+    <string name="watchdog_notif_text">Knowledge to Go inafanya kazi. Watu wengine wanaweza kuunganishwa na maktaba kwenye simu hii.</string>
     <string name="k2go_install_refused_title">Maktaba haikusakinishwa</string>
     <string name="k2go_install_refused_kept">Hakuna kilichofutwa. Maktaba yako ya sasa bado imesakinishwa na inafanya kazi kama awali.</string>
     <string name="k2go_licenses_intro">Programu hii ni ya chanzo huria. Inatumia kazi ya miradi mingine mingi ya chanzo huria. Gusa kipengee ili kuona leseni yake.</string>
@@ -1746,4 +1744,13 @@
     <string name="k2go_hotspot_turn_on_wifi">Washa Wi-Fi</string>
     <string name="k2go_hotspot_use_android">Tumia hotspot ya Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct inahitaji Wi-Fi iwashwe. Wi-Fi ikiwa imezimwa, hotspot hutumia jina na nenosiri la muda.</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Mtandao huu wa Wi-Fi una kikomo cha data</string>
+    <string name="k2go_netpolicy_switched_title_other">Kifaa chako kiko kwenye muunganisho wenye kikomo cha data</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Mtandao huu wa Wi-Fi una kikomo cha data</string>
+    <string name="k2go_netpolicy_metered_title_other">Muunganisho huu una kikomo cha data</string>
+    <string name="k2go_mod_install_failed_notif_title">Haikuweza kusakinisha baadhi ya moduli:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Kwa %1$s pekee</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIA</string>
+    <string name="k2go_zsearch_hdr_files">FAILI ZA ZIM</string>
+    <string name="k2go_zsearch_count">Matokeo: %1$d</string>
 </resources>

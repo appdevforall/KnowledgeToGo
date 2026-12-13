@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Başlıkları ara…</string>
     <string name="k2go_zim_loading">Katalog yükleniyor…</string>
     <string name="k2go_zim_unavailable">İçerik aynasına ulaşılamadı. Bağlantınızı denetleyip yeniden deneyin.</string>
-    <string name="k2go_zim_no_match">Aramanızla eşleşen kategori yok.</string>
     <string name="k2go_zc_sort_size">Boyuta göre</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">%1$s içinde ara</string>
     <string name="k2go_zc_add_fmt">Seçime ekle · %1$s</string>
     <string name="k2go_zc_nospace">Yeterli alan yok — %1$s gerekiyor, %2$s boş</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1275,17 +1273,17 @@
 
     <string name="disk_guard_notif_title">Depolama alanı kritik düzeyde düşük</string>
     <string name="disk_guard_notif_body">Cihazınızın alanı tükenmesin diye sunucu durduruldu. Rapor göndermek için dokunun.</string>
-    <string name="disk_guard_firehose_title">Olağan dışı etkinlik kontrol altına alındı</string>
-    <string name="disk_guard_firehose_body">Knowledge to Go çok fazla depolama kullanan bir işlemi yönetti ve sisteminizi çalışır durumda tuttu. Rapor göndermek için dokunun.</string>
+    <string name="disk_guard_firehose_title">Knowledge to Go kitaplığı yeniden başlattı</string>
+    <string name="disk_guard_firehose_body">Kitaplığın bir hizmeti depolama alanınızı çok hızlı dolduruyordu. Knowledge to Go onu durdurdu ve kitaplığı yeniden başlattı. Bir şey yapmanız gerekmez. Rapor göndermek için dokunun.</string>
     <string name="k2go_maps_dl_title">Harita verileri indiriliyor</string>
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
-    <string name="k2go_netpolicy_metered_title">Mobil veri kullanıyor gibisiniz</string>
-    <string name="k2go_netpolicy_metered_msg">Bu indirme mobil veri kullanıyor. Ücretlendirilebilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>
-    <string name="k2go_netpolicy_continue">Mobil veriyle devam et</string>
+    <string name="k2go_netpolicy_metered_title">Mobil veri kullanıyorsunuz</string>
+    <string name="k2go_netpolicy_metered_msg">Bu işlem bu bağlantıyı kullanıyor. Ücretlendirilebilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>
+    <string name="k2go_netpolicy_continue">Yine de devam et</string>
     <string name="k2go_netpolicy_not_now">Şimdi değil</string>
     <string name="k2go_netpolicy_offline">Ağ yok. İndirmek için Wi-Fi\'ye bağlanın.</string>
-    <string name="k2go_netpolicy_switched_title">Mobil veriye geçmiş gibisiniz</string>
-    <string name="k2go_netpolicy_switched_msg">Yeni indirmeler artık mobil veri kullanıyor. Bu, ücretlendirilebilir veya veri paketinizi tüketebilir.</string>
+    <string name="k2go_netpolicy_switched_title">Cihazınız mobil veriye geçti</string>
+    <string name="k2go_netpolicy_switched_msg">Yeni indirmeler bu bağlantıyı kullanır. Bu, ücretlendirilebilir veya veri paketinizi tüketebilir.</string>
     <string name="k2go_netpolicy_channel">Veri maliyeti uyarıları</string>
     <string name="k2go_help_manual">Kılavuz</string>
     <string name="k2go_card_forgejo">Kodu barındır</string>
@@ -1680,7 +1678,7 @@
     <string name="k2go_dl_held_metered">Wi-Fi bekleniyor. Siz izin verene kadar indirme mobil veri kullanmaz.</string>
     <string name="k2go_dl_held_offline">Bekleniyor. Uygulama çevrimdışı tutuluyor, bu yüzden siz izin verene kadar indirme bağlanmaz.</string>
     <string name="k2go_mod_phase_downloading">İndiriliyor…</string>
-    <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Kitaplığınız bu telefonda kullanılabilir.</string>
+    <string name="watchdog_notif_text">Knowledge to Go çalışıyor. Başkaları bu telefondaki kitaplığa bağlanabilir.</string>
     <string name="k2go_install_refused_title">Kitaplık yüklenmedi</string>
     <string name="k2go_install_refused_kept">Hiçbir şey silinmedi. Mevcut kitaplığınız hâlâ yüklü ve eskisi gibi çalışıyor.</string>
     <string name="k2go_licenses_intro">Bu uygulama açık kaynaklıdır. Birçok başka açık kaynak projenin emeğini kullanır. Lisansını görmek için bir öğeye dokunun.</string>
@@ -1726,4 +1724,13 @@
     <string name="k2go_hotspot_turn_on_wifi">Wi-Fi\'yi aç</string>
     <string name="k2go_hotspot_use_android">Android etkin noktasını kullan</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct için Wi-Fi\'nin açık olması gerekir. Wi-Fi kapalıyken etkin nokta geçici bir ad ve parola kullanır.</string>
+    <string name="k2go_netpolicy_switched_title_wifi">Bu Wi-Fi ağının veri sınırı var</string>
+    <string name="k2go_netpolicy_switched_title_other">Cihazınız veri sınırı olan bir bağlantıda</string>
+    <string name="k2go_netpolicy_metered_title_wifi">Bu Wi-Fi ağının veri sınırı var</string>
+    <string name="k2go_netpolicy_metered_title_other">Bu bağlantının veri sınırı var</string>
+    <string name="k2go_mod_install_failed_notif_title">Bazı modüller kurulamadı:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Yalnızca %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORİLER</string>
+    <string name="k2go_zsearch_hdr_files">ZIM DOSYALARI</string>
+    <string name="k2go_zsearch_count">Sonuçlar: %1$d</string>
 </resources>

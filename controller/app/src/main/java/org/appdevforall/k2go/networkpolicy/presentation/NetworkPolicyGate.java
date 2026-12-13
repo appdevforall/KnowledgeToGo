@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.delivery.data.OnlineConsent;
 import org.appdevforall.k2go.networkpolicy.data.NetworkCostAdmission;
+import org.appdevforall.k2go.networkpolicy.domain.MeteredLink;
 import org.appdevforall.k2go.networkpolicy.domain.NetworkPolicyDecision;
 import org.appdevforall.k2go.networkpolicy.data.SessionMeteredConsentStore;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
@@ -87,36 +88,49 @@ public final class NetworkPolicyGate {
     private static void guard(@NonNull Activity activity, @NonNull Runnable onProceed,
                               @NonNull Runnable onDeclined, @NonNull Runnable onKeptOffline,
                               boolean grantSession) {
-        NetworkPolicyDecision decision = NetworkCostAdmission.decideNow(activity);
+        NetworkCostAdmission.Admission admission = NetworkCostAdmission.admitNow(activity);
         boolean online = OnlineConsent.isEnabled(activity);
         // K2GO-588: with Keep offline, the user allows the internet for this one action only. Nothing
         // is stored, so the next action asks again. No network: the offline snackbar is enough, and
         // nothing is banked, since a later drain would connect for an order nobody allowed.
-        if (decision != NetworkPolicyDecision.BLOCKED_NO_NETWORK && !online) {
+        if (admission.decision != NetworkPolicyDecision.BLOCKED_NO_NETWORK && !online) {
             new BrandDialog(activity)
                     .setTitle(R.string.k2go_offline_action_title)
                     .setMessage(R.string.k2go_offline_action_msg)
                     .setPositive(R.string.analytics_enroll_decline, onKeptOffline::run)
                     .setNegative(R.string.k2go_offline_action_allow_once,
-                            () -> decide(activity, NetworkCostAdmission.decideNow(activity),
+                            () -> decide(activity, NetworkCostAdmission.admitNow(activity),
                                     onProceed, onKeptOffline, grantSession))
                     .setOnCancel(onKeptOffline::run)
                     .show();
             return;
         }
-        decide(activity, decision, onProceed, online ? onDeclined : onKeptOffline, grantSession);
+        decide(activity, admission, onProceed, online ? onDeclined : onKeptOffline, grantSession);
     }
 
-    private static void decide(@NonNull Activity activity, @NonNull NetworkPolicyDecision decision,
+    /** K2GO-590: the metered prompt names the link only when the phone knows it, the same way the
+     *  metered notice does ({@code MeteredNetworkObserver.titleRes}). A metered Wi-Fi is usually the
+     *  hotspot of another phone, but it can also be a Wi-Fi that the user marked as metered, so the
+     *  prompt never falsely claims "mobile data" on a metered Wi-Fi. */
+    private static int titleRes(@Nullable MeteredLink link) {
+        if (link == null) return R.string.k2go_netpolicy_metered_title_other;
+        switch (link) {
+            case MOBILE_DATA: return R.string.k2go_netpolicy_metered_title;
+            case WIFI: return R.string.k2go_netpolicy_metered_title_wifi;
+            default: return R.string.k2go_netpolicy_metered_title_other;
+        }
+    }
+
+    private static void decide(@NonNull Activity activity, @NonNull NetworkCostAdmission.Admission admission,
                                @NonNull Runnable onProceed, @NonNull Runnable onDeclined,
                                boolean grantSession) {
-        switch (decision) {
+        switch (admission.decision) {
             case ALLOW:
                 onProceed.run();
                 return;
             case NEEDS_CONSENT:
                 new BrandDialog(activity)
-                        .setTitle(R.string.k2go_netpolicy_metered_title)
+                        .setTitle(titleRes(admission.link))
                         .setMessage(R.string.k2go_netpolicy_metered_msg)
                         .setPositive(R.string.k2go_netpolicy_continue, () -> {
                             if (grantSession) SessionMeteredConsentStore.get().grant();
