@@ -921,10 +921,8 @@
     <string name="k2go_zim_search_hint">Ieškoti pavadinimų…</string>
     <string name="k2go_zim_loading">Įkeliamas katalogas…</string>
     <string name="k2go_zim_unavailable">Nepavyko pasiekti turinio veidrodžio. Patikrinkite ryšį ir bandykite dar kartą.</string>
-    <string name="k2go_zim_no_match">Jokios kategorijos neatitinka jūsų paieškos.</string>
     <string name="k2go_zc_sort_size">Pagal dydį</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Ieškoti %1$s</string>
     <string name="k2go_zc_add_fmt">Pridėti prie pasirinkimo · %1$s</string>
     <string name="k2go_zc_nospace">Nepakanka vietos — reikia %1$s, laisva %2$s</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1742,4 +1740,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Šis Wi-Fi tinklas turi duomenų limitą</string>
     <string name="k2go_netpolicy_switched_title_other">Jūsų įrenginys naudoja ryšį su duomenų limitu</string>
     <string name="k2go_mod_install_failed_notif_title">Nepavyko įdiegti kai kurių modulių:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Tik %1$s kalba</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIJOS</string>
+    <string name="k2go_zsearch_hdr_files">ZIM FAILAI</string>
 </resources>

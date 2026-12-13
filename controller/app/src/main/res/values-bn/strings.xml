@@ -921,10 +921,8 @@
     <string name="k2go_zim_search_hint">শিরোনাম খুঁজুন…</string>
     <string name="k2go_zim_loading">ক্যাটালগ লোড হচ্ছে…</string>
     <string name="k2go_zim_unavailable">কনটেন্ট মিরর-এ পৌঁছানো যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
-    <string name="k2go_zim_no_match">আপনার অনুসন্ধানের সাথে কোনো বিভাগ মেলে না।</string>
     <string name="k2go_zc_sort_size">আকার অনুসারে</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">%1$s-এ খুঁজুন</string>
     <string name="k2go_zc_add_fmt">নির্বাচনে যোগ করুন · %1$s</string>
     <string name="k2go_zc_nospace">যথেষ্ট জায়গা নেই — %1$s দরকার, %2$s খালি</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1736,4 +1734,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">এই Wi-Fi নেটওয়ার্কের ডেটা সীমা আছে</string>
     <string name="k2go_netpolicy_switched_title_other">আপনার ডিভাইস ডেটা সীমাযুক্ত একটি সংযোগে আছে</string>
     <string name="k2go_mod_install_failed_notif_title">কিছু মডিউল ইনস্টল করা যায়নি:</string>
+    <string name="k2go_zsearch_only_lang_fmt">শুধু %1$s ভাষায়</string>
+    <string name="k2go_zsearch_hdr_categories">বিভাগ</string>
+    <string name="k2go_zsearch_hdr_files">ZIM ফাইল</string>
 </resources>

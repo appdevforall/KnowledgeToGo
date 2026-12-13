@@ -928,10 +928,8 @@
     <string name="k2go_zim_search_hint">Wá àwọn àkọlé…</string>
     <string name="k2go_zim_loading">Ń kó katálọ́gù…</string>
     <string name="k2go_zim_unavailable">Kò lè dé ojú-àwòjì àkóónú. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì tún gbìyànjú.</string>
-    <string name="k2go_zim_no_match">Kò sí ẹ̀ka tó bá ìwádìí rẹ mu.</string>
     <string name="k2go_zc_sort_size">Nípa ìwọ̀n</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Wá nínú %1$s</string>
     <string name="k2go_zc_add_fmt">Fi kún àyàn · %1$s</string>
     <string name="k2go_zc_nospace">Àyè kò tó — ó nílò %1$s, %2$s òfìfo</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1742,4 +1740,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Nẹ́tíwọ̀ọ̀kì Wi-Fi yìí ní ààlà data</string>
     <string name="k2go_netpolicy_switched_title_other">Ẹ̀rọ rẹ wà lórí ìsopọ̀ tí ó ní ààlà data</string>
     <string name="k2go_mod_install_failed_notif_title">Kò lè fi àwọn módù kan sórí ẹ̀rọ:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Ní %1$s nìkan</string>
+    <string name="k2go_zsearch_hdr_categories">ÀWỌN ÈKA</string>
+    <string name="k2go_zsearch_hdr_files">ÀWỌN FÁÌLÌ ZIM</string>
 </resources>

@@ -915,10 +915,8 @@
     <string name="k2go_zim_search_hint">Hledat tituly…</string>
     <string name="k2go_zim_loading">Načítání katalogu…</string>
     <string name="k2go_zim_unavailable">Nepodařilo se spojit se zrcadlem obsahu. Zkontrolujte připojení a zkuste to znovu.</string>
-    <string name="k2go_zim_no_match">Vašemu hledání neodpovídají žádné kategorie.</string>
     <string name="k2go_zc_sort_size">Podle velikosti</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Hledat v %1$s</string>
     <string name="k2go_zc_add_fmt">Přidat do výběru · %1$s</string>
     <string name="k2go_zc_nospace">Nedostatek místa — vyžaduje %1$s, %2$s volných</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1732,4 +1730,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Tato síť Wi-Fi má datový limit</string>
     <string name="k2go_netpolicy_switched_title_other">Vaše zařízení je na připojení s datovým limitem</string>
     <string name="k2go_mod_install_failed_notif_title">Některé moduly se nepodařilo nainstalovat:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Pouze v jazyce %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
+    <string name="k2go_zsearch_hdr_files">SOUBORY ZIM</string>
 </resources>

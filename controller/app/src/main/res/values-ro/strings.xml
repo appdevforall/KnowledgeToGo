@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Caută titluri…</string>
     <string name="k2go_zim_loading">Se încarcă catalogul…</string>
     <string name="k2go_zim_unavailable">Nu s-a putut accesa oglinda de conținut. Verifică conexiunea și încearcă din nou.</string>
-    <string name="k2go_zim_no_match">Nicio categorie nu corespunde căutării.</string>
     <string name="k2go_zc_sort_size">După dimensiune</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Caută în %1$s</string>
     <string name="k2go_zc_add_fmt">Adaugă la selecție · %1$s</string>
     <string name="k2go_zc_nospace">Spațiu insuficient — necesită %1$s, %2$s liberi</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1724,4 +1722,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Această rețea Wi-Fi are o limită de date</string>
     <string name="k2go_netpolicy_switched_title_other">Dispozitivul tău folosește o conexiune cu limită de date</string>
     <string name="k2go_mod_install_failed_notif_title">Unele module nu s-au putut instala:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Doar în %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">CATEGORII</string>
+    <string name="k2go_zsearch_hdr_files">FIȘIERE ZIM</string>
 </resources>

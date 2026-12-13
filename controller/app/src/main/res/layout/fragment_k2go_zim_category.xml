@@ -82,6 +82,7 @@
 
         <EditText
             android:id="@+id/k2go_zc_search"
+            android:hint="@string/k2go_zim_search_hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

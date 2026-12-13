@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">جستجوی عنوان‌ها…</string>
     <string name="k2go_zim_loading">در حال بارگذاری فهرست…</string>
     <string name="k2go_zim_unavailable">دسترسی به آینه محتوا ممکن نشد. اتصال خود را بررسی و دوباره تلاش کنید.</string>
-    <string name="k2go_zim_no_match">هیچ دسته‌ای با جستجوی شما مطابقت ندارد.</string>
     <string name="k2go_zc_sort_size">بر اساس اندازه</string>
     <string name="k2go_zc_sort_name">الف–ی</string>
-    <string name="k2go_zc_search_hint">جستجو در %1$s</string>
     <string name="k2go_zc_add_fmt">افزودن به انتخاب · %1$s</string>
     <string name="k2go_zc_nospace">فضای کافی نیست — به %1$s نیاز دارد، %2$s آزاد</string>
     <string name="k2go_zc_sort_name_desc">ی–الف</string>
@@ -1723,4 +1721,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">این شبکه Wi-Fi محدودیت داده دارد</string>
     <string name="k2go_netpolicy_switched_title_other">دستگاه شما به اتصالی با محدودیت داده وصل است</string>
     <string name="k2go_mod_install_failed_notif_title">برخی ماژول‌ها نصب نشدند:</string>
+    <string name="k2go_zsearch_only_lang_fmt">فقط به %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">دسته‌ها</string>
+    <string name="k2go_zsearch_hdr_files">فایل‌های ZIM</string>
 </resources>

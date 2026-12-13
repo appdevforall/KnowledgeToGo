@@ -915,10 +915,8 @@
     <string name="k2go_zim_search_hint">Cari judul…</string>
     <string name="k2go_zim_loading">Memuat katalog…</string>
     <string name="k2go_zim_unavailable">Tidak bisa menjangkau mirror konten. Periksa koneksi Anda dan coba lagi.</string>
-    <string name="k2go_zim_no_match">Tidak ada kategori yang cocok dengan pencarian Anda.</string>
     <string name="k2go_zc_sort_size">Berdasarkan ukuran</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Cari di %1$s</string>
     <string name="k2go_zc_add_fmt">Tambahkan ke pilihan · %1$s</string>
     <string name="k2go_zc_nospace">Ruang tidak cukup — perlu %1$s, %2$s kosong</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1729,4 +1727,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Jaringan Wi-Fi ini memiliki batas data</string>
     <string name="k2go_netpolicy_switched_title_other">Perangkat Anda menggunakan koneksi dengan batas data</string>
     <string name="k2go_mod_install_failed_notif_title">Tidak bisa memasang beberapa modul:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Hanya dalam %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORI</string>
+    <string name="k2go_zsearch_hdr_files">FILE ZIM</string>
 </resources>

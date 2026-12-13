@@ -915,10 +915,8 @@
     <string name="k2go_zim_search_hint">Hľadať názvy…</string>
     <string name="k2go_zim_loading">Načítava sa katalóg…</string>
     <string name="k2go_zim_unavailable">Nepodarilo sa spojiť so zrkadlom obsahu. Skontrolujte pripojenie a skúste znova.</string>
-    <string name="k2go_zim_no_match">Vášmu hľadaniu nezodpovedajú žiadne kategórie.</string>
     <string name="k2go_zc_sort_size">Podľa veľkosti</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Hľadať v %1$s</string>
     <string name="k2go_zc_add_fmt">Pridať do výberu · %1$s</string>
     <string name="k2go_zc_nospace">Nedostatok miesta — vyžaduje %1$s, %2$s voľných</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1732,4 +1730,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Táto sieť Wi-Fi má dátový limit</string>
     <string name="k2go_netpolicy_switched_title_other">Vaše zariadenie je na pripojení s dátovým limitom</string>
     <string name="k2go_mod_install_failed_notif_title">Niektoré moduly sa nepodarilo nainštalovať:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Iba v jazyku %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGÓRIE</string>
+    <string name="k2go_zsearch_hdr_files">SÚBORY ZIM</string>
 </resources>

@@ -928,10 +928,8 @@
     <string name="k2go_zim_search_hint">Başlıqları axtar…</string>
     <string name="k2go_zim_loading">Kataloq yüklənir…</string>
     <string name="k2go_zim_unavailable">Məzmun güzgüsünə çatmaq olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
-    <string name="k2go_zim_no_match">Axtarışınıza uyğun kateqoriya yoxdur.</string>
     <string name="k2go_zc_sort_size">Ölçüyə görə</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">%1$s içində axtar</string>
     <string name="k2go_zc_add_fmt">Seçimə əlavə et · %1$s</string>
     <string name="k2go_zc_nospace">Kifayət qədər yer yoxdur — %1$s lazımdır, %2$s boş</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1743,4 +1741,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Bu Wi-Fi şəbəkəsinin data limiti var</string>
     <string name="k2go_netpolicy_switched_title_other">Cihazınız data limiti olan bağlantıdadır</string>
     <string name="k2go_mod_install_failed_notif_title">Bəzi modullar quraşdırılmadı:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Yalnız %1$s dilində</string>
+    <string name="k2go_zsearch_hdr_categories">KATEQORİYALAR</string>
+    <string name="k2go_zsearch_hdr_files">ZIM FAYLLARI</string>
 </resources>

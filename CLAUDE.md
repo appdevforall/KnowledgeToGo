@@ -405,6 +405,20 @@ The user can hide the round feedback button in Settings > Send feedback. One sou
 - **Seams:** `FeedbackFab.installOn` keeps the placement of the screen and calls `refresh`, the one
   reader of the choice. The switch in `FeedbackFragment` writes the choice and calls `refresh`.
 
+**Slice (K2GO-546): ZIM search (`org.appdevforall.k2go.zimsearch`)**
+One search for the Wikipedia & ZIM content screens: it finds categories and files of the whole
+catalog, in every language, from the categories screen and from the screen of one category.
+
+- `domain/`: `SearchZimCatalogUseCase` (the one match rule: every word, any order, no case or
+  accent; the user's language first; a limit with a total), `ZimCategory`, `ZimFile`,
+  `ZimCatalogSource` (port). Pure JVM, unit-tested.
+- `data/KiwixCatalogSource`: reads the loaded `KiwixCatalog` object and `KiwixCategories`; no copy.
+- `presentation/`: `ZimSearchViewModel` (one per screen: query, "Only in <language>" filter, pages of
+  50), `ZimSearchList` (the same result view on both screens), `ZimLanguageName`.
+- **Seams:** `ZimLandingFragment.buildRows` and `ZimCategoryFragment.render` draw the results while
+  the box has text. The selection stays the cart; on the category screen its own files keep the
+  "Add to selection" checks.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

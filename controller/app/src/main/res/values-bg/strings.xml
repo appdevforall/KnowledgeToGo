@@ -915,10 +915,8 @@
     <string name="k2go_zim_search_hint">Търсене на заглавия…</string>
     <string name="k2go_zim_loading">Зареждане на каталога…</string>
     <string name="k2go_zim_unavailable">Не можа да се достигне огледалото на съдържанието. Проверете връзката си и опитайте отново.</string>
-    <string name="k2go_zim_no_match">Няма категории, отговарящи на търсенето ви.</string>
     <string name="k2go_zc_sort_size">По размер</string>
     <string name="k2go_zc_sort_name">А–Я</string>
-    <string name="k2go_zc_search_hint">Търсене в %1$s</string>
     <string name="k2go_zc_add_fmt">Добави към избора · %1$s</string>
     <string name="k2go_zc_nospace">Няма достатъчно място — нужни са %1$s, %2$s свободни</string>
     <string name="k2go_zc_sort_name_desc">Я–А</string>
@@ -1730,4 +1728,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Тази Wi-Fi мрежа има лимит на данните</string>
     <string name="k2go_netpolicy_switched_title_other">Устройството ви е на връзка с лимит на данните</string>
     <string name="k2go_mod_install_failed_notif_title">Някои модули не можаха да се инсталират:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Само на %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">КАТЕГОРИИ</string>
+    <string name="k2go_zsearch_hdr_files">ZIM ФАЙЛОВЕ</string>
 </resources>

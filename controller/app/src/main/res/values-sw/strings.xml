@@ -928,10 +928,8 @@
     <string name="k2go_zim_search_hint">Tafuta vichwa…</string>
     <string name="k2go_zim_loading">Inapakia katalogi…</string>
     <string name="k2go_zim_unavailable">Haikuweza kufikia kioo cha maudhui. Angalia muunganisho wako na ujaribu tena.</string>
-    <string name="k2go_zim_no_match">Hakuna kategoria zinazolingana na utafutaji wako.</string>
     <string name="k2go_zc_sort_size">Kwa ukubwa</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Tafuta katika %1$s</string>
     <string name="k2go_zc_add_fmt">Ongeza kwenye uteuzi · %1$s</string>
     <string name="k2go_zc_nospace">Nafasi haitoshi — inahitaji %1$s, %2$s wazi</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1743,4 +1741,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">Mtandao huu wa Wi-Fi una kikomo cha data</string>
     <string name="k2go_netpolicy_switched_title_other">Kifaa chako kiko kwenye muunganisho wenye kikomo cha data</string>
     <string name="k2go_mod_install_failed_notif_title">Haikuweza kusakinisha baadhi ya moduli:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Kwa %1$s pekee</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIA</string>
+    <string name="k2go_zsearch_hdr_files">FAILI ZA ZIM</string>
 </resources>

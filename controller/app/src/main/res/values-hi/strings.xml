@@ -985,10 +985,8 @@
     <string name="k2go_zim_search_hint">शीर्षक खोजें…</string>
     <string name="k2go_zim_loading">कैटलॉग लोड हो रहा है…</string>
     <string name="k2go_zim_unavailable">सामग्री मिरर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
-    <string name="k2go_zim_no_match">आपकी खोज से कोई श्रेणी मेल नहीं खाती।</string>
     <string name="k2go_zc_sort_size">आकार से</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">%1$s में खोजें</string>
     <string name="k2go_zc_add_fmt">चयन में जोड़ें · %1$s</string>
     <string name="k2go_zc_nospace">पर्याप्त जगह नहीं — %1$s चाहिए, %2$s खाली</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1800,4 +1798,7 @@
     <string name="k2go_netpolicy_switched_title_wifi">इस Wi-Fi नेटवर्क की डेटा सीमा है</string>
     <string name="k2go_netpolicy_switched_title_other">आपका डिवाइस डेटा सीमा वाले कनेक्शन पर है</string>
     <string name="k2go_mod_install_failed_notif_title">कुछ मॉड्यूल इंस्टॉल नहीं हो सके:</string>
+    <string name="k2go_zsearch_only_lang_fmt">केवल %1$s में</string>
+    <string name="k2go_zsearch_hdr_categories">श्रेणियाँ</string>
+    <string name="k2go_zsearch_hdr_files">ZIM फ़ाइलें</string>
 </resources>

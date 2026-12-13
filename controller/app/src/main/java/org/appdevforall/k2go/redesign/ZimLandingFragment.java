@@ -28,17 +28,23 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.chip.Chip;
 
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.applang.data.ContentLanguage;
+import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
+import org.appdevforall.k2go.zimsearch.domain.ZimFile;
+import org.appdevforall.k2go.zimsearch.presentation.ZimLanguageName;
+import org.appdevforall.k2go.zimsearch.presentation.ZimSearchList;
+import org.appdevforall.k2go.zimsearch.presentation.ZimSearchUiState;
+import org.appdevforall.k2go.zimsearch.presentation.ZimSearchViewModel;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 public class ZimLandingFragment extends Fragment {
@@ -54,7 +60,7 @@ public class ZimLandingFragment extends Fragment {
     private ProgressBar storageBar;
     private Button review;
     private View bottomBar;
-    private String query = "";
+    private ZimSearchViewModel search;   // K2GO-546: the one ZIM search, shared with the category screen
     private boolean expanded = false;
     private String selectedGroup = null;   // ADFA-5033: null = "All"; otherwise a KiwixGroups key
 
@@ -90,12 +96,14 @@ public class ZimLandingFragment extends Fragment {
             if (getActivity() instanceof SetupLibraryActivity) ((SetupLibraryActivity) getActivity()).openZimConfirm();
         });
 
-        android.widget.EditText search = root.findViewById(R.id.k2go_zim_search);
-        search.addTextChangedListener(new android.text.TextWatcher() {
+        search = new ViewModelProvider(this).get(ZimSearchViewModel.class);
+        search.setLanguage(lang());
+        search.state().observe(getViewLifecycleOwner(), st -> { if (catalog != null) buildRows(); });
+        android.widget.EditText searchBox = root.findViewById(R.id.k2go_zim_search);
+        searchBox.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
-                query = s.toString().trim().toLowerCase(Locale.ROOT);
-                if (catalog != null) buildRows();
+                search.setQuery(s.toString());
             }
             @Override public void afterTextChanged(android.text.Editable s) {}
         });
@@ -117,6 +125,7 @@ public class ZimLandingFragment extends Fragment {
                 if (!isAdded()) return;
                 catalog = c;
                 status.setText("");
+                search.setSource(new KiwixCatalogSource(c));
                 buildRows();
             }
             @Override public void onError(String message) {
@@ -146,13 +155,7 @@ public class ZimLandingFragment extends Fragment {
     }
 
     private String langDisplay(String code) {
-        if (KiwixCatalog.MUL.equals(code)) return getString(R.string.k2go_zim_lang_mul);
-        try {
-            Locale l = new Locale(code);
-            String n = l.getDisplayName(l);
-            if (n == null || n.isEmpty()) n = code;
-            return n.substring(0, 1).toUpperCase(l) + n.substring(1);
-        } catch (Exception e) { return code; }
+        return ZimLanguageName.of(requireContext(), code);
     }
 
     private long selectionMb() {
@@ -186,18 +189,15 @@ public class ZimLandingFragment extends Fragment {
         cats.removeAllViews();
         final String L = lang();
 
-        // Search overrides everything: a flat list of matching categories across the whole catalog.
-        if (!query.isEmpty()) {
-            int shown = 0;
-            for (KiwixCategories.Category c : availableSorted(L)) {
-                if (!matches(c, query)) continue;
-                cats.addView(categoryRow(c, countOf(c, L)));
-                shown++;
-            }
-            status.setText(shown == 0 ? getString(R.string.k2go_zim_no_match) : "");
+        // K2GO-546: search overrides everything: categories and files of the whole catalog.
+        ZimSearchUiState st = search.state().getValue();
+        boolean searching = st != null && st.searching();
+        chipScroll.setVisibility(searching ? View.GONE : View.VISIBLE);
+        status.setText("");
+        if (searching) {
+            ZimSearchList.render(requireContext(), cats, st, searchActions);
             return;
         }
-        status.setText("");
 
         List<KiwixCategories.Category> available = availableSorted(L);
         int unavailable = KiwixCategories.ALL.length - available.size();
@@ -313,11 +313,26 @@ public class ZimLandingFragment extends Fragment {
         }
     }
 
-    private boolean matches(KiwixCategories.Category c, String q) {
-        if (q.isEmpty()) return true;
-        return c.title.toLowerCase(Locale.ROOT).contains(q)
-                || c.subtitle.toLowerCase(Locale.ROOT).contains(q)
-                || c.key.toLowerCase(Locale.ROOT).contains(q);
+    // K2GO-546: on this screen a picked file goes to the cart at once, as "Review" reads the cart.
+    private final ZimSearchList.Actions searchActions = new ZimSearchList.Actions() {
+        @Override public void setOnlyMyLanguage(boolean on) { search.setOnlyMyLanguage(on); }
+        @Override public void openCategory(String key) {
+            if (getActivity() instanceof SetupLibraryActivity) ((SetupLibraryActivity) getActivity()).openZimCategory(key);
+        }
+        @Override public boolean isSelected(ZimFile f) { return cart().containsKey(f.selectionKey()); }
+        @Override public void toggle(ZimFile f) {
+            java.util.LinkedHashMap<String, Long> cart = cart();
+            if (cart.remove(f.selectionKey()) == null) cart.put(f.selectionKey(), f.bytes);
+            updateStorage();
+            search.refresh();
+        }
+        @Override public void showMore() { search.showMore(); }
+        @Override public long freeBytes() { return freeMb * 1024L * 1024L; }
+    };
+
+    private java.util.LinkedHashMap<String, Long> cart() {
+        return (getActivity() instanceof SetupLibraryActivity)
+                ? ((SetupLibraryActivity) getActivity()).getZimCart() : new java.util.LinkedHashMap<>();
     }
 
     /** "See all N categories ›" — expands the default list into the grouped view. */
@@ -460,13 +475,13 @@ public class ZimLandingFragment extends Fragment {
                         ((SetupLibraryActivity) getActivity()).setZimLang(code);
                     }
                     updateLangLabel();
-                    buildRows();
+                    search.setLanguage(lang());   // redraws through the observer
                 }, getString(R.string.k2go_lang_follow_system), () -> {
                     if (getActivity() instanceof SetupLibraryActivity) {
                         ((SetupLibraryActivity) getActivity()).followSystemLang();
                     }
                     updateLangLabel();
-                    buildRows();
+                    search.setLanguage(lang());   // redraws through the observer
                 });
     }
 }
