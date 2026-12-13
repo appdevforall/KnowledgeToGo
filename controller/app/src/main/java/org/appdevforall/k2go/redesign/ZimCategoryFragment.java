@@ -219,6 +219,7 @@ public class ZimCategoryFragment extends Fragment {
             updateTotals();
             return;
         }
+        ZimSearchList.clearCount(list);
         // ADFA-5033: "N items" -- no language (that's the selector).
         count.setText(getString(R.string.k2go_zc_count_items, entries.size()));
         sortSize.setText(getString(R.string.k2go_zc_sort_size) + (sizeDir < 0 ? " ▼" : " ▲"));

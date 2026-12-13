@@ -38,7 +38,10 @@ import org.appdevforall.k2go.zimsearch.domain.ZimCategory;
 import org.appdevforall.k2go.zimsearch.domain.ZimFile;
 import org.appdevforall.k2go.zimsearch.domain.ZimSearchResult;
 
-/** Stateless: the screen gives the state and the actions; the selection stays with the screen. */
+/**
+ * The screen gives the state and the actions; the selection stays with the screen. The only thing
+ * kept between draws is the count view (a tag on the list), so TalkBack can read its changes.
+ */
 public final class ZimSearchList {
     private ZimSearchList() {}
 
@@ -140,6 +143,12 @@ public final class ZimSearchList {
         ViewCompat.setAccessibilityLiveRegion(count, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         list.setTag(R.id.k2go_zsearch_count_view, count);
         return count;
+    }
+
+    /** The search box is empty: the next search has a new count, also when the number is the same. */
+    public static void clearCount(LinearLayout list) {
+        Object kept = list.getTag(R.id.k2go_zsearch_count_view);
+        if (kept instanceof TextView) ((TextView) kept).setText("");
     }
 
     private static TextView header(Context ctx, String label) {

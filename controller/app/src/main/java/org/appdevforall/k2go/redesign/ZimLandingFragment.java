@@ -203,6 +203,7 @@ public class ZimLandingFragment extends Fragment {
             ZimSearchList.render(requireContext(), cats, st, searchActions);
             return;
         }
+        ZimSearchList.clearCount(cats);
 
         List<KiwixCategories.Category> available = availableSorted(L);
         int unavailable = KiwixCategories.ALL.length - available.size();
