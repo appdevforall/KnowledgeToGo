@@ -37,6 +37,7 @@ import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
 import org.appdevforall.k2go.zimsearch.domain.ZimFile;
 import org.appdevforall.k2go.zimsearch.presentation.ZimLanguageName;
+import org.appdevforall.k2go.zimsearch.presentation.ZimPendingPicks;
 import org.appdevforall.k2go.zimsearch.presentation.ZimSearchList;
 import org.appdevforall.k2go.zimsearch.presentation.ZimSearchUiState;
 import org.appdevforall.k2go.zimsearch.presentation.ZimSearchViewModel;
@@ -72,6 +73,8 @@ public class ZimCategoryFragment extends Fragment {
     private String project, lang;
     private JSONObject catalog;
     private final List<Entry> entries = new ArrayList<>();
+    // K2GO-546: search picks of other categories or languages wait for "Add to selection" too.
+    private final ZimPendingPicks pending = new ZimPendingPicks();
     private String view = "size";      // "size" | "name" | "group"
     private int sizeDir = -1;          // -1 largest first, +1 smallest first
     private int nameDir = 1;           // +1 A→Z, -1 Z→A
@@ -165,6 +168,9 @@ public class ZimCategoryFragment extends Fragment {
                 if (v == null) continue;
                 Entry e = new Entry(k, v.optString("creator"), v.optString("flavour"), v.optLong("size", 0));
                 e.checked = cart.containsKey(prefix + k);
+                // A search pick of this language becomes an own check after a language change.
+                Boolean picked = pending.take(prefix + k);
+                if (picked != null) e.checked = picked;
                 entries.add(e);
             }
         }
@@ -268,8 +274,8 @@ public class ZimCategoryFragment extends Fragment {
         }
     }
 
-    // K2GO-546: a result of this category and language uses the screen's own checks (saved by "Add to
-    // selection", as before); any other result goes to the cart at once, like on the landing screen.
+    // K2GO-546: on this screen every pick waits for "Add to selection": a result of this category and
+    // language uses the own checks, any other result the pending picks. The button counts both.
     private final ZimSearchList.Actions searchActions = new ZimSearchList.Actions() {
         @Override public void setOnlyMyLanguage(boolean on) { search.setOnlyMyLanguage(on); }
         @Override public void openCategory(String key) {
@@ -278,15 +284,15 @@ public class ZimCategoryFragment extends Fragment {
         }
         @Override public boolean isSelected(ZimFile f) {
             Entry e = ownEntry(f);
-            return e != null ? e.checked : cart().containsKey(f.selectionKey());
+            if (e != null) return e.checked;
+            return pending.isSelected(f.selectionKey(), cart().containsKey(f.selectionKey()));
         }
         @Override public void toggle(ZimFile f) {
             Entry e = ownEntry(f);
             if (e != null) {
                 e.checked = !e.checked;
             } else {
-                LinkedHashMap<String, Long> cart = cart();
-                if (cart.remove(f.selectionKey()) == null) cart.put(f.selectionKey(), f.bytes);
+                pending.toggle(f.selectionKey(), f.bytes, cart().containsKey(f.selectionKey()));
             }
             search.refresh();
         }
@@ -418,10 +424,11 @@ public class ZimCategoryFragment extends Fragment {
         return v;
     }
 
+    /** What "Add to selection" adds: the own checks and the pending search picks. */
     private long checkedBytes() {
         long b = 0;
         for (Entry e : entries) if (e.checked) b += e.bytes;
-        return b;
+        return b + pending.addedBytes();
     }
 
     private void updateTotals() {
@@ -431,7 +438,7 @@ public class ZimCategoryFragment extends Fragment {
         long others = 0;
         String prefix = project + "|" + lang + "|";
         for (java.util.Map.Entry<String, Long> en : cart().entrySet())
-            if (!en.getKey().startsWith(prefix)) others += en.getValue();
+            if (!en.getKey().startsWith(prefix) && !pending.isRemoved(en.getKey())) others += en.getValue();
         long othersMb = others / (1024L * 1024L);
         long used = Math.max(0, totalMb - freeMb);
         int pct = totalMb > 0 ? (int) Math.min(100, Math.round((used + othersMb + sel) * 100.0 / totalMb)) : 0;
@@ -447,7 +454,21 @@ public class ZimCategoryFragment extends Fragment {
         Iterator<String> it = cart.keySet().iterator();
         while (it.hasNext()) if (it.next().startsWith(prefix)) it.remove();
         for (Entry e : entries) if (e.checked) cart.put(prefix + e.key, e.bytes);
+        pending.applyTo(cart);
         requireActivity().getSupportFragmentManager().popBackStack();
+    }
+
+    /**
+     * K2GO-546: before the language changes, the checks of this screen that differ from the cart
+     * become pending picks, so they still wait for "Add to selection" and are not lost.
+     */
+    private void parkOwnChecks() {
+        LinkedHashMap<String, Long> cart = cart();
+        String prefix = project + "|" + lang + "|";
+        for (Entry en : entries) {
+            boolean inCart = cart.containsKey(prefix + en.key);
+            if (en.checked != inCart) pending.toggle(prefix + en.key, en.bytes, inCart);
+        }
     }
 
     private void pickLanguage() {
@@ -456,12 +477,14 @@ public class ZimCategoryFragment extends Fragment {
         if (codes.isEmpty()) return;
         ZimLanguageDialog.show(requireContext(), getString(R.string.k2go_zim_change),
                 codes, this::langDisplay, lang, code -> {
+                    parkOwnChecks();
                     lang = code;
                     if (getActivity() instanceof SetupLibraryActivity)
                         ((SetupLibraryActivity) getActivity()).setZimLang(lang);
                     search.setLanguage(lang);
                     rebuild();
                 }, getString(R.string.k2go_lang_follow_system), () -> {
+                    parkOwnChecks();
                     if (getActivity() instanceof SetupLibraryActivity)
                         ((SetupLibraryActivity) getActivity()).followSystemLang();
                     lang = (getActivity() instanceof SetupLibraryActivity)

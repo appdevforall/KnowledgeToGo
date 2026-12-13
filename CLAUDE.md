@@ -414,10 +414,12 @@ catalog, in every language, from the categories screen and from the screen of on
   `ZimCatalogSource` (port). Pure JVM, unit-tested.
 - `data/KiwixCatalogSource`: reads the loaded `KiwixCatalog` object and `KiwixCategories`; no copy.
 - `presentation/`: `ZimSearchViewModel` (one per screen: query, "Only in <language>" filter, pages of
-  50), `ZimSearchList` (the same result view on both screens), `ZimLanguageName`.
+  50), `ZimSearchList` (the same result view on both screens), `ZimLanguageName`, `ZimPendingPicks`
+  (search picks that wait for "Add to selection"; pure, unit-tested).
 - **Seams:** `ZimLandingFragment.buildRows` and `ZimCategoryFragment.render` draw the results while
-  the box has text. The selection stays the cart; on the category screen its own files keep the
-  "Add to selection" checks.
+  the box has text. The selection stays the cart. On the categories screen a tap writes the cart; on
+  the screen of one category every pick (own or other category) waits for "Add to selection", and
+  leaving without the button drops the picks.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
