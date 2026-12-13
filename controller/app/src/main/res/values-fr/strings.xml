@@ -1808,4 +1808,10 @@
     <string name="k2go_screensaver_delay_desc">Minutes sans utilisation avant le démarrage de l\'économiseur d\'écran</string>
     <string name="k2go_settings_send_feedback_sub">Signaler un problème ou nous envoyer une idée</string>
     <string name="k2go_feedback_show_button">Afficher le bouton de commentaire sur chaque écran</string>
+    <string name="k2go_hotspot_wifi_off_title">Le Wi-Fi est désactivé</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct doit être activé pour cela. Sinon, le point d\'accès utilise un nom et un mot de passe différents à chaque session.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Activez le Wi-Fi ou utilisez le point d\'accès Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Activer le Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Utiliser le point d\'accès Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct nécessite que le Wi-Fi soit activé. Lorsque le Wi-Fi est désactivé, le point d\'accès utilise un nom et un mot de passe temporaires.</string>
 </resources>

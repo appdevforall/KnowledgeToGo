@@ -1730,4 +1730,10 @@
     <string name="k2go_screensaver_delay_desc">Minutter uten bruk før skjermspareren starter</string>
     <string name="k2go_settings_send_feedback_sub">Rapporter et problem eller send oss en idé</string>
     <string name="k2go_feedback_show_button">Vis tilbakemeldingsknappen på hver skjerm</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi er av</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct krever at det er på. Ellers bruker Wi-Fi-sonen et nytt navn og passord for hver økt.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Slå på Wi-Fi, eller bruk Wi-Fi-sonen i Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Slå på Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Bruk Wi-Fi-sonen i Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct krever at Wi-Fi er på. Når Wi-Fi er av, bruker Wi-Fi-sonen et midlertidig navn og passord.</string>
 </resources>

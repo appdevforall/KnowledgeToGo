@@ -1720,4 +1720,10 @@
     <string name="k2go_screensaver_delay_desc">Ekran koruyucu başlamadan önce kullanılmayan dakika</string>
     <string name="k2go_settings_send_feedback_sub">Bir sorun bildirin veya bize bir fikir gönderin</string>
     <string name="k2go_feedback_show_button">Geri bildirim düğmesini her ekranda göster</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi kapalı</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct bunun açık olmasını gerektirir. Aksi halde etkin nokta her oturumda farklı bir ad ve parola kullanır.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Wi-Fi\'yi açın veya Android etkin noktasını kullanın.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi\'yi aç</string>
+    <string name="k2go_hotspot_use_android">Android etkin noktasını kullan</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct için Wi-Fi\'nin açık olması gerekir. Wi-Fi kapalıyken etkin nokta geçici bir ad ve parola kullanır.</string>
 </resources>

@@ -1720,4 +1720,10 @@
     <string name="k2go_screensaver_delay_desc">Minuten zonder gebruik voordat de schermbeveiliging start</string>
     <string name="k2go_settings_send_feedback_sub">Meld een probleem of stuur ons een idee</string>
     <string name="k2go_feedback_show_button">Feedbackknop op elk scherm tonen</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi is uit</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct heeft dit ingeschakeld nodig. Anders gebruikt de hotspot elke sessie een andere naam en wachtwoord.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Schakel Wi-Fi in of gebruik de Android-hotspot.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi inschakelen</string>
+    <string name="k2go_hotspot_use_android">Android-hotspot gebruiken</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct vereist dat Wi-Fi is ingeschakeld. Als Wi-Fi uit is, gebruikt de hotspot een tijdelijke naam en wachtwoord.</string>
 </resources>

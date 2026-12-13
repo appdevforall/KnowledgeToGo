@@ -10,20 +10,4 @@
   strings.xml.
 -->
 <resources>
-
-    <!-- K2GO-641: the "Wi-Fi is off" prompt and settings note for the share hotspot. A fixed-credential
-         Wi-Fi Direct hotspot needs Wi-Fi on; an app on Android 10+ cannot turn Wi-Fi on in code. WIP:
-         migrate to strings.xml with all 33 locale values before the PR merges. -->
-    <!-- Dialog title: shown when the user starts sharing with Wi-Fi off. -->
-    <string name="k2go_hotspot_wifi_off_title" translatable="false">Wi-Fi is off</string>
-    <!-- Dialog body: why Wi-Fi matters here. -->
-    <string name="k2go_hotspot_wifi_off_body" translatable="false">Wi-Fi Direct needs it on. Otherwise the hotspot uses a different name and password each session.</string>
-    <!-- Status line under the QR slot while the prompt is up. -->
-    <string name="k2go_hotspot_wifi_off_hint" translatable="false">Turn on Wi-Fi, or use the Android hotspot.</string>
-    <!-- Dialog button: opens the system Wi-Fi control. -->
-    <string name="k2go_hotspot_turn_on_wifi" translatable="false">Turn on Wi-Fi</string>
-    <!-- Dialog button: share over the Android hotspot with a per-session name and password. -->
-    <string name="k2go_hotspot_use_android" translatable="false">Use Android hotspot</string>
-    <!-- Settings > Hotspot: a static note under the customize hint. -->
-    <string name="k2go_hotspot_wifi_direct_note" translatable="false">Wi-Fi Direct needs Wi-Fi on. With Wi-Fi off, the hotspot uses a temporary name and password.</string>
 </resources>

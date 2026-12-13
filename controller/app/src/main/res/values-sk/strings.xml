@@ -1729,4 +1729,10 @@
     <string name="k2go_screensaver_delay_desc">Minúty bez použitia pred spustením šetriča obrazovky</string>
     <string name="k2go_settings_send_feedback_sub">Nahláste problém alebo nám pošlite nápad</string>
     <string name="k2go_feedback_show_button">Zobraziť tlačidlo spätnej väzby na každej obrazovke</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi je vypnuté</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct ho potrebuje zapnuté. Inak hotspot použije v každej relácii iný názov a heslo.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Zapnite Wi-Fi alebo použite hotspot systému Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Zapnúť Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Použiť hotspot systému Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct vyžaduje zapnuté Wi-Fi. Keď je Wi-Fi vypnuté, hotspot použije dočasný názov a heslo.</string>
 </resources>

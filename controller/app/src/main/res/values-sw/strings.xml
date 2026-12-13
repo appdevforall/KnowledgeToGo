@@ -1740,4 +1740,10 @@
     <string name="k2go_screensaver_delay_desc">Dakika bila matumizi kabla kiokoa skrini kuanza</string>
     <string name="k2go_settings_send_feedback_sub">Ripoti tatizo au ututumie wazo</string>
     <string name="k2go_feedback_show_button">Onyesha kitufe cha maoni kwenye kila skrini</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi imezimwa</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct inahitaji iwashwe. Vinginevyo, hotspot hutumia jina na nenosiri tofauti kila kipindi.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Washa Wi-Fi, au tumia hotspot ya Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Washa Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Tumia hotspot ya Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct inahitaji Wi-Fi iwashwe. Wi-Fi ikiwa imezimwa, hotspot hutumia jina na nenosiri la muda.</string>
 </resources>

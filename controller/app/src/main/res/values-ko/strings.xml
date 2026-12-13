@@ -1720,4 +1720,10 @@
     <string name="k2go_screensaver_delay_desc">화면 보호기가 시작되기 전까지 사용하지 않은 시간(분)</string>
     <string name="k2go_settings_send_feedback_sub">문제를 신고하거나 아이디어를 보내 주세요</string>
     <string name="k2go_feedback_show_button">모든 화면에 피드백 버튼 표시</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi가 꺼져 있습니다</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct를 사용하려면 켜야 합니다. 그렇지 않으면 핫스팟이 세션마다 다른 이름과 비밀번호를 사용합니다.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Wi-Fi를 켜거나 Android 핫스팟을 사용하세요.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi 켜기</string>
+    <string name="k2go_hotspot_use_android">Android 핫스팟 사용</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct를 사용하려면 Wi-Fi를 켜야 합니다. Wi-Fi가 꺼져 있으면 핫스팟이 임시 이름과 비밀번호를 사용합니다.</string>
 </resources>

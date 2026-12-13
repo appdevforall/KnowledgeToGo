@@ -1740,4 +1740,10 @@
     <string name="k2go_screensaver_delay_desc">திரைக்காப்பு தொடங்கும் முன் பயன்பாடு இல்லாத நிமிடங்கள்</string>
     <string name="k2go_settings_send_feedback_sub">சிக்கலைப் புகாரளிக்கவும் அல்லது எங்களுக்கு ஒரு யோசனையை அனுப்பவும்</string>
     <string name="k2go_feedback_show_button">ஒவ்வொரு திரையிலும் கருத்து பொத்தானைக் காட்டு</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi முடக்கப்பட்டுள்ளது</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct-க்கு அது இயக்கத்தில் இருக்க வேண்டும். இல்லையெனில் ஹாட்ஸ்பாட் ஒவ்வொரு அமர்விலும் வேறு பெயரையும் கடவுச்சொல்லையும் பயன்படுத்தும்.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Wi-Fi-ஐ இயக்கவும், அல்லது Android ஹாட்ஸ்பாட்டைப் பயன்படுத்தவும்.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi-ஐ இயக்கு</string>
+    <string name="k2go_hotspot_use_android">Android ஹாட்ஸ்பாட்டைப் பயன்படுத்து</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct-க்கு Wi-Fi இயக்கத்தில் இருக்க வேண்டும். Wi-Fi முடக்கப்பட்டிருக்கும்போது ஹாட்ஸ்பாட் தற்காலிகப் பெயரையும் கடவுச்சொல்லையும் பயன்படுத்தும்.</string>
 </resources>
