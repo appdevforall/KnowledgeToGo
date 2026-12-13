@@ -15,6 +15,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.CheckBox;
@@ -58,7 +59,11 @@ public final class ZimSearchList {
         ZimSearchResult r = s.result;
         if (r == null) return;
 
-        list.addView(summaryRow(ctx, s, actions));
+        TextView count = countView(ctx, list);
+        list.addView(summaryRow(ctx, s, actions, count));
+        // Set the text only after the view is on the screen, so TalkBack reads the change.
+        String countText = ctx.getString(R.string.k2go_zsearch_count, s.resultCount());
+        if (!countText.contentEquals(count.getText())) count.setText(countText);
 
         if (r.isEmpty()) {
             TextView none = K2GoText.body(ctx, ctx.getString(R.string.k2go_zim_no_matches), R.color.k2go_muted);
@@ -93,7 +98,7 @@ public final class ZimSearchList {
      * One line above the results: the language check box on the left (60%, when it shows) and the
      * result count on the right (40%). The fixed split keeps the two texts apart in every language.
      */
-    private static View summaryRow(Context ctx, ZimSearchUiState s, Actions actions) {
+    private static View summaryRow(Context ctx, ZimSearchUiState s, Actions actions, TextView count) {
         LinearLayout row = new LinearLayout(ctx);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -118,13 +123,23 @@ public final class ZimSearchList {
             row.addView(new View(ctx), new LinearLayout.LayoutParams(0, 0, 0.6f));
         }
 
-        TextView count = text(ctx, ctx.getString(R.string.k2go_zsearch_count, s.resultCount()),
-                R.style.TextAppearance_K2Go_Label, R.color.k2go_muted);
-        count.setGravity(Gravity.END);
-        // TalkBack reads the new count when the query changes, without moving the focus.
-        ViewCompat.setAccessibilityLiveRegion(count, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
+        if (count.getParent() instanceof ViewGroup) ((ViewGroup) count.getParent()).removeView(count);
         row.addView(count, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.4f));
         return row;
+    }
+
+    /**
+     * The one count view of this list. TalkBack reads a live region only when the text of a view
+     * that is already on the screen changes, so the list keeps the same view across redraws.
+     */
+    private static TextView countView(Context ctx, LinearLayout list) {
+        Object kept = list.getTag(R.id.k2go_zsearch_count_view);
+        if (kept instanceof TextView) return (TextView) kept;
+        TextView count = text(ctx, "", R.style.TextAppearance_K2Go_Label, R.color.k2go_muted);
+        count.setGravity(Gravity.END);
+        ViewCompat.setAccessibilityLiveRegion(count, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
+        list.setTag(R.id.k2go_zsearch_count_view, count);
+        return count;
     }
 
     private static TextView header(Context ctx, String label) {
