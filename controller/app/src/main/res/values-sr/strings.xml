@@ -921,10 +921,8 @@
     <string name="k2go_zim_search_hint">Претражи наслове…</string>
     <string name="k2go_zim_loading">Учитавање каталога…</string>
     <string name="k2go_zim_unavailable">Није могуће доћи до огледала садржаја. Проверите везу и покушајте поново.</string>
-    <string name="k2go_zim_no_match">Ниједна категорија не одговара претрази.</string>
     <string name="k2go_zc_sort_size">По величини</string>
     <string name="k2go_zc_sort_name">А–Ш</string>
-    <string name="k2go_zc_search_hint">Претражи у %1$s</string>
     <string name="k2go_zc_add_fmt">Додај у избор · %1$s</string>
     <string name="k2go_zc_nospace">Нема довољно простора — потребно %1$s, %2$s слободно</string>
     <string name="k2go_zc_sort_name_desc">Ш–А</string>
@@ -1739,4 +1737,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Ова Wi-Fi мрежа има ограничење података</string>
     <string name="k2go_netpolicy_metered_title_other">Ова веза има ограничење података</string>
     <string name="k2go_mod_install_failed_notif_title">Неки модули нису могли да се инсталирају:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Само на језику %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">КАТЕГОРИЈЕ</string>
+    <string name="k2go_zsearch_hdr_files">ZIM ДАТОТЕКЕ</string>
+    <string name="k2go_zsearch_count">Резултати: %1$d</string>
 </resources>

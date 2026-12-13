@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Titel suchen…</string>
     <string name="k2go_zim_loading">Katalog wird geladen…</string>
     <string name="k2go_zim_unavailable">Der Inhaltsspiegel konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="k2go_zim_no_match">Keine Kategorien passen zu deiner Suche.</string>
     <string name="k2go_zc_sort_size">Nach Größe</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">In %1$s suchen</string>
     <string name="k2go_zc_add_fmt">Zur Auswahl hinzufügen · %1$s</string>
     <string name="k2go_zc_nospace">Nicht genug Speicher — benötigt %1$s, %2$s frei</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1725,4 +1723,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Dieses WLAN hat ein Datenlimit</string>
     <string name="k2go_netpolicy_metered_title_other">Diese Verbindung hat ein Datenlimit</string>
     <string name="k2go_mod_install_failed_notif_title">Einige Module konnten nicht installiert werden:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Nur auf %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIEN</string>
+    <string name="k2go_zsearch_hdr_files">ZIM-DATEIEN</string>
+    <string name="k2go_zsearch_count">Ergebnisse: %1$d</string>
 </resources>

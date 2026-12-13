@@ -915,10 +915,8 @@
     <string name="k2go_zim_search_hint">Αναζήτηση τίτλων…</string>
     <string name="k2go_zim_loading">Φόρτωση καταλόγου…</string>
     <string name="k2go_zim_unavailable">Δεν ήταν δυνατή η προσπέλαση του κατόπτρου περιεχομένου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
-    <string name="k2go_zim_no_match">Καμία κατηγορία δεν ταιριάζει με την αναζήτησή σας.</string>
     <string name="k2go_zc_sort_size">Κατά μέγεθος</string>
     <string name="k2go_zc_sort_name">Α–Ω</string>
-    <string name="k2go_zc_search_hint">Αναζήτηση σε %1$s</string>
     <string name="k2go_zc_add_fmt">Προσθήκη στην επιλογή · %1$s</string>
     <string name="k2go_zc_nospace">Ανεπαρκής χώρος — απαιτεί %1$s, %2$s ελεύθερα</string>
     <string name="k2go_zc_sort_name_desc">Ω–Α</string>
@@ -1732,4 +1730,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Αυτό το δίκτυο Wi-Fi έχει όριο δεδομένων</string>
     <string name="k2go_netpolicy_metered_title_other">Αυτή η σύνδεση έχει όριο δεδομένων</string>
     <string name="k2go_mod_install_failed_notif_title">Δεν ήταν δυνατή η εγκατάσταση ορισμένων λειτουργικών μονάδων:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Μόνο στα %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">ΚΑΤΗΓΟΡΙΕΣ</string>
+    <string name="k2go_zsearch_hdr_files">ΑΡΧΕΙΑ ZIM</string>
+    <string name="k2go_zsearch_count">Αποτελέσματα: %1$d</string>
 </resources>

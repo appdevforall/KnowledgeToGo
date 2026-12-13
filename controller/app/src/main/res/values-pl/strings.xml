@@ -914,10 +914,8 @@
     <string name="k2go_zim_search_hint">Szukaj tytułów…</string>
     <string name="k2go_zim_loading">Ładowanie katalogu…</string>
     <string name="k2go_zim_unavailable">Nie udało się połączyć z serwerem lustrzanym treści. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="k2go_zim_no_match">Żadna kategoria nie pasuje do wyszukiwania.</string>
     <string name="k2go_zc_sort_size">Według rozmiaru</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Szukaj w %1$s</string>
     <string name="k2go_zc_add_fmt">Dodaj do wyboru · %1$s</string>
     <string name="k2go_zc_nospace">Za mało miejsca — potrzeba %1$s, wolne %2$s</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1737,4 +1735,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Ta sieć Wi-Fi ma limit danych</string>
     <string name="k2go_netpolicy_metered_title_other">To połączenie ma limit danych</string>
     <string name="k2go_mod_install_failed_notif_title">Nie udało się zainstalować niektórych modułów:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Tylko w języku %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
+    <string name="k2go_zsearch_hdr_files">PLIKI ZIM</string>
+    <string name="k2go_zsearch_count">Wyniki: %1$d</string>
 </resources>

@@ -984,10 +984,8 @@
     <string name="k2go_zim_search_hint">Поиск по названиям…</string>
     <string name="k2go_zim_loading">Загрузка каталога…</string>
     <string name="k2go_zim_unavailable">Не удалось подключиться к зеркалу контента. Проверьте соединение и попробуйте снова.</string>
-    <string name="k2go_zim_no_match">Нет категорий по вашему запросу.</string>
     <string name="k2go_zc_sort_size">По размеру</string>
     <string name="k2go_zc_sort_name">А–Я</string>
-    <string name="k2go_zc_search_hint">Поиск в %1$s</string>
     <string name="k2go_zc_add_fmt">Добавить к выбору · %1$s</string>
     <string name="k2go_zc_nospace">Недостаточно места — нужно %1$s, свободно %2$s</string>
     <string name="k2go_zc_sort_name_desc">Я–А</string>
@@ -1803,4 +1801,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">У этой сети Wi-Fi есть лимит трафика</string>
     <string name="k2go_netpolicy_metered_title_other">У этого подключения есть лимит трафика</string>
     <string name="k2go_mod_install_failed_notif_title">Не удалось установить некоторые модули:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Только на языке %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">КАТЕГОРИИ</string>
+    <string name="k2go_zsearch_hdr_files">ФАЙЛЫ ZIM</string>
+    <string name="k2go_zsearch_count">Результаты: %1$d</string>
 </resources>

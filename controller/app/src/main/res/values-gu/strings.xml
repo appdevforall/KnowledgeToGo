@@ -921,10 +921,8 @@
     <string name="k2go_zim_search_hint">શીર્ષક શોધો…</string>
     <string name="k2go_zim_loading">કૅટલૉગ લોડ થઈ રહ્યું છે…</string>
     <string name="k2go_zim_unavailable">કન્ટેન્ટ મિરર સુધી પહોંચી ન શકાયું. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
-    <string name="k2go_zim_no_match">તમારી શોધ સાથે કોઈ શ્રેણી મેળ ખાતી નથી.</string>
     <string name="k2go_zc_sort_size">કદ પ્રમાણે</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">%1$s માં શોધો</string>
     <string name="k2go_zc_add_fmt">પસંદગીમાં ઉમેરો · %1$s</string>
     <string name="k2go_zc_nospace">પૂરતી જગ્યા નથી — %1$s જોઈએ, %2$s ખાલી</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1738,4 +1736,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">આ Wi-Fi નેટવર્કમાં ડેટા મર્યાદા છે</string>
     <string name="k2go_netpolicy_metered_title_other">આ કનેક્શનમાં ડેટા મર્યાદા છે</string>
     <string name="k2go_mod_install_failed_notif_title">કેટલાક મોડ્યુલ ઇન્સ્ટોલ ન થઈ શક્યા:</string>
+    <string name="k2go_zsearch_only_lang_fmt">ફક્ત %1$s માં</string>
+    <string name="k2go_zsearch_hdr_categories">શ્રેણીઓ</string>
+    <string name="k2go_zsearch_hdr_files">ZIM ફાઇલો</string>
+    <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
 </resources>

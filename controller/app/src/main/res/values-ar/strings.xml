@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">ابحث في العناوين…</string>
     <string name="k2go_zim_loading">جارٍ تحميل الكتالوج…</string>
     <string name="k2go_zim_unavailable">تعذّر الوصول إلى مرآة المحتوى. تحقّق من اتصالك وحاول مجددًا.</string>
-    <string name="k2go_zim_no_match">لا توجد فئات تطابق بحثك.</string>
     <string name="k2go_zc_sort_size">حسب الحجم</string>
     <string name="k2go_zc_sort_name">أ–ي</string>
-    <string name="k2go_zc_search_hint">ابحث في %1$s</string>
     <string name="k2go_zc_add_fmt">أضف إلى الاختيار · %1$s</string>
     <string name="k2go_zc_nospace">مساحة غير كافية — يتطلّب %1$s، %2$s متاح</string>
     <string name="k2go_zc_sort_name_desc">ي–أ</string>
@@ -1729,4 +1727,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
     <string name="k2go_netpolicy_metered_title_other">هذا الاتصال له حد للبيانات</string>
     <string name="k2go_mod_install_failed_notif_title">تعذّر تثبيت بعض الوحدات:</string>
+    <string name="k2go_zsearch_only_lang_fmt">فقط باللغة %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">الفئات</string>
+    <string name="k2go_zsearch_hdr_files">ملفات ZIM</string>
+    <string name="k2go_zsearch_count">النتائج: %1$d</string>
 </resources>

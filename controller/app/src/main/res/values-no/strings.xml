@@ -914,10 +914,8 @@
     <string name="k2go_zim_search_hint">Søk i titler…</string>
     <string name="k2go_zim_loading">Laster inn katalog…</string>
     <string name="k2go_zim_unavailable">Kunne ikke nå innholdsspeilet. Sjekk tilkoblingen og prøv igjen.</string>
-    <string name="k2go_zim_no_match">Ingen kategorier samsvarer med søket ditt.</string>
     <string name="k2go_zc_sort_size">Etter størrelse</string>
     <string name="k2go_zc_sort_name">A–Å</string>
-    <string name="k2go_zc_search_hint">Søk i %1$s</string>
     <string name="k2go_zc_add_fmt">Legg til i utvalg · %1$s</string>
     <string name="k2go_zc_nospace">Ikke nok plass — trenger %1$s, %2$s ledig</string>
     <string name="k2go_zc_sort_name_desc">Å–A</string>
@@ -1735,4 +1733,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Dette Wi-Fi-nettverket har en datagrense</string>
     <string name="k2go_netpolicy_metered_title_other">Denne tilkoblingen har en datagrense</string>
     <string name="k2go_mod_install_failed_notif_title">Noen moduler kunne ikke installeres:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Bare på %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">KATEGORIER</string>
+    <string name="k2go_zsearch_hdr_files">ZIM-FILER</string>
+    <string name="k2go_zsearch_count">Resultater: %1$d</string>
 </resources>

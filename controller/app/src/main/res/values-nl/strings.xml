@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Titels zoeken…</string>
     <string name="k2go_zim_loading">Catalogus laden…</string>
     <string name="k2go_zim_unavailable">Kon de inhoudsmirror niet bereiken. Controleer je verbinding en probeer opnieuw.</string>
-    <string name="k2go_zim_no_match">Geen categorieën komen overeen met je zoekopdracht.</string>
     <string name="k2go_zc_sort_size">Op grootte</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Zoeken in %1$s</string>
     <string name="k2go_zc_add_fmt">Aan selectie toevoegen · %1$s</string>
     <string name="k2go_zc_nospace">Onvoldoende ruimte — vereist %1$s, %2$s vrij</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1725,4 +1723,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Dit wifi-netwerk heeft een datalimiet</string>
     <string name="k2go_netpolicy_metered_title_other">Deze verbinding heeft een datalimiet</string>
     <string name="k2go_mod_install_failed_notif_title">Sommige modules konden niet worden geïnstalleerd:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Alleen %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">CATEGORIEËN</string>
+    <string name="k2go_zsearch_hdr_files">ZIM-BESTANDEN</string>
+    <string name="k2go_zsearch_count">Resultaten: %1$d</string>
 </resources>

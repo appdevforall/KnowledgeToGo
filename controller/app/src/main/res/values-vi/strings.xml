@@ -908,10 +908,8 @@
     <string name="k2go_zim_search_hint">Tìm tiêu đề…</string>
     <string name="k2go_zim_loading">Đang tải danh mục…</string>
     <string name="k2go_zim_unavailable">Không thể kết nối máy chủ nội dung. Kiểm tra kết nối và thử lại.</string>
-    <string name="k2go_zim_no_match">Không có danh mục nào khớp tìm kiếm của bạn.</string>
     <string name="k2go_zc_sort_size">Theo kích thước</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Tìm trong %1$s</string>
     <string name="k2go_zc_add_fmt">Thêm vào lựa chọn · %1$s</string>
     <string name="k2go_zc_nospace">Không đủ dung lượng — cần %1$s, còn %2$s trống</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1724,4 +1722,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Mạng Wi-Fi này có giới hạn dữ liệu</string>
     <string name="k2go_netpolicy_metered_title_other">Kết nối này có giới hạn dữ liệu</string>
     <string name="k2go_mod_install_failed_notif_title">Không thể cài một số mô-đun:</string>
+    <string name="k2go_zsearch_only_lang_fmt">Chỉ bằng %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">DANH MỤC</string>
+    <string name="k2go_zsearch_hdr_files">TỆP ZIM</string>
+    <string name="k2go_zsearch_count">Kết quả: %1$d</string>
 </resources>

@@ -29,9 +29,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import org.appdevforall.k2go.InstallationPlanner;
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.util.ByteFormatter;
+import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
+import org.appdevforall.k2go.zimsearch.domain.ZimFile;
+import org.appdevforall.k2go.zimsearch.presentation.ZimLanguageName;
+import org.appdevforall.k2go.zimsearch.presentation.ZimPendingPicks;
+import org.appdevforall.k2go.zimsearch.presentation.ZimSearchList;
+import org.appdevforall.k2go.zimsearch.presentation.ZimSearchUiState;
+import org.appdevforall.k2go.zimsearch.presentation.ZimSearchViewModel;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -56,6 +65,7 @@ public class ZimCategoryFragment extends Fragment {
 
     private static final class Entry {
         final String key, creator, flavour; final long bytes; boolean checked;
+        boolean touched;   // K2GO-546: the user changed the check on this screen (a draft, not the cart)
         Entry(String key, String creator, String flavour, long bytes) {
             this.key = key; this.creator = creator; this.flavour = flavour; this.bytes = bytes;
         }
@@ -64,13 +74,18 @@ public class ZimCategoryFragment extends Fragment {
     private String project, lang;
     private JSONObject catalog;
     private final List<Entry> entries = new ArrayList<>();
+    // K2GO-546: search picks of other categories or languages wait for "Add to selection" too.
+    private final ZimPendingPicks pending = new ZimPendingPicks();
+    private String entriesLang;   // the language that `entries` was built for
     private String view = "size";      // "size" | "name" | "group"
     private int sizeDir = -1;          // -1 largest first, +1 smallest first
     private int nameDir = 1;           // +1 A→Z, -1 Z→A
-    private String query = "";
+    private ZimSearchViewModel search;   // K2GO-546: the one ZIM search, shared with the landing screen
     private long freeMb = 0, totalMb = 0;
 
     private LinearLayout list;
+    private View sortRow;
+    private android.widget.EditText searchBox;
     private TextView freeLabel, count, langCurrent, langSub;
     private com.google.android.material.chip.Chip sortSize, sortName, sortGroup;
     private ProgressBar bar;
@@ -106,12 +121,15 @@ public class ZimCategoryFragment extends Fragment {
         langSub = root.findViewById(R.id.k2go_zc_lang_sub);
         root.findViewById(R.id.k2go_zc_lang_box).setOnClickListener(v -> pickLanguage());   // ADFA-5033: whole-row control
 
-        android.widget.EditText search = root.findViewById(R.id.k2go_zc_search);
-        search.setHint(getString(R.string.k2go_zc_search_hint, cat != null ? cat.title : project));
-        search.addTextChangedListener(new android.text.TextWatcher() {
+        sortRow = (View) sortSize.getParent();
+        search = new ViewModelProvider(this).get(ZimSearchViewModel.class);
+        search.setLanguage(lang);
+        search.state().observe(getViewLifecycleOwner(), st -> { if (catalog != null) render(); });
+        searchBox = root.findViewById(R.id.k2go_zc_search);
+        searchBox.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
-                query = s.toString().trim().toLowerCase(Locale.ROOT); render();
+                search.setQuery(s.toString());
             }
             @Override public void afterTextChanged(android.text.Editable s) {}
         });
@@ -128,7 +146,12 @@ public class ZimCategoryFragment extends Fragment {
         totalMb = (tb == null ? 0L : tb) / (1024L * 1024L);
 
         KiwixCatalog.getOrFetch(requireContext(), new KiwixCatalog.Listener() {
-            @Override public void onReady(JSONObject c) { if (!isAdded()) return; catalog = c; rebuild(); }
+            @Override public void onReady(JSONObject c) {
+                if (!isAdded()) return;
+                catalog = c;
+                search.setSource(new KiwixCatalogSource(c));
+                rebuild();
+            }
             @Override public void onError(String m) { if (isAdded()) freeLabel.setText(getString(R.string.k2go_zim_unavailable)); }
         });
         return root;
@@ -136,7 +159,10 @@ public class ZimCategoryFragment extends Fragment {
 
     /** (Re)build the entry list for the current project + language, then render. */
     private void rebuild() {
+        // The view is built again after a back from another screen or a language change: keep the checks.
+        parkOwnChecks();
         entries.clear();
+        entriesLang = lang;
         JSONObject data = KiwixCatalog.langData(catalog, project, lang);  // strict: this language only
         LinkedHashMap<String, Long> cart = cart();
         String prefix = project + "|" + lang + "|";
@@ -147,6 +173,9 @@ public class ZimCategoryFragment extends Fragment {
                 if (v == null) continue;
                 Entry e = new Entry(k, v.optString("creator"), v.optString("flavour"), v.optLong("size", 0));
                 e.checked = cart.containsKey(prefix + k);
+                // A search pick of this language becomes an own check after a language change.
+                Boolean picked = pending.take(prefix + k);
+                if (picked != null) { e.checked = picked; e.touched = true; }
                 entries.add(e);
             }
         }
@@ -160,13 +189,7 @@ public class ZimCategoryFragment extends Fragment {
     }
 
     private String langDisplay(String code) {
-        if (KiwixCatalog.MUL.equals(code)) return getString(R.string.k2go_zim_lang_mul);
-        try {
-            Locale l = new Locale(code);
-            String n = l.getDisplayName(l);
-            if (n == null || n.isEmpty()) n = code;
-            return n.substring(0, 1).toUpperCase(l) + n.substring(1);
-        } catch (Exception e) { return code; }
+        return ZimLanguageName.of(requireContext(), code);
     }
 
     private String label(String creator, String flavour) {
@@ -181,14 +204,24 @@ public class ZimCategoryFragment extends Fragment {
     }
 
     private void render() {
-        int shownCount = 0;
-        for (Entry e : entries) if (passes(e)) shownCount++;
-        // ADFA-5033: "N items" normally, live "N results" while searching — no language (that's the selector).
-        count.setText(getString(query.isEmpty() ? R.string.k2go_zc_count_items : R.string.k2go_zc_count_results, shownCount));
         langCurrent.setText(getString(R.string.k2go_zim_lang_fmt, langDisplay(lang)));
         boolean manual = (getActivity() instanceof SetupLibraryActivity)
                 && ((SetupLibraryActivity) getActivity()).isZimLangManual();
         langSub.setText(manual ? R.string.k2go_zim_lang_state_manual : R.string.k2go_zim_lang_state_system);
+
+        // K2GO-546: while searching, the list shows the results of the whole catalog, not this category.
+        ZimSearchUiState st = search.state().getValue();
+        boolean searching = st != null && st.searching();
+        sortRow.setVisibility(searching ? View.GONE : View.VISIBLE);
+        count.setVisibility(searching ? View.GONE : View.VISIBLE);   // the result list draws its own count
+        if (searching) {
+            ZimSearchList.render(requireContext(), list, st, searchActions);
+            updateTotals();
+            return;
+        }
+        ZimSearchList.clearCount(list);
+        // ADFA-5033: "N items" -- no language (that's the selector).
+        count.setText(getString(R.string.k2go_zc_count_items, entries.size()));
         sortSize.setText(getString(R.string.k2go_zc_sort_size) + (sizeDir < 0 ? " ▼" : " ▲"));
         sortName.setText((nameDir > 0 ? getString(R.string.k2go_zc_sort_name) : getString(R.string.k2go_zc_sort_name_desc))
                 + (nameDir > 0 ? " ▼" : " ▲"));
@@ -211,8 +244,7 @@ public class ZimCategoryFragment extends Fragment {
     }
 
     private void renderList() {
-        List<Entry> shown = new ArrayList<>();
-        for (Entry e : entries) if (passes(e)) shown.add(e);
+        List<Entry> shown = new ArrayList<>(entries);
         if ("name".equals(view))
             Collections.sort(shown, (a, b) -> nameDir * label(a.creator, a.flavour).compareToIgnoreCase(label(b.creator, b.flavour)));
         else
@@ -233,15 +265,14 @@ public class ZimCategoryFragment extends Fragment {
             List<Entry> present = new ArrayList<>();
             for (String det : dets) {
                 Entry e = byFlavour.get(cov + "_" + det);
-                if (e != null && passes(e)) present.add(e);
+                if (e != null) present.add(e);
             }
             if (present.isEmpty()) continue;
             addHeader(WikiVariants.coverageName(requireContext(), cov), WikiVariants.coverageDesc(requireContext(), cov));
             for (Entry e : present)
                 list.addView(row(e, WikiVariants.detailName(requireContext(), WikiVariants.detailOf(e.flavour)), px(12)));
         }
-        List<Entry> t = new ArrayList<>();
-        for (Entry e : topics) if (passes(e)) t.add(e);
+        List<Entry> t = new ArrayList<>(topics);
         if (!t.isEmpty()) {
             Collections.sort(t, (a, b) -> Long.compare(b.bytes, a.bytes));
             addHeader(getString(R.string.k2go_zc_group_topics), null);
@@ -249,8 +280,40 @@ public class ZimCategoryFragment extends Fragment {
         }
     }
 
-    private boolean passes(Entry e) {
-        return query.isEmpty() || label(e.creator, e.flavour).toLowerCase(Locale.ROOT).contains(query);
+    // K2GO-546: on this screen every pick waits for "Add to selection": a result of this category and
+    // language uses the own checks, any other result the pending picks. The button counts both.
+    private final ZimSearchList.Actions searchActions = new ZimSearchList.Actions() {
+        @Override public void setOnlyMyLanguage(boolean on) { search.setOnlyMyLanguage(on); }
+        @Override public void openCategory(String key) {
+            if (key.equals(project)) { searchBox.setText(""); return; }
+            // That screen owns its files now: a pick kept here could undo what the user chooses there.
+            pending.dropCategory(key);
+            if (getActivity() instanceof SetupLibraryActivity) ((SetupLibraryActivity) getActivity()).openZimCategory(key);
+        }
+        @Override public boolean isSelected(ZimFile f) {
+            Entry e = ownEntry(f);
+            if (e != null) return e.checked;
+            return pending.isSelected(f.selectionKey(), cart().containsKey(f.selectionKey()));
+        }
+        @Override public void toggle(ZimFile f) {
+            Entry e = ownEntry(f);
+            if (e != null) {
+                e.checked = !e.checked;
+                e.touched = true;
+            } else {
+                pending.toggle(f.selectionKey(), f.bytes, cart().containsKey(f.selectionKey()));
+            }
+            search.refresh();
+        }
+        @Override public void showMore() { search.showMore(); }
+        @Override public long freeBytes() { return freeMb * 1024L * 1024L; }
+    };
+
+    /** The row of this screen for a search result, or null when the result is of another category or language. */
+    private Entry ownEntry(ZimFile f) {
+        if (!project.equals(f.category) || !lang.equals(f.lang)) return null;
+        for (Entry e : entries) if (e.key.equals(f.entryKey)) return e;
+        return null;
     }
 
     private void addHeader(String title, String desc) {
@@ -324,7 +387,7 @@ public class ZimCategoryFragment extends Fragment {
 
         TextView size = new TextView(requireContext());
         size.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium);
-        size.setText(gb(e.bytes / (1024L * 1024L)));
+        size.setText(ByteFormatter.humanBytes(e.bytes));   // K2GO-546: below 1 MB shows KB, not "0 MB"
         size.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
         size.setGravity(Gravity.END);
         top.addView(size);
@@ -333,7 +396,7 @@ public class ZimCategoryFragment extends Fragment {
         if (!fits) {
             TextView warn = new TextView(requireContext());
             warn.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
-            warn.setText(getString(R.string.k2go_zc_nospace, gb(e.bytes / (1024L * 1024L)), gb(freeMb)));
+            warn.setText(getString(R.string.k2go_zc_nospace, ByteFormatter.humanBytes(e.bytes), gb(freeMb)));
             warn.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_amber_text));
             LinearLayout.LayoutParams warnLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -342,6 +405,7 @@ public class ZimCategoryFragment extends Fragment {
         } else {
             content.setOnClickListener(v -> {
                 e.checked = !e.checked;
+                e.touched = true;
                 cb.setChecked(e.checked);   // fits is true in this branch
                 content.setBackground(e.checked ? selectedHighlight() : null);
                 name.setTypeface(null, e.checked ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
@@ -370,24 +434,27 @@ public class ZimCategoryFragment extends Fragment {
         return v;
     }
 
-    private long checkedMb() {
+    /** What "Add to selection" adds: the own checks and the pending search picks. */
+    private long checkedBytes() {
         long b = 0;
         for (Entry e : entries) if (e.checked) b += e.bytes;
-        return b / (1024L * 1024L);
+        return b + pending.addedBytes();
     }
 
     private void updateTotals() {
-        long sel = checkedMb();
+        // K2GO-546: labels from bytes, so a file below 1 MB does not read as "0 MB".
+        long selBytes = checkedBytes();
+        long sel = selBytes / (1024L * 1024L);
         long others = 0;
         String prefix = project + "|" + lang + "|";
         for (java.util.Map.Entry<String, Long> en : cart().entrySet())
-            if (!en.getKey().startsWith(prefix)) others += en.getValue();
+            if (!en.getKey().startsWith(prefix) && !pending.isRemoved(en.getKey())) others += en.getValue();
         long othersMb = others / (1024L * 1024L);
         long used = Math.max(0, totalMb - freeMb);
         int pct = totalMb > 0 ? (int) Math.min(100, Math.round((used + othersMb + sel) * 100.0 / totalMb)) : 0;
         bar.setProgress(pct);
-        freeLabel.setText(getString(R.string.k2go_zim_storage_fmt, gb(used), gb(othersMb + sel), gb(freeMb)));
-        add.setText(getString(R.string.k2go_zc_add_fmt, gb(sel)));
+        freeLabel.setText(getString(R.string.k2go_zim_storage_fmt, gb(used), ByteFormatter.humanBytes(others + selBytes), gb(freeMb)));
+        add.setText(getString(R.string.k2go_zc_add_fmt, ByteFormatter.humanBytes(selBytes)));
         add.setOnClickListener(v -> commit());
     }
 
@@ -397,7 +464,23 @@ public class ZimCategoryFragment extends Fragment {
         Iterator<String> it = cart.keySet().iterator();
         while (it.hasNext()) if (it.next().startsWith(prefix)) it.remove();
         for (Entry e : entries) if (e.checked) cart.put(prefix + e.key, e.bytes);
+        pending.applyTo(cart);
         requireActivity().getSupportFragmentManager().popBackStack();
+    }
+
+    /**
+     * K2GO-546: before the list is built again, the checks that the user changed on this screen
+     * become pending picks, so they still wait for "Add to selection" and are not lost. A check the
+     * user did not touch is read again from the cart, so a change made on another screen shows.
+     */
+    private void parkOwnChecks() {
+        if (entriesLang == null) return;
+        LinkedHashMap<String, Long> cart = cart();
+        String prefix = project + "|" + entriesLang + "|";
+        for (Entry en : entries) {
+            boolean inCart = cart.containsKey(prefix + en.key);
+            if (en.touched && en.checked != inCart) pending.toggle(prefix + en.key, en.bytes, inCart);
+        }
     }
 
     private void pickLanguage() {
@@ -409,12 +492,14 @@ public class ZimCategoryFragment extends Fragment {
                     lang = code;
                     if (getActivity() instanceof SetupLibraryActivity)
                         ((SetupLibraryActivity) getActivity()).setZimLang(lang);
+                    search.setLanguage(lang);
                     rebuild();
                 }, getString(R.string.k2go_lang_follow_system), () -> {
                     if (getActivity() instanceof SetupLibraryActivity)
                         ((SetupLibraryActivity) getActivity()).followSystemLang();
                     lang = (getActivity() instanceof SetupLibraryActivity)
                             ? ((SetupLibraryActivity) getActivity()).getZimLang() : lang;
+                    search.setLanguage(lang);
                     rebuild();
                 });
     }

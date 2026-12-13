@@ -1099,7 +1099,6 @@
     <string name="k2go_zim_search_hint">Search titles…</string>
     <string name="k2go_zim_loading">Loading catalog…</string>
     <string name="k2go_zim_unavailable">Couldn’t reach the content mirror. Check your connection and try again.</string>
-    <string name="k2go_zim_no_match">No categories match your search.</string>
     <!-- ADFA-5033: catalog browse "breathe" — sections, chips, See-all, unavailable collapse.
          localized across all 33 locales (ADFA-5033). -->
     <string name="k2go_zim_most_content">MOST CONTENT</string>
@@ -1122,7 +1121,6 @@
     <string name="k2go_zc_count_results">%1$d results</string>
     <string name="k2go_zc_sort_size">By size</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Search in %1$s</string>
     <string name="k2go_zc_add_fmt">Add to selection · %1$s</string>
     <string name="k2go_zc_nospace">Not enough space — needs %1$s, %2$s free</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1992,4 +1990,12 @@
     <string name="k2go_netpolicy_metered_title_other">This connection has a data limit</string>
     <!-- K2GO-590: title of the notification after a module install with failures. The body line under it lists the module names, so the title ends with a colon. -->
     <string name="k2go_mod_install_failed_notif_title">Couldn\'t install some modules:</string>
+    <!-- K2GO-546: ZIM search results: a check box that keeps only the files in the content language. %1$s = the language name in that language, for example "Espanol". -->
+    <string name="k2go_zsearch_only_lang_fmt">Only in %1$s</string>
+    <!-- K2GO-546: ZIM search results: section header above the matching categories (caps, like the other ZIM headers). -->
+    <string name="k2go_zsearch_hdr_categories">CATEGORIES</string>
+    <!-- K2GO-546: ZIM search results: section header above the matching ZIM files (caps, like the other ZIM headers). -->
+    <string name="k2go_zsearch_hdr_files">ZIM FILES</string>
+    <!-- K2GO-546: ZIM search: the number of results (categories and files). %1$d = the number. A sentence that does not depend on the number. -->
+    <string name="k2go_zsearch_count">Results: %1$d</string>
 </resources>

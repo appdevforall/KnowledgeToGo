@@ -991,10 +991,8 @@
     <string name="k2go_zim_search_hint">Rechercher des titres…</string>
     <string name="k2go_zim_loading">Chargement du catalogue…</string>
     <string name="k2go_zim_unavailable">Impossible d\'atteindre le miroir de contenu. Vérifiez votre connexion et réessayez.</string>
-    <string name="k2go_zim_no_match">Aucune catégorie ne correspond à votre recherche.</string>
     <string name="k2go_zc_sort_size">Par taille</string>
     <string name="k2go_zc_sort_name">A–Z</string>
-    <string name="k2go_zc_search_hint">Rechercher dans %1$s</string>
     <string name="k2go_zc_add_fmt">Ajouter à la sélection · %1$s</string>
     <string name="k2go_zc_nospace">Espace insuffisant — nécessite %1$s, %2$s libres</string>
     <string name="k2go_zc_sort_name_desc">Z–A</string>
@@ -1813,4 +1811,8 @@
     <string name="k2go_netpolicy_metered_title_wifi">Ce réseau Wi-Fi a une limite de données</string>
     <string name="k2go_netpolicy_metered_title_other">Cette connexion a une limite de données</string>
     <string name="k2go_mod_install_failed_notif_title">Impossible d\'installer certains modules :</string>
+    <string name="k2go_zsearch_only_lang_fmt">Uniquement en %1$s</string>
+    <string name="k2go_zsearch_hdr_categories">CATÉGORIES</string>
+    <string name="k2go_zsearch_hdr_files">FICHIERS ZIM</string>
+    <string name="k2go_zsearch_count">Résultats : %1$d</string>
 </resources>
