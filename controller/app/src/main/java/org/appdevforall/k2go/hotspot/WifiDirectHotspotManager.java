@@ -57,6 +57,16 @@ public final class WifiDirectHotspotManager {
     private static final int ADDRESS_POLLS = 20;          // x500ms: wait for the group to get its IPv4
     private static final long START_TIMEOUT_MS = 20_000;  // overall start watchdog, guarantees a terminal
 
+    /**
+     * The Wi-Fi Direct spec fixes the autonomous group owner at this IPv4 through its embedded DHCP.
+     * It is NOT the primary source of the AP address (ApAddressResolver is, per ADR-ap-ip-resolution):
+     * it is a LOGGED LAST RESORT, used only when the group HAS formed but the resolver could not read
+     * its address within budget on this OEM (K2GO-641: the group interface is not enumerable on some
+     * Android 11+ builds). The group is kept, not torn down, and the fallback is logged with the device
+     * identity so the OEMs that need it are known.
+     */
+    private static final String GO_ADDRESS_LAST_RESORT = "192.168.49.1";
+
     /** Results flow back here; all callbacks run on the main thread, exactly one terminal per start(). */
     public interface Callbacks {
         /** The group is up and reachable at [ipv4] with the given credentials. */
@@ -172,10 +182,25 @@ public final class WifiDirectHotspotManager {
                     if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), ip);
                 } else if (triesLeft > 0) {
                     main.postDelayed(() -> pollForAddress(triesLeft - 1), 500);
+                } else if (group != null) {
+                    // K2GO-641: the group HAS formed but the resolver stayed blind to its address on
+                    // this OEM (the group interface is not enumerable on some Android 11+ builds). Keep
+                    // the working group and report the spec GO address as a LOGGED last resort, instead
+                    // of tearing a live group down into a LocalOnlyHotspot. Log the device identity so
+                    // the OEMs that hit this are known (ADR-ap-ip-resolution: 49.1 is logged, not silent).
+                    runState = RunState.UP;
+                    cancelWatchdog();
+                    watchGroup();
+                    Log.w(TAG, "address resolver blind on " + group.getInterface()
+                            + "; using the spec GO address " + GO_ADDRESS_LAST_RESORT
+                            + " [" + Build.MANUFACTURER + " " + Build.MODEL
+                            + ", Android " + Build.VERSION.RELEASE + " / API " + Build.VERSION.SDK_INT + "]");
+                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), GO_ADDRESS_LAST_RESORT);
                 } else {
-                    // Remove the group FIRST, then fail: the fallback must not start a LocalOnlyHotspot
-                    // while this group still holds the Wi-Fi AP mode (ERROR_INCOMPATIBLE_MODE).
-                    safeRemoveGroup(() -> fail("the group started but never got an address"));
+                    // The group never formed (requestGroupInfo kept returning null). Remove any partial
+                    // group FIRST, then fail: the fallback must not start a LocalOnlyHotspot while this
+                    // path still holds the Wi-Fi AP mode (ERROR_INCOMPATIBLE_MODE).
+                    safeRemoveGroup(() -> fail("the group started but never formed"));
                 }
             });
         } catch (SecurityException e) {

@@ -1719,6 +1719,12 @@
     <string name="k2go_screensaver_delay_desc">Minute fără utilizare înainte de pornirea economizorului de ecran</string>
     <string name="k2go_settings_send_feedback_sub">Raportează o problemă sau trimite-ne o idee</string>
     <string name="k2go_feedback_show_button">Afișează butonul de feedback pe fiecare ecran</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi este dezactivat</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct are nevoie să fie activat. În caz contrar, hotspotul folosește un nume și o parolă diferite la fiecare sesiune.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Activați Wi-Fi sau folosiți hotspotul Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Activați Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Folosiți hotspotul Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct necesită Wi-Fi activat. Cu Wi-Fi dezactivat, hotspotul folosește un nume și o parolă temporare.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Această rețea Wi-Fi are o limită de date</string>
     <string name="k2go_netpolicy_switched_title_other">Dispozitivul tău folosește o conexiune cu limită de date</string>
     <string name="k2go_netpolicy_metered_title_wifi">Această rețea Wi-Fi are o limită de date</string>

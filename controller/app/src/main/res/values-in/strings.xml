@@ -1724,6 +1724,12 @@
     <string name="k2go_screensaver_delay_desc">Menit tanpa penggunaan sebelum screensaver dimulai</string>
     <string name="k2go_settings_send_feedback_sub">Laporkan masalah atau kirimkan ide kepada kami</string>
     <string name="k2go_feedback_show_button">Tampilkan tombol masukan di setiap layar</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi nonaktif</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct memerlukannya aktif. Jika tidak, hotspot menggunakan nama dan kata sandi yang berbeda setiap sesi.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Aktifkan Wi-Fi, atau gunakan hotspot Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Aktifkan Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Gunakan hotspot Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct memerlukan Wi-Fi aktif. Saat Wi-Fi nonaktif, hotspot menggunakan nama dan kata sandi sementara.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Jaringan Wi-Fi ini memiliki batas data</string>
     <string name="k2go_netpolicy_switched_title_other">Perangkat Anda menggunakan koneksi dengan batas data</string>
     <string name="k2go_netpolicy_metered_title_wifi">Jaringan Wi-Fi ini memiliki batas data</string>

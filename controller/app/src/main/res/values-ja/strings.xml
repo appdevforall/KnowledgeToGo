@@ -1718,6 +1718,12 @@
     <string name="k2go_screensaver_delay_desc">スクリーンセーバーが始まるまでの未使用の時間（分）</string>
     <string name="k2go_settings_send_feedback_sub">問題を報告するか、アイデアを送信します</string>
     <string name="k2go_feedback_show_button">各画面にフィードバックボタンを表示</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi がオフです</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct にはオンが必要です。オフの場合、ホットスポットはセッションごとに異なる名前とパスワードを使用します。</string>
+    <string name="k2go_hotspot_wifi_off_hint">Wi-Fi をオンにするか、Android のホットスポットを使用してください。</string>
+    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi をオンにする</string>
+    <string name="k2go_hotspot_use_android">Android のホットスポットを使用</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct には Wi-Fi のオンが必要です。Wi-Fi がオフの場合、ホットスポットは一時的な名前とパスワードを使用します。</string>
     <string name="k2go_netpolicy_switched_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
     <string name="k2go_netpolicy_switched_title_other">デバイスはデータ上限のある接続を使用しています</string>
     <string name="k2go_netpolicy_metered_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>

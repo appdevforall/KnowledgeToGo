@@ -1725,6 +1725,12 @@
     <string name="k2go_screensaver_delay_desc">Λεπτά χωρίς χρήση πριν ξεκινήσει η προφύλαξη οθόνης</string>
     <string name="k2go_settings_send_feedback_sub">Αναφέρετε ένα πρόβλημα ή στείλτε μας μια ιδέα</string>
     <string name="k2go_feedback_show_button">Εμφάνιση του κουμπιού σχολίων σε κάθε οθόνη</string>
+    <string name="k2go_hotspot_wifi_off_title">Το Wi-Fi είναι απενεργοποιημένο</string>
+    <string name="k2go_hotspot_wifi_off_body">Το Wi-Fi Direct το χρειάζεται ενεργοποιημένο. Διαφορετικά, το σημείο πρόσβασης χρησιμοποιεί διαφορετικό όνομα και κωδικό πρόσβασης σε κάθε συνεδρία.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Ενεργοποιήστε το Wi-Fi ή χρησιμοποιήστε το σημείο πρόσβασης του Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Ενεργοποίηση Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Χρήση σημείου πρόσβασης Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Το Wi-Fi Direct απαιτεί ενεργοποιημένο Wi-Fi. Με το Wi-Fi απενεργοποιημένο, το σημείο πρόσβασης χρησιμοποιεί προσωρινό όνομα και κωδικό πρόσβασης.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Αυτό το δίκτυο Wi-Fi έχει όριο δεδομένων</string>
     <string name="k2go_netpolicy_switched_title_other">Η συσκευή σας είναι σε σύνδεση με όριο δεδομένων</string>
     <string name="k2go_netpolicy_metered_title_wifi">Αυτό το δίκτυο Wi-Fi έχει όριο δεδομένων</string>

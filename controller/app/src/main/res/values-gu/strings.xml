@@ -1731,6 +1731,12 @@
     <string name="k2go_screensaver_delay_desc">સ્ક્રીનસેવર શરૂ થાય તે પહેલાં ઉપયોગ વિનાની મિનિટો</string>
     <string name="k2go_settings_send_feedback_sub">સમસ્યાની જાણ કરો અથવા અમને વિચાર મોકલો</string>
     <string name="k2go_feedback_show_button">દરેક સ્ક્રીન પર પ્રતિસાદ બટન બતાવો</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi બંધ છે</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct ને તે ચાલુ હોવું જરૂરી છે. અન્યથા હૉટસ્પૉટ દરેક સત્રમાં અલગ નામ અને પાસવર્ડ વાપરે છે.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Wi-Fi ચાલુ કરો, અથવા Android હૉટસ્પૉટ વાપરો.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi ચાલુ કરો</string>
+    <string name="k2go_hotspot_use_android">Android હૉટસ્પૉટ વાપરો</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct ને Wi-Fi ચાલુ હોવું જરૂરી છે. Wi-Fi બંધ હોય ત્યારે હૉટસ્પૉટ કામચલાઉ નામ અને પાસવર્ડ વાપરે છે.</string>
     <string name="k2go_netpolicy_switched_title_wifi">આ Wi-Fi નેટવર્કમાં ડેટા મર્યાદા છે</string>
     <string name="k2go_netpolicy_switched_title_other">તમારું ડિવાઇસ ડેટા મર્યાદાવાળા કનેક્શન પર છે</string>
     <string name="k2go_netpolicy_metered_title_wifi">આ Wi-Fi નેટવર્કમાં ડેટા મર્યાદા છે</string>

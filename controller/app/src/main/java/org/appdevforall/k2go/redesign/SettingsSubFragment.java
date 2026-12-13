@@ -653,6 +653,9 @@ public class SettingsSubFragment extends Fragment {
                 new org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore(ctx);
 
         SettingsUi.caption(ctx, list, getString(R.string.k2go_hotspot_hint));
+        // K2GO-641: these fixed credentials ride Wi-Fi Direct, which needs Wi-Fi on. Say so, so the
+        // user is not surprised when a share with Wi-Fi off uses a temporary name and password instead.
+        SettingsUi.caption(ctx, list, getString(R.string.k2go_hotspot_wifi_direct_note));
 
         // The single control: "Use a custom name and password".
         LinearLayout toggleRow = new LinearLayout(ctx);

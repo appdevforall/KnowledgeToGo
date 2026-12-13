@@ -22,6 +22,7 @@ import org.appdevforall.k2go.hotspot.HotspotMode.Mode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
+import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
@@ -62,6 +63,8 @@ public class ConnectFragment extends Fragment {
     private com.google.android.material.button.MaterialButton advance;
     private LinearLayout steps, two, single, hint;
     private QrSection secJoin, secOpen, secSingle;
+    // K2GO-641: the shared "Wi-Fi is off" prompt, shown once while the hotspot is parked on NEEDS_WIFI.
+    private BrandDialog.Handle wifiPrompt;
 
     @Override
     public void onCreate(@Nullable Bundle s) {
@@ -162,6 +165,8 @@ public class ConnectFragment extends Fragment {
         if (secJoin != null) secJoin.stopPending();
         if (secOpen != null) secOpen.stopPending();
         if (secSingle != null) secSingle.stopPending();
+        // K2GO-641: drop the Wi-Fi-off dialog so its window cannot leak past the view.
+        if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
         super.onDestroyView();
     }
 
@@ -226,6 +231,23 @@ public class ConnectFragment extends Fragment {
 
         if (!LocalHotspotManager.isSupported()) {
             singleStatus(getString(R.string.k2go_connect_hotspot_unsupported), getString(R.string.k2go_connect_try_wifi));
+            return;
+        }
+        // K2GO-641: Wi-Fi Direct cannot form a group with Wi-Fi off, so the manager parked on NEEDS_WIFI
+        // instead of silently falling back to a random-credential hotspot. Offer the choice.
+        if (phase == LocalHotspotManager.Phase.NEEDS_WIFI) {
+            if (LocalHotspotManager.isWifiEnabled(requireContext())) {
+                // The user turned Wi-Fi on and came back: close the prompt and re-attempt the ladder,
+                // which now takes the Wi-Fi Direct path. render() reruns as the state advances.
+                if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
+                hs.acquire(requireContext(), HotspotHolders.Holder.CONNECT);
+                return;
+            }
+            singleStatus(getString(R.string.k2go_hotspot_wifi_off_title),
+                    getString(R.string.k2go_hotspot_wifi_off_hint));
+            if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                wifiPrompt = WifiOffPrompt.show(this, hs);
+            }
             return;
         }
         // K2GO-471: the hotspot came up but its IPv4 never resolved (the second QR cannot be built).

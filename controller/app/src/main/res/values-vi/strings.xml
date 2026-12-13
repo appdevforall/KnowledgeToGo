@@ -1717,6 +1717,12 @@
     <string name="k2go_screensaver_delay_desc">Số phút không sử dụng trước khi trình bảo vệ màn hình bắt đầu</string>
     <string name="k2go_settings_send_feedback_sub">Báo cáo sự cố hoặc gửi cho chúng tôi một ý tưởng</string>
     <string name="k2go_feedback_show_button">Hiện nút phản hồi trên mỗi màn hình</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi đang tắt</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct cần bật nó. Nếu không, điểm phát sóng sẽ dùng tên và mật khẩu khác nhau trong mỗi phiên.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Bật Wi-Fi, hoặc dùng điểm phát sóng Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Bật Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Dùng điểm phát sóng Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct cần bật Wi-Fi. Khi Wi-Fi tắt, điểm phát sóng dùng tên và mật khẩu tạm thời.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Mạng Wi-Fi này có giới hạn dữ liệu</string>
     <string name="k2go_netpolicy_switched_title_other">Thiết bị của bạn đang dùng kết nối có giới hạn dữ liệu</string>
     <string name="k2go_netpolicy_metered_title_wifi">Mạng Wi-Fi này có giới hạn dữ liệu</string>

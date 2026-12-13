@@ -90,8 +90,24 @@ OEM/version dependent — not a contract. Behavior lives in vendor firmware/HAL 
 reliability, interaction with an active Wi-Fi connection, client caps), and one GO fanning out
 to many readers over one radio degrades fast.
 
-Verdict: doesn't meet the goal, and reintroduces the OEM fragmentation Option E avoids. Not used
-in the app today.
+**Radio gating (device-verified 2026-12-12, OPPO CPH2557, Android 15 / ColorOS).** Wi-Fi Direct
+also needs the Wi-Fi radio in station (STA) mode ENABLED. With the Wi-Fi switch off, the P2P
+subsystem stays in `P2pDisabledState` and drops every `createGroup` (it never reaches
+GroupCreatedState; evidence: `dumpsys wifip2p` shows `CREATE_GROUP processed=P2pDisabledState
+dest=<null>`). Wi-Fi Direct does not enable Wi-Fi by itself, and an app on Android 10+ cannot
+enable it in code (`WifiManager.setWifiEnabled` is a no-op; only the user or a Settings panel
+can). LocalOnlyHotspot (Option A) does NOT share this limit: SoftAP is a separate AP-mode path,
+independent of the Wi-Fi switch, so it starts with Wi-Fi off. Consequence for the K2GO-127
+attempt-ladder (Wi-Fi Direct first, LocalOnlyHotspot fallback): when Wi-Fi is off, the Wi-Fi
+Direct attempt fails and the app falls back to LocalOnlyHotspot, so the on-screen join QR shows
+the LocalOnlyHotspot name (`AndroidShare_<n>`, a random passphrase) instead of a stable
+`DIRECT-...`. A "hotspot did not start, QR not shown" report is this fallback window: the QR
+renders only after the hotspot reaches ON, so no QR appears while the failed Wi-Fi Direct attempt
+is still in progress. The gating is OEM-strict on ColorOS; other OEMs may differ.
+
+Verdict: doesn't meet the goal, and reintroduces the OEM fragmentation Option E avoids. (Since
+K2GO-127 the app DOES use Wi-Fi Direct first with a LocalOnlyHotspot fallback; this "Not used"
+line predates that work and the surrounding option analysis has not been refreshed for it.)
 
 ### Option C — Device Owner + `setSoftApConfiguration()`
 `setSoftApConfiguration()` **can** pin the SoftAP SSID/passphrase persistently, but it requires

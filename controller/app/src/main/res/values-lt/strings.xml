@@ -1737,6 +1737,12 @@
     <string name="k2go_screensaver_delay_desc">Minutės be naudojimo, kol įsijungs ekrano užsklanda</string>
     <string name="k2go_settings_send_feedback_sub">Praneškite apie problemą arba atsiųskite mums idėją</string>
     <string name="k2go_feedback_show_button">Rodyti atsiliepimo mygtuką kiekviename ekrane</string>
+    <string name="k2go_hotspot_wifi_off_title">Wi-Fi išjungtas</string>
+    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct reikia, kad jis būtų įjungtas. Kitaip prieigos taškas kiekviename seanse naudoja kitą pavadinimą ir slaptažodį.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Įjunkite Wi-Fi arba naudokite Android prieigos tašką.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Įjungti Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Naudoti Android prieigos tašką</string>
+    <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct reikia įjungto Wi-Fi. Kai Wi-Fi išjungtas, prieigos taškas naudoja laikiną pavadinimą ir slaptažodį.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Šis Wi-Fi tinklas turi duomenų limitą</string>
     <string name="k2go_netpolicy_switched_title_other">Jūsų įrenginys naudoja ryšį su duomenų limitu</string>
     <string name="k2go_netpolicy_metered_title_wifi">Šis Wi-Fi tinklas turi duomenų limitą</string>

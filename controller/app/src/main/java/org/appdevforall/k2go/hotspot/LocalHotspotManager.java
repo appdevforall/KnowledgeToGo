@@ -43,7 +43,7 @@ public final class LocalHotspotManager {
 
     private static final String TAG = "IIAB-LocalHotspot";
 
-    public enum Phase { OFF, STARTING, ON, FAILED }
+    public enum Phase { OFF, STARTING, ON, FAILED, NEEDS_WIFI }
 
     /** Immutable snapshot of the hotspot state for the UI to render. */
     public static final class State {
@@ -73,6 +73,10 @@ public final class LocalHotspotManager {
         public boolean mayHaveClients() { return phase == Phase.ON && clients != 0; }
 
         static State off() { return new State(Phase.OFF, null, null, 0, null, 0); }
+        // K2GO-641: a fixed-credential Wi-Fi Direct hotspot needs Wi-Fi on, and an app on Android 10+
+        // cannot enable it in code. Parked here until the user turns Wi-Fi on or picks the Android
+        // hotspot. No ssid/pass/ip and no clients, so it mirrors off().
+        static State needsWifi() { return new State(Phase.NEEDS_WIFI, null, null, 0, null, 0); }
         static State starting() { return new State(Phase.STARTING, null, null, 0, null, 0); }
         static State on(String ssid, String pass, String ip, int clients) {
             return new State(Phase.ON, ssid, pass, 0, ip, clients);
@@ -152,6 +156,17 @@ public final class LocalHotspotManager {
                         .hasSystemFeature(android.content.pm.PackageManager.FEATURE_WIFI_DIRECT);
     }
 
+    /**
+     * K2GO-641: whether Wi-Fi is on right now. The single, live source of this fact (read on demand,
+     * never cached in a field): the fixed-credential Wi-Fi Direct hotspot path needs Wi-Fi on, and an
+     * app on Android 10+ cannot turn Wi-Fi on in code, so the UI must ask the user.
+     */
+    public static boolean isWifiEnabled(Context ctx) {
+        WifiManager wifi = (WifiManager) ctx.getApplicationContext()
+                .getSystemService(Context.WIFI_SERVICE);
+        return wifi != null && wifi.isWifiEnabled();
+    }
+
     public void markNativeHotspotAttempted() { nativeHotspotAttempted = true; }
     public boolean wasNativeHotspotAttempted() { return nativeHotspotAttempted; }
     public void clearNativeHotspotAttempted() { nativeHotspotAttempted = false; }
@@ -187,6 +202,14 @@ public final class LocalHotspotManager {
         if (cur != null && cur.phase == Phase.ON) {
             return; // already up
         }
+        // K2GO-641: already parked on NEEDS_WIFI with Wi-Fi still off. A screen that re-applies its
+        // hotspot hold on every render (Clone, Content Exchange) would otherwise loop through start()
+        // and re-post NEEDS_WIFI forever. Make the parked state idempotent, the way the ON check above
+        // is. The instant Wi-Fi comes on, isWifiEnabled is true, so this does not block and the attempt
+        // proceeds to the Wi-Fi Direct path below.
+        if (cur != null && cur.phase == Phase.NEEDS_WIFI && !isWifiEnabled(context)) {
+            return;
+        }
         starting = true;
         final Context app = context.getApplicationContext();
         generation++;   // K2GO-375: a fresh attempt invalidates any poll left over from a prior reservation
@@ -194,10 +217,41 @@ public final class LocalHotspotManager {
         // K2GO-127: prefer a fixed-credential Wi-Fi Direct group (API 29+, if the phone reports
         // support). Any failure or incapability falls back to the proven LocalOnlyHotspot.
         if (supportsFixedCredentials(app)) {
+            // K2GO-641: Wi-Fi Direct cannot form a group while Wi-Fi is off (the P2P subsystem sits in
+            // P2pDisabledState and drops createGroup), and an app on Android 10+ cannot enable Wi-Fi.
+            // Ask the user rather than silently fall back to a LocalOnlyHotspot, whose name and
+            // password change every session. publish() clears the synchronous guard here (NEEDS_WIFI
+            // is not STARTING), so a later retry or useAndroidHotspot() can run.
+            if (!isWifiEnabled(app)) {
+                publish(State.needsWifi());
+                return;
+            }
             startWifiDirect(app);
             return;
         }
         startLocalOnly(app);
+    }
+
+    /**
+     * K2GO-641: the "Use Android hotspot" choice from the Wi-Fi-off prompt. Forces the LocalOnlyHotspot
+     * path regardless of Wi-Fi Direct support, so the user can share with Wi-Fi off (the LocalOnlyHotspot
+     * runs the chip in AP mode, independent of the Wi-Fi switch). It accepts the random, per-session name
+     * and password that path assigns. Mirrors start()'s preamble but skips the Wi-Fi Direct branch.
+     */
+    public void useAndroidHotspot(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            publish(State.failed(0));
+            return;
+        }
+        if (starting) return;
+        State cur = state.getValue();
+        if (cur != null && cur.phase == Phase.ON) {
+            return;
+        }
+        starting = true;
+        generation++;
+        publish(State.starting());
+        startLocalOnly(context.getApplicationContext());
     }
 
     @androidx.annotation.RequiresApi(29)

@@ -45,6 +45,7 @@ import org.appdevforall.k2go.hotspot.HotspotMode.Mode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
+import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
 import org.appdevforall.k2go.sync.domain.ShareConfig;
 import org.appdevforall.k2go.sync.presentation.SyncProgressRepository;
 import org.appdevforall.k2go.sync.presentation.SyncStateViewModel;
@@ -133,6 +134,8 @@ public class CloneFragment extends Fragment {
     // ADFA-5154: Page 1 stacks two shared QR sections (Join ① + Get app ②); Page 2 is Copy.
     private QrSection secJoin, secGetApp;
     private TextView secJoinBadge, secJoinTitle;   // Join title is mode-dependent; not part of QrSection
+    // K2GO-641: the shared "Wi-Fi is off" prompt, shown once while the hotspot is parked on NEEDS_WIFI.
+    private BrandDialog.Handle wifiPrompt;
     private LinearLayout page1, page2, getAppBanner;
     // Receive side
     private SyncStateViewModel syncVm;
@@ -736,6 +739,28 @@ public class CloneFragment extends Fragment {
                 secJoin.setFallback(requireContext(), null);
                 secJoin.caption.setText(getString(R.string.k2go_connect_hotspot_unsupported));
                 secJoin.subCaption.setText(getString(R.string.k2go_connect_try_wifi));
+            } else if (phase == LocalHotspotManager.Phase.NEEDS_WIFI) {
+                // K2GO-641: Wi-Fi Direct cannot form a group with Wi-Fi off, so the manager parked here
+                // instead of silently falling back to a random-credential hotspot. Offer the choice.
+                if (LocalHotspotManager.isWifiEnabled(requireContext())) {
+                    // The user turned Wi-Fi on and came back: close the prompt and re-attempt. start()
+                    // now takes the Wi-Fi Direct path; render() reruns as the state advances.
+                    if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
+                    ensureHotspot();
+                    secJoin.frame.setVisibility(View.VISIBLE);
+                    secJoin.setQr(requireContext(), null, getString(R.string.k2go_connect_starting_hotspot));
+                    secJoin.setFallback(requireContext(), null);
+                    secJoin.caption.setText(getString(R.string.k2go_connect_starting_hotspot));
+                    secJoin.subCaption.setText("");
+                } else {
+                    secJoin.frame.setVisibility(View.GONE);
+                    secJoin.setFallback(requireContext(), null);
+                    secJoin.caption.setText(getString(R.string.k2go_hotspot_wifi_off_title));
+                    secJoin.subCaption.setText(getString(R.string.k2go_hotspot_wifi_off_hint));
+                    if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                        wifiPrompt = WifiOffPrompt.show(this, hs);
+                    }
+                }
             } else if (phase == LocalHotspotManager.Phase.FAILED
                     && st != null && st.failureReason == LocalHotspotManager.REASON_ADDRESS_UNRESOLVED) {
                 // K2GO-471: the hotspot started but its IPv4 never resolved. A clear terminal (not a
@@ -1502,6 +1527,8 @@ public class CloneFragment extends Fragment {
         // former netHandler AP-IP poll is gone — the hotspot owner now drives the redraw).
         if (secJoin != null) secJoin.stopPending();
         if (secGetApp != null) secGetApp.stopPending();
+        // K2GO-641: drop the Wi-Fi-off dialog so its window cannot leak past the view.
+        if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
         // ADFA-4782: release protection only when nothing is running; an active share daemon or pull
         // keeps the (app-scoped) CloneShareService alive so leaving the tab doesn't cut the transfer.
         // ADFA-4956: same gate for the deep-env lock — only boot the server back + drop the lock when

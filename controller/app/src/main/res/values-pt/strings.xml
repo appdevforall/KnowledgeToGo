@@ -1798,6 +1798,12 @@
     <string name="k2go_screensaver_delay_desc">Minutos sem uso antes de a proteção de tela começar</string>
     <string name="k2go_settings_send_feedback_sub">Relate um problema ou envie-nos uma ideia</string>
     <string name="k2go_feedback_show_button">Mostrar o botão de comentários em cada tela</string>
+    <string name="k2go_hotspot_wifi_off_title">O Wi-Fi está desativado</string>
+    <string name="k2go_hotspot_wifi_off_body">O Wi-Fi Direct precisa dele ativado. Caso contrário, o hotspot usa um nome e uma senha diferentes em cada sessão.</string>
+    <string name="k2go_hotspot_wifi_off_hint">Ative o Wi-Fi ou use o hotspot do Android.</string>
+    <string name="k2go_hotspot_turn_on_wifi">Ativar Wi-Fi</string>
+    <string name="k2go_hotspot_use_android">Usar hotspot do Android</string>
+    <string name="k2go_hotspot_wifi_direct_note">O Wi-Fi Direct requer o Wi-Fi ativado. Com o Wi-Fi desativado, o hotspot usa um nome e uma senha temporários.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Esta rede Wi-Fi tem um limite de dados</string>
     <string name="k2go_netpolicy_switched_title_other">Seu dispositivo está em uma conexão com limite de dados</string>
     <string name="k2go_netpolicy_metered_title_wifi">Esta rede Wi-Fi tem um limite de dados</string>
