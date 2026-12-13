@@ -98,6 +98,7 @@ public final class ZimSearchList {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(ctx, 48));
+        row.setBaselineAligned(false);
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         rlp.topMargin = dp(ctx, 4);
@@ -113,7 +114,8 @@ public final class ZimSearchList {
             box.setOnCheckedChangeListener((b, on) -> actions.setOnlyMyLanguage(on));
             row.addView(box, left);
         } else {
-            row.addView(new View(ctx), left);
+            // An empty place with no height: a plain View with wrap_content takes all the height it can.
+            row.addView(new View(ctx), new LinearLayout.LayoutParams(0, 0, 0.6f));
         }
 
         TextView count = text(ctx, ctx.getString(R.string.k2go_zsearch_count, s.resultCount()),
