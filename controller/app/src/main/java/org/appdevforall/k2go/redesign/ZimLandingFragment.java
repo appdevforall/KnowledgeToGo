@@ -197,9 +197,9 @@ public class ZimLandingFragment extends Fragment {
         boolean searching = st != null && st.searching();
         chipScroll.setVisibility(searching ? View.GONE : View.VISIBLE);
         status.setText("");
+        // The result list draws its own count line, so the empty status line takes no room.
+        status.setVisibility(searching ? View.GONE : View.VISIBLE);
         if (searching) {
-            // The count fills the status line, the same text as on the category screen.
-            if (st.result != null) status.setText(getString(R.string.k2go_zsearch_count, st.resultCount()));
             ZimSearchList.render(requireContext(), cats, st, searchActions);
             return;
         }

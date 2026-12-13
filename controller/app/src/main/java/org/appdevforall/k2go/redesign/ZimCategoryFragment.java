@@ -202,8 +202,8 @@ public class ZimCategoryFragment extends Fragment {
         ZimSearchUiState st = search.state().getValue();
         boolean searching = st != null && st.searching();
         sortRow.setVisibility(searching ? View.GONE : View.VISIBLE);
+        count.setVisibility(searching ? View.GONE : View.VISIBLE);   // the result list draws its own count
         if (searching) {
-            count.setText(getString(R.string.k2go_zsearch_count, st.resultCount()));
             ZimSearchList.render(requireContext(), list, st, searchActions);
             updateTotals();
             return;

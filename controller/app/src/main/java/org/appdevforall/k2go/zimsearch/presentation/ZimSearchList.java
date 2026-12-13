@@ -58,7 +58,7 @@ public final class ZimSearchList {
         ZimSearchResult r = s.result;
         if (r == null) return;
 
-        if (s.showLanguageFilter()) list.addView(languageFilter(ctx, s, actions));
+        list.addView(summaryRow(ctx, s, actions));
 
         if (r.isEmpty()) {
             TextView none = K2GoText.body(ctx, ctx.getString(R.string.k2go_zim_no_matches), R.color.k2go_muted);
@@ -89,18 +89,38 @@ public final class ZimSearchList {
         }
     }
 
-    private static View languageFilter(Context ctx, ZimSearchUiState s, Actions actions) {
-        MaterialCheckBox box = new MaterialCheckBox(ctx);
-        box.setText(ctx.getString(R.string.k2go_zsearch_only_lang_fmt, ZimLanguageName.of(ctx, s.language)));
-        K2GoText.apply(box, R.style.TextAppearance_K2Go_Body, R.color.k2go_ink, false);
-        box.setMinHeight(dp(ctx, 48));
-        box.setChecked(s.onlyMyLanguage);
-        box.setOnCheckedChangeListener((b, on) -> actions.setOnlyMyLanguage(on));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(ctx, 4);
-        box.setLayoutParams(lp);
-        return box;
+    /**
+     * One line above the results: the language check box on the left (60%, when it shows) and the
+     * result count on the right (40%). The fixed split keeps the two texts apart in every language.
+     */
+    private static View summaryRow(Context ctx, ZimSearchUiState s, Actions actions) {
+        LinearLayout row = new LinearLayout(ctx);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(ctx, 48));
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = dp(ctx, 4);
+        row.setLayoutParams(rlp);
+
+        LinearLayout.LayoutParams left = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.6f);
+        if (s.showLanguageFilter()) {
+            MaterialCheckBox box = new MaterialCheckBox(ctx);
+            box.setText(ctx.getString(R.string.k2go_zsearch_only_lang_fmt, ZimLanguageName.of(ctx, s.language)));
+            K2GoText.apply(box, R.style.TextAppearance_K2Go_Label, R.color.k2go_ink, false);
+            box.setMinHeight(dp(ctx, 48));
+            box.setChecked(s.onlyMyLanguage);
+            box.setOnCheckedChangeListener((b, on) -> actions.setOnlyMyLanguage(on));
+            row.addView(box, left);
+        } else {
+            row.addView(new View(ctx), left);
+        }
+
+        TextView count = text(ctx, ctx.getString(R.string.k2go_zsearch_count, s.resultCount()),
+                R.style.TextAppearance_K2Go_Label, R.color.k2go_muted);
+        count.setGravity(Gravity.END);
+        row.addView(count, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.4f));
+        return row;
     }
 
     private static TextView header(Context ctx, String label) {
