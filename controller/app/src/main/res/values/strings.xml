@@ -1478,7 +1478,7 @@
     <string name="k2go_netpolicy_metered_title">You are on mobile data</string>
     <!-- K2GO-590: body of the metered download prompt. "this connection" is link-neutral: the title names the link, so the body must not assume mobile data on a metered Wi-Fi. -->
     <string name="k2go_netpolicy_metered_msg">This download uses this connection. It can add cost or use up your data plan. Do you want to continue?</string>
-    <string name="k2go_netpolicy_continue">Continue on data</string>
+    <string name="k2go_netpolicy_continue">Continue anyway</string>
     <string name="k2go_netpolicy_not_now">Not now</string>
     <string name="k2go_netpolicy_offline">No network. Connect to Wi-Fi to download.</string>
     <string name="k2go_netpolicy_switched_title">Your device has switched to mobile data</string>

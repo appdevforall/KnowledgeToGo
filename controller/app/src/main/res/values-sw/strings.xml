@@ -1301,7 +1301,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Unatumia data ya simu</string>
     <string name="k2go_netpolicy_metered_msg">Upakuaji huu unatumia muunganisho huu. Inaweza kugharimu au kumaliza kifurushi chako cha data. Ungependa kuendelea?</string>
-    <string name="k2go_netpolicy_continue">Endelea kwa data</string>
+    <string name="k2go_netpolicy_continue">Endelea hata hivyo</string>
     <string name="k2go_netpolicy_not_now">Si sasa</string>
     <string name="k2go_netpolicy_offline">Hakuna mtandao. Unganisha kwa Wi-Fi ili kupakua.</string>
     <string name="k2go_netpolicy_switched_title">Kifaa chako kimehamia kwenye data ya simu</string>

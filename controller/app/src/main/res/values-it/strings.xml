@@ -1281,7 +1281,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Stai usando i dati mobili</string>
     <string name="k2go_netpolicy_metered_msg">Questo download usa questa connessione. Può comportare costi o esaurire il tuo piano dati. Vuoi continuare?</string>
-    <string name="k2go_netpolicy_continue">Continua con i dati</string>
+    <string name="k2go_netpolicy_continue">Continua comunque</string>
     <string name="k2go_netpolicy_not_now">Non ora</string>
     <string name="k2go_netpolicy_offline">Nessuna rete. Connettiti al Wi-Fi per scaricare.</string>
     <string name="k2go_netpolicy_switched_title">Il tuo dispositivo è passato ai dati mobili</string>

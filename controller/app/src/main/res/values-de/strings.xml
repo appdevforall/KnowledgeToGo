@@ -1281,7 +1281,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Sie nutzen mobile Daten</string>
     <string name="k2go_netpolicy_metered_msg">Dieser Download nutzt diese Verbindung. Das kann Kosten verursachen oder Ihr Datenvolumen aufbrauchen. Möchten Sie fortfahren?</string>
-    <string name="k2go_netpolicy_continue">Mit mobilen Daten fortfahren</string>
+    <string name="k2go_netpolicy_continue">Trotzdem fortfahren</string>
     <string name="k2go_netpolicy_not_now">Nicht jetzt</string>
     <string name="k2go_netpolicy_offline">Kein Netzwerk. Verbinden Sie sich mit WLAN, um herunterzuladen.</string>
     <string name="k2go_netpolicy_switched_title">Ihr Gerät nutzt jetzt mobile Daten</string>

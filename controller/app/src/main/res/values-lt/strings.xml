@@ -1298,7 +1298,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Naudojate mobiliuosius duomenis</string>
     <string name="k2go_netpolicy_metered_msg">Šis atsisiuntimas naudoja šį ryšį. Tai gali kainuoti arba išnaudoti duomenų planą. Ar norite tęsti?</string>
-    <string name="k2go_netpolicy_continue">Tęsti su mobiliaisiais duomenimis</string>
+    <string name="k2go_netpolicy_continue">Vis tiek tęsti</string>
     <string name="k2go_netpolicy_not_now">Ne dabar</string>
     <string name="k2go_netpolicy_offline">Nėra tinklo. Prisijunkite prie Wi-Fi, kad atsisiųstumėte.</string>
     <string name="k2go_netpolicy_switched_title">Jūsų įrenginys perjungtas į mobiliuosius duomenis</string>

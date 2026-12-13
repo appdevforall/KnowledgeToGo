@@ -1294,7 +1294,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">আপনি মোবাইল ডেটা ব্যবহার করছেন</string>
     <string name="k2go_netpolicy_metered_msg">এই ডাউনলোডটি এই সংযোগ ব্যবহার করে। এতে খরচ হতে পারে বা আপনার ডেটা প্ল্যান শেষ হতে পারে। আপনি কি চালিয়ে যেতে চান?</string>
-    <string name="k2go_netpolicy_continue">ডেটা দিয়ে চালিয়ে যান</string>
+    <string name="k2go_netpolicy_continue">তবুও চালিয়ে যান</string>
     <string name="k2go_netpolicy_not_now">এখন নয়</string>
     <string name="k2go_netpolicy_offline">কোনো নেটওয়ার্ক নেই। ডাউনলোড করতে Wi-Fi এ সংযোগ করুন।</string>
     <string name="k2go_netpolicy_switched_title">আপনার ডিভাইস মোবাইল ডেটায় চলে গেছে</string>

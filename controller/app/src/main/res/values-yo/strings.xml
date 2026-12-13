@@ -1301,7 +1301,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">O n lo data alagbeka</string>
     <string name="k2go_netpolicy_metered_msg">Igbasilẹ yii n lo ìsopọ̀ yìí. O le san owo tabi lo package data rẹ tan. Ṣe o fẹ tẹsiwaju?</string>
-    <string name="k2go_netpolicy_continue">Tẹsiwaju pẹlu data</string>
+    <string name="k2go_netpolicy_continue">Tẹsiwaju lọnakọna</string>
     <string name="k2go_netpolicy_not_now">Kii ṣe bayii</string>
     <string name="k2go_netpolicy_offline">Ko si nẹtiwọọki. Sopọ si Wi-Fi lati gbaa wọle.</string>
     <string name="k2go_netpolicy_switched_title">Ẹ̀rọ rẹ ti yípadà sí data alagbeka</string>

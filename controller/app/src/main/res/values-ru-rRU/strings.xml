@@ -1357,7 +1357,7 @@
     <!-- K2GO-395: network cost consent strings (ADR-395), folded from strings_networkpolicy.xml. -->
     <string name="k2go_netpolicy_metered_title">Вы используете мобильные данные</string>
     <string name="k2go_netpolicy_metered_msg">Эта загрузка использует это подключение. Это может повлечь расходы или исчерпать пакет данных. Продолжить?</string>
-    <string name="k2go_netpolicy_continue">Продолжить на мобильных данных</string>
+    <string name="k2go_netpolicy_continue">Всё равно продолжить</string>
     <string name="k2go_netpolicy_not_now">Не сейчас</string>
     <string name="k2go_netpolicy_offline">Нет сети. Подключитесь к Wi-Fi для загрузки.</string>
     <string name="k2go_netpolicy_switched_title">Устройство переключилось на мобильные данные</string>
