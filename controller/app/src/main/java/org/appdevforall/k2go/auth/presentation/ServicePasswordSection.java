@@ -11,7 +11,10 @@
  */
 package org.appdevforall.k2go.auth.presentation;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.graphics.Typeface;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
@@ -19,6 +22,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -68,6 +72,44 @@ public final class ServicePasswordSection {
         list.addView(user, top(ctx, 16));
         final TextView state = K2GoText.body(ctx, ctx.getString(R.string.k2go_auth_pw_checking), R.color.k2go_muted);
         list.addView(state, top(ctx, 8));
+
+        // Password (K2GO-649): set a strong random password, and view/copy it only when the box
+        // generated it and the stored copy signs in now. The box never returns a user-typed password
+        // or an out-of-sync value; this view only reflects what the box allows.
+        final MaterialButton randomizeBtn = filledButton(ctx, R.string.k2go_auth_pw_randomize);
+        list.addView(randomizeBtn, top(ctx, 16));
+        final int linkPad = dp(ctx, 12);   // 48dp touch target with the label's line height
+        final TextView viewLink = K2GoText.label(ctx, ctx.getString(R.string.k2go_auth_pw_view), R.color.k2go_teal);
+        viewLink.setClickable(true);
+        viewLink.setGravity(Gravity.CENTER);
+        viewLink.setPadding(0, linkPad, 0, linkPad);
+        viewLink.setVisibility(View.GONE);
+        list.addView(viewLink, top(ctx, 8));
+        final TextView pwValue = K2GoText.body(ctx, "", R.color.k2go_ink);
+        pwValue.setTypeface(Typeface.MONOSPACE);
+        pwValue.setTextIsSelectable(true);
+        pwValue.setVisibility(View.GONE);
+        list.addView(pwValue, top(ctx, 8));
+        final TextView copyLink = K2GoText.label(ctx, ctx.getString(R.string.k2go_auth_pw_copy), R.color.k2go_teal);
+        copyLink.setClickable(true);
+        copyLink.setGravity(Gravity.CENTER);
+        copyLink.setPadding(0, linkPad, 0, linkPad);
+        copyLink.setVisibility(View.GONE);
+        list.addView(copyLink, top(ctx, 4));
+
+        randomizeBtn.setOnClickListener(v -> vm.randomize());
+        viewLink.setOnClickListener(v -> {
+            ServicePasswordViewModel.UiState s = vm.ui().getValue();
+            if (s != null && s.revealed != null) vm.hide(); else vm.reveal();
+        });
+        copyLink.setOnClickListener(v -> {
+            ServicePasswordViewModel.UiState s = vm.ui().getValue();
+            if (s == null || s.revealed == null) return;
+            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) return;
+            cm.setPrimaryClip(ClipData.newPlainText("password", s.revealed));
+            Toast.makeText(ctx, R.string.k2go_auth_pw_copied, Toast.LENGTH_SHORT).show();
+        });
 
         // Repair: only while the service rejects the stored password; then it is the only way forward,
         // so it comes before "Change password" (which needs a working stored password).
@@ -181,6 +223,19 @@ public final class ServicePasswordSection {
             enable(confirmPw, !noAccount);
             enable(repairSave, !ui.busy && user.getTag() != null);
             enable(reset, !ui.busy && reachable && !noAccount);
+            // Password controls (K2GO-649): randomize is available whenever the service can take a set;
+            // view/copy appear only when the box says the stored password is shown-able (generated and
+            // in sync) or a value is already shown.
+            boolean revealable = s != null && s.revealable();
+            boolean shown = ui.revealed != null;
+            enable(randomizeBtn, !ui.busy && reachable && !noAccount);
+            viewLink.setVisibility((revealable || shown) ? View.VISIBLE : View.GONE);
+            viewLink.setText(ctx.getString(shown ? R.string.k2go_auth_pw_hide : R.string.k2go_auth_pw_view));
+            enable(viewLink, !ui.busy);
+            pwValue.setVisibility(shown ? View.VISIBLE : View.GONE);
+            pwValue.setText(shown ? ui.revealed : "");
+            copyLink.setVisibility(shown ? View.VISIBLE : View.GONE);
+            enable(copyLink, !ui.busy);
             renderResult(ctx, result, ui);
             if (!ui.busy && (ui.result == ServicePasswordViewModel.Result.CHANGED
                     || ui.result == ServicePasswordViewModel.Result.CHANGED_UNVERIFIED)) {
@@ -235,6 +290,9 @@ public final class ServicePasswordSection {
             case CHANGED_UNVERIFIED: text = R.string.k2go_auth_pw_changed_unverified; bad = false; break;
             case RESET_DONE: text = R.string.k2go_auth_pw_reset_done; bad = false; break;
             case RESET_UNVERIFIED: text = R.string.k2go_auth_pw_changed_unverified; bad = false; break;
+            case RANDOMIZED: text = R.string.k2go_auth_pw_randomized; bad = false; break;
+            case RANDOMIZED_UNVERIFIED: text = R.string.k2go_auth_pw_changed_unverified; bad = false; break;
+            case NOT_GENERATED: text = R.string.k2go_auth_pw_not_generated; break;
             case REPAIRED: text = R.string.k2go_auth_verified; bad = false; break;
             case REPAIRED_UNVERIFIED: text = R.string.k2go_auth_pw_changed_unverified; bad = false; break;
             case NOT_SAME: text = R.string.k2go_auth_pw_not_same; break;

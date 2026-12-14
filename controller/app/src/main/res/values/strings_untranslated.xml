@@ -10,4 +10,13 @@
   strings.xml.
 -->
 <resources>
+    <!-- K2GO-649: random service passwords, Settings > Authentication. Migrate to strings.xml with
+         all 33 locale values before the PR merges. -->
+    <string name="k2go_auth_pw_randomize" translatable="false">Randomize password</string>
+    <string name="k2go_auth_pw_view" translatable="false">View password</string>
+    <string name="k2go_auth_pw_hide" translatable="false">Hide password</string>
+    <string name="k2go_auth_pw_copy" translatable="false">Copy password</string>
+    <string name="k2go_auth_pw_copied" translatable="false">Password copied</string>
+    <string name="k2go_auth_pw_randomized" translatable="false">A new random password was set.</string>
+    <string name="k2go_auth_pw_not_generated" translatable="false">This password cannot be shown.</string>
 </resources>
