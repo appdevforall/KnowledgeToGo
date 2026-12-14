@@ -1733,4 +1733,9 @@
     <string name="k2go_zsearch_hdr_categories">카테고리</string>
     <string name="k2go_zsearch_hdr_files">ZIM 파일</string>
     <string name="k2go_zsearch_count">결과: %1$d개</string>
+    <string name="k2go_hotspot_prereq_title">핫스팟을 시작하려면 다음을 켜세요</string>
+    <string name="k2go_hotspot_prereq_subtitle">사용 설정을 탭하고 켠 다음 뒤로를 탭하세요. 체크 표시가 자동으로 초록색으로 바뀝니다.</string>
+    <string name="k2go_hotspot_prereq_location">위치 서비스</string>
+    <string name="k2go_hotspot_prereq_enable">사용 설정</string>
+    <string name="k2go_hotspot_back_to_library">라이브러리로 돌아가기</string>
 </resources>

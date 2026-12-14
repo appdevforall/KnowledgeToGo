@@ -1733,4 +1733,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIÁK</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FÁJLOK</string>
     <string name="k2go_zsearch_count">Találatok: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Kapcsold be ezeket a hotspot indításához</string>
+    <string name="k2go_hotspot_prereq_subtitle">Koppints az Engedélyezés gombra, kapcsold be, majd koppints a Vissza gombra. A pipa magától zöldre vált.</string>
+    <string name="k2go_hotspot_prereq_location">Helyszolgáltatások</string>
+    <string name="k2go_hotspot_prereq_enable">Engedélyezés</string>
+    <string name="k2go_hotspot_back_to_library">Vissza a könyvtárhoz</string>
 </resources>

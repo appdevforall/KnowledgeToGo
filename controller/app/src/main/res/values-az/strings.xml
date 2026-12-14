@@ -1753,4 +1753,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEQORİYALAR</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAYLLARI</string>
     <string name="k2go_zsearch_count">Nəticələr: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Hotspotu başlatmaq üçün bunları aktiv edin</string>
+    <string name="k2go_hotspot_prereq_subtitle">Aktiv et düyməsinə toxunun, onu aktiv edin, sonra Geri düyməsinə toxunun. İşarə özü yaşıllaşır.</string>
+    <string name="k2go_hotspot_prereq_location">Məkan xidmətləri</string>
+    <string name="k2go_hotspot_prereq_enable">Aktiv et</string>
+    <string name="k2go_hotspot_back_to_library">Kitabxanaya qayıt</string>
 </resources>

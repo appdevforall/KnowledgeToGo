@@ -1811,4 +1811,9 @@
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИИ</string>
     <string name="k2go_zsearch_hdr_files">ФАЙЛЫ ZIM</string>
     <string name="k2go_zsearch_count">Результаты: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Включите это, чтобы запустить точку доступа</string>
+    <string name="k2go_hotspot_prereq_subtitle">Нажмите «Включить», включите это, затем нажмите «Назад». Галочка позеленеет сама.</string>
+    <string name="k2go_hotspot_prereq_location">Службы геолокации</string>
+    <string name="k2go_hotspot_prereq_enable">Включить</string>
+    <string name="k2go_hotspot_back_to_library">Назад в библиотеку</string>
 </resources>

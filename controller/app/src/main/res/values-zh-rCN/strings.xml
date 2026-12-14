@@ -1733,4 +1733,9 @@
     <string name="k2go_zsearch_hdr_categories">类别</string>
     <string name="k2go_zsearch_hdr_files">ZIM 文件</string>
     <string name="k2go_zsearch_count">结果：%1$d</string>
+    <string name="k2go_hotspot_prereq_title">开启这些以启动热点</string>
+    <string name="k2go_hotspot_prereq_subtitle">点按启用，将其打开，然后点按返回。对勾会自动变绿。</string>
+    <string name="k2go_hotspot_prereq_location">位置服务</string>
+    <string name="k2go_hotspot_prereq_enable">启用</string>
+    <string name="k2go_hotspot_back_to_library">返回图书馆</string>
 </resources>

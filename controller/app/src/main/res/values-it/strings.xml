@@ -1734,4 +1734,9 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">FILE ZIM</string>
     <string name="k2go_zsearch_count">Risultati: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Attiva questi per avviare l\'hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tocca Attiva, accendilo, poi tocca Indietro. Il segno di spunta diventa verde da solo.</string>
+    <string name="k2go_hotspot_prereq_location">Servizi di localizzazione</string>
+    <string name="k2go_hotspot_prereq_enable">Attiva</string>
+    <string name="k2go_hotspot_back_to_library">Torna alla libreria</string>
 </resources>

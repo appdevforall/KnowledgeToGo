@@ -1810,4 +1810,9 @@
     <string name="k2go_zsearch_hdr_categories">श्रेणियाँ</string>
     <string name="k2go_zsearch_hdr_files">ZIM फ़ाइलें</string>
     <string name="k2go_zsearch_count">परिणाम: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">हॉटस्पॉट शुरू करने के लिए इन्हें चालू करें</string>
+    <string name="k2go_hotspot_prereq_subtitle">सक्षम करें पर टैप करें, इसे चालू करें, फिर वापस पर टैप करें. निशान अपने आप हरा हो जाता है.</string>
+    <string name="k2go_hotspot_prereq_location">स्थान सेवाएँ</string>
+    <string name="k2go_hotspot_prereq_enable">सक्षम करें</string>
+    <string name="k2go_hotspot_back_to_library">लाइब्रेरी पर वापस जाएँ</string>
 </resources>

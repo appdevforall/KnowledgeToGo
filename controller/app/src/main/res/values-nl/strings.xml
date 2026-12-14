@@ -1733,4 +1733,9 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIEËN</string>
     <string name="k2go_zsearch_hdr_files">ZIM-BESTANDEN</string>
     <string name="k2go_zsearch_count">Resultaten: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Schakel deze in om de hotspot te starten</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tik op Inschakelen, zet het aan en tik dan op Terug. Het vinkje wordt vanzelf groen.</string>
+    <string name="k2go_hotspot_prereq_location">Locatievoorzieningen</string>
+    <string name="k2go_hotspot_prereq_enable">Inschakelen</string>
+    <string name="k2go_hotspot_back_to_library">Terug naar bibliotheek</string>
 </resources>

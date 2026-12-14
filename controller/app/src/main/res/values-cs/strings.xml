@@ -1742,4 +1742,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">SOUBORY ZIM</string>
     <string name="k2go_zsearch_count">Výsledky: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Zapněte tyto položky pro spuštění hotspotu</string>
+    <string name="k2go_hotspot_prereq_subtitle">Klepněte na Zapnout, zapněte to a pak klepněte na Zpět. Zaškrtnutí samo zezelená.</string>
+    <string name="k2go_hotspot_prereq_location">Služby určování polohy</string>
+    <string name="k2go_hotspot_prereq_enable">Zapnout</string>
+    <string name="k2go_hotspot_back_to_library">Zpět do knihovny</string>
 </resources>

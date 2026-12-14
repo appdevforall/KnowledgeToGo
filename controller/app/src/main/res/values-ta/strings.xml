@@ -1753,4 +1753,9 @@
     <string name="k2go_zsearch_hdr_categories">வகைகள்</string>
     <string name="k2go_zsearch_hdr_files">ZIM கோப்புகள்</string>
     <string name="k2go_zsearch_count">முடிவுகள்: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">ஹாட்ஸ்பாட்டைத் தொடங்க இவற்றை இயக்கவும்</string>
+    <string name="k2go_hotspot_prereq_subtitle">இயக்கு என்பதைத் தட்டி, அதை இயக்கி, பிறகு பின் என்பதைத் தட்டவும். குறி தானாகவே பச்சையாகும்.</string>
+    <string name="k2go_hotspot_prereq_location">இருப்பிடச் சேவைகள்</string>
+    <string name="k2go_hotspot_prereq_enable">இயக்கு</string>
+    <string name="k2go_hotspot_back_to_library">நூலகத்திற்குத் திரும்பு</string>
 </resources>

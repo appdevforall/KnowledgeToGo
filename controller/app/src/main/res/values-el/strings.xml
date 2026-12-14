@@ -1740,4 +1740,9 @@
     <string name="k2go_zsearch_hdr_categories">ΚΑΤΗΓΟΡΙΕΣ</string>
     <string name="k2go_zsearch_hdr_files">ΑΡΧΕΙΑ ZIM</string>
     <string name="k2go_zsearch_count">Αποτελέσματα: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Ενεργοποιήστε αυτά για να ξεκινήσει το hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Πατήστε Ενεργοποίηση, ενεργοποιήστε το και μετά πατήστε Πίσω. Το σημάδι γίνεται πράσινο από μόνο του.</string>
+    <string name="k2go_hotspot_prereq_location">Υπηρεσίες τοποθεσίας</string>
+    <string name="k2go_hotspot_prereq_enable">Ενεργοποίηση</string>
+    <string name="k2go_hotspot_back_to_library">Πίσω στη βιβλιοθήκη</string>
 </resources>

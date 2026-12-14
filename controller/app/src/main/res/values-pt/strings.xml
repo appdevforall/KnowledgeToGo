@@ -1813,4 +1813,9 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIAS</string>
     <string name="k2go_zsearch_hdr_files">ARQUIVOS ZIM</string>
     <string name="k2go_zsearch_count">Resultados: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Ative estes para iniciar o ponto de acesso</string>
+    <string name="k2go_hotspot_prereq_subtitle">Toque em Ativar, ligue-o e depois toque em Voltar. A marca fica verde sozinha.</string>
+    <string name="k2go_hotspot_prereq_location">Serviços de localização</string>
+    <string name="k2go_hotspot_prereq_enable">Ativar</string>
+    <string name="k2go_hotspot_back_to_library">Voltar à biblioteca</string>
 </resources>

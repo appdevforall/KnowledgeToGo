@@ -1739,4 +1739,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORI</string>
     <string name="k2go_zsearch_hdr_files">FILE ZIM</string>
     <string name="k2go_zsearch_count">Hasil: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Aktifkan ini untuk memulai hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Ketuk Aktifkan, nyalakan, lalu ketuk Kembali. Tanda centang berubah hijau dengan sendirinya.</string>
+    <string name="k2go_hotspot_prereq_location">Layanan lokasi</string>
+    <string name="k2go_hotspot_prereq_enable">Aktifkan</string>
+    <string name="k2go_hotspot_back_to_library">Kembali ke pustaka</string>
 </resources>

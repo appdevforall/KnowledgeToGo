@@ -1753,4 +1753,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIA</string>
     <string name="k2go_zsearch_hdr_files">FAILI ZA ZIM</string>
     <string name="k2go_zsearch_count">Matokeo: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Washa hizi ili kuanzisha mtandao-hewa</string>
+    <string name="k2go_hotspot_prereq_subtitle">Gusa Washa, iwashe, kisha gusa Nyuma. Alama ya tiki hugeuka kijani yenyewe.</string>
+    <string name="k2go_hotspot_prereq_location">Huduma za mahali</string>
+    <string name="k2go_hotspot_prereq_enable">Washa</string>
+    <string name="k2go_hotspot_back_to_library">Rudi kwenye maktaba</string>
 </resources>

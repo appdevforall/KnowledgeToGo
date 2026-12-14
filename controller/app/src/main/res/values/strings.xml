@@ -2012,4 +2012,10 @@
     <string name="k2go_zsearch_hdr_files">ZIM FILES</string>
     <!-- K2GO-546: ZIM search: the number of results (categories and files). %1$d = the number. A sentence that does not depend on the number. -->
     <string name="k2go_zsearch_count">Results: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Turn these on to start the hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tap Enable, turn it on, then tap Back. The check turns green by itself.</string>
+    <string name="k2go_hotspot_prereq_wifi" translatable="false">Wi-Fi</string>
+    <string name="k2go_hotspot_prereq_location">Location services</string>
+    <string name="k2go_hotspot_prereq_enable">Enable</string>
+    <string name="k2go_hotspot_back_to_library">Back to Library</string>
 </resources>

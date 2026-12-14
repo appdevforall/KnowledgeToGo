@@ -1746,4 +1746,9 @@
     <string name="k2go_zsearch_hdr_categories">શ્રેણીઓ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ફાઇલો</string>
     <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">હૉટસ્પૉટ શરૂ કરવા માટે આ ચાલુ કરો</string>
+    <string name="k2go_hotspot_prereq_subtitle">સક્ષમ કરો પર ટૅપ કરો, તેને ચાલુ કરો, પછી પાછા પર ટૅપ કરો. નિશાની જાતે જ લીલી થઈ જાય છે.</string>
+    <string name="k2go_hotspot_prereq_location">સ્થાન સેવાઓ</string>
+    <string name="k2go_hotspot_prereq_enable">સક્ષમ કરો</string>
+    <string name="k2go_hotspot_back_to_library">લાઇબ્રેરીમાં પાછા જાઓ</string>
 </resources>

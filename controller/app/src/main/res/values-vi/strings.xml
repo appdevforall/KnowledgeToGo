@@ -1732,4 +1732,9 @@
     <string name="k2go_zsearch_hdr_categories">DANH MỤC</string>
     <string name="k2go_zsearch_hdr_files">TỆP ZIM</string>
     <string name="k2go_zsearch_count">Kết quả: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Bật những mục này để khởi động điểm phát sóng</string>
+    <string name="k2go_hotspot_prereq_subtitle">Nhấn Bật, bật nó lên, rồi nhấn Quay lại. Dấu tích tự chuyển sang màu xanh.</string>
+    <string name="k2go_hotspot_prereq_location">Dịch vụ vị trí</string>
+    <string name="k2go_hotspot_prereq_enable">Bật</string>
+    <string name="k2go_hotspot_back_to_library">Quay lại thư viện</string>
 </resources>

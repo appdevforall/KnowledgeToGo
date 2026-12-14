@@ -1733,4 +1733,9 @@
     <string name="k2go_zsearch_hdr_categories">カテゴリ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ファイル</string>
     <string name="k2go_zsearch_count">結果: %1$d 件</string>
+    <string name="k2go_hotspot_prereq_title">ホットスポットを開始するにはこれらをオンにしてください</string>
+    <string name="k2go_hotspot_prereq_subtitle">「有効にする」をタップしてオンにし、「戻る」をタップします。チェックは自動的に緑になります。</string>
+    <string name="k2go_hotspot_prereq_location">位置情報サービス</string>
+    <string name="k2go_hotspot_prereq_enable">有効にする</string>
+    <string name="k2go_hotspot_back_to_library">ライブラリに戻る</string>
 </resources>

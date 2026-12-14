@@ -1752,4 +1752,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIJOS</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAILAI</string>
     <string name="k2go_zsearch_count">Rezultatai: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Įjunkite tai, kad paleistumėte prieigos tašką</string>
+    <string name="k2go_hotspot_prereq_subtitle">Palieskite Įjungti, įjunkite tai, tada palieskite Atgal. Varnelė pati pažaliuoja.</string>
+    <string name="k2go_hotspot_prereq_location">Vietos nustatymo paslaugos</string>
+    <string name="k2go_hotspot_prereq_enable">Įjungti</string>
+    <string name="k2go_hotspot_back_to_library">Atgal į biblioteką</string>
 </resources>

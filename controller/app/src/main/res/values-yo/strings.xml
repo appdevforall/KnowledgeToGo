@@ -1752,4 +1752,9 @@
     <string name="k2go_zsearch_hdr_categories">ÀWỌN ÈKA</string>
     <string name="k2go_zsearch_hdr_files">ÀWỌN FÁÌLÌ ZIM</string>
     <string name="k2go_zsearch_count">Àwọn àbájáde: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Tan àwọn wọ̀nyí láti bẹ̀rẹ̀ hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Fọwọ́ ba Mu ṣiṣẹ́, tàn án, lẹ́yìn náà fọwọ́ ba Padà. Àmì náà á di aláwọ̀ ewé fúnra rẹ̀.</string>
+    <string name="k2go_hotspot_prereq_location">Àwọn iṣẹ́ ipò</string>
+    <string name="k2go_hotspot_prereq_enable">Mu ṣiṣẹ́</string>
+    <string name="k2go_hotspot_back_to_library">Padà sí ibi ìkówèésí</string>
 </resources>

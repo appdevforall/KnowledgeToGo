@@ -1743,4 +1743,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIER</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FILER</string>
     <string name="k2go_zsearch_count">Resultater: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Slå på disse for å starte sonen</string>
+    <string name="k2go_hotspot_prereq_subtitle">Trykk på Aktiver, slå den på, og trykk deretter på Tilbake. Haken blir grønn av seg selv.</string>
+    <string name="k2go_hotspot_prereq_location">Posisjonstjenester</string>
+    <string name="k2go_hotspot_prereq_enable">Aktiver</string>
+    <string name="k2go_hotspot_back_to_library">Tilbake til biblioteket</string>
 </resources>

@@ -1737,4 +1737,9 @@
     <string name="k2go_zsearch_hdr_categories">الفئات</string>
     <string name="k2go_zsearch_hdr_files">ملفات ZIM</string>
     <string name="k2go_zsearch_count">النتائج: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">فعّل هذه لبدء نقطة الاتصال</string>
+    <string name="k2go_hotspot_prereq_subtitle">اضغط على تفعيل، وشغّله، ثم اضغط على رجوع. تتحوّل العلامة إلى الأخضر تلقائيًا.</string>
+    <string name="k2go_hotspot_prereq_location">خدمات الموقع</string>
+    <string name="k2go_hotspot_prereq_enable">تفعيل</string>
+    <string name="k2go_hotspot_back_to_library">العودة إلى المكتبة</string>
 </resources>

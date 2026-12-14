@@ -1745,4 +1745,9 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">PLIKI ZIM</string>
     <string name="k2go_zsearch_count">Wyniki: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Włącz te, aby uruchomić hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Dotknij Włącz, włącz to, a potem dotknij Wstecz. Znacznik sam zmieni kolor na zielony.</string>
+    <string name="k2go_hotspot_prereq_location">Usługi lokalizacji</string>
+    <string name="k2go_hotspot_prereq_enable">Włącz</string>
+    <string name="k2go_hotspot_back_to_library">Powrót do biblioteki</string>
 </resources>

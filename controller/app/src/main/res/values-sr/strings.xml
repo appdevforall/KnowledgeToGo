@@ -1747,4 +1747,9 @@
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИЈЕ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ДАТОТЕКЕ</string>
     <string name="k2go_zsearch_count">Резултати: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Укључите ово да бисте покренули хотспот</string>
+    <string name="k2go_hotspot_prereq_subtitle">Додирните Укључи, укључите га, па додирните Назад. Квачица сама постаје зелена.</string>
+    <string name="k2go_hotspot_prereq_location">Услуге локације</string>
+    <string name="k2go_hotspot_prereq_enable">Укључи</string>
+    <string name="k2go_hotspot_back_to_library">Назад на библиотеку</string>
 </resources>

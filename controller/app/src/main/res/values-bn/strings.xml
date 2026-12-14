@@ -1746,4 +1746,9 @@
     <string name="k2go_zsearch_hdr_categories">বিভাগ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ফাইল</string>
     <string name="k2go_zsearch_count">ফলাফল: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">হটস্পট চালু করতে এগুলো চালু করুন</string>
+    <string name="k2go_hotspot_prereq_subtitle">সক্ষম করুন-এ ট্যাপ করুন, এটি চালু করুন, তারপর ফিরে যান-এ ট্যাপ করুন। টিকচিহ্নটি নিজে থেকেই সবুজ হয়ে যায়।</string>
+    <string name="k2go_hotspot_prereq_location">অবস্থান পরিষেবা</string>
+    <string name="k2go_hotspot_prereq_enable">সক্ষম করুন</string>
+    <string name="k2go_hotspot_back_to_library">লাইব্রেরিতে ফিরুন</string>
 </resources>

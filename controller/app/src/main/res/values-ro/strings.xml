@@ -1734,4 +1734,9 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORII</string>
     <string name="k2go_zsearch_hdr_files">FIȘIERE ZIM</string>
     <string name="k2go_zsearch_count">Rezultate: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Activează acestea pentru a porni hotspotul</string>
+    <string name="k2go_hotspot_prereq_subtitle">Atinge Activează, pornește-l, apoi atinge Înapoi. Bifa devine verde singură.</string>
+    <string name="k2go_hotspot_prereq_location">Servicii de localizare</string>
+    <string name="k2go_hotspot_prereq_enable">Activează</string>
+    <string name="k2go_hotspot_back_to_library">Înapoi la bibliotecă</string>
 </resources>
