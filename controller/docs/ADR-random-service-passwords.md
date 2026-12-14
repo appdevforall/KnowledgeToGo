@@ -2,7 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-12-14
-- Ticket: K2GO-XXXX (draft, not yet created; see the ticket draft next to this file)
+- Ticket: K2GO-649 (created 2026-12-14; relates to K2GO-552 and K2GO-512)
 - Author: AppDevForAll
 - Reverses: ADFA-5044 (the UI never shows a custom service password)
 - Open sub-decisions resolved by the maintainer on 2026-12-14; folded into the Decision below.

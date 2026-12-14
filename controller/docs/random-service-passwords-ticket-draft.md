@@ -1,7 +1,9 @@
-# DRAFT Jira ticket - per-box random service passwords
+# Jira ticket - per-box random service passwords
 
-NOT CREATED. HARD-2: a ticket needs the maintainer's direct "yes, create it". Before creation,
-run the COL-3 search again (another session may add a ticket in the meantime) and apply the result.
+CREATED as K2GO-649 on 2026-12-14 (the maintainer's direct OK, HARD-2). COL-3 search ran and was
+clean (no duplicate; related: K2GO-552, K2GO-512). Labels `ui` and `strings` set. Assignee and
+reporter: the maintainer. No Epic. Relates links added to K2GO-552 and K2GO-512. This file is the
+draft the created ticket was built from.
 
 - Project: K2GO. No Epic (Epic K2GO-3 is closed; new work has no Epic).
 - Type: Story (functional change to the APK and the box).
