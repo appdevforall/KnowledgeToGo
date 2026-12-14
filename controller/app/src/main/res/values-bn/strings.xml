@@ -1746,4 +1746,6 @@
     <string name="k2go_zsearch_hdr_categories">বিভাগ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ফাইল</string>
     <string name="k2go_zsearch_count">ফলাফল: %1$d</string>
+    <string name="k2go_zim_grp_medicine">চিকিৎসা</string>
+    <string name="k2go_zim_grp_medicine_hdr">চিকিৎসা ও স্বাস্থ্য</string>
 </resources>

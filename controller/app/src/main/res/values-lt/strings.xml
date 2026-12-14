@@ -1752,4 +1752,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIJOS</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAILAI</string>
     <string name="k2go_zsearch_count">Rezultatai: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Medicina</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINA IR SVEIKATA</string>
 </resources>

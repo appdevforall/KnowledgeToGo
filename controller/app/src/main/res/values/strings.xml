@@ -2012,4 +2012,7 @@
     <string name="k2go_zsearch_hdr_files">ZIM FILES</string>
     <!-- K2GO-546: ZIM search: the number of results (categories and files). %1$d = the number. A sentence that does not depend on the number. -->
     <string name="k2go_zsearch_count">Results: %1$d</string>
+    <!-- ZIM browse screen: the Medicine filter chip and its section header. The category groups the medical references (MDWiki, Wikipedia medicine, WikEM, MedlinePlus and others) in every language. -->
+    <string name="k2go_zim_grp_medicine">Medicine</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINE &amp; HEALTH</string>
 </resources>

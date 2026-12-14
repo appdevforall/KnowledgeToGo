@@ -1743,4 +1743,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIER</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FILER</string>
     <string name="k2go_zsearch_count">Resultater: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Medisin</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDISIN OG HELSE</string>
 </resources>

@@ -1821,4 +1821,6 @@
     <string name="k2go_zsearch_hdr_categories">CATÉGORIES</string>
     <string name="k2go_zsearch_hdr_files">FICHIERS ZIM</string>
     <string name="k2go_zsearch_count">Résultats : %1$d</string>
+    <string name="k2go_zim_grp_medicine">Médecine</string>
+    <string name="k2go_zim_grp_medicine_hdr">MÉDECINE ET SANTÉ</string>
 </resources>

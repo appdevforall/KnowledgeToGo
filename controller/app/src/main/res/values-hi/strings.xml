@@ -1810,4 +1810,6 @@
     <string name="k2go_zsearch_hdr_categories">श्रेणियाँ</string>
     <string name="k2go_zsearch_hdr_files">ZIM फ़ाइलें</string>
     <string name="k2go_zsearch_count">परिणाम: %1$d</string>
+    <string name="k2go_zim_grp_medicine">चिकित्सा</string>
+    <string name="k2go_zim_grp_medicine_hdr">चिकित्सा और स्वास्थ्य</string>
 </resources>

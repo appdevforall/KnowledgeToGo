@@ -1733,4 +1733,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORİLER</string>
     <string name="k2go_zsearch_hdr_files">ZIM DOSYALARI</string>
     <string name="k2go_zsearch_count">Sonuçlar: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Tıp</string>
+    <string name="k2go_zim_grp_medicine_hdr">TIP VE SAĞLIK</string>
 </resources>

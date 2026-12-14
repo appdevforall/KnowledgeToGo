@@ -1734,4 +1734,6 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORII</string>
     <string name="k2go_zsearch_hdr_files">FIȘIERE ZIM</string>
     <string name="k2go_zsearch_count">Rezultate: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Medicină</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINĂ ȘI SĂNĂTATE</string>
 </resources>

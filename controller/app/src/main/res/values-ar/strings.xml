@@ -1737,4 +1737,6 @@
     <string name="k2go_zsearch_hdr_categories">الفئات</string>
     <string name="k2go_zsearch_hdr_files">ملفات ZIM</string>
     <string name="k2go_zsearch_count">النتائج: %1$d</string>
+    <string name="k2go_zim_grp_medicine">الطب</string>
+    <string name="k2go_zim_grp_medicine_hdr">الطب والصحة</string>
 </resources>

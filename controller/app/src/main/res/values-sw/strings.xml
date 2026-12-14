@@ -1753,4 +1753,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIA</string>
     <string name="k2go_zsearch_hdr_files">FAILI ZA ZIM</string>
     <string name="k2go_zsearch_count">Matokeo: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Tiba</string>
+    <string name="k2go_zim_grp_medicine_hdr">TIBA NA AFYA</string>
 </resources>

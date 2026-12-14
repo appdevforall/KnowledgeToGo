@@ -1745,4 +1745,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">PLIKI ZIM</string>
     <string name="k2go_zsearch_count">Wyniki: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Medycyna</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDYCYNA I ZDROWIE</string>
 </resources>

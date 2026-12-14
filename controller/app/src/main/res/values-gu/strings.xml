@@ -1746,4 +1746,6 @@
     <string name="k2go_zsearch_hdr_categories">શ્રેણીઓ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ફાઇલો</string>
     <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
+    <string name="k2go_zim_grp_medicine">ચિકિત્સા</string>
+    <string name="k2go_zim_grp_medicine_hdr">ચિકિત્સા અને આરોગ્ય</string>
 </resources>

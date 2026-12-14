@@ -1742,4 +1742,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIE</string>
     <string name="k2go_zsearch_hdr_files">SÚBORY ZIM</string>
     <string name="k2go_zsearch_count">Výsledky: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Medicína</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICÍNA A ZDRAVIE</string>
 </resources>

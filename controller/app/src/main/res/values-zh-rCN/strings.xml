@@ -1733,4 +1733,6 @@
     <string name="k2go_zsearch_hdr_categories">类别</string>
     <string name="k2go_zsearch_hdr_files">ZIM 文件</string>
     <string name="k2go_zsearch_count">结果：%1$d</string>
+    <string name="k2go_zim_grp_medicine">医学</string>
+    <string name="k2go_zim_grp_medicine_hdr">医学与健康</string>
 </resources>
