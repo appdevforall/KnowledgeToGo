@@ -48,6 +48,13 @@ public final class ZimItemLabel {
         String cat = c != null ? c.title : project;
         if (creator == null) creator = "";
         if (flavour == null || flavour.isEmpty()) flavour = "all";
+        // A flavour that starts with the category word repeats it: in "Medicine", the Wikipedia
+        // flavour "medicine_maxi" reads "maxi", and the flavour "medicine" alone reads as "all".
+        if (project != null && !project.isEmpty()) {
+            String f = flavour.toLowerCase(Locale.ROOT), p = project.toLowerCase(Locale.ROOT);
+            if (f.equals(p)) flavour = "all";
+            else if (f.startsWith(p + "_") || f.startsWith(p + "-")) flavour = flavour.substring(p.length() + 1);
+        }
         boolean creatorIsProject = project != null
                 && (creator.equalsIgnoreCase(project)
                 || creator.toLowerCase(Locale.ROOT).startsWith(project.toLowerCase(Locale.ROOT)));

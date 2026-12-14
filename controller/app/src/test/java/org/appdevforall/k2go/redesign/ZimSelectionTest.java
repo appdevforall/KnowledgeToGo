@@ -8,8 +8,8 @@ import org.json.JSONObject;
 import org.junit.Test;
 
 /** Pure-JVM tests for the ZIM selection resolver (ADFA-5042). The download id must be
- *  "&lt;project&gt;/&lt;file&gt;" — the contract dash-node relies on to build the mirror URL
- *  (/zim/&lt;project&gt;/&lt;file&gt;). Uses the real org.json on the test classpath; no Android deps. */
+ *  "&lt;mirror dir&gt;/&lt;file&gt;" — the contract dash-node relies on to build the mirror URL
+ *  (/zim/&lt;mirror dir&gt;/&lt;file&gt;). Uses the real org.json on the test classpath; no Android deps. */
 public class ZimSelectionTest {
 
     /** Catalog shape consumed by KiwixCatalog.langData: catalog[project][lang][entryKey] = entry. */
@@ -87,5 +87,24 @@ public class ZimSelectionTest {
 
     @Test public void unknownEntryReturnsNull() throws Exception {
         assertNull(ZimSelection.resolve(catalog(), "zimit|en|nope"));
+    }
+
+    /** A key saved under "medicine" still resolves after a later rule takes the file out again. */
+    @Test public void keySavedInAVirtualCategoryResolvesAfterTheFileMovesOut() throws Exception {
+        JSONObject cdc = new JSONObject().put("file", "wwwnc.cdc.gov_en_all_2024-11.zim");
+        JSONObject c = catalog();
+        c.getJSONObject("zimit").getJSONObject("en").put("cdc", cdc);
+        ZimSelection.Item it = ZimSelection.resolve(c, "medicine|en|cdc");
+        assertNotNull(it);
+        assertEquals("zimit/wwwnc.cdc.gov_en_all_2024-11.zim", it.id);
+        assertEquals("zimit", it.project);
+    }
+
+    /** Two categories with the same language and entry key: the resolver does not guess. */
+    @Test public void twoCandidateCategoriesDoNotResolve() throws Exception {
+        JSONObject c = catalog();
+        c.getJSONObject("zimit").getJSONObject("en").put("x", new JSONObject().put("file", "a.zim"));
+        c.getJSONObject("wikipedia").getJSONObject("en").put("x", new JSONObject().put("file", "b.zim"));
+        assertNull(ZimSelection.resolve(c, "medicine|en|x"));
     }
 }
