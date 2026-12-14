@@ -366,7 +366,7 @@ public final class InstallService extends Service {
             persistQueue();
             // Mark "running" immediately (currentModule null until the first dequeue) so the UI
             // locks and a resume cannot start a second loop.
-            ModuleQueueRepository.get().postRunning(null, moduleQueue.size());
+            ModuleQueueRepository.get().postStarted(new java.util.ArrayList<>(moduleQueue), moduleQueue.size());
             new Thread(this::runModuleQueue, "module-queue-service").start();
             return START_NOT_STICKY;
         }
@@ -1405,10 +1405,9 @@ public final class InstallService extends Service {
      */
     public static void retryModules(Context ctx, java.util.List<String> modules) {
         if (ctx == null || modules == null || modules.isEmpty()) return;
-        // Go through ModuleProvisioner.startBatch (the same path the wishlist drain uses) so the retry
-        // ALSO records the ModuleBatch. Firing ACTION_START_MODULES raw here skipped the batch save, so
-        // the install index came up empty ("Finishing setup" with no rows). Maps keeps its retained
-        // per-layer selection by passing it as extras.
+        // Go through ModuleProvisioner.startBatch (the same path the wishlist drain uses), so a retry
+        // starts exactly like a drain. Maps keeps its retained per-layer selection by passing it as
+        // extras.
         android.os.Bundle extras = null;
         if (modules.contains("maps") && sRetryMapsVector != null) {
             extras = new android.os.Bundle();
