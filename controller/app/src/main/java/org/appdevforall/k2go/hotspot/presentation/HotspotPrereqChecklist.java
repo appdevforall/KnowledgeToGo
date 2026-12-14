@@ -30,6 +30,7 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.Observer;
 
 import com.google.android.material.button.MaterialButton;
 
@@ -146,8 +147,19 @@ public final class HotspotPrereqChecklist {
         refresh.run();   // initial paint
 
         final LifecycleOwner owner = f.getViewLifecycleOwner();
-        new WifiStateLiveData(ctx).observe(owner, t -> refresh.run());
-        new LocationModeLiveData(ctx).observe(owner, t -> refresh.run());
+        final Observer<Long> tick = t -> refresh.run();
+        final WifiStateLiveData wifiLive = new WifiStateLiveData(ctx);
+        final LocationModeLiveData locationLive = new LocationModeLiveData(ctx);
+        wifiLive.observe(owner, tick);
+        locationLive.observe(owner, tick);
+        // Stop observing (which unregisters the receivers) and cancel the pending close the instant the
+        // dialog goes away by any route (all-green, Back to Library, system Back, onDestroyView), so a
+        // screen that re-shows the checklist does not stack observers and receivers.
+        handle.getDialog().setOnDismissListener(d -> {
+            main.removeCallbacks(dismissTask);
+            wifiLive.removeObserver(tick);
+            locationLive.removeObserver(tick);
+        });
 
         return handle;
     }
