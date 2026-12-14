@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   DEBUG-ONLY overlay: registers receivers so parts of the app can be exercised from adb
-  (disk-guard device-verify). Merged into debug builds only; never in release.
+  (disk-guard device-verify, notification showcase). Merged into debug builds only; never in release.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
@@ -11,6 +11,14 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="org.appdevforall.k2go.DEBUG_DISK_GUARD" />
+            </intent-filter>
+        </receiver>
+        <!-- K2GO-590: adb-reachable notification showcase (DebugNotifShowcaseReceiver). -->
+        <receiver
+            android:name="org.appdevforall.k2go.notifications.debug.DebugNotifShowcaseReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.appdevforall.k2go.DEBUG_NOTIF_SHOWCASE" />
             </intent-filter>
         </receiver>
     </application>

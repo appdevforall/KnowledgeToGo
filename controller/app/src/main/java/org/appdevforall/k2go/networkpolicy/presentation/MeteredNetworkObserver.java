@@ -95,7 +95,8 @@ public final class MeteredNetworkObserver {
         NotificationManagerCompat.from(ctx).cancel(NOTIF_ID);
     }
 
-    private static void notifyMetered(@NonNull Context ctx, @NonNull MeteredLink link) {
+    /** Package-private: the debug showcase posts the same notice. */
+    static void notifyMetered(@NonNull Context ctx, @NonNull MeteredLink link) {
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_warning)
                 .setContentTitle(ctx.getString(titleRes(link)))
