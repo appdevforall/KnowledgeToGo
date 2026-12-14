@@ -151,9 +151,9 @@
 <text class="can" x="1040" y="340">once, then backgrounds the app.</text>
 <text class="can" x="1040" y="360">Home offers "See progress".</text>
 <text class="code" x="1040" y="384">SetupProgressActivity:272-280</text>
-<text class="note" x="1040" y="412">ModuleBatch is durable and cleared</text>
-<text class="note" x="1040" y="432">only by goHome(), so a batch that</text>
-<text class="note" x="1040" y="450">ended elsewhere gates Back forever.</text>
+<text class="note" x="1040" y="412">The module list lives in the queue</text>
+<text class="note" x="1040" y="432">state and ends with its run, so no</text>
+<text class="note" x="1040" y="450">old list gates Back (K2GO-647).</text>
 
 <path class="e" d="M800,560 L1020,330" marker-end="url(#a)"/>
 <text class="lbl" x="856" y="440">start an install or a download</text>
