@@ -143,6 +143,8 @@ sudo rm -rf output/iiab-sources   # the source lists of this run only (files of 
 echo 'TERMUX_PKG_EXTRA_CONFIGURE_ARGS+=" --with-fallbacks=xterm-256color,xterm,linux,vt100"' >> packages/ncurses/build.sh
 
 # --- PROOT PATCH ---
+# K2GO-645: Termux applies each packages/proot/*.patch before termux_step_pre_configure.
+cp "$SCRIPT_DIR/proot-seccomp-low-pc.patch" packages/proot/
 sed -i 's/"libtalloc"/"libtalloc-static, libtalloc"/' packages/proot/build.sh
 cat << 'EOF' >> packages/proot/build.sh
 termux_step_pre_configure() {
@@ -474,14 +476,26 @@ TIME64ENTER
                 p=1 } { print }' "$SYSD/enter.c" > "$SYSD/enter.c.tmp" && mv "$SYSD/enter.c.tmp" "$SYSD/enter.c"; }
     #    The trace filter gets 403 and 407 only on a kernel older than 5.1, so a newer kernel
     #    has no extra stop: glibc calls 403 on every clock read when the vDSO has no 64-bit one.
+    #    K2GO-645: and only when the code of the program itself makes the call (FILTER_LOW_PC,
+    #    proot-seccomp-low-pc.patch). Dynamic glibc falls back to 263 and 265 on ENOSYS; only a
+    #    static program built for Linux 5.1 or later (kiwix-serve armhf) has no fallback. A stop
+    #    for each libc clock read cost 0.4 to 2 ms and kept PRoot at 60 to 75 % of one core
+    #    (32-bit library: Galaxy S7 Linux 3.18, Q8 Linux 4.14).
+    grep -q 'FILTER_LOW_PC' "$SYSD/seccomp.h" || { echo "!! [IIAB] proot-seccomp-low-pc.patch not applied"; exit 1; }
+    #    merge_filtered_sysnums() merges the flags of a syscall with OR: if an extension also
+    #    traced 403 or 407, FILTER_LOW_PC would limit that trace too. Stop the build instead.
+    ! grep -rqE 'PR_clock_(gettime64|nanosleep_time64)' "$TERMUX_PKG_SRCDIR/src/extension" \
+        || { echo "!! [IIAB] an extension traces clock_gettime64 or clock_nanosleep_time64: check FILTER_LOW_PC"; exit 1; }
     grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" \
         || { awk '/^\tstatus = set_seccomp_filters\(filtered_sysnums\);$/ && !p {
                 print "\t/* K2GO-607: 403 and 407 of the 32-bit ABIs, only when the kernel"
-                print "\t * has no time64 syscalls (Linux older than 5.1): see enter.c.  */"
+                print "\t * has no time64 syscalls (Linux older than 5.1): see enter.c."
+                print "\t * K2GO-645: only from the code of the program, not from a"
+                print "\t * shared library (FILTER_LOW_PC).  */"
                 print "\tif (!kernel_has_time64_syscalls()) {"
                 print "\t\tstatic FilteredSysnum time64_sysnums[] = {"
-                print "\t\t\t{ PR_clock_nanosleep_time64, 0 },"
-                print "\t\t\t{ PR_clock_gettime64, 0 },"
+                print "\t\t\t{ PR_clock_nanosleep_time64, FILTER_LOW_PC },"
+                print "\t\t\t{ PR_clock_gettime64, FILTER_LOW_PC },"
                 print "\t\t\tFILTERED_SYSNUM_END,"
                 print "\t\t};"
                 print "\t\tstatus = merge_filtered_sysnums(tracee->ctx, &filtered_sysnums, time64_sysnums);"
@@ -554,6 +568,14 @@ TIME64ENTER
                 p=1 }
             { prev = $0 }' "$TRD/event.c" > "$TRD/event.c.tmp" && mv "$TRD/event.c.tmp" "$TRD/event.c"; }
     grep -q 'K2GO-617: the sysexit stop of this' "$TRD/event.c" || { echo "!! [IIAB] tracee/event.c anchor 'seccomp_already_handled_enter = false;' not found"; exit 1; }
+
+    # 12) K2GO-645: kompat (-k, set by the app) does not trap futex. Its futex case acts only on
+    #     Linux older than 2.6.22, but the trap made each futex call of every box program a
+    #     ptrace stop (WAKE: 0.1 to 0.4 ms against 0.6 us natively, 32-bit and 64-bit). Without
+    #     seccomp, PRoot stops on all syscalls and the case still runs.
+    sed -i '/^[[:space:]]*{ PR_futex,[[:space:]]*0 },$/d' "$TERMUX_PKG_SRCDIR/src/extension/kompat/kompat.c"
+    grep -q '{ PR_futex,' "$TERMUX_PKG_SRCDIR/src/extension/kompat/kompat.c" && { echo "!! [IIAB] kompat.c still traps futex"; exit 1; }
+    grep -q '^[[:space:]]*case PR_futex: {$' "$TERMUX_PKG_SRCDIR/src/extension/kompat/kompat.c" || { echo "!! [IIAB] kompat.c has no futex case: check step 12"; exit 1; }
 
     # --- ADFA-5334 (ADR-5334): translate fchmodat2 (452) like fchmodat, mirroring faccessat2. ---
     # glibc>=2.39 restores directory modes via fchmodat2; proot passes it through untranslated, so
