@@ -8,6 +8,9 @@
  *               user does nothing in the app on return. Mirrors LocationModeLiveData: the receiver is
  *               registered only while a screen observes (onActive / onInactive), it keeps no value and
  *               no static state, so it is a trigger, not a second source of "is Wi-Fi on".
+ *               Unlike LocationModeLiveData's MODE_CHANGED, WIFI_STATE_CHANGED is sticky and also fires
+ *               for the off transition, so an observer that only wants "Wi-Fi came back on" reads the
+ *               live state (LocalHotspotManager.isWifiEnabled) and acts only when it is on.
  * ============================================================================
  */
 package org.appdevforall.k2go.hotspot;

@@ -124,6 +124,11 @@ public class ConnectFragment extends Fragment {
         // K2GO-615: Location turned on from the quick settings does not resume this screen.
         new org.appdevforall.k2go.hotspot.LocationModeLiveData(requireContext()).observe(getViewLifecycleOwner(),
                 t -> { hsMode.resume(); render(); });
+        // K2GO-641: a Wi-Fi Direct group is lost when the user turns Wi-Fi off (onLost -> OFF); turning
+        // Wi-Fi back on does not resume this screen, so the hotspot stays on "Starting...". Mirror the
+        // Location recovery on the Wi-Fi state so it restarts without a tab switch.
+        new org.appdevforall.k2go.hotspot.WifiStateLiveData(requireContext()).observe(getViewLifecycleOwner(),
+                t -> { if (LocalHotspotManager.isWifiEnabled(requireContext())) { hsMode.resume(); render(); } });
 
         setMode(Mode.HOTSPOT);
         return v;

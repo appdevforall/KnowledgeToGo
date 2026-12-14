@@ -159,6 +159,14 @@ public class ContentShareFragment extends Fragment {
             if (session.hasSession() && !session.isEnded()) mode().allowNewStart();
             render();
         });
+        // K2GO-641: a Wi-Fi Direct group is lost when the user turns Wi-Fi off; turning it back on does
+        // not resume this screen, so mirror the Location recovery on the Wi-Fi state. Act only on the
+        // on transition (the broadcast is sticky and also fires on off), so it never races onLost.
+        new org.appdevforall.k2go.hotspot.WifiStateLiveData(requireContext()).observe(getViewLifecycleOwner(), t -> {
+            if (!LocalHotspotManager.isWifiEnabled(requireContext())) return;
+            if (session.hasSession() && !session.isEnded()) mode().allowNewStart();
+            render();
+        });
         return root;
     }
 
