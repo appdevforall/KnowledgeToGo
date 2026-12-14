@@ -1754,4 +1754,6 @@
     <string name="k2go_hotspot_prereq_location">Àwọn iṣẹ́ ipò</string>
     <string name="k2go_hotspot_prereq_enable">Mu ṣiṣẹ́</string>
     <string name="k2go_hotspot_back_to_library">Padà sí ibi ìkówèésí</string>
+    <string name="k2go_zim_grp_medicine">Ìṣègùn</string>
+    <string name="k2go_zim_grp_medicine_hdr">ÌṢÈGÙN ATI ÌLERA</string>
 </resources>

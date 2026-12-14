@@ -1736,4 +1736,6 @@
     <string name="k2go_hotspot_prereq_location">Servicii de localizare</string>
     <string name="k2go_hotspot_prereq_enable">Activează</string>
     <string name="k2go_hotspot_back_to_library">Înapoi la bibliotecă</string>
+    <string name="k2go_zim_grp_medicine">Medicină</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINĂ ȘI SĂNĂTATE</string>
 </resources>

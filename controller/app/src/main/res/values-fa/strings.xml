@@ -1735,4 +1735,6 @@
     <string name="k2go_hotspot_prereq_location">خدمات موقعیت مکانی</string>
     <string name="k2go_hotspot_prereq_enable">فعال‌سازی</string>
     <string name="k2go_hotspot_back_to_library">بازگشت به کتابخانه</string>
+    <string name="k2go_zim_grp_medicine">پزشکی</string>
+    <string name="k2go_zim_grp_medicine_hdr">پزشکی و سلامت</string>
 </resources>

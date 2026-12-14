@@ -4,7 +4,7 @@
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
  * Description : ADFA-5033. Static theme grouping for the ZIM catalog category index. Maps each of the
- *               ~23 categories (KiwixCategories) to one of 5 groups, used by the browse screen's filter
+ *               ~24 categories (KiwixCategories) to one of 6 groups, used by the browse screen's filter
  *               chips (short label) and the "See all" section headers (longer label). Pure client-side
  *               table shipped with the app; the same shape is meant to back other content types (e.g.
  *               Kolibri) later. A category not listed falls into "media" (the catch-all) so the grouped
@@ -37,6 +37,7 @@ public final class KiwixGroups {
     /** Display + filter order (chips and See-all sections follow this). */
     public static final Group[] ALL = {
             new Group("reference", R.string.k2go_zim_grp_reference, R.string.k2go_zim_grp_reference_hdr),
+            new Group("medicine",  R.string.k2go_zim_grp_medicine,  R.string.k2go_zim_grp_medicine_hdr),
             new Group("learning",  R.string.k2go_zim_grp_learning,  R.string.k2go_zim_grp_learning_hdr),
             new Group("tools",     R.string.k2go_zim_grp_tools,     R.string.k2go_zim_grp_tools_hdr),
             new Group("media",     R.string.k2go_zim_grp_media,     R.string.k2go_zim_grp_media_hdr),
@@ -49,6 +50,7 @@ public final class KiwixGroups {
     private static final Map<String, String> MAP = new HashMap<>();
     static {
         put("reference", "wikipedia", "wiktionary", "wikiquote", "wikisource", "wikinews", "psiram");
+        put("medicine",  "medicine");
         put("learning",  "freecodecamp", "phet", "wikiversity", "wikibooks", "libretexts", "mooc");
         put("tools",     "devdocs", "stack_exchange", "ifixit");
         put("media",     "ted", "videos", "gutenberg", "zimit", "wikivoyage", "other", "maps");

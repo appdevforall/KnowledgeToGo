@@ -1755,4 +1755,6 @@
     <string name="k2go_hotspot_prereq_location">இருப்பிடச் சேவைகள்</string>
     <string name="k2go_hotspot_prereq_enable">இயக்கு</string>
     <string name="k2go_hotspot_back_to_library">நூலகத்திற்குத் திரும்பு</string>
+    <string name="k2go_zim_grp_medicine">மருத்துவம்</string>
+    <string name="k2go_zim_grp_medicine_hdr">மருத்துவம் மற்றும் சுகாதாரம்</string>
 </resources>

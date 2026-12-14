@@ -1741,4 +1741,6 @@
     <string name="k2go_hotspot_prereq_location">Layanan lokasi</string>
     <string name="k2go_hotspot_prereq_enable">Aktifkan</string>
     <string name="k2go_hotspot_back_to_library">Kembali ke pustaka</string>
+    <string name="k2go_zim_grp_medicine">Kedokteran</string>
+    <string name="k2go_zim_grp_medicine_hdr">KEDOKTERAN &amp; KESEHATAN</string>
 </resources>

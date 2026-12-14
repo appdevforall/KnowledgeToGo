@@ -1812,4 +1812,6 @@
     <string name="k2go_hotspot_prereq_location">स्थान सेवाएँ</string>
     <string name="k2go_hotspot_prereq_enable">सक्षम करें</string>
     <string name="k2go_hotspot_back_to_library">लाइब्रेरी पर वापस जाएँ</string>
+    <string name="k2go_zim_grp_medicine">चिकित्सा</string>
+    <string name="k2go_zim_grp_medicine_hdr">चिकित्सा और स्वास्थ्य</string>
 </resources>

@@ -2015,4 +2015,7 @@
     <string name="k2go_hotspot_prereq_location">Location services</string>
     <string name="k2go_hotspot_prereq_enable">Enable</string>
     <string name="k2go_hotspot_back_to_library">Back to Library</string>
+    <!-- ZIM browse screen: the Medicine filter chip and its section header. The category groups the medical references (MDWiki, Wikipedia medicine, WikEM, MedlinePlus and others) in every language. -->
+    <string name="k2go_zim_grp_medicine">Medicine</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINE &amp; HEALTH</string>
 </resources>

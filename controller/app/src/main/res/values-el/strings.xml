@@ -1742,4 +1742,6 @@
     <string name="k2go_hotspot_prereq_location">Υπηρεσίες τοποθεσίας</string>
     <string name="k2go_hotspot_prereq_enable">Ενεργοποίηση</string>
     <string name="k2go_hotspot_back_to_library">Πίσω στη βιβλιοθήκη</string>
+    <string name="k2go_zim_grp_medicine">Ιατρική</string>
+    <string name="k2go_zim_grp_medicine_hdr">ΙΑΤΡΙΚΗ ΚΑΙ ΥΓΕΙΑ</string>
 </resources>

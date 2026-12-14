@@ -1755,4 +1755,6 @@
     <string name="k2go_hotspot_prereq_location">Məkan xidmətləri</string>
     <string name="k2go_hotspot_prereq_enable">Aktiv et</string>
     <string name="k2go_hotspot_back_to_library">Kitabxanaya qayıt</string>
+    <string name="k2go_zim_grp_medicine">Tibb</string>
+    <string name="k2go_zim_grp_medicine_hdr">TİBB VƏ SAĞLAMLIQ</string>
 </resources>

@@ -1755,4 +1755,6 @@
     <string name="k2go_hotspot_prereq_location">Huduma za mahali</string>
     <string name="k2go_hotspot_prereq_enable">Washa</string>
     <string name="k2go_hotspot_back_to_library">Rudi kwenye maktaba</string>
+    <string name="k2go_zim_grp_medicine">Tiba</string>
+    <string name="k2go_zim_grp_medicine_hdr">TIBA NA AFYA</string>
 </resources>

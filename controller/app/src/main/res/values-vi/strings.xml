@@ -1734,4 +1734,6 @@
     <string name="k2go_hotspot_prereq_location">Dịch vụ vị trí</string>
     <string name="k2go_hotspot_prereq_enable">Bật</string>
     <string name="k2go_hotspot_back_to_library">Quay lại thư viện</string>
+    <string name="k2go_zim_grp_medicine">Y học</string>
+    <string name="k2go_zim_grp_medicine_hdr">Y HỌC VÀ SỨC KHỎE</string>
 </resources>

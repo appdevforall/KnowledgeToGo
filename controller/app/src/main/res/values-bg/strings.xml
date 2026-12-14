@@ -1742,4 +1742,6 @@
     <string name="k2go_hotspot_prereq_location">Услуги за местоположение</string>
     <string name="k2go_hotspot_prereq_enable">Включване</string>
     <string name="k2go_hotspot_back_to_library">Назад към библиотеката</string>
+    <string name="k2go_zim_grp_medicine">Медицина</string>
+    <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДРАВЕ</string>
 </resources>

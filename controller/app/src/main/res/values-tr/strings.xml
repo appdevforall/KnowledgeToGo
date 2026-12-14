@@ -1735,4 +1735,6 @@
     <string name="k2go_hotspot_prereq_location">Konum hizmetleri</string>
     <string name="k2go_hotspot_prereq_enable">Etkinleştir</string>
     <string name="k2go_hotspot_back_to_library">Kitaplığa dön</string>
+    <string name="k2go_zim_grp_medicine">Tıp</string>
+    <string name="k2go_zim_grp_medicine_hdr">TIP VE SAĞLIK</string>
 </resources>

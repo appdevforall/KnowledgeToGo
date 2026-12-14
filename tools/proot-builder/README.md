@@ -39,7 +39,10 @@ SHA-256 check applies to the copy too, so a file from the copy is the same file.
 - The mirror downloads each new source again from its original host. A red mirror run can be
   a host that is down at that time (the next run copies it), or an original file that changed
   (its SHA-256 no longer matches the recipe).
-- Self-tests (no network): `test-source-copy.sh`, `test-mirror-sources.sh`.
+- The weekly canary writes the pinned and the newest source of each package to its summary
+  (`source-versions.sh`), so we see when to move the pin.
+- Self-tests (no network): `test-source-copy.sh`, `test-mirror-sources.sh`,
+  `test-source-versions.sh`.
 
 ## Old kernels: the NDK r30 arc4random and rename
 A static binary carries the libc.a of the NDK, not the libc of the phone. The NDK r30

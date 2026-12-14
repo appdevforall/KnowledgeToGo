@@ -1739,4 +1739,6 @@
     <string name="k2go_hotspot_prereq_location">خدمات الموقع</string>
     <string name="k2go_hotspot_prereq_enable">تفعيل</string>
     <string name="k2go_hotspot_back_to_library">العودة إلى المكتبة</string>
+    <string name="k2go_zim_grp_medicine">الطب</string>
+    <string name="k2go_zim_grp_medicine_hdr">الطب والصحة</string>
 </resources>

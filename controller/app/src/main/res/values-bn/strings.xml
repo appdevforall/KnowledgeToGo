@@ -1748,4 +1748,6 @@
     <string name="k2go_hotspot_prereq_location">অবস্থান পরিষেবা</string>
     <string name="k2go_hotspot_prereq_enable">সক্ষম করুন</string>
     <string name="k2go_hotspot_back_to_library">লাইব্রেরিতে ফিরুন</string>
+    <string name="k2go_zim_grp_medicine">চিকিৎসা</string>
+    <string name="k2go_zim_grp_medicine_hdr">চিকিৎসা ও স্বাস্থ্য</string>
 </resources>

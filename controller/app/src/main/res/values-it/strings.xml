@@ -1736,4 +1736,6 @@
     <string name="k2go_hotspot_prereq_location">Servizi di localizzazione</string>
     <string name="k2go_hotspot_prereq_enable">Attiva</string>
     <string name="k2go_hotspot_back_to_library">Torna alla libreria</string>
+    <string name="k2go_zim_grp_medicine">Medicina</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINA E SALUTE</string>
 </resources>

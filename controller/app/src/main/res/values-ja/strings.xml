@@ -1735,4 +1735,6 @@
     <string name="k2go_hotspot_prereq_location">位置情報サービス</string>
     <string name="k2go_hotspot_prereq_enable">有効にする</string>
     <string name="k2go_hotspot_back_to_library">ライブラリに戻る</string>
+    <string name="k2go_zim_grp_medicine">医学</string>
+    <string name="k2go_zim_grp_medicine_hdr">医学と健康</string>
 </resources>

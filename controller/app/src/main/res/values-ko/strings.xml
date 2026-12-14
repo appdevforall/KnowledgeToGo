@@ -1735,4 +1735,6 @@
     <string name="k2go_hotspot_prereq_location">위치 서비스</string>
     <string name="k2go_hotspot_prereq_enable">사용 설정</string>
     <string name="k2go_hotspot_back_to_library">라이브러리로 돌아가기</string>
+    <string name="k2go_zim_grp_medicine">의학</string>
+    <string name="k2go_zim_grp_medicine_hdr">의학 및 건강</string>
 </resources>

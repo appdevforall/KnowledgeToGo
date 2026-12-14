@@ -1813,4 +1813,6 @@
     <string name="k2go_hotspot_prereq_location">Службы геолокации</string>
     <string name="k2go_hotspot_prereq_enable">Включить</string>
     <string name="k2go_hotspot_back_to_library">Назад в библиотеку</string>
+    <string name="k2go_zim_grp_medicine">Медицина</string>
+    <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДОРОВЬЕ</string>
 </resources>

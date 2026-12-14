@@ -1735,4 +1735,6 @@
     <string name="k2go_hotspot_prereq_location">位置服务</string>
     <string name="k2go_hotspot_prereq_enable">启用</string>
     <string name="k2go_hotspot_back_to_library">返回图书馆</string>
+    <string name="k2go_zim_grp_medicine">医学</string>
+    <string name="k2go_zim_grp_medicine_hdr">医学与健康</string>
 </resources>

@@ -1744,4 +1744,6 @@
     <string name="k2go_hotspot_prereq_location">Služby určování polohy</string>
     <string name="k2go_hotspot_prereq_enable">Zapnout</string>
     <string name="k2go_hotspot_back_to_library">Zpět do knihovny</string>
+    <string name="k2go_zim_grp_medicine">Medicína</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICÍNA A ZDRAVÍ</string>
 </resources>
