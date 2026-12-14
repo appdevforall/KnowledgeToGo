@@ -22,7 +22,8 @@ import {
 import { checkReadiness, KolibriAuthError, KolibriApiError, login as kolibriLogin } from './sockets/kolibri.session';
 import { login as forgejoLogin, ForgejoAuthError } from './sockets/forgejo.session';
 import {
-    passwordStatus, changePassword, resetPassword, PasswordError, httpStatusFor,
+    passwordStatus, changePassword, resetPassword, randomizePassword, revealPassword,
+    PasswordError, httpStatusFor,
 } from './sockets/passwords';
 import { forgejoStatus } from './sockets/forgejo.status';
 import {
@@ -1179,6 +1180,37 @@ apiRouter.post('/credentials/:service/reset', async (req: Request, res: Response
     try {
         const verified = await resetPassword(service);
         res.json({ ok: true, verified, ...describeCredential(service) });
+    } catch (e) {
+        sendPasswordError(res, service, e);
+    }
+});
+
+// K2GO-649: set a strong random admin password for the service and store it as app-generated. The
+// password is returned only when the change verified in sync, which is the one moment it is safe to
+// show (see passwords.ts). On an unverified change the app shows "verifying" and reveals it later.
+apiRouter.post('/credentials/:service/randomize', async (req: Request, res: Response): Promise<void> => {
+    const service = String(req.params.service);
+    if (!isServiceName(service)) { res.status(404).json({ error: 'unknown service' }); return; }
+    res.set('Cache-Control', 'no-store');
+    try {
+        const { verified, username, password } = await randomizePassword(service);
+        res.json({ ok: true, verified, service, username, ...(verified ? { password } : {}) });
+    } catch (e) {
+        sendPasswordError(res, service, e);
+    }
+});
+
+// K2GO-649: show the stored password, but only when the app generated it and the stored copy signs
+// in now (in sync). Any other state is an error code (403 not_generated, 409 mismatch/no_account,
+// 503 unreachable) and no value. Relies on /k2go-api staying localhost-only; no-store so the secret
+// is not cached.
+apiRouter.get('/credentials/:service/reveal', async (req: Request, res: Response): Promise<void> => {
+    const service = String(req.params.service);
+    if (!isServiceName(service)) { res.status(404).json({ error: 'unknown service' }); return; }
+    res.set('Cache-Control', 'no-store');
+    try {
+        const password = await revealPassword(service);
+        res.json({ service, password });
     } catch (e) {
         sendPasswordError(res, service, e);
     }

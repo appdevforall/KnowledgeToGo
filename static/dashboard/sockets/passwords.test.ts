@@ -67,14 +67,14 @@ test('status: factory default in use', async () => {
     resetStore();
     const f = fakeService({ Admin: 'changeme' });
     assert.deepEqual(await pw.passwordStatus('kolibri', f.deps),
-        { service: 'kolibri', state: 'ok', factoryDefault: true, minLength: 6, letterAndDigit: true });
+        { service: 'kolibri', state: 'ok', factoryDefault: true, generated: false, minLength: 6, letterAndDigit: true });
 });
 
 test('status: changed in the service only -> mismatch, with one sign-in attempt', async () => {
     resetStore();
     const f = fakeService({ Admin: 'Other-pass-1' });
     assert.deepEqual(await pw.passwordStatus('calibre', f.deps),
-        { service: 'calibre', state: 'mismatch', factoryDefault: null, minLength: 6, letterAndDigit: true });
+        { service: 'calibre', state: 'mismatch', factoryDefault: null, generated: false, minLength: 6, letterAndDigit: true });
     assert.equal(f.calls.length, 1);
 });
 
@@ -88,7 +88,7 @@ test('status: admin account not present -> no_account, not mismatch', async () =
     resetStore();
     const f = fakeService({ someoneElse: 'x' });
     assert.deepEqual(await pw.passwordStatus('forgejo', f.deps),
-        { service: 'forgejo', state: 'no_account', factoryDefault: null, minLength: 8, letterAndDigit: true });
+        { service: 'forgejo', state: 'no_account', factoryDefault: null, generated: false, minLength: 8, letterAndDigit: true });
 });
 
 test('change: admin account not present -> no_account, nothing set', async () => {
@@ -107,7 +107,7 @@ test('change: stored copy first, then set, then save, then the new one signs in'
     assert.deepEqual(f.calls, ['probe:Admin:changeme', 'set:Admin:K2go-Test-1', 'probe:Admin:K2go-Test-1']);
     assert.equal(cred.getCredential('kolibri').password, 'K2go-Test-1');
     assert.deepEqual(await pw.passwordStatus('kolibri', f.deps),
-        { service: 'kolibri', state: 'ok', factoryDefault: false, minLength: 6, letterAndDigit: true });
+        { service: 'kolibri', state: 'ok', factoryDefault: false, generated: false, minLength: 6, letterAndDigit: true });
 });
 
 test('change: a weak password never reaches the service', async () => {
@@ -160,6 +160,89 @@ test('reset: works without the current password and clears the stored copy', asy
     assert.equal(await pw.resetPassword('calibre', f.deps), true);
     assert.deepEqual(f.calls, ['set:Admin:changeme', 'probe:Admin:changeme']);
     assert.equal(cred.getCredential('calibre').origin, 'default');
+});
+
+// --- K2GO-649: generate, randomize, reveal -----------------------------------
+
+test('generatePassword: fits every service, always a letter and a digit', () => {
+    // A counter walks the whole alphabet, so the test is deterministic and still sees letters,
+    // digits and the shuffle.
+    let n = 0;
+    const rand = (max: number) => (n++ % max);
+    for (const s of ['kolibri', 'calibre', 'forgejo'] as Svc[]) {
+        const p = pw.generatePassword(s, rand);
+        assert.equal(pw.passwordFits(s, p), true);
+        assert.ok([...p].length >= 20, `length ${[...p].length}`);
+    }
+});
+
+test('generatePassword: honors a high Forgejo minimum', () => {
+    const rand = (max: number) => Math.floor(max / 2);
+    const p = pw.generatePassword('forgejo', rand, () => 'MIN_PASSWORD_LENGTH = 30');
+    assert.ok([...p].length >= 30, `length ${[...p].length}`);
+    assert.equal(pw.hasLetterAndDigit(p), true);
+});
+
+test('randomize: generates, sets, saves as generated, verifies in sync', async () => {
+    resetStore();
+    const f = fakeService({ Admin: 'changeme' });
+    const r = await pw.randomizePassword('kolibri', f.deps, () => 'Rand0m-generated-xyz');
+    assert.equal(r.verified, true);
+    assert.equal(r.password, 'Rand0m-generated-xyz');
+    assert.equal(r.username, 'Admin');
+    assert.deepEqual(f.calls, ['set:Admin:Rand0m-generated-xyz', 'probe:Admin:Rand0m-generated-xyz']);
+    assert.equal(cred.getCredential('kolibri').password, 'Rand0m-generated-xyz');
+    assert.equal(cred.getCredential('kolibri').generated, true);
+    assert.equal((await pw.passwordStatus('kolibri', f.deps)).generated, true);
+});
+
+test('randomize: one at a time per service', async () => {
+    resetStore();
+    const f = fakeService({ Admin: 'changeme' });
+    const first = pw.randomizePassword('kolibri', f.deps, () => 'Rand0m-aaaa-1111');
+    await assert.rejects(pw.randomizePassword('kolibri', f.deps, () => 'Rand0m-bbbb-2222'), { code: 'busy' });
+    await first;
+});
+
+test('randomize: refused for an env-managed credential', async () => {
+    resetStore();
+    process.env.K2GO_KOLIBRI_USER = 'envuser';
+    process.env.K2GO_KOLIBRI_PASS = 'envpass';
+    try {
+        const f = fakeService({ Admin: 'changeme' });
+        await assert.rejects(pw.randomizePassword('kolibri', f.deps, () => 'x'), { code: 'env_managed' });
+    } finally {
+        delete process.env.K2GO_KOLIBRI_USER;
+        delete process.env.K2GO_KOLIBRI_PASS;
+    }
+});
+
+test('reveal: returns the value only when generated and in sync', async () => {
+    resetStore();
+    cred.setCredential('kolibri', { username: 'Admin', password: 'Shown-when-ok-1' }, true);
+    const f = fakeService({ Admin: 'Shown-when-ok-1' });
+    assert.equal(await pw.revealPassword('kolibri', f.deps), 'Shown-when-ok-1');
+});
+
+test('reveal: refused for a user-typed password (not generated)', async () => {
+    resetStore();
+    cred.setCredential('kolibri', { username: 'Admin', password: 'typed-by-user-1' });   // generated defaults false
+    const f = fakeService({ Admin: 'typed-by-user-1' });
+    await assert.rejects(pw.revealPassword('kolibri', f.deps), { code: 'not_generated' });
+    assert.equal(pw.httpStatusFor('not_generated'), 403);
+});
+
+test('reveal: refused for the factory default', async () => {
+    resetStore();
+    const f = fakeService({ Admin: 'changeme' });
+    await assert.rejects(pw.revealPassword('kolibri', f.deps), { code: 'not_generated' });
+});
+
+test('reveal: a generated value that no longer signs in is not shown', async () => {
+    resetStore();
+    cred.setCredential('kolibri', { username: 'Admin', password: 'Stale-generated-1' }, true);
+    const f = fakeService({ Admin: 'changed-elsewhere-9' });
+    await assert.rejects(pw.revealPassword('kolibri', f.deps), { code: 'mismatch' });
 });
 
 test('http status per error code', () => {

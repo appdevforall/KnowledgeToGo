@@ -28,6 +28,15 @@ export type CredentialOrigin = 'env' | 'override' | 'default';
 
 export interface ResolvedCredential extends Credential {
     origin: CredentialOrigin;
+    /** true: the app generated this password (K2GO-649), so it can be shown to the user when in
+     *  sync. A user-typed password, the environment or the factory default is never generated. */
+    generated: boolean;
+}
+
+/** A stored override. `generated` marks a password the app made, the one fact a reveal needs that
+ *  no other layer owns (ENG-1). A missing flag reads as not generated, so an older file is safe. */
+interface StoredCredential extends Credential {
+    generated?: boolean;
 }
 
 const STORE_PATH = process.env.K2GO_CREDENTIALS_FILE
@@ -53,7 +62,7 @@ export function isServiceName(s: string): s is ServiceName {
     return (SERVICES as string[]).includes(s);
 }
 
-type Store = Partial<Record<ServiceName, Credential>>;
+type Store = Partial<Record<ServiceName, StoredCredential>>;
 
 /** Tolerant read: a missing or corrupt file degrades to the defaults rather than
  *  breaking dashboard startup.
@@ -75,9 +84,9 @@ function readStore(): Store {
         for (const svc of SERVICES) {
             const entry = (parsed as Record<string, unknown>)[svc];
             if (entry && typeof entry === 'object') {
-                const { username, password } = entry as Record<string, unknown>;
+                const { username, password, generated } = entry as Record<string, unknown>;
                 if (typeof username === 'string' && typeof password === 'string') {
-                    out[svc] = { username, password };
+                    out[svc] = { username, password, ...(generated === true ? { generated: true } : {}) };
                 }
             }
         }
@@ -111,11 +120,13 @@ export function getCredential(service: ServiceName): ResolvedCredential {
     const envUser = process.env[`${ENV_PREFIX[service]}_USER`];
     const envPass = process.env[`${ENV_PREFIX[service]}_PASS`];
     if (envUser && envPass) {
-        return { username: envUser, password: envPass, origin: 'env' };
+        return { username: envUser, password: envPass, origin: 'env', generated: false };
     }
     const stored = readStore()[service];
-    if (stored) return { ...stored, origin: 'override' };
-    return { ...DEFAULTS[service], origin: 'default' };
+    if (stored) {
+        return { username: stored.username, password: stored.password, origin: 'override', generated: stored.generated === true };
+    }
+    return { ...DEFAULTS[service], origin: 'default', generated: false };
 }
 
 /** The factory sign-in of a service (what the rootfs build provisions). */
@@ -124,13 +135,15 @@ export function factoryCredential(service: ServiceName): Credential {
 }
 
 /** Persists an override. Does NOT validate against the service: the REST route
- *  does that, and only calls in here after a successful login. */
-export function setCredential(service: ServiceName, cred: Credential): void {
+ *  does that, and only calls in here after a successful login. `generated` records
+ *  that the app made this password (K2GO-649); it defaults to false, so a user-typed
+ *  password stays not generated and is never revealed. */
+export function setCredential(service: ServiceName, cred: Credential, generated = false): void {
     const username = cred.username.trim();
     if (!username) throw new Error('username required');
     if (!cred.password) throw new Error('password required');
     const store = readStore();
-    store[service] = { username, password: cred.password };
+    store[service] = { username, password: cred.password, ...(generated ? { generated: true } : {}) };
     writeStore(store);
 }
 
