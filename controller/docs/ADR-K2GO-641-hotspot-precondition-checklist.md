@@ -98,6 +98,13 @@ Library" button and system Back always offer an exit.
 - The user is never trapped: there is always an exit to Library.
 - This replaces `WifiOffPrompt` and the earlier "wait for Wi-Fi to come on" receiver idea. The
   `NEEDS_WIFI` phase feeds the Wi-Fi row.
+- The old "Use Android hotspot" choice is dropped on purpose (maintainer, 2026-12-14). That choice
+  started a LocalOnlyHotspot with a random, per-session name and password on a Wi-Fi-Direct phone
+  with Wi-Fi off. The checklist steers the user to turn Wi-Fi on so the fixed-credential Wi-Fi Direct
+  path runs (a stable QR), which is the point of K2GO-641. A phone without Wi-Fi Direct still uses
+  LocalOnlyHotspot automatically (no prompt), so this only affects a Wi-Fi-Direct phone whose user
+  will not turn Wi-Fi on; that user now leaves to Library instead of getting a random-credential
+  hotspot.
 - NEARBY and FINE keep their native runtime prompt. A permanently denied permission is a rare edge,
   out of this row set; a later, measured decision may add an App-info deep link if it strands users.
 - No new shared mutable state and no new permission. The receivers and the Settings intents use
