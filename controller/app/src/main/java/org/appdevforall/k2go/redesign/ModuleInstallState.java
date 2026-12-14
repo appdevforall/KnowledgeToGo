@@ -3,8 +3,8 @@
  * Name        : ModuleInstallState.java
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
- * Description : The module-install flow's two stores, discarded together
- *               (ADFA-5074).
+ * Description : The module-install flow's scheduled list and queue verdict, discarded
+ *               together (ADFA-5074).
  * ============================================================================
  */
 package org.appdevforall.k2go.redesign;
@@ -17,26 +17,20 @@ import org.appdevforall.k2go.install.presentation.ModuleQueueRepository;
 /**
  * Everything the module-install flow remembers between screens, in one place to forget.
  *
- * <p><b>Why this exists.</b> The flow keeps two stores and each was only cleared at the
- * moment it happened to be finished with: {@link ModuleWishlist} when the batch is handed
- * to the engine, {@link ModuleBatch} when the install index reaches the library. Neither is
- * cleared when the <em>system</em> goes away, so both outlived a wipe:
+ * <p><b>Why this exists.</b> {@link ModuleWishlist} is only cleared when the batch is handed
+ * to the engine, not when the <em>system</em> goes away, so it outlived a wipe: a stale
+ * wishlist is a scheduled install that survived the box it was scheduled against. At best it
+ * repeats work the new tier already shipped; at worst it runs a runrole nobody asked for in
+ * this run.
  *
- * <ul>
- *   <li>a stale {@link ModuleBatch} made the install index draw a row for a module from a
- *       previous, unrelated install — "Books reader" appearing in a run that never asked for
- *       it. Worse than cosmetic: {@code SetupProgressActivity.moduleInSession()} latches on
- *       it, and that decides whether the index becomes a gate, whether "Run in background"
- *       is offered, and whether the server restart is awaited;</li>
- *   <li>a stale {@link ModuleWishlist} is a scheduled install that survived the box it was
- *       scheduled against. At best it repeats work the new tier already shipped; at worst it
- *       runs a runrole nobody asked for in this run.</li>
- * </ul>
+ * <p>The ordered list of a running batch is not stored here or anywhere on disk: the queue
+ * state carries it ({@code ModuleQueueState.batch}) and it ends with the run. A stored copy
+ * outlived its run and made the install index wait for a queue that was not running.
  *
  * <p>The content side already had this — four wishlists behind {@code PendingContent} — and
- * these two were simply not in that enumeration, because a module install is not content.
- * Rather than teach two more call sites to list them, they are cleared together here, and
- * both facades sit behind {@code PendingWork} so no caller enumerates anything.
+ * the module wishlist was not in that enumeration, because a module install is not content.
+ * Rather than teach more call sites to list it, it is cleared here, and both facades sit
+ * behind {@code PendingWork} so no caller enumerates anything.
  *
  * <p><b>Not {@code HiddenModules}</b>, which also persists module keys. That one records which
  * modules the user chose not to see on Home — a preference about the app, not work arranged
@@ -51,11 +45,6 @@ public final class ModuleInstallState {
     private ModuleInstallState() {
     }
 
-    /** Whether either persisted store still holds something. */
-    public static boolean any(Context ctx) {
-        return ctx != null && (ModuleWishlist.has(ctx) || ModuleBatch.has(ctx));
-    }
-
     /**
      * Forgets both: what was scheduled, and what a previous run was installing.
      *
@@ -68,11 +57,10 @@ public final class ModuleInstallState {
             return;
         }
         Context app = ctx.getApplicationContext();
-        // Unconditional: asking first cost two SharedPreferences reads purely to decide
-        // whether to log, and one caller is the wizard's onCreate — main-thread disk for a
-        // message. Both clears are idempotent, so there is nothing to guard.
+        // Unconditional: asking first cost a SharedPreferences read purely to decide whether
+        // to log, and one caller is the wizard's onCreate: main-thread disk for a message.
+        // The clear is idempotent, so there is nothing to guard.
         ModuleWishlist.clear(app);
-        ModuleBatch.clear(app);
 
         // ADFA-5074: and the queue's own verdict, which is held in memory for the life of the
         // process. A finished install leaves it on DONE, and the install index reads that phase
@@ -87,6 +75,6 @@ public final class ModuleInstallState {
         if (!queue.isRunning()) {
             queue.postIdle();
         }
-        Log.i(TAG, "module install state discarded (scheduled list, batch, queue verdict)");
+        Log.i(TAG, "module install state discarded (scheduled list, queue verdict)");
     }
 }

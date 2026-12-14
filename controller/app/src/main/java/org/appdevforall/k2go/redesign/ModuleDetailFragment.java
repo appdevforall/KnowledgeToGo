@@ -228,7 +228,8 @@ public class ModuleDetailFragment extends Fragment {
                     // that dropped the user on the hub, which during an install only shows "Adding content"
                     // with no route to the progress (the bug seen retrying from Module management).
                     schedule.setOnClickListener(v -> ModuleRetry.fire(v, c.key(), () -> {
-                        if (isAdded()) startActivity(new android.content.Intent(requireContext(), SetupProgressActivity.class));
+                        if (isAdded()) startActivity(new android.content.Intent(requireContext(), SetupProgressActivity.class)
+                                .putExtra(SetupProgressActivity.EXTRA_MODULE_RUN, true));
                     }));
                     schedule.setVisibility(View.VISIBLE);
                     installNowBtn.setText(R.string.k2go_setup_back);

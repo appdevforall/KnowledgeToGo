@@ -8,8 +8,8 @@
  *               status line that follows the module queue for THIS module (queued / installing / done
  *               / failed), and the collapsible LogRepository terminal (the real Ansible output — a
  *               single shared stream, dominated by the module currently running). The module's state
- *               is derived from the durable batch order (ModuleBatch) + the queue (ModuleQueueState),
- *               since the queue only reports the current module + how many remain.
+ *               is derived from the queue (ModuleQueueState), which carries the ordered batch of the
+ *               current run.
  * ============================================================================
  */
 package org.appdevforall.k2go.redesign;
@@ -150,20 +150,11 @@ public class ModuleInstallFragment extends Fragment {
             return;
         }
         // Not current and not done: either already processed (earlier in the batch) or still queued.
-        String[] batch = ModuleBatch.keys(requireContext());
-        int me = indexOf(batch, key);
-        int cur = indexOf(batch, mq.currentModule);
-        if (me >= 0 && cur >= 0 && me < cur) {
+        if (mq.passed(key)) {
             status.setText(getString(R.string.k2go_mod_phase_done));   // the queue moved past this one
         } else {
             status.setText(getString(R.string.k2go_mod_phase_queued));
         }
-    }
-
-    private static int indexOf(String[] arr, String v) {
-        if (arr == null || v == null) return -1;
-        for (int i = 0; i < arr.length; i++) if (v.equals(arr[i])) return i;
-        return -1;
     }
 
     /** K2GO-374: seed the panel's deque from the current log snapshot when it is expanded. */

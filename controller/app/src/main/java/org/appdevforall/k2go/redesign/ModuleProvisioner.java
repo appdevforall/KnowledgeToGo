@@ -73,23 +73,20 @@ public final class ModuleProvisioner {
                     + " (" + modules.length + " module(s) still banked)");
             return verdict;
         }
-        // Record the ordered batch and hand it to the queue engine — via the one startBatch path, so
-        // the install index always has its rows (the queue only reports current + remaining).
+        // Hand the batch to the queue engine via the one startBatch path; the queue publishes the
+        // ordered list, so the install index has its rows.
         startBatch(app, modules, null);
         Log.i(TAG, "module drain: handed " + modules.length + " module(s) to InstallService");
-        // Handed off; the module-queue owns the run from here. Wishlist cleared; the batch persists
-        // until the index sees the run finish.
+        // Handed off; the module-queue owns the run from here.
         ModuleWishlist.clear(app);
         return verdict;
     }
 
     /**
-     * ADFA-4898: the single entry point that starts a module batch. Saves the ordered batch so the
-     * install index renders a row per module (the queue only reports current + remaining), then hands
-     * the keys to InstallService. Every caller — the wishlist {@link #drain} and the user-confirmed
-     * Retry ({@code InstallService.retryModules}) — goes through here, so nothing can start the
-     * runroles without the batch the index needs. A raw ACTION_START_MODULES that skipped the save
-     * left the index empty ("Finishing setup" with no rows); centralising it makes that unrepresentable.
+     * ADFA-4898: the single entry point that starts a module batch. Hands the ordered keys to
+     * InstallService, which publishes them in the queue state (ModuleQueueState.batch) for the run, so
+     * the install index renders a row per module. Every caller (the wishlist {@link #drain} and the
+     * user-confirmed Retry, {@code InstallService.retryModules}) goes through here.
      *
      * @param extras optional intent extras (maps carries its retained per-layer selection here); null otherwise.
      */
@@ -98,7 +95,6 @@ public final class ModuleProvisioner {
         final Context app = ctx.getApplicationContext();
         // K2GO-593: Forgejo downloads before the server stop, so it is the first row of the batch.
         modules = org.appdevforall.k2go.install.domain.ForgejoBinaryPin.downloadFirst(modules);
-        ModuleBatch.save(app, modules);
         // K2GO-592: every Forgejo install owes its seed (admin account, org, repos), whatever screen
         // scheduled it. Banked before the queue starts, so the install index sees it when the batch ends.
         if (ForgejoSeedRule.owedBy(modules)) ForgejoInstallPrefs.bankSeed(app);

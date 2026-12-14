@@ -75,6 +75,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     /** K2GO-422: this run is a post-install Forgejo repo seed (the "Install repos" button), so the
      *  index tracks and waits on the seed even though there is no module install this run. */
     public static final String EXTRA_FORGEJO_SEED = "forgejoSeed";
+    /** The caller just started a module run (a Retry outside this screen). The queue publishes the
+     *  run a moment later, so this latches the module stage for the first render. */
+    public static final String EXTRA_MODULE_RUN = "moduleRun";
 
     private static final long REDIRECT_MS = 3000L;
     // K2GO-434: READY_POLL_MS / MAPS_START_TIMEOUT_MS / SERVER_UP_TIMEOUT_MS / SLOW_AFTER_POLLS moved to
@@ -117,6 +120,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 findViewById(R.id.k2go_preparing), this, () -> !isFinishing());
         // K2GO-422: launched by the "Install repos" button, so this run tracks the post-install seed.
         postInstallSeed = getIntent() != null && getIntent().getBooleanExtra(EXTRA_FORGEJO_SEED, false);
+        // Only on a new launch: an Activity restored after the process died gets its old Intent back,
+        // and that run is gone with the process.
+        if (s == null) latchModuleRun(getIntent());
 
         dot = findViewById(R.id.k2go_sp_dot);
         statusText = findViewById(R.id.k2go_sp_status);
@@ -231,6 +237,11 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             return;
         }
         setIntent(intent);
+        latchModuleRun(intent);
+    }
+
+    private void latchModuleRun(@Nullable android.content.Intent intent) {
+        runScope.latchModule(intent != null && intent.getBooleanExtra(EXTRA_MODULE_RUN, false));
     }
 
     @Override
@@ -359,15 +370,16 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 || (ModuleQueueRepository.get().isRunning() && "maps".equals(mq.currentModule)));
     }
 
-    /** ADFA-4842: is a non-maps proot module batch part of THIS session? Latched from the durable
-     *  batch (ModuleBatch) + provisioner + a running queue on a non-maps module, so a reopened index
-     *  still renders the module rows and reaches completion. */
+    /** ADFA-4842: is a non-maps proot module batch part of THIS session? Latched from this screen's
+     *  own drain, the provisioner, the launch extra, or a running queue whose run has a non-maps
+     *  module, so an index reopened during the run still renders the module rows and reaches
+     *  completion. Not from a stored list: a list that outlives its run latched a later, unrelated
+     *  run and kept it waiting for a queue that was not running. */
     private boolean moduleInSession() {
         ModuleQueueState mq = ModuleQueueRepository.get().current();
         return runScope.latchModule(pipeline.moduleLaunched() || pipeline.moduleStartFailed()
                 || ModuleProvisioner.hasPending(this)
-                || ModuleBatch.has(this)
-                || (ModuleQueueRepository.get().isRunning() && mq.currentModule != null && !"maps".equals(mq.currentModule)));
+                || (mq.isRunning() && mq.hasModule()));
     }
 
     /** K2GO-423: a Forgejo seed belongs to THIS session — a seed is banked, or its service is running.
@@ -439,7 +451,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         // ADFA-4900: maps (proot) runs first in the pipeline, so its row leads the list.
         if (mapsShown) sections.addView(mapsRow());
         // ADFA-4842: one row per module in the batch (proot), each tappable to its install detail.
-        if (moduleShown) for (String k : ModuleBatch.keys(this)) sections.addView(moduleRow(k));
+        if (moduleShown) for (String k : ModuleQueueRepository.get().current().batch) sections.addView(moduleRow(k));
         // ADFA-4954: session and banked count come from the pass snapshot, so a row can no
         // longer be drawn from a different reading than the one that decided to show it.
         boolean zimSession = content.hasSession(ContentType.ZIM);
@@ -1069,8 +1081,8 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         return row;
     }
 
-    /** ADFA-4842: one module's row in the batch. State is derived from the durable batch order plus
-     *  the queue: earlier-than-current = done, current = installing, later = queued; failed modules
+    /** ADFA-4842: one module's row in the batch. State is derived from the run's batch order in the
+     *  queue state: earlier-than-current = done, current = installing, later = queued; failed modules
      *  come from failedModules; on queue DONE every non-failed module is done. Tappable once started;
      *  opens the shared module install detail (its live Ansible terminal). */
     private View moduleRow(String key) {
@@ -1082,9 +1094,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         boolean queueDone = mq.phase == ModuleQueueState.Phase.DONE;
         boolean running = !queueDone && !failed && key.equals(mq.currentModule)
                 && mq.phase == ModuleQueueState.Phase.RUNNING;
-        String[] batch = ModuleBatch.keys(this);
-        int me = indexOf(batch, key), cur = indexOf(batch, mq.currentModule);
-        boolean done = !failed && (queueDone || (me >= 0 && cur >= 0 && me < cur));
+        boolean done = !failed && (queueDone || mq.passed(key));
         boolean started = running || done || failed;
 
         LinearLayout row = new LinearLayout(this);
@@ -1136,12 +1146,6 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         row.addView(chev, new LinearLayout.LayoutParams(px(24), px(24)));
         if (started) row.setOnClickListener(v -> detailHost.openDetail("mod:" + key));
         return row;
-    }
-
-    private static int indexOf(String[] arr, String v) {
-        if (arr == null || v == null) return -1;
-        for (int i = 0; i < arr.length; i++) if (v.equals(arr[i])) return i;
-        return -1;
     }
 
     private View indicator(boolean sess, boolean complete, int failed) {
@@ -1215,8 +1219,6 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     private void goHome(boolean clearSessions) {
         cancelRedirect();
         if (clearSessions) { ZimDownloadService.finishSession(); BooksDownloadService.finishSession(); KolibriSeedService.finishSession(); org.appdevforall.k2go.forgejo.presentation.ForgejoSeedService.finishSession(); }
-        ModuleBatch.clear(this);   // ADFA-4842: this run's module batch is done
-
         // ADFA-4919: the natural end of installing is the Library — go there directly and clear the
         // install screens above it. Both the wizard and Get More launch from LibraryActivity, so
         // CLEAR_TOP + SINGLE_TOP lands on the existing Library (dropping Get More + this index).
