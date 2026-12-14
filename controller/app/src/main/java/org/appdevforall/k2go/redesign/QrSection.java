@@ -182,7 +182,7 @@ public final class QrSection {
 
             // Trailing Copy: icon-only for EVERY value. The word "Copy" stole width from a long URL/IP
             // (it capped the autosize), so the URL uses the same icon-only slot as the creds.
-            chip.addView(copyIconButton(ctx, value));
+            chip.addView(copyIconButton(ctx, value, label));
 
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -194,11 +194,15 @@ public final class QrSection {
     }
 
     /** ADFA-5236: icon-only Copy for short values (Wi-Fi, password). 48dp target, tooltip + a11y. */
-    private ImageView copyIconButton(Context ctx, String value) {
+    private ImageView copyIconButton(Context ctx, String value, String label) {
         ImageView iv = new ImageView(ctx);
         iv.setImageResource(R.drawable.ic_content_copy);
         iv.setScaleType(ImageView.ScaleType.CENTER);
-        CharSequence d = ctx.getString(android.R.string.copy);
+        // K2GO-486: name the Copy button by its field label (never the value: a password must not
+        // be read aloud), so TalkBack tells two Copy buttons apart.
+        CharSequence d = label != null
+                ? ctx.getString(R.string.k2go_copy_field, label)
+                : ctx.getString(android.R.string.copy);
         iv.setContentDescription(d);
         androidx.appcompat.widget.TooltipCompat.setTooltipText(iv, d);
         iv.setBackground(ripple(ctx));
