@@ -421,6 +421,17 @@ catalog, in every language, from the categories screen and from the screen of on
   the screen of one category every pick (own or other category) waits for "Add to selection", and
   leaving without the button drops the picks.
 
+**Slice (K2GO-93): ZIM Medicine category (`org.appdevforall.k2go.zimcatalog`)**
+The medical references of several mirror directories show together under one category.
+
+- `domain/ZimCategoryRule` (pure JVM): the category that the screens show for one catalog file:
+  "medicine" for the chosen medical references, else the mirror directory. Unit-tested, also
+  against the baked catalog (`ZimCategoryRuleCatalogTest`).
+- **Seams:** `KiwixCatalog.loadCsv` files an entry under its category and keeps the mirror
+  directory in `"dir"`. `ZimSelection.resolve` builds the download id from that directory, and
+  resolves a key saved under the old category. `KiwixGroups` and `KiwixCategories` add the group
+  and the card.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

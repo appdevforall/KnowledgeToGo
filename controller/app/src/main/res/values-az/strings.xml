@@ -1753,4 +1753,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEQORİYALAR</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAYLLARI</string>
     <string name="k2go_zsearch_count">Nəticələr: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Tibb</string>
+    <string name="k2go_zim_grp_medicine_hdr">TİBB VƏ SAĞLAMLIQ</string>
 </resources>

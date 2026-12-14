@@ -61,8 +61,15 @@ public final class ZimProvisioner {
             String key = o.optString("key", "");
             ZimSelection.Item it = ZimSelection.resolve(catalog, key);
             if (it == null) continue;
-            keys.add(key);      // wishlist key ("project|lang|flavour") — dropped per-item once done
-            files.add(it.id);   // "<project>/<file>" (ADFA-5042)
+            // Two keys can name one file: a key saved before the file moved to "medicine" and a new
+            // pick of it there. Send the file once and drop the extra key, so it does not come back.
+            if (files.contains(it.id)) {
+                Log.i(TAG, "zim drain: " + it.id + " is already in this run; dropped a second order for it");
+                ZimWishlist.remove(app, key);
+                continue;
+            }
+            keys.add(key);     // wishlist key ("project|lang|flavour") — dropped per-item once done
+            files.add(it.id);   // "<mirror dir>/<file>" (ADFA-5042)
             labels.add(ZimItemLabel.of(it.project,
                     it.entry.optString("creator"), it.entry.optString("flavour")));
             bytes.add(it.entry.optLong("size", o.optLong("bytes", 0)));

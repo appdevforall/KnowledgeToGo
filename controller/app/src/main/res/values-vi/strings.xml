@@ -1732,4 +1732,6 @@
     <string name="k2go_zsearch_hdr_categories">DANH MỤC</string>
     <string name="k2go_zsearch_hdr_files">TỆP ZIM</string>
     <string name="k2go_zsearch_count">Kết quả: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Y học</string>
+    <string name="k2go_zim_grp_medicine_hdr">Y HỌC VÀ SỨC KHỎE</string>
 </resources>

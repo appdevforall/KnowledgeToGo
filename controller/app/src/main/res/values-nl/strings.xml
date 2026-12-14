@@ -1733,4 +1733,6 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIEËN</string>
     <string name="k2go_zsearch_hdr_files">ZIM-BESTANDEN</string>
     <string name="k2go_zsearch_count">Resultaten: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Geneeskunde</string>
+    <string name="k2go_zim_grp_medicine_hdr">GENEESKUNDE EN GEZONDHEID</string>
 </resources>

@@ -1739,4 +1739,6 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORI</string>
     <string name="k2go_zsearch_hdr_files">FILE ZIM</string>
     <string name="k2go_zsearch_count">Hasil: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Kedokteran</string>
+    <string name="k2go_zim_grp_medicine_hdr">KEDOKTERAN &amp; KESEHATAN</string>
 </resources>

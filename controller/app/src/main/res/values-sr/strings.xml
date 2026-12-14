@@ -1747,4 +1747,6 @@
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИЈЕ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ДАТОТЕКЕ</string>
     <string name="k2go_zsearch_count">Резултати: %1$d</string>
+    <string name="k2go_zim_grp_medicine">Медицина</string>
+    <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДРАВЉЕ</string>
 </resources>
