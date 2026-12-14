@@ -1732,10 +1732,7 @@
     <string name="k2go_settings_send_feedback_sub">সমস্যা জানান বা আমাদের একটি ধারণা পাঠান</string>
     <string name="k2go_feedback_show_button">প্রতিটি স্ক্রিনে মতামত বোতাম দেখান</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi বন্ধ আছে</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct-এর জন্য এটি চালু থাকা দরকার। অন্যথায় হটস্পট প্রতিটি সেশনে আলাদা নাম এবং পাসওয়ার্ড ব্যবহার করে।</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi চালু করুন, অথবা Android হটস্পট ব্যবহার করুন।</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi চালু করুন</string>
-    <string name="k2go_hotspot_use_android">Android হটস্পট ব্যবহার করুন</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct-এর জন্য Wi-Fi চালু থাকা দরকার। Wi-Fi বন্ধ থাকলে হটস্পট একটি অস্থায়ী নাম এবং পাসওয়ার্ড ব্যবহার করে।</string>
     <string name="k2go_netpolicy_switched_title_wifi">এই Wi-Fi নেটওয়ার্কের ডেটা সীমা আছে</string>
     <string name="k2go_netpolicy_switched_title_other">আপনার ডিভাইস ডেটা সীমাযুক্ত একটি সংযোগে আছে</string>

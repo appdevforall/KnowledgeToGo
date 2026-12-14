@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">Ein Problem melden oder uns eine Idee senden</string>
     <string name="k2go_feedback_show_button">Feedback-Schaltfläche auf jedem Bildschirm anzeigen</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi ist aus</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct benötigt es eingeschaltet. Andernfalls verwendet der Hotspot in jeder Sitzung einen anderen Namen und ein anderes Passwort.</string>
     <string name="k2go_hotspot_wifi_off_hint">Schalten Sie Wi-Fi ein oder verwenden Sie den Android-Hotspot.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi einschalten</string>
-    <string name="k2go_hotspot_use_android">Android-Hotspot verwenden</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct erfordert eingeschaltetes Wi-Fi. Bei ausgeschaltetem Wi-Fi verwendet der Hotspot einen temporären Namen und ein temporäres Passwort.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Dieses WLAN hat ein Datenlimit</string>
     <string name="k2go_netpolicy_switched_title_other">Ihr Gerät nutzt eine Verbindung mit Datenlimit</string>

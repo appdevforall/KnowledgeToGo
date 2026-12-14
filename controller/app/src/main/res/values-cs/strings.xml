@@ -1728,10 +1728,7 @@
     <string name="k2go_settings_send_feedback_sub">Nahlaste problém nebo nám pošlete nápad</string>
     <string name="k2go_feedback_show_button">Zobrazit tlačítko zpětné vazby na každé obrazovce</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi je vypnutá</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct ji potřebuje zapnutou. Jinak hotspot použije v každé relaci jiný název a heslo.</string>
     <string name="k2go_hotspot_wifi_off_hint">Zapněte Wi-Fi nebo použijte hotspot systému Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Zapnout Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Použít hotspot systému Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct vyžaduje zapnutou Wi-Fi. Když je Wi-Fi vypnutá, hotspot použije dočasný název a heslo.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Tato síť Wi-Fi má datový limit</string>
     <string name="k2go_netpolicy_switched_title_other">Vaše zařízení je na připojení s datovým limitem</string>

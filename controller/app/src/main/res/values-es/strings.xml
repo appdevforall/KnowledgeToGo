@@ -1796,10 +1796,7 @@
     <string name="k2go_settings_send_feedback_sub">Reporta un problema o envíanos una idea</string>
     <string name="k2go_feedback_show_button">Mostrar el botón de comentarios en cada pantalla</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi apagado</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct lo necesita encendido. Si no, el hotspot usa un nombre y una contraseña distintos en cada sesión.</string>
     <string name="k2go_hotspot_wifi_off_hint">Enciende el Wi-Fi, o usa el hotspot de Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Encender Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Usar hotspot de Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct necesita el Wi-Fi encendido. Con el Wi-Fi apagado, el hotspot usa un nombre y una contraseña temporales.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Esta red Wi-Fi tiene un límite de datos</string>
     <string name="k2go_netpolicy_switched_title_other">Tu dispositivo está en una conexión con límite de datos</string>

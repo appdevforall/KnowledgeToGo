@@ -1985,13 +1985,10 @@
     <!-- Dialog title: shown when the user starts sharing with Wi-Fi off. -->
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi is off</string>
     <!-- Dialog body: why Wi-Fi matters here. -->
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct needs it on. Otherwise the hotspot uses a different name and password each session.</string>
     <!-- Status line under the QR slot while the prompt is up. -->
     <string name="k2go_hotspot_wifi_off_hint">Turn on Wi-Fi, or use the Android hotspot.</string>
     <!-- Dialog button: opens the system Wi-Fi control. -->
-    <string name="k2go_hotspot_turn_on_wifi">Turn on Wi-Fi</string>
     <!-- Dialog button: share over the Android hotspot with a per-session name and password. -->
-    <string name="k2go_hotspot_use_android">Use Android hotspot</string>
     <!-- Settings > Hotspot: a static note under the customize hint. -->
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct needs Wi-Fi on. With Wi-Fi off, the hotspot uses a temporary name and password.</string>
     <!-- K2GO-590: title of the metered network notice when the metered network is a Wi-Fi (usually the hotspot of another phone, or a Wi-Fi that the user marked as metered). -->

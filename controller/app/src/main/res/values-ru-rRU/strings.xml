@@ -1797,10 +1797,7 @@
     <string name="k2go_settings_send_feedback_sub">Сообщите о проблеме или отправьте нам идею</string>
     <string name="k2go_feedback_show_button">Показывать кнопку отзыва на каждом экране</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi выключен</string>
-    <string name="k2go_hotspot_wifi_off_body">Для Wi-Fi Direct он должен быть включён. Иначе точка доступа использует другое имя и пароль в каждом сеансе.</string>
     <string name="k2go_hotspot_wifi_off_hint">Включите Wi-Fi или используйте точку доступа Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Включить Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Использовать точку доступа Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Для Wi-Fi Direct нужен включённый Wi-Fi. При выключенном Wi-Fi точка доступа использует временное имя и пароль.</string>
     <string name="k2go_netpolicy_switched_title_wifi">У этой сети Wi-Fi есть лимит трафика</string>
     <string name="k2go_netpolicy_switched_title_other">Устройство использует подключение с лимитом трафика</string>

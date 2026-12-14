@@ -1720,10 +1720,7 @@
     <string name="k2go_settings_send_feedback_sub">Segnala un problema o inviaci un\'idea</string>
     <string name="k2go_feedback_show_button">Mostra il pulsante del feedback in ogni schermata</string>
     <string name="k2go_hotspot_wifi_off_title">Il Wi-Fi è disattivato</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct lo richiede attivo. Altrimenti l\'hotspot usa un nome e una password diversi a ogni sessione.</string>
     <string name="k2go_hotspot_wifi_off_hint">Attiva il Wi-Fi oppure usa l\'hotspot Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Attiva Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Usa l\'hotspot Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct richiede il Wi-Fi attivo. Con il Wi-Fi disattivato, l\'hotspot usa un nome e una password temporanei.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Questa rete Wi-Fi ha un limite di dati</string>
     <string name="k2go_netpolicy_switched_title_other">Il tuo dispositivo usa una connessione con un limite di dati</string>

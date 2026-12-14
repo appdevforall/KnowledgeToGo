@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">报告问题或向我们发送想法</string>
     <string name="k2go_feedback_show_button">在每个屏幕上显示反馈按钮</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi 已关闭</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct 需要开启它。否则热点每次会话都会使用不同的名称和密码。</string>
     <string name="k2go_hotspot_wifi_off_hint">开启 Wi-Fi，或使用 Android 热点。</string>
-    <string name="k2go_hotspot_turn_on_wifi">开启 Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">使用 Android 热点</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct 需要开启 Wi-Fi。关闭 Wi-Fi 时，热点会使用临时名称和密码。</string>
     <string name="k2go_netpolicy_switched_title_wifi">此 Wi-Fi 网络有流量限制</string>
     <string name="k2go_netpolicy_switched_title_other">您的设备正在使用有流量限制的连接</string>

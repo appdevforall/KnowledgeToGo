@@ -1721,10 +1721,7 @@
     <string name="k2go_settings_send_feedback_sub">Повідомте про проблему або надішліть нам ідею</string>
     <string name="k2go_feedback_show_button">Показувати кнопку відгуку на кожному екрані</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi вимкнено</string>
-    <string name="k2go_hotspot_wifi_off_body">Для Wi-Fi Direct його потрібно ввімкнути. Інакше точка доступу використовує іншу назву та пароль у кожному сеансі.</string>
     <string name="k2go_hotspot_wifi_off_hint">Увімкніть Wi-Fi або скористайтеся точкою доступу Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Увімкнути Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Використати точку доступу Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Для Wi-Fi Direct потрібен увімкнений Wi-Fi. Коли Wi-Fi вимкнено, точка доступу використовує тимчасову назву та пароль.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ця мережа Wi-Fi має ліміт даних</string>
     <string name="k2go_netpolicy_switched_title_other">Пристрій використовує підключення з лімітом даних</string>

@@ -1796,10 +1796,7 @@
     <string name="k2go_settings_send_feedback_sub">कोई समस्या बताएँ या हमें कोई सुझाव भेजें</string>
     <string name="k2go_feedback_show_button">हर स्क्रीन पर फ़ीडबैक बटन दिखाएँ</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi बंद है</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct को इसके चालू होने की ज़रूरत है. अन्यथा हॉटस्पॉट हर सत्र में अलग नाम और पासवर्ड इस्तेमाल करता है.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi चालू करें, या Android हॉटस्पॉट इस्तेमाल करें.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi चालू करें</string>
-    <string name="k2go_hotspot_use_android">Android हॉटस्पॉट इस्तेमाल करें</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct को Wi-Fi चालू होना ज़रूरी है. Wi-Fi बंद होने पर हॉटस्पॉट अस्थायी नाम और पासवर्ड इस्तेमाल करता है.</string>
     <string name="k2go_netpolicy_switched_title_wifi">इस Wi-Fi नेटवर्क की डेटा सीमा है</string>
     <string name="k2go_netpolicy_switched_title_other">आपका डिवाइस डेटा सीमा वाले कनेक्शन पर है</string>
