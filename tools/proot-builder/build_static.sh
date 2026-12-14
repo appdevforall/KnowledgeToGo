@@ -482,10 +482,14 @@ TIME64ENTER
     #    for each libc clock read cost 0.4 to 2 ms and kept PRoot at 60 to 75 % of one core
     #    (32-bit library: Galaxy S7 Linux 3.18, Q8 Linux 4.14).
     grep -q 'FILTER_LOW_PC' "$SYSD/seccomp.h" || { echo "!! [IIAB] proot-seccomp-low-pc.patch not applied"; exit 1; }
-    #    merge_filtered_sysnums() merges the flags of a syscall with OR: if an extension also
-    #    traced 403 or 407, FILTER_LOW_PC would limit that trace too. Stop the build instead.
-    ! grep -rqE 'PR_clock_(gettime64|nanosleep_time64)' "$TERMUX_PKG_SRCDIR/src/extension" \
-        || { echo "!! [IIAB] an extension traces clock_gettime64 or clock_nanosleep_time64: check FILTER_LOW_PC"; exit 1; }
+    #    merge_filtered_sysnums() merges the flags of a syscall with OR: if PRoot (proot_sysnums)
+    #    or an extension also traced 403 or 407, FILTER_LOW_PC would limit that trace too. Stop
+    #    the build instead. (No grep -q in the pipe: with pipefail, SIGPIPE hides a match.)
+    [ -d "$TERMUX_PKG_SRCDIR/src/extension" ] || { echo "!! [IIAB] src/extension not found: check the K2GO-645 trace guard"; exit 1; }
+    if grep -rhE 'PR_clock_(gettime64|nanosleep_time64)' "$TERMUX_PKG_SRCDIR/src/extension" "$SYSD/seccomp.c" \
+        | grep -v 'FILTER_LOW_PC' > /dev/null; then
+        echo "!! [IIAB] PRoot already traces clock_gettime64 or clock_nanosleep_time64: check FILTER_LOW_PC"; exit 1
+    fi
     grep -q 'K2GO-607: 403 and 407' "$SYSD/seccomp.c" \
         || { awk '/^\tstatus = set_seccomp_filters\(filtered_sysnums\);$/ && !p {
                 print "\t/* K2GO-607: 403 and 407 of the 32-bit ABIs, only when the kernel"
@@ -504,6 +508,11 @@ TIME64ENTER
                 print "\t}"
                 print ""
                 p=1 } { print }' "$SYSD/seccomp.c" > "$SYSD/seccomp.c.tmp" && mv "$SYSD/seccomp.c.tmp" "$SYSD/seccomp.c"; }
+    #    The marker above is the same as before K2GO-645: check the flags, not only the marker.
+    for k645_sysnum in PR_clock_nanosleep_time64 PR_clock_gettime64; do
+        grep -q "{ $k645_sysnum, FILTER_LOW_PC }," "$SYSD/seccomp.c" \
+            || { echo "!! [IIAB] seccomp.c: $k645_sysnum is not traced with FILTER_LOW_PC"; exit 1; }
+    done
     grep -q '^bool kernel_has_time64_syscalls(void);' "$SYSD/seccomp.c" \
         || sed -i 's|^#include "syscall/seccomp.h"$|&\nbool kernel_has_time64_syscalls(void); /* tracee/seccomp.c, K2GO-607 */|' "$SYSD/seccomp.c"
     #    The child builds the filter after PTRACE_TRACEME, so its uname(2) is traced, and -k
