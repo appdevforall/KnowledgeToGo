@@ -19,4 +19,10 @@
     <string name="k2go_auth_pw_copied" translatable="false">Password copied</string>
     <string name="k2go_auth_pw_randomized" translatable="false">A new random password was set.</string>
     <string name="k2go_auth_pw_not_generated" translatable="false">This password cannot be shown.</string>
+    <string name="k2go_auth_notice_resolve" translatable="false">Make passwords random</string>
+    <string name="k2go_auth_resolve_working_title" translatable="false">Securing the passwords</string>
+    <string name="k2go_auth_resolve_working_msg" translatable="false">Setting a new random password for each service. This can take a minute...</string>
+    <string name="k2go_auth_provisioned_title" translatable="false">Your box is protected</string>
+    <string name="k2go_auth_provisioned_msg" translatable="false">Each service now has its own random password. To view, change or reset them, go to Settings > Authentication.</string>
+    <string name="k2go_auth_provisioned_ok" translatable="false">Got it</string>
 </resources>
