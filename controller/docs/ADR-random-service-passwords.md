@@ -5,6 +5,7 @@
 - Ticket: K2GO-XXXX (draft, not yet created; see the ticket draft next to this file)
 - Author: AppDevForAll
 - Reverses: ADFA-5044 (the UI never shows a custom service password)
+- Open sub-decisions resolved by the maintainer on 2026-12-14; folded into the Decision below.
 
 ## Decision in one line
 
@@ -74,14 +75,25 @@ the box confirms the stored copy signs in (in sync). It never shows a password t
    box created it, the user has never seen it, and the user must be able to learn it to use the
    service.
 
-5. The start-up reminder gains a one-tap "Resolve" action. It randomizes every affected service at
-   once (one `randomizePassword` per service, in sequence), then shows the new values, each already
-   verified in sync. Randomizing again is the cheap answer to a leak: if someone copied a password,
-   the user taps Resolve or "Randomize again", copies the new values, and the old copy is now dead.
+5. Randomize at provisioning. On a fresh box, after the services are seeded and reachable, K2Go
+   randomizes every service password, then shows an acknowledge dialog only: it is informative, not
+   an action. It says the box is protected with different random passwords, and that the user can
+   view, change or reset them in Settings > Authentication. The factory-password reminder then does
+   not appear on a fresh box; it appears only on an older box, after a reset to factory, or for a
+   service added later.
 
-6. "Reset to factory default" stays (it already exists through `resetPassword`). It puts the
-   published default back, so it re-exposes the strictly worse state and makes the factory-password
-   reminder return. It therefore keeps a destructive confirm that names the exposure in plain words.
+6. The existing start-up reminder stays, and gains a one-tap "Resolve" action for the cases where it
+   still appears (point 5). Resolve randomizes every affected service at once (one
+   `randomizePassword` per service, in sequence), then shows the new values, each already verified
+   in sync. The existing dismiss ("not now, do not show again", the `factoryRemindersOff` store)
+   stays, so a user who does not want to act now can hide it. Randomizing again is the cheap answer
+   to a leak: if someone copied a password, the user taps Resolve or "Randomize again", copies the
+   new values, and the old copy is now dead.
+
+7. "Reset to factory default" stays for version 1 (it already exists through `resetPassword`; reuse
+   what exists, few changes). It puts the published default back, so it re-exposes the strictly
+   worse state and makes the factory-password reminder return. It therefore keeps a destructive
+   confirm that names the exposure in plain words. A later version may revisit it.
 
 ### Why this reverses ADFA-5044
 
@@ -130,11 +142,11 @@ Pros: keeps ADFA-5044 unchanged; no reveal surface. Cons: leaves the public defa
 default; gives the user no way to see the strong value the box could have made, so most boxes stay
 on the published password. The maintainer rejected this in favor of Option A.
 
-## Reveal transport (one open sub-decision, recommended here)
+## Reveal transport (decided 2026-12-14: the dedicated endpoint)
 
 Two ways to return the value only when in sync:
 
-- Recommended: a dedicated reveal that the user triggers (for example
+- Chosen: a dedicated reveal that the user triggers (for example
   `GET /credentials/:service/reveal`). It runs one in-sync sign-in and returns the value only when
   the state is `ok` and the entry is app-generated, else a `409` (`mismatch`) or a not-generated
   error. The secret appears only in the response to an explicit user action, so exposure is least.
@@ -147,13 +159,12 @@ Two ways to return the value only when in sync:
 
 ## Consequences
 
-- Easier: a fresh box no longer runs on a world-known password (when randomize runs at provisioning,
-  see the plan); the user can view, copy and rotate each password; a leak has a one-tap answer.
+- Easier: a fresh box no longer runs on a world-known password: randomize runs at provisioning
+  (point 5); the user can view, copy and rotate each password; a leak has a one-tap answer.
 - Harder: the reveal is a new path that must stay gated on the live in-sync fact and on app-generated
   provenance. A future change near `credentials.ts` or `passwords.ts` must not reveal a value on a
   stored flag, and must not reveal a manual override.
-- To revisit: whether to randomize at provisioning (so the factory reminder never appears) or only
-  on the Resolve button; whether to keep "reset to factory default"; the reveal transport above.
-  These stay open for the maintainer (see the plan's open-decisions list).
+- To revisit (later version, not version 1): whether to keep "reset to factory default" as it is, or
+  change it; the maintainer chose to keep it unchanged for version 1 (point 7).
 - Follow-up when accepted: on a real ticket and a PR this ADR moves to Status Accepted and is
   renamed `ADR-K2GO-XXXX-random-service-passwords.md`, and the dash-node version bumps per K2G-2.

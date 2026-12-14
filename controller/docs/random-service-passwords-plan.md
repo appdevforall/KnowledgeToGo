@@ -49,10 +49,10 @@ Ground truth in the code today:
      distinct code when the entry is not app-generated, `503` on unreachable.
    - Do not fold the value into `GET /credentials/:service/status` (the start-up poll), to keep the
      secret out of a response the user did not ask to reveal (ADR, reveal transport).
-   - Leave `describeCredential` for the non-secret view (username, origin, isDefault). Decide whether
-     to drop its ADFA-5044 factory-password prefill: under the new model the factory default is
-     rarely in place, so the prefill is mostly dead; dropping it completes the reversal. Keep it only
-     if a current sign-in form still needs it (check callers of `describeCredential.password`).
+   - Leave `describeCredential` as it is (decided: minimal change). The new reveal goes through the
+     dedicated endpoint, not through `describeCredential`, so `describeCredential` needs no change:
+     it keeps returning only the non-secret view plus, for the public factory default, the ADFA-5044
+     prefill (harmless, the default is public). Do not touch it unless a caller forces it.
 
 5. "Randomize all" convenience:
    - Either an app loop of per-service `randomize` calls (simplest, the per-service lock stays), or a
@@ -92,11 +92,12 @@ Ground truth in the code today:
      destructive) names the exposure ("this puts back the published password that everyone knows; the
      reminder will return").
 
-3. The reminder (`AuthNoticeController`, domain `AuthNotice`): add a one-tap "Resolve" to the
-   `FACTORY_PASSWORD` notice. It randomizes every named service in sequence, then shows the new
-   values (or opens Settings > Authentication with them visible). `MISMATCH` keeps the repair path.
-   Any new decision logic (for example "is a Resolve offered") goes in the pure `auth/domain` layer
-   and is unit-tested.
+3. The reminder (`AuthNoticeController`, domain `AuthNotice`): reuse the existing `FACTORY_PASSWORD`
+   notice and add a one-tap "Resolve" that randomizes every named service in sequence, then shows
+   the new values (or opens Settings > Authentication with them visible). Keep the existing dismiss
+   ("not now, do not show again", `FactoryReminderStore` / `factoryRemindersOff`), so a user who
+   does not want to act can hide it. `MISMATCH` keeps the repair path. Any new decision logic (for
+   example "is a Resolve offered") goes in the pure `auth/domain` layer and is unit-tested.
 
 4. UI rules (K2G-3): Material 3 components and theme colors (no hex); the view and copy controls are
    icon buttons with a `contentDescription`; the "View" toggle exposes its open/closed state to
@@ -108,21 +109,23 @@ Ground truth in the code today:
    locales or park in `res/values/strings_untranslated.xml` and migrate before merge. No text built
    in code; values in numbered placeholders. `strings.xml` edits additive and append-only.
 
-## Layer 3 - optional provisioning randomize (open decision)
+## Layer 3 - provisioning randomize (decided: in version 1)
 
-If chosen: at the "preparing your box / customize your box" step, after the services are seeded and
-reachable, randomize every service password, then show an acknowledge dialog ("for security, the
-default passwords were replaced with real ones; you can view, reset or change them in
-Settings > Authentication"). Then the `FACTORY_PASSWORD` reminder never appears on a fresh box.
+At the "preparing your box / customize your box" step, after the services are seeded and reachable,
+randomize every service password. Then show an acknowledge dialog only: it is informative, not an
+action, and has no "Resolve" button (the passwords are already random at that point). The wording
+is along the lines of "your box is protected with a different random password for each service; to
+view, change or reset them, go to Settings > Authentication". Then the `FACTORY_PASSWORD` reminder
+does not appear on a fresh box.
 
 Lifecycle care (ENG-3): trigger only after the seed and server-up; a service that is not reachable
-yet stays on its seed and is caught later by the Resolve button (fail safe, do not block setup);
-show the acknowledge once, and only when something was actually changed; randomizing an
+yet stays on its seed and is caught later by the reminder's Resolve button (fail safe, do not block
+setup); show the acknowledge once, and only when something was actually changed; randomizing an
 already-random box is harmless but should not re-show the dialog.
 
-Note the coupling: "the factory password never appears" needs this provisioning step. Without it, a
-fresh box still runs on the public default until the user taps Resolve (same as today, one tap to
-fix), so the "always random" promise holds only from the Resolve or provisioning moment onward.
+The reminder's Resolve button (Layer 2, point 3) stays for the cases the provisioning step does not
+cover: an older box that provisioned before this feature, a box after a reset to factory, or a
+service added later.
 
 ## Tests summary
 
@@ -132,20 +135,16 @@ fix), so the "always random" promise holds only from the Resolve or provisioning
 - Device: K2G-REC-1. This touches auth state across services, so two phones (one old or slow, one
   new), light and dark, and TalkBack on the new controls.
 
-## Open decisions for the maintainer
+## Decisions (the maintainer, 2026-12-14)
 
-1. Reveal scope: (a) reveal only app-generated random passwords (recommended; mark them in
-   `credentials.json`), or (b) also reveal manual overrides. Recommendation (a): a user-chosen
-   password is already known to the user, so showing it only adds exposure; ADFA-5044 keeps that
-   case closed.
-2. When to randomize: (a) at provisioning with an acknowledge dialog, so the factory reminder never
-   appears, or (b) only on the Resolve button, leaving a fresh box on the public default until the
-   user acts. "Always random out of the box" needs (a).
-3. Reset to factory default: keep it (recommended, it is an escape hatch and already exists through
-   `resetPassword`) or drop it. If kept, how strong the warning: the recommendation is a destructive
-   confirm that names the exposure and warns that the reminder returns.
-4. Reveal transport: a dedicated user-triggered reveal endpoint (recommended, least exposure) or fold
-   the value into the status poll (rejected in the ADR for broader exposure).
-5. `describeCredential` ADFA-5044 prefill: drop the factory-password prefill to complete the
-   reversal, or keep it if a current sign-in form still reads `describeCredential.password` (verify
-   the callers first).
+1. Reveal scope: app-generated only. A manual (user-typed) override stays hidden, as ADFA-5044 keeps
+   it today. Mark app-generated entries in `credentials.json`.
+2. When to randomize: at provisioning, with an acknowledge-only dialog (informative, no action), so
+   the factory reminder does not appear on a fresh box (Layer 3). The reminder's Resolve button
+   stays for the cases provisioning does not cover.
+3. Reset to factory default: keep it as it is for version 1 (reuse what exists, few changes), with a
+   destructive confirm that names the exposure and warns that the reminder returns. Revisit later.
+4. Reveal transport: the dedicated user-triggered reveal endpoint (least exposure).
+5. `describeCredential`: leave it unchanged (minimal change). The password-strength checks (length,
+   letter and digit) stay for manual password entry; they were never in question.
+6. dash-node: bump the version (1.6.8 -> 1.6.9), K2G-2.

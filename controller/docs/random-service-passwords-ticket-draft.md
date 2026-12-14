@@ -30,15 +30,20 @@ password by hand. The app never shows a service password.
 
 ## Desired behavior
 
-- Each box gets a strong random admin password per service instead of the published default.
+- Each box gets a strong random admin password per service instead of the published default. On a
+  fresh box this happens at provisioning, followed by an acknowledge-only dialog that tells the user
+  the box is protected with a different random password per service, and where to view, change or
+  reset them (Settings > Authentication).
 - Settings > Authentication, per service: view the password, copy it, "Randomize again", and
   "Reset to factory default".
-- A newly randomized password is shown only after the box confirms it is in sync (it signs in). The
-  app never shows a password that is not in sync.
-- The start-up reminder gains a one-tap "Resolve" that randomizes every affected service at once and
-  shows the new values.
-- "Reset to factory default" stays available, with a clear warning that it puts the public password
-  back.
+- A password (app-generated) is shown only after the box confirms it is in sync (it signs in). The
+  app never shows a password that is not in sync. A manual, user-typed password is never shown.
+- The existing start-up reminder stays for the cases provisioning does not cover (older box, after a
+  reset to factory, a service added later). It gains a one-tap "Resolve" that randomizes every
+  affected service at once and shows the new values, and keeps the existing dismiss ("not now, do
+  not show again").
+- "Reset to factory default" stays available for version 1, with a clear warning that it puts the
+  public password back and the reminder returns.
 
 ## Why the user wants this
 
@@ -59,10 +64,10 @@ password by hand. The app never shows a service password.
 - App: Settings > Authentication gains view, copy and "Randomize again" per service; the start-up
   reminder gains the one-tap "Resolve"; Material 3, accessibility (K2G-3), light and dark, and all
   UI strings translated or parked in the one tracker (K2G-4).
-- Optional (open decision): randomize at provisioning, with an acknowledge dialog, so the
-  factory-password reminder never appears on a fresh box.
-- Design and rationale: see `ADR-random-service-passwords.md`. The reversal of ADFA-5044 and the
-  one-source-per-fact design (ENG-1) are decided in the ADR.
+- Provisioning: randomize at provisioning with an acknowledge-only dialog, so the factory-password
+  reminder does not appear on a fresh box.
+- Design, rationale and the decided options: see `ADR-random-service-passwords.md`. The reversal of
+  ADFA-5044 and the one-source-per-fact design (ENG-1) are decided in the ADR.
 
 ## Steps to QA
 
