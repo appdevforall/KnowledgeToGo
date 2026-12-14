@@ -173,10 +173,7 @@ public class ConnectFragment extends Fragment {
 
     /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
     private void backToLibrary() {
-        startActivity(new android.content.Intent(requireContext(), LibraryActivity.class)
-                .putExtra(LibraryActivity.EXTRA_TAB, R.id.nav_library)
-                .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
-                        | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        LibraryActivity.openLibraryTab(requireContext());
     }
 
     private void render() {

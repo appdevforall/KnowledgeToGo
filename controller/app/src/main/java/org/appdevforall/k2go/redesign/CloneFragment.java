@@ -453,9 +453,7 @@ public class CloneFragment extends Fragment {
 
     /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
     private void backToLibrary() {
-        startActivity(new Intent(requireContext(), LibraryActivity.class)
-                .putExtra(LibraryActivity.EXTRA_TAB, R.id.nav_library)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        LibraryActivity.openLibraryTab(requireContext());
     }
 
     /** K2GO-561: the Wi-Fi Direct group outlives the screen and slows Wi-Fi, so Clone lets go of it. */
