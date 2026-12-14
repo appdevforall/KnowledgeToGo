@@ -909,6 +909,16 @@ public class LibraryActivity extends AppCompatActivity
         navSyncing = false;
     }
 
+    /** K2GO-641: bring the Library tab to the front. One owner of the hotspot checklist's exit, so the
+     *  three share screens do not each re-implement the navigation (CLEAR_TOP reuses this instance;
+     *  onNewIntent honours EXTRA_TAB). */
+    public static void openLibraryTab(android.content.Context ctx) {
+        ctx.startActivity(new android.content.Intent(ctx, LibraryActivity.class)
+                .putExtra(EXTRA_TAB, R.id.nav_library)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);

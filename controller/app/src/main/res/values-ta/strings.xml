@@ -1739,10 +1739,7 @@
     <string name="k2go_settings_send_feedback_sub">சிக்கலைப் புகாரளிக்கவும் அல்லது எங்களுக்கு ஒரு யோசனையை அனுப்பவும்</string>
     <string name="k2go_feedback_show_button">ஒவ்வொரு திரையிலும் கருத்து பொத்தானைக் காட்டு</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi முடக்கப்பட்டுள்ளது</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct-க்கு அது இயக்கத்தில் இருக்க வேண்டும். இல்லையெனில் ஹாட்ஸ்பாட் ஒவ்வொரு அமர்விலும் வேறு பெயரையும் கடவுச்சொல்லையும் பயன்படுத்தும்.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi-ஐ இயக்கவும், அல்லது Android ஹாட்ஸ்பாட்டைப் பயன்படுத்தவும்.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi-ஐ இயக்கு</string>
-    <string name="k2go_hotspot_use_android">Android ஹாட்ஸ்பாட்டைப் பயன்படுத்து</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct-க்கு Wi-Fi இயக்கத்தில் இருக்க வேண்டும். Wi-Fi முடக்கப்பட்டிருக்கும்போது ஹாட்ஸ்பாட் தற்காலிகப் பெயரையும் கடவுச்சொல்லையும் பயன்படுத்தும்.</string>
     <string name="k2go_netpolicy_switched_title_wifi">இந்த Wi-Fi நெட்வொர்க்கில் டேட்டா வரம்பு உள்ளது</string>
     <string name="k2go_netpolicy_switched_title_other">உங்கள் சாதனம் டேட்டா வரம்புள்ள இணைப்பில் உள்ளது</string>
@@ -1753,6 +1750,11 @@
     <string name="k2go_zsearch_hdr_categories">வகைகள்</string>
     <string name="k2go_zsearch_hdr_files">ZIM கோப்புகள்</string>
     <string name="k2go_zsearch_count">முடிவுகள்: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">ஹாட்ஸ்பாட்டைத் தொடங்க இவற்றை இயக்கவும்</string>
+    <string name="k2go_hotspot_prereq_subtitle">இயக்கு என்பதைத் தட்டி, அதை இயக்கி, பிறகு பின் என்பதைத் தட்டவும். குறி தானாகவே பச்சையாகும்.</string>
+    <string name="k2go_hotspot_prereq_location">இருப்பிடச் சேவைகள்</string>
+    <string name="k2go_hotspot_prereq_enable">இயக்கு</string>
+    <string name="k2go_hotspot_back_to_library">நூலகத்திற்குத் திரும்பு</string>
     <string name="k2go_zim_grp_medicine">மருத்துவம்</string>
     <string name="k2go_zim_grp_medicine_hdr">மருத்துவம் மற்றும் சுகாதாரம்</string>
 </resources>

@@ -34,7 +34,9 @@ import org.appdevforall.k2go.hotspot.HotspotMode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
-import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
+import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
+import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
+import org.appdevforall.k2go.redesign.LibraryActivity;
 import org.appdevforall.k2go.redesign.CodeText;
 import org.appdevforall.k2go.redesign.QrSection;
 import org.appdevforall.k2go.redesign.SegmentedTabs;
@@ -194,6 +196,11 @@ public class ContentShareFragment extends Fragment {
         super.onDestroyView();
     }
 
+    /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
+    private void backToLibrary() {
+        LibraryActivity.openLibraryTab(requireContext());
+    }
+
     private void render() {
         if (!isAdded() || secReceive == null) {
             return;
@@ -281,7 +288,18 @@ public class ContentShareFragment extends Fragment {
                 }
                 showModeStatus(R.string.k2go_hotspot_wifi_off_title, R.string.k2go_hotspot_wifi_off_hint);
                 if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
-                    wifiPrompt = WifiOffPrompt.show(this, hs);
+                    wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
+                }
+                return;
+            }
+            if ((phase == LocalHotspotManager.Phase.FAILED
+                    || (phase != LocalHotspotManager.Phase.ON && !HotspotPermissions.granted(requireContext())))
+                    && !HotspotPrereqReader.missing(requireContext()).isEmpty()) {
+                // K2GO-641: a system toggle off (Location on API 32 and below) is the usual cause and has
+                // no runtime prompt; offer the actionable checklist instead of the dead-end hint.
+                showModeStatus(R.string.k2go_cx_share_hotspot_failed, 0);
+                if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                    wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
                 }
                 return;
             }

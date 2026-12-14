@@ -1731,10 +1731,7 @@
     <string name="k2go_settings_send_feedback_sub">Zgłoś problem lub wyślij nam pomysł</string>
     <string name="k2go_feedback_show_button">Pokazuj przycisk opinii na każdym ekranie</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi jest wyłączone</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct wymaga jego włączenia. W przeciwnym razie hotspot używa innej nazwy i hasła w każdej sesji.</string>
     <string name="k2go_hotspot_wifi_off_hint">Włącz Wi-Fi lub użyj hotspotu Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Włącz Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Użyj hotspotu Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct wymaga włączonego Wi-Fi. Gdy Wi-Fi jest wyłączone, hotspot używa tymczasowej nazwy i hasła.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ta sieć Wi-Fi ma limit danych</string>
     <string name="k2go_netpolicy_switched_title_other">Twoje urządzenie używa połączenia z limitem danych</string>
@@ -1745,6 +1742,11 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">PLIKI ZIM</string>
     <string name="k2go_zsearch_count">Wyniki: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Włącz te, aby uruchomić hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Dotknij Włącz, włącz to, a potem dotknij Wstecz. Znacznik sam zmieni kolor na zielony.</string>
+    <string name="k2go_hotspot_prereq_location">Usługi lokalizacji</string>
+    <string name="k2go_hotspot_prereq_enable">Włącz</string>
+    <string name="k2go_hotspot_back_to_library">Powrót do biblioteki</string>
     <string name="k2go_zim_grp_medicine">Medycyna</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDYCYNA I ZDROWIE</string>
 </resources>

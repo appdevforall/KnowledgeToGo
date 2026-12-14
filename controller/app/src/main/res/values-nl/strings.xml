@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">Meld een probleem of stuur ons een idee</string>
     <string name="k2go_feedback_show_button">Feedbackknop op elk scherm tonen</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi is uit</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct heeft dit ingeschakeld nodig. Anders gebruikt de hotspot elke sessie een andere naam en wachtwoord.</string>
     <string name="k2go_hotspot_wifi_off_hint">Schakel Wi-Fi in of gebruik de Android-hotspot.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi inschakelen</string>
-    <string name="k2go_hotspot_use_android">Android-hotspot gebruiken</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct vereist dat Wi-Fi is ingeschakeld. Als Wi-Fi uit is, gebruikt de hotspot een tijdelijke naam en wachtwoord.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Dit wifi-netwerk heeft een datalimiet</string>
     <string name="k2go_netpolicy_switched_title_other">Je apparaat gebruikt een verbinding met een datalimiet</string>
@@ -1733,6 +1730,11 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIEËN</string>
     <string name="k2go_zsearch_hdr_files">ZIM-BESTANDEN</string>
     <string name="k2go_zsearch_count">Resultaten: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Schakel deze in om de hotspot te starten</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tik op Inschakelen, zet het aan en tik dan op Terug. Het vinkje wordt vanzelf groen.</string>
+    <string name="k2go_hotspot_prereq_location">Locatievoorzieningen</string>
+    <string name="k2go_hotspot_prereq_enable">Inschakelen</string>
+    <string name="k2go_hotspot_back_to_library">Terug naar bibliotheek</string>
     <string name="k2go_zim_grp_medicine">Geneeskunde</string>
     <string name="k2go_zim_grp_medicine_hdr">GENEESKUNDE EN GEZONDHEID</string>
 </resources>

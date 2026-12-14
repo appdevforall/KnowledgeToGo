@@ -1726,10 +1726,7 @@
     <string name="k2go_settings_send_feedback_sub">Съобщете за проблем или ни изпратете идея</string>
     <string name="k2go_feedback_show_button">Показване на бутона за обратна връзка на всеки екран</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi е изключен</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct изисква да е включен. В противен случай точката за достъп използва различно име и парола за всяка сесия.</string>
     <string name="k2go_hotspot_wifi_off_hint">Включете Wi-Fi или използвайте точката за достъп на Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Включване на Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Използване на точка за достъп на Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct изисква Wi-Fi да е включен. При изключен Wi-Fi точката за достъп използва временно име и парола.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Тази Wi-Fi мрежа има лимит на данните</string>
     <string name="k2go_netpolicy_switched_title_other">Устройството ви е на връзка с лимит на данните</string>
@@ -1740,6 +1737,11 @@
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИИ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ФАЙЛОВЕ</string>
     <string name="k2go_zsearch_count">Резултати: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Включете тези, за да стартирате хотспота</string>
+    <string name="k2go_hotspot_prereq_subtitle">Докоснете Включване, включете го и после докоснете Назад. Отметката сама става зелена.</string>
+    <string name="k2go_hotspot_prereq_location">Услуги за местоположение</string>
+    <string name="k2go_hotspot_prereq_enable">Включване</string>
+    <string name="k2go_hotspot_back_to_library">Назад към библиотеката</string>
     <string name="k2go_zim_grp_medicine">Медицина</string>
     <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДРАВЕ</string>
 </resources>

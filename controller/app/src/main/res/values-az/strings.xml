@@ -1739,10 +1739,7 @@
     <string name="k2go_settings_send_feedback_sub">Problem barədə bildirin və ya bizə ideya göndərin</string>
     <string name="k2go_feedback_show_button">Rəy düyməsini hər ekranda göstər</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi söndürülüb</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct bunun aktiv olmasını tələb edir. Əks halda hotspot hər sessiyada fərqli ad və parol istifadə edir.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi-ı aktiv edin və ya Android hotspotundan istifadə edin.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi-ı aktiv edin</string>
-    <string name="k2go_hotspot_use_android">Android hotspotundan istifadə edin</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct Wi-Fi-ın aktiv olmasını tələb edir. Wi-Fi söndürüldükdə hotspot müvəqqəti ad və parol istifadə edir.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Bu Wi-Fi şəbəkəsinin data limiti var</string>
     <string name="k2go_netpolicy_switched_title_other">Cihazınız data limiti olan bağlantıdadır</string>
@@ -1753,6 +1750,11 @@
     <string name="k2go_zsearch_hdr_categories">KATEQORİYALAR</string>
     <string name="k2go_zsearch_hdr_files">ZIM FAYLLARI</string>
     <string name="k2go_zsearch_count">Nəticələr: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Hotspotu başlatmaq üçün bunları aktiv edin</string>
+    <string name="k2go_hotspot_prereq_subtitle">Aktiv et düyməsinə toxunun, onu aktiv edin, sonra Geri düyməsinə toxunun. İşarə özü yaşıllaşır.</string>
+    <string name="k2go_hotspot_prereq_location">Məkan xidmətləri</string>
+    <string name="k2go_hotspot_prereq_enable">Aktiv et</string>
+    <string name="k2go_hotspot_back_to_library">Kitabxanaya qayıt</string>
     <string name="k2go_zim_grp_medicine">Tibb</string>
     <string name="k2go_zim_grp_medicine_hdr">TİBB VƏ SAĞLAMLIQ</string>
 </resources>

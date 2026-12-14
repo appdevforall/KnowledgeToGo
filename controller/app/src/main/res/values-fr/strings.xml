@@ -1807,10 +1807,7 @@
     <string name="k2go_settings_send_feedback_sub">Signaler un problème ou nous envoyer une idée</string>
     <string name="k2go_feedback_show_button">Afficher le bouton de commentaire sur chaque écran</string>
     <string name="k2go_hotspot_wifi_off_title">Le Wi-Fi est désactivé</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct doit être activé pour cela. Sinon, le point d\'accès utilise un nom et un mot de passe différents à chaque session.</string>
     <string name="k2go_hotspot_wifi_off_hint">Activez le Wi-Fi ou utilisez le point d\'accès Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Activer le Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Utiliser le point d\'accès Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct nécessite que le Wi-Fi soit activé. Lorsque le Wi-Fi est désactivé, le point d\'accès utilise un nom et un mot de passe temporaires.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ce réseau Wi-Fi a une limite de données</string>
     <string name="k2go_netpolicy_switched_title_other">Votre appareil utilise une connexion avec une limite de données</string>
@@ -1821,6 +1818,11 @@
     <string name="k2go_zsearch_hdr_categories">CATÉGORIES</string>
     <string name="k2go_zsearch_hdr_files">FICHIERS ZIM</string>
     <string name="k2go_zsearch_count">Résultats : %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Activez ces éléments pour démarrer le point d\'accès</string>
+    <string name="k2go_hotspot_prereq_subtitle">Appuyez sur Activer, activez-le, puis appuyez sur Retour. La coche devient verte toute seule.</string>
+    <string name="k2go_hotspot_prereq_location">Services de localisation</string>
+    <string name="k2go_hotspot_prereq_enable">Activer</string>
+    <string name="k2go_hotspot_back_to_library">Retour à la bibliothèque</string>
     <string name="k2go_zim_grp_medicine">Médecine</string>
     <string name="k2go_zim_grp_medicine_hdr">MÉDECINE ET SANTÉ</string>
 </resources>

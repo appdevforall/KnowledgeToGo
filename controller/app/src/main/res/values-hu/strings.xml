@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">Jelentsen egy problémát, vagy küldjön nekünk ötletet</string>
     <string name="k2go_feedback_show_button">A visszajelzés gomb megjelenítése minden képernyőn</string>
     <string name="k2go_hotspot_wifi_off_title">A Wi-Fi ki van kapcsolva</string>
-    <string name="k2go_hotspot_wifi_off_body">A Wi-Fi Directhez be kell kapcsolni. Különben a hotspot minden munkamenetben más nevet és jelszót használ.</string>
     <string name="k2go_hotspot_wifi_off_hint">Kapcsolja be a Wi-Fit, vagy használja az Android hotspotot.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi bekapcsolása</string>
-    <string name="k2go_hotspot_use_android">Android hotspot használata</string>
     <string name="k2go_hotspot_wifi_direct_note">A Wi-Fi Directhez bekapcsolt Wi-Fi szükséges. Kikapcsolt Wi-Fi esetén a hotspot ideiglenes nevet és jelszót használ.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ennek a Wi-Fi-hálózatnak adatkorlátja van</string>
     <string name="k2go_netpolicy_switched_title_other">Az eszköz adatkorlátos kapcsolatot használ</string>
@@ -1733,6 +1730,11 @@
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIÁK</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FÁJLOK</string>
     <string name="k2go_zsearch_count">Találatok: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Kapcsold be ezeket a hotspot indításához</string>
+    <string name="k2go_hotspot_prereq_subtitle">Koppints az Engedélyezés gombra, kapcsold be, majd koppints a Vissza gombra. A pipa magától zöldre vált.</string>
+    <string name="k2go_hotspot_prereq_location">Helyszolgáltatások</string>
+    <string name="k2go_hotspot_prereq_enable">Engedélyezés</string>
+    <string name="k2go_hotspot_back_to_library">Vissza a könyvtárhoz</string>
     <string name="k2go_zim_grp_medicine">Orvostudomány</string>
     <string name="k2go_zim_grp_medicine_hdr">ORVOSTUDOMÁNY ÉS EGÉSZSÉG</string>
 </resources>

@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">문제를 신고하거나 아이디어를 보내 주세요</string>
     <string name="k2go_feedback_show_button">모든 화면에 피드백 버튼 표시</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi가 꺼져 있습니다</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct를 사용하려면 켜야 합니다. 그렇지 않으면 핫스팟이 세션마다 다른 이름과 비밀번호를 사용합니다.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi를 켜거나 Android 핫스팟을 사용하세요.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi 켜기</string>
-    <string name="k2go_hotspot_use_android">Android 핫스팟 사용</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct를 사용하려면 Wi-Fi를 켜야 합니다. Wi-Fi가 꺼져 있으면 핫스팟이 임시 이름과 비밀번호를 사용합니다.</string>
     <string name="k2go_netpolicy_switched_title_wifi">이 Wi-Fi 네트워크에는 데이터 한도가 있습니다</string>
     <string name="k2go_netpolicy_switched_title_other">기기가 데이터 한도가 있는 연결을 사용 중입니다</string>
@@ -1733,6 +1730,11 @@
     <string name="k2go_zsearch_hdr_categories">카테고리</string>
     <string name="k2go_zsearch_hdr_files">ZIM 파일</string>
     <string name="k2go_zsearch_count">결과: %1$d개</string>
+    <string name="k2go_hotspot_prereq_title">핫스팟을 시작하려면 다음을 켜세요</string>
+    <string name="k2go_hotspot_prereq_subtitle">사용 설정을 탭하고 켠 다음 뒤로를 탭하세요. 체크 표시가 자동으로 초록색으로 바뀝니다.</string>
+    <string name="k2go_hotspot_prereq_location">위치 서비스</string>
+    <string name="k2go_hotspot_prereq_enable">사용 설정</string>
+    <string name="k2go_hotspot_back_to_library">라이브러리로 돌아가기</string>
     <string name="k2go_zim_grp_medicine">의학</string>
     <string name="k2go_zim_grp_medicine_hdr">의학 및 건강</string>
 </resources>

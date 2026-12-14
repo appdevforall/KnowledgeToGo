@@ -45,7 +45,8 @@ import org.appdevforall.k2go.hotspot.HotspotMode.Mode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
-import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
+import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
+import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
 import org.appdevforall.k2go.sync.domain.ShareConfig;
 import org.appdevforall.k2go.sync.presentation.SyncProgressRepository;
 import org.appdevforall.k2go.sync.presentation.SyncStateViewModel;
@@ -450,6 +451,11 @@ public class CloneFragment extends Fragment {
         if (hsMode.ensure()) hotspotPerm.launch(HotspotPermissions.required());
     }
 
+    /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
+    private void backToLibrary() {
+        LibraryActivity.openLibraryTab(requireContext());
+    }
+
     /** K2GO-561: the Wi-Fi Direct group outlives the screen and slows Wi-Fi, so Clone lets go of it. */
     private void releaseHotspot() {
         hsMode.release();
@@ -758,7 +764,7 @@ public class CloneFragment extends Fragment {
                     secJoin.caption.setText(getString(R.string.k2go_hotspot_wifi_off_title));
                     secJoin.subCaption.setText(getString(R.string.k2go_hotspot_wifi_off_hint));
                     if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
-                        wifiPrompt = WifiOffPrompt.show(this, hs);
+                        wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
                     }
                 }
             } else if (phase == LocalHotspotManager.Phase.FAILED
@@ -771,12 +777,20 @@ public class CloneFragment extends Fragment {
                 secJoin.subCaption.setText("");
             } else if (phase == LocalHotspotManager.Phase.FAILED
                     || (phase != LocalHotspotManager.Phase.ON && !HotspotPermissions.granted(requireContext()))) {
-                // FAILED, or the hotspot permission is not granted (denied): show the hint instead of a
-                // perpetual "starting" placeholder (K2GO-439).
+                // K2GO-641: a system toggle off (Location on API 32 and below) is the usual cause and has
+                // no runtime prompt; offer the actionable checklist instead of the dead-end hint, which
+                // misread "Location off" as "turn on Wi-Fi and grant the permission" even with Wi-Fi on.
                 secJoin.frame.setVisibility(View.GONE);
                 secJoin.setFallback(requireContext(), null);
                 secJoin.caption.setText(getString(R.string.k2go_connect_hotspot_failed));
-                secJoin.subCaption.setText(getString(R.string.k2go_connect_enable_location));
+                if (!HotspotPrereqReader.missing(requireContext()).isEmpty()) {
+                    secJoin.subCaption.setText("");
+                    if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                        wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
+                    }
+                } else {
+                    secJoin.subCaption.setText(getString(R.string.k2go_connect_enable_location));
+                }
             } else if (phase == LocalHotspotManager.Phase.OFF || phase == LocalHotspotManager.Phase.STARTING) {
                 secJoin.frame.setVisibility(View.VISIBLE);
                 secJoin.setQr(requireContext(), null, getString(R.string.k2go_connect_starting_hotspot));

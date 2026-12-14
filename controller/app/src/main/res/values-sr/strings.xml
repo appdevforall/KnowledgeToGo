@@ -1733,10 +1733,7 @@
     <string name="k2go_settings_send_feedback_sub">Пријавите проблем или нам пошаљите идеју</string>
     <string name="k2go_feedback_show_button">Прикажи дугме за повратне информације на сваком екрану</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi је искључен</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct захтева да буде укључен. У супротном, хотспот користи другачије име и лозинку за сваку сесију.</string>
     <string name="k2go_hotspot_wifi_off_hint">Укључите Wi-Fi или користите Android хотспот.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Укључи Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Користи Android хотспот</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct захтева укључен Wi-Fi. Када је Wi-Fi искључен, хотспот користи привремено име и лозинку.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ова Wi-Fi мрежа има ограничење података</string>
     <string name="k2go_netpolicy_switched_title_other">Ваш уређај користи везу са ограничењем података</string>
@@ -1747,6 +1744,11 @@
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРИЈЕ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ДАТОТЕКЕ</string>
     <string name="k2go_zsearch_count">Резултати: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Укључите ово да бисте покренули хотспот</string>
+    <string name="k2go_hotspot_prereq_subtitle">Додирните Укључи, укључите га, па додирните Назад. Квачица сама постаје зелена.</string>
+    <string name="k2go_hotspot_prereq_location">Услуге локације</string>
+    <string name="k2go_hotspot_prereq_enable">Укључи</string>
+    <string name="k2go_hotspot_back_to_library">Назад на библиотеку</string>
     <string name="k2go_zim_grp_medicine">Медицина</string>
     <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДРАВЉЕ</string>
 </resources>

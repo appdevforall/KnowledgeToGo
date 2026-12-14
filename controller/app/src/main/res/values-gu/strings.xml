@@ -1732,10 +1732,7 @@
     <string name="k2go_settings_send_feedback_sub">સમસ્યાની જાણ કરો અથવા અમને વિચાર મોકલો</string>
     <string name="k2go_feedback_show_button">દરેક સ્ક્રીન પર પ્રતિસાદ બટન બતાવો</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi બંધ છે</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct ને તે ચાલુ હોવું જરૂરી છે. અન્યથા હૉટસ્પૉટ દરેક સત્રમાં અલગ નામ અને પાસવર્ડ વાપરે છે.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi ચાલુ કરો, અથવા Android હૉટસ્પૉટ વાપરો.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi ચાલુ કરો</string>
-    <string name="k2go_hotspot_use_android">Android હૉટસ્પૉટ વાપરો</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct ને Wi-Fi ચાલુ હોવું જરૂરી છે. Wi-Fi બંધ હોય ત્યારે હૉટસ્પૉટ કામચલાઉ નામ અને પાસવર્ડ વાપરે છે.</string>
     <string name="k2go_netpolicy_switched_title_wifi">આ Wi-Fi નેટવર્કમાં ડેટા મર્યાદા છે</string>
     <string name="k2go_netpolicy_switched_title_other">તમારું ડિવાઇસ ડેટા મર્યાદાવાળા કનેક્શન પર છે</string>
@@ -1746,6 +1743,11 @@
     <string name="k2go_zsearch_hdr_categories">શ્રેણીઓ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ફાઇલો</string>
     <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">હૉટસ્પૉટ શરૂ કરવા માટે આ ચાલુ કરો</string>
+    <string name="k2go_hotspot_prereq_subtitle">સક્ષમ કરો પર ટૅપ કરો, તેને ચાલુ કરો, પછી પાછા પર ટૅપ કરો. નિશાની જાતે જ લીલી થઈ જાય છે.</string>
+    <string name="k2go_hotspot_prereq_location">સ્થાન સેવાઓ</string>
+    <string name="k2go_hotspot_prereq_enable">સક્ષમ કરો</string>
+    <string name="k2go_hotspot_back_to_library">લાઇબ્રેરીમાં પાછા જાઓ</string>
     <string name="k2go_zim_grp_medicine">ચિકિત્સા</string>
     <string name="k2go_zim_grp_medicine_hdr">ચિકિત્સા અને આરોગ્ય</string>
 </resources>

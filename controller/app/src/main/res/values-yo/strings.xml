@@ -1738,10 +1738,7 @@
     <string name="k2go_settings_send_feedback_sub">Jábọ̀ ìṣòro kan tàbí fi èrò kan ránṣẹ́ sí wa</string>
     <string name="k2go_feedback_show_button">Fi bọ́tìnnì èsì hàn lórí ojú-ìwé kọ̀ọ̀kan</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi ti wa ni pipa</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct nilo kí ó wà ní títan. Bí bẹ́ẹ̀ kọ́, hotspot máa ń lo orúkọ àti ọ̀rọ̀ aṣínà tó yàtọ̀ ní gbogbo ìgbà.</string>
     <string name="k2go_hotspot_wifi_off_hint">Tan Wi-Fi, tàbí lo hotspot Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Tan Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Lo hotspot Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct nilo kí Wi-Fi wà ní títan. Nígbà tí Wi-Fi bá wà ní pipa, hotspot máa ń lo orúkọ àti ọ̀rọ̀ aṣínà fún ìgbà díẹ̀.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Nẹ́tíwọ̀ọ̀kì Wi-Fi yìí ní ààlà data</string>
     <string name="k2go_netpolicy_switched_title_other">Ẹ̀rọ rẹ wà lórí ìsopọ̀ tí ó ní ààlà data</string>
@@ -1752,6 +1749,11 @@
     <string name="k2go_zsearch_hdr_categories">ÀWỌN ÈKA</string>
     <string name="k2go_zsearch_hdr_files">ÀWỌN FÁÌLÌ ZIM</string>
     <string name="k2go_zsearch_count">Àwọn àbájáde: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Tan àwọn wọ̀nyí láti bẹ̀rẹ̀ hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Fọwọ́ ba Mu ṣiṣẹ́, tàn án, lẹ́yìn náà fọwọ́ ba Padà. Àmì náà á di aláwọ̀ ewé fúnra rẹ̀.</string>
+    <string name="k2go_hotspot_prereq_location">Àwọn iṣẹ́ ipò</string>
+    <string name="k2go_hotspot_prereq_enable">Mu ṣiṣẹ́</string>
+    <string name="k2go_hotspot_back_to_library">Padà sí ibi ìkówèésí</string>
     <string name="k2go_zim_grp_medicine">Ìṣègùn</string>
     <string name="k2go_zim_grp_medicine_hdr">ÌṢÈGÙN ATI ÌLERA</string>
 </resources>
