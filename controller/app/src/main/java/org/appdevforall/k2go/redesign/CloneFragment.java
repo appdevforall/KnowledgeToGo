@@ -328,6 +328,11 @@ public class CloneFragment extends Fragment {
         // K2GO-615: Location turned on from the quick settings does not resume this screen.
         new org.appdevforall.k2go.hotspot.LocationModeLiveData(requireContext()).observe(getViewLifecycleOwner(),
                 t -> { hsMode.allowNewStart(); render(); });
+        // K2GO-641: a Wi-Fi Direct group is lost when the user turns Wi-Fi off; turning it back on does
+        // not resume this screen, so mirror the Location recovery on the Wi-Fi state. Act only on the
+        // on transition (the broadcast is sticky and also fires on off), so it never races onLost.
+        new org.appdevforall.k2go.hotspot.WifiStateLiveData(requireContext()).observe(getViewLifecycleOwner(),
+                t -> { if (LocalHotspotManager.isWifiEnabled(requireContext())) { hsMode.allowNewStart(); render(); } });
         SyncTransferState cur = SyncProgressRepository.get().current();
         lastSeq = (cur != null) ? cur.seq : -1L;   // only fire dialogs on NEW transitions
         SyncProgressRepository.get().state().observe(getViewLifecycleOwner(), this::onTransferState);
