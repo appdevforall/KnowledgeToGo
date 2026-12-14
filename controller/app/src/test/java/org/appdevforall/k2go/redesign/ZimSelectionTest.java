@@ -42,6 +42,33 @@ public class ZimSelectionTest {
         assertEquals("wikipedia/wikipedia_en_all_maxi_2026-02.zim", it.id);
     }
 
+    /** A file shown under another category ("medicine") keeps its mirror directory in the id. */
+    @Test public void shownCategoryDiffersFromMirrorDirectory() throws Exception {
+        JSONObject med = new JSONObject()
+                .put("file", "mdwiki_en_all_2025-11.zim")
+                .put("dir", "other")
+                .put("size", 10_752_256_261L);
+        JSONObject c = catalog();
+        c.put("medicine", new JSONObject().put("en", new JSONObject().put("m1", med)));
+        ZimSelection.Item it = ZimSelection.resolve(c, "medicine|en|m1");
+        assertNotNull(it);
+        assertEquals("other/mdwiki_en_all_2025-11.zim", it.id);
+        assertEquals("medicine", it.project);
+    }
+
+    /** A key saved before the move ("other|en|...") still resolves, now under "medicine". */
+    @Test public void keySavedBeforeTheMoveStillResolves() throws Exception {
+        JSONObject med = new JSONObject()
+                .put("file", "mdwiki_en_all_2025-11.zim")
+                .put("dir", "other");
+        JSONObject c = catalog();
+        c.put("medicine", new JSONObject().put("en", new JSONObject().put("m1", med)));
+        ZimSelection.Item it = ZimSelection.resolve(c, "other|en|m1");
+        assertNotNull(it);
+        assertEquals("other/mdwiki_en_all_2025-11.zim", it.id);
+        assertEquals("medicine", it.project);
+    }
+
     @Test public void nullCatalogReturnsNull() {
         assertNull(ZimSelection.resolve(null, "zimit|en|e1"));
     }
