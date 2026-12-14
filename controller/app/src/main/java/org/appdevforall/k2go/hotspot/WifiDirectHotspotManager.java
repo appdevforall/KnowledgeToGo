@@ -55,7 +55,9 @@ public final class WifiDirectHotspotManager {
 
     private static final String TAG = "IIAB-WifiDirect";
     private static final int ADDRESS_POLLS = 20;          // x500ms: wait for the group to get its IPv4
-    private static final long START_TIMEOUT_MS = 20_000;  // overall start watchdog, guarantees a terminal
+    private static final long START_TIMEOUT_MS = 45_000;  // overall start watchdog (room for retries), guarantees a terminal
+    private static final int CREATE_GROUP_RETRIES = 2;    // K2GO-641: retry a transient createGroup
+    private static final long CREATE_GROUP_RETRY_MS = 1500;
 
     /**
      * The Wi-Fi Direct spec fixes the autonomous group owner at this IPv4 through its embedded DHCP.
@@ -122,11 +124,15 @@ public final class WifiDirectHotspotManager {
         }
 
         // Guarantee a terminal even if a framework callback never fires, so the caller never sticks.
-        startWatchdog = () -> { if (runState == RunState.STARTING) fail("timed out starting the group"); };
+        // Remove any group FIRST (a formed autonomous group outlives us and holds Wi-Fi AP mode, which
+        // would make the LocalOnlyHotspot fallback fail with ERROR_INCOMPATIBLE_MODE), then fail.
+        startWatchdog = () -> {
+            if (runState == RunState.STARTING) safeRemoveGroup(() -> fail("timed out starting the group"));
+        };
         main.postDelayed(startWatchdog, START_TIMEOUT_MS);
 
         // A GO from an earlier run can linger past our death: clear it first, then create ours.
-        safeRemoveGroup(() -> createGroup(config));
+        safeRemoveGroup(() -> createGroup(config, CREATE_GROUP_RETRIES));
     }
 
     /** Tears down the group and stops watching. Safe to call at any time, including mid-start. */
@@ -152,12 +158,26 @@ public final class WifiDirectHotspotManager {
     // ------------------------------------------------------------------ internals
 
     @SuppressLint("MissingPermission")
-    private void createGroup(WifiP2pConfig config) {
+    private void createGroup(final WifiP2pConfig config, final int retriesLeft) {
         if (runState == RunState.STOPPED || mgr == null || channel == null) return;   // stopped mid-start
         try {
             mgr.createGroup(channel, config, new WifiP2pManager.ActionListener() {
-                @Override public void onSuccess() { pollForAddress(ADDRESS_POLLS); }
-                @Override public void onFailure(int reason) { fail(reasonText(reason)); }
+                @Override public void onSuccess() { pollForAddress(ADDRESS_POLLS, config, retriesLeft); }
+                @Override public void onFailure(int reason) {
+                    // K2GO-641: BUSY means the P2P subsystem is still coming up (e.g. right after Wi-Fi
+                    // is switched back on). ERROR is the framework's generic failure, often the same
+                    // transition, so it is retried too (a heuristic, not a known-transient code); the few
+                    // retries cost little, and a genuinely permanent ERROR still falls over to the
+                    // random-credential LocalOnlyHotspot. P2P_UNSUPPORTED is permanent, so it fails over at
+                    // once. The start watchdog still guarantees one terminal, and a stop() cancels the retry.
+                    boolean retryable = reason == WifiP2pManager.BUSY || reason == WifiP2pManager.ERROR;
+                    if (retryable && retriesLeft > 0 && runState == RunState.STARTING) {
+                        Log.i(TAG, "createGroup " + reasonText(reason) + "; retrying (" + retriesLeft + " left)");
+                        main.postDelayed(() -> createGroup(config, retriesLeft - 1), CREATE_GROUP_RETRY_MS);
+                    } else {
+                        fail(reasonText(reason));
+                    }
+                }
             });
         } catch (SecurityException e) {
             fail("permission denied: " + e.getMessage());
@@ -166,7 +186,7 @@ public final class WifiDirectHotspotManager {
 
     // The group reports its interface and address a beat after onSuccess; poll briefly.
     @SuppressLint("MissingPermission")
-    private void pollForAddress(final int triesLeft) {
+    private void pollForAddress(final int triesLeft, final WifiP2pConfig config, final int retriesLeft) {
         if (runState == RunState.STOPPED || mgr == null || channel == null) return;   // stopped mid-start
         try {
             mgr.requestGroupInfo(channel, group -> {
@@ -181,7 +201,7 @@ public final class WifiDirectHotspotManager {
                     Log.i(TAG, "group up: " + group.getNetworkName() + " at " + ip);
                     if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), ip);
                 } else if (triesLeft > 0) {
-                    main.postDelayed(() -> pollForAddress(triesLeft - 1), 500);
+                    main.postDelayed(() -> pollForAddress(triesLeft - 1, config, retriesLeft), 500);
                 } else if (group != null) {
                     // K2GO-641: the group HAS formed but the resolver stayed blind to its address on
                     // this OEM (the group interface is not enumerable on some Android 11+ builds). Keep
@@ -196,10 +216,17 @@ public final class WifiDirectHotspotManager {
                             + " [" + Build.MANUFACTURER + " " + Build.MODEL
                             + ", Android " + Build.VERSION.RELEASE + " / API " + Build.VERSION.SDK_INT + "]");
                     if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), GO_ADDRESS_LAST_RESORT);
+                } else if (retriesLeft > 0 && runState == RunState.STARTING) {
+                    // K2GO-641: createGroup succeeded but the group never formed (requestGroupInfo stayed
+                    // null), a transient right after Wi-Fi comes back on. Remove the partial group and
+                    // make a fresh attempt before failing over to a random-credential LocalOnlyHotspot.
+                    Log.i(TAG, "group never formed; retrying (" + retriesLeft + " left)");
+                    safeRemoveGroup(() -> main.postDelayed(
+                            () -> createGroup(config, retriesLeft - 1), CREATE_GROUP_RETRY_MS));
                 } else {
-                    // The group never formed (requestGroupInfo kept returning null). Remove any partial
-                    // group FIRST, then fail: the fallback must not start a LocalOnlyHotspot while this
-                    // path still holds the Wi-Fi AP mode (ERROR_INCOMPATIBLE_MODE).
+                    // The group never formed after the retries. Remove any partial group FIRST, then fail:
+                    // the fallback must not start a LocalOnlyHotspot while this path still holds the Wi-Fi
+                    // AP mode (ERROR_INCOMPATIBLE_MODE).
                     safeRemoveGroup(() -> fail("the group started but never formed"));
                 }
             });
