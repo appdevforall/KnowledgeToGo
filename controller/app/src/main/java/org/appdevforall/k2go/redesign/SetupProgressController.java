@@ -169,8 +169,13 @@ public final class SetupProgressController {
                 // completion here, not left for a silent Home drain.
                 // K2GO-408: also keep polling while a proot stage is HELD for network (the server is
                 // still up, so serverObservedUp() alone would stop the loop and never resume the hold).
-                if (!host.serverObservedUp() || host.forgejoSeedActive()
-                        || moduleWaitingForNetwork || mapsWaitingForNetwork) main.postDelayed(readyPoll, READY_POLL_MS);
+                // K2GO-647: also keep polling while the queue runs. The server is up while a run
+                // downloads; stopping then left nothing to redraw the restart after DONE.
+                if (org.appdevforall.k2go.setup.domain.ModulePoll.keepPolling(
+                        ModuleQueueRepository.get().isRunning(), host.serverObservedUp(),
+                        host.forgejoSeedActive(), moduleWaitingForNetwork || mapsWaitingForNetwork)) {
+                    main.postDelayed(readyPoll, READY_POLL_MS);
+                }
                 return;
             }
             // ADFA-5074: nothing to start means nothing to wait for. The readiness probe exists so we
