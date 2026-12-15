@@ -33,6 +33,12 @@ import org.appdevforall.k2go.proot.domain.SeccompFailure;
 import org.appdevforall.k2go.proot.domain.SeccompMode;
 
 public class PRootEngine {
+
+    /** The host folder that the box sees as /tmp. */
+    public static File boxTmpDir(Context context) {
+        return new File(context.getFilesDir(), "proot_tmp");
+    }
+
     private static final String TAG = "IIAB-PRootEngine";
 
     /**
@@ -171,7 +177,7 @@ public class PRootEngine {
                 args.add(sdcard.getAbsolutePath() + ":/sdcard");
 
                 // 3. Robust Temp directory management
-                File prootTmpHost = new File(context.getFilesDir(), "proot_tmp");
+                File prootTmpHost = boxTmpDir(context);
                 if (!prootTmpHost.exists()) prootTmpHost.mkdirs();
                 String prootTmpPath = prootTmpHost.getCanonicalPath();
 
@@ -335,7 +341,7 @@ public class PRootEngine {
                 args.add("-b");
                 args.add(sdcard.getAbsolutePath() + ":/sdcard");
 
-                File prootTmpHost = new File(context.getFilesDir(), "proot_tmp");
+                File prootTmpHost = boxTmpDir(context);
                 if (!prootTmpHost.exists()) prootTmpHost.mkdirs();
                 String prootTmpPath = prootTmpHost.getCanonicalPath();
 

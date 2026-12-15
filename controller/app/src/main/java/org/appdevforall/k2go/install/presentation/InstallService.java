@@ -1117,10 +1117,11 @@ public final class InstallService extends Service {
     // ---- ADFA-4898 P4 / K2GO-393 A4: movement-based stall watch (surface, then kill a forever-hang) --
 
     /**
-     * Watch the running module for movement — a runrole output line (stamped in onOutputLine) OR growth
-     * of its on-disk write directory. No movement for {@link #MODULE_STALL_MS} surfaces a "stalled" hint;
-     * for the much longer {@link #MODULE_HARD_STALL_MS} the install has hung, so {@link #hardStallKill}
-     * ends it. Re-armed per module; the dir-growth backstop covers quiet phases that emit no log.
+     * Watch the running module for movement: a runrole output line (stamped in onOutputLine) OR growth
+     * of the places where it writes ({@link org.appdevforall.k2go.install.domain.ModuleWritePlaces}).
+     * No movement for {@link #MODULE_STALL_MS} surfaces a "stalled" hint; for the much longer
+     * {@link #MODULE_HARD_STALL_MS} the install has hung, so {@link #hardStallKill} ends it. Re-armed
+     * per module; the growth covers quiet phases that emit no log.
      */
     private void startModuleStallWatch(final String moduleKey) {
         stopModuleStallWatch();
@@ -1129,12 +1130,8 @@ public final class InstallService extends Service {
         moduleStallKilled = false;
         final int gen = ++moduleStallGen;
         ModuleQueueRepository.get().postStalled(false);
-        // ADFA-4898 P4: make write-dir drift visible instead of silent. If a module has no mapped dir
-        // (a new module added without updating moduleWriteDirRel), the watch still works off the log
-        // heartbeat — but this line says so in the log, so the missing backstop is noticed, not hidden.
-        if (moduleWriteDirRel(moduleKey) == null) {
-            log("[Stall] no write-dir backstop mapped for '" + moduleKey
-                    + "'; stall watch relies on the log heartbeat and the Ansible temp dir");
+        if (!org.appdevforall.k2go.install.domain.ModuleWritePlaces.knows(moduleKey)) {
+            log("[Stall] no folder listed for '" + moduleKey + "' in ModuleWritePlaces; the watch sees only the shared tools");
         }
         moduleStallCheck = new Runnable() {
             @Override public void run() {
@@ -1185,50 +1182,29 @@ public final class InstallService extends Service {
     }
 
     /**
-     * K2GO-592: Ansible get_url downloads into its own temp dir and moves the file to the module dir
-     * only at the end, so a long download grows this dir, not the module dir.
-     */
-    private static final String ANSIBLE_TMP_REL = "root/.ansible/tmp";
-
-    /**
-     * Total bytes under the module's write directory plus the Ansible temp dir on the host rootfs,
-     * or -1 if neither is there. A change in either one is movement.
+     * Total bytes in the places where the module install writes, plus the pip files in the box /tmp
+     * (a host folder), or -1 if none is there. A change is movement.
      */
     private long moduleWriteDirSize(String key) {
         if (debianRootfs == null) return -1L;
+        java.util.List<File> dirs = new java.util.ArrayList<>();
+        for (String r : org.appdevforall.k2go.install.domain.ModuleWritePlaces.of(key)) dirs.add(new File(debianRootfs, r));
         long total = -1L;
-        String rel = moduleWriteDirRel(key);
-        for (String r : new String[]{rel, ANSIBLE_TMP_REL}) {
-            if (r == null) continue;
-            File d = new File(debianRootfs, r);
-            if (!d.isDirectory()) continue;
-            total = Math.max(total, 0L) + boundedDirSize(d, 20000);
+        for (File d : dirs) {
+            if (d.isDirectory()) total = Math.max(total, 0L) + boundedDirSize(d, 20000);
+        }
+        File[] tmp = org.appdevforall.k2go.PRootEngine.boxTmpDir(this).listFiles(
+                (dir, name) -> org.appdevforall.k2go.install.domain.ModuleWritePlaces.isInstallTmp(name));
+        if (tmp != null) for (File t : tmp) {
+            total = Math.max(total, 0L) + (t.isDirectory() ? boundedDirSize(t, 20000) : t.length());
         }
         return total;
     }
 
     /**
-     * Where each module does its heavy on-disk writes (relative to the rootfs), for the stall watch's
-     * growth backstop. Keep in sync with the ansible roles.
-     *
-     * <p>K2GO-393 (A4): load-bearing now, not just a hint. Ansible does not stream a shell task's
-     * stdout, so during a long download the log goes quiet and this dir's growth is the only movement
-     * signal -- a wrong path would kill a healthy download. Safe for maps: aria2c writes a 60s-summary
-     * log into {@code library/downloads/maps}, so the dir keeps growing while the download is alive.
+     * Iterative, file-capped directory size so a large tree can't make the poll expensive. Skips
+     * links: a link can lead out of the folder, and that growth is not the install.
      */
-    private static String moduleWriteDirRel(String key) {
-        if (key == null) return null;
-        switch (key) {
-            case "calibreweb": return "usr/local/calibre-web-py3";   // git clone + venv
-            case "maps":       return "library/downloads/maps";      // aria2c logs a 60s summary here throughout the download
-            case "matomo":     return "library/www/matomo";
-            case "kolibri":    return "var/cache/apt/archives";       // chatty on stdout too; disk is the fallback
-            case "forgejo":    return "library/forgejo";             // K2GO-417: final home of the ~100 MB binary; while it downloads, the growth is in ANSIBLE_TMP_REL (K2GO-592)
-            default:           return null;
-        }
-    }
-
-    /** Iterative, file-capped directory size so a large tree can't make the poll expensive. */
     private static long boundedDirSize(File root, int fileCap) {
         long total = 0L; int count = 0;
         java.util.ArrayDeque<File> stack = new java.util.ArrayDeque<>();
@@ -1238,8 +1214,13 @@ public final class InstallService extends Service {
             if (kids == null) continue;
             for (File k : kids) {
                 if (count >= fileCap) break;
-                if (k.isDirectory()) stack.push(k);
-                else { total += k.length(); count++; }
+                try {
+                    android.system.StructStat st = android.system.Os.lstat(k.getPath());
+                    if (android.system.OsConstants.S_ISDIR(st.st_mode)) stack.push(k);
+                    else if (android.system.OsConstants.S_ISREG(st.st_mode)) { total += st.st_size; count++; }
+                } catch (android.system.ErrnoException ignored) {
+                    // The file went away between the list and the read.
+                }
             }
         }
         return total;

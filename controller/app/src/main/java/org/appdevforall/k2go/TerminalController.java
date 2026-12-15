@@ -652,7 +652,7 @@ public class TerminalController {
                 File libproot = new File(activity.getApplicationInfo().nativeLibraryDir, "libproot.so");
                 File prootLoader = new File(activity.getApplicationInfo().nativeLibraryDir, "libproot-loader.so");
                 File prootLoader32 = new File(activity.getApplicationInfo().nativeLibraryDir, "libproot-loader32.so");
-                File tmpDir = new File(activity.getFilesDir(), "proot_tmp");
+                File tmpDir = PRootEngine.boxTmpDir(activity);
                 if (!tmpDir.exists()) tmpDir.mkdirs();
 
                 StringBuilder cliStr = new StringBuilder();
