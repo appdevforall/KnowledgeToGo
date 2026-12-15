@@ -1744,4 +1744,17 @@
     <string name="k2go_hotspot_back_to_library">Πίσω στη βιβλιοθήκη</string>
     <string name="k2go_zim_grp_medicine">Ιατρική</string>
     <string name="k2go_zim_grp_medicine_hdr">ΙΑΤΡΙΚΗ ΚΑΙ ΥΓΕΙΑ</string>
+    <string name="k2go_auth_pw_randomize">Δημιουργία τυχαίου κωδικού</string>
+    <string name="k2go_auth_pw_view">Εμφάνιση κωδικού</string>
+    <string name="k2go_auth_pw_hide">Απόκρυψη κωδικού</string>
+    <string name="k2go_auth_pw_copy">Αντιγραφή κωδικού</string>
+    <string name="k2go_auth_pw_copied">Ο κωδικός αντιγράφηκε</string>
+    <string name="k2go_auth_pw_randomized">Ορίστηκε νέος τυχαίος κωδικός.</string>
+    <string name="k2go_auth_pw_not_generated">Αυτός ο κωδικός δεν μπορεί να εμφανιστεί.</string>
+    <string name="k2go_auth_notice_resolve">Προστασία με τυχαίο κωδικό</string>
+    <string name="k2go_auth_resolve_working_title">Προστασία των κωδικών</string>
+    <string name="k2go_auth_resolve_working_msg">Ορίζεται νέος τυχαίος κωδικός για κάθε υπηρεσία. Μπορεί να χρειαστεί ένα λεπτό...</string>
+    <string name="k2go_auth_provisioned_title">Η συσκευή σας προστατεύεται</string>
+    <string name="k2go_auth_provisioned_msg">Κάθε υπηρεσία έχει πλέον τον δικό της τυχαίο κωδικό. Για να τους δείτε, να τους αλλάξετε ή να τους επαναφέρετε, μεταβείτε στο Ρυθμίσεις > Έλεγχος ταυτότητας.</string>
+    <string name="k2go_auth_provisioned_ok">Το κατάλαβα</string>
 </resources>

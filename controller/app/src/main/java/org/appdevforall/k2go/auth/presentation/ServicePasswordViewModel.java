@@ -25,7 +25,8 @@ public class ServicePasswordViewModel extends ViewModel {
     /** The result line under the forms. */
     public enum Result {
         NONE, LOAD_FAILED, NOT_SAME, CHANGED, CHANGED_UNVERIFIED, RESET_DONE, RESET_UNVERIFIED, REPAIRED, REPAIRED_UNVERIFIED,
-        WEAK_PASSWORD, MISMATCH, BUSY, UNREACHABLE, REJECTED, FAILED
+        RANDOMIZED, RANDOMIZED_UNVERIFIED,
+        WEAK_PASSWORD, MISMATCH, BUSY, UNREACHABLE, REJECTED, NOT_GENERATED, FAILED
     }
 
     public static final class UiState {
@@ -33,17 +34,20 @@ public class ServicePasswordViewModel extends ViewModel {
         @Nullable public final PasswordState state;
         public final boolean busy;
         public final Result result;
+        /** The password currently shown to the user, or null when hidden (K2GO-649). */
+        @Nullable public final String revealed;
 
-        UiState(@Nullable PasswordState state, boolean busy, Result result) {
+        UiState(@Nullable PasswordState state, boolean busy, Result result, @Nullable String revealed) {
             this.state = state;
             this.busy = busy;
             this.result = result;
+            this.revealed = revealed;
         }
     }
 
     private final PasswordRepository repo;
     private final String service;
-    private final MutableLiveData<UiState> ui = new MutableLiveData<>(new UiState(null, true, Result.NONE));
+    private final MutableLiveData<UiState> ui = new MutableLiveData<>(new UiState(null, true, Result.NONE, null));
 
     ServicePasswordViewModel(PasswordRepository repo, String service) {
         this.repo = repo;
@@ -55,48 +59,74 @@ public class ServicePasswordViewModel extends ViewModel {
 
     private UiState now() { return ui.getValue(); }
 
-    private void post(@Nullable PasswordState state, boolean busy, Result result) {
-        ui.setValue(new UiState(state, busy, result));
+    private void post(@Nullable PasswordState state, boolean busy, Result result, @Nullable String revealed) {
+        ui.setValue(new UiState(state, busy, result, revealed));
     }
 
-    /** Checks the state again and keeps {@code result} on screen. */
-    private void reload(Result result) {
-        post(now().state, true, result);
+    /** Checks the state again, keeps {@code result} on screen, and sets the shown value (or null). */
+    private void reload(Result result, @Nullable String revealed) {
+        post(now().state, true, result, revealed);
         repo.status(service, new PasswordRepository.Callback<PasswordState>() {
-            @Override public void onResult(PasswordState s) { post(s, false, result); }
+            @Override public void onResult(PasswordState s) { post(s, false, result, revealed); }
             @Override public void onFailure(PasswordRepository.Failure f) {
-                post(now().state, false, result == Result.NONE ? Result.LOAD_FAILED : result);
+                post(now().state, false, result == Result.NONE ? Result.LOAD_FAILED : result, revealed);
             }
         });
     }
 
-    public void load() { reload(Result.NONE); }
+    public void load() { reload(Result.NONE, null); }
 
     private PasswordRepository.Callback<Boolean> done(Result verified, Result unverified) {
         return new PasswordRepository.Callback<Boolean>() {
-            @Override public void onResult(Boolean ok) { reload(Boolean.TRUE.equals(ok) ? verified : unverified); }
-            @Override public void onFailure(PasswordRepository.Failure f) { reload(resultOf(f)); }
+            @Override public void onResult(Boolean ok) { reload(Boolean.TRUE.equals(ok) ? verified : unverified, null); }
+            @Override public void onFailure(PasswordRepository.Failure f) { reload(resultOf(f), null); }
         };
     }
 
     public void change(String newPassword, String confirm) {
         if (now().busy) return;
-        if (!newPassword.equals(confirm)) { post(now().state, false, Result.NOT_SAME); return; }
-        post(now().state, true, Result.NONE);
+        if (!newPassword.equals(confirm)) { post(now().state, false, Result.NOT_SAME, null); return; }
+        post(now().state, true, Result.NONE, null);
         repo.change(service, newPassword, done(Result.CHANGED, Result.CHANGED_UNVERIFIED));
     }
 
     public void reset() {
         if (now().busy) return;
-        post(now().state, true, Result.NONE);
+        post(now().state, true, Result.NONE, null);
         repo.reset(service, done(Result.RESET_DONE, Result.RESET_UNVERIFIED));
     }
 
     public void repair(String username, String password) {
         if (now().busy) return;
-        post(now().state, true, Result.NONE);
+        post(now().state, true, Result.NONE, null);
         repo.repair(service, username, password, done(Result.REPAIRED, Result.REPAIRED_UNVERIFIED));
     }
+
+    /** Sets a strong random password. On success the new value is shown (verified in sync);
+     *  otherwise the result says "verifying" and the value stays hidden until the next reveal. */
+    public void randomize() {
+        if (now().busy) return;
+        post(now().state, true, Result.NONE, null);
+        repo.randomize(service, new PasswordRepository.Callback<PasswordRepository.RandomizeResult>() {
+            @Override public void onResult(PasswordRepository.RandomizeResult r) {
+                reload(r.verified ? Result.RANDOMIZED : Result.RANDOMIZED_UNVERIFIED, r.verified ? r.password : null);
+            }
+            @Override public void onFailure(PasswordRepository.Failure f) { reload(resultOf(f), null); }
+        });
+    }
+
+    /** Shows the stored password when the box allows it (app-generated and in sync). */
+    public void reveal() {
+        if (now().busy) return;
+        post(now().state, true, now().result, now().revealed);
+        repo.reveal(service, new PasswordRepository.Callback<String>() {
+            @Override public void onResult(String pw) { post(now().state, false, Result.NONE, pw); }
+            @Override public void onFailure(PasswordRepository.Failure f) { post(now().state, false, resultOf(f), null); }
+        });
+    }
+
+    /** Hides a shown password. */
+    public void hide() { post(now().state, now().busy, now().result, null); }
 
     static Result resultOf(PasswordRepository.Failure f) {
         switch (f) {
@@ -105,6 +135,7 @@ public class ServicePasswordViewModel extends ViewModel {
             case BUSY: return Result.BUSY;
             case UNREACHABLE: return Result.UNREACHABLE;
             case REJECTED: return Result.REJECTED;
+            case NOT_GENERATED: return Result.NOT_GENERATED;
             default: return Result.FAILED;
         }
     }

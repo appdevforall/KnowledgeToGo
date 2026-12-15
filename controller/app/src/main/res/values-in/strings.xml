@@ -1743,4 +1743,17 @@
     <string name="k2go_hotspot_back_to_library">Kembali ke pustaka</string>
     <string name="k2go_zim_grp_medicine">Kedokteran</string>
     <string name="k2go_zim_grp_medicine_hdr">KEDOKTERAN &amp; KESEHATAN</string>
+    <string name="k2go_auth_pw_randomize">Buat kata sandi acak</string>
+    <string name="k2go_auth_pw_view">Tampilkan kata sandi</string>
+    <string name="k2go_auth_pw_hide">Sembunyikan kata sandi</string>
+    <string name="k2go_auth_pw_copy">Salin kata sandi</string>
+    <string name="k2go_auth_pw_copied">Kata sandi disalin</string>
+    <string name="k2go_auth_pw_randomized">Kata sandi acak baru telah ditetapkan.</string>
+    <string name="k2go_auth_pw_not_generated">Kata sandi ini tidak dapat ditampilkan.</string>
+    <string name="k2go_auth_notice_resolve">Amankan dengan kata sandi acak</string>
+    <string name="k2go_auth_resolve_working_title">Mengamankan kata sandi</string>
+    <string name="k2go_auth_resolve_working_msg">Menetapkan kata sandi acak baru untuk setiap layanan. Ini mungkin perlu satu menit...</string>
+    <string name="k2go_auth_provisioned_title">Perangkat Anda terlindungi</string>
+    <string name="k2go_auth_provisioned_msg">Kini setiap layanan memiliki kata sandi acak sendiri. Untuk melihat, mengubah, atau mengatur ulang, buka Setelan > Autentikasi.</string>
+    <string name="k2go_auth_provisioned_ok">Mengerti</string>
 </resources>

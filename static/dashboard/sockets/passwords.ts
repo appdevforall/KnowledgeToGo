@@ -7,6 +7,7 @@
 // one signs in (reported as `verified`). If the process dies between the set and the save, the next
 // status check reports 'mismatch' and the user repairs it in Settings > Authentication.
 import { execFile } from 'child_process';
+import { randomInt } from 'crypto';
 import * as fs from 'fs';
 import {
     ServiceName, Credential, getCredential, setCredential, clearCredential, factoryCredential,
@@ -49,6 +50,40 @@ export function hasLetterAndDigit(pw: string): boolean {
 /** The whole rule. Characters, not UTF-16 units: an emoji is one. */
 export function passwordFits(service: ServiceName, pw: string): boolean {
     return [...pw].length >= minPasswordLength(service) && hasLetterAndDigit(pw);
+}
+
+// The alphabet for a generated password (K2GO-649): letters and digits only, with the characters
+// that are easy to confuse by eye dropped (0 O, 1 I l), so a user who reads it off the screen and
+// types it elsewhere does not trip. It carries no shell metacharacter, which also keeps the Forgejo
+// CLI call (the one that takes the password in argv) safe even though execFile already runs no shell.
+const GEN_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const GEN_DIGITS = '23456789';
+const GEN_ALPHABET = GEN_LETTERS + GEN_DIGITS;
+
+/** A strong random admin password that passes `passwordFits` for the service, Forgejo's own minimum
+ *  included. The length is well above every minimum; one letter and one digit are placed first and
+ *  the whole string is shuffled, so `hasLetterAndDigit` always holds. `rand(n)` returns an integer in
+ *  [0, n) and defaults to the crypto source; a test injects a deterministic one. */
+export function generatePassword(
+    service: ServiceName,
+    rand: (n: number) => number = randomInt,
+    readIni: () => string = () => fs.readFileSync(FORGEJO_INI, 'utf8'),
+): string {
+    const min = minPasswordLength(service, readIni);
+    const len = Math.max(20, min + 4);
+    for (let attempt = 0; attempt < 8; attempt++) {
+        const chars = [GEN_LETTERS[rand(GEN_LETTERS.length)], GEN_DIGITS[rand(GEN_DIGITS.length)]];
+        while (chars.length < len) chars.push(GEN_ALPHABET[rand(GEN_ALPHABET.length)]);
+        for (let i = chars.length - 1; i > 0; i--) {
+            const j = rand(i + 1);
+            const t = chars[i]; chars[i] = chars[j]; chars[j] = t;
+        }
+        const pw = chars.join('');
+        if ([...pw].length >= min && hasLetterAndDigit(pw)) return pw;
+    }
+    // The construction guarantees a fit, so this is unreachable; it fails loud rather than return a
+    // weak password that the service would then reject.
+    throw new Error('generatePassword: could not build a fitting password');
 }
 
 /** 'absent': the service rejects the sign-in because the admin account is not present (never created,
@@ -185,7 +220,8 @@ export const setServicePassword: SetPassword = (service, username, password) => 
 const DEFAULT_DEPS: PasswordDeps = { probe: probeLogin, setPassword: setServicePassword };
 
 export type PasswordErrorCode =
-    'weak_password' | 'busy' | 'env_managed' | 'mismatch' | 'no_account' | 'unreachable' | 'set_failed';
+    'weak_password' | 'busy' | 'env_managed' | 'mismatch' | 'no_account' | 'unreachable' | 'set_failed'
+    | 'not_generated';
 
 export class PasswordError extends Error {
     constructor(readonly code: PasswordErrorCode, message: string) {
@@ -197,6 +233,7 @@ export class PasswordError extends Error {
 export function httpStatusFor(code: PasswordErrorCode): number {
     switch (code) {
         case 'weak_password': return 400;
+        case 'not_generated': return 403;
         case 'busy': case 'env_managed': case 'mismatch': case 'no_account': return 409;
         case 'unreachable': return 503;
         default: return 500;
@@ -208,6 +245,9 @@ export interface PasswordStatus {
     state: 'ok' | 'mismatch' | 'no_account' | 'unreachable';
     /** true: the service accepts its factory password. null: not known (not checked). */
     factoryDefault: boolean | null;
+    /** true: the app generated the stored password (K2GO-649). The app offers "View" only when this
+     *  is true and the state is ok, so it never shows a user-typed password or an out-of-sync value. */
+    generated: boolean;
     /** The rule for a new password, so the app shows it from one source: the shortest length
      *  (minPasswordLength) and whether it needs a letter and a digit (hasLetterAndDigit). */
     minLength: number;
@@ -223,14 +263,14 @@ export async function passwordStatus(service: ServiceName, deps: PasswordDeps = 
     // Calibre-Web's login limit, and the repair comes first anyway.
     if (r !== 'ok') {
         const state = r === 'rejected' ? 'mismatch' : r === 'absent' ? 'no_account' : 'unreachable';
-        return { service, state, factoryDefault: null, minLength, letterAndDigit: true };
+        return { service, state, factoryDefault: null, generated: cred.generated, minLength, letterAndDigit: true };
     }
     if (cred.username.toLowerCase() === factory.username.toLowerCase()) {
-        return { service, state: 'ok', factoryDefault: cred.password === factory.password, minLength, letterAndDigit: true };
+        return { service, state: 'ok', factoryDefault: cred.password === factory.password, generated: cred.generated, minLength, letterAndDigit: true };
     }
     // The stored copy is another account: the factory account can still take the public password.
     const d = await deps.probe(service, factory);
-    return { service, state: 'ok', factoryDefault: d === 'ok' ? true : d === 'rejected' ? false : null, minLength, letterAndDigit: true };
+    return { service, state: 'ok', factoryDefault: d === 'ok' ? true : d === 'rejected' ? false : null, generated: cred.generated, minLength, letterAndDigit: true };
 }
 
 // One change per service at a time. In memory only: a restart clears it with the process.
@@ -287,4 +327,47 @@ export async function resetPassword(service: ServiceName, deps: PasswordDeps = D
     notEnv(getCredential(service), service);
     return exclusive(service, () =>
         apply(service, factoryCredential(service), () => clearCredential(service), deps));
+}
+
+export interface RandomizeResult {
+    username: string;
+    password: string;
+    /** The stored copy signed in after the change. The route shows the password only when this is
+     *  true (in sync); on false the app shows "verifying" and reveals it later from the status. */
+    verified: boolean;
+}
+
+/** K2GO-649. Sets a strong random admin password, like `resetPassword` but with a generated value,
+ *  and marks the stored copy as app-generated so it can be shown later. The same per-service lock and
+ *  set -> save -> verify order as the other changes. It does not need the current password. `gen`
+ *  defaults to the real generator; a test injects a deterministic one. */
+export async function randomizePassword(
+    service: ServiceName,
+    deps: PasswordDeps = DEFAULT_DEPS,
+    gen: (service: ServiceName) => string = generatePassword,
+): Promise<RandomizeResult> {
+    const cred = getCredential(service);
+    notEnv(cred, service);
+    return exclusive(service, async () => {
+        const next = { username: cred.username, password: gen(service) };
+        const verified = await apply(service, next, () => setCredential(service, next, true), deps);
+        return { username: cred.username, password: next.password, verified };
+    });
+}
+
+/** K2GO-649. The stored password, returned only when the app generated it (so a user-typed password
+ *  stays hidden, ADFA-5044) AND the stored copy signs in now (so the UI never shows a value that is
+ *  not the live secret). Any other state is an error the caller renders; it never leaks a value. */
+export async function revealPassword(service: ServiceName, deps: PasswordDeps = DEFAULT_DEPS): Promise<string> {
+    // getCredential marks only a stored override as generated; the environment and the factory
+    // default are never generated, so this one check covers them too.
+    const cred = getCredential(service);
+    if (!cred.generated) {
+        throw new PasswordError('not_generated', `${service} password was not generated by the app`);
+    }
+    const r = await deps.probe(service, cred);
+    if (r === 'ok') return cred.password;
+    if (r === 'rejected') throw new PasswordError('mismatch', `${service} rejects the stored password`);
+    if (r === 'absent') throw new PasswordError('no_account', `${service} has no admin account`);
+    throw new PasswordError('unreachable', `${service} does not respond`);
 }

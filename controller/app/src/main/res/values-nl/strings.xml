@@ -1737,4 +1737,17 @@
     <string name="k2go_hotspot_back_to_library">Terug naar bibliotheek</string>
     <string name="k2go_zim_grp_medicine">Geneeskunde</string>
     <string name="k2go_zim_grp_medicine_hdr">GENEESKUNDE EN GEZONDHEID</string>
+    <string name="k2go_auth_pw_randomize">Willekeurig wachtwoord genereren</string>
+    <string name="k2go_auth_pw_view">Wachtwoord tonen</string>
+    <string name="k2go_auth_pw_hide">Wachtwoord verbergen</string>
+    <string name="k2go_auth_pw_copy">Wachtwoord kopiëren</string>
+    <string name="k2go_auth_pw_copied">Wachtwoord gekopieerd</string>
+    <string name="k2go_auth_pw_randomized">Er is een nieuw willekeurig wachtwoord ingesteld.</string>
+    <string name="k2go_auth_pw_not_generated">Dit wachtwoord kan niet worden getoond.</string>
+    <string name="k2go_auth_notice_resolve">Beveiligen met een willekeurig wachtwoord</string>
+    <string name="k2go_auth_resolve_working_title">Wachtwoorden beveiligen</string>
+    <string name="k2go_auth_resolve_working_msg">Er wordt voor elke dienst een nieuw willekeurig wachtwoord ingesteld. Dit kan een minuut duren...</string>
+    <string name="k2go_auth_provisioned_title">Je apparaat is beveiligd</string>
+    <string name="k2go_auth_provisioned_msg">Elke dienst heeft nu een eigen willekeurig wachtwoord. Ga naar Instellingen > Authenticatie om ze te bekijken, wijzigen of opnieuw in te stellen.</string>
+    <string name="k2go_auth_provisioned_ok">Begrepen</string>
 </resources>

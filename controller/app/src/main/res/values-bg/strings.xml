@@ -1744,4 +1744,17 @@
     <string name="k2go_hotspot_back_to_library">Назад към библиотеката</string>
     <string name="k2go_zim_grp_medicine">Медицина</string>
     <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДРАВЕ</string>
+    <string name="k2go_auth_pw_randomize">Генерирай случайна парола</string>
+    <string name="k2go_auth_pw_view">Покажи паролата</string>
+    <string name="k2go_auth_pw_hide">Скрий паролата</string>
+    <string name="k2go_auth_pw_copy">Копирай паролата</string>
+    <string name="k2go_auth_pw_copied">Паролата е копирана</string>
+    <string name="k2go_auth_pw_randomized">Зададена е нова случайна парола.</string>
+    <string name="k2go_auth_pw_not_generated">Тази парола не може да бъде показана.</string>
+    <string name="k2go_auth_notice_resolve">Защити със случайна парола</string>
+    <string name="k2go_auth_resolve_working_title">Защита на паролите</string>
+    <string name="k2go_auth_resolve_working_msg">Задава се нова случайна парола за всяка услуга. Това може да отнеме минута...</string>
+    <string name="k2go_auth_provisioned_title">Вашето устройство е защитено</string>
+    <string name="k2go_auth_provisioned_msg">Сега всяка услуга има собствена случайна парола. За да ги видите, промените или нулирате, отидете в Настройки > Удостоверяване.</string>
+    <string name="k2go_auth_provisioned_ok">Разбрах</string>
 </resources>

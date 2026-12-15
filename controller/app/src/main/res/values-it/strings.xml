@@ -1738,4 +1738,17 @@
     <string name="k2go_hotspot_back_to_library">Torna alla libreria</string>
     <string name="k2go_zim_grp_medicine">Medicina</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDICINA E SALUTE</string>
+    <string name="k2go_auth_pw_randomize">Genera password casuale</string>
+    <string name="k2go_auth_pw_view">Mostra password</string>
+    <string name="k2go_auth_pw_hide">Nascondi password</string>
+    <string name="k2go_auth_pw_copy">Copia password</string>
+    <string name="k2go_auth_pw_copied">Password copiata</string>
+    <string name="k2go_auth_pw_randomized">È stata impostata una nuova password casuale.</string>
+    <string name="k2go_auth_pw_not_generated">Questa password non può essere mostrata.</string>
+    <string name="k2go_auth_notice_resolve">Proteggi con una password casuale</string>
+    <string name="k2go_auth_resolve_working_title">Protezione delle password</string>
+    <string name="k2go_auth_resolve_working_msg">Impostazione di una nuova password casuale per ogni servizio. Può richiedere un minuto...</string>
+    <string name="k2go_auth_provisioned_title">Il tuo dispositivo è protetto</string>
+    <string name="k2go_auth_provisioned_msg">Ora ogni servizio ha la propria password casuale. Per vederle, modificarle o reimpostarle, vai su Impostazioni > Autenticazione.</string>
+    <string name="k2go_auth_provisioned_ok">Ho capito</string>
 </resources>

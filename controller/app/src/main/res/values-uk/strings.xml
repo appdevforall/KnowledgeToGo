@@ -1739,4 +1739,17 @@
     <string name="k2go_hotspot_back_to_library">Назад до бібліотеки</string>
     <string name="k2go_zim_grp_medicine">Медицина</string>
     <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА ТА ЗДОРОВ\'Я</string>
+    <string name="k2go_auth_pw_randomize">Створити випадковий пароль</string>
+    <string name="k2go_auth_pw_view">Показати пароль</string>
+    <string name="k2go_auth_pw_hide">Сховати пароль</string>
+    <string name="k2go_auth_pw_copy">Копіювати пароль</string>
+    <string name="k2go_auth_pw_copied">Пароль скопійовано</string>
+    <string name="k2go_auth_pw_randomized">Встановлено новий випадковий пароль.</string>
+    <string name="k2go_auth_pw_not_generated">Цей пароль неможливо показати.</string>
+    <string name="k2go_auth_notice_resolve">Захистити випадковим паролем</string>
+    <string name="k2go_auth_resolve_working_title">Захист паролів</string>
+    <string name="k2go_auth_resolve_working_msg">Встановлення нового випадкового пароля для кожної служби. Це може зайняти хвилину...</string>
+    <string name="k2go_auth_provisioned_title">Ваш пристрій захищений</string>
+    <string name="k2go_auth_provisioned_msg">Тепер кожна служба має власний випадковий пароль. Щоб переглянути, змінити або скинути їх, відкрийте Налаштування > Автентифікація.</string>
+    <string name="k2go_auth_provisioned_ok">Зрозуміло</string>
 </resources>

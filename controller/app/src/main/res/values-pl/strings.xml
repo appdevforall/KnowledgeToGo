@@ -1749,4 +1749,17 @@
     <string name="k2go_hotspot_back_to_library">Powrót do biblioteki</string>
     <string name="k2go_zim_grp_medicine">Medycyna</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDYCYNA I ZDROWIE</string>
+    <string name="k2go_auth_pw_randomize">Wygeneruj losowe hasło</string>
+    <string name="k2go_auth_pw_view">Pokaż hasło</string>
+    <string name="k2go_auth_pw_hide">Ukryj hasło</string>
+    <string name="k2go_auth_pw_copy">Kopiuj hasło</string>
+    <string name="k2go_auth_pw_copied">Skopiowano hasło</string>
+    <string name="k2go_auth_pw_randomized">Ustawiono nowe losowe hasło.</string>
+    <string name="k2go_auth_pw_not_generated">Tego hasła nie można wyświetlić.</string>
+    <string name="k2go_auth_notice_resolve">Zabezpiecz losowym hasłem</string>
+    <string name="k2go_auth_resolve_working_title">Zabezpieczanie haseł</string>
+    <string name="k2go_auth_resolve_working_msg">Ustawianie nowego losowego hasła dla każdej usługi. Może to potrwać minutę...</string>
+    <string name="k2go_auth_provisioned_title">Twoje urządzenie jest chronione</string>
+    <string name="k2go_auth_provisioned_msg">Każda usługa ma teraz własne losowe hasło. Aby je zobaczyć, zmienić lub zresetować, przejdź do Ustawienia > Uwierzytelnianie.</string>
+    <string name="k2go_auth_provisioned_ok">Rozumiem</string>
 </resources>

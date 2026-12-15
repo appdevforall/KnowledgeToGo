@@ -1737,4 +1737,17 @@
     <string name="k2go_hotspot_back_to_library">返回图书馆</string>
     <string name="k2go_zim_grp_medicine">医学</string>
     <string name="k2go_zim_grp_medicine_hdr">医学与健康</string>
+    <string name="k2go_auth_pw_randomize">生成随机密码</string>
+    <string name="k2go_auth_pw_view">显示密码</string>
+    <string name="k2go_auth_pw_hide">隐藏密码</string>
+    <string name="k2go_auth_pw_copy">复制密码</string>
+    <string name="k2go_auth_pw_copied">密码已复制</string>
+    <string name="k2go_auth_pw_randomized">已设置新的随机密码。</string>
+    <string name="k2go_auth_pw_not_generated">无法显示此密码。</string>
+    <string name="k2go_auth_notice_resolve">用随机密码保护</string>
+    <string name="k2go_auth_resolve_working_title">正在保护密码</string>
+    <string name="k2go_auth_resolve_working_msg">正在为每项服务设置新的随机密码。这可能需要一分钟...</string>
+    <string name="k2go_auth_provisioned_title">您的设备已受保护</string>
+    <string name="k2go_auth_provisioned_msg">现在每项服务都有自己的随机密码。要查看、更改或重置它们，请转到设置 > 身份验证。</string>
+    <string name="k2go_auth_provisioned_ok">知道了</string>
 </resources>

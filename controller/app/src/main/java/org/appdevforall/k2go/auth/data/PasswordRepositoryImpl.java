@@ -43,6 +43,7 @@ public final class PasswordRepositoryImpl implements PasswordRepository {
             case "weak_password": return Failure.WEAK_PASSWORD;
             case "mismatch": return Failure.MISMATCH;
             case "busy": return Failure.BUSY;
+            case "not_generated": return Failure.NOT_GENERATED;
             default: break;
         }
         if (h.status == 401 || h.status == 403) return Failure.REJECTED;
@@ -60,7 +61,7 @@ public final class PasswordRepositoryImpl implements PasswordRepository {
         }
         Boolean factory = o.isNull("factoryDefault") ? null : o.optBoolean("factoryDefault");
         return new PasswordState(service, sync, factory, o.optInt("minLength", 0),
-                o.optBoolean("letterAndDigit", false));
+                o.optBoolean("letterAndDigit", false), o.optBoolean("generated", false));
     }
 
     @Override
@@ -73,6 +74,27 @@ public final class PasswordRepositoryImpl implements PasswordRepository {
     public void change(String service, String newPassword, Callback<Boolean> cb) {
         async(() -> CredentialsClient.request("POST", CredentialsClient.url(service) + "/password",
                 new JSONObject().put("password", newPassword)).optBoolean("verified", false), cb);
+    }
+
+    @Override
+    public void randomize(String service, Callback<RandomizeResult> cb) {
+        async(() -> {
+            JSONObject o = CredentialsClient.request("POST",
+                    CredentialsClient.url(service) + "/randomize", new JSONObject());
+            boolean verified = o.optBoolean("verified", false);
+            // The box sends the value only when verified; keep it null otherwise so it is never shown.
+            String password = verified ? o.optString("password", null) : null;
+            return new RandomizeResult(verified, password);
+        }, cb);
+    }
+
+    @Override
+    public void reveal(String service, Callback<String> cb) {
+        async(() -> {
+            JSONObject o = CredentialsClient.request("GET",
+                    CredentialsClient.url(service) + "/reveal", null);
+            return o.getString("password");
+        }, cb);
     }
 
     @Override

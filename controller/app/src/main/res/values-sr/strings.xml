@@ -1751,4 +1751,17 @@
     <string name="k2go_hotspot_back_to_library">Назад на библиотеку</string>
     <string name="k2go_zim_grp_medicine">Медицина</string>
     <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДРАВЉЕ</string>
+    <string name="k2go_auth_pw_randomize">Направи насумичну лозинку</string>
+    <string name="k2go_auth_pw_view">Прикажи лозинку</string>
+    <string name="k2go_auth_pw_hide">Сакриј лозинку</string>
+    <string name="k2go_auth_pw_copy">Копирај лозинку</string>
+    <string name="k2go_auth_pw_copied">Лозинка је копирана</string>
+    <string name="k2go_auth_pw_randomized">Постављена је нова насумична лозинка.</string>
+    <string name="k2go_auth_pw_not_generated">Ова лозинка не може да се прикаже.</string>
+    <string name="k2go_auth_notice_resolve">Заштити насумичном лозинком</string>
+    <string name="k2go_auth_resolve_working_title">Заштита лозинки</string>
+    <string name="k2go_auth_resolve_working_msg">Поставља се нова насумична лозинка за сваку услугу. Ово може да потраје минут...</string>
+    <string name="k2go_auth_provisioned_title">Ваш уређај је заштићен</string>
+    <string name="k2go_auth_provisioned_msg">Свака услуга сада има своју насумичну лозинку. Да бисте их видели, променили или ресетовали, идите на Подешавања > Аутентификација.</string>
+    <string name="k2go_auth_provisioned_ok">Разумем</string>
 </resources>

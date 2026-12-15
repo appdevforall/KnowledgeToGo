@@ -1814,4 +1814,17 @@
     <string name="k2go_hotspot_back_to_library">लाइब्रेरी पर वापस जाएँ</string>
     <string name="k2go_zim_grp_medicine">चिकित्सा</string>
     <string name="k2go_zim_grp_medicine_hdr">चिकित्सा और स्वास्थ्य</string>
+    <string name="k2go_auth_pw_randomize">अव्यवस्थित पासवर्ड बनाएं</string>
+    <string name="k2go_auth_pw_view">पासवर्ड दिखाएं</string>
+    <string name="k2go_auth_pw_hide">पासवर्ड छिपाएं</string>
+    <string name="k2go_auth_pw_copy">पासवर्ड कॉपी करें</string>
+    <string name="k2go_auth_pw_copied">पासवर्ड कॉपी हो गया</string>
+    <string name="k2go_auth_pw_randomized">एक नया अव्यवस्थित पासवर्ड सेट किया गया।</string>
+    <string name="k2go_auth_pw_not_generated">यह पासवर्ड दिखाया नहीं जा सकता।</string>
+    <string name="k2go_auth_notice_resolve">अव्यवस्थित पासवर्ड से सुरक्षित करें</string>
+    <string name="k2go_auth_resolve_working_title">पासवर्ड सुरक्षित किए जा रहे हैं</string>
+    <string name="k2go_auth_resolve_working_msg">प्रत्येक सेवा के लिए एक नया अव्यवस्थित पासवर्ड सेट किया जा रहा है। इसमें एक मिनट लग सकता है...</string>
+    <string name="k2go_auth_provisioned_title">आपका उपकरण सुरक्षित है</string>
+    <string name="k2go_auth_provisioned_msg">अब प्रत्येक सेवा का अपना अव्यवस्थित पासवर्ड है। उन्हें देखने, बदलने या रीसेट करने के लिए, सेटिंग्स > प्रमाणीकरण पर जाएं।</string>
+    <string name="k2go_auth_provisioned_ok">समझ गया</string>
 </resources>

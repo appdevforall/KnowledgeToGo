@@ -22,21 +22,34 @@ public final class PasswordState {
      *  needs a letter and a digit. */
     public final int minLength;
     public final boolean letterAndDigit;
+    /** TRUE: the box generated the stored password (K2GO-649). The app may show it when in sync. */
+    public final boolean generated;
 
     public PasswordState(String service, Sync sync, Boolean factoryDefault) {
-        this(service, sync, factoryDefault, 0, false);
+        this(service, sync, factoryDefault, 0, false, false);
     }
 
     public PasswordState(String service, Sync sync, Boolean factoryDefault, int minLength, boolean letterAndDigit) {
+        this(service, sync, factoryDefault, minLength, letterAndDigit, false);
+    }
+
+    public PasswordState(String service, Sync sync, Boolean factoryDefault, int minLength, boolean letterAndDigit, boolean generated) {
         this.service = service;
         this.sync = sync;
         this.factoryDefault = factoryDefault;
         this.minLength = minLength;
         this.letterAndDigit = letterAndDigit;
+        this.generated = generated;
     }
 
     public boolean usesFactoryPassword() {
         return sync == Sync.OK && Boolean.TRUE.equals(factoryDefault);
+    }
+
+    /** The app may show the stored password: the box generated it and the stored copy signs in now.
+     *  A user-typed password and an out-of-sync value are never shown (K2GO-649). */
+    public boolean revealable() {
+        return sync == Sync.OK && generated;
     }
 
     /** The service has an admin account that K2Go can manage (its password can be changed or repaired). */

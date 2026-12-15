@@ -1750,4 +1750,17 @@
     <string name="k2go_hotspot_back_to_library">লাইব্রেরিতে ফিরুন</string>
     <string name="k2go_zim_grp_medicine">চিকিৎসা</string>
     <string name="k2go_zim_grp_medicine_hdr">চিকিৎসা ও স্বাস্থ্য</string>
+    <string name="k2go_auth_pw_randomize">এলোমেলো পাসওয়ার্ড তৈরি করুন</string>
+    <string name="k2go_auth_pw_view">পাসওয়ার্ড দেখান</string>
+    <string name="k2go_auth_pw_hide">পাসওয়ার্ড লুকান</string>
+    <string name="k2go_auth_pw_copy">পাসওয়ার্ড কপি করুন</string>
+    <string name="k2go_auth_pw_copied">পাসওয়ার্ড কপি করা হয়েছে</string>
+    <string name="k2go_auth_pw_randomized">একটি নতুন এলোমেলো পাসওয়ার্ড সেট করা হয়েছে।</string>
+    <string name="k2go_auth_pw_not_generated">এই পাসওয়ার্ড দেখানো যাবে না।</string>
+    <string name="k2go_auth_notice_resolve">এলোমেলো পাসওয়ার্ড দিয়ে সুরক্ষিত করুন</string>
+    <string name="k2go_auth_resolve_working_title">পাসওয়ার্ড সুরক্ষিত করা হচ্ছে</string>
+    <string name="k2go_auth_resolve_working_msg">প্রতিটি পরিষেবার জন্য একটি নতুন এলোমেলো পাসওয়ার্ড সেট করা হচ্ছে। এতে এক মিনিট সময় লাগতে পারে...</string>
+    <string name="k2go_auth_provisioned_title">আপনার ডিভাইস সুরক্ষিত</string>
+    <string name="k2go_auth_provisioned_msg">এখন প্রতিটি পরিষেবার নিজস্ব এলোমেলো পাসওয়ার্ড রয়েছে। সেগুলো দেখতে, বদলাতে বা রিসেট করতে সেটিংস > আথেন্টিকেশন-এ যান।</string>
+    <string name="k2go_auth_provisioned_ok">বুঝেছি</string>
 </resources>

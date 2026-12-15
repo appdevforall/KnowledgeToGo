@@ -1747,4 +1747,17 @@
     <string name="k2go_hotspot_back_to_library">Tilbake til biblioteket</string>
     <string name="k2go_zim_grp_medicine">Medisin</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDISIN OG HELSE</string>
+    <string name="k2go_auth_pw_randomize">Lag tilfeldig passord</string>
+    <string name="k2go_auth_pw_view">Vis passord</string>
+    <string name="k2go_auth_pw_hide">Skjul passord</string>
+    <string name="k2go_auth_pw_copy">Kopier passord</string>
+    <string name="k2go_auth_pw_copied">Passord kopiert</string>
+    <string name="k2go_auth_pw_randomized">Et nytt tilfeldig passord er angitt.</string>
+    <string name="k2go_auth_pw_not_generated">Dette passordet kan ikke vises.</string>
+    <string name="k2go_auth_notice_resolve">Sikre med et tilfeldig passord</string>
+    <string name="k2go_auth_resolve_working_title">Sikrer passordene</string>
+    <string name="k2go_auth_resolve_working_msg">Angir et nytt tilfeldig passord for hver tjeneste. Dette kan ta et minutt...</string>
+    <string name="k2go_auth_provisioned_title">Enheten din er beskyttet</string>
+    <string name="k2go_auth_provisioned_msg">Hver tjeneste har nå sitt eget tilfeldige passord. For å se, endre eller tilbakestille dem, gå til Innstillinger > Autentisering.</string>
+    <string name="k2go_auth_provisioned_ok">Skjønner</string>
 </resources>

@@ -18,8 +18,8 @@ import path from 'node:path';
 const MODULE = './credentials';
 
 interface CredentialsModule {
-    getCredential(s: 'kolibri' | 'calibre'): { username: string; password: string; origin: string };
-    setCredential(s: 'kolibri' | 'calibre', c: { username: string; password: string }): void;
+    getCredential(s: 'kolibri' | 'calibre'): { username: string; password: string; origin: string; generated: boolean };
+    setCredential(s: 'kolibri' | 'calibre', c: { username: string; password: string }, generated?: boolean): void;
     clearCredential(s: 'kolibri' | 'calibre'): void;
     describeCredential(s: 'kolibri' | 'calibre'): {
         service: string; username: string; origin: string; isDefault: boolean;
@@ -227,6 +227,55 @@ test('isDefault stays true if the factory credential is written again', () => {
     try {
         mod.setCredential('kolibri', { username: 'Admin', password: 'changeme' });
         assert.equal(mod.describeCredential('kolibri').isDefault, true);
+    } finally { cleanup(); }
+});
+
+// ─── generated provenance (K2GO-649) ─────────────────────────────────────────
+
+test('generated is false for the default and for a user-typed override', () => {
+    const { mod, cleanup } = load();
+    try {
+        assert.equal(mod.getCredential('kolibri').generated, false);   // default
+        mod.setCredential('kolibri', { username: 'Admin', password: 'typed-by-user-1' });
+        assert.equal(mod.getCredential('kolibri').generated, false);   // manual override
+    } finally { cleanup(); }
+});
+
+test('generated is true for an app-generated override and survives a reload from the file', () => {
+    const { mod, cleanup } = load();
+    try {
+        mod.setCredential('kolibri', { username: 'Admin', password: 'Gen3rated-value' }, true);
+        // getCredential re-reads the file each call, so a true here proves it round-tripped.
+        assert.equal(mod.getCredential('kolibri').generated, true);
+        assert.equal(mod.getCredential('kolibri').password, 'Gen3rated-value');
+    } finally { cleanup(); }
+});
+
+test('a user-typed change clears the generated mark', () => {
+    const { mod, cleanup } = load();
+    try {
+        mod.setCredential('kolibri', { username: 'Admin', password: 'Gen3rated-value' }, true);
+        mod.setCredential('kolibri', { username: 'Admin', password: 'now-i-typed-1' });
+        assert.equal(mod.getCredential('kolibri').generated, false);
+    } finally { cleanup(); }
+});
+
+test('clearCredential drops the generated mark with the override', () => {
+    const { mod, cleanup } = load();
+    try {
+        mod.setCredential('kolibri', { username: 'Admin', password: 'Gen3rated-value' }, true);
+        mod.clearCredential('kolibri');
+        assert.equal(mod.getCredential('kolibri').generated, false);
+    } finally { cleanup(); }
+});
+
+test('a non-boolean generated in the file reads as not generated', () => {
+    const { mod, storePath, cleanup } = load();
+    try {
+        fs.writeFileSync(storePath, JSON.stringify({
+            kolibri: { username: 'Admin', password: 'x1', generated: 'yes' },
+        }), { mode: 0o600 });
+        assert.equal(mod.getCredential('kolibri').generated, false);
     } finally { cleanup(); }
 });
 

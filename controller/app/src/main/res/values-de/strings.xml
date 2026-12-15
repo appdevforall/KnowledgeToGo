@@ -1737,4 +1737,17 @@
     <string name="k2go_hotspot_back_to_library">Zurück zur Bibliothek</string>
     <string name="k2go_zim_grp_medicine">Medizin</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDIZIN UND GESUNDHEIT</string>
+    <string name="k2go_auth_pw_randomize">Zufälliges Passwort erzeugen</string>
+    <string name="k2go_auth_pw_view">Passwort anzeigen</string>
+    <string name="k2go_auth_pw_hide">Passwort verbergen</string>
+    <string name="k2go_auth_pw_copy">Passwort kopieren</string>
+    <string name="k2go_auth_pw_copied">Passwort kopiert</string>
+    <string name="k2go_auth_pw_randomized">Ein neues zufälliges Passwort wurde festgelegt.</string>
+    <string name="k2go_auth_pw_not_generated">Dieses Passwort kann nicht angezeigt werden.</string>
+    <string name="k2go_auth_notice_resolve">Mit einem zufälligen Passwort sichern</string>
+    <string name="k2go_auth_resolve_working_title">Passwörter werden gesichert</string>
+    <string name="k2go_auth_resolve_working_msg">Es wird für jeden Dienst ein neues zufälliges Passwort festgelegt. Das kann eine Minute dauern...</string>
+    <string name="k2go_auth_provisioned_title">Dein Gerät ist geschützt</string>
+    <string name="k2go_auth_provisioned_msg">Jeder Dienst hat jetzt sein eigenes zufälliges Passwort. Zum Anzeigen, Ändern oder Zurücksetzen gehe zu Einstellungen > Authentifizierung.</string>
+    <string name="k2go_auth_provisioned_ok">Verstanden</string>
 </resources>
