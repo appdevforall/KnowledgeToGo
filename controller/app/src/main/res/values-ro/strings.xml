@@ -1736,4 +1736,17 @@
     <string name="k2go_zsearch_count">Rezultate: %1$d</string>
     <string name="k2go_zim_grp_medicine">Medicină</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDICINĂ ȘI SĂNĂTATE</string>
+    <string name="k2go_auth_pw_randomize">Generează o parolă aleatorie</string>
+    <string name="k2go_auth_pw_view">Afișează parola</string>
+    <string name="k2go_auth_pw_hide">Ascunde parola</string>
+    <string name="k2go_auth_pw_copy">Copiază parola</string>
+    <string name="k2go_auth_pw_copied">Parolă copiată</string>
+    <string name="k2go_auth_pw_randomized">A fost setată o parolă aleatorie nouă.</string>
+    <string name="k2go_auth_pw_not_generated">Această parolă nu poate fi afișată.</string>
+    <string name="k2go_auth_notice_resolve">Securizează cu o parolă aleatorie</string>
+    <string name="k2go_auth_resolve_working_title">Se securizează parolele</string>
+    <string name="k2go_auth_resolve_working_msg">Se setează o parolă aleatorie nouă pentru fiecare serviciu. Poate dura un minut...</string>
+    <string name="k2go_auth_provisioned_title">Dispozitivul tău este protejat</string>
+    <string name="k2go_auth_provisioned_msg">Acum fiecare serviciu are propria parolă aleatorie. Pentru a le vedea, schimba sau reseta, mergi la Setări > Autentificare.</string>
+    <string name="k2go_auth_provisioned_ok">Am înțeles</string>
 </resources>

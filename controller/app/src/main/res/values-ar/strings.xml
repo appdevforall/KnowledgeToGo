@@ -1739,4 +1739,17 @@
     <string name="k2go_zsearch_count">النتائج: %1$d</string>
     <string name="k2go_zim_grp_medicine">الطب</string>
     <string name="k2go_zim_grp_medicine_hdr">الطب والصحة</string>
+    <string name="k2go_auth_pw_randomize">إنشاء كلمة مرور عشوائية</string>
+    <string name="k2go_auth_pw_view">عرض كلمة المرور</string>
+    <string name="k2go_auth_pw_hide">إخفاء كلمة المرور</string>
+    <string name="k2go_auth_pw_copy">نسخ كلمة المرور</string>
+    <string name="k2go_auth_pw_copied">تم نسخ كلمة المرور</string>
+    <string name="k2go_auth_pw_randomized">تم تعيين كلمة مرور عشوائية جديدة.</string>
+    <string name="k2go_auth_pw_not_generated">لا يمكن عرض كلمة المرور هذه.</string>
+    <string name="k2go_auth_notice_resolve">الحماية بكلمة مرور عشوائية</string>
+    <string name="k2go_auth_resolve_working_title">جارٍ تأمين كلمات المرور</string>
+    <string name="k2go_auth_resolve_working_msg">جارٍ تعيين كلمة مرور عشوائية جديدة لكل خدمة. قد يستغرق هذا دقيقة...</string>
+    <string name="k2go_auth_provisioned_title">جهازك محمي</string>
+    <string name="k2go_auth_provisioned_msg">أصبح لكل خدمة الآن كلمة مرور عشوائية خاصة بها. لعرضها أو تغييرها أو إعادة تعيينها، انتقل إلى الإعدادات > المصادقة.</string>
+    <string name="k2go_auth_provisioned_ok">حسناً</string>
 </resources>

@@ -1755,4 +1755,17 @@
     <string name="k2go_zsearch_count">முடிவுகள்: %1$d</string>
     <string name="k2go_zim_grp_medicine">மருத்துவம்</string>
     <string name="k2go_zim_grp_medicine_hdr">மருத்துவம் மற்றும் சுகாதாரம்</string>
+    <string name="k2go_auth_pw_randomize">ரேண்டம் கடவுச்சொல் உருவாக்கு</string>
+    <string name="k2go_auth_pw_view">கடவுச்சொல் காட்டு</string>
+    <string name="k2go_auth_pw_hide">கடவுச்சொல் மறை</string>
+    <string name="k2go_auth_pw_copy">கடவுச்சொல் நகலெடு</string>
+    <string name="k2go_auth_pw_copied">கடவுச்சொல் நகலெடுக்கப்பட்டது</string>
+    <string name="k2go_auth_pw_randomized">புதிய ரேண்டம் கடவுச்சொல் அமைக்கப்பட்டது.</string>
+    <string name="k2go_auth_pw_not_generated">இந்த கடவுச்சொல்லைக் காட்ட முடியாது.</string>
+    <string name="k2go_auth_notice_resolve">ரேண்டம் கடவுச்சொல்லால் பாதுகாக்கு</string>
+    <string name="k2go_auth_resolve_working_title">கடவுச்சொற்கள் பாதுகாக்கப்படுகின்றன</string>
+    <string name="k2go_auth_resolve_working_msg">ஒ௏வ்வொரு சேவைக்கும் புதிய ரேண்டம் கடவுச்சொல் அமைக்கப்படுகிறது. இது ஒரு நிமிடம் ஆகலாம்...</string>
+    <string name="k2go_auth_provisioned_title">உங்கள் சாதனம் பாதுகாக்கப்பட்டுள்ளது</string>
+    <string name="k2go_auth_provisioned_msg">இப்போது ஒவ்வொரு சேவைக்கும் தனதுவே ரேண்டம் கடவுச்சொல் உள்ளது. அவற்றைப் பார்க்க, மாற்ற அல்லது மீட்டமைக்க, அமைப்புகள் > அங்கீகாரம் க்குச் செல்க.</string>
+    <string name="k2go_auth_provisioned_ok">புரிந்தது</string>
 </resources>

@@ -1813,4 +1813,17 @@
     <string name="k2go_zsearch_count">Результаты: %1$d</string>
     <string name="k2go_zim_grp_medicine">Медицина</string>
     <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА И ЗДОРОВЬЕ</string>
+    <string name="k2go_auth_pw_randomize">Создать случайный пароль</string>
+    <string name="k2go_auth_pw_view">Показать пароль</string>
+    <string name="k2go_auth_pw_hide">Скрыть пароль</string>
+    <string name="k2go_auth_pw_copy">Копировать пароль</string>
+    <string name="k2go_auth_pw_copied">Пароль скопирован</string>
+    <string name="k2go_auth_pw_randomized">Задан новый случайный пароль.</string>
+    <string name="k2go_auth_pw_not_generated">Этот пароль нельзя показать.</string>
+    <string name="k2go_auth_notice_resolve">Защитить случайным паролем</string>
+    <string name="k2go_auth_resolve_working_title">Защита паролей</string>
+    <string name="k2go_auth_resolve_working_msg">Задаётся новый случайный пароль для каждой службы. Это может занять минуту...</string>
+    <string name="k2go_auth_provisioned_title">Ваше устройство защищено</string>
+    <string name="k2go_auth_provisioned_msg">Теперь у каждой службы есть свой случайный пароль. Чтобы посмотреть, изменить или сбросить их, откройте Настройки > Аутентификация.</string>
+    <string name="k2go_auth_provisioned_ok">Понятно</string>
 </resources>

@@ -1755,4 +1755,17 @@
     <string name="k2go_zsearch_count">Matokeo: %1$d</string>
     <string name="k2go_zim_grp_medicine">Tiba</string>
     <string name="k2go_zim_grp_medicine_hdr">TIBA NA AFYA</string>
+    <string name="k2go_auth_pw_randomize">Tengeneza nenosiri nasibu</string>
+    <string name="k2go_auth_pw_view">Onyesha nenosiri</string>
+    <string name="k2go_auth_pw_hide">Ficha nenosiri</string>
+    <string name="k2go_auth_pw_copy">Nakili nenosiri</string>
+    <string name="k2go_auth_pw_copied">Nenosiri limenakiliwa</string>
+    <string name="k2go_auth_pw_randomized">Nenosiri jipya nasibu limewekwa.</string>
+    <string name="k2go_auth_pw_not_generated">Nenosiri hili haliwezi kuonyeshwa.</string>
+    <string name="k2go_auth_notice_resolve">Linda kwa nenosiri nasibu</string>
+    <string name="k2go_auth_resolve_working_title">Inalinda manenosiri</string>
+    <string name="k2go_auth_resolve_working_msg">Inaweka nenosiri jipya nasibu kwa kila huduma. Hii inaweza kuchukua dakika moja...</string>
+    <string name="k2go_auth_provisioned_title">Kifaa chako kimelindwa</string>
+    <string name="k2go_auth_provisioned_msg">Sasa kila huduma ina nenosiri lake nasibu. Ili kuyaona, kuyabadilisha au kuyaweka upya, nenda kwa Mipangilio > Uthibitishaji.</string>
+    <string name="k2go_auth_provisioned_ok">Nimeelewa</string>
 </resources>

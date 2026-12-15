@@ -1734,4 +1734,17 @@
     <string name="k2go_zsearch_count">Kết quả: %1$d</string>
     <string name="k2go_zim_grp_medicine">Y học</string>
     <string name="k2go_zim_grp_medicine_hdr">Y HỌC VÀ SỨC KHỎE</string>
+    <string name="k2go_auth_pw_randomize">Tạo mật khẩu ngẫu nhiên</string>
+    <string name="k2go_auth_pw_view">Hiển thị mật khẩu</string>
+    <string name="k2go_auth_pw_hide">Ẩn mật khẩu</string>
+    <string name="k2go_auth_pw_copy">Sao chép mật khẩu</string>
+    <string name="k2go_auth_pw_copied">Đã sao chép mật khẩu</string>
+    <string name="k2go_auth_pw_randomized">Đã đặt mật khẩu ngẫu nhiên mới.</string>
+    <string name="k2go_auth_pw_not_generated">Không thể hiển thị mật khẩu này.</string>
+    <string name="k2go_auth_notice_resolve">Bảo vệ bằng mật khẩu ngẫu nhiên</string>
+    <string name="k2go_auth_resolve_working_title">Đang bảo vệ mật khẩu</string>
+    <string name="k2go_auth_resolve_working_msg">Đang đặt mật khẩu ngẫu nhiên mới cho từng dịch vụ. Việc này có thể mất một phút...</string>
+    <string name="k2go_auth_provisioned_title">Thiết bị của bạn được bảo vệ</string>
+    <string name="k2go_auth_provisioned_msg">Giờ đây mỗi dịch vụ có mật khẩu ngẫu nhiên riêng. Để xem, thay đổi hoặc đặt lại, hãy vào Cài đặt > Xác thực.</string>
+    <string name="k2go_auth_provisioned_ok">Đã hiểu</string>
 </resources>

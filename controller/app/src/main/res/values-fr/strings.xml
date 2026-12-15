@@ -1823,4 +1823,17 @@
     <string name="k2go_zsearch_count">Résultats : %1$d</string>
     <string name="k2go_zim_grp_medicine">Médecine</string>
     <string name="k2go_zim_grp_medicine_hdr">MÉDECINE ET SANTÉ</string>
+    <string name="k2go_auth_pw_randomize">Générer un mot de passe aléatoire</string>
+    <string name="k2go_auth_pw_view">Afficher le mot de passe</string>
+    <string name="k2go_auth_pw_hide">Masquer le mot de passe</string>
+    <string name="k2go_auth_pw_copy">Copier le mot de passe</string>
+    <string name="k2go_auth_pw_copied">Mot de passe copié</string>
+    <string name="k2go_auth_pw_randomized">Un nouveau mot de passe aléatoire a été défini.</string>
+    <string name="k2go_auth_pw_not_generated">Ce mot de passe ne peut pas être affiché.</string>
+    <string name="k2go_auth_notice_resolve">Sécuriser avec un mot de passe aléatoire</string>
+    <string name="k2go_auth_resolve_working_title">Sécurisation des mots de passe</string>
+    <string name="k2go_auth_resolve_working_msg">Définition d\'un nouveau mot de passe aléatoire pour chaque service. Cela peut prendre une minute...</string>
+    <string name="k2go_auth_provisioned_title">Votre boîte est protégée</string>
+    <string name="k2go_auth_provisioned_msg">Chaque service a maintenant son propre mot de passe aléatoire. Pour les voir, les modifier ou les réinitialiser, allez dans Paramètres > Authentification.</string>
+    <string name="k2go_auth_provisioned_ok">Compris</string>
 </resources>

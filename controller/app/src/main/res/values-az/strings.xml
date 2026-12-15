@@ -1755,4 +1755,17 @@
     <string name="k2go_zsearch_count">Nəticələr: %1$d</string>
     <string name="k2go_zim_grp_medicine">Tibb</string>
     <string name="k2go_zim_grp_medicine_hdr">TİBB VƏ SAĞLAMLIQ</string>
+    <string name="k2go_auth_pw_randomize">Təsadüfi parol yarat</string>
+    <string name="k2go_auth_pw_view">Parolu göstər</string>
+    <string name="k2go_auth_pw_hide">Parolu gizlət</string>
+    <string name="k2go_auth_pw_copy">Parolu kopyala</string>
+    <string name="k2go_auth_pw_copied">Parol kopyalandı</string>
+    <string name="k2go_auth_pw_randomized">Yeni təsadüfi parol təyin edildi.</string>
+    <string name="k2go_auth_pw_not_generated">Bu parol göstərilə bilməz.</string>
+    <string name="k2go_auth_notice_resolve">Təsadüfi parolla qoru</string>
+    <string name="k2go_auth_resolve_working_title">Parollar qorunur</string>
+    <string name="k2go_auth_resolve_working_msg">Hər xidmət üçün yeni təsadüfi parol təyin edilir. Bu bir dəqiqə çəkə bilər...</string>
+    <string name="k2go_auth_provisioned_title">Cihazınız qorunur</string>
+    <string name="k2go_auth_provisioned_msg">İndi hər xidmətin öz təsadüfi parolu var. Onları görmək, dəyişmək və ya sıfırlamaq üçün Parametrlər > Kimlik doğrulama bölməsinə keçin.</string>
+    <string name="k2go_auth_provisioned_ok">Anladım</string>
 </resources>

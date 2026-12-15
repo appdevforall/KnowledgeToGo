@@ -1748,4 +1748,17 @@
     <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
     <string name="k2go_zim_grp_medicine">ચિકિત્સા</string>
     <string name="k2go_zim_grp_medicine_hdr">ચિકિત્સા અને આરોગ્ય</string>
+    <string name="k2go_auth_pw_randomize">રૅન્ડમ પાસવર્ડ બનાવો</string>
+    <string name="k2go_auth_pw_view">પાસવર્ડ જ՛ઓ</string>
+    <string name="k2go_auth_pw_hide">પાસવર્ડ છુપાવો</string>
+    <string name="k2go_auth_pw_copy">પાસવર્ડ કોપિ કરો</string>
+    <string name="k2go_auth_pw_copied">પાસવર્ડ કૉપિ થયું</string>
+    <string name="k2go_auth_pw_randomized">નવો રૅન્ડમ પાસવર્ડ સેટ કરવામાં આવ્યો.</string>
+    <string name="k2go_auth_pw_not_generated">આ પાસવર્ડ બતાવી શકાતો નથી.</string>
+    <string name="k2go_auth_notice_resolve">રૅન્ડમ પાસવર્ડથી સુરક્ષિત કરો</string>
+    <string name="k2go_auth_resolve_working_title">પાસવર્ડ સુરક્ષિત કરી રહ્યા છીએ</string>
+    <string name="k2go_auth_resolve_working_msg">પ્રત્યેક સેવા માટે નવો રૅન્ડમ પાસવર્ડ સેટ કરવામાં આવી રહ્યો છે. આમાં એક મિનિટ લાગી શકે છે...</string>
+    <string name="k2go_auth_provisioned_title">તમારું ઉપકરણ સુરક્ષિત છે</string>
+    <string name="k2go_auth_provisioned_msg">હવે પ્રત્યેક સેવાને પોતાનું રૅન્ડમ પાસવર્ડ છે. તેમને જવા, બદલવા અથવા રીસેટ કરવા માટે, સેટિંગ્સ > પ્રમાણીકરણ પર જાઓ.</string>
+    <string name="k2go_auth_provisioned_ok">સમજાયું</string>
 </resources>

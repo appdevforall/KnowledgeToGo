@@ -1754,4 +1754,17 @@
     <string name="k2go_zsearch_count">Àwọn àbájáde: %1$d</string>
     <string name="k2go_zim_grp_medicine">Ìṣègùn</string>
     <string name="k2go_zim_grp_medicine_hdr">ÌṢÈGÙN ATI ÌLERA</string>
+    <string name="k2go_auth_pw_randomize">Ṣe ɔrɔ igbaniwọlé aṣàyàn</string>
+    <string name="k2go_auth_pw_view">Fi ɔrɔ igbaniwọlé han</string>
+    <string name="k2go_auth_pw_hide">Fi ɔrɔ igbaniwọlé pamọ</string>
+    <string name="k2go_auth_pw_copy">Ṣèdé ɔrɔ igbaniwọlé</string>
+    <string name="k2go_auth_pw_copied">A ti ṣèdé ɔrɔ igbaniwọlé</string>
+    <string name="k2go_auth_pw_randomized">A ti ṣetí ɔrɔ igbaniwọlé aṣàyàn tuntun.</string>
+    <string name="k2go_auth_pw_not_generated">A kò le fi ɔrɔ igbaniwọlé yìí han.</string>
+    <string name="k2go_auth_notice_resolve">Dabobo pẹlu ɔrɔ igbaniwọlé aṣàyàn</string>
+    <string name="k2go_auth_resolve_working_title">À ń dabobo ąwọn ɔrɔ igbaniwọlé</string>
+    <string name="k2go_auth_resolve_working_msg">À ń ṣetí ɔrɔ igbaniwọlé aṣàyàn tuntun fun iṣẹ kòẹkan. Ó le gba ìṣẹjú kínnií...</string>
+    <string name="k2go_auth_provisioned_title">A ti dabobo ẹrọ rẹ</string>
+    <string name="k2go_auth_provisioned_msg">Nisìnsínyì, iṣẹ kòẹkan ní ɔrɔ igbaniwọlé aṣàyàn ti ara rẹ. Látì wò wọn, yí wọn pàdà tàbí ṣètẹ wọn àtẹ̀nùwà, lọ sí Àgètò > Ìfọwọsi.</string>
+    <string name="k2go_auth_provisioned_ok">Mó yé mi</string>
 </resources>

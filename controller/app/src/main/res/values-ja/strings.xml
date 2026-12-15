@@ -1735,4 +1735,17 @@
     <string name="k2go_zsearch_count">結果: %1$d 件</string>
     <string name="k2go_zim_grp_medicine">医学</string>
     <string name="k2go_zim_grp_medicine_hdr">医学と健康</string>
+    <string name="k2go_auth_pw_randomize">ランダムなパスワードを生成</string>
+    <string name="k2go_auth_pw_view">パスワードを表示</string>
+    <string name="k2go_auth_pw_hide">パスワードを非表示</string>
+    <string name="k2go_auth_pw_copy">パスワードをコピー</string>
+    <string name="k2go_auth_pw_copied">パスワードをコピーしました</string>
+    <string name="k2go_auth_pw_randomized">新しいランダムなパスワードを設定しました。</string>
+    <string name="k2go_auth_pw_not_generated">このパスワードは表示できません。</string>
+    <string name="k2go_auth_notice_resolve">ランダムなパスワードで保護</string>
+    <string name="k2go_auth_resolve_working_title">パスワードを保護しています</string>
+    <string name="k2go_auth_resolve_working_msg">各サービスに新しいランダムなパスワードを設定しています。1分ほどかかることがあります...</string>
+    <string name="k2go_auth_provisioned_title">デバイスは保護されています</string>
+    <string name="k2go_auth_provisioned_msg">各サービスにそれぞれランダムなパスワードが設定されました。表示・変更・リセットするには、設定 > 認証に移動してください。</string>
+    <string name="k2go_auth_provisioned_ok">了解しました</string>
 </resources>

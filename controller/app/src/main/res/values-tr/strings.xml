@@ -1735,4 +1735,17 @@
     <string name="k2go_zsearch_count">Sonuçlar: %1$d</string>
     <string name="k2go_zim_grp_medicine">Tıp</string>
     <string name="k2go_zim_grp_medicine_hdr">TIP VE SAĞLIK</string>
+    <string name="k2go_auth_pw_randomize">Rastgele parola oluştur</string>
+    <string name="k2go_auth_pw_view">Parolayı göster</string>
+    <string name="k2go_auth_pw_hide">Parolayı gizle</string>
+    <string name="k2go_auth_pw_copy">Parolayı kopyala</string>
+    <string name="k2go_auth_pw_copied">Parola kopyalandı</string>
+    <string name="k2go_auth_pw_randomized">Yeni bir rastgele parola ayarlandı.</string>
+    <string name="k2go_auth_pw_not_generated">Bu parola gösterilemez.</string>
+    <string name="k2go_auth_notice_resolve">Rastgele parolayla koru</string>
+    <string name="k2go_auth_resolve_working_title">Parolalar korunuyor</string>
+    <string name="k2go_auth_resolve_working_msg">Her hizmet için yeni bir rastgele parola ayarlanıyor. Bu bir dakika sürebilir...</string>
+    <string name="k2go_auth_provisioned_title">Cihazınız korunuyor</string>
+    <string name="k2go_auth_provisioned_msg">Artık her hizmetin kendi rastgele parolası var. Bunları görmek, değiştirmek veya sıfırlamak için Ayarlar > Kimlik Doğrulama\'ya gidin.</string>
+    <string name="k2go_auth_provisioned_ok">Anladım</string>
 </resources>

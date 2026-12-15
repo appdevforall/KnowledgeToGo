@@ -1812,4 +1812,17 @@
     <string name="k2go_zsearch_count">Resultados: %1$d</string>
     <string name="k2go_zim_grp_medicine">Medicina</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDICINA Y SALUD</string>
+    <string name="k2go_auth_pw_randomize">Generar contraseña aleatoria</string>
+    <string name="k2go_auth_pw_view">Ver contraseña</string>
+    <string name="k2go_auth_pw_hide">Ocultar contraseña</string>
+    <string name="k2go_auth_pw_copy">Copiar contraseña</string>
+    <string name="k2go_auth_pw_copied">Contraseña copiada</string>
+    <string name="k2go_auth_pw_randomized">Se estableció una nueva contraseña aleatoria.</string>
+    <string name="k2go_auth_pw_not_generated">Esta contraseña no se puede mostrar.</string>
+    <string name="k2go_auth_notice_resolve">Proteger con una contraseña aleatoria</string>
+    <string name="k2go_auth_resolve_working_title">Protegiendo las contraseñas</string>
+    <string name="k2go_auth_resolve_working_msg">Estableciendo una nueva contraseña aleatoria para cada servicio. Esto puede tardar un minuto...</string>
+    <string name="k2go_auth_provisioned_title">Tu sistema está protegido</string>
+    <string name="k2go_auth_provisioned_msg">Cada servicio tiene ahora su propia contraseña aleatoria. Para verlas, cambiarlas o restablecerlas, ve a Ajustes > Autenticación.</string>
+    <string name="k2go_auth_provisioned_ok">Entendido</string>
 </resources>

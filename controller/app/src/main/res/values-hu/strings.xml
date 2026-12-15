@@ -1735,4 +1735,17 @@
     <string name="k2go_zsearch_count">Találatok: %1$d</string>
     <string name="k2go_zim_grp_medicine">Orvostudomány</string>
     <string name="k2go_zim_grp_medicine_hdr">ORVOSTUDOMÁNY ÉS EGÉSZSÉG</string>
+    <string name="k2go_auth_pw_randomize">Véletlen jelszó létrehozása</string>
+    <string name="k2go_auth_pw_view">Jelszó megjelenítése</string>
+    <string name="k2go_auth_pw_hide">Jelszó elrejtése</string>
+    <string name="k2go_auth_pw_copy">Jelszó másolása</string>
+    <string name="k2go_auth_pw_copied">Jelszó másolva</string>
+    <string name="k2go_auth_pw_randomized">Egy új véletlen jelszó lett beállítva.</string>
+    <string name="k2go_auth_pw_not_generated">Ez a jelszó nem jeleníthető meg.</string>
+    <string name="k2go_auth_notice_resolve">Védelem véletlen jelszóval</string>
+    <string name="k2go_auth_resolve_working_title">Jelszavak védelme</string>
+    <string name="k2go_auth_resolve_working_msg">Új véletlen jelszó beállítása minden szolgáltatáshoz. Ez eltarthat egy percig...</string>
+    <string name="k2go_auth_provisioned_title">Az eszközöd védett</string>
+    <string name="k2go_auth_provisioned_msg">Most minden szolgáltatásnak saját véletlen jelszava van. Megtekintésükhöz, módosításukhoz vagy visszaállításukhoz nyisd meg a Beállítások > Hitelesítés menüt.</string>
+    <string name="k2go_auth_provisioned_ok">Értem</string>
 </resources>

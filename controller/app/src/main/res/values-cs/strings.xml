@@ -1744,4 +1744,17 @@
     <string name="k2go_zsearch_count">Výsledky: %1$d</string>
     <string name="k2go_zim_grp_medicine">Medicína</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDICÍNA A ZDRAVÍ</string>
+    <string name="k2go_auth_pw_randomize">Vygenerovat náhodné heslo</string>
+    <string name="k2go_auth_pw_view">Zobrazit heslo</string>
+    <string name="k2go_auth_pw_hide">Skrýt heslo</string>
+    <string name="k2go_auth_pw_copy">Kopírovat heslo</string>
+    <string name="k2go_auth_pw_copied">Heslo zkopírováno</string>
+    <string name="k2go_auth_pw_randomized">Bylo nastaveno nové náhodné heslo.</string>
+    <string name="k2go_auth_pw_not_generated">Toto heslo nelze zobrazit.</string>
+    <string name="k2go_auth_notice_resolve">Zabezpečit náhodným heslem</string>
+    <string name="k2go_auth_resolve_working_title">Zabezpečování hesel</string>
+    <string name="k2go_auth_resolve_working_msg">Nastavuje se nové náhodné heslo pro každou službu. Může to trvat minutu...</string>
+    <string name="k2go_auth_provisioned_title">Vaše zařízení je chráněno</string>
+    <string name="k2go_auth_provisioned_msg">Každá služba má nyní vlastní náhodné heslo. Chcete-li je zobrazit, změnit nebo obnovit, přejděte do Nastavení > Ověření.</string>
+    <string name="k2go_auth_provisioned_ok">Rozumím</string>
 </resources>

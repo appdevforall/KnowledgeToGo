@@ -1815,4 +1815,17 @@
     <string name="k2go_zsearch_count">Resultados: %1$d</string>
     <string name="k2go_zim_grp_medicine">Medicina</string>
     <string name="k2go_zim_grp_medicine_hdr">MEDICINA E SAÚDE</string>
+    <string name="k2go_auth_pw_randomize">Gerar senha aleatória</string>
+    <string name="k2go_auth_pw_view">Ver senha</string>
+    <string name="k2go_auth_pw_hide">Ocultar senha</string>
+    <string name="k2go_auth_pw_copy">Copiar senha</string>
+    <string name="k2go_auth_pw_copied">Senha copiada</string>
+    <string name="k2go_auth_pw_randomized">Uma nova senha aleatória foi definida.</string>
+    <string name="k2go_auth_pw_not_generated">Esta senha não pode ser exibida.</string>
+    <string name="k2go_auth_notice_resolve">Proteger com uma senha aleatória</string>
+    <string name="k2go_auth_resolve_working_title">Protegendo as senhas</string>
+    <string name="k2go_auth_resolve_working_msg">Definindo uma nova senha aleatória para cada serviço. Isso pode levar um minuto...</string>
+    <string name="k2go_auth_provisioned_title">O seu dispositivo está protegido</string>
+    <string name="k2go_auth_provisioned_msg">Agora cada serviço tem a sua própria senha aleatória. Para ver, alterar ou redefinir, vá em Configurações > Autenticação.</string>
+    <string name="k2go_auth_provisioned_ok">Entendi</string>
 </resources>
