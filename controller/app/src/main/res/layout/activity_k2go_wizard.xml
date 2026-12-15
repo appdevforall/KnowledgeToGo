@@ -90,7 +90,7 @@
         <Button android:id="@+id/wiz_primary" style="@style/Widget.K2Go.Button" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="28dp" android:gravity="center" android:text="@string/k2go_get_started" />
         <TextView android:id="@+id/wiz_back" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="10dp" android:padding="8dp" android:gravity="center" android:text="@string/k2go_back_link"
+            android:minHeight="48dp" android:layout_marginTop="10dp" android:padding="8dp" android:gravity="center" android:text="@string/k2go_back_link"
             android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="@color/k2go_teal"
             android:clickable="true" android:focusable="true" android:visibility="gone" />
     </LinearLayout>

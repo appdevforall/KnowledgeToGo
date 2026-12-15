@@ -10,4 +10,10 @@
   strings.xml.
 -->
 <resources>
+    <!-- Accessibility name for a Home library card's overflow button, so TalkBack tells the
+         cards apart. %1$s is the card title (for example "Read a book"). K2GO-486 Phase 1. -->
+    <string name="k2go_card_more_options" translatable="false">More options for %1$s</string>
+    <!-- Accessibility name for a credential field's Copy button, so TalkBack tells them apart.
+         %1$s is the field label (for example "Wi-Fi" or "Password"); never the value. K2GO-486. -->
+    <string name="k2go_copy_field" translatable="false">Copy %1$s</string>
 </resources>
