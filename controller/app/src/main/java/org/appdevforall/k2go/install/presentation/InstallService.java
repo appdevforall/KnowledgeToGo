@@ -1130,6 +1130,9 @@ public final class InstallService extends Service {
         moduleStallKilled = false;
         final int gen = ++moduleStallGen;
         ModuleQueueRepository.get().postStalled(false);
+        if (!org.appdevforall.k2go.install.domain.ModuleWritePlaces.knows(moduleKey)) {
+            log("[Stall] no folder listed for '" + moduleKey + "' in ModuleWritePlaces; the watch sees only the shared tools");
+        }
         moduleStallCheck = new Runnable() {
             @Override public void run() {
                 if (finished || cancelled) return;
@@ -1179,17 +1182,21 @@ public final class InstallService extends Service {
     }
 
     /**
-     * Total bytes in the places where the module install writes, plus the box /tmp (a host folder),
-     * or -1 if none is there. A change is movement.
+     * Total bytes in the places where the module install writes, plus the pip files in the box /tmp
+     * (a host folder), or -1 if none is there. A change is movement.
      */
     private long moduleWriteDirSize(String key) {
         if (debianRootfs == null) return -1L;
         java.util.List<File> dirs = new java.util.ArrayList<>();
         for (String r : org.appdevforall.k2go.install.domain.ModuleWritePlaces.of(key)) dirs.add(new File(debianRootfs, r));
-        dirs.add(org.appdevforall.k2go.PRootEngine.boxTmpDir(this));   // pip downloads
         long total = -1L;
         for (File d : dirs) {
             if (d.isDirectory()) total = Math.max(total, 0L) + boundedDirSize(d, 20000);
+        }
+        File[] tmp = org.appdevforall.k2go.PRootEngine.boxTmpDir(this).listFiles(
+                (dir, name) -> org.appdevforall.k2go.install.domain.ModuleWritePlaces.isInstallTmp(name));
+        if (tmp != null) for (File t : tmp) {
+            total = Math.max(total, 0L) + (t.isDirectory() ? boundedDirSize(t, 20000) : t.length());
         }
         return total;
     }

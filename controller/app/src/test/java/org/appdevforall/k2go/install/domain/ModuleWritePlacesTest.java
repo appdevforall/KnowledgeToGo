@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import org.appdevforall.k2go.redesign.ModuleCards;
 import org.junit.Test;
 
 import java.util.HashSet;
@@ -25,15 +26,36 @@ public class ModuleWritePlacesTest {
     @Test
     public void everyModuleCoversTheSharedTools() {
         List<String> tools = ModuleWritePlaces.of(null);
-        for (String key : new String[]{"kolibri", "calibreweb", "kiwix", "code", "code_addons",
-                "code_assets", "forgejo", "matomo", "maps", "a_new_module"}) {
-            assertTrue(key, ModuleWritePlaces.of(key).containsAll(tools));
+        for (ModuleCards.Card card : ModuleCards.all()) {
+            assertTrue(card.module.yamlBaseKey, ModuleWritePlaces.of(card.module.yamlBaseKey).containsAll(tools));
         }
+    }
+
+    /** A new module must get its folder here, or the watch can kill its healthy install. */
+    @Test
+    public void everyModuleOfTheAppIsListed() {
+        for (ModuleCards.Card card : ModuleCards.all()) {
+            assertTrue(card.module.yamlBaseKey, ModuleWritePlaces.knows(card.module.yamlBaseKey));
+        }
+        assertFalse(ModuleWritePlaces.knows("a_new_module"));
+        assertFalse(ModuleWritePlaces.knows(null));
+    }
+
+    /** tmpu4n_9x2e: the file that pip was writing when the watch killed the install. */
+    @Test
+    public void onlyThePipFilesOfTmpCount() {
+        assertTrue(ModuleWritePlaces.isInstallTmp("pip-unpack-ab12"));
+        assertTrue(ModuleWritePlaces.isInstallTmp("tmpu4n_9x2e"));
+        assertFalse(ModuleWritePlaces.isInstallTmp("pymp-z0q7g32l"));
+        assertFalse(ModuleWritePlaces.isInstallTmp("proot-7500-Ab12Cd"));
+        assertFalse(ModuleWritePlaces.isInstallTmp("sess_0123"));
     }
 
     @Test
     public void aModuleKeepsItsOwnFolder() {
         assertTrue(ModuleWritePlaces.of("maps").contains("library/downloads/maps"));
+        assertTrue(ModuleWritePlaces.of("maps").contains("library/www/maps"));
+        assertTrue(ModuleWritePlaces.of("kolibri").contains("library/kolibri"));
         assertTrue(ModuleWritePlaces.of("matomo").contains("library/www/matomo"));
         assertTrue(ModuleWritePlaces.of("forgejo").contains("library/forgejo"));
         assertTrue(ModuleWritePlaces.of("code_addons").contains("library/www/code-addons"));

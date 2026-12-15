@@ -38,22 +38,36 @@ public final class ModuleWritePlaces {
 
     public static List<String> of(String key) {
         List<String> places = new ArrayList<>(TOOLS);
-        String own = own(key);
-        if (own != null) places.add(own);
+        places.addAll(own(key));
         return places;
     }
 
-    /** The folder of the module itself, or null when the shared tools do all its long writes. */
-    static String own(String key) {
-        if (key == null) return null;
+    /** False for a module that nobody added here: the watch can then kill a healthy install. */
+    public static boolean knows(String key) {
+        return !own(key).isEmpty() || "kiwix".equals(key) || "code".equals(key);   // short roles: the tools are enough
+    }
+
+    /**
+     * True for an entry of the box /tmp that pip writes: its build folders ("pip-") and its downloads
+     * ("tmp", the Python default). The services keep other files there, and those do not count.
+     */
+    public static boolean isInstallTmp(String name) {
+        return name.startsWith("pip-") || name.startsWith("tmp");
+    }
+
+    /** The folders of the module itself. */
+    private static List<String> own(String key) {
+        if (key == null) return Collections.emptyList();
         switch (key) {
-            case "calibreweb":  return "usr/local/calibre-web-py3";   // git clone and venv
-            case "maps":        return "library/downloads/maps";      // aria2c logs a 60 s summary here
-            case "matomo":      return "library/www/matomo";
-            case "forgejo":     return "library/forgejo";
-            case "code_addons": return "library/www/code-addons";     // mirror_addons.py
-            case "code_assets": return "library/www/code-assets";     // mirror_code_assets.py
-            default:            return null;
+            case "calibreweb":  return Collections.singletonList("usr/local/calibre-web-py3");   // git clone and venv
+            case "kolibri":     return Collections.singletonList("library/kolibri");   // provisiondevice creates the databases
+            case "maps":        return Arrays.asList("library/downloads/maps",         // aria2c logs a 60 s summary here
+                                                     "library/www/maps");              // the front end and its tiles
+            case "matomo":      return Collections.singletonList("library/www/matomo");
+            case "forgejo":     return Collections.singletonList("library/forgejo");
+            case "code_addons": return Collections.singletonList("library/www/code-addons");   // mirror_addons.py
+            case "code_assets": return Collections.singletonList("library/www/code-assets");   // mirror_code_assets.py
+            default:            return Collections.emptyList();
         }
     }
 }
