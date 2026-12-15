@@ -92,4 +92,13 @@ public class ZimItemLabelTest {
         ZimItemLabel.of(null, "Kiwix", "maxi");
         ZimItemLabel.of(null, null, null);
     }
+
+    @Test
+    public void aFlavourDoesNotRepeatTheCategoryWord() {
+        // K2GO-93: in the Medicine category the Wikipedia medicine files keep only the size word.
+        assertEquals("Medicine \u00b7 wikipedia \u00b7 maxi", ZimItemLabel.of("medicine", "wikipedia", "medicine_maxi"));
+        assertEquals("Medicine \u00b7 wikipedia", ZimItemLabel.of("medicine", "wikipedia", "medicine"));
+        // "medicines" is another word, so it stays.
+        assertEquals("Medicine \u00b7 nhs.uk \u00b7 medicines", ZimItemLabel.of("medicine", "nhs.uk", "medicines"));
+    }
 }

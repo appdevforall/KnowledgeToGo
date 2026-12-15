@@ -1985,13 +1985,10 @@
     <!-- Dialog title: shown when the user starts sharing with Wi-Fi off. -->
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi is off</string>
     <!-- Dialog body: why Wi-Fi matters here. -->
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct needs it on. Otherwise the hotspot uses a different name and password each session.</string>
     <!-- Status line under the QR slot while the prompt is up. -->
     <string name="k2go_hotspot_wifi_off_hint">Turn on Wi-Fi, or use the Android hotspot.</string>
     <!-- Dialog button: opens the system Wi-Fi control. -->
-    <string name="k2go_hotspot_turn_on_wifi">Turn on Wi-Fi</string>
     <!-- Dialog button: share over the Android hotspot with a per-session name and password. -->
-    <string name="k2go_hotspot_use_android">Use Android hotspot</string>
     <!-- Settings > Hotspot: a static note under the customize hint. -->
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct needs Wi-Fi on. With Wi-Fi off, the hotspot uses a temporary name and password.</string>
     <!-- K2GO-590: title of the metered network notice when the metered network is a Wi-Fi (usually the hotspot of another phone, or a Wi-Fi that the user marked as metered). -->
@@ -2012,4 +2009,26 @@
     <string name="k2go_zsearch_hdr_files">ZIM FILES</string>
     <!-- K2GO-546: ZIM search: the number of results (categories and files). %1$d = the number. A sentence that does not depend on the number. -->
     <string name="k2go_zsearch_count">Results: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Turn these on to start the hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tap Enable, turn it on, then tap Back. The check turns green by itself.</string>
+    <string name="k2go_hotspot_prereq_wifi" translatable="false">Wi-Fi</string>
+    <string name="k2go_hotspot_prereq_location">Location services</string>
+    <string name="k2go_hotspot_prereq_enable">Enable</string>
+    <string name="k2go_hotspot_back_to_library">Back to Library</string>
+    <!-- ZIM browse screen: the Medicine filter chip and its section header. The category groups the medical references (MDWiki, Wikipedia medicine, WikEM, MedlinePlus and others) in every language. -->
+    <string name="k2go_zim_grp_medicine">Medicine</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINE &amp; HEALTH</string>
+    <string name="k2go_auth_pw_randomize">Randomize password</string>
+    <string name="k2go_auth_pw_view">View password</string>
+    <string name="k2go_auth_pw_hide">Hide password</string>
+    <string name="k2go_auth_pw_copy">Copy password</string>
+    <string name="k2go_auth_pw_copied">Password copied</string>
+    <string name="k2go_auth_pw_randomized">A new random password was set.</string>
+    <string name="k2go_auth_pw_not_generated">This password cannot be shown.</string>
+    <string name="k2go_auth_notice_resolve">Secure with a random password</string>
+    <string name="k2go_auth_resolve_working_title">Securing the passwords</string>
+    <string name="k2go_auth_resolve_working_msg">Setting a new random password for each service. This can take a minute...</string>
+    <string name="k2go_auth_provisioned_title">Your box is protected</string>
+    <string name="k2go_auth_provisioned_msg">Each service now has its own random password. To view, change or reset them, go to Settings > Authentication.</string>
+    <string name="k2go_auth_provisioned_ok">Got it</string>
 </resources>

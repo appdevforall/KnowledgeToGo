@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">문제를 신고하거나 아이디어를 보내 주세요</string>
     <string name="k2go_feedback_show_button">모든 화면에 피드백 버튼 표시</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi가 꺼져 있습니다</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct를 사용하려면 켜야 합니다. 그렇지 않으면 핫스팟이 세션마다 다른 이름과 비밀번호를 사용합니다.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi를 켜거나 Android 핫스팟을 사용하세요.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi 켜기</string>
-    <string name="k2go_hotspot_use_android">Android 핫스팟 사용</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct를 사용하려면 Wi-Fi를 켜야 합니다. Wi-Fi가 꺼져 있으면 핫스팟이 임시 이름과 비밀번호를 사용합니다.</string>
     <string name="k2go_netpolicy_switched_title_wifi">이 Wi-Fi 네트워크에는 데이터 한도가 있습니다</string>
     <string name="k2go_netpolicy_switched_title_other">기기가 데이터 한도가 있는 연결을 사용 중입니다</string>
@@ -1733,4 +1730,24 @@
     <string name="k2go_zsearch_hdr_categories">카테고리</string>
     <string name="k2go_zsearch_hdr_files">ZIM 파일</string>
     <string name="k2go_zsearch_count">결과: %1$d개</string>
+    <string name="k2go_hotspot_prereq_title">핫스팟을 시작하려면 다음을 켜세요</string>
+    <string name="k2go_hotspot_prereq_subtitle">사용 설정을 탭하고 켠 다음 뒤로를 탭하세요. 체크 표시가 자동으로 초록색으로 바뀝니다.</string>
+    <string name="k2go_hotspot_prereq_location">위치 서비스</string>
+    <string name="k2go_hotspot_prereq_enable">사용 설정</string>
+    <string name="k2go_hotspot_back_to_library">라이브러리로 돌아가기</string>
+    <string name="k2go_zim_grp_medicine">의학</string>
+    <string name="k2go_zim_grp_medicine_hdr">의학 및 건강</string>
+    <string name="k2go_auth_pw_randomize">무작위 비밀번호 생성</string>
+    <string name="k2go_auth_pw_view">비밀번호 보기</string>
+    <string name="k2go_auth_pw_hide">비밀번호 숨기기</string>
+    <string name="k2go_auth_pw_copy">비밀번호 복사</string>
+    <string name="k2go_auth_pw_copied">비밀번호가 복사됨</string>
+    <string name="k2go_auth_pw_randomized">새 무작위 비밀번호가 설정되었습니다.</string>
+    <string name="k2go_auth_pw_not_generated">이 비밀번호는 표시할 수 없습니다.</string>
+    <string name="k2go_auth_notice_resolve">무작위 비밀번호로 보호</string>
+    <string name="k2go_auth_resolve_working_title">비밀번호 보호 중</string>
+    <string name="k2go_auth_resolve_working_msg">각 서비스에 새 무작위 비밀번호를 설정하고 있습니다. 1분 정도 걸릴 수 있습니다...</string>
+    <string name="k2go_auth_provisioned_title">기기가 보호되고 있습니다</string>
+    <string name="k2go_auth_provisioned_msg">이제 각 서비스에 고유한 무작위 비밀번호가 있습니다. 보기, 변경 또는 재설정하려면 설정 > 인증으로 이동하세요.</string>
+    <string name="k2go_auth_provisioned_ok">확인</string>
 </resources>

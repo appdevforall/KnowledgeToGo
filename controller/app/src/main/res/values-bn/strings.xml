@@ -1732,10 +1732,7 @@
     <string name="k2go_settings_send_feedback_sub">সমস্যা জানান বা আমাদের একটি ধারণা পাঠান</string>
     <string name="k2go_feedback_show_button">প্রতিটি স্ক্রিনে মতামত বোতাম দেখান</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi বন্ধ আছে</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct-এর জন্য এটি চালু থাকা দরকার। অন্যথায় হটস্পট প্রতিটি সেশনে আলাদা নাম এবং পাসওয়ার্ড ব্যবহার করে।</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi চালু করুন, অথবা Android হটস্পট ব্যবহার করুন।</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi চালু করুন</string>
-    <string name="k2go_hotspot_use_android">Android হটস্পট ব্যবহার করুন</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct-এর জন্য Wi-Fi চালু থাকা দরকার। Wi-Fi বন্ধ থাকলে হটস্পট একটি অস্থায়ী নাম এবং পাসওয়ার্ড ব্যবহার করে।</string>
     <string name="k2go_netpolicy_switched_title_wifi">এই Wi-Fi নেটওয়ার্কের ডেটা সীমা আছে</string>
     <string name="k2go_netpolicy_switched_title_other">আপনার ডিভাইস ডেটা সীমাযুক্ত একটি সংযোগে আছে</string>
@@ -1746,4 +1743,24 @@
     <string name="k2go_zsearch_hdr_categories">বিভাগ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ফাইল</string>
     <string name="k2go_zsearch_count">ফলাফল: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">হটস্পট চালু করতে এগুলো চালু করুন</string>
+    <string name="k2go_hotspot_prereq_subtitle">সক্ষম করুন-এ ট্যাপ করুন, এটি চালু করুন, তারপর ফিরে যান-এ ট্যাপ করুন। টিকচিহ্নটি নিজে থেকেই সবুজ হয়ে যায়।</string>
+    <string name="k2go_hotspot_prereq_location">অবস্থান পরিষেবা</string>
+    <string name="k2go_hotspot_prereq_enable">সক্ষম করুন</string>
+    <string name="k2go_hotspot_back_to_library">লাইব্রেরিতে ফিরুন</string>
+    <string name="k2go_zim_grp_medicine">চিকিৎসা</string>
+    <string name="k2go_zim_grp_medicine_hdr">চিকিৎসা ও স্বাস্থ্য</string>
+    <string name="k2go_auth_pw_randomize">এলোমেলো পাসওয়ার্ড তৈরি করুন</string>
+    <string name="k2go_auth_pw_view">পাসওয়ার্ড দেখান</string>
+    <string name="k2go_auth_pw_hide">পাসওয়ার্ড লুকান</string>
+    <string name="k2go_auth_pw_copy">পাসওয়ার্ড কপি করুন</string>
+    <string name="k2go_auth_pw_copied">পাসওয়ার্ড কপি করা হয়েছে</string>
+    <string name="k2go_auth_pw_randomized">একটি নতুন এলোমেলো পাসওয়ার্ড সেট করা হয়েছে।</string>
+    <string name="k2go_auth_pw_not_generated">এই পাসওয়ার্ড দেখানো যাবে না।</string>
+    <string name="k2go_auth_notice_resolve">এলোমেলো পাসওয়ার্ড দিয়ে সুরক্ষিত করুন</string>
+    <string name="k2go_auth_resolve_working_title">পাসওয়ার্ড সুরক্ষিত করা হচ্ছে</string>
+    <string name="k2go_auth_resolve_working_msg">প্রতিটি পরিষেবার জন্য একটি নতুন এলোমেলো পাসওয়ার্ড সেট করা হচ্ছে। এতে এক মিনিট সময় লাগতে পারে...</string>
+    <string name="k2go_auth_provisioned_title">আপনার ডিভাইস সুরক্ষিত</string>
+    <string name="k2go_auth_provisioned_msg">এখন প্রতিটি পরিষেবার নিজস্ব এলোমেলো পাসওয়ার্ড রয়েছে। সেগুলো দেখতে, বদলাতে বা রিসেট করতে সেটিংস > আথেন্টিকেশন-এ যান।</string>
+    <string name="k2go_auth_provisioned_ok">বুঝেছি</string>
 </resources>

@@ -1732,10 +1732,7 @@
     <string name="k2go_settings_send_feedback_sub">સમસ્યાની જાણ કરો અથવા અમને વિચાર મોકલો</string>
     <string name="k2go_feedback_show_button">દરેક સ્ક્રીન પર પ્રતિસાદ બટન બતાવો</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi બંધ છે</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct ને તે ચાલુ હોવું જરૂરી છે. અન્યથા હૉટસ્પૉટ દરેક સત્રમાં અલગ નામ અને પાસવર્ડ વાપરે છે.</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi ચાલુ કરો, અથવા Android હૉટસ્પૉટ વાપરો.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi ચાલુ કરો</string>
-    <string name="k2go_hotspot_use_android">Android હૉટસ્પૉટ વાપરો</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct ને Wi-Fi ચાલુ હોવું જરૂરી છે. Wi-Fi બંધ હોય ત્યારે હૉટસ્પૉટ કામચલાઉ નામ અને પાસવર્ડ વાપરે છે.</string>
     <string name="k2go_netpolicy_switched_title_wifi">આ Wi-Fi નેટવર્કમાં ડેટા મર્યાદા છે</string>
     <string name="k2go_netpolicy_switched_title_other">તમારું ડિવાઇસ ડેટા મર્યાદાવાળા કનેક્શન પર છે</string>
@@ -1746,4 +1743,24 @@
     <string name="k2go_zsearch_hdr_categories">શ્રેણીઓ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ફાઇલો</string>
     <string name="k2go_zsearch_count">પરિણામો: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">હૉટસ્પૉટ શરૂ કરવા માટે આ ચાલુ કરો</string>
+    <string name="k2go_hotspot_prereq_subtitle">સક્ષમ કરો પર ટૅપ કરો, તેને ચાલુ કરો, પછી પાછા પર ટૅપ કરો. નિશાની જાતે જ લીલી થઈ જાય છે.</string>
+    <string name="k2go_hotspot_prereq_location">સ્થાન સેવાઓ</string>
+    <string name="k2go_hotspot_prereq_enable">સક્ષમ કરો</string>
+    <string name="k2go_hotspot_back_to_library">લાઇબ્રેરીમાં પાછા જાઓ</string>
+    <string name="k2go_zim_grp_medicine">ચિકિત્સા</string>
+    <string name="k2go_zim_grp_medicine_hdr">ચિકિત્સા અને આરોગ્ય</string>
+    <string name="k2go_auth_pw_randomize">રૅન્ડમ પાસવર્ડ બનાવો</string>
+    <string name="k2go_auth_pw_view">પાસવર્ડ જ՛ઓ</string>
+    <string name="k2go_auth_pw_hide">પાસવર્ડ છુપાવો</string>
+    <string name="k2go_auth_pw_copy">પાસવર્ડ કોપિ કરો</string>
+    <string name="k2go_auth_pw_copied">પાસવર્ડ કૉપિ થયું</string>
+    <string name="k2go_auth_pw_randomized">નવો રૅન્ડમ પાસવર્ડ સેટ કરવામાં આવ્યો.</string>
+    <string name="k2go_auth_pw_not_generated">આ પાસવર્ડ બતાવી શકાતો નથી.</string>
+    <string name="k2go_auth_notice_resolve">રૅન્ડમ પાસવર્ડથી સુરક્ષિત કરો</string>
+    <string name="k2go_auth_resolve_working_title">પાસવર્ડ સુરક્ષિત કરી રહ્યા છીએ</string>
+    <string name="k2go_auth_resolve_working_msg">પ્રત્યેક સેવા માટે નવો રૅન્ડમ પાસવર્ડ સેટ કરવામાં આવી રહ્યો છે. આમાં એક મિનિટ લાગી શકે છે...</string>
+    <string name="k2go_auth_provisioned_title">તમારું ઉપકરણ સુરક્ષિત છે</string>
+    <string name="k2go_auth_provisioned_msg">હવે પ્રત્યેક સેવાને પોતાનું રૅન્ડમ પાસવર્ડ છે. તેમને જવા, બદલવા અથવા રીસેટ કરવા માટે, સેટિંગ્સ > પ્રમાણીકરણ પર જાઓ.</string>
+    <string name="k2go_auth_provisioned_ok">સમજાયું</string>
 </resources>

@@ -296,6 +296,8 @@ public class ZimLandingFragment extends Fragment {
         switch (key) {
             case "wikipedia": case "vikidia":
                 return R.drawable.ic_card_wikipedia;
+            case "medicine":
+                return R.drawable.ic_cat_medical;
             case "wikibooks": case "libretexts": case "gutenberg": case "wikisource":
                 return R.drawable.ic_card_book;
             case "devdocs": case "freecodecamp":

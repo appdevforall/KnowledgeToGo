@@ -1723,10 +1723,7 @@
     <string name="k2go_settings_send_feedback_sub">أبلغ عن مشكلة أو أرسل لنا فكرة</string>
     <string name="k2go_feedback_show_button">إظهار زر الملاحظات في كل شاشة</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi متوقف</string>
-    <string name="k2go_hotspot_wifi_off_body">يحتاج Wi-Fi Direct إلى تشغيله. وإلا فإن نقطة الاتصال تستخدم اسمًا وكلمة مرور مختلفين في كل جلسة.</string>
     <string name="k2go_hotspot_wifi_off_hint">شغّل Wi-Fi، أو استخدم نقطة اتصال Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">تشغيل Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">استخدام نقطة اتصال Android</string>
     <string name="k2go_hotspot_wifi_direct_note">يحتاج Wi-Fi Direct إلى تشغيل Wi-Fi. عند إيقاف Wi-Fi، تستخدم نقطة الاتصال اسمًا وكلمة مرور مؤقتين.</string>
     <string name="k2go_netpolicy_switched_title_wifi">شبكة Wi-Fi هذه لها حد للبيانات</string>
     <string name="k2go_netpolicy_switched_title_other">جهازك على اتصال له حد للبيانات</string>
@@ -1737,4 +1734,24 @@
     <string name="k2go_zsearch_hdr_categories">الفئات</string>
     <string name="k2go_zsearch_hdr_files">ملفات ZIM</string>
     <string name="k2go_zsearch_count">النتائج: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">فعّل هذه لبدء نقطة الاتصال</string>
+    <string name="k2go_hotspot_prereq_subtitle">اضغط على تفعيل، وشغّله، ثم اضغط على رجوع. تتحوّل العلامة إلى الأخضر تلقائيًا.</string>
+    <string name="k2go_hotspot_prereq_location">خدمات الموقع</string>
+    <string name="k2go_hotspot_prereq_enable">تفعيل</string>
+    <string name="k2go_hotspot_back_to_library">العودة إلى المكتبة</string>
+    <string name="k2go_zim_grp_medicine">الطب</string>
+    <string name="k2go_zim_grp_medicine_hdr">الطب والصحة</string>
+    <string name="k2go_auth_pw_randomize">إنشاء كلمة مرور عشوائية</string>
+    <string name="k2go_auth_pw_view">عرض كلمة المرور</string>
+    <string name="k2go_auth_pw_hide">إخفاء كلمة المرور</string>
+    <string name="k2go_auth_pw_copy">نسخ كلمة المرور</string>
+    <string name="k2go_auth_pw_copied">تم نسخ كلمة المرور</string>
+    <string name="k2go_auth_pw_randomized">تم تعيين كلمة مرور عشوائية جديدة.</string>
+    <string name="k2go_auth_pw_not_generated">لا يمكن عرض كلمة المرور هذه.</string>
+    <string name="k2go_auth_notice_resolve">الحماية بكلمة مرور عشوائية</string>
+    <string name="k2go_auth_resolve_working_title">جارٍ تأمين كلمات المرور</string>
+    <string name="k2go_auth_resolve_working_msg">جارٍ تعيين كلمة مرور عشوائية جديدة لكل خدمة. قد يستغرق هذا دقيقة...</string>
+    <string name="k2go_auth_provisioned_title">جهازك محمي</string>
+    <string name="k2go_auth_provisioned_msg">أصبح لكل خدمة الآن كلمة مرور عشوائية خاصة بها. لعرضها أو تغييرها أو إعادة تعيينها، انتقل إلى الإعدادات > المصادقة.</string>
+    <string name="k2go_auth_provisioned_ok">حسناً</string>
 </resources>

@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">Ein Problem melden oder uns eine Idee senden</string>
     <string name="k2go_feedback_show_button">Feedback-Schaltfläche auf jedem Bildschirm anzeigen</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi ist aus</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct benötigt es eingeschaltet. Andernfalls verwendet der Hotspot in jeder Sitzung einen anderen Namen und ein anderes Passwort.</string>
     <string name="k2go_hotspot_wifi_off_hint">Schalten Sie Wi-Fi ein oder verwenden Sie den Android-Hotspot.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi einschalten</string>
-    <string name="k2go_hotspot_use_android">Android-Hotspot verwenden</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct erfordert eingeschaltetes Wi-Fi. Bei ausgeschaltetem Wi-Fi verwendet der Hotspot einen temporären Namen und ein temporäres Passwort.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Dieses WLAN hat ein Datenlimit</string>
     <string name="k2go_netpolicy_switched_title_other">Ihr Gerät nutzt eine Verbindung mit Datenlimit</string>
@@ -1733,4 +1730,24 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIEN</string>
     <string name="k2go_zsearch_hdr_files">ZIM-DATEIEN</string>
     <string name="k2go_zsearch_count">Ergebnisse: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Aktiviere diese, um den Hotspot zu starten</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tippe auf Aktivieren, schalte es ein und tippe dann auf Zurück. Der Haken wird von selbst grün.</string>
+    <string name="k2go_hotspot_prereq_location">Standortdienste</string>
+    <string name="k2go_hotspot_prereq_enable">Aktivieren</string>
+    <string name="k2go_hotspot_back_to_library">Zurück zur Bibliothek</string>
+    <string name="k2go_zim_grp_medicine">Medizin</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDIZIN UND GESUNDHEIT</string>
+    <string name="k2go_auth_pw_randomize">Zufälliges Passwort erzeugen</string>
+    <string name="k2go_auth_pw_view">Passwort anzeigen</string>
+    <string name="k2go_auth_pw_hide">Passwort verbergen</string>
+    <string name="k2go_auth_pw_copy">Passwort kopieren</string>
+    <string name="k2go_auth_pw_copied">Passwort kopiert</string>
+    <string name="k2go_auth_pw_randomized">Ein neues zufälliges Passwort wurde festgelegt.</string>
+    <string name="k2go_auth_pw_not_generated">Dieses Passwort kann nicht angezeigt werden.</string>
+    <string name="k2go_auth_notice_resolve">Mit einem zufälligen Passwort sichern</string>
+    <string name="k2go_auth_resolve_working_title">Passwörter werden gesichert</string>
+    <string name="k2go_auth_resolve_working_msg">Es wird für jeden Dienst ein neues zufälliges Passwort festgelegt. Das kann eine Minute dauern...</string>
+    <string name="k2go_auth_provisioned_title">Dein Gerät ist geschützt</string>
+    <string name="k2go_auth_provisioned_msg">Jeder Dienst hat jetzt sein eigenes zufälliges Passwort. Zum Anzeigen, Ändern oder Zurücksetzen gehe zu Einstellungen > Authentifizierung.</string>
+    <string name="k2go_auth_provisioned_ok">Verstanden</string>
 </resources>

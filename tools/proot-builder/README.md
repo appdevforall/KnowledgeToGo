@@ -57,6 +57,20 @@ The NDK r30 `rename` and `renameat` use the `renameat2` syscall only (Linux 3.15
 Linux 3.10 rsync cannot finish a copy (ENOSYS). The same script puts `static-rename.c` in
 place of `rename.o`: it falls back to the `renameat` syscall on ENOSYS.
 
+## Old kernels: the cost of a PRoot trap (K2GO-645)
+Each syscall in the PRoot seccomp filter is a ptrace stop: 0.1 to 2 ms on an old phone. With the
+32-bit library and Kolibri running, two traps kept PRoot at 60 % of one core on Linux 3.18 (Galaxy
+S7, Android 7) and 75 % on Linux 4.14 (Q8, Android 12). Without them: 11 % and 6 %, and Kolibri
+itself goes from 60 % to 25 % and from 54 % to 18 % (A/B/A box measurement, 2026-12-14):
+- On Linux older than 5.1, PRoot answers `clock_gettime64` and `clock_nanosleep_time64` (K2GO-607),
+  because a static program built for a newer kernel (`kiwix-serve` armhf) has no fallback. The
+  dynamic glibc of the box falls back by itself on ENOSYS. `proot-seccomp-low-pc.patch` adds the
+  filter flag `FILTER_LOW_PC`: the filter traps these two only when the call comes from the code of
+  the program (below the address where PRoot loads the ELF interpreter), not from a shared library.
+  Termux applies the patch (`packages/proot/*.patch`) before `termux_step_pre_configure`.
+- kompat (`-k`, set by the app) trapped every `futex` call, on every phone and both ABIs, for a
+  case that acts only on Linux older than 2.6.22. `build_static.sh` (step 12) removes that entry.
+
 ## Static-linking policy
 Goal: binaries are statically linked so they don't depend on system libraries.
 

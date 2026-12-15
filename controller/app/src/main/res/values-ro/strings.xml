@@ -1720,10 +1720,7 @@
     <string name="k2go_settings_send_feedback_sub">Raportează o problemă sau trimite-ne o idee</string>
     <string name="k2go_feedback_show_button">Afișează butonul de feedback pe fiecare ecran</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi este dezactivat</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct are nevoie să fie activat. În caz contrar, hotspotul folosește un nume și o parolă diferite la fiecare sesiune.</string>
     <string name="k2go_hotspot_wifi_off_hint">Activați Wi-Fi sau folosiți hotspotul Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Activați Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Folosiți hotspotul Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct necesită Wi-Fi activat. Cu Wi-Fi dezactivat, hotspotul folosește un nume și o parolă temporare.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Această rețea Wi-Fi are o limită de date</string>
     <string name="k2go_netpolicy_switched_title_other">Dispozitivul tău folosește o conexiune cu limită de date</string>
@@ -1734,4 +1731,24 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORII</string>
     <string name="k2go_zsearch_hdr_files">FIȘIERE ZIM</string>
     <string name="k2go_zsearch_count">Rezultate: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Activează acestea pentru a porni hotspotul</string>
+    <string name="k2go_hotspot_prereq_subtitle">Atinge Activează, pornește-l, apoi atinge Înapoi. Bifa devine verde singură.</string>
+    <string name="k2go_hotspot_prereq_location">Servicii de localizare</string>
+    <string name="k2go_hotspot_prereq_enable">Activează</string>
+    <string name="k2go_hotspot_back_to_library">Înapoi la bibliotecă</string>
+    <string name="k2go_zim_grp_medicine">Medicină</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINĂ ȘI SĂNĂTATE</string>
+    <string name="k2go_auth_pw_randomize">Generează o parolă aleatorie</string>
+    <string name="k2go_auth_pw_view">Afișează parola</string>
+    <string name="k2go_auth_pw_hide">Ascunde parola</string>
+    <string name="k2go_auth_pw_copy">Copiază parola</string>
+    <string name="k2go_auth_pw_copied">Parolă copiată</string>
+    <string name="k2go_auth_pw_randomized">A fost setată o parolă aleatorie nouă.</string>
+    <string name="k2go_auth_pw_not_generated">Această parolă nu poate fi afișată.</string>
+    <string name="k2go_auth_notice_resolve">Securizează cu o parolă aleatorie</string>
+    <string name="k2go_auth_resolve_working_title">Se securizează parolele</string>
+    <string name="k2go_auth_resolve_working_msg">Se setează o parolă aleatorie nouă pentru fiecare serviciu. Poate dura un minut...</string>
+    <string name="k2go_auth_provisioned_title">Dispozitivul tău este protejat</string>
+    <string name="k2go_auth_provisioned_msg">Acum fiecare serviciu are propria parolă aleatorie. Pentru a le vedea, schimba sau reseta, mergi la Setări > Autentificare.</string>
+    <string name="k2go_auth_provisioned_ok">Am înțeles</string>
 </resources>

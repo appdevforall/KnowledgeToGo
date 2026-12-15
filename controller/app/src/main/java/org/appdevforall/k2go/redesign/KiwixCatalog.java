@@ -30,6 +30,7 @@ import org.json.JSONObject;
 import org.appdevforall.k2go.catalog.data.CatalogOverlay;
 import org.appdevforall.k2go.catalog.data.CatalogRefreshScheduler;
 import org.appdevforall.k2go.config.DownloadEndpoints;
+import org.appdevforall.k2go.zimcatalog.domain.ZimCategoryRule;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -166,7 +167,7 @@ public final class KiwixCatalog {
                 if (line.isEmpty()) continue;
                 String[] p = line.split(",", 7);
                 if (p.length < 7) continue;
-                String category = p[0].trim();
+                String dir = p[0].trim();   // project directory on the mirror
                 String creator = p[1].trim();
                 String lang = p[2].trim().isEmpty() ? MUL : p[2].trim();
                 String flavour = p[3].trim();
@@ -174,6 +175,9 @@ public final class KiwixCatalog {
                 try { bytes = Long.parseLong(p[4].trim()); } catch (NumberFormatException e) { bytes = 0; }
                 String date = p[5].trim();
                 String file = p[6].trim();
+                // The category the screens show. It differs from dir only for the medical
+                // references (ZimCategoryRule); then the entry keeps dir, so the download URL stays right.
+                String category = ZimCategoryRule.categoryOf(dir, file);
 
                 JSONObject proj = db.optJSONObject(category);
                 if (proj == null) { proj = new JSONObject(); db.put(category, proj); }
@@ -186,7 +190,14 @@ public final class KiwixCatalog {
                 v.put("size", bytes);
                 v.put("date", date);
                 v.put("file", file);
-                langObj.put(creator + KEY_SEP + flavour, v);
+                String entryKey = creator + KEY_SEP + flavour;
+                if (!dir.equals(category)) {
+                    v.put("dir", dir);
+                    // Several mirror directories share this category, so creator + flavour is not
+                    // sure to be unique here. Keep both files rather than overwrite one.
+                    if (langObj.has(entryKey)) entryKey = entryKey + KEY_SEP + dir;
+                }
+                langObj.put(entryKey, v);
             }
         } catch (Exception e) {
             Log.w(TAG, "kiwix_catalog.csv not read: " + e.getMessage());

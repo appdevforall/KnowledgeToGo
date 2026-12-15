@@ -11,15 +11,36 @@ package org.appdevforall.k2go.auth.domain;
 
 public interface PasswordRepository {
 
-    /** Why a request failed, as the box reports it. */
-    enum Failure { WEAK_PASSWORD, MISMATCH, BUSY, UNREACHABLE, REJECTED, FAILED }
+    /** Why a request failed, as the box reports it. NOT_GENERATED: a reveal was asked for a password
+     *  the app did not generate (K2GO-649), so it is never shown. */
+    enum Failure { WEAK_PASSWORD, MISMATCH, BUSY, UNREACHABLE, REJECTED, NOT_GENERATED, FAILED }
 
     interface Callback<T> {
         void onResult(T value);
         void onFailure(Failure failure);
     }
 
+    /** The outcome of a randomize (K2GO-649). {@code password} is non-null only when {@code verified}
+     *  is true: the box returns the new value only when the stored copy already signs in (in sync). */
+    final class RandomizeResult {
+        public final boolean verified;
+        public final String password;
+
+        public RandomizeResult(boolean verified, String password) {
+            this.verified = verified;
+            this.password = password;
+        }
+    }
+
     void status(String service, Callback<PasswordState> cb);
+
+    /** Sets a strong random password and marks it app-generated. Resolves with the new value only
+     *  when it verified in sync (K2GO-649). */
+    void randomize(String service, Callback<RandomizeResult> cb);
+
+    /** The stored password, returned only when the app generated it and the stored copy signs in now
+     *  (K2GO-649). Fails NOT_GENERATED / MISMATCH / UNREACHABLE otherwise; never leaks a value. */
+    void reveal(String service, Callback<String> cb);
 
     /** Sets a new password. The result is TRUE when the service confirmed the new sign-in. */
     void change(String service, String newPassword, Callback<Boolean> cb);

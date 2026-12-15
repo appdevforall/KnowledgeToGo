@@ -34,7 +34,9 @@ import org.appdevforall.k2go.hotspot.HotspotMode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
-import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
+import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
+import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
+import org.appdevforall.k2go.redesign.LibraryActivity;
 import org.appdevforall.k2go.redesign.CodeText;
 import org.appdevforall.k2go.redesign.QrSection;
 import org.appdevforall.k2go.redesign.SegmentedTabs;
@@ -157,6 +159,14 @@ public class ContentShareFragment extends Fragment {
             if (session.hasSession() && !session.isEnded()) mode().allowNewStart();
             render();
         });
+        // K2GO-641: a Wi-Fi Direct group is lost when the user turns Wi-Fi off; turning it back on does
+        // not resume this screen, so mirror the Location recovery on the Wi-Fi state. Act only on the
+        // on transition (the broadcast is sticky and also fires on off), so it never races onLost.
+        new org.appdevforall.k2go.hotspot.WifiStateLiveData(requireContext()).observe(getViewLifecycleOwner(), t -> {
+            if (!LocalHotspotManager.isWifiEnabled(requireContext())) return;
+            if (session.hasSession() && !session.isEnded()) mode().allowNewStart();
+            render();
+        });
         return root;
     }
 
@@ -192,6 +202,11 @@ public class ContentShareFragment extends Fragment {
         if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
         leaving = false;
         super.onDestroyView();
+    }
+
+    /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
+    private void backToLibrary() {
+        LibraryActivity.openLibraryTab(requireContext());
     }
 
     private void render() {
@@ -281,7 +296,18 @@ public class ContentShareFragment extends Fragment {
                 }
                 showModeStatus(R.string.k2go_hotspot_wifi_off_title, R.string.k2go_hotspot_wifi_off_hint);
                 if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
-                    wifiPrompt = WifiOffPrompt.show(this, hs);
+                    wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
+                }
+                return;
+            }
+            if ((phase == LocalHotspotManager.Phase.FAILED
+                    || (phase != LocalHotspotManager.Phase.ON && !HotspotPermissions.granted(requireContext())))
+                    && !HotspotPrereqReader.missing(requireContext()).isEmpty()) {
+                // K2GO-641: a system toggle off (Location on API 32 and below) is the usual cause and has
+                // no runtime prompt; offer the actionable checklist instead of the dead-end hint.
+                showModeStatus(R.string.k2go_cx_share_hotspot_failed, 0);
+                if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                    wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
                 }
                 return;
             }

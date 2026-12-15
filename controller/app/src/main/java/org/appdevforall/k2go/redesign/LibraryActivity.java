@@ -63,6 +63,9 @@ public class LibraryActivity extends AppCompatActivity
      */
     public static final String EXTRA_SETTING_UP = "settingUp";
     private boolean installing = false;
+    // K2GO-649: this instance just finished a fresh install, so the first "ready" randomizes the
+    // factory passwords and shows the acknowledge dialog (not the reminder). One-shot.
+    private boolean provisionedThisRun = false;
 
     /** ADFA-4799: bottom bar (compact) and rail (medium/expanded) share the NavigationBarView
      *  API and the same menu; we just toggle which one is visible by window width. */
@@ -326,6 +329,10 @@ public class LibraryActivity extends AppCompatActivity
                 // open / it saw the install run.) Captured before the reset below; see the CANCELLED branch.
                 boolean wasMonitoringInstall = installing;
                 installing = false; // install finished; let the server-alive observer lift the gate
+                // K2GO-649: a fresh install that finished (not cancelled, not failed) is the provisioning
+                // moment; latch it so the first "ready" secures the factory passwords and acknowledges.
+                provisionedThisRun |= wasMonitoringInstall
+                        && st.phase != InstallState.Phase.CANCELLED && st.phase != InstallState.Phase.FAILED;
                 // ADFA-5119: the user gave up on this install. The service has already removed the
                 // partial download, the half-written rootfs and the wishlists, and cleared
                 // setup_complete — so there is no system for the gate to lift onto. Falling through
@@ -909,6 +916,16 @@ public class LibraryActivity extends AppCompatActivity
         navSyncing = false;
     }
 
+    /** K2GO-641: bring the Library tab to the front. One owner of the hotspot checklist's exit, so the
+     *  three share screens do not each re-implement the navigation (CLEAR_TOP reuses this instance;
+     *  onNewIntent honours EXTRA_TAB). */
+    public static void openLibraryTab(android.content.Context ctx) {
+        ctx.startActivity(new android.content.Intent(ctx, LibraryActivity.class)
+                .putExtra(EXTRA_TAB, R.id.nav_library)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
@@ -1057,7 +1074,14 @@ public class LibraryActivity extends AppCompatActivity
         androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.k2go_nav_host);
         if (!(f instanceof LibraryHomeFragment) || !((LibraryHomeFragment) f).isReady()) return;
         authNoticeChecked = true;
-        org.appdevforall.k2go.auth.presentation.AuthNoticeController.check(this, this::openAuthentication);
+        // K2GO-649: a fresh box secures its factory passwords automatically and only acknowledges it;
+        // every later start keeps the reminder (with its one-tap Resolve and dismiss).
+        if (provisionedThisRun) {
+            provisionedThisRun = false;
+            org.appdevforall.k2go.auth.presentation.AuthNoticeController.provisionRandomize(this, this::openAuthentication);
+        } else {
+            org.appdevforall.k2go.auth.presentation.AuthNoticeController.check(this, this::openAuthentication);
+        }
     }
 
     private void openAuthentication() {

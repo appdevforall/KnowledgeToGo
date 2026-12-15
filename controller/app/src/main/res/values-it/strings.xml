@@ -1720,10 +1720,7 @@
     <string name="k2go_settings_send_feedback_sub">Segnala un problema o inviaci un\'idea</string>
     <string name="k2go_feedback_show_button">Mostra il pulsante del feedback in ogni schermata</string>
     <string name="k2go_hotspot_wifi_off_title">Il Wi-Fi è disattivato</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct lo richiede attivo. Altrimenti l\'hotspot usa un nome e una password diversi a ogni sessione.</string>
     <string name="k2go_hotspot_wifi_off_hint">Attiva il Wi-Fi oppure usa l\'hotspot Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Attiva Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Usa l\'hotspot Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct richiede il Wi-Fi attivo. Con il Wi-Fi disattivato, l\'hotspot usa un nome e una password temporanei.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Questa rete Wi-Fi ha un limite di dati</string>
     <string name="k2go_netpolicy_switched_title_other">Il tuo dispositivo usa una connessione con un limite di dati</string>
@@ -1734,4 +1731,24 @@
     <string name="k2go_zsearch_hdr_categories">CATEGORIE</string>
     <string name="k2go_zsearch_hdr_files">FILE ZIM</string>
     <string name="k2go_zsearch_count">Risultati: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Attiva questi per avviare l\'hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Tocca Attiva, accendilo, poi tocca Indietro. Il segno di spunta diventa verde da solo.</string>
+    <string name="k2go_hotspot_prereq_location">Servizi di localizzazione</string>
+    <string name="k2go_hotspot_prereq_enable">Attiva</string>
+    <string name="k2go_hotspot_back_to_library">Torna alla libreria</string>
+    <string name="k2go_zim_grp_medicine">Medicina</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICINA E SALUTE</string>
+    <string name="k2go_auth_pw_randomize">Genera password casuale</string>
+    <string name="k2go_auth_pw_view">Mostra password</string>
+    <string name="k2go_auth_pw_hide">Nascondi password</string>
+    <string name="k2go_auth_pw_copy">Copia password</string>
+    <string name="k2go_auth_pw_copied">Password copiata</string>
+    <string name="k2go_auth_pw_randomized">È stata impostata una nuova password casuale.</string>
+    <string name="k2go_auth_pw_not_generated">Questa password non può essere mostrata.</string>
+    <string name="k2go_auth_notice_resolve">Proteggi con una password casuale</string>
+    <string name="k2go_auth_resolve_working_title">Protezione delle password</string>
+    <string name="k2go_auth_resolve_working_msg">Impostazione di una nuova password casuale per ogni servizio. Può richiedere un minuto...</string>
+    <string name="k2go_auth_provisioned_title">Il tuo dispositivo è protetto</string>
+    <string name="k2go_auth_provisioned_msg">Ora ogni servizio ha la propria password casuale. Per vederle, modificarle o reimpostarle, vai su Impostazioni > Autenticazione.</string>
+    <string name="k2go_auth_provisioned_ok">Ho capito</string>
 </resources>

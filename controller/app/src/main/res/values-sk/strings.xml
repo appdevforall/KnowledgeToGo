@@ -1728,10 +1728,7 @@
     <string name="k2go_settings_send_feedback_sub">Nahláste problém alebo nám pošlite nápad</string>
     <string name="k2go_feedback_show_button">Zobraziť tlačidlo spätnej väzby na každej obrazovke</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi je vypnuté</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct ho potrebuje zapnuté. Inak hotspot použije v každej relácii iný názov a heslo.</string>
     <string name="k2go_hotspot_wifi_off_hint">Zapnite Wi-Fi alebo použite hotspot systému Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Zapnúť Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Použiť hotspot systému Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct vyžaduje zapnuté Wi-Fi. Keď je Wi-Fi vypnuté, hotspot použije dočasný názov a heslo.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Táto sieť Wi-Fi má dátový limit</string>
     <string name="k2go_netpolicy_switched_title_other">Vaše zariadenie je na pripojení s dátovým limitom</string>
@@ -1742,4 +1739,24 @@
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIE</string>
     <string name="k2go_zsearch_hdr_files">SÚBORY ZIM</string>
     <string name="k2go_zsearch_count">Výsledky: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Zapnite tieto položky na spustenie hotspotu</string>
+    <string name="k2go_hotspot_prereq_subtitle">Ťuknite na Zapnúť, zapnite to a potom ťuknite na Späť. Značka sama zozelenie.</string>
+    <string name="k2go_hotspot_prereq_location">Služby určovania polohy</string>
+    <string name="k2go_hotspot_prereq_enable">Zapnúť</string>
+    <string name="k2go_hotspot_back_to_library">Späť do knižnice</string>
+    <string name="k2go_zim_grp_medicine">Medicína</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDICÍNA A ZDRAVIE</string>
+    <string name="k2go_auth_pw_randomize">Vygenerovať náhodné heslo</string>
+    <string name="k2go_auth_pw_view">Zobraziť heslo</string>
+    <string name="k2go_auth_pw_hide">Skryť heslo</string>
+    <string name="k2go_auth_pw_copy">Kopírovať heslo</string>
+    <string name="k2go_auth_pw_copied">Heslo skopírované</string>
+    <string name="k2go_auth_pw_randomized">Bolo nastavené nové náhodné heslo.</string>
+    <string name="k2go_auth_pw_not_generated">Toto heslo nemožno zobraziť.</string>
+    <string name="k2go_auth_notice_resolve">Zabezpečiť náhodným heslom</string>
+    <string name="k2go_auth_resolve_working_title">Zabezpečenie hesiel</string>
+    <string name="k2go_auth_resolve_working_msg">Nastavuje sa nové náhodné heslo pre každú službu. Môže to trvať minútu...</string>
+    <string name="k2go_auth_provisioned_title">Vaše zariadenie je chránené</string>
+    <string name="k2go_auth_provisioned_msg">Každá služba má teraz vlastné náhodné heslo. Ak ich chcete zobraziť, zmeniť alebo obnoviť, prejdite do Nastavenia > Overenie.</string>
+    <string name="k2go_auth_provisioned_ok">Rozumiem</string>
 </resources>

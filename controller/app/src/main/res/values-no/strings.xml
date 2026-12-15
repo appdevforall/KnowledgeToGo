@@ -1729,10 +1729,7 @@
     <string name="k2go_settings_send_feedback_sub">Rapporter et problem eller send oss en idé</string>
     <string name="k2go_feedback_show_button">Vis tilbakemeldingsknappen på hver skjerm</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi er av</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct krever at det er på. Ellers bruker Wi-Fi-sonen et nytt navn og passord for hver økt.</string>
     <string name="k2go_hotspot_wifi_off_hint">Slå på Wi-Fi, eller bruk Wi-Fi-sonen i Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Slå på Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Bruk Wi-Fi-sonen i Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct krever at Wi-Fi er på. Når Wi-Fi er av, bruker Wi-Fi-sonen et midlertidig navn og passord.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Dette Wi-Fi-nettverket har en datagrense</string>
     <string name="k2go_netpolicy_switched_title_other">Enheten din bruker en tilkobling med datagrense</string>
@@ -1743,4 +1740,24 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORIER</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FILER</string>
     <string name="k2go_zsearch_count">Resultater: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Slå på disse for å starte sonen</string>
+    <string name="k2go_hotspot_prereq_subtitle">Trykk på Aktiver, slå den på, og trykk deretter på Tilbake. Haken blir grønn av seg selv.</string>
+    <string name="k2go_hotspot_prereq_location">Posisjonstjenester</string>
+    <string name="k2go_hotspot_prereq_enable">Aktiver</string>
+    <string name="k2go_hotspot_back_to_library">Tilbake til biblioteket</string>
+    <string name="k2go_zim_grp_medicine">Medisin</string>
+    <string name="k2go_zim_grp_medicine_hdr">MEDISIN OG HELSE</string>
+    <string name="k2go_auth_pw_randomize">Lag tilfeldig passord</string>
+    <string name="k2go_auth_pw_view">Vis passord</string>
+    <string name="k2go_auth_pw_hide">Skjul passord</string>
+    <string name="k2go_auth_pw_copy">Kopier passord</string>
+    <string name="k2go_auth_pw_copied">Passord kopiert</string>
+    <string name="k2go_auth_pw_randomized">Et nytt tilfeldig passord er angitt.</string>
+    <string name="k2go_auth_pw_not_generated">Dette passordet kan ikke vises.</string>
+    <string name="k2go_auth_notice_resolve">Sikre med et tilfeldig passord</string>
+    <string name="k2go_auth_resolve_working_title">Sikrer passordene</string>
+    <string name="k2go_auth_resolve_working_msg">Angir et nytt tilfeldig passord for hver tjeneste. Dette kan ta et minutt...</string>
+    <string name="k2go_auth_provisioned_title">Enheten din er beskyttet</string>
+    <string name="k2go_auth_provisioned_msg">Hver tjeneste har nå sitt eget tilfeldige passord. For å se, endre eller tilbakestille dem, gå til Innstillinger > Autentisering.</string>
+    <string name="k2go_auth_provisioned_ok">Skjønner</string>
 </resources>

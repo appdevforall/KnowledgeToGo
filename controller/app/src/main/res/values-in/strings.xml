@@ -1725,10 +1725,7 @@
     <string name="k2go_settings_send_feedback_sub">Laporkan masalah atau kirimkan ide kepada kami</string>
     <string name="k2go_feedback_show_button">Tampilkan tombol masukan di setiap layar</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi nonaktif</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct memerlukannya aktif. Jika tidak, hotspot menggunakan nama dan kata sandi yang berbeda setiap sesi.</string>
     <string name="k2go_hotspot_wifi_off_hint">Aktifkan Wi-Fi, atau gunakan hotspot Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Aktifkan Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Gunakan hotspot Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct memerlukan Wi-Fi aktif. Saat Wi-Fi nonaktif, hotspot menggunakan nama dan kata sandi sementara.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Jaringan Wi-Fi ini memiliki batas data</string>
     <string name="k2go_netpolicy_switched_title_other">Perangkat Anda menggunakan koneksi dengan batas data</string>
@@ -1739,4 +1736,24 @@
     <string name="k2go_zsearch_hdr_categories">KATEGORI</string>
     <string name="k2go_zsearch_hdr_files">FILE ZIM</string>
     <string name="k2go_zsearch_count">Hasil: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Aktifkan ini untuk memulai hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Ketuk Aktifkan, nyalakan, lalu ketuk Kembali. Tanda centang berubah hijau dengan sendirinya.</string>
+    <string name="k2go_hotspot_prereq_location">Layanan lokasi</string>
+    <string name="k2go_hotspot_prereq_enable">Aktifkan</string>
+    <string name="k2go_hotspot_back_to_library">Kembali ke pustaka</string>
+    <string name="k2go_zim_grp_medicine">Kedokteran</string>
+    <string name="k2go_zim_grp_medicine_hdr">KEDOKTERAN &amp; KESEHATAN</string>
+    <string name="k2go_auth_pw_randomize">Buat kata sandi acak</string>
+    <string name="k2go_auth_pw_view">Tampilkan kata sandi</string>
+    <string name="k2go_auth_pw_hide">Sembunyikan kata sandi</string>
+    <string name="k2go_auth_pw_copy">Salin kata sandi</string>
+    <string name="k2go_auth_pw_copied">Kata sandi disalin</string>
+    <string name="k2go_auth_pw_randomized">Kata sandi acak baru telah ditetapkan.</string>
+    <string name="k2go_auth_pw_not_generated">Kata sandi ini tidak dapat ditampilkan.</string>
+    <string name="k2go_auth_notice_resolve">Amankan dengan kata sandi acak</string>
+    <string name="k2go_auth_resolve_working_title">Mengamankan kata sandi</string>
+    <string name="k2go_auth_resolve_working_msg">Menetapkan kata sandi acak baru untuk setiap layanan. Ini mungkin perlu satu menit...</string>
+    <string name="k2go_auth_provisioned_title">Perangkat Anda terlindungi</string>
+    <string name="k2go_auth_provisioned_msg">Kini setiap layanan memiliki kata sandi acak sendiri. Untuk melihat, mengubah, atau mengatur ulang, buka Setelan > Autentikasi.</string>
+    <string name="k2go_auth_provisioned_ok">Mengerti</string>
 </resources>

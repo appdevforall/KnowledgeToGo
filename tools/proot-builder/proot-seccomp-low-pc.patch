@@ -1,0 +1,190 @@
+--- a/src/syscall/seccomp.h
++++ b/src/syscall/seccomp.h
+@@ -43,6 +43,10 @@
+ 
+ #define FILTER_SYSEXIT  0x1
+ 
++/* K2GO-645: trace this 32-bit syscall only when the code of the program
++ * itself makes it, not a shared library: see add_trace_syscall().  */
++#define FILTER_LOW_PC   0x2
++
+ extern int enable_syscall_filtering(const Tracee *tracee);
+ extern int filtered_sysnum_flags(const Tracee *tracee, Sysnum sysnum);
+ 
+--- a/src/syscall/seccomp.c
++++ b/src/syscall/seccomp.c
+@@ -51,6 +51,25 @@
+ 
+ #define DEBUG_FILTER(...) /* fprintf(stderr, __VA_ARGS__) */
+ 
++/* K2GO-645: PRoot loads the code of a 32-bit program below the address of
++ * the ELF interpreter: a non-PIE program at its link address, a PIE program
++ * at EXEC_PIC_ADDRESS_32.  The interpreter is at this address, and the
++ * shared libraries that it loads are above it.  */
++#if defined(ARCH_ARM64)
++#    define LOW_PC_LIMIT INTERP_PIC_ADDRESS_32
++#elif defined(ARCH_ARM_EABI)
++#    define LOW_PC_LIMIT INTERP_PIC_ADDRESS
++#endif
++
++/* The low 32 bits of seccomp_data.instruction_pointer.  */
++#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#    define LOW_PC_OFFSET (offsetof(struct seccomp_data, instruction_pointer) + 4)
++#else
++#    define LOW_PC_OFFSET offsetof(struct seccomp_data, instruction_pointer)
++#endif
++
++#define LENGTH_TRACE_LOW_PC 5
++
+ /**
+  * Allocate an empty @program->filter.  This function returns -errno
+  * if an error occurred, otherwise 0.
+@@ -102,6 +121,40 @@
+ 	if (syscall > UINT32_MAX)
+ 		return -ERANGE;
+ 
++#if defined(LOW_PC_LIMIT)
++	/* K2GO-645: glibc of a 32-bit program calls clock_gettime64 on
++	 * each clock read, and falls back to clock_gettime when the kernel
++	 * says ENOSYS.  A static program built for a newer kernel has no
++	 * fallback, so PRoot must answer for it.  A stop for each call of
++	 * a shared library costs 0.4 to 2 ms on an old phone, so trace the
++	 * syscall only when the code of the program itself makes it.  */
++	if ((flag & FILTER_LOW_PC) != 0) {
++		struct sock_filter low_pc_statements[LENGTH_TRACE_LOW_PC] = {
++			/* Not this syscall: skip this block.  */
++			BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, syscall, 0, LENGTH_TRACE_LOW_PC - 1),
++
++			/* Load the address of the instruction that
++			 * made the syscall.  */
++			BPF_STMT(BPF_LD + BPF_W + BPF_ABS, LOW_PC_OFFSET),
++
++			/* The interpreter or a shared library made it:
++			 * skip the next statement.  */
++			BPF_JUMP(BPF_JMP + BPF_JGE + BPF_K, LOW_PC_LIMIT, 1, 0),
++
++			/* The program made it: notify the tracer.  */
++			BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + (flag & ~FILTER_LOW_PC)),
++
++			/* Let the kernel answer.  */
++			BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_ALLOW)
++		};
++
++		DEBUG_FILTER("FILTER:     trace if syscall == %ld and pc < 0x%x\n",
++			syscall, LOW_PC_LIMIT);
++
++		return add_statements(program, LENGTH_TRACE_LOW_PC, low_pc_statements);
++	}
++#endif
++
+ 	#define LENGTH_TRACE_SYSCALL 2
+ 	struct sock_filter statements[LENGTH_TRACE_SYSCALL] = {
+ 		/* Compare the accumulator with the expected syscall:
+@@ -122,12 +175,24 @@
+ }
+ 
+ /**
++ * Number of statements that add_trace_syscall() appends for @flag.
++ */
++static size_t trace_length(int flag)
++{
++#if defined(LOW_PC_LIMIT)
++	if ((flag & FILTER_LOW_PC) != 0)
++		return LENGTH_TRACE_LOW_PC;
++#endif
++	return LENGTH_TRACE_SYSCALL;
++}
++
++/**
+  * Append to @program->filter the statements that allow anything (if
+- * unfiltered).  Note that @nb_traced_syscalls is used to make a
++ * unfiltered).  Note that @nb_trace_statements is used to make a
+  * sanity check.  This function returns -errno if an error occurred,
+  * otherwise 0.
+  */
+-static int end_arch_section(struct sock_fprog *program, size_t nb_traced_syscalls)
++static int end_arch_section(struct sock_fprog *program, size_t nb_trace_statements)
+ {
+ 	int status;
+ 
+@@ -144,7 +209,7 @@
+ 
+ 	/* Sanity check, see start_arch_section().  */
+ 	if (   talloc_array_length(program->filter) - program->len
+-	    != LENGTH_END_SECTION + nb_traced_syscalls * LENGTH_TRACE_SYSCALL)
++	    != LENGTH_END_SECTION + nb_trace_statements)
+ 		return -ERANGE;
+ 
+ 	return 0;
+@@ -152,16 +217,15 @@
+ 
+ /**
+  * Append to @program->filter the statements that check the current
+- * @architecture.  Note that @nb_traced_syscalls is used to make a
++ * @architecture.  Note that @nb_trace_statements is used to make a
+  * sanity check.  This function returns -errno if an error occurred,
+  * otherwise 0.
+  */
+-static int start_arch_section(struct sock_fprog *program, uint32_t arch, size_t nb_traced_syscalls)
++static int start_arch_section(struct sock_fprog *program, uint32_t arch, size_t nb_trace_statements)
+ {
+ 	const size_t arch_offset    = offsetof(struct seccomp_data, arch);
+ 	const size_t syscall_offset = offsetof(struct seccomp_data, nr);
+-	const size_t section_length = LENGTH_END_SECTION +
+-					nb_traced_syscalls * LENGTH_TRACE_SYSCALL;
++	const size_t section_length = LENGTH_END_SECTION + nb_trace_statements;
+ 	int status;
+ 
+ 	/* Sanity checks.  */
+@@ -191,7 +255,7 @@
+ 	};
+ 
+ 	DEBUG_FILTER("FILTER: if arch == %ld, up to %zdth statement\n",
+-		arch, nb_traced_syscalls);
++		arch, nb_trace_statements);
+ 
+ 	status = add_statements(program, LENGTH_START_SECTION, statements);
+ 	if (status < 0)
+@@ -256,7 +320,7 @@
+ 	size_t nb_archs = sizeof(seccomp_archs) / sizeof(SeccompArch);
+ 
+ 	struct sock_fprog program = { .len = 0, .filter = NULL };
+-	size_t nb_traced_syscalls;
++	size_t nb_trace_statements;
+ 	size_t i, j, k;
+ 	int status;
+ 
+@@ -268,19 +332,20 @@
+ 	for (i = 0; i < nb_archs; i++) {
+ 		word_t syscall;
+ 
+-		nb_traced_syscalls = 0;
++		nb_trace_statements = 0;
+ 
+-		/* Pre-compute the number of traced syscalls for this architecture.  */
++		/* Pre-compute the number of statements of the traced
++		 * syscalls for this architecture.  */
+ 		for (j = 0; j < seccomp_archs[i].nb_abis; j++) {
+ 			for (k = 0; sysnums[k].value != PR_void; k++) {
+ 				syscall = detranslate_sysnum(seccomp_archs[i].abis[j], sysnums[k].value);
+ 				if (syscall != SYSCALL_AVOIDER)
+-					nb_traced_syscalls++;
++					nb_trace_statements += trace_length(sysnums[k].flags);
+ 			}
+ 		}
+ 
+ 		/* Filter: if handled architecture */
+-		status = start_arch_section(&program, seccomp_archs[i].value, nb_traced_syscalls);
++		status = start_arch_section(&program, seccomp_archs[i].value, nb_trace_statements);
+ 		if (status < 0)
+ 			goto end;
+ 
+@@ -299,7 +364,7 @@
+ 		}
+ 
+ 		/* Filter: allow untraced syscalls for this architecture */
+-		status = end_arch_section(&program, nb_traced_syscalls);
++		status = end_arch_section(&program, nb_trace_statements);
+ 		if (status < 0)
+ 			goto end;
+ 	}

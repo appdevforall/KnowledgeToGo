@@ -1721,10 +1721,7 @@
     <string name="k2go_settings_send_feedback_sub">Повідомте про проблему або надішліть нам ідею</string>
     <string name="k2go_feedback_show_button">Показувати кнопку відгуку на кожному екрані</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi вимкнено</string>
-    <string name="k2go_hotspot_wifi_off_body">Для Wi-Fi Direct його потрібно ввімкнути. Інакше точка доступу використовує іншу назву та пароль у кожному сеансі.</string>
     <string name="k2go_hotspot_wifi_off_hint">Увімкніть Wi-Fi або скористайтеся точкою доступу Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Увімкнути Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Використати точку доступу Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Для Wi-Fi Direct потрібен увімкнений Wi-Fi. Коли Wi-Fi вимкнено, точка доступу використовує тимчасову назву та пароль.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ця мережа Wi-Fi має ліміт даних</string>
     <string name="k2go_netpolicy_switched_title_other">Пристрій використовує підключення з лімітом даних</string>
@@ -1735,4 +1732,24 @@
     <string name="k2go_zsearch_hdr_categories">КАТЕГОРІЇ</string>
     <string name="k2go_zsearch_hdr_files">ФАЙЛИ ZIM</string>
     <string name="k2go_zsearch_count">Результати: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Увімкніть це, щоб запустити точку доступу</string>
+    <string name="k2go_hotspot_prereq_subtitle">Натисніть «Увімкнути», увімкніть це, потім натисніть «Назад». Позначка позеленіє сама.</string>
+    <string name="k2go_hotspot_prereq_location">Служби геолокації</string>
+    <string name="k2go_hotspot_prereq_enable">Увімкнути</string>
+    <string name="k2go_hotspot_back_to_library">Назад до бібліотеки</string>
+    <string name="k2go_zim_grp_medicine">Медицина</string>
+    <string name="k2go_zim_grp_medicine_hdr">МЕДИЦИНА ТА ЗДОРОВ\'Я</string>
+    <string name="k2go_auth_pw_randomize">Створити випадковий пароль</string>
+    <string name="k2go_auth_pw_view">Показати пароль</string>
+    <string name="k2go_auth_pw_hide">Сховати пароль</string>
+    <string name="k2go_auth_pw_copy">Копіювати пароль</string>
+    <string name="k2go_auth_pw_copied">Пароль скопійовано</string>
+    <string name="k2go_auth_pw_randomized">Встановлено новий випадковий пароль.</string>
+    <string name="k2go_auth_pw_not_generated">Цей пароль неможливо показати.</string>
+    <string name="k2go_auth_notice_resolve">Захистити випадковим паролем</string>
+    <string name="k2go_auth_resolve_working_title">Захист паролів</string>
+    <string name="k2go_auth_resolve_working_msg">Встановлення нового випадкового пароля для кожної служби. Це може зайняти хвилину...</string>
+    <string name="k2go_auth_provisioned_title">Ваш пристрій захищений</string>
+    <string name="k2go_auth_provisioned_msg">Тепер кожна служба має власний випадковий пароль. Щоб переглянути, змінити або скинути їх, відкрийте Налаштування > Автентифікація.</string>
+    <string name="k2go_auth_provisioned_ok">Зрозуміло</string>
 </resources>

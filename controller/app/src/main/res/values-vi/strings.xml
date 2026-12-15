@@ -1718,10 +1718,7 @@
     <string name="k2go_settings_send_feedback_sub">Báo cáo sự cố hoặc gửi cho chúng tôi một ý tưởng</string>
     <string name="k2go_feedback_show_button">Hiện nút phản hồi trên mỗi màn hình</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi đang tắt</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct cần bật nó. Nếu không, điểm phát sóng sẽ dùng tên và mật khẩu khác nhau trong mỗi phiên.</string>
     <string name="k2go_hotspot_wifi_off_hint">Bật Wi-Fi, hoặc dùng điểm phát sóng Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Bật Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Dùng điểm phát sóng Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct cần bật Wi-Fi. Khi Wi-Fi tắt, điểm phát sóng dùng tên và mật khẩu tạm thời.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Mạng Wi-Fi này có giới hạn dữ liệu</string>
     <string name="k2go_netpolicy_switched_title_other">Thiết bị của bạn đang dùng kết nối có giới hạn dữ liệu</string>
@@ -1732,4 +1729,24 @@
     <string name="k2go_zsearch_hdr_categories">DANH MỤC</string>
     <string name="k2go_zsearch_hdr_files">TỆP ZIM</string>
     <string name="k2go_zsearch_count">Kết quả: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Bật những mục này để khởi động điểm phát sóng</string>
+    <string name="k2go_hotspot_prereq_subtitle">Nhấn Bật, bật nó lên, rồi nhấn Quay lại. Dấu tích tự chuyển sang màu xanh.</string>
+    <string name="k2go_hotspot_prereq_location">Dịch vụ vị trí</string>
+    <string name="k2go_hotspot_prereq_enable">Bật</string>
+    <string name="k2go_hotspot_back_to_library">Quay lại thư viện</string>
+    <string name="k2go_zim_grp_medicine">Y học</string>
+    <string name="k2go_zim_grp_medicine_hdr">Y HỌC VÀ SỨC KHỎE</string>
+    <string name="k2go_auth_pw_randomize">Tạo mật khẩu ngẫu nhiên</string>
+    <string name="k2go_auth_pw_view">Hiển thị mật khẩu</string>
+    <string name="k2go_auth_pw_hide">Ẩn mật khẩu</string>
+    <string name="k2go_auth_pw_copy">Sao chép mật khẩu</string>
+    <string name="k2go_auth_pw_copied">Đã sao chép mật khẩu</string>
+    <string name="k2go_auth_pw_randomized">Đã đặt mật khẩu ngẫu nhiên mới.</string>
+    <string name="k2go_auth_pw_not_generated">Không thể hiển thị mật khẩu này.</string>
+    <string name="k2go_auth_notice_resolve">Bảo vệ bằng mật khẩu ngẫu nhiên</string>
+    <string name="k2go_auth_resolve_working_title">Đang bảo vệ mật khẩu</string>
+    <string name="k2go_auth_resolve_working_msg">Đang đặt mật khẩu ngẫu nhiên mới cho từng dịch vụ. Việc này có thể mất một phút...</string>
+    <string name="k2go_auth_provisioned_title">Thiết bị của bạn được bảo vệ</string>
+    <string name="k2go_auth_provisioned_msg">Giờ đây mỗi dịch vụ có mật khẩu ngẫu nhiên riêng. Để xem, thay đổi hoặc đặt lại, hãy vào Cài đặt > Xác thực.</string>
+    <string name="k2go_auth_provisioned_ok">Đã hiểu</string>
 </resources>

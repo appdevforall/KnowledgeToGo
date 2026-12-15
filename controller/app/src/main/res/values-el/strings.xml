@@ -1726,10 +1726,7 @@
     <string name="k2go_settings_send_feedback_sub">Αναφέρετε ένα πρόβλημα ή στείλτε μας μια ιδέα</string>
     <string name="k2go_feedback_show_button">Εμφάνιση του κουμπιού σχολίων σε κάθε οθόνη</string>
     <string name="k2go_hotspot_wifi_off_title">Το Wi-Fi είναι απενεργοποιημένο</string>
-    <string name="k2go_hotspot_wifi_off_body">Το Wi-Fi Direct το χρειάζεται ενεργοποιημένο. Διαφορετικά, το σημείο πρόσβασης χρησιμοποιεί διαφορετικό όνομα και κωδικό πρόσβασης σε κάθε συνεδρία.</string>
     <string name="k2go_hotspot_wifi_off_hint">Ενεργοποιήστε το Wi-Fi ή χρησιμοποιήστε το σημείο πρόσβασης του Android.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Ενεργοποίηση Wi-Fi</string>
-    <string name="k2go_hotspot_use_android">Χρήση σημείου πρόσβασης Android</string>
     <string name="k2go_hotspot_wifi_direct_note">Το Wi-Fi Direct απαιτεί ενεργοποιημένο Wi-Fi. Με το Wi-Fi απενεργοποιημένο, το σημείο πρόσβασης χρησιμοποιεί προσωρινό όνομα και κωδικό πρόσβασης.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Αυτό το δίκτυο Wi-Fi έχει όριο δεδομένων</string>
     <string name="k2go_netpolicy_switched_title_other">Η συσκευή σας είναι σε σύνδεση με όριο δεδομένων</string>
@@ -1740,4 +1737,24 @@
     <string name="k2go_zsearch_hdr_categories">ΚΑΤΗΓΟΡΙΕΣ</string>
     <string name="k2go_zsearch_hdr_files">ΑΡΧΕΙΑ ZIM</string>
     <string name="k2go_zsearch_count">Αποτελέσματα: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Ενεργοποιήστε αυτά για να ξεκινήσει το hotspot</string>
+    <string name="k2go_hotspot_prereq_subtitle">Πατήστε Ενεργοποίηση, ενεργοποιήστε το και μετά πατήστε Πίσω. Το σημάδι γίνεται πράσινο από μόνο του.</string>
+    <string name="k2go_hotspot_prereq_location">Υπηρεσίες τοποθεσίας</string>
+    <string name="k2go_hotspot_prereq_enable">Ενεργοποίηση</string>
+    <string name="k2go_hotspot_back_to_library">Πίσω στη βιβλιοθήκη</string>
+    <string name="k2go_zim_grp_medicine">Ιατρική</string>
+    <string name="k2go_zim_grp_medicine_hdr">ΙΑΤΡΙΚΗ ΚΑΙ ΥΓΕΙΑ</string>
+    <string name="k2go_auth_pw_randomize">Δημιουργία τυχαίου κωδικού</string>
+    <string name="k2go_auth_pw_view">Εμφάνιση κωδικού</string>
+    <string name="k2go_auth_pw_hide">Απόκρυψη κωδικού</string>
+    <string name="k2go_auth_pw_copy">Αντιγραφή κωδικού</string>
+    <string name="k2go_auth_pw_copied">Ο κωδικός αντιγράφηκε</string>
+    <string name="k2go_auth_pw_randomized">Ορίστηκε νέος τυχαίος κωδικός.</string>
+    <string name="k2go_auth_pw_not_generated">Αυτός ο κωδικός δεν μπορεί να εμφανιστεί.</string>
+    <string name="k2go_auth_notice_resolve">Προστασία με τυχαίο κωδικό</string>
+    <string name="k2go_auth_resolve_working_title">Προστασία των κωδικών</string>
+    <string name="k2go_auth_resolve_working_msg">Ορίζεται νέος τυχαίος κωδικός για κάθε υπηρεσία. Μπορεί να χρειαστεί ένα λεπτό...</string>
+    <string name="k2go_auth_provisioned_title">Η συσκευή σας προστατεύεται</string>
+    <string name="k2go_auth_provisioned_msg">Κάθε υπηρεσία έχει πλέον τον δικό της τυχαίο κωδικό. Για να τους δείτε, να τους αλλάξετε ή να τους επαναφέρετε, μεταβείτε στο Ρυθμίσεις > Έλεγχος ταυτότητας.</string>
+    <string name="k2go_auth_provisioned_ok">Το κατάλαβα</string>
 </resources>

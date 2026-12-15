@@ -275,7 +275,11 @@ public class LibraryHomeFragment extends Fragment {
             card.setOnClickListener(v -> onCardClick(c));
             View ov = card.findViewById(R.id.k2go_card_overflow);   // ADFA-4958
             if (ov != null) {
-                if (ModuleCards.byEndpoint(c.endpoint) != null) { ov.setOnClickListener(w -> openSheet(c)); }
+                if (ModuleCards.byEndpoint(c.endpoint) != null) {
+                    ov.setOnClickListener(w -> openSheet(c));
+                    // K2GO-486: a distinct name per card, so TalkBack tells the overflow buttons apart.
+                    ov.setContentDescription(getString(R.string.k2go_card_more_options, c.title));
+                }
                 else ov.setVisibility(View.GONE);   // defensive: a Home card with no backing module (none today)
             }
             applyState(c, c.state);   // keep the live status across a relayout

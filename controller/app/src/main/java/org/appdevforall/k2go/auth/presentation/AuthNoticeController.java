@@ -49,13 +49,50 @@ public final class AuthNoticeController {
      * counts toward Calibre-Web's lock (3 a minute, 40 a day).
      */
     public static void check(@NonNull Activity act, @NonNull Runnable openAuthentication) {
+        gatherStates(act, states ->
+                show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication));
+    }
+
+    /** K2GO-649. For a fresh box: set a random password for every service still on the factory
+     *  default, then show an acknowledge-only dialog, so the factory-password reminder never appears.
+     *  Call it once, when the box first turns ready after its install (LibraryActivity). A box that is
+     *  already off the factory default is left alone and no dialog is shown. */
+    public static void provisionRandomize(@NonNull Activity act, @NonNull Runnable openAuthentication) {
+        gatherStates(act, states -> {
+            final List<String> factory = new ArrayList<>();
+            for (PasswordState st : states) if (st.usesFactoryPassword()) factory.add(st.service);
+            if (factory.isEmpty()) return;   // already secured: nothing to change and nothing to say
+            final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
+            final BrandDialog.Handle working = new BrandDialog(ctx)
+                    .setTitle(R.string.k2go_auth_resolve_working_title)
+                    .setMessage(R.string.k2go_auth_resolve_working_msg)
+                    .setCancelable(false)
+                    .show();
+            randomizeEach(new PasswordRepositoryImpl(), factory, 0, () -> {
+                working.dismiss();
+                if (act.isFinishing() || act.isDestroyed()) return;
+                new BrandDialog(ctx)
+                        .setTitle(R.string.k2go_auth_provisioned_title)
+                        .setMessage(R.string.k2go_auth_provisioned_msg)
+                        .setPositive(R.string.k2go_auth_provisioned_ok, null)
+                        .show();
+            });
+        });
+    }
+
+    private interface StatesReady { void onReady(@NonNull List<PasswordState> states); }
+
+    /** Reads the live password state of every present service, then calls back once on the main
+     *  thread. A service that a probe found absent is not asked. No retries: each status call is a
+     *  sign-in, and a failed one counts toward Calibre-Web's lock (3 a minute, 40 a day). */
+    private static void gatherStates(@NonNull Activity act, @NonNull StatesReady ready) {
         final List<String> asked = new ArrayList<>();
         for (String s : AuthServices.ALL) {
             if (PlatformEvidence.last(AuthServices.homeEndpoint(s)) != PlatformPresence.Evidence.ABSENT) asked.add(s);
         }
         if (asked.isEmpty()) return;
         final PasswordRepository repo = new PasswordRepositoryImpl();
-        final PasswordState[] states = new PasswordState[asked.size()];   // fixed order in the notice
+        final PasswordState[] states = new PasswordState[asked.size()];   // fixed order
         final int[] pending = {asked.size()};
         for (int i = 0; i < asked.size(); i++) {
             final int slot = i;
@@ -67,7 +104,7 @@ public final class AuthNoticeController {
                     if (act.isFinishing() || act.isDestroyed()) return;
                     List<PasswordState> known = new ArrayList<>();
                     for (PasswordState st : states) if (st != null) known.add(st);
-                    show(act, AuthNotice.decide(known, new FactoryReminderStore(act).isOff()), openAuthentication);
+                    ready.onReady(known);
                 }
             });
         }
@@ -88,15 +125,42 @@ public final class AuthNoticeController {
                     .show();
             return;
         }
+        final List<String> affected = new ArrayList<>(notice.services);
         new BrandDialog(ctx)
                 .setTitle(R.string.k2go_auth_notice_factory_title)
                 .setMessage(R.string.k2go_auth_notice_factory_lead)
                 .setContentView(serviceList(ctx, notice.services, ctx.getString(R.string.k2go_auth_notice_factory_risk)))
-                .setPositive(R.string.k2go_auth_notice_open, openAuthentication::run)
+                // K2GO-649: one tap sets a strong random password for every affected service, then
+                // opens Settings > Authentication so the user can view and copy the new values.
+                .setPositive(R.string.k2go_auth_notice_resolve, () -> resolve(act, ctx, affected, openAuthentication))
                 .setNeutral(R.string.k2go_auth_notice_never, () -> confirmStop(ctx, () -> { }, () -> { }))
                 .setNeutralColor(R.color.k2go_warn_ink)   // allowed, but not advised
                 .setNegative(R.string.k2go_auth_notice_close, null)
                 .show();
+    }
+
+    /** K2GO-649. Randomizes every affected service in sequence (one at a time, to respect each
+     *  service's own lock), behind a non-cancelable "working" dialog, then opens Settings so the user
+     *  sees the new passwords. A service that fails stays flagged and the user handles it there. */
+    private static void resolve(Activity act, Context ctx, List<String> services, Runnable openAuthentication) {
+        BrandDialog.Handle working = new BrandDialog(ctx)
+                .setTitle(R.string.k2go_auth_resolve_working_title)
+                .setMessage(R.string.k2go_auth_resolve_working_msg)
+                .setCancelable(false)
+                .show();
+        randomizeEach(new PasswordRepositoryImpl(), services, 0, () -> {
+            working.dismiss();
+            if (!act.isFinishing() && !act.isDestroyed()) openAuthentication.run();
+        });
+    }
+
+    private static void randomizeEach(PasswordRepository repo, List<String> services, int i, Runnable onDone) {
+        if (i >= services.size()) { onDone.run(); return; }
+        repo.randomize(services.get(i), new PasswordRepository.Callback<PasswordRepository.RandomizeResult>() {
+            // Best effort: a failure does not stop the rest. The callbacks run on the main thread.
+            @Override public void onResult(PasswordRepository.RandomizeResult r) { randomizeEach(repo, services, i + 1, onDone); }
+            @Override public void onFailure(PasswordRepository.Failure f) { randomizeEach(repo, services, i + 1, onDone); }
+        });
     }
 
     /**

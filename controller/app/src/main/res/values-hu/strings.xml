@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">Jelentsen egy problémát, vagy küldjön nekünk ötletet</string>
     <string name="k2go_feedback_show_button">A visszajelzés gomb megjelenítése minden képernyőn</string>
     <string name="k2go_hotspot_wifi_off_title">A Wi-Fi ki van kapcsolva</string>
-    <string name="k2go_hotspot_wifi_off_body">A Wi-Fi Directhez be kell kapcsolni. Különben a hotspot minden munkamenetben más nevet és jelszót használ.</string>
     <string name="k2go_hotspot_wifi_off_hint">Kapcsolja be a Wi-Fit, vagy használja az Android hotspotot.</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi bekapcsolása</string>
-    <string name="k2go_hotspot_use_android">Android hotspot használata</string>
     <string name="k2go_hotspot_wifi_direct_note">A Wi-Fi Directhez bekapcsolt Wi-Fi szükséges. Kikapcsolt Wi-Fi esetén a hotspot ideiglenes nevet és jelszót használ.</string>
     <string name="k2go_netpolicy_switched_title_wifi">Ennek a Wi-Fi-hálózatnak adatkorlátja van</string>
     <string name="k2go_netpolicy_switched_title_other">Az eszköz adatkorlátos kapcsolatot használ</string>
@@ -1733,4 +1730,24 @@
     <string name="k2go_zsearch_hdr_categories">KATEGÓRIÁK</string>
     <string name="k2go_zsearch_hdr_files">ZIM-FÁJLOK</string>
     <string name="k2go_zsearch_count">Találatok: %1$d</string>
+    <string name="k2go_hotspot_prereq_title">Kapcsold be ezeket a hotspot indításához</string>
+    <string name="k2go_hotspot_prereq_subtitle">Koppints az Engedélyezés gombra, kapcsold be, majd koppints a Vissza gombra. A pipa magától zöldre vált.</string>
+    <string name="k2go_hotspot_prereq_location">Helyszolgáltatások</string>
+    <string name="k2go_hotspot_prereq_enable">Engedélyezés</string>
+    <string name="k2go_hotspot_back_to_library">Vissza a könyvtárhoz</string>
+    <string name="k2go_zim_grp_medicine">Orvostudomány</string>
+    <string name="k2go_zim_grp_medicine_hdr">ORVOSTUDOMÁNY ÉS EGÉSZSÉG</string>
+    <string name="k2go_auth_pw_randomize">Véletlen jelszó létrehozása</string>
+    <string name="k2go_auth_pw_view">Jelszó megjelenítése</string>
+    <string name="k2go_auth_pw_hide">Jelszó elrejtése</string>
+    <string name="k2go_auth_pw_copy">Jelszó másolása</string>
+    <string name="k2go_auth_pw_copied">Jelszó másolva</string>
+    <string name="k2go_auth_pw_randomized">Egy új véletlen jelszó lett beállítva.</string>
+    <string name="k2go_auth_pw_not_generated">Ez a jelszó nem jeleníthető meg.</string>
+    <string name="k2go_auth_notice_resolve">Védelem véletlen jelszóval</string>
+    <string name="k2go_auth_resolve_working_title">Jelszavak védelme</string>
+    <string name="k2go_auth_resolve_working_msg">Új véletlen jelszó beállítása minden szolgáltatáshoz. Ez eltarthat egy percig...</string>
+    <string name="k2go_auth_provisioned_title">Az eszközöd védett</string>
+    <string name="k2go_auth_provisioned_msg">Most minden szolgáltatásnak saját véletlen jelszava van. Megtekintésükhöz, módosításukhoz vagy visszaállításukhoz nyisd meg a Beállítások > Hitelesítés menüt.</string>
+    <string name="k2go_auth_provisioned_ok">Értem</string>
 </resources>

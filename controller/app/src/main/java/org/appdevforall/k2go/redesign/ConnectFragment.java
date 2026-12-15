@@ -22,7 +22,8 @@ import org.appdevforall.k2go.hotspot.HotspotMode.Mode;
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
-import org.appdevforall.k2go.hotspot.presentation.WifiOffPrompt;
+import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
+import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
@@ -123,6 +124,11 @@ public class ConnectFragment extends Fragment {
         // K2GO-615: Location turned on from the quick settings does not resume this screen.
         new org.appdevforall.k2go.hotspot.LocationModeLiveData(requireContext()).observe(getViewLifecycleOwner(),
                 t -> { hsMode.resume(); render(); });
+        // K2GO-641: a Wi-Fi Direct group is lost when the user turns Wi-Fi off (onLost -> OFF); turning
+        // Wi-Fi back on does not resume this screen, so the hotspot stays on "Starting...". Mirror the
+        // Location recovery on the Wi-Fi state so it restarts without a tab switch.
+        new org.appdevforall.k2go.hotspot.WifiStateLiveData(requireContext()).observe(getViewLifecycleOwner(),
+                t -> { if (LocalHotspotManager.isWifiEnabled(requireContext())) { hsMode.resume(); render(); } });
 
         setMode(Mode.HOTSPOT);
         return v;
@@ -168,6 +174,11 @@ public class ConnectFragment extends Fragment {
         // K2GO-641: drop the Wi-Fi-off dialog so its window cannot leak past the view.
         if (wifiPrompt != null) { wifiPrompt.dismiss(); wifiPrompt = null; }
         super.onDestroyView();
+    }
+
+    /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
+    private void backToLibrary() {
+        LibraryActivity.openLibraryTab(requireContext());
     }
 
     private void render() {
@@ -245,8 +256,9 @@ public class ConnectFragment extends Fragment {
             }
             singleStatus(getString(R.string.k2go_hotspot_wifi_off_title),
                     getString(R.string.k2go_hotspot_wifi_off_hint));
+            connFooter.setVisibility(View.GONE);   // K2GO-641: no "available" caption while the hotspot is not up
             if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
-                wifiPrompt = WifiOffPrompt.show(this, hs);
+                wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
             }
             return;
         }
@@ -269,6 +281,19 @@ public class ConnectFragment extends Fragment {
         // perpetual "starting" placeholder (K2GO-439).
         if (phase == LocalHotspotManager.Phase.FAILED
                 || (phase != LocalHotspotManager.Phase.ON && !HotspotPermissions.granted(requireContext()))) {
+            // K2GO-641: on a non-Wi-Fi-Direct phone (API 28), or any phone on API 32 and below, the
+            // usual cause is a system toggle off (Location services), which has no runtime prompt. Offer
+            // the actionable checklist instead of the old dead-end hint, which misread "Location off" as
+            // "turn on Wi-Fi and grant the permission" even with Wi-Fi on. connFooter hidden so the
+            // "Available while the app is open." caption does not linger in a failed state.
+            connFooter.setVisibility(View.GONE);
+            if (!HotspotPrereqReader.missing(requireContext()).isEmpty()) {
+                singleStatus(getString(R.string.k2go_connect_hotspot_failed), "");
+                if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
+                    wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
+                }
+                return;
+            }
             singleStatus(getString(R.string.k2go_connect_hotspot_failed), getString(R.string.k2go_connect_enable_location));
             return;
         }

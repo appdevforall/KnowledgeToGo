@@ -1719,10 +1719,7 @@
     <string name="k2go_settings_send_feedback_sub">問題を報告するか、アイデアを送信します</string>
     <string name="k2go_feedback_show_button">各画面にフィードバックボタンを表示</string>
     <string name="k2go_hotspot_wifi_off_title">Wi-Fi がオフです</string>
-    <string name="k2go_hotspot_wifi_off_body">Wi-Fi Direct にはオンが必要です。オフの場合、ホットスポットはセッションごとに異なる名前とパスワードを使用します。</string>
     <string name="k2go_hotspot_wifi_off_hint">Wi-Fi をオンにするか、Android のホットスポットを使用してください。</string>
-    <string name="k2go_hotspot_turn_on_wifi">Wi-Fi をオンにする</string>
-    <string name="k2go_hotspot_use_android">Android のホットスポットを使用</string>
     <string name="k2go_hotspot_wifi_direct_note">Wi-Fi Direct には Wi-Fi のオンが必要です。Wi-Fi がオフの場合、ホットスポットは一時的な名前とパスワードを使用します。</string>
     <string name="k2go_netpolicy_switched_title_wifi">この Wi-Fi ネットワークにはデータ上限があります</string>
     <string name="k2go_netpolicy_switched_title_other">デバイスはデータ上限のある接続を使用しています</string>
@@ -1733,4 +1730,24 @@
     <string name="k2go_zsearch_hdr_categories">カテゴリ</string>
     <string name="k2go_zsearch_hdr_files">ZIM ファイル</string>
     <string name="k2go_zsearch_count">結果: %1$d 件</string>
+    <string name="k2go_hotspot_prereq_title">ホットスポットを開始するにはこれらをオンにしてください</string>
+    <string name="k2go_hotspot_prereq_subtitle">「有効にする」をタップしてオンにし、「戻る」をタップします。チェックは自動的に緑になります。</string>
+    <string name="k2go_hotspot_prereq_location">位置情報サービス</string>
+    <string name="k2go_hotspot_prereq_enable">有効にする</string>
+    <string name="k2go_hotspot_back_to_library">ライブラリに戻る</string>
+    <string name="k2go_zim_grp_medicine">医学</string>
+    <string name="k2go_zim_grp_medicine_hdr">医学と健康</string>
+    <string name="k2go_auth_pw_randomize">ランダムなパスワードを生成</string>
+    <string name="k2go_auth_pw_view">パスワードを表示</string>
+    <string name="k2go_auth_pw_hide">パスワードを非表示</string>
+    <string name="k2go_auth_pw_copy">パスワードをコピー</string>
+    <string name="k2go_auth_pw_copied">パスワードをコピーしました</string>
+    <string name="k2go_auth_pw_randomized">新しいランダムなパスワードを設定しました。</string>
+    <string name="k2go_auth_pw_not_generated">このパスワードは表示できません。</string>
+    <string name="k2go_auth_notice_resolve">ランダムなパスワードで保護</string>
+    <string name="k2go_auth_resolve_working_title">パスワードを保護しています</string>
+    <string name="k2go_auth_resolve_working_msg">各サービスに新しいランダムなパスワードを設定しています。1分ほどかかることがあります...</string>
+    <string name="k2go_auth_provisioned_title">デバイスは保護されています</string>
+    <string name="k2go_auth_provisioned_msg">各サービスにそれぞれランダムなパスワードが設定されました。表示・変更・リセットするには、設定 > 認証に移動してください。</string>
+    <string name="k2go_auth_provisioned_ok">了解しました</string>
 </resources>

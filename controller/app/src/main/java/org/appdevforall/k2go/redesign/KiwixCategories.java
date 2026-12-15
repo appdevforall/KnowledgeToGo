@@ -23,10 +23,12 @@ public final class KiwixCategories {
         }
     }
 
-    /** All 23 project directories under the mirror's /zim/. Empty ones (0 files for the chosen
+    /** All 23 project directories under the mirror's /zim/, plus "medicine" (ZimCategoryRule: the
+     *  medical references from several of those directories). Empty ones (0 files for the chosen
      *  language) are shown disabled in the UI, never hidden. */
     public static final Category[] ALL = {
             new Category("wikipedia",      "Wikipedia",      "Encyclopedia"),
+            new Category("medicine",       "Medicine",       "Medical references"),
             new Category("ted",            "TED talks",      "Video talks"),
             new Category("devdocs",        "Dev docs",       "Programming"),
             new Category("videos",         "Videos",         "Educational video"),

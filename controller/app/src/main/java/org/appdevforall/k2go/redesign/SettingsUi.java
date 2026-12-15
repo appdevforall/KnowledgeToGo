@@ -138,6 +138,10 @@ public final class SettingsUi {
         sw.setMinimumHeight(0);
         sw.setContentDescription(titleText);
         sw.setOnCheckedChangeListener((b, isChk) -> cb.changed(isChk));
+        // K2GO-486: the title labels the switch, so TalkBack announces the row once (name + state)
+        // instead of reading the title text and the switch separately. The title stays visible.
+        t.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        sw.setContentDescription(titleText);
         row.addView(sw, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
     }
