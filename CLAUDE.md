@@ -432,6 +432,19 @@ The medical references of several mirror directories show together under one cat
   resolves a key saved under the old category. `KiwixGroups` and `KiwixCategories` add the group
   and the card.
 
+**Slice (K2GO-647): module run list (`install/domain`, `setup/domain`)**
+One source for the modules of a run: the install queue. `ModuleBatch` (a copy in SharedPreferences
+that outlived its run) is removed.
+
+- `install/domain/BatchOrder` (pure JVM): "done or queued by position" in the run, and "the run has
+  a module that is not maps". Unit-tested.
+- `ModuleQueueRepository.postStarted` sets the ordered list; every post of the run carries it in
+  `ModuleQueueState.batch`; `postIdle` clears it. `InstallService` is the one writer.
+- `setup/domain/ModulePoll` (pure JVM): the index poll loop keeps running while the queue runs or
+  the server is not back. Unit-tested.
+- **Seams:** `SetupProgressActivity` (rows, `moduleInSession`, `EXTRA_MODULE_RUN` from a Retry in
+  `ModuleDetailFragment`), `ModuleInstallFragment`, `SetupProgressController` (loop stop rule).
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

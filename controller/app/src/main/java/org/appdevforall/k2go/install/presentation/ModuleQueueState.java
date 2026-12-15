@@ -17,8 +17,11 @@
  */
 package org.appdevforall.k2go.install.presentation;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+import org.appdevforall.k2go.install.domain.BatchOrder;
 
 public final class ModuleQueueState {
 
@@ -49,11 +52,18 @@ public final class ModuleQueueState {
      * UI shows "Canceled" instead of an error. Only meaningful on DONE.
      */
     public final String canceledModule;
+    /**
+     * The ordered module keys of the run this state belongs to (empty when idle). Set by the
+     * repository from the list InstallService started; it ends with the run, so no later
+     * screen reads the list of an earlier run.
+     */
+    public final List<String> batch;
     /** Monotonic sequence for one-shot effects (finish/fail snackbars exactly once). */
     public final long seq;
 
     private ModuleQueueState(Phase phase, String currentModule, int remaining, int percent,
-                             long etaSeconds, List<String> failedModules, String canceledModule, long seq) {
+                             long etaSeconds, List<String> failedModules, String canceledModule,
+                             List<String> batch, long seq) {
         this.phase = phase;
         this.currentModule = currentModule;
         this.remaining = Math.max(0, remaining);
@@ -63,6 +73,9 @@ public final class ModuleQueueState {
                 ? Collections.unmodifiableList(failedModules)
                 : Collections.emptyList();
         this.canceledModule = canceledModule;
+        this.batch = batch != null
+                ? Collections.unmodifiableList(new ArrayList<>(batch))
+                : Collections.emptyList();
         this.seq = seq;
     }
 
@@ -95,8 +108,18 @@ public final class ModuleQueueState {
         return phase == Phase.DONE && canceledModule != null && canceledModule.equals(moduleKey);
     }
 
+    /** True when the queue moved past {@code moduleKey} in this run (it comes before the current one). */
+    public boolean passed(String moduleKey) {
+        return BatchOrder.passed(batch, moduleKey, currentModule);
+    }
+
+    /** True when this run installs at least one module that is not maps. */
+    public boolean hasModule() {
+        return BatchOrder.hasModule(batch);
+    }
+
     public static ModuleQueueState idle() {
-        return new ModuleQueueState(Phase.IDLE, null, 0, INDETERMINATE, ETA_UNKNOWN, null, null, 0L);
+        return new ModuleQueueState(Phase.IDLE, null, 0, INDETERMINATE, ETA_UNKNOWN, null, null, null, 0L);
     }
 
     /** Running with no determinate progress (indeterminate spinner). */
@@ -111,7 +134,7 @@ public final class ModuleQueueState {
 
     /** ADFA-5228: running with a determinate percent and an estimated seconds-remaining. */
     public static ModuleQueueState running(String currentModule, int remaining, int percent, long etaSeconds) {
-        return new ModuleQueueState(Phase.RUNNING, currentModule, remaining, percent, etaSeconds, null, null, 0L);
+        return new ModuleQueueState(Phase.RUNNING, currentModule, remaining, percent, etaSeconds, null, null, null, 0L);
     }
 
     public static ModuleQueueState done(List<String> failedModules) {
@@ -121,10 +144,16 @@ public final class ModuleQueueState {
     /** K2GO-593: the batch ended because the user canceled {@code canceledModule} (also in failedModules). */
     public static ModuleQueueState done(List<String> failedModules, String canceledModule) {
         return new ModuleQueueState(Phase.DONE, null, 0, INDETERMINATE, ETA_UNKNOWN, failedModules,
-                canceledModule, 0L);
+                canceledModule, null, 0L);
     }
 
     ModuleQueueState withSeq(long seq) {
-        return new ModuleQueueState(phase, currentModule, remaining, percent, etaSeconds, failedModules, canceledModule, seq);
+        return new ModuleQueueState(phase, currentModule, remaining, percent, etaSeconds, failedModules,
+                canceledModule, batch, seq);
+    }
+
+    ModuleQueueState withBatch(List<String> runBatch) {
+        return new ModuleQueueState(phase, currentModule, remaining, percent, etaSeconds, failedModules,
+                canceledModule, runBatch, seq);
     }
 }

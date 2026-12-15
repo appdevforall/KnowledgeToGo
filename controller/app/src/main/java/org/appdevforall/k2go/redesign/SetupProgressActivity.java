@@ -75,6 +75,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     /** K2GO-422: this run is a post-install Forgejo repo seed (the "Install repos" button), so the
      *  index tracks and waits on the seed even though there is no module install this run. */
     public static final String EXTRA_FORGEJO_SEED = "forgejoSeed";
+    /** The caller just started a module run (a Retry outside this screen). The queue publishes the
+     *  run a moment later, so this latches the module stage for the first render. */
+    public static final String EXTRA_MODULE_RUN = "moduleRun";
 
     private static final long REDIRECT_MS = 3000L;
     // K2GO-434: READY_POLL_MS / MAPS_START_TIMEOUT_MS / SERVER_UP_TIMEOUT_MS / SLOW_AFTER_POLLS moved to
@@ -83,6 +86,8 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     private View dot;
     private TextView statusText, redirect, cancel, finishNote, contextText;
     private LinearLayout sections;
+    // K2GO-647: one row view per key, used again on each render, so TalkBack keeps its focus.
+    private final java.util.Map<String, LinearLayout> rowViews = new java.util.HashMap<>();
     private Button finishBtn, runBgBtn;
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -117,6 +122,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 findViewById(R.id.k2go_preparing), this, () -> !isFinishing());
         // K2GO-422: launched by the "Install repos" button, so this run tracks the post-install seed.
         postInstallSeed = getIntent() != null && getIntent().getBooleanExtra(EXTRA_FORGEJO_SEED, false);
+        // Only on a new launch: an Activity restored after the process died gets its old Intent back,
+        // and that run is gone with the process.
+        if (s == null) latchModuleRun(getIntent());
 
         dot = findViewById(R.id.k2go_sp_dot);
         statusText = findViewById(R.id.k2go_sp_status);
@@ -231,6 +239,11 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             return;
         }
         setIntent(intent);
+        latchModuleRun(intent);
+    }
+
+    private void latchModuleRun(@Nullable android.content.Intent intent) {
+        runScope.latchModule(intent != null && intent.getBooleanExtra(EXTRA_MODULE_RUN, false));
     }
 
     @Override
@@ -359,15 +372,16 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 || (ModuleQueueRepository.get().isRunning() && "maps".equals(mq.currentModule)));
     }
 
-    /** ADFA-4842: is a non-maps proot module batch part of THIS session? Latched from the durable
-     *  batch (ModuleBatch) + provisioner + a running queue on a non-maps module, so a reopened index
-     *  still renders the module rows and reaches completion. */
+    /** ADFA-4842: is a non-maps proot module batch part of THIS session? Latched from this screen's
+     *  own drain, the provisioner, the launch extra, or a running queue whose run has a non-maps
+     *  module, so an index reopened during the run still renders the module rows and reaches
+     *  completion. Not from a stored list: a list that outlives its run latched a later, unrelated
+     *  run and kept it waiting for a queue that was not running. */
     private boolean moduleInSession() {
         ModuleQueueState mq = ModuleQueueRepository.get().current();
         return runScope.latchModule(pipeline.moduleLaunched() || pipeline.moduleStartFailed()
                 || ModuleProvisioner.hasPending(this)
-                || ModuleBatch.has(this)
-                || (ModuleQueueRepository.get().isRunning() && mq.currentModule != null && !"maps".equals(mq.currentModule)));
+                || (mq.isRunning() && mq.hasModule()));
     }
 
     /** K2GO-423: a Forgejo seed belongs to THIS session — a seed is banked, or its service is running.
@@ -435,11 +449,12 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         int kolibriBanked = content.banked(ContentType.COURSES);
         boolean kolibriShown = content.inPlay(ContentType.COURSES);
 
-        sections.removeAllViews();
+        java.util.List<View> rows = new java.util.ArrayList<>();   // K2GO-647: put in place by showRows
         // ADFA-4900: maps (proot) runs first in the pipeline, so its row leads the list.
-        if (mapsShown) sections.addView(mapsRow());
+        if (mapsShown) rows.add(mapsRow());
         // ADFA-4842: one row per module in the batch (proot), each tappable to its install detail.
-        if (moduleShown) for (String k : ModuleBatch.keys(this)) sections.addView(moduleRow(k));
+        // K2GO-647: one row per key (a row view can show only once).
+        if (moduleShown) for (String k : new java.util.LinkedHashSet<>(ModuleQueueRepository.get().current().batch)) rows.add(moduleRow(k));
         // ADFA-4954: session and banked count come from the pass snapshot, so a row can no
         // longer be drawn from a different reading than the one that decided to show it.
         boolean zimSession = content.hasSession(ContentType.ZIM);
@@ -482,16 +497,17 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                         KolibriSeedState.Status.DONE.ordinal(), KolibriSeedState.Status.FAILED.ordinal(),
                         kolibriState.hasSession() && kolibriState.isComplete(), kolibriBanked,
                         kolibriState.speedBytesPerSec(), -1));   // ADFA-4893: Kolibri keeps its indicator
-        for (View v : started) sections.addView(v);
-        for (View v : waiting) sections.addView(v);
+        rows.addAll(started);
+        rows.addAll(waiting);
         // K2GO-423: the Forgejo seed row, after the content rows (the seed runs after the role). Shown
         // once it is imminent (module server up) or already has a session, so it does not sit as
         // "Queued" through the whole runrole while the module row already tells that story.
         if (forgejoSeedInSession() && !forgejoRoleFailedHere(moduleShown)   // K2GO-593: no seed follows then
                 && (serverObservedUp() || postInstallSeed
                     || org.appdevforall.k2go.forgejo.presentation.ForgejoSeedRepository.get().hasSession())) {
-            sections.addView(forgejoSeedRow());
+            rows.add(forgejoSeedRow());
         }
+        showRows(rows);
 
         // Overall state. Completion is stage-based.
         ModuleQueueState mq = ModuleQueueRepository.get().current();
@@ -713,9 +729,8 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             default: sub = getString(R.string.k2go_dash_rebuild_building); break;
         }
 
-        sections.removeAllViews();
         boolean check = rb.phase == RebuildUiState.Phase.DONE || rb.phase == RebuildUiState.Phase.SERVER_WAIT;
-        sections.addView(rebuildRow(check, rb.phase == RebuildUiState.Phase.ERROR, sub));
+        showRows(java.util.Collections.singletonList(rebuildRow(check, rb.phase == RebuildUiState.Phase.ERROR, sub)));
 
         if (contextText != null) contextText.setText(R.string.k2go_setup_context_proot);
 
@@ -757,10 +772,37 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         }
     }
 
+    /** K2GO-647: the row view of one key, empty and with no click action. The builder fills it. */
+    private LinearLayout rowView(String key) {
+        LinearLayout row = rowViews.get(key);
+        if (row == null) {
+            row = new LinearLayout(this);
+            // One TalkBack stop per row, so the focus is on the row that stays, not on a child.
+            androidx.core.view.ViewCompat.setScreenReaderFocusable(row, true);
+            rowViews.put(key, row);
+        } else {
+            row.removeAllViews();
+            row.setOnClickListener(null);
+            row.setClickable(false);
+        }
+        return row;
+    }
+
+    /** K2GO-647: shows these rows in this order, and moves only the rows that changed place. */
+    private void showRows(java.util.List<View> rows) {
+        ChildOrder.sync(new ChildOrder.Children<View>() {
+            @Override public int size() { return sections.getChildCount(); }
+            @Override public View get(int index) { return sections.getChildAt(index); }
+            @Override public void remove(View child) { sections.removeView(child); }
+            @Override public void add(int index, View child) { sections.addView(child, index); }
+            @Override public void removeAt(int index) { sections.removeViewAt(index); }
+        }, rows);
+    }
+
     /** ADFA-5011: the single dashboard-rebuild row: spinner while working → check (build done) / amber
      *  alert (failed), with the given status subtitle. */
     private View rebuildRow(boolean check, boolean alert, String subText) {
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = rowView("rebuild");
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBackgroundResource(R.drawable.k2go_card_bg);
@@ -831,7 +873,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         int done = 0, failed = 0;
         if (sess && status != null) for (int st : status) { if (st == doneVal) done++; else if (st == failedVal) failed++; }
 
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = rowView(key);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBackgroundResource(R.drawable.k2go_card_bg);
@@ -917,7 +959,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         boolean complete = repo.isComplete();
         boolean failed = repo.isFailed();
 
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = rowView("forgejo");
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBackgroundResource(R.drawable.k2go_card_bg);
@@ -1017,7 +1059,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         boolean failed = pipeline.mapsStartFailed() || (done && mq.failedModules.contains("maps"));
         boolean started = running || done;
 
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = rowView("maps");
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBackgroundResource(R.drawable.k2go_card_bg);
@@ -1069,8 +1111,8 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         return row;
     }
 
-    /** ADFA-4842: one module's row in the batch. State is derived from the durable batch order plus
-     *  the queue: earlier-than-current = done, current = installing, later = queued; failed modules
+    /** ADFA-4842: one module's row in the batch. State is derived from the run's batch order in the
+     *  queue state: earlier-than-current = done, current = installing, later = queued; failed modules
      *  come from failedModules; on queue DONE every non-failed module is done. Tappable once started;
      *  opens the shared module install detail (its live Ansible terminal). */
     private View moduleRow(String key) {
@@ -1082,12 +1124,10 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         boolean queueDone = mq.phase == ModuleQueueState.Phase.DONE;
         boolean running = !queueDone && !failed && key.equals(mq.currentModule)
                 && mq.phase == ModuleQueueState.Phase.RUNNING;
-        String[] batch = ModuleBatch.keys(this);
-        int me = indexOf(batch, key), cur = indexOf(batch, mq.currentModule);
-        boolean done = !failed && (queueDone || (me >= 0 && cur >= 0 && me < cur));
+        boolean done = !failed && (queueDone || mq.passed(key));
         boolean started = running || done || failed;
 
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = rowView("mod:" + key);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBackgroundResource(R.drawable.k2go_card_bg);
@@ -1136,12 +1176,6 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         row.addView(chev, new LinearLayout.LayoutParams(px(24), px(24)));
         if (started) row.setOnClickListener(v -> detailHost.openDetail("mod:" + key));
         return row;
-    }
-
-    private static int indexOf(String[] arr, String v) {
-        if (arr == null || v == null) return -1;
-        for (int i = 0; i < arr.length; i++) if (v.equals(arr[i])) return i;
-        return -1;
     }
 
     private View indicator(boolean sess, boolean complete, int failed) {
@@ -1215,8 +1249,6 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     private void goHome(boolean clearSessions) {
         cancelRedirect();
         if (clearSessions) { ZimDownloadService.finishSession(); BooksDownloadService.finishSession(); KolibriSeedService.finishSession(); org.appdevforall.k2go.forgejo.presentation.ForgejoSeedService.finishSession(); }
-        ModuleBatch.clear(this);   // ADFA-4842: this run's module batch is done
-
         // ADFA-4919: the natural end of installing is the Library — go there directly and clear the
         // install screens above it. Both the wizard and Get More launch from LibraryActivity, so
         // CLEAR_TOP + SINGLE_TOP lands on the existing Library (dropping Get More + this index).

@@ -18,6 +18,8 @@ package org.appdevforall.k2go.install.presentation;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public final class ModuleQueueRepository {
@@ -33,6 +35,8 @@ public final class ModuleQueueRepository {
      *  Kept separate from the immutable ModuleQueueState so a transient hint never rewrites the queue. */
     private final MutableLiveData<Boolean> stalled = new MutableLiveData<>(false);
     private long seq = 0L;
+    /** The ordered modules of the current run: set when the run starts, dropped on idle. */
+    private List<String> batch = Collections.emptyList();
 
     private ModuleQueueRepository() {
     }
@@ -71,6 +75,15 @@ public final class ModuleQueueRepository {
         return current().isInstalling(moduleKey);
     }
 
+    /**
+     * A new run starts: record its ordered modules and mark it running (no current module yet).
+     * Every later post of the run carries this list, so the install index draws one row per module.
+     */
+    public synchronized void postStarted(List<String> modules, int remaining) {
+        batch = modules == null ? Collections.<String>emptyList() : new ArrayList<>(modules);
+        post(ModuleQueueState.running(null, remaining));
+    }
+
     // Thread-safe posts (callable from the proot worker callbacks).
     public void postRunning(String currentModule, int remaining) { post(ModuleQueueState.running(currentModule, remaining)); }
     /** ADFA-5228: running with a determinate percent (0..100) for the current module's runrole. */
@@ -80,9 +93,13 @@ public final class ModuleQueueRepository {
     public void postDone(List<String> failedModules)             { stalled.postValue(false); post(ModuleQueueState.done(failedModules)); }
     /** K2GO-593: the batch ended on a user Cancel of {@code canceledModule}. */
     public void postCanceled(List<String> failedModules, String canceledModule) { stalled.postValue(false); post(ModuleQueueState.done(failedModules, canceledModule)); }
-    public void postIdle()                                       { stalled.postValue(false); post(ModuleQueueState.idle()); }
+    public synchronized void postIdle() {
+        stalled.postValue(false);
+        batch = Collections.emptyList();   // the run is over: no screen may read its list again
+        post(ModuleQueueState.idle());
+    }
 
     private synchronized void post(ModuleQueueState s) {
-        state.postValue(s.withSeq(++seq));
+        state.postValue(s.withBatch(batch).withSeq(++seq));
     }
 }
