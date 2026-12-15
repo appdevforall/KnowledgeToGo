@@ -445,6 +445,12 @@ that outlived its run) is removed.
 - **Seams:** `SetupProgressActivity` (rows, `moduleInSession`, `EXTRA_MODULE_RUN` from a Retry in
   `ModuleDetailFragment`), `ModuleInstallFragment`, `SetupProgressController` (loop stop rule).
 
+**Slice (K2GO-655): where a module install writes (`install/domain/ModuleWritePlaces`)**
+One list of the folders that the stall watch of `InstallService` looks at: the folders of the shared
+tools (apt, dpkg, pip, pipx, Ansible) for every module, plus the folder of the module. The box /tmp
+comes from `PRootEngine.boxTmpDir`. Add only places that stay quiet while no install runs: a place
+that always grows hides a real hang. Pure JVM, unit-tested.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
