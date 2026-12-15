@@ -11,6 +11,13 @@ tag). This file is only the short summary end users read when they update.
 Rule: the version header must match the release tag / `versionName` so the CI picks
 the right entry.
 
+## v1.3.0
+Safer, clearer and better on older phones. New systems get their own random
+passwords. You choose if the app sends usage data, or stays fully offline. One search
+finds any Wikipedia or ZIM file, with a new Medicine category. Module installs show
+their progress, and phone-to-phone copies say what failed and continue. Includes
+fixes for older Android phones and a screensaver that protects the screen.
+
 ## v1.2.0
 Faster, simpler and more private. Official systems and your own backups install
 and restore in about half the time. One app now fits every phone: a single download
