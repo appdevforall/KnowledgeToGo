@@ -1,6 +1,6 @@
-# ADR-random-service-passwords : Per-box random service passwords, viewable when in sync
+# ADR-K2GO-649 : Per-box random service passwords, viewable when in sync
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-14
 - Ticket: K2GO-649 (created 2026-12-14; relates to K2GO-552 and K2GO-512)
 - Author: AppDevForAll
@@ -166,5 +166,5 @@ Two ways to return the value only when in sync:
   stored flag, and must not reveal a manual override.
 - To revisit (later version, not version 1): whether to keep "reset to factory default" as it is, or
   change it; the maintainer chose to keep it unchanged for version 1 (point 7).
-- Follow-up when accepted: on a real ticket and a PR this ADR moves to Status Accepted and is
-  renamed `ADR-K2GO-XXXX-random-service-passwords.md`, and the dash-node version bumps per K2G-2.
+- Delivered under K2GO-649: the box, app, provisioning and reminder changes, with the dash-node
+  version bumped to 1.6.9 (K2G-2) and the UI strings translated to the 33 locales (K2G-4).

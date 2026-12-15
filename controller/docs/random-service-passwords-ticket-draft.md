@@ -68,7 +68,7 @@ password by hand. The app never shows a service password.
   UI strings translated or parked in the one tracker (K2G-4).
 - Provisioning: randomize at provisioning with an acknowledge-only dialog, so the factory-password
   reminder does not appear on a fresh box.
-- Design, rationale and the decided options: see `ADR-random-service-passwords.md`. The reversal of
+- Design, rationale and the decided options: see `ADR-K2GO-649-random-service-passwords.md`. The reversal of
   ADFA-5044 and the one-source-per-fact design (ENG-1) are decided in the ADR.
 
 ## Steps to QA

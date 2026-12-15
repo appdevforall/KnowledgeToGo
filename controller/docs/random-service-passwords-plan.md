@@ -1,6 +1,6 @@
 # Implementation plan - per-box random service passwords
 
-Design and rationale: `ADR-random-service-passwords.md`. Ticket draft:
+Design and rationale: `ADR-K2GO-649-random-service-passwords.md`. Ticket draft:
 `random-service-passwords-ticket-draft.md`. This plan is the technical detail (local, COL-3); Jira
 gets only the extract in the ticket draft.
 
