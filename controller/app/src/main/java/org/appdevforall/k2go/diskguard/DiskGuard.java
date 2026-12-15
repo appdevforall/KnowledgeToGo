@@ -172,8 +172,7 @@ public final class DiskGuard {
             // persisted lever, and tell the user. The user re-enables the server after freeing space.
             ServerLifecycleReconciler.get().setUserWantsOn(ctx, false);
             report(ctx, "low_disk", "escalated_stopped", floorBytes, reaped, reclaimed, v.tripCount, null);
-            notifyUser(ctx, NOTIF_ID, R.drawable.ic_stat_warning, ctx.getString(R.string.disk_guard_notif_title),
-                    ctx.getString(R.string.disk_guard_notif_body),
+            notifyEscalated(ctx,
                     buildReportMessage(ctx, "low_disk", "escalated_stopped", reaped, reclaimed, v.tripCount, null));
             Log.w(TAG, "K2GO-386: recurring disk pressure (trip " + v.tripCount + "): stopped and staying down");
         } else {
@@ -240,9 +239,7 @@ public final class DiskGuard {
         long reclaimed = reclaimRunawayLog(ctx);
         ServerLifecycleReconciler.get().requestReconcileNow();
         report(ctx, source, "contained_firehose", 0L, reaped, reclaimed, streak, paths);
-        notifyUser(ctx, NOTIF_ID_FIREHOSE, R.drawable.ic_stat_warning, ctx.getString(R.string.disk_guard_firehose_title),
-                ctx.getString(R.string.disk_guard_firehose_body),
-                buildReportMessage(ctx, source, "contained_firehose", reaped, reclaimed, streak, paths));
+        notifyFirehose(ctx, buildReportMessage(ctx, source, "contained_firehose", reaped, reclaimed, streak, paths));
         Log.w(TAG, "K2GO-386: contained recurring firehose (streak " + streak + "): reaped=" + reaped
                 + ", reclaimed=" + reclaimed + " B, box restarting");
         return true;
@@ -350,6 +347,18 @@ public final class DiskGuard {
             Log.w(TAG, "K2GO-386: could not truncate " + biggest.getName(), e);
             return 0L;
         }
+    }
+
+    /** The escalation notice: the guard stopped the box and keeps it down. Also posted by the debug showcase. */
+    static void notifyEscalated(Context ctx, String reportMessage) {
+        notifyUser(ctx, NOTIF_ID, R.drawable.ic_stat_warning, ctx.getString(R.string.disk_guard_notif_title),
+                ctx.getString(R.string.disk_guard_notif_body), reportMessage);
+    }
+
+    /** The firehose notice: the guard stopped a runaway service and restarted the box. Also posted by the debug showcase. */
+    static void notifyFirehose(Context ctx, String reportMessage) {
+        notifyUser(ctx, NOTIF_ID_FIREHOSE, R.drawable.ic_stat_warning, ctx.getString(R.string.disk_guard_firehose_title),
+                ctx.getString(R.string.disk_guard_firehose_body), reportMessage);
     }
 
     /**
