@@ -117,6 +117,7 @@ public class LibraryActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        observeSecurePasswords();
 
         // ADFA-5137: nothing here and nothing coming? Run the first-run wizard, then it routes back.
         //
@@ -331,7 +332,8 @@ public class LibraryActivity extends AppCompatActivity
                 installing = false; // install finished; let the server-alive observer lift the gate
                 // K2GO-649: a fresh install that finished (not cancelled, not failed) is the provisioning
                 // moment; latch it so the first "ready" secures the factory passwords and acknowledges.
-                provisionedThisRun |= wasMonitoringInstall
+                // K2GO-658: only an INSTALL counts; a dashboard rebuild or a reset also ends here.
+                provisionedThisRun |= wasMonitoringInstall && st.op == InstallState.Op.INSTALL
                         && st.phase != InstallState.Phase.CANCELLED && st.phase != InstallState.Phase.FAILED;
                 // ADFA-5119: the user gave up on this install. The service has already removed the
                 // partial download, the half-written rootfs and the wishlists, and cleared
@@ -1082,6 +1084,17 @@ public class LibraryActivity extends AppCompatActivity
         } else {
             org.appdevforall.k2go.auth.presentation.AuthNoticeController.check(this, this::openAuthentication);
         }
+    }
+
+    /** K2GO-658: a request from the reminder that waited for a dashboard update: when it ends, say what happened. */
+    private void observeSecurePasswords() {
+        final org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel vm =
+                org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(this);
+        vm.finished().observe(this, f -> {
+            if (f == null || f.origin != org.appdevforall.k2go.auth.domain.SecurePasswordsFlow.Origin.RESOLVE) return;
+            vm.consumeFinished();
+            org.appdevforall.k2go.auth.presentation.AuthNoticeController.showFinished(this, f, this::openAuthentication);
+        });
     }
 
     private void openAuthentication() {

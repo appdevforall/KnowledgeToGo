@@ -1749,4 +1749,11 @@
     <string name="k2go_auth_provisioned_title">Thiết bị của bạn được bảo vệ</string>
     <string name="k2go_auth_provisioned_msg">Giờ đây mỗi dịch vụ có mật khẩu ngẫu nhiên riêng. Để xem, thay đổi hoặc đặt lại, hãy vào Cài đặt > Xác thực.</string>
     <string name="k2go_auth_provisioned_ok">Đã hiểu</string>
+    <string name="k2go_auth_update_needed_fmt">Mật khẩu ngẫu nhiên cần bảng điều khiển phiên bản %1$s trở lên. Ứng dụng cập nhật bảng điều khiển trước.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Mật khẩu ngẫu nhiên cần bảng điều khiển phiên bản %1$s trở lên, và bản cập nhật cần internet. Bạn đã chọn Giữ ngoại tuyến. Bạn có thể cho phép internet chỉ cho hành động này.</string>
+    <string name="k2go_auth_update_metered_msg">Ứng dụng phải cập nhật bảng điều khiển trước. Bản cập nhật dùng kết nối này. Có thể tốn phí hoặc dùng hết gói dữ liệu của bạn. Bạn có muốn tiếp tục không?</string>
+    <string name="k2go_auth_update_running">Đang cập nhật bảng điều khiển. Sau đó ứng dụng sẽ đặt mật khẩu ngẫu nhiên.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Bảng điều khiển vẫn cũ hơn phiên bản %1$s. Mật khẩu chưa được đổi.</string>
+    <string name="k2go_auth_secure_failed_title">Kiểm tra mật khẩu của bạn</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Ứng dụng không thể xác nhận mật khẩu mới ở: %1$s. Mật khẩu mặc định có thể vẫn dùng được ở đó.</string>
 </resources>

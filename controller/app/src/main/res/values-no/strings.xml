@@ -1760,4 +1760,11 @@
     <string name="k2go_auth_provisioned_title">Enheten din er beskyttet</string>
     <string name="k2go_auth_provisioned_msg">Hver tjeneste har nå sitt eget tilfeldige passord. For å se, endre eller tilbakestille dem, gå til Innstillinger > Autentisering.</string>
     <string name="k2go_auth_provisioned_ok">Skjønner</string>
+    <string name="k2go_auth_update_needed_fmt">Tilfeldige passord krever dashbordversjon %1$s eller nyere. Appen oppdaterer dashbordet først.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Tilfeldige passord krever dashbordversjon %1$s eller nyere, og oppdateringen trenger internett. Du valgte Hold offline. Du kan tillate internett bare for denne handlingen.</string>
+    <string name="k2go_auth_update_metered_msg">Appen må oppdatere dashbordet først. Oppdateringen bruker denne tilkoblingen. Det kan koste penger eller bruke opp dataabonnementet ditt. Vil du fortsette?</string>
+    <string name="k2go_auth_update_running">Dashbordet oppdateres. Deretter setter appen tilfeldige passord.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Dashbordet er fortsatt eldre enn versjon %1$s. Passordet ble ikke endret.</string>
+    <string name="k2go_auth_secure_failed_title">Sjekk passordene dine</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Appen kunne ikke bekrefte et nytt passord i: %1$s. Fabrikkpassordet kan fortsatt fungere der.</string>
 </resources>

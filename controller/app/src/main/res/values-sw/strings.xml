@@ -1770,4 +1770,11 @@
     <string name="k2go_auth_provisioned_title">Kifaa chako kimelindwa</string>
     <string name="k2go_auth_provisioned_msg">Sasa kila huduma ina nenosiri lake nasibu. Ili kuyaona, kuyabadilisha au kuyaweka upya, nenda kwa Mipangilio > Uthibitishaji.</string>
     <string name="k2go_auth_provisioned_ok">Nimeelewa</string>
+    <string name="k2go_auth_update_needed_fmt">Nenosiri la nasibu linahitaji dashibodi toleo %1$s au jipya zaidi. Programu husasisha dashibodi kwanza.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Nenosiri la nasibu linahitaji dashibodi toleo %1$s au jipya zaidi, na usasishaji unahitaji intaneti. Ulichagua Baki nje ya mtandao. Unaweza kuruhusu intaneti kwa kitendo hiki tu.</string>
+    <string name="k2go_auth_update_metered_msg">Programu lazima isasishe dashibodi kwanza. Usasishaji unatumia muunganisho huu. Unaweza kuongeza gharama au kumaliza kifurushi chako cha data. Unataka kuendelea?</string>
+    <string name="k2go_auth_update_running">Inasasisha dashibodi. Kisha programu itaweka nenosiri la nasibu.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Dashibodi bado ni ya zamani kuliko toleo %1$s. Nenosiri halikubadilika.</string>
+    <string name="k2go_auth_secure_failed_title">Kagua nenosiri lako</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Programu haikuweza kuthibitisha nenosiri jipya katika: %1$s. Nenosiri la kiwandani bado linaweza kufanya kazi huko.</string>
 </resources>

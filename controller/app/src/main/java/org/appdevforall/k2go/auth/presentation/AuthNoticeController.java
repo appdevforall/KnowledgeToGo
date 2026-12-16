@@ -21,6 +21,7 @@ import android.widget.Space;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.fragment.app.FragmentActivity;
 
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.auth.data.FactoryReminderStore;
@@ -29,6 +30,12 @@ import org.appdevforall.k2go.auth.domain.AuthNotice;
 import org.appdevforall.k2go.auth.domain.AuthServices;
 import org.appdevforall.k2go.auth.domain.PasswordRepository;
 import org.appdevforall.k2go.auth.domain.PasswordState;
+import org.appdevforall.k2go.auth.domain.SecureOutcome;
+import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
+import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
+import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
+import org.appdevforall.k2go.redesign.DashboardVersion;
+import org.appdevforall.k2go.util.AppExecutors;
 import org.appdevforall.k2go.system.data.PlatformEvidence;
 import org.appdevforall.k2go.system.domain.PlatformPresence;
 import org.appdevforall.k2go.ui.K2GoText;
@@ -49,38 +56,98 @@ public final class AuthNoticeController {
      * counts toward Calibre-Web's lock (3 a minute, 40 a day).
      */
     public static void check(@NonNull Activity act, @NonNull Runnable openAuthentication) {
-        gatherStates(act, states ->
+        gatherStates(act, (states, unanswered) ->
                 show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication));
     }
 
     /** K2GO-649. For a fresh box: set a random password for every service still on the factory
-     *  default, then show an acknowledge-only dialog, so the factory-password reminder never appears.
-     *  Call it once, when the box first turns ready after its install (LibraryActivity). A box that is
-     *  already off the factory default is left alone and no dialog is shown. */
-    public static void provisionRandomize(@NonNull Activity act, @NonNull Runnable openAuthentication) {
-        gatherStates(act, states -> {
+     *  default, then say so. K2GO-658: the box must be new enough (the version is read from its files),
+     *  and the card "Your box is protected" shows only when every service CONFIRMED its new password.
+     *  Below the minimum nothing is tried and the normal reminder shows. A box that is already off the
+     *  factory default is left alone and no dialog is shown. Call it once, when the box first turns
+     *  ready after its install (LibraryActivity). */
+    public static void provisionRandomize(@NonNull FragmentActivity act, @NonNull Runnable openAuthentication) {
+        gatherStates(act, (states, unanswered) -> {
             final List<String> factory = new ArrayList<>();
             for (PasswordState st : states) if (st.usesFactoryPassword()) factory.add(st.service);
             if (factory.isEmpty()) return;   // already secured: nothing to change and nothing to say
-            final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
-            final BrandDialog.Handle working = new BrandDialog(ctx)
-                    .setTitle(R.string.k2go_auth_resolve_working_title)
-                    .setMessage(R.string.k2go_auth_resolve_working_msg)
-                    .setCancelable(false)
-                    .show();
-            randomizeEach(new PasswordRepositoryImpl(), factory, 0, () -> {
-                working.dismiss();
-                if (act.isFinishing() || act.isDestroyed()) return;
-                new BrandDialog(ctx)
-                        .setTitle(R.string.k2go_auth_provisioned_title)
-                        .setMessage(R.string.k2go_auth_provisioned_msg)
-                        .setPositive(R.string.k2go_auth_provisioned_ok, null)
-                        .show();
+            AppExecutors.get().io().execute(() -> {
+                final String installed = DashboardVersion.installed(act.getApplicationContext());
+                act.runOnUiThread(() -> {
+                    if (act.isFinishing() || act.isDestroyed()) return;
+                    if (SecurePasswordsUseCase.next(installed, SecurePasswordsUseCase.minimum())
+                            == SecurePasswordsUseCase.Step.UPDATE_FIRST) {
+                        // No press and no consent for an update: the reminder explains and the user decides.
+                        show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication);
+                        return;
+                    }
+                    final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
+                    final BrandDialog.Handle working = workingDialog(ctx);
+                    SecurePasswordsViewModel.of(act).flow().randomize(factory, outcome -> {
+                        working.dismiss();
+                        if (act.isFinishing() || act.isDestroyed()) return;
+                        showSecureResult(act, ctx, outcome.withUnasked(unanswered), openAuthentication, true);
+                    });
+                });
             });
         });
     }
 
-    private interface StatesReady { void onReady(@NonNull List<PasswordState> states); }
+    private static BrandDialog.Handle workingDialog(Context ctx) {
+        return new BrandDialog(ctx)
+                .setTitle(R.string.k2go_auth_resolve_working_title)
+                .setMessage(R.string.k2go_auth_resolve_working_msg)
+                .setCancelable(false)
+                .show();
+    }
+
+    /** K2GO-658: the one place that tells the user what happened. The card says "protected" only when
+     *  every service confirmed; else the failure message names the services that did not. */
+    private static void showSecureResult(Activity act, Context ctx, SecureOutcome outcome,
+                                         Runnable openAuthentication, boolean fromInstall) {
+        if (outcome.allConfirmed()) {
+            if (!fromInstall) { openAuthentication.run(); return; }   // the reminder button: show the new values
+            new BrandDialog(ctx)
+                    .setTitle(R.string.k2go_auth_provisioned_title)
+                    .setMessage(R.string.k2go_auth_provisioned_msg)
+                    .setPositive(R.string.k2go_auth_provisioned_ok, null)
+                    .show();
+            return;
+        }
+        new BrandDialog(ctx)
+                .setTitle(R.string.k2go_auth_secure_failed_title)
+                .setMessage(act.getString(R.string.k2go_auth_secure_failed_in_fmt, names(outcome.notConfirmed)))
+                .setPositive(R.string.k2go_auth_notice_open, openAuthentication::run)
+                .setNegative(R.string.k2go_auth_notice_close, null)
+                .show();
+    }
+
+    private static String names(List<String> services) {
+        List<String> names = new ArrayList<>();
+        for (String s : services) names.add(AuthServices.productName(s));
+        return TextUtils.join(", ", names);
+    }
+
+    /** K2GO-658: the end of a request that waited for a dashboard update (LibraryActivity observes the
+     *  ViewModel for it). The services are secured by then, or the version still did not reach the minimum. */
+    public static void showFinished(@NonNull FragmentActivity act, @NonNull SecurePasswordsFlow.Finished f,
+                                    @NonNull Runnable openAuthentication) {
+        if (act.isFinishing() || act.isDestroyed()) return;
+        final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
+        if (f.kind == SecurePasswordsFlow.Kind.NOT_REACHED) {
+            new BrandDialog(ctx)
+                    .setTitle(R.string.k2go_auth_secure_failed_title)
+                    .setMessage(act.getString(R.string.k2go_auth_update_not_reached_fmt,
+                            DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)))
+                    .setPositive(R.string.k2go_auth_notice_open, openAuthentication::run)
+                    .setNegative(R.string.k2go_auth_notice_close, null)
+                    .show();
+            return;
+        }
+        if (f.outcome != null) showSecureResult(act, ctx, f.outcome, openAuthentication, false);
+    }
+
+    private interface StatesReady { void onReady(@NonNull List<PasswordState> states, @NonNull List<String> unanswered); }
 
     /** Reads the live password state of every present service, then calls back once on the main
      *  thread. A service that a probe found absent is not asked. No retries: each status call is a
@@ -103,8 +170,11 @@ public final class AuthNoticeController {
                     if (--pending[0] > 0) return;
                     if (act.isFinishing() || act.isDestroyed()) return;
                     List<PasswordState> known = new ArrayList<>();
-                    for (PasswordState st : states) if (st != null) known.add(st);
-                    ready.onReady(known);
+                    List<String> unanswered = new ArrayList<>();   // asked, but the status call failed
+                    for (int k = 0; k < states.length; k++) {
+                        if (states[k] != null) known.add(states[k]); else unanswered.add(asked.get(k));
+                    }
+                    ready.onReady(known, unanswered);
                 }
             });
         }
@@ -126,41 +196,34 @@ public final class AuthNoticeController {
             return;
         }
         final List<String> affected = new ArrayList<>(notice.services);
+        if (!(act instanceof FragmentActivity)) return;   // always true for LibraryActivity; the reminder needs the ViewModel
         new BrandDialog(ctx)
                 .setTitle(R.string.k2go_auth_notice_factory_title)
                 .setMessage(R.string.k2go_auth_notice_factory_lead)
                 .setContentView(serviceList(ctx, notice.services, ctx.getString(R.string.k2go_auth_notice_factory_risk)))
                 // K2GO-649: one tap sets a strong random password for every affected service, then
                 // opens Settings > Authentication so the user can view and copy the new values.
-                .setPositive(R.string.k2go_auth_notice_resolve, () -> resolve(act, ctx, affected, openAuthentication))
+                .setPositive(R.string.k2go_auth_notice_resolve, () -> resolve((FragmentActivity) act, ctx, affected, openAuthentication))
                 .setNeutral(R.string.k2go_auth_notice_never, () -> confirmStop(ctx, () -> { }, () -> { }))
                 .setNeutralColor(R.color.k2go_warn_ink)   // allowed, but not advised
                 .setNegative(R.string.k2go_auth_notice_close, null)
                 .show();
     }
 
-    /** K2GO-649. Randomizes every affected service in sequence (one at a time, to respect each
-     *  service's own lock), behind a non-cancelable "working" dialog, then opens Settings so the user
-     *  sees the new passwords. A service that fails stays flagged and the user handles it there. */
-    private static void resolve(Activity act, Context ctx, List<String> services, Runnable openAuthentication) {
-        BrandDialog.Handle working = new BrandDialog(ctx)
-                .setTitle(R.string.k2go_auth_resolve_working_title)
-                .setMessage(R.string.k2go_auth_resolve_working_msg)
-                .setCancelable(false)
-                .show();
-        randomizeEach(new PasswordRepositoryImpl(), services, 0, () -> {
-            working.dismiss();
-            if (!act.isFinishing() && !act.isDestroyed()) openAuthentication.run();
-        });
-    }
-
-    private static void randomizeEach(PasswordRepository repo, List<String> services, int i, Runnable onDone) {
-        if (i >= services.size()) { onDone.run(); return; }
-        repo.randomize(services.get(i), new PasswordRepository.Callback<PasswordRepository.RandomizeResult>() {
-            // Best effort: a failure does not stop the rest. The callbacks run on the main thread.
-            @Override public void onResult(PasswordRepository.RandomizeResult r) { randomizeEach(repo, services, i + 1, onDone); }
-            @Override public void onFailure(PasswordRepository.Failure f) { randomizeEach(repo, services, i + 1, onDone); }
-        });
+    /** K2GO-649. Sets a random password for every affected service in sequence behind a "working" dialog,
+     *  then opens Settings so the user sees the new passwords. K2GO-658: below the minimum dash-node the
+     *  dashboard is updated first (consent gate, background, Settings shows the wait) and the request goes
+     *  on by itself at the end of the update; a service that did not confirm is named in a message. */
+    private static void resolve(FragmentActivity act, Context ctx, List<String> services, Runnable openAuthentication) {
+        final View anchor = act.findViewById(android.R.id.content);
+        SecurePasswords.request(act, anchor, SecurePasswordsFlow.Origin.RESOLVE, services, now -> {
+            final BrandDialog.Handle working = workingDialog(ctx);
+            SecurePasswordsViewModel.of(act).flow().randomize(now, outcome -> {
+                working.dismiss();
+                if (act.isFinishing() || act.isDestroyed()) return;
+                showSecureResult(act, ctx, outcome, openAuthentication, false);
+            });
+        }, openAuthentication::run);   // waiting for the update: Settings shows the wait
     }
 
     /**

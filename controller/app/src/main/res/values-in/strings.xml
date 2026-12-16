@@ -1756,4 +1756,11 @@
     <string name="k2go_auth_provisioned_title">Perangkat Anda terlindungi</string>
     <string name="k2go_auth_provisioned_msg">Kini setiap layanan memiliki kata sandi acak sendiri. Untuk melihat, mengubah, atau mengatur ulang, buka Setelan > Autentikasi.</string>
     <string name="k2go_auth_provisioned_ok">Mengerti</string>
+    <string name="k2go_auth_update_needed_fmt">Kata sandi acak memerlukan dasbor versi %1$s atau lebih baru. Aplikasi memperbarui dasbor lebih dulu.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Kata sandi acak memerlukan dasbor versi %1$s atau lebih baru, dan pembaruan membutuhkan internet. Anda memilih Tetap offline. Anda dapat mengizinkan internet hanya untuk tindakan ini.</string>
+    <string name="k2go_auth_update_metered_msg">Aplikasi harus memperbarui dasbor lebih dulu. Pembaruan memakai koneksi ini. Ini dapat menambah biaya atau menghabiskan paket data Anda. Lanjutkan?</string>
+    <string name="k2go_auth_update_running">Memperbarui dasbor. Setelah itu aplikasi mengatur kata sandi acak.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Dasbor masih lebih lama dari versi %1$s. Kata sandi tidak berubah.</string>
+    <string name="k2go_auth_secure_failed_title">Periksa kata sandi Anda</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Aplikasi tidak dapat mengonfirmasi kata sandi baru di: %1$s. Kata sandi bawaan mungkin masih berfungsi di sana.</string>
 </resources>

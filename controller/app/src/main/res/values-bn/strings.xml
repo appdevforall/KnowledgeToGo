@@ -1763,4 +1763,11 @@
     <string name="k2go_auth_provisioned_title">আপনার ডিভাইস সুরক্ষিত</string>
     <string name="k2go_auth_provisioned_msg">এখন প্রতিটি পরিষেবার নিজস্ব এলোমেলো পাসওয়ার্ড রয়েছে। সেগুলো দেখতে, বদলাতে বা রিসেট করতে সেটিংস > আথেন্টিকেশন-এ যান।</string>
     <string name="k2go_auth_provisioned_ok">বুঝেছি</string>
+    <string name="k2go_auth_update_needed_fmt">র‍্যান্ডম পাসওয়ার্ডের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার। অ্যাপ আগে ড্যাশবোর্ড আপডেট করে।</string>
+    <string name="k2go_auth_update_offline_msg_fmt">র‍্যান্ডম পাসওয়ার্ডের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার, আর আপডেটের জন্য ইন্টারনেট লাগে। আপনি অফলাইনে থাকা বেছে নিয়েছেন। শুধু এই কাজের জন্য ইন্টারনেটের অনুমতি দিতে পারেন।</string>
+    <string name="k2go_auth_update_metered_msg">অ্যাপকে আগে ড্যাশবোর্ড আপডেট করতে হবে। আপডেট এই সংযোগ ব্যবহার করে। এতে খরচ হতে পারে বা আপনার ডেটা প্ল্যান শেষ হতে পারে। আপনি কি চালিয়ে যেতে চান?</string>
+    <string name="k2go_auth_update_running">ড্যাশবোর্ড আপডেট হচ্ছে। তারপর অ্যাপ র‍্যান্ডম পাসওয়ার্ড সেট করবে।</string>
+    <string name="k2go_auth_update_not_reached_fmt">ড্যাশবোর্ড এখনও %1$s সংস্করণের চেয়ে পুরনো। পাসওয়ার্ড বদলায়নি।</string>
+    <string name="k2go_auth_secure_failed_title">আপনার পাসওয়ার্ড পরীক্ষা করুন</string>
+    <string name="k2go_auth_secure_failed_in_fmt">অ্যাপ এখানে নতুন পাসওয়ার্ড নিশ্চিত করতে পারেনি: %1$s। সেখানে ফ্যাক্টরি পাসওয়ার্ড এখনও কাজ করতে পারে।</string>
 </resources>

@@ -27,6 +27,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
@@ -35,6 +36,11 @@ import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.auth.data.CredentialsClient;
 import org.appdevforall.k2go.auth.domain.PasswordRule;
 import org.appdevforall.k2go.auth.domain.PasswordState;
+import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
+import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
+import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
+import org.appdevforall.k2go.redesign.DashboardVersion;
+import org.appdevforall.k2go.util.AppExecutors;
 import org.appdevforall.k2go.ui.K2GoInputs;
 import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
@@ -97,7 +103,21 @@ public final class ServicePasswordSection {
         copyLink.setVisibility(View.GONE);
         list.addView(copyLink, top(ctx, 4));
 
-        randomizeBtn.setOnClickListener(v -> vm.randomize());
+        // K2GO-658: below the minimum dash-node the button stays on and updates the dashboard first.
+        final FragmentActivity act = host.requireActivity();
+        final SecurePasswordsViewModel secure = SecurePasswordsViewModel.of(act);
+        final boolean[] belowMin = {false};
+        final Runnable[] redraw = {null};
+        AppExecutors.get().io().execute(() -> {
+            boolean below = SecurePasswordsUseCase.next(DashboardVersion.installed(ctx.getApplicationContext()),
+                    SecurePasswordsUseCase.minimum()) == SecurePasswordsUseCase.Step.UPDATE_FIRST;
+            act.runOnUiThread(() -> {
+                belowMin[0] = below;
+                if (host.isAdded() && redraw[0] != null) redraw[0].run();
+            });
+        });
+        randomizeBtn.setOnClickListener(v -> SecurePasswords.request(act, randomizeBtn,
+                SecurePasswordsFlow.Origin.SCREEN, java.util.Collections.singletonList(service), now -> vm.randomize(), () -> { }));
         viewLink.setOnClickListener(v -> {
             ServicePasswordViewModel.UiState s = vm.ui().getValue();
             if (s != null && s.revealed != null) vm.hide(); else vm.reveal();
@@ -208,9 +228,17 @@ public final class ServicePasswordSection {
             }
         });
 
-        vm.ui().observe(host.getViewLifecycleOwner(), ui -> {
+        final ServicePasswordViewModel.UiState[] lastUi = {null};
+        final boolean[] updatingNow = {false};
+        final java.util.function.Consumer<ServicePasswordViewModel.UiState> draw = ui -> {
+            lastUi[0] = ui;
             PasswordState s = ui.state;
             if (s != null) renderState(ctx, state, s);
+            else if (belowMin[0]) {   // no status route on an old box: say why, not "is the service running?"
+                state.setText(ctx.getString(R.string.k2go_auth_update_needed_fmt,
+                        DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)));
+                state.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_muted));
+            }
             boolean mismatch = s != null && s.sync == PasswordState.Sync.MISMATCH;
             boolean reachable = s != null && s.sync != PasswordState.Sync.UNREACHABLE;
             // No admin account in the service: nothing to change, repair or reset; all gray.
@@ -228,7 +256,7 @@ public final class ServicePasswordSection {
             // in sync) or a value is already shown.
             boolean revealable = s != null && s.revealable();
             boolean shown = ui.revealed != null;
-            enable(randomizeBtn, !ui.busy && reachable && !noAccount);
+            enable(randomizeBtn, !updatingNow[0] && !ui.busy && !noAccount && (reachable || (s == null && belowMin[0])));
             viewLink.setVisibility((revealable || shown) ? View.VISIBLE : View.GONE);
             viewLink.setText(ctx.getString(shown ? R.string.k2go_auth_pw_hide : R.string.k2go_auth_pw_view));
             enable(viewLink, !ui.busy);
@@ -236,7 +264,15 @@ public final class ServicePasswordSection {
             pwValue.setText(shown ? ui.revealed : "");
             copyLink.setVisibility(shown ? View.VISIBLE : View.GONE);
             enable(copyLink, !ui.busy);
-            renderResult(ctx, result, ui);
+            if (updatingNow[0]) {
+                result.setText(ctx.getString(R.string.k2go_auth_update_running));
+                result.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_teal));
+                result.setVisibility(View.VISIBLE);
+            } else if (belowMin[0] && s == null && ui.result == ServicePasswordViewModel.Result.LOAD_FAILED) {
+                result.setVisibility(View.GONE);
+            } else {
+                renderResult(ctx, result, ui);
+            }
             if (!ui.busy && (ui.result == ServicePasswordViewModel.Result.CHANGED
                     || ui.result == ServicePasswordViewModel.Result.CHANGED_UNVERIFIED)) {
                 newPw.setText("");
@@ -244,6 +280,20 @@ public final class ServicePasswordSection {
             }
             if (!ui.busy && (ui.result == ServicePasswordViewModel.Result.REPAIRED
                     || ui.result == ServicePasswordViewModel.Result.REPAIRED_UNVERIFIED)) repairPw.setText("");
+        };
+        redraw[0] = () -> { if (lastUi[0] != null) draw.accept(lastUi[0]); };
+        vm.ui().observe(host.getViewLifecycleOwner(), draw::accept);
+
+        // K2GO-658: the wait for the dashboard update, and what the end of it means for this service.
+        secure.updating().observe(host.getViewLifecycleOwner(), u -> {
+            updatingNow[0] = u != null && u.services.contains(service);
+            redraw[0].run();
+        });
+        secure.finished().observe(host.getViewLifecycleOwner(), f -> {
+            if (f == null || f.origin != SecurePasswordsFlow.Origin.SCREEN || !f.services.contains(service)) return;
+            secure.consumeFinished();
+            if (f.kind == SecurePasswordsFlow.Kind.NOT_REACHED) vm.updateNotReached();
+            else vm.afterUpdate(f.outcome != null && f.outcome.confirmed.contains(service));
         });
     }
 
@@ -302,6 +352,12 @@ public final class ServicePasswordSection {
             case UNREACHABLE: text = R.string.k2go_auth_pw_err_unreachable; break;
             case REJECTED: text = R.string.k2go_auth_bad; break;
             case FAILED: text = R.string.k2go_auth_pw_err_failed; break;
+            case UPDATE_NOT_REACHED:
+                v.setText(ctx.getString(R.string.k2go_auth_update_not_reached_fmt,
+                        DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)));
+                v.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_clay));
+                v.setVisibility(View.VISIBLE);
+                return;
             case LOAD_FAILED: text = R.string.k2go_auth_load_failed; break;
             default: break;
         }

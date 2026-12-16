@@ -1750,4 +1750,11 @@
     <string name="k2go_auth_provisioned_title">您的设备已受保护</string>
     <string name="k2go_auth_provisioned_msg">现在每项服务都有自己的随机密码。要查看、更改或重置它们，请转到设置 > 身份验证。</string>
     <string name="k2go_auth_provisioned_ok">知道了</string>
+    <string name="k2go_auth_update_needed_fmt">随机密码需要仪表板版本 %1$s 或更高。应用会先更新仪表板。</string>
+    <string name="k2go_auth_update_offline_msg_fmt">随机密码需要仪表板版本 %1$s 或更高，而更新需要联网。你选择了“保持离线”。你可以仅为此操作允许联网。</string>
+    <string name="k2go_auth_update_metered_msg">应用必须先更新仪表板。更新会使用此网络连接，可能产生费用或用完你的流量套餐。要继续吗？</string>
+    <string name="k2go_auth_update_running">正在更新仪表板。之后应用会设置随机密码。</string>
+    <string name="k2go_auth_update_not_reached_fmt">仪表板仍旧低于版本 %1$s。密码未更改。</string>
+    <string name="k2go_auth_secure_failed_title">请检查你的密码</string>
+    <string name="k2go_auth_secure_failed_in_fmt">应用无法确认以下服务的新密码：%1$s。那里的出厂密码可能仍然有效。</string>
 </resources>

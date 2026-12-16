@@ -26,7 +26,9 @@ public class ServicePasswordViewModel extends ViewModel {
     public enum Result {
         NONE, LOAD_FAILED, NOT_SAME, CHANGED, CHANGED_UNVERIFIED, RESET_DONE, RESET_UNVERIFIED, REPAIRED, REPAIRED_UNVERIFIED,
         RANDOMIZED, RANDOMIZED_UNVERIFIED,
-        WEAK_PASSWORD, MISMATCH, BUSY, UNREACHABLE, REJECTED, NOT_GENERATED, FAILED
+        WEAK_PASSWORD, MISMATCH, BUSY, UNREACHABLE, REJECTED, NOT_GENERATED, FAILED,
+        /** K2GO-658: the dashboard update ended but the box is still below the minimum version. */
+        UPDATE_NOT_REACHED
     }
 
     public static final class UiState {
@@ -114,6 +116,12 @@ public class ServicePasswordViewModel extends ViewModel {
             @Override public void onFailure(PasswordRepository.Failure f) { reload(resultOf(f), null); }
         });
     }
+
+    /** K2GO-658: a request that waited for a dashboard update ended. The box did the work; read its state again. */
+    public void afterUpdate(boolean confirmed) { reload(confirmed ? Result.RANDOMIZED : Result.FAILED, null); }
+
+    /** K2GO-658: the update ended, but the version is still below the minimum. */
+    public void updateNotReached() { post(now().state, false, Result.UPDATE_NOT_REACHED, null); }
 
     /** Shows the stored password when the box allows it (app-generated and in sync). */
     public void reveal() {
