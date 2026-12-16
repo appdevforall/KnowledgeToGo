@@ -51,10 +51,14 @@ echo "[dev-push] installing dependencies (yarn.lock)..."
 # Before dist/ is dropped: a lock that does not match package.json stops here, with the old build in place.
 ( cd "$DEST" && yarn install --frozen-lockfile )
 # yarn 1 skips the install script of a locked package that looks installed, also when nothing is compiled.
-if ! ( cd "$DEST" && node -e 'require("better-sqlite3")(":memory:").close()' ) 2>/dev/null; then
+sqlite_loads() { ( cd "$DEST" && node -e 'require("better-sqlite3")(":memory:").close()' ); }
+if ! sqlite_loads 2>/dev/null; then
     echo "[dev-push] better-sqlite3 has no working binary: compiling it..."
-    rm -f "$DEST/node_modules/.yarn-integrity"
+    # node-gyp cannot clean proot's ".l2s." files itself (see rebuild-dashboard.sh).
+    find "$DEST/node_modules/better-sqlite3/build" -name '*.l2s.*' -exec rm -f {} + 2>/dev/null || true
+    rm -rf "$DEST/node_modules/better-sqlite3/build" "$DEST/node_modules/.yarn-integrity"
     ( cd "$DEST" && yarn install --frozen-lockfile )
+    sqlite_loads   # still broken: stop here with its error, and keep the old dist/
 fi
 
 echo "[dev-push] clean rebuild (TS -> dist/)..."
