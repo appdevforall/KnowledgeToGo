@@ -199,7 +199,7 @@ if [ "$native_ok" != 1 ]; then
     # still exits 0 with nothing compiled. Without its integrity file it runs every install script.
     rm -f "$STAGE/node_modules/.yarn-integrity"
     { ( cd "$STAGE" && yarn install --frozen-lockfile ); echo $? > "$STAGE/.nativerc"; } 2>&1 | tee -a "$LOG"
-    [ "$(cat "$STAGE/.nativerc" 2>/dev/null || echo 1)" = 0 ] || fail "yarn install (offline, native build error, or yarn.lock does not match package.json) — live untouched"
+    [ "$(cat "$STAGE/.nativerc" 2>/dev/null || echo 1)" = 0 ] || fail "yarn install (offline, native build error, or yarn.lock does not match package.json); live untouched"
 fi
 # 2c) compile TypeScript -> dist (always; cheap).
 log "staging: tsc build"

@@ -50,6 +50,12 @@ rm -f "$DEST/yarn.lock" "$DEST/package-lock.json"   # K2GO-658: the lock always 
 echo "[dev-push] installing dependencies (yarn.lock)..."
 # Before dist/ is dropped: a lock that does not match package.json stops here, with the old build in place.
 ( cd "$DEST" && yarn install --frozen-lockfile )
+# yarn 1 skips the install script of a locked package that looks installed, also when nothing is compiled.
+if ! ( cd "$DEST" && node -e 'require("better-sqlite3")(":memory:").close()' ) 2>/dev/null; then
+    echo "[dev-push] better-sqlite3 has no working binary: compiling it..."
+    rm -f "$DEST/node_modules/.yarn-integrity"
+    ( cd "$DEST" && yarn install --frozen-lockfile )
+fi
 
 echo "[dev-push] clean rebuild (TS -> dist/)..."
 # Drop stale compiled output so sources removed in the repo don't survive as .js in dist/.
