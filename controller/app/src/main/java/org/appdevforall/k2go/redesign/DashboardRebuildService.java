@@ -111,6 +111,8 @@ public final class DashboardRebuildService extends Service {
     /** K2GO-658: this run sent its end. A box call that was already on its way must not poll again, show
      *  numbers, or send a second end: that could end the next run. */
     private boolean ended;
+    /** For stopSelf(id): a start that is already queued keeps the service, and its foreground promise. */
+    private int lastStartId;
     private long phaseStartMs = 0L;
     private int lastPercent = -1;
     private long lastEtaSeconds = -1L;
@@ -140,12 +142,13 @@ public final class DashboardRebuildService extends Service {
         // start delivered while a rebuild is already in flight (user re-taps Rebuild) or a cancel request
         // — otherwise the system raises "did not call startForeground". It's idempotent, so satisfy the
         // contract first.
+        lastStartId = startId;
         startForeground(NOTIFICATION_ID, buildOngoing());
         final String action = intent != null ? intent.getAction() : null;
         if (ended) {
             // K2GO-658: this instance is on its way out. A new run gets its own instance, so a late call of
             // the old run can never reach it.
-            stopSelf();
+            stopSelf(startId);
             if (ACTION_START.equals(action) || ACTION_ATTACH.equals(action)) {
                 ContextCompat.startForegroundService(getApplicationContext(), new Intent(intent));
             }
@@ -210,7 +213,7 @@ public final class DashboardRebuildService extends Service {
         RUNNING = false;
         stopForeground(Service.STOP_FOREGROUND_REMOVE);
         broadcastState(STATE_CANCELLED);
-        stopSelf();
+        stopSelf(lastStartId);
     }
 
     private void toast(@StringRes int msgRes) {
@@ -313,7 +316,7 @@ public final class DashboardRebuildService extends Service {
             if (m != null) m.notify(NOTIFICATION_ID, buildFinal(msgRes));
         }
         broadcastState(state);
-        stopSelf();
+        stopSelf(lastStartId);
     }
 
     @Override public void onDestroy() {

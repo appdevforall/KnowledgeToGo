@@ -179,7 +179,6 @@ public final class AuthNoticeController {
                     .show();
             return;
         }
-        DashUpdateFailureDialog.maybeShow(act);   // the passwords are set, but the update can still have failed
         if (f.outcome.allConfirmed()) {
             // The press was minutes ago: say it, and do not take the user away from the screen in use.
             Snackbars.make(root, R.string.k2go_auth_pw_randomized)

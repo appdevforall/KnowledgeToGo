@@ -84,10 +84,13 @@ public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listen
                 // of a password change. Only a box that says it is not busy may go on.
                 DashboardClient.rebuildStatus(new DashboardClient.RebuildStatusCb() {
                     @Override public void onState(String box) {
+                        if (DashboardRebuildService.isRunning()) return;   // a new run started: its end decides
                         if (DashboardRebuildService.STATE_RUNNING.equals(box)) flow.updateEnded(false, null);
                         else end.run();
                     }
-                    @Override public void onErr(String message) { flow.updateEnded(false, null); }
+                    @Override public void onErr(String message) {
+                        if (!DashboardRebuildService.isRunning()) flow.updateEnded(false, null);
+                    }
                 });
             }
         }, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
