@@ -1244,7 +1244,7 @@ public class LibraryActivity extends AppCompatActivity
         if (installing && !gateDismissed) { moveTaskToBack(true); return; }
         // K2GO-658: before Android 12, Back on Home finishes this activity, and a password request that
         // waits for a dashboard update ends with it. Keep it: leave the app without finishing.
-        if (isTaskRoot() && getSupportFragmentManager().getBackStackEntryCount() == 0
+        if (isTaskRoot() && !getOnBackPressedDispatcher().hasEnabledCallbacks()
                 && org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(this).waiting().getValue() != null) {
             moveTaskToBack(true);
             return;

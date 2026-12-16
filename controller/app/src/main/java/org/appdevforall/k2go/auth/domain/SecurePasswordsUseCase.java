@@ -32,13 +32,14 @@ public final class SecurePasswordsUseCase {
     }
 
     /** The services whose factory password can still work although nobody tried to change it: the box
-     *  answered, but the service did not (it is still starting), it rejects the stored password, or the
-     *  default is not known. A service with no admin account has no password to protect. */
+     *  answered, but the service did not (it is still starting), or the default is not known. Not here: a
+     *  service with no admin account (no password to protect), and a service that rejects the stored
+     *  password (AuthNotice has its own notice for that). */
     public static List<String> notKnownSafe(List<PasswordState> states) {
         List<String> out = new ArrayList<>();
         for (PasswordState s : states) {
-            if (s.sync == PasswordState.Sync.NO_ACCOUNT) continue;
-            if (s.sync != PasswordState.Sync.OK || s.factoryDefault == null) out.add(s.service);
+            if (s.sync == PasswordState.Sync.UNREACHABLE
+                    || (s.sync == PasswordState.Sync.OK && s.factoryDefault == null)) out.add(s.service);
         }
         return out;
     }

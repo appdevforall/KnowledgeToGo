@@ -111,6 +111,7 @@ public final class ServicePasswordSection {
         final FragmentActivity act = host.requireActivity();
         final SecurePasswordsViewModel secure = SecurePasswordsViewModel.of(act);
         final boolean[] belowMin = {false};
+        final boolean[] waiting = {false};
         final Runnable[] redraw = {null};
         final Runnable readVersion = () -> AppExecutors.get().io().execute(() -> {
             boolean below = SecurePasswordsUseCase.next(DashboardVersion.installed(ctx.getApplicationContext()),
@@ -227,7 +228,7 @@ public final class ServicePasswordSection {
                 user.setText(boldValue(ctx.getString(R.string.k2go_auth_pw_user, username), username));
                 user.setTag(username);   // the repair keeps the stored username
                 ServicePasswordViewModel.UiState now = vm.ui().getValue();
-                enable(repairSave, now != null && !now.busy);
+                enable(repairSave, !waiting[0] && now != null && !now.busy);
             }
             @Override public void onErr() {
                 // Repair needs the stored username; without it the button stays off, so say why.
@@ -236,7 +237,6 @@ public final class ServicePasswordSection {
         });
 
         final ServicePasswordViewModel.UiState[] lastUi = {null};
-        final boolean[] waiting = {false};
         final java.util.function.Consumer<ServicePasswordViewModel.UiState> draw = ui -> {
             lastUi[0] = ui;
             PasswordState s = ui.state;
@@ -249,13 +249,14 @@ public final class ServicePasswordSection {
             // No admin account in the service: nothing to change, repair or reset; all gray.
             boolean noAccount = s != null && s.sync == PasswordState.Sync.NO_ACCOUNT;
             repair.setVisibility(mismatch ? View.VISIBLE : View.GONE);
-            canChange[0] = !ui.busy && reachable && !mismatch && !noAccount;
+            // While the service waits, its password is about to change: no other change until then.
+            canChange[0] = !waiting[0] && !ui.busy && reachable && !mismatch && !noAccount;
             if (s != null) { minLength[0] = s.minLength; letterAndDigit[0] = s.letterAndDigit; }
             checkRules.run();
             enable(newPw, !noAccount);
             enable(confirmPw, !noAccount);
-            enable(repairSave, !ui.busy && user.getTag() != null);
-            enable(reset, !ui.busy && reachable && !noAccount);
+            enable(repairSave, !waiting[0] && !ui.busy && user.getTag() != null);
+            enable(reset, !waiting[0] && !ui.busy && reachable && !noAccount);
             // Password controls (K2GO-649): randomize is available whenever the service can take a set;
             // view/copy appear only when the box says the stored password is shown-able (generated and
             // in sync) or a value is already shown.

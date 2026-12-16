@@ -34,14 +34,16 @@ import org.appdevforall.k2go.auth.domain.SecureOutcome;
 import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
 import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
-import org.appdevforall.k2go.redesign.DashboardVersion;
-import org.appdevforall.k2go.util.AppExecutors;
 import org.appdevforall.k2go.dashboard.presentation.DashUpdateFailureDialog;
-import org.appdevforall.k2go.util.Snackbars;
+import org.appdevforall.k2go.redesign.DashboardVersion;
+import org.appdevforall.k2go.redesign.UpdateStatusCache;
 import org.appdevforall.k2go.system.data.PlatformEvidence;
+import org.appdevforall.k2go.system.data.PlatformProbe;
 import org.appdevforall.k2go.system.domain.PlatformPresence;
 import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
+import org.appdevforall.k2go.util.AppExecutors;
+import org.appdevforall.k2go.util.Snackbars;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,7 +77,12 @@ public final class AuthNoticeController {
             // Not tried, but not known to be safe either: the card must not cover them.
             final List<String> untried = new ArrayList<>(unanswered);
             untried.addAll(SecurePasswordsUseCase.notKnownSafe(states));
-            if (factory.isEmpty() && untried.isEmpty()) return;   // already secured: nothing to say
+            // A service that rejects the stored password has its own notice, and the card must not cover it.
+            final AuthNotice mismatch = AuthNotice.decide(states, true);
+            if (factory.isEmpty() && untried.isEmpty()) {   // nothing to change
+                show(act, mismatch, openAuthentication);
+                return;
+            }
             AppExecutors.get().io().execute(() -> {
                 final String installed = DashboardVersion.installed(act.getApplicationContext());
                 act.runOnUiThread(() -> {
@@ -91,7 +98,9 @@ public final class AuthNoticeController {
                     SecurePasswordsViewModel.of(act).flow().randomize(factory, outcome -> {
                         if (working != null) working.dismiss();
                         if (act.isFinishing() || act.isDestroyed()) return;
-                        showSecureResult(act, ctx, outcome.withUnasked(untried), openAuthentication, true);
+                        final SecureOutcome all = outcome.withUnasked(untried);
+                        if (all.allConfirmed() && mismatch.kind != AuthNotice.Kind.NONE) show(act, mismatch, openAuthentication);
+                        else showSecureResult(act, ctx, all, openAuthentication, true);
                     });
                 });
             });
@@ -151,8 +160,16 @@ public final class AuthNoticeController {
         }
         final View root = act.findViewById(android.R.id.content);
         if (f.kind == SecurePasswordsFlow.Kind.UPDATE_FAILED) {
-            DashUpdateFailureDialog.maybeShow(act);   // the reason; nothing shows after a cancel
-            Snackbars.make(root, R.string.k2go_auth_pw_err_failed).show();
+            if (!UpdateStatusCache.pendingFailure(act)) {   // cancelled by the user
+                Snackbars.make(root, R.string.k2go_auth_pw_err_failed).show();
+                return;
+            }
+            DashUpdateFailureDialog.maybeShow(act);   // the reason, under the message about the passwords
+            new BrandDialog(ctx)
+                    .setTitle(R.string.k2go_auth_secure_failed_title)
+                    .setMessage(R.string.k2go_auth_pw_err_failed)
+                    .setNegative(R.string.k2go_auth_notice_close, null)
+                    .show();
             return;
         }
         if (f.outcome.allConfirmed()) {
@@ -170,6 +187,16 @@ public final class AuthNoticeController {
      *  thread. A service that a probe found absent is not asked. No retries: each status call is a
      *  sign-in, and a failed one counts toward Calibre-Web's lock (3 a minute, 40 a day). */
     private static void gatherStates(@NonNull Activity act, @NonNull StatesReady ready) {
+        // A module hidden from Home has no card, so nobody asked yet if it is installed: ask now.
+        AppExecutors.get().io().execute(() -> {
+            for (String s : AuthServices.ALL) {
+                if (PlatformEvidence.last(AuthServices.homeEndpoint(s)) == null) PlatformProbe.probe(AuthServices.homeEndpoint(s));
+            }
+            act.runOnUiThread(() -> { if (!act.isFinishing() && !act.isDestroyed()) askStates(act, ready); });
+        });
+    }
+
+    private static void askStates(@NonNull Activity act, @NonNull StatesReady ready) {
         final List<String> asked = new ArrayList<>();
         for (String s : AuthServices.ALL) {
             if (PlatformEvidence.last(AuthServices.homeEndpoint(s)) != PlatformPresence.Evidence.ABSENT) asked.add(s);

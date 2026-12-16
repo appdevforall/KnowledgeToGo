@@ -491,9 +491,9 @@ public class SettingsSubFragment extends Fragment {
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(-1, -2);
         wlp.topMargin = SettingsUi.dp(ctx, 8);
         list.addView(waitLine, wlp);
-        final java.util.List<Runnable> askAgain = new java.util.ArrayList<>();
+        final java.util.Map<String, Runnable> askAgain = new java.util.HashMap<>();
         for (String id : services) {
-            askAgain.add(authServiceRow(ctx, list, id, getString(org.appdevforall.k2go.auth.presentation.AuthScreenNames.of(id)),
+            askAgain.put(id, authServiceRow(ctx, list, id, getString(org.appdevforall.k2go.auth.presentation.AuthScreenNames.of(id)),
                     org.appdevforall.k2go.auth.domain.AuthServices.productName(id), has -> {
                         hasAccount.put(id, has);
                         if (hasAccount.size() == services.size() && setLocked.get() != null) {
@@ -501,11 +501,13 @@ public class SettingsSubFragment extends Fragment {
                         }
                     }));
         }
+        final java.util.List<String> waited = new java.util.ArrayList<>();
         org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(requireActivity()).waiting()
                 .observe(getViewLifecycleOwner(), w -> {
-                    boolean ended = w == null && waitLine.getVisibility() == View.VISIBLE;
                     waitLine.setVisibility(w == null ? View.GONE : View.VISIBLE);
-                    if (ended) for (Runnable r : askAgain) r.run();
+                    if (w == null) for (String id : waited) askAgain.get(id).run();   // only these: a status is a sign-in
+                    waited.clear();
+                    if (w != null) waited.addAll(w);
                 });
         setLocked.set(factoryReminderRow(ctx, list));   // before any answer: the answers come on a later main-thread turn
     }
@@ -592,6 +594,7 @@ public class SettingsSubFragment extends Fragment {
         final Runnable[] resolve = {null};
         resolve[0] = () -> {
             row.setAlpha(0.5f);
+            chev.setVisibility(View.VISIBLE);
             badge.setVisibility(View.GONE);
             row.setOnClickListener(null);   // opens only after the service answers
             probeService(service, ev -> {

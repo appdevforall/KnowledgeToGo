@@ -31,7 +31,7 @@ public class SecurePasswordsUseCaseTest {
     }
 
     @Test public void aServiceThatIsStillStartingIsNotKnownSafe() {
-        assertEquals(Arrays.asList("starting", "mismatch", "unknown"), SecurePasswordsUseCase.notKnownSafe(Arrays.asList(
+        assertEquals(Arrays.asList("starting", "unknown"), SecurePasswordsUseCase.notKnownSafe(Arrays.asList(
                 new PasswordState("factory", PasswordState.Sync.OK, true),     // this one is tried
                 new PasswordState("changed", PasswordState.Sync.OK, false),
                 new PasswordState("starting", PasswordState.Sync.UNREACHABLE, null),
