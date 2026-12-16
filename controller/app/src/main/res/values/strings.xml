@@ -2033,4 +2033,6 @@
     <string name="k2go_auth_provisioned_ok">Got it</string>
     <!-- Dashboard status line (K2GO-658). The user chose Keep offline, so the app does not look for a newer version. -->
     <string name="k2go_dash_chip_kept_offline">Kept offline: not checking for updates</string>
+    <!-- Dashboard status line (K2GO-658). No update check ran yet: the phone is on mobile data, or the check failed. -->
+    <string name="k2go_dash_chip_not_checked">Not checked yet</string>
 </resources>

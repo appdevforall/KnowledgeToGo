@@ -1751,4 +1751,5 @@
     <string name="k2go_auth_provisioned_msg">各サービスにそれぞれランダムなパスワードが設定されました。表示・変更・リセットするには、設定 > 認証に移動してください。</string>
     <string name="k2go_auth_provisioned_ok">了解しました</string>
     <string name="k2go_dash_chip_kept_offline">オフラインのままです: 更新は確認していません</string>
+    <string name="k2go_dash_chip_not_checked">まだ確認していません</string>
 </resources>

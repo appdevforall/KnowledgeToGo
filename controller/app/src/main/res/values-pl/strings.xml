@@ -1763,4 +1763,5 @@
     <string name="k2go_auth_provisioned_msg">Każda usługa ma teraz własne losowe hasło. Aby je zobaczyć, zmienić lub zresetować, przejdź do Ustawienia > Uwierzytelnianie.</string>
     <string name="k2go_auth_provisioned_ok">Rozumiem</string>
     <string name="k2go_dash_chip_kept_offline">Zachowano offline: aktualizacje nie są sprawdzane</string>
+    <string name="k2go_dash_chip_not_checked">Jeszcze nie sprawdzono</string>
 </resources>

@@ -1751,4 +1751,5 @@
     <string name="k2go_auth_provisioned_msg">اکنون هر سرویس رمز تصادفی مختص به خود را دارد. برای مشاهده، تغییر یا بازنشانی آن‌ها به تنظیمات > احراز هویت بروید.</string>
     <string name="k2go_auth_provisioned_ok">متوجه شدم</string>
     <string name="k2go_dash_chip_kept_offline">آفلاین نگه داشته شده: به‌روزرسانی‌ها بررسی نمی‌شوند</string>
+    <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
 </resources>

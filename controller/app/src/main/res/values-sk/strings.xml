@@ -1760,4 +1760,5 @@
     <string name="k2go_auth_provisioned_msg">Každá služba má teraz vlastné náhodné heslo. Ak ich chcete zobraziť, zmeniť alebo obnoviť, prejdite do Nastavenia > Overenie.</string>
     <string name="k2go_auth_provisioned_ok">Rozumiem</string>
     <string name="k2go_dash_chip_kept_offline">Ponechané offline: aktualizácie sa nekontrolujú</string>
+    <string name="k2go_dash_chip_not_checked">Zatiaľ neskontrolované</string>
 </resources>
