@@ -33,8 +33,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: static/dashboard/package-lock.json
+          cache: 'yarn'
+          cache-dependency-path: static/dashboard/yarn.lock
 
       # K2GO-557: better-sqlite3 must stay pinned to an exact version. A range (^ or ~) lets a
       # fresh install on the box resolve a newer 12.x than the one baked into the rootfs, which
@@ -46,11 +46,12 @@ jobs:
 
       # --ignore-scripts: skip the better-sqlite3 native build (not needed to type-check
       # or run the maps unit tests); still installs all JS/TS deps + devDeps.
+      # K2GO-658: yarn, as on the box. --frozen-lockfile fails when yarn.lock does not match package.json.
       - name: Install dependencies
-        run: npm ci --ignore-scripts
+        run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: Type-check (tsc --noEmit, strict)
-        run: npm run typecheck
+        run: yarn typecheck
 
       - name: Unit tests
-        run: npm test
+        run: yarn test

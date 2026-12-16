@@ -170,8 +170,10 @@ native_ok=0
 #     so nothing compiles here. This assumes better-sqlite3 is the only native dep; a new native dep
 #     would be left unbuilt on the reuse path and caught (fail-closed) by the step 3 smoke, never
 #     shipped silently.
+#     K2GO-658: --frozen-lockfile installs exactly static/dashboard/yarn.lock. Without it, yarn picks
+#     new versions on each box. A lock that does not match package.json fails; live stays untouched.
 log "staging: reconcile JS deps (no native build)"
-if ( cd "$STAGE" && yarn install --ignore-scripts ) >>"$LOG" 2>&1; then
+if ( cd "$STAGE" && yarn install --frozen-lockfile --ignore-scripts ) >>"$LOG" 2>&1; then
     _lv=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$LIVE/node_modules/better-sqlite3/package.json" 2>/dev/null | head -1)
     _sv=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$STAGE/node_modules/better-sqlite3/package.json" 2>/dev/null | head -1)
     if [ -f "$LIVE/$BSQ_REL" ] && [ -n "$_lv" ] && [ "$_lv" = "$_sv" ]; then
@@ -193,8 +195,11 @@ fi
 # 2b) compile native from source only when reuse did not apply (the pre-K2GO-557 behavior).
 if [ "$native_ok" != 1 ]; then
     log "staging: building native deps from source (yarn install)"
-    { ( cd "$STAGE" && yarn install ); echo $? > "$STAGE/.nativerc"; } 2>&1 | tee -a "$LOG"
-    [ "$(cat "$STAGE/.nativerc" 2>/dev/null || echo 1)" = 0 ] || fail "yarn install (native build: offline or error) — live untouched"
+    # K2GO-658: yarn 1 skips the install script of a package that is in yarn.lock and looks installed, and
+    # still exits 0 with nothing compiled. Without its integrity file it runs every install script.
+    rm -f "$STAGE/node_modules/.yarn-integrity"
+    { ( cd "$STAGE" && yarn install --frozen-lockfile ); echo $? > "$STAGE/.nativerc"; } 2>&1 | tee -a "$LOG"
+    [ "$(cat "$STAGE/.nativerc" 2>/dev/null || echo 1)" = 0 ] || fail "yarn install (offline, native build error, or yarn.lock does not match package.json); live untouched"
 fi
 # 2c) compile TypeScript -> dist (always; cheap).
 log "staging: tsc build"

@@ -42,8 +42,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: static/dashboard/package-lock.json
+          cache: 'yarn'
+          cache-dependency-path: static/dashboard/yarn.lock
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -53,9 +53,9 @@ jobs:
       - name: dash-node tests (typecheck + unit)
         working-directory: static/dashboard
         run: |
-          npm ci --ignore-scripts
-          npm run typecheck
-          npm test
+          yarn install --frozen-lockfile --ignore-scripts
+          yarn typecheck
+          yarn test
 
       - name: box-identity tests
         working-directory: static/box-identity

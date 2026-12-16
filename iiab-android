@@ -494,7 +494,7 @@ install_iiaboa_dashboard() {
   # Install node dependencies and compile TS->JS (ADFA-4839: dash-node runs dist/server.js).
   log "Installing Node dependencies for the dashboard..."
   log "Using Yarn for installation..."
-  (cd "$dash_dest" && yarn install)
+  (cd "$dash_dest" && yarn install --frozen-lockfile)
   log "Building the dashboard (TypeScript -> dist/)..."
   (cd "$dash_dest" && yarn build)
 

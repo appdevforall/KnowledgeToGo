@@ -10,7 +10,7 @@
 //
 // Imports ONLY from kolibri.session.ts and kolibri.map.ts. Neither of them pulls
 // in jobs.ts, so the better-sqlite3 native binary is not needed — CI installs
-// with `npm ci --ignore-scripts` and does not compile it.
+// with `yarn install --ignore-scripts` and does not compile it.
 /// <reference types="node" />
 import test from 'node:test';
 import assert from 'node:assert/strict';
