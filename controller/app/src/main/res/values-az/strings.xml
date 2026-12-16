@@ -1770,6 +1770,13 @@
     <string name="k2go_auth_provisioned_title">Cihazınız qorunur</string>
     <string name="k2go_auth_provisioned_msg">İndi hər xidmətin öz təsadüfi parolu var. Onları görmək, dəyişmək və ya sıfırlamaq üçün Parametrlər > Kimlik doğrulama bölməsinə keçin.</string>
     <string name="k2go_auth_provisioned_ok">Anladım</string>
+    <string name="k2go_auth_update_needed_fmt">Təsadüfi parollar idarə panelinin %1$s və ya daha yeni versiyasını tələb edir. Tətbiq əvvəlcə idarə panelini yeniləyir.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Təsadüfi parollar idarə panelinin %1$s və ya daha yeni versiyasını tələb edir, yeniləmə üçün isə internet lazımdır. Siz “Oflayn saxla” seçmisiniz. İnternetə yalnız bu əməliyyat üçün icazə verə bilərsiniz.</string>
+    <string name="k2go_auth_update_metered_msg">Tətbiq əvvəlcə idarə panelini yeniləməlidir. Yeniləmə bu bağlantıdan istifadə edir. Bu, əlavə xərc yarada və ya data planınızı bitirə bilər. Davam etmək istəyirsiniz?</string>
+    <string name="k2go_auth_update_running">İdarə paneli yenilənir. Sonra tətbiq təsadüfi parolları təyin edəcək.</string>
+    <string name="k2go_auth_update_not_reached_fmt">İdarə paneli hələ də %1$s versiyasından köhnədir. Parol dəyişmədi.</string>
+    <string name="k2go_auth_secure_failed_title">Parollarınızı yoxlayın</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Tətbiq bu xidmətlərdə yeni parolu təsdiqləyə bilmədi: %1$s. Orada fabrik parolu hələ də işləyə bilər.</string>
     <string name="k2go_dash_chip_kept_offline">Oflayn saxlanılır: yeniliklər yoxlanılmır</string>
     <string name="k2go_dash_chip_not_checked">Hələ yoxlanılmayıb</string>
 </resources>

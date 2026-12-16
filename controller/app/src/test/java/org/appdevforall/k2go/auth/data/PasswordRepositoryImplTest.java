@@ -26,6 +26,7 @@ public class PasswordRepositoryImplTest {
         assertEquals(Failure.REJECTED, http(403, ""));
         assertEquals(Failure.UNREACHABLE, http(503, "unreachable"));
         assertEquals(Failure.FAILED, http(500, "set_failed"));
+        assertEquals(Failure.FAILED, http(404, ""));   // K2GO-658: a box before 1.6.9 has no randomize route
         assertEquals(Failure.UNREACHABLE, PasswordRepositoryImpl.failureOf(new java.io.IOException("refused")));
     }
 

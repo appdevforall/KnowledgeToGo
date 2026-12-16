@@ -85,9 +85,24 @@ public final class NetworkPolicyGate {
         guard(activity, onProceed, onDeclined, onDeclined, false);
     }
 
+    /** K2GO-658: the same prompt for one action only, with the texts of that action (an update that a
+     *  feature needs first) in place of the generic ones. */
+    public static void guardThisAction(@NonNull Activity activity, @NonNull Runnable onProceed,
+                                       @NonNull Runnable onDeclined, @NonNull CharSequence offlineMsg,
+                                       @NonNull CharSequence meteredMsg) {
+        guard(activity, onProceed, onDeclined, onDeclined, false, offlineMsg, meteredMsg);
+    }
+
     private static void guard(@NonNull Activity activity, @NonNull Runnable onProceed,
                               @NonNull Runnable onDeclined, @NonNull Runnable onKeptOffline,
                               boolean grantSession) {
+        guard(activity, onProceed, onDeclined, onKeptOffline, grantSession, null, null);
+    }
+
+    private static void guard(@NonNull Activity activity, @NonNull Runnable onProceed,
+                              @NonNull Runnable onDeclined, @NonNull Runnable onKeptOffline,
+                              boolean grantSession, @Nullable CharSequence offlineMsg,
+                              @Nullable CharSequence meteredMsg) {
         NetworkCostAdmission.Admission admission = NetworkCostAdmission.admitNow(activity);
         boolean online = OnlineConsent.isEnabled(activity);
         // K2GO-588: with Keep offline, the user allows the internet for this one action only. Nothing
@@ -96,16 +111,16 @@ public final class NetworkPolicyGate {
         if (admission.decision != NetworkPolicyDecision.BLOCKED_NO_NETWORK && !online) {
             new BrandDialog(activity)
                     .setTitle(R.string.k2go_offline_action_title)
-                    .setMessage(R.string.k2go_offline_action_msg)
+                    .setMessage(offlineMsg != null ? offlineMsg : activity.getString(R.string.k2go_offline_action_msg))
                     .setPositive(R.string.analytics_enroll_decline, onKeptOffline::run)
                     .setNegative(R.string.k2go_offline_action_allow_once,
                             () -> decide(activity, NetworkCostAdmission.admitNow(activity),
-                                    onProceed, onKeptOffline, grantSession))
+                                    onProceed, onKeptOffline, grantSession, meteredMsg))
                     .setOnCancel(onKeptOffline::run)
                     .show();
             return;
         }
-        decide(activity, admission, onProceed, online ? onDeclined : onKeptOffline, grantSession);
+        decide(activity, admission, onProceed, online ? onDeclined : onKeptOffline, grantSession, meteredMsg);
     }
 
     /** K2GO-590: the metered prompt names the link only when the phone knows it, the same way the
@@ -123,7 +138,7 @@ public final class NetworkPolicyGate {
 
     private static void decide(@NonNull Activity activity, @NonNull NetworkCostAdmission.Admission admission,
                                @NonNull Runnable onProceed, @NonNull Runnable onDeclined,
-                               boolean grantSession) {
+                               boolean grantSession, @Nullable CharSequence meteredMsg) {
         switch (admission.decision) {
             case ALLOW:
                 onProceed.run();
@@ -131,7 +146,7 @@ public final class NetworkPolicyGate {
             case NEEDS_CONSENT:
                 new BrandDialog(activity)
                         .setTitle(titleRes(admission.link))
-                        .setMessage(R.string.k2go_netpolicy_metered_msg)
+                        .setMessage(meteredMsg != null ? meteredMsg : activity.getString(R.string.k2go_netpolicy_metered_msg))
                         .setPositive(R.string.k2go_netpolicy_continue, () -> {
                             if (grantSession) SessionMeteredConsentStore.get().grant();
                             onProceed.run();

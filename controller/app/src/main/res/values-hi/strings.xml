@@ -1827,6 +1827,13 @@
     <string name="k2go_auth_provisioned_title">आपका उपकरण सुरक्षित है</string>
     <string name="k2go_auth_provisioned_msg">अब प्रत्येक सेवा का अपना अव्यवस्थित पासवर्ड है। उन्हें देखने, बदलने या रीसेट करने के लिए, सेटिंग्स > प्रमाणीकरण पर जाएं।</string>
     <string name="k2go_auth_provisioned_ok">समझ गया</string>
+    <string name="k2go_auth_update_needed_fmt">रैंडम पासवर्ड के लिए डैशबोर्ड का संस्करण %1$s या नया चाहिए। ऐप पहले डैशबोर्ड अपडेट करता है।</string>
+    <string name="k2go_auth_update_offline_msg_fmt">रैंडम पासवर्ड के लिए डैशबोर्ड का संस्करण %1$s या नया चाहिए, और अपडेट के लिए इंटरनेट चाहिए। आपने “ऑफ़लाइन रखें” चुना है। आप सिर्फ़ इस कार्रवाई के लिए इंटरनेट की अनुमति दे सकते हैं।</string>
+    <string name="k2go_auth_update_metered_msg">ऐप को पहले डैशबोर्ड अपडेट करना होगा। अपडेट इस कनेक्शन का उपयोग करता है। इसमें खर्च लग सकता है या आपका डेटा प्लान ख़त्म हो सकता है। क्या आप जारी रखना चाहते हैं?</string>
+    <string name="k2go_auth_update_running">डैशबोर्ड अपडेट हो रहा है। फिर ऐप रैंडम पासवर्ड सेट करेगा।</string>
+    <string name="k2go_auth_update_not_reached_fmt">डैशबोर्ड अब भी संस्करण %1$s से पुराना है। पासवर्ड नहीं बदला।</string>
+    <string name="k2go_auth_secure_failed_title">अपने पासवर्ड जाँचें</string>
+    <string name="k2go_auth_secure_failed_in_fmt">ऐप इनमें नया पासवर्ड पक्का नहीं कर सका: %1$s। वहाँ फ़ैक्टरी पासवर्ड अब भी काम कर सकता है।</string>
     <string name="k2go_dash_chip_kept_offline">ऑफ़लाइन रखा गया है: अपडेट की जाँच नहीं हो रही</string>
     <string name="k2go_dash_chip_not_checked">अभी जाँच नहीं हुई</string>
 </resources>

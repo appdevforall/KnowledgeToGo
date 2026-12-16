@@ -1754,6 +1754,13 @@
     <string name="k2go_auth_provisioned_title">جهازك محمي</string>
     <string name="k2go_auth_provisioned_msg">أصبح لكل خدمة الآن كلمة مرور عشوائية خاصة بها. لعرضها أو تغييرها أو إعادة تعيينها، انتقل إلى الإعدادات > المصادقة.</string>
     <string name="k2go_auth_provisioned_ok">حسناً</string>
+    <string name="k2go_auth_update_needed_fmt">كلمات المرور العشوائية تحتاج إلى الإصدار %1$s أو أحدث من لوحة التحكم. يقوم التطبيق بتحديث لوحة التحكم أولاً.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">كلمات المرور العشوائية تحتاج إلى الإصدار %1$s أو أحدث من لوحة التحكم، والتحديث يحتاج إلى الإنترنت. اخترت «الإبقاء دون اتصال». يمكنك السماح بالإنترنت لهذا الإجراء فقط.</string>
+    <string name="k2go_auth_update_metered_msg">يجب على التطبيق تحديث لوحة التحكم أولاً. يستخدم التحديث هذا الاتصال، وقد يزيد التكلفة أو يستهلك باقة بياناتك. هل تريد المتابعة؟</string>
+    <string name="k2go_auth_update_running">جارٍ تحديث لوحة التحكم. بعد ذلك يعيّن التطبيق كلمات المرور العشوائية.</string>
+    <string name="k2go_auth_update_not_reached_fmt">لوحة التحكم ما زالت أقدم من الإصدار %1$s. لم تتغير كلمة المرور.</string>
+    <string name="k2go_auth_secure_failed_title">تحقق من كلمات المرور</string>
+    <string name="k2go_auth_secure_failed_in_fmt">تعذّر على التطبيق تأكيد كلمة مرور جديدة في: %1$s. قد تظل كلمة المرور الافتراضية تعمل هناك.</string>
     <string name="k2go_dash_chip_kept_offline">الإبقاء دون اتصال: لا يتم البحث عن تحديثات</string>
     <string name="k2go_dash_chip_not_checked">لم يتم التحقق بعد</string>
 </resources>

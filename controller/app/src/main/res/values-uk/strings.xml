@@ -1752,6 +1752,13 @@
     <string name="k2go_auth_provisioned_title">Ваш пристрій захищений</string>
     <string name="k2go_auth_provisioned_msg">Тепер кожна служба має власний випадковий пароль. Щоб переглянути, змінити або скинути їх, відкрийте Налаштування > Автентифікація.</string>
     <string name="k2go_auth_provisioned_ok">Зрозуміло</string>
+    <string name="k2go_auth_update_needed_fmt">Для випадкових паролів потрібна панель версії %1$s або новішої. Спочатку застосунок оновить панель.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Для випадкових паролів потрібна панель версії %1$s або новішої, а для оновлення потрібен інтернет. Ви вибрали «Залишити офлайн». Можна дозволити інтернет лише для цієї дії.</string>
+    <string name="k2go_auth_update_metered_msg">Спочатку застосунок має оновити панель. Оновлення використовує це з’єднання. Воно може коштувати грошей або витратити ваш пакет даних. Продовжити?</string>
+    <string name="k2go_auth_update_running">Панель оновлюється. Потім застосунок задасть випадкові паролі.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Панель усе ще старіша за версію %1$s. Пароль не змінено.</string>
+    <string name="k2go_auth_secure_failed_title">Перевірте свої паролі</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Застосунку не вдалося підтвердити новий пароль у: %1$s. Заводський пароль там може й далі працювати.</string>
     <string name="k2go_dash_chip_kept_offline">Залишено офлайн: оновлення не перевіряються</string>
     <string name="k2go_dash_chip_not_checked">Ще не перевірено</string>
 </resources>

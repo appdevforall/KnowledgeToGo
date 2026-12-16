@@ -117,6 +117,7 @@ public class LibraryActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        observeSecurePasswords();
 
         // ADFA-5137: nothing here and nothing coming? Run the first-run wizard, then it routes back.
         //
@@ -317,7 +318,8 @@ public class LibraryActivity extends AppCompatActivity
                 installing = false; // install finished; let the server-alive observer lift the gate
                 // K2GO-649: a fresh install that finished (not cancelled, not failed) is the provisioning
                 // moment; latch it so the first "ready" secures the factory passwords and acknowledges.
-                provisionedThisRun |= wasMonitoringInstall
+                // K2GO-658: only an INSTALL counts; a dashboard rebuild or a reset also ends here.
+                provisionedThisRun |= wasMonitoringInstall && st.op == InstallState.Op.INSTALL
                         && st.phase != InstallState.Phase.CANCELLED && st.phase != InstallState.Phase.FAILED;
                 // ADFA-5119: the user gave up on this install. The service has already removed the
                 // partial download, the half-written rootfs and the wishlists, and cleared
@@ -1081,6 +1083,7 @@ public class LibraryActivity extends AppCompatActivity
      *  the OTA check), and only when Home says "Ready" (the services answered): warn about a broken
      *  auto-login or a factory admin password. Home calls it when its header turns "Ready". */
     void maybeCheckAuthNotice() {
+        maybeShowSecureResult();
         if (authNoticeChecked || installing || !gateDismissed) return;
         if (bootGate != null && bootGate.getVisibility() != View.GONE) return;
         androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.k2go_nav_host);
@@ -1094,6 +1097,23 @@ public class LibraryActivity extends AppCompatActivity
         } else {
             org.appdevforall.k2go.auth.presentation.AuthNoticeController.check(this, this::openAuthentication);
         }
+    }
+
+    /** K2GO-658: a password request waited for a dashboard update: when the wait ends, say what happened. */
+    private void observeSecurePasswords() {
+        final org.appdevforall.k2go.auth.data.SecurePasswordsRequests requests =
+                org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(this);
+        requests.finished().observe(this, f -> maybeShowSecureResult());
+    }
+
+    /** The result waits while the boot gate is in front; the next call after the gate shows it. */
+    private void maybeShowSecureResult() {
+        final org.appdevforall.k2go.auth.data.SecurePasswordsRequests requests =
+                org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(this);
+        final org.appdevforall.k2go.auth.domain.SecurePasswordsFlow.Finished f = requests.finished().getValue();
+        if (f == null || !gateDismissed || (bootGate != null && bootGate.getVisibility() != View.GONE)) return;
+        requests.consumeFinished();
+        org.appdevforall.k2go.auth.presentation.AuthNoticeController.showFinished(this, f, this::openAuthentication);
     }
 
     private void openAuthentication() {

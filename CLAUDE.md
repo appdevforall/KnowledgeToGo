@@ -456,6 +456,20 @@ tools (apt, dpkg, pip, pipx, Ansible) for every module, plus the folders of the 
 checks every card). Add only places that stay quiet while no install runs: a place
 that always grows hides a real hang. Pure JVM, unit-tested.
 
+**Slice (K2GO-658): random passwords on an old box (`auth/domain`)**
+A box below dash-node 1.6.9 updates its dashboard first, then sets the random passwords.
+
+- `dependency/domain/`: `DashNodeVersion` (the one version compare) and the minimum in
+  `DashNodeRequirement`. `auth/domain/`: `SecurePasswordsUseCase` (set now, or update first),
+  `SecurePasswordsFlow` (one service at a time; the list that waits for the update, in memory only)
+  and `SecureOutcome` ("protected" needs a confirmation from every service). Pure JVM, unit-tested.
+- `auth/data/SecurePasswordsRequests`: app-scoped owner of the request that waits; it takes the end
+  signal of `DashboardRebuildService`, so it outlives the screens. `LibraryActivity` says how a wait
+  ended; the other screens only read `waiting()` and ask the box again.
+- `auth/presentation/SecurePasswords`: the one entry point, and the one "is this box too old?".
+- **Seams:** `AuthNoticeController` (first install, reminder), `ServicePasswordSection`, the
+  Authentication list in `SettingsSubFragment`, `DashboardRebuild.startForFeature`.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

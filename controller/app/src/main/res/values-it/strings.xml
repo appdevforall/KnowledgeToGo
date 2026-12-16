@@ -1751,6 +1751,13 @@
     <string name="k2go_auth_provisioned_title">Il tuo dispositivo è protetto</string>
     <string name="k2go_auth_provisioned_msg">Ora ogni servizio ha la propria password casuale. Per vederle, modificarle o reimpostarle, vai su Impostazioni > Autenticazione.</string>
     <string name="k2go_auth_provisioned_ok">Ho capito</string>
+    <string name="k2go_auth_update_needed_fmt">Le password casuali richiedono la dashboard versione %1$s o successiva. L’app aggiorna prima la dashboard.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Le password casuali richiedono la dashboard versione %1$s o successiva, e l’aggiornamento richiede internet. Hai scelto Mantieni offline. Puoi consentire internet solo per questa azione.</string>
+    <string name="k2go_auth_update_metered_msg">L’app deve prima aggiornare la dashboard. L’aggiornamento usa questa connessione. Può comportare costi o esaurire il tuo piano dati. Vuoi continuare?</string>
+    <string name="k2go_auth_update_running">Aggiornamento della dashboard in corso. Poi l’app imposta le password casuali.</string>
+    <string name="k2go_auth_update_not_reached_fmt">La dashboard è ancora precedente alla versione %1$s. La password non è cambiata.</string>
+    <string name="k2go_auth_secure_failed_title">Controlla le tue password</string>
+    <string name="k2go_auth_secure_failed_in_fmt">L’app non ha potuto confermare una nuova password in: %1$s. La password di fabbrica può ancora funzionare lì.</string>
     <string name="k2go_dash_chip_kept_offline">Mantenuto offline: gli aggiornamenti non vengono cercati</string>
     <string name="k2go_dash_chip_not_checked">Non ancora controllato</string>
 </resources>

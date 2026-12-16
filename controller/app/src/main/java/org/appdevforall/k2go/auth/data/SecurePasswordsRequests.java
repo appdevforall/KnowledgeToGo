@@ -1,0 +1,85 @@
+/*
+ * ============================================================================
+ * Name        : SecurePasswordsRequests.java
+ * Author      : AppDevForAll
+ * Copyright   : Copyright (c) 2026 AppDevForAll
+ * Description : K2GO-658. The one owner of the request "set random passwords" that waits for a dashboard
+ *               update. App-scoped like ModuleQueueRepository: the update runs in a foreground service
+ *               and outlives every screen, so the request does too (Back, a swipe from Recents, rotation).
+ *               It listens to the end signal that DashboardRebuildService already sends and reads the
+ *               installed version again from the box files. Nothing is stored on disk: if the process
+ *               dies, the service that still has its factory password is the record, and the reminder
+ *               shows it at the next start. Use it on the main thread.
+ * ============================================================================
+ */
+package org.appdevforall.k2go.auth.data;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Handler;
+import android.os.Looper;
+
+import androidx.annotation.MainThread;
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
+import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
+import org.appdevforall.k2go.redesign.DashboardRebuildService;
+import org.appdevforall.k2go.redesign.DashboardVersion;
+import org.appdevforall.k2go.util.AppExecutors;
+
+import java.util.List;
+
+public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listener {
+
+    private static SecurePasswordsRequests instance;
+
+    @MainThread
+    public static SecurePasswordsRequests of(@NonNull Context ctx) {
+        if (instance == null) instance = new SecurePasswordsRequests(ctx.getApplicationContext());
+        return instance;
+    }
+
+    private final MutableLiveData<List<String>> waiting = new MutableLiveData<>(null);
+    private final MutableLiveData<SecurePasswordsFlow.Finished> finished = new MutableLiveData<>(null);
+    private final SecurePasswordsFlow flow =
+            new SecurePasswordsFlow(new PasswordRepositoryImpl(), this, SecurePasswordsUseCase.minimum());
+
+    private SecurePasswordsRequests(Context app) {
+        final Handler main = new Handler(Looper.getMainLooper());
+        ContextCompat.registerReceiver(app, new BroadcastReceiver() {
+            @Override public void onReceive(Context c, Intent i) {
+                final String state = i.getStringExtra(DashboardRebuildService.EXTRA_STATE);
+                if (DashboardRebuildService.STATE_RUNNING.equals(state) || !flow.isUpdating()) return;
+                final boolean done = DashboardRebuildService.STATE_DONE.equals(state);
+                AppExecutors.get().io().execute(() -> {
+                    final String version = DashboardVersion.installed(app);
+                    main.post(() -> flow.updateEnded(done, version));
+                });
+            }
+        }, new IntentFilter(DashboardRebuildService.ACTION_STATE), ContextCompat.RECEIVER_NOT_EXPORTED);
+    }
+
+    public SecurePasswordsFlow flow() { return flow; }
+
+    /** The services that wait for a dashboard update, or null when nothing waits. A screen that shows a
+     *  service reads its state from the box again when the wait ends. */
+    public LiveData<List<String>> waiting() { return waiting; }
+
+    /** The end of a wait, until LibraryActivity takes it ({@link #consumeFinished()}), so one place speaks. */
+    public LiveData<SecurePasswordsFlow.Finished> finished() { return finished; }
+
+    public void consumeFinished() { finished.setValue(null); }
+
+    @Override public void onWaiting(List<String> services) { waiting.setValue(services); }
+
+    @Override public void onFinished(SecurePasswordsFlow.Finished f) {
+        waiting.setValue(null);
+        finished.setValue(f);
+    }
+}

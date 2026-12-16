@@ -1750,6 +1750,13 @@
     <string name="k2go_auth_provisioned_title">기기가 보호되고 있습니다</string>
     <string name="k2go_auth_provisioned_msg">이제 각 서비스에 고유한 무작위 비밀번호가 있습니다. 보기, 변경 또는 재설정하려면 설정 > 인증으로 이동하세요.</string>
     <string name="k2go_auth_provisioned_ok">확인</string>
+    <string name="k2go_auth_update_needed_fmt">무작위 비밀번호에는 대시보드 버전 %1$s 이상이 필요합니다. 앱이 먼저 대시보드를 업데이트합니다.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">무작위 비밀번호에는 대시보드 버전 %1$s 이상이 필요하며, 업데이트에는 인터넷이 필요합니다. 오프라인 유지를 선택하셨습니다. 이 작업에 한해 인터넷을 허용할 수 있습니다.</string>
+    <string name="k2go_auth_update_metered_msg">앱이 먼저 대시보드를 업데이트해야 합니다. 업데이트는 이 연결을 사용합니다. 비용이 발생하거나 데이터 요금제를 모두 사용할 수 있습니다. 계속하시겠습니까?</string>
+    <string name="k2go_auth_update_running">대시보드를 업데이트하는 중입니다. 그다음 앱이 무작위 비밀번호를 설정합니다.</string>
+    <string name="k2go_auth_update_not_reached_fmt">대시보드가 아직 버전 %1$s보다 오래되었습니다. 비밀번호가 변경되지 않았습니다.</string>
+    <string name="k2go_auth_secure_failed_title">비밀번호를 확인하세요</string>
+    <string name="k2go_auth_secure_failed_in_fmt">앱이 다음 서비스의 새 비밀번호를 확인하지 못했습니다: %1$s. 해당 서비스에서는 초기 비밀번호가 계속 작동할 수 있습니다.</string>
     <string name="k2go_dash_chip_kept_offline">오프라인 유지 중: 업데이트를 확인하지 않습니다</string>
     <string name="k2go_dash_chip_not_checked">아직 확인하지 않음</string>
 </resources>

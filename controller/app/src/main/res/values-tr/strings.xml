@@ -1750,6 +1750,13 @@
     <string name="k2go_auth_provisioned_title">Cihazınız korunuyor</string>
     <string name="k2go_auth_provisioned_msg">Artık her hizmetin kendi rastgele parolası var. Bunları görmek, değiştirmek veya sıfırlamak için Ayarlar > Kimlik Doğrulama\'ya gidin.</string>
     <string name="k2go_auth_provisioned_ok">Anladım</string>
+    <string name="k2go_auth_update_needed_fmt">Rastgele parolalar için kontrol panelinin %1$s veya daha yeni sürümü gerekir. Uygulama önce kontrol panelini günceller.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Rastgele parolalar için kontrol panelinin %1$s veya daha yeni sürümü gerekir ve güncelleme için internet gerekir. Çevrimdışı tut seçeneğini seçtiniz. İnternete yalnızca bu işlem için izin verebilirsiniz.</string>
+    <string name="k2go_auth_update_metered_msg">Uygulamanın önce kontrol panelini güncellemesi gerekir. Güncelleme bu bağlantıyı kullanır. Ücret doğurabilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>
+    <string name="k2go_auth_update_running">Kontrol paneli güncelleniyor. Ardından uygulama rastgele parolaları ayarlar.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Kontrol paneli hâlâ %1$s sürümünden eski. Parola değişmedi.</string>
+    <string name="k2go_auth_secure_failed_title">Parolalarınızı kontrol edin</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Uygulama şurada yeni parolayı doğrulayamadı: %1$s. Orada fabrika parolası hâlâ çalışabilir.</string>
     <string name="k2go_dash_chip_kept_offline">Çevrimdışı tutuluyor: güncellemeler denetlenmiyor</string>
     <string name="k2go_dash_chip_not_checked">Henüz denetlenmedi</string>
 </resources>

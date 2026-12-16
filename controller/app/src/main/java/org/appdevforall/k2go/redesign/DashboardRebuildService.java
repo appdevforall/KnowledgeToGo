@@ -291,7 +291,10 @@ public final class DashboardRebuildService extends Service {
     }
 
     @Override public void onDestroy() {
-        RUNNING = false;   // safety if torn down early
+        if (RUNNING) {   // torn down early: no end was sent, and a screen or a request can wait for it
+            RUNNING = false;
+            broadcastState(STATE_CANCELLED);
+        }
         super.onDestroy();
     }
 

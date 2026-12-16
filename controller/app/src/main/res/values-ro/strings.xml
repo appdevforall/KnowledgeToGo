@@ -1751,6 +1751,13 @@
     <string name="k2go_auth_provisioned_title">Dispozitivul tău este protejat</string>
     <string name="k2go_auth_provisioned_msg">Acum fiecare serviciu are propria parolă aleatorie. Pentru a le vedea, schimba sau reseta, mergi la Setări > Autentificare.</string>
     <string name="k2go_auth_provisioned_ok">Am înțeles</string>
+    <string name="k2go_auth_update_needed_fmt">Parolele aleatorii necesită panoul în versiunea %1$s sau mai nouă. Aplicația actualizează mai întâi panoul.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Parolele aleatorii necesită panoul în versiunea %1$s sau mai nouă, iar actualizarea are nevoie de internet. Ai ales Păstrează offline. Poți permite internetul doar pentru această acțiune.</string>
+    <string name="k2go_auth_update_metered_msg">Aplicația trebuie să actualizeze mai întâi panoul. Actualizarea folosește această conexiune. Poate costa bani sau poate consuma planul tău de date. Vrei să continui?</string>
+    <string name="k2go_auth_update_running">Se actualizează panoul. Apoi aplicația setează parolele aleatorii.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Panoul este încă mai vechi decât versiunea %1$s. Parola nu s-a schimbat.</string>
+    <string name="k2go_auth_secure_failed_title">Verifică parolele</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Aplicația nu a putut confirma o parolă nouă la: %1$s. Parola din fabrică poate încă funcționa acolo.</string>
     <string name="k2go_dash_chip_kept_offline">Păstrat offline: nu se caută actualizări</string>
     <string name="k2go_dash_chip_not_checked">Încă neverificat</string>
 </resources>
