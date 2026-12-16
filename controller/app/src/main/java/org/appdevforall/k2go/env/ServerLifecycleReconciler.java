@@ -196,7 +196,29 @@ public final class ServerLifecycleReconciler {
      * {@link #setUserWantsOn}(true). Runs an immediate reconcile (the single tick is the one actuator now).
      */
     public void requestReconcileNow() {
-        tickHandler.post(tickRunnable);
+        requestReconcileNow(null);
+    }
+
+    /**
+     * The same, then runs {@code after} on the main thread. A foreground service that ends with the box
+     * wanted up (K2GO-648) tears itself down in {@code after}: the watchdog is then asked for while the
+     * app still has a foreground service, and its start is queued on the main thread before the teardown
+     * releases the wakelock.
+     */
+    public void requestReconcileNow(Runnable after) {
+        tickHandler.post(() -> {
+            // This tick replaces the pending one. tickRunnable posts itself again, so a plain post
+            // would add one more permanent tick chain per call.
+            tickHandler.removeCallbacks(tickRunnable);
+            tickHandler.postDelayed(tickRunnable, TICK_MS);
+            AppExecutors.get().io().execute(() -> {
+                try {
+                    backgroundTick();
+                } finally {
+                    if (after != null) tickHandler.post(after);
+                }
+            });
+        });
     }
 
     /**

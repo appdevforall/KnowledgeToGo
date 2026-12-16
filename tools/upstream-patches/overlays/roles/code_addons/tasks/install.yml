@@ -4,11 +4,12 @@
 
 
 # Mirror the published gallery into the serve directory. mirror_addons.py follows
-# references from index.html and v1/catalog.json, downloads every add-on file,
-# verifies each .cgp against the catalog sha256, strips the Cloudflare injections
-# from the HTML, and rewrites the catalog base to code_addons_url. It needs
-# network and pulls the full set of .cgp files, so it is SLOW. A non-zero exit
-# (a failed download or a checksum mismatch) fails the role.
+# references from index.html and the catalog that the page loads, downloads every
+# add-on file, verifies each download against the catalog sha256, strips the
+# Cloudflare injections from the HTML, and rewrites the catalog base to
+# code_addons_url. It needs network and pulls the full set of .cgp files, so it is
+# SLOW. A non-zero exit (a failed download, a checksum mismatch, or a page with no
+# catalog to show) fails the role.
 
 - name: Create the serve directory {{ code_addons_serve_path }}
   file:
@@ -21,6 +22,7 @@
     --source-base {{ code_addons_source_base }}
     --serve-base {{ code_addons_url }}
     --out {{ code_addons_serve_path }}
+    --retry-wait {{ code_addons_retry_wait }}
 
 
 - name: Record (final) disk space used

@@ -54,12 +54,20 @@ public final class EnvironmentEnsure {
      */
     public static final long DEFAULT_BOOT_SILENCE_GRACE_MS = 60_000L;
 
+    /**
+     * K2GO-648: how long a launch may take to show its proot in {@code /proc}. The launch runs on its
+     * own thread (40 ms measured on a fast phone), so a second decision in that gap saw "nothing runs"
+     * and launched a second proot, whose services then found the ports taken.
+     */
+    public static final long LAUNCH_SPAWN_GRACE_MS = 5_000L;
+
     public enum Action {
         /** Nothing of ours is running — start it. */
         LAUNCH,
         /** Alive and its services answer — a redundant start is a no-op. */
         NOOP_HEALTHY,
-        /** Alive, services not answering yet, but still inside the grace — leave it (pdsm respawns). */
+        /** Alive, services not answering yet, but still inside the grace: leave it (pdsm respawns).
+         *  Also a launch whose proot is not visible yet ({@link #LAUNCH_SPAWN_GRACE_MS}). */
         WAIT_BOOT_GRACE,
         /** Alive, services down past the grace — a genuinely stuck environment; end it and relaunch. */
         KILL_AND_RELAUNCH
@@ -105,7 +113,8 @@ public final class EnvironmentEnsure {
                                 long servicesDownMs, long serviceDownGraceMs,
                                 long silentMs, long bootSilenceGraceMs) {
         if (!envAlive) {
-            return Action.LAUNCH;
+            return silentMs >= 0 && silentMs < LAUNCH_SPAWN_GRACE_MS
+                    ? Action.WAIT_BOOT_GRACE : Action.LAUNCH;
         }
         if (servicesAlive) {
             return Action.NOOP_HEALTHY;

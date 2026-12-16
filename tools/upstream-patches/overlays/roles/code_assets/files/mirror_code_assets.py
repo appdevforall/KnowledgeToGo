@@ -32,17 +32,20 @@ See controller/docs/ADR-code-assets-offline-build-env.md.
 import argparse
 import hashlib
 import html
+import http.client
 import json
 import shutil
 import sys
+import time
 import urllib.request
 import urllib.error
 import urllib.parse
 from pathlib import Path
 
 USER_AGENT = "k2go-code-assets-mirror/1"
-TIMEOUT = 120
-RETRIES = 3
+TIMEOUT = 60
+RETRY_PAUSES = (3, 10, 20, 40, 60)   # seconds before each retry; the last one repeats
+MIN_TRIES = 3                        # for each file, also when the waiting time is used up
 
 INDEX = "index.html"
 MANIFEST_DEFAULT = Path(__file__).resolve().parent / "code_assets_manifest.json"
@@ -70,16 +73,52 @@ LOGO_SVG = (
 )
 
 
-def fetch(url):
-    last = None
-    for _ in range(RETRIES):
+class MirrorError(RuntimeError):
+    """The source cannot give this file. The message says why."""
+
+
+class SourceDown(MirrorError):
+    """No answer from the source, also after the retries."""
+
+
+class Retry:
+    """The waiting time that all downloads of one run share, so an outage ends the run in a known
+    time and not once for each file. The same class as in mirror_addons.py: each role is copied to
+    the box on its own."""
+
+    def __init__(self, seconds):
+        self.left = seconds
+
+    def pause(self, attempt, started):
+        """Wait before the next try. False when no waiting time is left and MIN_TRIES ran. The time of
+        the failed try (from `started`) counts too: a source that hangs uses the waiting time as well."""
+        self.left -= time.monotonic() - started
+        wait = min(RETRY_PAUSES[min(attempt, len(RETRY_PAUSES) - 1)], self.left)
+        if wait <= 0:
+            return attempt + 1 < MIN_TRIES
+        self.left -= wait
+        time.sleep(wait)
+        return True
+
+
+def fetch(url, retry):
+    """The body. A 4xx answer is final; any other failure is tried again."""
+    attempt = 0
+    while True:
+        started = time.monotonic()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return r.read()
-        except (urllib.error.URLError, urllib.error.HTTPError, OSError) as e:
+        except urllib.error.HTTPError as e:
+            if 400 <= e.code < 500 and e.code not in (408, 429):
+                raise MirrorError(f"HTTP {e.code}: {url}") from e
             last = e
-    raise RuntimeError(f"fetch failed after {RETRIES} tries: {url}: {last}")
+        except (OSError, http.client.HTTPException) as e:
+            last = e
+        if not retry.pause(attempt, started):
+            raise SourceDown(f"no answer after {attempt + 1} tries: {url}: {last}")
+        attempt += 1
 
 
 def md5_of(data):
@@ -97,11 +136,13 @@ def parse_md5(text):
     return None
 
 
-def published_md5(source_base, path):
-    """The md5 the source publishes for <path>, or None if it is unreadable."""
+def published_md5(source_base, path, retry):
+    """The md5 the source publishes for <path>, or None when it publishes none."""
     try:
-        return parse_md5(fetch(f"{source_base}/{path}.md5").decode("utf-8", "replace"))
-    except RuntimeError:
+        return parse_md5(fetch(f"{source_base}/{path}.md5", retry).decode("utf-8", "replace"))
+    except SourceDown:
+        raise
+    except MirrorError:
         return None
 
 
@@ -121,6 +162,8 @@ def load_manifest(manifest_path):
     for a in assets:
         if not a.get("path"):
             raise ValueError("manifest entry without a 'path'")
+    if not assets:
+        raise ValueError("the manifest lists no assets")
     return assets
 
 
@@ -260,14 +303,15 @@ def _staged_sizes_from(tree, assets):
 
 
 def mirror(source_base, serve_base, out, manifest_path=MANIFEST_DEFAULT,
-           reuse_from=None, plan_only=False, verbose=True):
+           reuse_from=None, plan_only=False, verbose=True, retry_wait=0):
     source_base = source_base.rstrip("/")
     serve_base = "/" + serve_base.strip("/")
     out = Path(out)
     reuse_from = Path(reuse_from) if reuse_from else None
+    retry = Retry(retry_wait)
     assets = load_manifest(manifest_path)
 
-    published = {a["path"]: published_md5(source_base, a["path"]) for a in assets}
+    published = {a["path"]: published_md5(source_base, a["path"], retry) for a in assets}
     reuse_ok = {}
     for a in assets:
         p = a["path"]
@@ -316,8 +360,10 @@ def mirror(source_base, serve_base, out, manifest_path=MANIFEST_DEFAULT,
             continue
 
         try:
-            data = fetch(f"{source_base}/{p}")
-        except RuntimeError as e:
+            data = fetch(f"{source_base}/{p}", retry)
+        except SourceDown:
+            raise       # the waiting time of the run is used up: do not try every other file
+        except MirrorError as e:
             failed += 1
             print(f"  FAIL {p}: {e}", file=sys.stderr)
             continue
@@ -351,19 +397,21 @@ def mirror(source_base, serve_base, out, manifest_path=MANIFEST_DEFAULT,
     return failed == 0
 
 
-def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=None):
+def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=None, retry_wait=0):
     """Emit an aria2 input-file for the files that must be DOWNLOADED (K2GO-443): per asset a URL,
     an `out=<path>` (keeps the serve-relative subdir), and `checksum=md5=<published>` so aria2 verifies
     integrity during the transfer. Files whose published .md5 still matches the served one are UNCHANGED:
     they are staged straight into `out` from the served tree (no download), exactly like the mirror's
     --reuse-from. Each asset's .md5 sidecar (the published md5) is written into `out`, so finalize()
     only builds the page. Prints NOTHING when every file is unchanged: the runner treats empty input as
-    'up to date' and keeps the live tree. Reuse is compared by the published vs served .md5, no re-hash."""
+    'up to date' and keeps the live tree. Reuse is compared by the published vs served .md5, no re-hash.
+    A file with no published md5 cannot be checked, so it is an error, as in mirror() (K2GO-657)."""
     source_base = source_base.rstrip("/")
     out = Path(out)
     reuse_from = Path(reuse_from) if reuse_from else None
+    retry = Retry(retry_wait)
     assets = load_manifest(manifest_path)
-    published = {a["path"]: published_md5(source_base, a["path"]) for a in assets}
+    published = {a["path"]: published_md5(source_base, a["path"], retry) for a in assets}
     reuse_ok = {}
     for a in assets:
         p = a["path"]
@@ -375,6 +423,11 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
         )
     if all(reuse_ok[a["path"]] for a in assets):
         return True   # every file unchanged: print nothing, stage nothing (up to date)
+    unchecked = [p for p, md5 in published.items() if md5 is None]
+    for p in unchecked:
+        print(f"  NO MD5 {p}: source published no checksum", file=sys.stderr)
+    if unchecked:
+        return False
 
     lines = []
     for a in assets:
@@ -382,9 +435,8 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
         dest = out / p
         dest.parent.mkdir(parents=True, exist_ok=True)
         want = published[p]
-        if want is not None:
-            # Sidecar from the published md5; aria2 verifies the downloaded file matches it (checksum= below).
-            dest.with_name(dest.name + ".md5").write_text(f"{want}  {Path(p).name}\n", encoding="utf-8")
+        # Sidecar from the published md5; aria2 verifies the downloaded file matches it (checksum= below).
+        dest.with_name(dest.name + ".md5").write_text(f"{want}  {Path(p).name}\n", encoding="utf-8")
         if reuse_ok[p]:
             shutil.copyfile(reuse_from / p, dest)   # unchanged: stage from the served tree, no download
         else:
@@ -394,8 +446,7 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
             lines.append(f"{source_base}/{p}")
             lines.append(f"  dir={out}/{Path(p).parent}")
             lines.append(f"  out={Path(p).name}")
-            if want is not None:
-                lines.append(f"  checksum=md5={want}")
+            lines.append(f"  checksum=md5={want}")
     sys.stdout.write("\n".join(lines) + "\n")
     return True
 
@@ -443,14 +494,27 @@ def main(argv=None):
     ap.add_argument("--finalize-only", action="store_true",
                     help="verify already-downloaded files (by the published .md5) and write the page, "
                          "without downloading (used after the aria2 job-engine download)")
+    ap.add_argument("--retry-wait", type=int, default=15,
+                    help="seconds that the run may wait in total for a source that does not answer "
+                         "(the bake role passes more)")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
 
+    try:
+        return run(ap, args)
+    except (MirrorError, ValueError) as e:
+        print(f"mirror_code_assets: {e}", file=sys.stderr)
+        return 1
+
+
+def run(ap, args):
+    """One run with the parsed arguments. Returns the exit code."""
     if args.print_aria2_input:
         if not args.out:
             ap.error("--out is required for --print-aria2-input")
         return 0 if aria2_input(args.source_base, args.out,
-                                manifest_path=args.manifest, reuse_from=args.reuse_from) else 1
+                                manifest_path=args.manifest, reuse_from=args.reuse_from,
+                                retry_wait=args.retry_wait) else 1
     if not args.out:
         ap.error("--out is required")
     if args.finalize_only:
@@ -458,7 +522,7 @@ def main(argv=None):
         return 0 if ok else 1
     ok = mirror(args.source_base, args.serve_base, args.out,
                 manifest_path=args.manifest, reuse_from=args.reuse_from,
-                plan_only=args.plan_only, verbose=not args.quiet)
+                plan_only=args.plan_only, verbose=not args.quiet, retry_wait=args.retry_wait)
     return 0 if ok else 1
 
 
