@@ -40,7 +40,9 @@ Unlike the add-ons gallery, the build-assets site has no `catalog.json` and no d
 So the download set is a committed manifest, `files/code_assets_manifest.json`: the path, title,
 and description of every asset. This is the single source of truth: `mirror_code_assets.py`
 reads it to know what to download, and renders the browse page from the title and description
-of each entry. The manifest is kept in step with COGO's `app/build.gradle.kts` `releaseAssets`.
+of each entry. The manifest is kept in step with COGO's `app/build.gradle.kts` `releaseAssets`:
+the pre-build tests compare the two lists, and the bake smoke test checks each served file
+against its `.md5` (K2GO-657, `ADR-addons-offline-gallery.md`, Amendment 1).
 
 ### 3. Integrity and incremental refresh from the per-file `.md5`
 
