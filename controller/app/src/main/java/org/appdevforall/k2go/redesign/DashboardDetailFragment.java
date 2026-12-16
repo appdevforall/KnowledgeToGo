@@ -51,6 +51,7 @@ public class DashboardDetailFragment extends Fragment {
     private View updatingCancel;   // ADFA-5333: the Cancel affordance beside the bar
     private boolean updating;      // ADFA-5333: a background rebuild is in flight; don't re-emphasize Rebuild
     private boolean updateAvailable;   // ADFA-5339: last-known — the confirm dialog matches the button
+    @Nullable private DashboardCardState.Kind painted;   // K2GO-658: what this view shows now; null on a new view
     // ADFA-5339 / K2GO-374: expandable Details — the live rebuild log via the shared LiveLogPanel. The
     // toggle stays hidden until there are lines (an older box without /rebuild/log shows no Details).
     private org.appdevforall.k2go.widget.LiveLogPanel logPanel;
@@ -104,6 +105,7 @@ public class DashboardDetailFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
         View root = inflater.inflate(R.layout.fragment_k2go_module_detail, container, false);
+        painted = null;
 
         TextView back = root.findViewById(R.id.k2go_moddet_back);
         back.setText("‹ " + getString(R.string.k2go_mod_back));
@@ -159,8 +161,9 @@ public class DashboardDetailFragment extends Fragment {
         ContextCompat.registerReceiver(requireContext(), rebuildState, f,
                 ContextCompat.RECEIVER_NOT_EXPORTED);
         // ADFA-5026: resolve the live update status (falls back to the last-known cache when offline).
-        // K2GO-658: in onStart, so the line follows the Keep offline choice each time the screen shows.
-        fetchUpdateStatus();
+        // K2GO-658: once per view, and again when the Keep offline choice changed while the screen was away.
+        boolean keptOffline = !org.appdevforall.k2go.delivery.data.OnlineConsent.isEnabled(requireContext());
+        if (painted == null || keptOffline != (painted == DashboardCardState.Kind.KEPT_OFFLINE)) fetchUpdateStatus();
         resolveInitialUpdatingState();
         // K2GO-557: if a past update failed while this card was away, re-show it HERE (Try again retries
         // in place). onStart runs before the app-wide holder's resume, so the card's "Try again" wins over
@@ -220,6 +223,7 @@ public class DashboardDetailFragment extends Fragment {
      *  domain so this and the hub row can't drift; this method only renders it. Never blocks — the user
      *  can still Rebuild manually. */
     private void applyCardState(DashboardCardState s) {
+        painted = s.kind();
         if (statusChip != null) {
             switch (s.kind()) {
                 case OFFLINE:

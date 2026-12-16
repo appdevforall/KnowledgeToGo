@@ -26,7 +26,7 @@ package org.appdevforall.k2go.dashboard.domain;
  *   <li>{@link Kind#UP_TO_DATE} — on the latest; the primary action is a manual Rebuild
  *       (de-emphasized).</li>
  *   <li>{@link Kind#CHECKING} — online, no result yet and nothing cached to fall back on.</li>
- *   <li>{@link Kind#KEPT_OFFLINE} — K2GO-658: the user chose Keep offline, so the app does not check
+ *   <li>{@link Kind#KEPT_OFFLINE} (K2GO-658): the user chose Keep offline, so the app does not check
  *       for updates. It wins over every other state: the saved result is old, and the check is not
  *       running, so no other line would be true. The button stays what the saved result says.</li>
  * </ul>

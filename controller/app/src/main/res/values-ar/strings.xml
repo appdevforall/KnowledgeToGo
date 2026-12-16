@@ -1754,5 +1754,5 @@
     <string name="k2go_auth_provisioned_title">جهازك محمي</string>
     <string name="k2go_auth_provisioned_msg">أصبح لكل خدمة الآن كلمة مرور عشوائية خاصة بها. لعرضها أو تغييرها أو إعادة تعيينها، انتقل إلى الإعدادات > المصادقة.</string>
     <string name="k2go_auth_provisioned_ok">حسناً</string>
-    <string name="k2go_dash_chip_kept_offline">بقاء دون اتصال: لا يتم البحث عن تحديثات</string>
+    <string name="k2go_dash_chip_kept_offline">الإبقاء دون اتصال: لا يتم البحث عن تحديثات</string>
 </resources>

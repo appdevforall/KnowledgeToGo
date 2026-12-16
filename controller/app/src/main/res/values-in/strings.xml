@@ -1756,5 +1756,5 @@
     <string name="k2go_auth_provisioned_title">Perangkat Anda terlindungi</string>
     <string name="k2go_auth_provisioned_msg">Kini setiap layanan memiliki kata sandi acak sendiri. Untuk melihat, mengubah, atau mengatur ulang, buka Setelan > Autentikasi.</string>
     <string name="k2go_auth_provisioned_ok">Mengerti</string>
-    <string name="k2go_dash_chip_kept_offline">Tetap offline: tidak memeriksa pembaruan</string>
+    <string name="k2go_dash_chip_kept_offline">Tetap luring: tidak memeriksa pembaruan</string>
 </resources>

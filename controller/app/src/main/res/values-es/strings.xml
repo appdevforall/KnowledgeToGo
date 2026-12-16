@@ -1827,5 +1827,5 @@
     <string name="k2go_auth_provisioned_title">Tu sistema está protegido</string>
     <string name="k2go_auth_provisioned_msg">Cada servicio tiene ahora su propia contraseña aleatoria. Para verlas, cambiarlas o restablecerlas, ve a Ajustes > Autenticación.</string>
     <string name="k2go_auth_provisioned_ok">Entendido</string>
-    <string name="k2go_dash_chip_kept_offline">Modo sin conexión: no se buscan actualizaciones</string>
+    <string name="k2go_dash_chip_kept_offline">Se mantiene sin conexión: no se buscan actualizaciones</string>
 </resources>

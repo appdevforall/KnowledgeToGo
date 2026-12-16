@@ -48,8 +48,9 @@ public final class DashboardCardStatus {
         if (UpdateStatusCache.has(ctx)) {
             l.onState(DashboardCardState.resolve(false,
                     online, false, false, null, null, true, UpdateStatusCache.updateAvailable(ctx)));
-        } else if (!online) {
-            l.onState(DashboardCardState.resolve(false, false, false, false, null, null, false, false));
+        } else {
+            // Always deliver a state: the screen may still show the one from before the choice changed.
+            l.onState(DashboardCardState.resolve(false, online, false, false, null, null, false, false));
         }
         if (!online) return;   // offline: no live check; the state above stands
         // K2GO-580: the box's check is a git fetch to GitHub that the user did not ask for: it follows

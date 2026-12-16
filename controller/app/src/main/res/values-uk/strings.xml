@@ -1752,5 +1752,5 @@
     <string name="k2go_auth_provisioned_title">Ваш пристрій захищений</string>
     <string name="k2go_auth_provisioned_msg">Тепер кожна служба має власний випадковий пароль. Щоб переглянути, змінити або скинути їх, відкрийте Налаштування > Автентифікація.</string>
     <string name="k2go_auth_provisioned_ok">Зрозуміло</string>
-    <string name="k2go_dash_chip_kept_offline">Режим офлайн: оновлення не перевіряються</string>
+    <string name="k2go_dash_chip_kept_offline">Залишено офлайн: оновлення не перевіряються</string>
 </resources>

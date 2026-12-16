@@ -1764,5 +1764,5 @@
     <string name="k2go_auth_provisioned_title">Ваш уређај је заштићен</string>
     <string name="k2go_auth_provisioned_msg">Свака услуга сада има своју насумичну лозинку. Да бисте их видели, променили или ресетовали, идите на Подешавања > Аутентификација.</string>
     <string name="k2go_auth_provisioned_ok">Разумем</string>
-    <string name="k2go_dash_chip_kept_offline">Остаје офлајн: ажурирања се не проверавају</string>
+    <string name="k2go_dash_chip_kept_offline">Задржано офлајн: ажурирања се не проверавају</string>
 </resources>
