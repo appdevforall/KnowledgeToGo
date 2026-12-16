@@ -232,6 +232,8 @@ public final class DashboardRebuildService extends Service {
      *  survives the card's recreation), update the ongoing notification, and broadcast for a visible card. */
     private void publishProgress(String log) {
         RebuildPhase phase = RebuildProgress.phaseOf(log);
+        // K2GO-658: nothing seen of this run yet, and the log already ended: it is the log of the last run.
+        if (progressPhase == RebuildPhase.NONE && RebuildProgress.isOfEndedRun(log)) phase = RebuildPhase.NONE;
         if (phase != progressPhase) {
             progressPhase = phase;
             phaseStartMs = android.os.SystemClock.elapsedRealtime();
