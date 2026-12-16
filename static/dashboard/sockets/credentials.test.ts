@@ -4,7 +4,7 @@
 //
 // The credentials store is the only new module that handles a secret, so it
 // deserves coverage of its own. It touches fs alone, with no native dependencies,
-// so it runs under `npm ci --ignore-scripts` like the rest of the suite.
+// so it runs under `yarn install --ignore-scripts` like the rest of the suite.
 //
 // The module reads the store path at import time (K2GO_CREDENTIALS_FILE), so each
 // case uses a temporary file set BEFORE the require, and the module is reloaded by

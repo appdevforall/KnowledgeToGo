@@ -49,7 +49,7 @@ for d in sockets views public test; do rm -rf "$DEST/$d"; done
 echo "[dev-push] clean rebuild (TS -> dist/)..."
 # Drop stale compiled output so sources removed in the repo don't survive as .js in dist/.
 rm -rf "$DEST/dist"
-( cd "$DEST" && yarn install && yarn build )
+( cd "$DEST" && yarn install --frozen-lockfile && yarn build )
 
 echo "[dev-push] deploying nginx vhost to $NGINX_CONF_DIR..."
 # The vhost ships inside the dashboard dir, but nginx reads $NGINX_CONF_DIR; the bootstrap

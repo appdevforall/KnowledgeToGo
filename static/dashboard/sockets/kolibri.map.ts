@@ -3,7 +3,7 @@
 // Split out from kolibri.exec.ts for the same reason maps.socket.ts is split from
 // maps.exec.ts: there is no network, no SQLite and no native dependency here, so it
 // can be tested with `node --test` without building better-sqlite3 — which is
-// exactly what CI does with `npm ci --ignore-scripts`.
+// exactly what CI does with `yarn install --ignore-scripts`.
 //
 // Everything in this file encapsulates one specific trap in Kolibri's API.
 
