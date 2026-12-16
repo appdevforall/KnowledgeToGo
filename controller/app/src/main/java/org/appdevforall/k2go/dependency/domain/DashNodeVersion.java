@@ -9,13 +9,11 @@
  */
 package org.appdevforall.k2go.dependency.domain;
 
-import androidx.annotation.Nullable;
-
 public final class DashNodeVersion {
     private DashNodeVersion() {}
 
     /** True when {@code version} has a numeric major part, so it is a version and not junk. */
-    public static boolean isReadable(@Nullable String version) {
+    public static boolean isReadable(String version) {
         if (version == null) return false;
         String first = version.split("[-+]", 2)[0].split("\\.")[0].trim();
         try { Integer.parseInt(first); return true; } catch (NumberFormatException e) { return false; }
@@ -23,7 +21,7 @@ public final class DashNodeVersion {
 
     /** True when {@code version} is at least {@code min} ({major, minor, patch}). A null or junk version
      *  is below any minimum, so callers default to the safe path. */
-    public static boolean atLeast(@Nullable String version, int[] min) {
+    public static boolean atLeast(String version, int[] min) {
         if (version == null) return false;
         String[] p = version.split("[-+]", 2)[0].split("\\.");   // drop any "-beta" or "+build" suffix
         for (int i = 0; i < 3; i++) {

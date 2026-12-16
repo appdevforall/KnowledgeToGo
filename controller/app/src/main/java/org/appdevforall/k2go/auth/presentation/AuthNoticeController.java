@@ -36,6 +36,8 @@ import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
 import org.appdevforall.k2go.redesign.DashboardVersion;
 import org.appdevforall.k2go.util.AppExecutors;
+import org.appdevforall.k2go.dashboard.presentation.DashUpdateFailureDialog;
+import org.appdevforall.k2go.util.Snackbars;
 import org.appdevforall.k2go.system.data.PlatformEvidence;
 import org.appdevforall.k2go.system.domain.PlatformPresence;
 import org.appdevforall.k2go.ui.K2GoText;
@@ -55,7 +57,7 @@ public final class AuthNoticeController {
      * PlatformEvidence) is not asked. No retries: each status call is a sign-in, and a failed one
      * counts toward Calibre-Web's lock (3 a minute, 40 a day).
      */
-    public static void check(@NonNull Activity act, @NonNull Runnable openAuthentication) {
+    public static void check(@NonNull FragmentActivity act, @NonNull Runnable openAuthentication) {
         gatherStates(act, (states, unanswered) ->
                 show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication));
     }
@@ -70,7 +72,10 @@ public final class AuthNoticeController {
         gatherStates(act, (states, unanswered) -> {
             final List<String> factory = new ArrayList<>();
             for (PasswordState st : states) if (st.usesFactoryPassword()) factory.add(st.service);
-            if (factory.isEmpty()) return;   // already secured: nothing to change and nothing to say
+            // Not tried, but not known to be safe either: the card must not cover them.
+            final List<String> untried = new ArrayList<>(unanswered);
+            untried.addAll(SecurePasswordsUseCase.notKnownSafe(states));
+            if (factory.isEmpty() && untried.isEmpty()) return;   // already secured: nothing to say
             AppExecutors.get().io().execute(() -> {
                 final String installed = DashboardVersion.installed(act.getApplicationContext());
                 act.runOnUiThread(() -> {
@@ -82,11 +87,11 @@ public final class AuthNoticeController {
                         return;
                     }
                     final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
-                    final BrandDialog.Handle working = workingDialog(ctx);
+                    final BrandDialog.Handle working = factory.isEmpty() ? null : workingDialog(ctx);
                     SecurePasswordsViewModel.of(act).flow().randomize(factory, outcome -> {
-                        working.dismiss();
+                        if (working != null) working.dismiss();
                         if (act.isFinishing() || act.isDestroyed()) return;
-                        showSecureResult(act, ctx, outcome.withUnasked(unanswered), openAuthentication, true);
+                        showSecureResult(act, ctx, outcome.withUnasked(untried), openAuthentication, true);
                     });
                 });
             });
@@ -144,7 +149,19 @@ public final class AuthNoticeController {
                     .show();
             return;
         }
-        if (f.outcome != null) showSecureResult(act, ctx, f.outcome, openAuthentication, false);
+        final View root = act.findViewById(android.R.id.content);
+        if (f.kind == SecurePasswordsFlow.Kind.UPDATE_FAILED) {
+            DashUpdateFailureDialog.maybeShow(act);   // the reason; nothing shows after a cancel
+            Snackbars.make(root, R.string.k2go_auth_pw_err_failed).show();
+            return;
+        }
+        if (f.outcome.allConfirmed()) {
+            // The press was minutes ago: say it, and do not take the user away from the screen in use.
+            Snackbars.make(root, R.string.k2go_auth_pw_randomized)
+                    .setAction(R.string.k2go_auth_notice_open, v -> openAuthentication.run()).show();
+            return;
+        }
+        showSecureResult(act, ctx, f.outcome, openAuthentication, false);
     }
 
     private interface StatesReady { void onReady(@NonNull List<PasswordState> states, @NonNull List<String> unanswered); }
@@ -180,13 +197,11 @@ public final class AuthNoticeController {
         }
     }
 
-    private static void show(Activity act, AuthNotice notice, Runnable openAuthentication) {
+    private static void show(FragmentActivity act, AuthNotice notice, Runnable openAuthentication) {
         if (notice.kind == AuthNotice.Kind.NONE) return;
         ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
         if (notice.kind == AuthNotice.Kind.MISMATCH) {
-            List<String> names = new ArrayList<>();
-            for (String s : notice.services) names.add(AuthServices.productName(s));
-            String list = TextUtils.join(", ", names);
+            String list = names(notice.services);
             new BrandDialog(ctx)
                     .setTitle(R.string.k2go_auth_notice_mismatch_title)
                     .setMessage(act.getString(R.string.k2go_auth_notice_mismatch_msg, list))
@@ -195,15 +210,29 @@ public final class AuthNoticeController {
                     .show();
             return;
         }
+        AppExecutors.get().io().execute(() -> {
+            final boolean below = SecurePasswordsUseCase.next(DashboardVersion.installed(act.getApplicationContext()),
+                    SecurePasswordsUseCase.minimum()) == SecurePasswordsUseCase.Step.UPDATE_FIRST;
+            act.runOnUiThread(() -> {
+                if (!act.isFinishing() && !act.isDestroyed()) showFactory(act, ctx, notice, below, openAuthentication);
+            });
+        });
+    }
+
+    /** K2GO-658: on a box below the minimum, the reminder says before the press that it updates the dashboard. */
+    private static void showFactory(FragmentActivity act, Context ctx, AuthNotice notice, boolean below,
+                                    Runnable openAuthentication) {
         final List<String> affected = new ArrayList<>(notice.services);
-        if (!(act instanceof FragmentActivity)) return;   // always true for LibraryActivity; the reminder needs the ViewModel
+        final String risk = ctx.getString(R.string.k2go_auth_notice_factory_risk);
+        final String lines = !below ? risk : risk + "\n\n" + ctx.getString(R.string.k2go_auth_update_needed_fmt,
+                DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS));
         new BrandDialog(ctx)
                 .setTitle(R.string.k2go_auth_notice_factory_title)
                 .setMessage(R.string.k2go_auth_notice_factory_lead)
-                .setContentView(serviceList(ctx, notice.services, ctx.getString(R.string.k2go_auth_notice_factory_risk)))
+                .setContentView(serviceList(ctx, notice.services, lines))
                 // K2GO-649: one tap sets a strong random password for every affected service, then
                 // opens Settings > Authentication so the user can view and copy the new values.
-                .setPositive(R.string.k2go_auth_notice_resolve, () -> resolve((FragmentActivity) act, ctx, affected, openAuthentication))
+                .setPositive(R.string.k2go_auth_notice_resolve, () -> resolve(act, ctx, affected, openAuthentication))
                 .setNeutral(R.string.k2go_auth_notice_never, () -> confirmStop(ctx, () -> { }, () -> { }))
                 .setNeutralColor(R.color.k2go_warn_ink)   // allowed, but not advised
                 .setNegative(R.string.k2go_auth_notice_close, null)
@@ -216,7 +245,7 @@ public final class AuthNoticeController {
      *  on by itself at the end of the update; a service that did not confirm is named in a message. */
     private static void resolve(FragmentActivity act, Context ctx, List<String> services, Runnable openAuthentication) {
         final View anchor = act.findViewById(android.R.id.content);
-        SecurePasswords.request(act, anchor, SecurePasswordsFlow.Origin.RESOLVE, services, now -> {
+        SecurePasswords.request(act, anchor, services, now -> {
             final BrandDialog.Handle working = workingDialog(ctx);
             SecurePasswordsViewModel.of(act).flow().randomize(now, outcome -> {
                 working.dismiss();

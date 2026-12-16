@@ -2,11 +2,8 @@ package org.appdevforall.k2go.auth.domain;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-
-import androidx.annotation.NonNull;
 
 import org.junit.Test;
 
@@ -43,17 +40,18 @@ public class SecurePasswordsFlowTest {
     private static final class Rec implements SecurePasswordsFlow.Listener {
         SecurePasswordsFlow.Finished finished;
         int finishedCount;
-        int updatingCount;
-        @Override public void onUpdating(@NonNull SecurePasswordsFlow.Origin o, @NonNull List<String> s) { updatingCount++; }
+        List<String> waiting;
+        @Override public void onWaiting(List<String> s) { waiting = s; }
         @Override public void onFinished(SecurePasswordsFlow.Finished f) { finished = f; finishedCount++; }
     }
 
     @Test public void everyCallFailingIsNotAProtectedBox() {
         FakeRepo repo = new FakeRepo();   // every answer is a failure (a 404 on a box before 1.6.9)
         Rec rec = new Rec();
-        new SecurePasswordsFlow(repo, rec, MIN).secureNow(SecurePasswordsFlow.Origin.RESOLVE, Arrays.asList("kolibri", "forgejo"));
-        assertFalse(rec.finished.outcome.allConfirmed());
-        assertEquals(Arrays.asList("kolibri", "forgejo"), rec.finished.outcome.notConfirmed);
+        SecureOutcome[] out = {null};
+        new SecurePasswordsFlow(repo, rec, MIN).randomize(Arrays.asList("kolibri", "forgejo"), o -> out[0] = o);
+        assertFalse(out[0].allConfirmed());
+        assertEquals(Arrays.asList("kolibri", "forgejo"), out[0].notConfirmed);
     }
 
     @Test public void aFailureDoesNotStopTheRestAndIsNamed() {
@@ -61,19 +59,20 @@ public class SecurePasswordsFlowTest {
         repo.answer.put("kolibri", true);
         repo.answer.put("forgejo", true);   // "calibreweb" fails
         Rec rec = new Rec();
-        new SecurePasswordsFlow(repo, rec, MIN).secureNow(SecurePasswordsFlow.Origin.RESOLVE,
-                Arrays.asList("kolibri", "calibreweb", "forgejo"));
+        SecureOutcome[] out = {null};
+        new SecurePasswordsFlow(repo, rec, MIN).randomize(Arrays.asList("kolibri", "calibreweb", "forgejo"), o -> out[0] = o);
         assertEquals(Arrays.asList("kolibri", "calibreweb", "forgejo"), repo.calls);   // in order, one at a time
-        assertEquals(Arrays.asList("kolibri", "forgejo"), rec.finished.outcome.confirmed);
-        assertEquals(Arrays.asList("calibreweb"), rec.finished.outcome.notConfirmed);
+        assertEquals(Arrays.asList("kolibri", "forgejo"), out[0].confirmed);
+        assertEquals(Arrays.asList("calibreweb"), out[0].notConfirmed);
     }
 
     @Test public void notVerifiedIsNotConfirmed() {
         FakeRepo repo = new FakeRepo();
         repo.answer.put("kolibri", false);
         Rec rec = new Rec();
-        new SecurePasswordsFlow(repo, rec, MIN).secureNow(SecurePasswordsFlow.Origin.SCREEN, Arrays.asList("kolibri"));
-        assertFalse(rec.finished.outcome.allConfirmed());
+        SecureOutcome[] out = {null};
+        new SecurePasswordsFlow(repo, rec, MIN).randomize(Arrays.asList("kolibri"), o -> out[0] = o);
+        assertFalse(out[0].allConfirmed());
     }
 
     @Test public void updateDoneAndNewEnoughGoesOnOnce() {
@@ -81,7 +80,7 @@ public class SecurePasswordsFlowTest {
         repo.answer.put("kolibri", true);
         Rec rec = new Rec();
         SecurePasswordsFlow flow = new SecurePasswordsFlow(repo, rec, MIN);
-        flow.updateStarted(SecurePasswordsFlow.Origin.RESOLVE, Arrays.asList("kolibri"));
+        flow.updateStarted(Arrays.asList("kolibri"));
         assertTrue(flow.isUpdating());
         flow.updateEnded(true, "1.6.9");
         assertFalse(flow.isUpdating());
@@ -96,7 +95,7 @@ public class SecurePasswordsFlowTest {
         FakeRepo repo = new FakeRepo();
         Rec rec = new Rec();
         SecurePasswordsFlow flow = new SecurePasswordsFlow(repo, rec, MIN);
-        flow.updateStarted(SecurePasswordsFlow.Origin.SCREEN, Arrays.asList("kolibri"));
+        flow.updateStarted(Arrays.asList("kolibri"));
         flow.updateEnded(true, "1.6.8");
         assertEquals(SecurePasswordsFlow.Kind.NOT_REACHED, rec.finished.kind);
         assertTrue(repo.calls.isEmpty());
@@ -107,10 +106,11 @@ public class SecurePasswordsFlowTest {
         FakeRepo repo = new FakeRepo();
         Rec rec = new Rec();
         SecurePasswordsFlow flow = new SecurePasswordsFlow(repo, rec, MIN);
-        flow.updateStarted(SecurePasswordsFlow.Origin.RESOLVE, Arrays.asList("kolibri"));
+        flow.updateStarted(Arrays.asList("kolibri"));
         flow.updateEnded(false, "1.6.9");
-        assertNull(rec.finished);
-        assertEquals(1, rec.finishedCount);
+        assertEquals(SecurePasswordsFlow.Kind.UPDATE_FAILED, rec.finished.kind);
+        assertNull(rec.finished.outcome);
+        assertFalse(flow.isUpdating());
         assertTrue(repo.calls.isEmpty());
     }
 
@@ -120,11 +120,11 @@ public class SecurePasswordsFlowTest {
         repo.answer.put("forgejo", true);
         Rec rec = new Rec();
         SecurePasswordsFlow flow = new SecurePasswordsFlow(repo, rec, MIN);
-        flow.updateStarted(SecurePasswordsFlow.Origin.RESOLVE, Arrays.asList("kolibri"));
-        flow.updateStarted(SecurePasswordsFlow.Origin.SCREEN, Arrays.asList("kolibri", "forgejo"));
+        flow.updateStarted(Arrays.asList("kolibri"));
+        flow.updateStarted(Arrays.asList("kolibri", "forgejo"));
+        assertEquals(Arrays.asList("kolibri", "forgejo"), rec.waiting);
         flow.updateEnded(true, "1.7.0");
-        assertNotNull(rec.finished);
-        assertEquals(SecurePasswordsFlow.Origin.RESOLVE, rec.finished.origin);   // the first asker owns it
+        assertEquals(1, rec.finishedCount);
         assertEquals(Arrays.asList("kolibri", "forgejo"), repo.calls);
     }
 

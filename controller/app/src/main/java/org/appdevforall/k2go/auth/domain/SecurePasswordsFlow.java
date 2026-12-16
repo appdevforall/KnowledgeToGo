@@ -12,9 +12,6 @@
  */
 package org.appdevforall.k2go.auth.domain;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import org.appdevforall.k2go.dependency.domain.DashNodeVersion;
 
 import java.util.ArrayList;
@@ -23,39 +20,33 @@ import java.util.List;
 
 public final class SecurePasswordsFlow {
 
-    /** Who asked: the reminder button on Home, or the screen of one service. */
-    public enum Origin { RESOLVE, SCREEN }
-
-    /** SECURED: the calls ran (see the outcome). NOT_REACHED: the update ended but the version is still below the minimum. */
-    public enum Kind { SECURED, NOT_REACHED }
+    /** SECURED: the calls ran (see the outcome). NOT_REACHED: the update ended but the version is still below
+     *  the minimum. UPDATE_FAILED: the update failed or was cancelled. Only SECURED has an outcome. */
+    public enum Kind { SECURED, NOT_REACHED, UPDATE_FAILED }
 
     public static final class Finished {
-        public final Origin origin;
         public final Kind kind;
-        public final List<String> services;
-        @Nullable public final SecureOutcome outcome;
+        /** null unless {@link Kind#SECURED}. */
+        public final SecureOutcome outcome;
 
-        Finished(Origin origin, Kind kind, List<String> services, @Nullable SecureOutcome outcome) {
-            this.origin = origin;
+        Finished(Kind kind, SecureOutcome outcome) {
             this.kind = kind;
-            this.services = Collections.unmodifiableList(new ArrayList<>(services));
             this.outcome = outcome;
         }
     }
 
+    /** The wait for an update, start to end. Each wait ends with one {@link #onFinished}. */
     public interface Listener {
-        void onUpdating(@NonNull Origin origin, @NonNull List<String> services);
-        /** {@code finished} is null when the update ended with no result (error or cancelled): back to idle. */
-        void onFinished(@Nullable Finished finished);
+        void onWaiting(List<String> services);
+        void onFinished(Finished finished);
     }
 
-    public interface Done { void onDone(@NonNull SecureOutcome outcome); }
+    public interface Done { void onDone(SecureOutcome outcome); }
 
     private final PasswordRepository repo;
     private final Listener listener;
     private final int[] min;
-    @Nullable private Origin pendingOrigin;
-    @Nullable private List<String> pending;
+    private List<String> pending;
 
     public SecurePasswordsFlow(PasswordRepository repo, Listener listener, int[] min) {
         this.repo = repo;
@@ -67,7 +58,7 @@ public final class SecurePasswordsFlow {
 
     /** Randomizes each service in order (one at a time, to respect each service's own lock) and reports
      *  which ones confirmed. A failure does not stop the rest. Callbacks run on the main thread. */
-    public void randomize(@NonNull List<String> services, @NonNull Done done) {
+    public void randomize(List<String> services, Done done) {
         step(new ArrayList<>(services), 0, new ArrayList<>(), new ArrayList<>(), done);
     }
 
@@ -86,34 +77,25 @@ public final class SecurePasswordsFlow {
         });
     }
 
-    /** Randomizes now and reports the result to the listener. */
-    public void secureNow(@NonNull Origin origin, @NonNull List<String> services) {
-        randomize(services, outcome -> listener.onFinished(new Finished(origin, Kind.SECURED, services, outcome)));
-    }
-
     /** The update started (or an update that was already running is joined). The services wait for its end. */
-    public void updateStarted(@NonNull Origin origin, @NonNull List<String> services) {
-        if (pending == null) {
-            pending = new ArrayList<>();
-            pendingOrigin = origin;
-        }
+    public void updateStarted(List<String> services) {
+        if (pending == null) pending = new ArrayList<>();
         for (String s : services) if (!pending.contains(s)) pending.add(s);
-        listener.onUpdating(pendingOrigin, new ArrayList<>(pending));
+        listener.onWaiting(Collections.unmodifiableList(new ArrayList<>(pending)));
     }
 
     /** The update ended. {@code installedNow} is read again from the box files: "done" can come with
      *  the old version when the source sync was incomplete. */
-    public void updateEnded(boolean done, @Nullable String installedNow) {
+    public void updateEnded(boolean done, String installedNow) {
         if (pending == null) return;
         final List<String> services = pending;
-        final Origin origin = pendingOrigin;
         pending = null;
-        pendingOrigin = null;
-        if (!done) { listener.onFinished(null); return; }
-        if (!DashNodeVersion.atLeast(installedNow, min)) {
-            listener.onFinished(new Finished(origin, Kind.NOT_REACHED, services, null));
-            return;
+        if (!done) {
+            listener.onFinished(new Finished(Kind.UPDATE_FAILED, null));
+        } else if (!DashNodeVersion.atLeast(installedNow, min)) {
+            listener.onFinished(new Finished(Kind.NOT_REACHED, null));
+        } else {
+            randomize(services, outcome -> listener.onFinished(new Finished(Kind.SECURED, outcome)));
         }
-        secureNow(origin, services);
     }
 }

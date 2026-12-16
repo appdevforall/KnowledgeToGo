@@ -13,7 +13,6 @@ package org.appdevforall.k2go.auth.presentation;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -28,14 +27,7 @@ import java.util.List;
 
 public final class SecurePasswordsViewModel extends ViewModel implements SecurePasswordsFlow.Listener {
 
-    /** What the UI draws while an update runs: which services wait, and who asked. */
-    public static final class Updating {
-        public final SecurePasswordsFlow.Origin origin;
-        public final List<String> services;
-        Updating(SecurePasswordsFlow.Origin origin, List<String> services) { this.origin = origin; this.services = services; }
-    }
-
-    private final MutableLiveData<Updating> updating = new MutableLiveData<>(null);
+    private final MutableLiveData<List<String>> waiting = new MutableLiveData<>(null);
     private final MutableLiveData<SecurePasswordsFlow.Finished> finished = new MutableLiveData<>(null);
     private final SecurePasswordsFlow flow;
     private final DashboardUpdateEvents events;
@@ -47,21 +39,19 @@ public final class SecurePasswordsViewModel extends ViewModel implements SecureP
 
     public SecurePasswordsFlow flow() { return flow; }
 
-    /** Non-null while a dashboard update runs for a password request. */
-    public LiveData<Updating> updating() { return updating; }
+    /** The services that wait for a dashboard update, or null when nothing waits. A screen that shows a
+     *  service reads its state from the box again when the wait ends. */
+    public LiveData<List<String>> waiting() { return waiting; }
 
-    /** The last result, until the screen that owns it calls {@link #consumeFinished()}. */
+    /** The end of a wait. Only LibraryActivity takes it ({@link #consumeFinished()}), so one place speaks. */
     public LiveData<SecurePasswordsFlow.Finished> finished() { return finished; }
 
     public void consumeFinished() { finished.setValue(null); }
 
-    @Override public void onUpdating(@NonNull SecurePasswordsFlow.Origin origin, @NonNull List<String> services) {
-        finished.setValue(null);
-        updating.setValue(new Updating(origin, services));
-    }
+    @Override public void onWaiting(List<String> services) { waiting.setValue(services); }
 
-    @Override public void onFinished(@Nullable SecurePasswordsFlow.Finished f) {
-        updating.setValue(null);
+    @Override public void onFinished(SecurePasswordsFlow.Finished f) {
+        waiting.setValue(null);
         finished.setValue(f);
     }
 

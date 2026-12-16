@@ -483,15 +483,30 @@ public class SettingsSubFragment extends Fragment {
         final java.util.Map<String, Boolean> hasAccount = new java.util.HashMap<>();
         final java.util.concurrent.atomic.AtomicReference<java.util.function.Consumer<Boolean>> setLocked =
                 new java.util.concurrent.atomic.AtomicReference<>();
+        // K2GO-658: the reminder sends the user here while a dashboard update runs; say what the app waits for.
+        final TextView waitLine = K2GoText.body(ctx, getString(R.string.k2go_auth_update_running), R.color.k2go_teal);
+        waitLine.setVisibility(View.GONE);
+        androidx.core.view.ViewCompat.setAccessibilityLiveRegion(waitLine,
+                androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(-1, -2);
+        wlp.topMargin = SettingsUi.dp(ctx, 8);
+        list.addView(waitLine, wlp);
+        final java.util.List<Runnable> askAgain = new java.util.ArrayList<>();
         for (String id : services) {
-            authServiceRow(ctx, list, id, getString(org.appdevforall.k2go.auth.presentation.AuthScreenNames.of(id)),
+            askAgain.add(authServiceRow(ctx, list, id, getString(org.appdevforall.k2go.auth.presentation.AuthScreenNames.of(id)),
                     org.appdevforall.k2go.auth.domain.AuthServices.productName(id), has -> {
                         hasAccount.put(id, has);
                         if (hasAccount.size() == services.size() && setLocked.get() != null) {
                             setLocked.get().accept(!hasAccount.containsValue(true));
                         }
-                    });
+                    }));
         }
+        org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(requireActivity()).waiting()
+                .observe(getViewLifecycleOwner(), w -> {
+                    boolean ended = w == null && waitLine.getVisibility() == View.VISIBLE;
+                    waitLine.setVisibility(w == null ? View.GONE : View.VISIBLE);
+                    if (ended) for (Runnable r : askAgain) r.run();
+                });
         setLocked.set(factoryReminderRow(ctx, list));   // before any answer: the answers come on a later main-thread turn
     }
 
@@ -539,8 +554,9 @@ public class SettingsSubFragment extends Fragment {
 
     /** A navigable row per service with a state badge (Default / Custom / Not running / Not
      *  installed). A service that does not answer is dimmed, and a tap asks only that service again:
-     *  no timer, and no new sign-in to the other services (a failed one counts toward a lock). */
-    private void authServiceRow(Context ctx, LinearLayout list, String service, String name, String platform,
+     *  no timer, and no new sign-in to the other services (a failed one counts toward a lock).
+     *  Returns the action that asks this service again. */
+    private Runnable authServiceRow(Context ctx, LinearLayout list, String service, String name, String platform,
                                 java.util.function.Consumer<Boolean> hasAccount) {
         LinearLayout row = new LinearLayout(ctx);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -621,6 +637,7 @@ public class SettingsSubFragment extends Fragment {
             });
         };
         resolve[0].run();
+        return resolve[0];
     }
 
     /** Style + reveal the service state badge (Default / Custom / Not installed). */

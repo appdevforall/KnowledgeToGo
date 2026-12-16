@@ -17,7 +17,6 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 
 import org.appdevforall.k2go.R;
-import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
 import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
 import org.appdevforall.k2go.redesign.DashboardRebuild;
@@ -38,15 +37,14 @@ public final class SecurePasswords {
 
     /** The installed version is a file read, so it runs off the main thread. */
     public static void request(@NonNull FragmentActivity act, @NonNull View anchor,
-                               @NonNull SecurePasswordsFlow.Origin origin, @NonNull List<String> services,
-                               @NonNull Immediate immediate, @NonNull Waiting waiting) {
+                               @NonNull List<String> services, @NonNull Immediate immediate, @NonNull Waiting waiting) {
         final SecurePasswordsViewModel vm = SecurePasswordsViewModel.of(act);
         final List<String> asked = new ArrayList<>(services);
         AppExecutors.get().io().execute(() -> {
             final String installed = DashboardVersion.installed(act.getApplicationContext());
             act.runOnUiThread(() -> {
                 if (act.isFinishing() || act.isDestroyed()) return;
-                if (vm.flow().isUpdating()) { vm.flow().updateStarted(origin, asked); waiting.run(); return; }   // join the running one
+                if (vm.flow().isUpdating()) { vm.flow().updateStarted(asked); waiting.run(); return; }   // join the running one
                 if (SecurePasswordsUseCase.next(installed, SecurePasswordsUseCase.minimum())
                         == SecurePasswordsUseCase.Step.RANDOMIZE) {
                     immediate.run(asked);
@@ -56,7 +54,7 @@ public final class SecurePasswords {
                 DashboardRebuild.startForFeature(act, anchor,
                         act.getString(R.string.k2go_auth_update_offline_msg_fmt, label),
                         act.getString(R.string.k2go_auth_update_metered_msg),
-                        () -> { vm.flow().updateStarted(origin, asked); waiting.run(); });
+                        () -> { vm.flow().updateStarted(asked); waiting.run(); });
             });
         });
     }
