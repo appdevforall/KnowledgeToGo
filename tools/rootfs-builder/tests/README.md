@@ -10,6 +10,7 @@ directory and fixtures.
     tests/
       maps/fqr/          - maps Full Quality Region (FQR) contract (K2GO-566)
       kiwix/arch/        - kiwix-tools build follows the userland arch (32-bit libraries)
+      kiwix/old-engine/  - the pages of the real kiwix-tools release need no new part of import.meta (K2GO-659)
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
       privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
       kernel/min-kernel/ - unit tests of min_kernel_scan.py, the minimum kernel check (K2GO-613)
@@ -41,7 +42,8 @@ Probes: the identity step of the first start, nginx (front page, and an access l
 line with no client address, User-Agent or X-Forwarded-For, K2GO-626), dash-node (`/system/version`,
 `tools/dashboard-smoketest.sh`, `POST /maps/estimate`), the seeded admin accounts
 through dash-node (Kolibri, Calibre-Web, Forgejo), conex-core, Kolibri, Calibre-Web,
-Forgejo and Kiwix.
+Forgejo and Kiwix (with `../kiwix_old_engine_check.py`, which confirms on the image what
+`kiwix/old-engine/` checks before the bake, K2GO-659).
 
 Developer kit content (K2GO-657): `../kit_content_check.py` reads over HTTP what the
 image serves at `/code/`, `/code-addons/` and `/code-assets/`: the page, the catalog

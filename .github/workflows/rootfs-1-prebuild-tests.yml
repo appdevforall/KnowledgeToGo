@@ -74,6 +74,19 @@ jobs:
           echo "KIWIX_DEFAULTS_YML=/tmp/iiab/roles/kiwix/defaults/main.yml" >> "$GITHUB_ENV"
           echo "CODE_DEFAULTS_YML=/tmp/iiab/roles/code/defaults/main.yml" >> "$GITHUB_ENV"
 
+      # K2GO-659: the kiwix-tools release that the role takes (the newest one), as the x86_64 build that
+      # runs here: every build has the same pages. nginx puts our dash-node-nginx.conf in front of it.
+      - name: Fetch the kiwix-tools release of the bake
+        run: |
+          set -euo pipefail
+          base="$(sed -n 's/^kiwix_base_url: *\([^ ]*\).*/\1/p' "$KIWIX_DEFAULTS_YML")"
+          mkdir -p /tmp/kiwix
+          curl -fsSL --retry 3 -o /tmp/kiwix.tar.gz "${base}kiwix-tools_linux-x86_64.tar.gz"
+          tar -xzf /tmp/kiwix.tar.gz -C /tmp/kiwix --strip-components=1
+          /tmp/kiwix/kiwix-serve --version | head -n 1
+          command -v nginx >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq nginx-light; }
+          echo "KIWIX_SERVE=/tmp/kiwix/kiwix-serve" >> "$GITHUB_ENV"
+
       - name: Contract tests (real + patched upstream)
         run: |
           set -euo pipefail
