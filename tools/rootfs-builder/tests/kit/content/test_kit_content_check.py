@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+# K2GO-657: unit tests of kit_content_check.py, the bake check of the developer kit content. Each
+# test builds a small kit, serves it on localhost, breaks one thing, and reads the result. The
+# first broken case is the defect of 2026-12: the page loads v2/catalog.json, the box has only v1.
+import contextlib
+import hashlib
+import http.server
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+import zipfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+import kit_content_check  # noqa: E402
+
+CODE_PAGE = ('<html><script defer src="static/js/main.js"></script><select><option value="en">English'
+             '</option><option value="es">Espanol</option></select><div id="content"></div></html>')
+CODE_TEXT = '# Text\n<a href="static/apk/CodeOnTheGo-latest.apk">Download</a>\n<!-- <a href="static/apk/x.apk"> -->\n'
+ADDONS_PAGE = ('<html><link rel="stylesheet" href="https://fonts.example/css"><link rel="stylesheet" '
+               'href="assets/styles.css"><script type="module" src="assets/app.js"></script></html>')
+PNG = b"\x89PNG fake"
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def put(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data if isinstance(data, bytes) else data.encode())
+
+
+class KitTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.www = os.path.join(self.root, "library/www")
+        self.vars("code_enabled: True\ncode_addons_enabled: True\ncode_assets_enabled: True\n")
+        self.make_kit()
+        server = http.server.ThreadingHTTPServer(
+            ("127.0.0.1", 0), lambda *a: Quiet(*a, directory=self.www))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.base = f"http://127.0.0.1:{server.server_port}"
+
+    def vars(self, text):
+        put(os.path.join(self.root, "etc/iiab/local_vars.yml"), text)
+
+    def path(self, rel):
+        return os.path.join(self.www, rel)
+
+    def make_kit(self):
+        put(self.path("code/index.html"), CODE_PAGE)
+        put(self.path("code/static/js/main.js"), "let path = `static/content/${lang}.md`;")
+        for lang in ("en", "es"):
+            put(self.path(f"code/static/content/{lang}.md"), CODE_TEXT)
+        apk = io.BytesIO()
+        with zipfile.ZipFile(apk, "w") as z:
+            z.writestr("AndroidManifest.xml", "x" * 500)
+        put(self.path("code/static/apk/CodeOnTheGo-latest.apk"), apk.getvalue())
+
+        put(self.path("code-addons/index.html"), ADDONS_PAGE)
+        put(self.path("code-addons/assets/styles.css"), "body{}")
+        put(self.path("code-addons/assets/app.js"), '// v1 stays for the app\nfetch("v2/catalog.json").then()')
+        self.catalog = {"addons": [self.addon("one", "cgp", True), self.addon("two", "cgt", False)]}
+        self.write_catalog()
+
+        put(self.path("code-assets/release/a.zip.br"), b"asset")
+        put(self.path("code-assets/release/a.zip.br.md5"), hashlib.md5(b"asset").hexdigest() + "  a.zip.br\n")
+        put(self.path("code-assets/index.html"), '<html><a class="dl" href="release/a.zip.br" download>Get</a></html>')
+
+    def addon(self, slug, ext, tarball):
+        base = "/code-addons"
+        put(self.path(f"code-addons/p/{slug}.png"), PNG)
+        put(self.path(f"code-addons/p/{slug}-night.png"), PNG)
+        put(self.path(f"code-addons/p/{slug}.html"), "<html></html>")
+        out = {"slug": slug, "name": slug, "type": "plugin", "summary": "s", "version": "1", "tags": [],
+               "iconUrl": f"{base}/p/{slug}.png", "iconDarkUrl": f"{base}/p/{slug}-night.png",
+               "pageUrl": f"{base}/p/{slug}.html"}
+        files = [("download", f"dl/{slug}.{ext}")] + ([("sourceTarball", f"src/{slug}.tar.gz")] if tarball else [])
+        for key, rel in files:
+            data = f"{slug} {key}".encode()
+            put(self.path(f"code-addons/{rel}"), data)
+            out[key] = {"url": f"{base}/{rel}", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        return out
+
+    def write_catalog(self, rel="v2/catalog.json"):
+        put(self.path(f"code-addons/{rel}"), json.dumps(self.catalog))
+
+    def check(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = kit_content_check.main(["--root", self.root, "--base-url", self.base])
+        return rc, out.getvalue()
+
+    def assert_only_fails(self, part, *words):
+        rc, out = self.check()
+        self.assertEqual(rc, 1, out)
+        fails = [line for line in out.splitlines() if not line.startswith("OK ")]
+        self.assertEqual(len(fails), 1, out)
+        self.assertTrue(fails[0].startswith(f"FAIL {part}: "), out)
+        for word in words:
+            self.assertIn(word, fails[0])
+
+    def test_whole_kit_passes(self):
+        rc, out = self.check()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("OK add-ons: 2 add-ons from /code-addons/v2/catalog.json, 9 files", out)
+        self.assertEqual(out.count("OK "), 3, out)
+
+    # --- add-ons ---
+    def test_page_loads_a_catalog_that_was_not_mirrored(self):
+        os.rename(self.path("code-addons/v2"), self.path("code-addons/v1"))
+        self.assert_only_fails("add-ons", "the page cannot load its catalog", "v2/catalog.json", "404")
+
+    def test_empty_catalog(self):
+        self.catalog = {"addons": []}
+        self.write_catalog()
+        self.assert_only_fails("add-ons", "lists no add-ons")
+
+    def test_catalog_with_another_format(self):
+        self.catalog = {"items": self.catalog["addons"]}
+        self.write_catalog()
+        self.assert_only_fails("add-ons", "not a catalog")
+
+    def test_page_loads_its_data_in_another_way(self):
+        put(self.path("code-addons/assets/app.js"), "fetch(CATALOG_URL)")
+        self.assert_only_fails("add-ons", "no JSON file")
+
+    def test_item_without_a_field_that_the_page_shows(self):
+        del self.catalog["addons"][1]["tags"]
+        self.write_catalog()
+        self.assert_only_fails("add-ons", "two has no tags")
+
+    def test_missing_download(self):
+        os.remove(self.path("code-addons/dl/two.cgt"))
+        self.assert_only_fails("add-ons", "dl/two.cgt", "404")
+
+    def test_changed_download(self):
+        put(self.path("code-addons/dl/one.cgp"), b"one downloaX")
+        self.assert_only_fails("add-ons", "dl/one.cgp", "sha256")
+
+    def test_empty_icon(self):
+        put(self.path("code-addons/p/one.png"), b"")
+        self.assert_only_fails("add-ons", "p/one.png is empty")
+
+    def test_file_outside_the_box(self):
+        self.catalog["addons"][0]["download"]["url"] = "https://addons.example.org/dl/one.cgp"
+        self.write_catalog()
+        self.assert_only_fails("add-ons", "one: download is not in the box")
+
+    def test_missing_shell_asset(self):
+        os.remove(self.path("code-addons/assets/styles.css"))
+        self.assert_only_fails("add-ons", "assets/styles.css", "404")
+
+    # --- Code on the Go ---
+    def test_apk_is_a_web_page(self):
+        put(self.path("code/static/apk/CodeOnTheGo-latest.apk"), "<html>Not found</html>")
+        self.assert_only_fails("Code on the Go", "not a complete APK")
+
+    def test_apk_is_cut_off(self):
+        path = self.path("code/static/apk/CodeOnTheGo-latest.apk")
+        with open(path, "rb") as f:
+            data = f.read()
+        put(path, data[:-30])
+        self.assert_only_fails("Code on the Go", "not a complete APK")
+
+    def test_text_is_missing(self):
+        os.remove(self.path("code/static/content/es.md"))
+        self.assert_only_fails("Code on the Go", "static/content/es.md", "404")
+
+    def test_text_links_no_apk(self):
+        put(self.path("code/static/content/en.md"), "# Text\n")
+        self.assert_only_fails("Code on the Go", "links no APK")
+
+    # --- build assets ---
+    def test_asset_is_missing(self):
+        os.remove(self.path("code-assets/release/a.zip.br"))
+        self.assert_only_fails("build assets", "release/a.zip.br", "404")
+
+    def test_asset_has_another_md5(self):
+        put(self.path("code-assets/release/a.zip.br"), b"other")
+        self.assert_only_fails("build assets", "md5")
+
+    def test_page_lists_nothing(self):
+        put(self.path("code-assets/index.html"), "<html></html>")
+        self.assert_only_fails("build assets", "lists no downloads")
+
+    # --- which parts the image has ---
+    def test_only_the_parts_of_the_tier(self):
+        self.vars("code_enabled: False\ncode_enabled: True\ncode_addons_enabled: False\n")
+        shutil.rmtree(self.path("code-addons"))
+        shutil.rmtree(self.path("code-assets"))
+        rc, out = self.check()
+        self.assertEqual((rc, out.count("OK "), out.count("Code on the Go")), (0, 1, 1), out)
+
+    def test_enabled_part_that_was_not_installed(self):
+        shutil.rmtree(self.path("code-assets"))
+        self.assert_only_fails("build assets", "/code-assets/", "404")
+
+    def test_served_part_that_the_variables_do_not_enable(self):
+        self.vars("code_enabled: True\n")
+        put(os.path.join(self.root, "etc/nginx/conf.d/code-addons-nginx.conf"), "location {}")
+        self.write_catalog("v1/catalog.json")
+        os.remove(self.path("code-addons/v2/catalog.json"))
+        self.assert_only_fails("add-ons", "v2/catalog.json")
+
+    def test_image_without_the_kit(self):
+        self.vars("matomo_enabled: True\n")
+        rc, out = self.check()
+        self.assertEqual((rc, "no part of the kit" in out), (0, True), out)
+
+    def test_unreadable_variables(self):
+        os.remove(os.path.join(self.root, "etc/iiab/local_vars.yml"))
+        rc, out = self.check()
+        self.assertEqual((rc, out.startswith("FAIL kit: ")), (1, True), out)
+
+
+if __name__ == "__main__":
+    unittest.main()

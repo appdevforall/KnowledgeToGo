@@ -175,6 +175,16 @@ smoke_rootfs() {
     fi
   fi
 
+  # K2GO-657: the developer kit (Code on the Go, add-ons, build assets) serves its content. The check
+  # reads from the image which parts it has, and prints one OK or FAIL line for each.
+  local kit line; kit="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kit_content_check.py" --root "$root" 2>&1)" || true
+  while IFS= read -r line; do
+    case "$line" in
+      "OK "*) s_ok "kit: ${line#OK }" ;;
+      *)      s_fail "kit: ${line#FAIL }" ;;
+    esac
+  done <<<"$kit"
+
   # pdsm start failed when its proot is gone: proot then ends every service with it.
   if kill -0 "$bgpid" 2>/dev/null; then s_ok "pdsm start: the box proot is still up"
   else s_fail "pdsm start: the box proot exited (see ${slog##*/})"; fi
