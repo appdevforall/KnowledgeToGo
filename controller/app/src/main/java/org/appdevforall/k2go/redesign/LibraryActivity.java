@@ -1088,11 +1088,11 @@ public class LibraryActivity extends AppCompatActivity
 
     /** K2GO-658: a password request waited for a dashboard update: when the wait ends, say what happened. */
     private void observeSecurePasswords() {
-        final org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel vm =
-                org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(this);
-        vm.finished().observe(this, f -> {
+        final org.appdevforall.k2go.auth.data.SecurePasswordsRequests requests =
+                org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(this);
+        requests.finished().observe(this, f -> {
             if (f == null) return;
-            vm.consumeFinished();
+            requests.consumeFinished();
             org.appdevforall.k2go.auth.presentation.AuthNoticeController.showFinished(this, f, this::openAuthentication);
         });
     }
@@ -1242,13 +1242,6 @@ public class LibraryActivity extends AppCompatActivity
     @Override
     public void onBackPressed() {
         if (installing && !gateDismissed) { moveTaskToBack(true); return; }
-        // K2GO-658: before Android 12, Back on Home finishes this activity, and a password request that
-        // waits for a dashboard update ends with it. Keep it: leave the app without finishing.
-        if (isTaskRoot() && !getOnBackPressedDispatcher().hasEnabledCallbacks()
-                && org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(this).waiting().getValue() != null) {
-            moveTaskToBack(true);
-            return;
-        }
         super.onBackPressed();
     }
 

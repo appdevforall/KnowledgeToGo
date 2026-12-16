@@ -133,6 +133,10 @@ public final class DashboardRebuild {
             Snackbars.make(anchor, org.appdevforall.k2go.util.BusyMessage.resFor(act)).show();
             return;
         }
+        if (!org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(act)) {
+            Snackbars.make(anchor, R.string.k2go_netpolicy_offline).show();
+            return;
+        }
         org.appdevforall.k2go.dashboard.presentation.LowMemoryGate.guard(act, () -> {
             final Context app = act.getApplicationContext();
             final Handler main = new Handler(Looper.getMainLooper());

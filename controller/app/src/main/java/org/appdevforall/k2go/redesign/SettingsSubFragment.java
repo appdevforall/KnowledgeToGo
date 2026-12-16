@@ -502,7 +502,7 @@ public class SettingsSubFragment extends Fragment {
                     }));
         }
         final java.util.List<String> waited = new java.util.ArrayList<>();
-        org.appdevforall.k2go.auth.presentation.SecurePasswordsViewModel.of(requireActivity()).waiting()
+        org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(requireActivity()).waiting()
                 .observe(getViewLifecycleOwner(), w -> {
                     waitLine.setVisibility(w == null ? View.GONE : View.VISIBLE);
                     if (w == null) for (String id : waited) askAgain.get(id).run();   // only these: a status is a sign-in

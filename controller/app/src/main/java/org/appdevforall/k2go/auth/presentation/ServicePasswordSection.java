@@ -34,12 +34,10 @@ import com.google.android.material.button.MaterialButton;
 
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.auth.data.CredentialsClient;
+import org.appdevforall.k2go.auth.data.SecurePasswordsRequests;
 import org.appdevforall.k2go.auth.domain.PasswordRule;
 import org.appdevforall.k2go.auth.domain.PasswordState;
-import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
-import org.appdevforall.k2go.redesign.DashboardVersion;
-import org.appdevforall.k2go.util.AppExecutors;
 import org.appdevforall.k2go.ui.K2GoInputs;
 import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
@@ -110,21 +108,21 @@ public final class ServicePasswordSection {
 
         // K2GO-658: below the minimum dash-node the button stays on and updates the dashboard first.
         final FragmentActivity act = host.requireActivity();
-        final SecurePasswordsViewModel secure = SecurePasswordsViewModel.of(act);
+        final SecurePasswordsRequests secure = SecurePasswordsRequests.of(act);
         final boolean[] belowMin = {false};
         final boolean[] waiting = {false};
         final Runnable[] redraw = {null};
-        final Runnable readVersion = () -> AppExecutors.get().io().execute(() -> {
-            boolean below = SecurePasswordsUseCase.next(DashboardVersion.installed(ctx.getApplicationContext()),
-                    SecurePasswordsUseCase.minimum()) == SecurePasswordsUseCase.Step.UPDATE_FIRST;
-            act.runOnUiThread(() -> {
-                belowMin[0] = below;
-                if (host.isAdded() && redraw[0] != null) redraw[0].run();
-            });
+        final Runnable readVersion = () -> SecurePasswords.belowMinimum(act, below -> {
+            belowMin[0] = below;
+            if (host.isAdded() && redraw[0] != null) redraw[0].run();
         });
         readVersion.run();
-        randomizeBtn.setOnClickListener(v -> SecurePasswords.request(act, randomizeBtn,
-                java.util.Collections.singletonList(service), now -> vm.randomize(), () -> { }));
+        randomizeBtn.setOnClickListener(v -> {
+            enable(randomizeBtn, false);   // one press, one prompt; then its state decides again
+            randomizeBtn.postDelayed(() -> { if (host.isAdded() && redraw[0] != null) redraw[0].run(); }, 1000);
+            SecurePasswords.request(act, randomizeBtn, java.util.Collections.singletonList(service),
+                    now -> vm.randomize(), () -> { });
+        });
         viewLink.setOnClickListener(v -> {
             ServicePasswordViewModel.UiState s = vm.ui().getValue();
             if (s != null && s.revealed != null) vm.hide(); else vm.reveal();
@@ -245,7 +243,7 @@ public final class ServicePasswordSection {
             // No status route on a box before 1.6.4: the line below says why, not "is the service running?"
             state.setVisibility(s == null && !ui.busy && belowMin[0] ? View.GONE : View.VISIBLE);
             // Over the button, so it is in view: the result line is below the forms.
-            updateNote.setText(waiting[0] ? ctx.getString(R.string.k2go_auth_update_running)
+            say(updateNote, waiting[0] ? ctx.getString(R.string.k2go_auth_update_running)
                     : ctx.getString(R.string.k2go_auth_update_needed_fmt,
                             DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)));
             updateNote.setTextColor(ContextCompat.getColor(ctx, waiting[0] ? R.color.k2go_teal : R.color.k2go_muted));
@@ -300,6 +298,11 @@ public final class ServicePasswordSection {
             waiting[0] = now;
             if (now) redraw[0].run(); else { readVersion.run(); vm.load(); }
         });
+    }
+
+    /** For a live region: the same text again would make TalkBack repeat it. */
+    private static void say(TextView v, String text) {
+        if (!text.contentEquals(v.getText())) v.setText(text);
     }
 
     /** The text with its value in bold ("User: **Admin**"). The value is found in the translated text,
@@ -362,7 +365,7 @@ public final class ServicePasswordSection {
         }
         if (ui.busy && ui.state != null) { text = R.string.k2go_auth_pw_working; bad = false; }
         if (text == 0) { v.setVisibility(View.GONE); return; }
-        v.setText(ctx.getString(text));
+        say(v, ctx.getString(text));
         v.setTextColor(ContextCompat.getColor(ctx, bad ? R.color.k2go_clay : R.color.k2go_teal));
         v.setVisibility(View.VISIBLE);
     }

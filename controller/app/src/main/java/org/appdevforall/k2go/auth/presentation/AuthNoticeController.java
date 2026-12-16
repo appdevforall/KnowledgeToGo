@@ -26,6 +26,7 @@ import androidx.fragment.app.FragmentActivity;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.auth.data.FactoryReminderStore;
 import org.appdevforall.k2go.auth.data.PasswordRepositoryImpl;
+import org.appdevforall.k2go.auth.data.SecurePasswordsRequests;
 import org.appdevforall.k2go.auth.domain.AuthNotice;
 import org.appdevforall.k2go.auth.domain.AuthServices;
 import org.appdevforall.k2go.auth.domain.PasswordRepository;
@@ -35,7 +36,6 @@ import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
 import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
 import org.appdevforall.k2go.dashboard.presentation.DashUpdateFailureDialog;
-import org.appdevforall.k2go.redesign.DashboardVersion;
 import org.appdevforall.k2go.redesign.UpdateStatusCache;
 import org.appdevforall.k2go.system.data.PlatformEvidence;
 import org.appdevforall.k2go.system.data.PlatformProbe;
@@ -83,25 +83,20 @@ public final class AuthNoticeController {
                 show(act, mismatch, openAuthentication);
                 return;
             }
-            AppExecutors.get().io().execute(() -> {
-                final String installed = DashboardVersion.installed(act.getApplicationContext());
-                act.runOnUiThread(() -> {
-                    if (act.isFinishing() || act.isDestroyed()) return;
-                    if (SecurePasswordsUseCase.next(installed, SecurePasswordsUseCase.minimum())
-                            == SecurePasswordsUseCase.Step.UPDATE_FIRST) {
-                        // No press and no consent for an update: the reminder explains and the user decides.
-                        show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication);
-                        return;
-                    }
-                    final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
-                    final BrandDialog.Handle working = factory.isEmpty() ? null : workingDialog(ctx);
-                    SecurePasswordsViewModel.of(act).flow().randomize(factory, outcome -> {
-                        if (working != null) working.dismiss();
-                        if (act.isFinishing() || act.isDestroyed()) return;
-                        final SecureOutcome all = outcome.withUnasked(untried);
-                        if (all.allConfirmed() && mismatch.kind != AuthNotice.Kind.NONE) show(act, mismatch, openAuthentication);
-                        else showSecureResult(act, ctx, all, openAuthentication, true);
-                    });
+            SecurePasswords.belowMinimum(act, below -> {
+                if (below) {
+                    // No press and no consent for an update: the reminder explains and the user decides.
+                    show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication);
+                    return;
+                }
+                final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
+                final BrandDialog.Handle working = factory.isEmpty() ? null : workingDialog(ctx);
+                SecurePasswordsRequests.of(act).flow().randomize(factory, outcome -> {
+                    if (act.isFinishing() || act.isDestroyed()) return;   // its dialog went with the window
+                    if (working != null) working.dismiss();
+                    final SecureOutcome all = outcome.withUnasked(untried);
+                    if (all.allConfirmed() && mismatch.kind != AuthNotice.Kind.NONE) show(act, mismatch, openAuthentication);
+                    else showSecureResult(act, ctx, all, openAuthentication, true);
                 });
             });
         });
@@ -143,7 +138,7 @@ public final class AuthNoticeController {
     }
 
     /** K2GO-658: the end of a request that waited for a dashboard update (LibraryActivity observes the
-     *  ViewModel for it). The services are secured by then, or the version still did not reach the minimum. */
+     *  SecurePasswordsRequests for it). The services are secured by then, or the version still did not reach the minimum. */
     public static void showFinished(@NonNull FragmentActivity act, @NonNull SecurePasswordsFlow.Finished f,
                                     @NonNull Runnable openAuthentication) {
         if (act.isFinishing() || act.isDestroyed()) return;
@@ -237,13 +232,7 @@ public final class AuthNoticeController {
                     .show();
             return;
         }
-        AppExecutors.get().io().execute(() -> {
-            final boolean below = SecurePasswordsUseCase.next(DashboardVersion.installed(act.getApplicationContext()),
-                    SecurePasswordsUseCase.minimum()) == SecurePasswordsUseCase.Step.UPDATE_FIRST;
-            act.runOnUiThread(() -> {
-                if (!act.isFinishing() && !act.isDestroyed()) showFactory(act, ctx, notice, below, openAuthentication);
-            });
-        });
+        SecurePasswords.belowMinimum(act, below -> showFactory(act, ctx, notice, below, openAuthentication));
     }
 
     /** K2GO-658: on a box below the minimum, the reminder says before the press that it updates the dashboard. */
@@ -274,9 +263,9 @@ public final class AuthNoticeController {
         final View anchor = act.findViewById(android.R.id.content);
         SecurePasswords.request(act, anchor, services, now -> {
             final BrandDialog.Handle working = workingDialog(ctx);
-            SecurePasswordsViewModel.of(act).flow().randomize(now, outcome -> {
+            SecurePasswordsRequests.of(act).flow().randomize(now, outcome -> {
+                if (act.isFinishing() || act.isDestroyed()) return;   // its dialog went with the window
                 working.dismiss();
-                if (act.isFinishing() || act.isDestroyed()) return;
                 showSecureResult(act, ctx, outcome, openAuthentication, false);
             });
         }, openAuthentication::run);   // waiting for the update: Settings shows the wait
