@@ -28,4 +28,10 @@ public class DashNodeRequirementTest {
         assertNull(DashNodeRequirement.minLabel(null));
         assertNull(DashNodeRequirement.minFor(""));
     }
+
+    @Test
+    public void randomPasswordsRequireOneSixNine() {
+        assertArrayEquals(new int[]{1, 6, 9}, DashNodeRequirement.minFor(DashNodeRequirement.RANDOM_PASSWORDS));
+        assertEquals("1.6.9", DashNodeRequirement.minLabel("random_passwords"));
+    }
 }

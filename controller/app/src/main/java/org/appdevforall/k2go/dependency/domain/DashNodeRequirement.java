@@ -22,12 +22,16 @@ import androidx.annotation.Nullable;
 public final class DashNodeRequirement {
     private DashNodeRequirement() {}
 
+    /** K2GO-658: random passwords need the verified randomize answer (dash-node 1.6.9, K2GO-649). */
+    public static final String RANDOM_PASSWORDS = "random_passwords";
+
     /** {major, minor, patch} minimum dash-node for {@code moduleKey}, or null when it has no hard minimum. */
     @Nullable
     public static int[] minFor(@Nullable String moduleKey) {
         // K2GO-593: 1.6.5 has the forgejo-bin job, which downloads the binary before the install.
         if ("forgejo".equals(moduleKey)) return new int[]{1, 6, 5};
         if ("code_addons".equals(moduleKey)) return new int[]{1, 3, 8};   // K2GO-99: needs /addons/refresh
+        if (RANDOM_PASSWORDS.equals(moduleKey)) return new int[]{1, 6, 9};
         // K2GO-437: code_assets install (runrole) and browsing (WebView) do NOT use the dash-node
         // refresh endpoints; only the "Update build assets" action does, and it degrades gracefully
         // (a 404 -> "could not update") on an older dash-node. So installing/viewing is NOT gated on
