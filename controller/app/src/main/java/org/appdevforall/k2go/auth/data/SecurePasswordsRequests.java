@@ -100,6 +100,7 @@ public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listen
 
     @Override public void onFinished(SecurePasswordsFlow.Finished f) {
         waiting.setValue(null);
+        progress.setValue(null);
         finished.setValue(f);
     }
 }

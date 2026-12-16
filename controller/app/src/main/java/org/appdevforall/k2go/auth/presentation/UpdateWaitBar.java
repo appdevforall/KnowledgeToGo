@@ -54,11 +54,7 @@ public final class UpdateWaitBar {
                 w != null && (service == null || w.contains(service)) ? View.VISIBLE : View.GONE));
         requests.progress().observe(owner, p -> {
             final boolean known = p != null && p.percent >= 0;
-            if (known == bar.isIndeterminate()) {
-                bar.setVisibility(View.INVISIBLE);   // Material refuses a change of mode on a bar in view
-                bar.setIndeterminate(!known);
-                bar.setVisibility(View.VISIBLE);
-            }
+            bar.setIndeterminate(!known);
             if (known) bar.setProgressCompat(p.percent, true);
             caption.setText(known ? EtaText.percentAndEta(ctx, p.percent, p.etaSeconds) : "");
         });

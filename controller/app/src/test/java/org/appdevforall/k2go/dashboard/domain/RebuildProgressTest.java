@@ -39,6 +39,7 @@ public class RebuildProgressTest {
         assertTrue(RebuildProgress.isOfEndedRun(COMPLETE));
         assertTrue(RebuildProgress.isOfEndedRun(SMOKE + "[2026-09-02 11:22:24] FAIL: staged smoke test failed\n"));
         assertTrue(RebuildProgress.isOfEndedRun(STAGING + "[2026-09-02 11:20:00] canceled\n"));
+        assertTrue(RebuildProgress.isOfEndedRun(VERIFY + "[2026-09-02 11:23:20] live check FAILED after swap\n"));
         assertFalse(RebuildProgress.isOfEndedRun(null));
         assertFalse(RebuildProgress.isOfEndedRun(GIT));
         assertFalse("a retry line of the live check is not an end", RebuildProgress.isOfEndedRun(VERIFY));
