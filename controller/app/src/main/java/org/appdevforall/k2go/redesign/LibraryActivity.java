@@ -301,20 +301,6 @@ public class LibraryActivity extends AppCompatActivity
         serverController = new ServerController(this, this);
         serverController.start();
 
-        ServerStateRepository.get().state().observe(this, s -> {
-            if (s == null) return;
-            if (closing) {
-                if (!s.alive) onClosedReady();
-            } else if (s.alive && !installing) {
-                // ADFA-4811: don't lift the boot gate on a server the installer transiently brings
-                // up mid-install; the gate is dismissed when the install reaches a terminal state.
-                // ADFA-4919 (2c-ii): if we were in recovery and the server came up, the system boots
-                // after all — the marker was stale; clear it and proceed.
-                if (recovering) { recovering = false; org.appdevforall.k2go.InstallGuard.end(this); }
-                onServerReady();
-            }
-        });
-
         // Keep the gate up while an install runs, showing real progress, and dismiss only
         // when it actually finishes (or fails) — a 2-3 GB download won't beat a timeout.
         InstallProgressRepository.get().state().observe(this, st -> {
@@ -389,7 +375,7 @@ public class LibraryActivity extends AppCompatActivity
                     // ADFA-4901 asked for maps here, ADFA-4954 for courses; the list is now kept
                     // in one place, because a type missing from THIS line is a type that is never
                     // drained at all — the screen that would have drained it never opens.
-                    if (PendingContent.anyBanked(this)) {
+                    if (InstallProgressRepository.get().takeSuccess(st) && PendingContent.anyBanked(this)) {
                         startActivity(new android.content.Intent(this, SetupProgressActivity.class));
                     }
                     new Handler(Looper.getMainLooper()).postDelayed(this::onGateSafetyTimeout,
@@ -409,6 +395,22 @@ public class LibraryActivity extends AppCompatActivity
                         showInstallRefusedDialog(st.message);
                     }
                 }
+            }
+        });
+
+        // K2GO-648: after the install observer, because the box can be up before this screen opens. The
+        // gate lifts here, and that observer does nothing once the gate is gone.
+        ServerStateRepository.get().state().observe(this, s -> {
+            if (s == null) return;
+            if (closing) {
+                if (!s.alive) onClosedReady();
+            } else if (s.alive && !installing) {
+                // ADFA-4811: don't lift the boot gate on a server the installer transiently brings
+                // up mid-install; the gate is dismissed when the install reaches a terminal state.
+                // ADFA-4919 (2c-ii): if we were in recovery and the server came up, the system boots
+                // after all: the marker was stale; clear it and proceed.
+                if (recovering) { recovering = false; org.appdevforall.k2go.InstallGuard.end(this); }
+                onServerReady();
             }
         });
 
@@ -477,7 +479,7 @@ public class LibraryActivity extends AppCompatActivity
             // Safety: never trap the user behind the gate — but ADFA-4986: don't lift it mid-install.
             // Deliberate trade-off: while an install is live there is intentionally NO safety-timeout
             // dismissal here; the gate is lifted only when the install reaches a terminal state (the
-            // InstallProgressRepository observer: SUCCESS starts the server then opens, FAILED opens
+            // InstallProgressRepository observer: SUCCESS waits for the server then opens, FAILED opens
             // to the offline library) — the same contract as the first-run `if (installing)` branch,
             // which also has no safety net. A genuinely hung install (no terminal) is a separate
             // concern owned by the installer, not something to paper over by opening a broken system.

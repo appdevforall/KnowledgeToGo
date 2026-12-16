@@ -26,6 +26,7 @@ public final class InstallProgressRepository {
 
     private final MutableLiveData<InstallState> state = new MutableLiveData<>(InstallState.idle());
     private long seq = 0L;
+    private long takenSuccessSeq = 0L;   // see takeSuccess()
     // Which operation the upcoming posts belong to (ADFA-4476). Install and reset are
     // mutually exclusive (both gated by isRunning()), so one field is enough: the
     // service stamps it via beginInstall()/beginReset() before posting.
@@ -83,6 +84,16 @@ public final class InstallProgressRepository {
     public void postSuccess()                               { post(InstallState.success()); }
     public void postFailed(String message)                  { post(InstallState.failed(message)); }
     public void postIdle()                                  { post(InstallState.idle()); }
+
+    /**
+     * True one time for each SUCCESS (K2GO-648). The state stays SUCCESS until the next run, so every
+     * new LibraryActivity sees it again; only the first one opens the screen that gets the chosen content.
+     */
+    public synchronized boolean takeSuccess(InstallState s) {
+        if (s.phase != InstallState.Phase.SUCCESS || s.seq == takenSuccessSeq) return false;
+        takenSuccessSeq = s.seq;
+        return true;
+    }
 
     private synchronized void post(InstallState s) {
         state.postValue(s.withOp(currentOp).withSeq(++seq));
