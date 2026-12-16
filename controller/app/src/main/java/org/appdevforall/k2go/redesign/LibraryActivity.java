@@ -379,14 +379,10 @@ public class LibraryActivity extends AppCompatActivity
                     return;
                 }
                 if (st.phase == InstallState.Phase.SUCCESS) {
-                    // ADFA-4811: start the server in this same session so the library is usable on
-                    // the FIRST run (no relaunch). The install just cleared the guard, so this is
-                    // allowed. The gate stays until the server responds (alive observer), with a
-                    // safety timeout so the user is never trapped if it doesn't come up.
-                    // ADFA-5343 (Phase 4d-1): install SUCCESS sets desired=UP (route install through
-                    // desired — the piece Phase 3 deferred here); the reconciler boots the box. Idempotent,
-                    // so no bespoke start and no need to gate on !alive.
-                    org.appdevforall.k2go.env.ServerLifecycleReconciler.get().setUserWantsOn(this, true);
+                    // ADFA-4811: the library is usable on the FIRST run (no relaunch). K2GO-648:
+                    // InstallService.finishSuccess() asks for the box; this screen only waits for it.
+                    // The gate stays until the server responds (alive observer), with a safety timeout
+                    // so the user is never trapped if it doesn't come up.
                     // ADFA-4853: if the wizard banked content, go straight to Finishing setup
                     // (over the library) — no brief stop on the home. That screen shows
                     // "Starting services…" and drains the wishlists when the engine is up.

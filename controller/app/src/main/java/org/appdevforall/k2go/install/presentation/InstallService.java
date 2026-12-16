@@ -1459,6 +1459,15 @@ public final class InstallService extends Service {
             // ADFA-4466 Phase 1: operational analytics (no-op unless the operator opted in).
             org.appdevforall.k2go.analytics.AnalyticsClient.with(this)
                     .logInstallCompleted(tier != null ? tier.name() : null, true);
+            // K2GO-648: the install asks for the box itself. A screen cannot: its observer sleeps while
+            // the screensaver, another app or a dark screen covers it. Teardown comes after the ask, so
+            // the watchdog can take over from this foreground service and its wakelock.
+            org.appdevforall.k2go.env.ServerLifecycleReconciler reconciler =
+                    org.appdevforall.k2go.env.ServerLifecycleReconciler.get();
+            reconciler.setUserWantsOn(this, true);
+            InstallProgressRepository.get().postSuccess();
+            reconciler.requestReconcileNow(this::teardown);
+            return;
         }
         InstallProgressRepository.get().postSuccess();
         teardown();
