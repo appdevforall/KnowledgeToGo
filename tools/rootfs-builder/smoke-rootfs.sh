@@ -150,7 +150,10 @@ smoke_rootfs() {
         s_note "forgejo: public repos visible: $(grep -o '"full_name"' "$body" | wc -l) (HTTP $c)" ;;
       kiwix)
         c="$(s_wait "http://127.0.0.1:8085/kiwix/")"
-        [[ "$c" =~ ^[234] ]] && s_ok "kiwix: /kiwix/ answers ($c)" || s_fail "kiwix: /kiwix/ (HTTP $c)" ;;
+        [[ "$c" =~ ^[234] ]] && s_ok "kiwix: /kiwix/ answers ($c)" || s_fail "kiwix: /kiwix/ (HTTP $c)"
+        # K2GO-659: confirms on the image what tests/kiwix/old-engine checks before the bake.
+        local eng; eng="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kiwix_old_engine_check.py" --base http://127.0.0.1:8085 2>&1)" \
+          && s_ok "kiwix: ${eng#OK }" || s_fail "kiwix: ${eng#FAIL }" ;;
       *)
         # A service with no probe gives a warning only, not a failure: add a probe when the
         # warning shows.
