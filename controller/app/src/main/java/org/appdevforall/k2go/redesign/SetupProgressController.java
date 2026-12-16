@@ -67,10 +67,9 @@ public final class SetupProgressController {
     private boolean drained = false;
     private int readyPolls = 0;   // ADFA-4874: failed readiness polls so far (slow-start message)
     private boolean mapsLaunched = false;   // ADFA-4900: maps (proot) stage has been handed to the queue
-    private long mapsLaunchedAt = 0L;       // ADFA-4900: elapsedRealtime when maps was handed off
     private boolean mapsStartFailed = false; // ADFA-4900: queue never started within the timeout
     private boolean moduleLaunched = false;  // ADFA-4842: same shape as the maps stage tracking
-    private long moduleLaunchedAt = 0L;
+    private long runLaunchedAt = 0L;         // elapsedRealtime when the last run (maps or modules) was handed off
     private boolean moduleStartFailed = false;
     private boolean mapsWaitingForNetwork = false;   // K2GO-408: proot stage held on metered-without-consent / offline (non-terminal)
     private boolean moduleWaitingForNetwork = false;
@@ -95,6 +94,13 @@ public final class SetupProgressController {
 
     public void pause() {
         main.removeCallbacks(readyPoll);
+    }
+
+    /** K2GO-647: a Retry handed a new run to the queue: time its start and its server wait again. */
+    public void moduleRetryStarted() {
+        runLaunchedAt = SystemClock.elapsedRealtime();
+        endModuleServerWait();
+        resume();
     }
 
     // ---- readiness gate + serialized install pipeline (ADFA-4900) ----
@@ -239,7 +245,7 @@ public final class SetupProgressController {
                 } else {
                     mapsWaitingForNetwork = false;
                     if (launched(MapsProvisioner.drain(c))) {
-                        mapsLaunched = true; mapsLaunchedAt = SystemClock.elapsedRealtime();
+                        mapsLaunched = true; runLaunchedAt = SystemClock.elapsedRealtime();
                     } else {
                         mapsStartFailed = true;
                     }
@@ -255,7 +261,7 @@ public final class SetupProgressController {
                 } else {
                     moduleWaitingForNetwork = false;
                     if (launched(ModuleProvisioner.drain(c))) {
-                        moduleLaunched = true; moduleLaunchedAt = SystemClock.elapsedRealtime();
+                        moduleLaunched = true; runLaunchedAt = SystemClock.elapsedRealtime();
                     } else {
                         moduleStartFailed = true;
                     }
@@ -267,11 +273,11 @@ public final class SetupProgressController {
         if (mapsLaunched && !mapsStartFailed && mq.phase != ModuleQueueState.Phase.DONE) {
             // Launched but the queue hasn't reported RUNNING/DONE yet. Wait, but fail closed if it
             // never starts (ADFA-4900/#1) so the pipeline can't hang on a stage that never began.
-            if (SystemClock.elapsedRealtime() - mapsLaunchedAt > MAPS_START_TIMEOUT_MS) mapsStartFailed = true;
+            if (SystemClock.elapsedRealtime() - runLaunchedAt > MAPS_START_TIMEOUT_MS) mapsStartFailed = true;
             else return true;
         }
         if (moduleLaunched && !moduleStartFailed && mq.phase != ModuleQueueState.Phase.DONE) {
-            if (SystemClock.elapsedRealtime() - moduleLaunchedAt > MAPS_START_TIMEOUT_MS) moduleStartFailed = true;
+            if (SystemClock.elapsedRealtime() - runLaunchedAt > MAPS_START_TIMEOUT_MS) moduleStartFailed = true;
             else return true;
         }
 
@@ -327,7 +333,7 @@ public final class SetupProgressController {
 
     /**
      * ADFA-5343 (Phase 2): a module batch stopped the server for its runroles; when the batch is
-     * terminal the server should come back. Record the wait anchor once (also the "taking longer"
+     * terminal the server should come back. Record the wait anchor once per wait (also the "taking longer"
      * timeout anchor). The caller (Activity) sets desired=UP and, in the reconciler-rollback path,
      * boots here. Returns true the first time (so the caller performs its one-time side effects).
      */
@@ -335,5 +341,10 @@ public final class SetupProgressController {
         if (moduleServerWaitAt != 0L) return false;
         moduleServerWaitAt = SystemClock.elapsedRealtime();
         return true;
+    }
+
+    /** K2GO-647: the server is back, or a new run started: the next wait is timed from zero. */
+    public void endModuleServerWait() {
+        moduleServerWaitAt = 0L;
     }
 }

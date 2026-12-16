@@ -440,6 +440,8 @@ that outlived its run) is removed.
   a module that is not maps". Unit-tested.
 - `ModuleQueueRepository.postStarted` sets the ordered list; every post of the run carries it in
   `ModuleQueueState.batch`; `postIdle` clears it. `InstallService` is the one writer.
+- `ModuleQueueRepository.expectRun`: each hand-off of a run drops the verdict of the earlier run, so
+  a screen never reads an old DONE as its own.
 - The index observes the queue and `ServerStateRepository`, so a server that comes back redraws it.
   The `SetupProgressController` loop only starts work: it runs while `orchestrateStep` has more.
 - **Seams:** `SetupProgressActivity` (rows, `moduleInSession`, `EXTRA_MODULE_RUN` from a Retry in

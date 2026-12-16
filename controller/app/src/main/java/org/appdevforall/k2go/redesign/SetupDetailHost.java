@@ -45,7 +45,7 @@ public final class SetupDetailHost {
         void retryForgejoSeed();
         /** ADFA-4898 P5: confirm, then cancel a running module install. */
         void confirmCancelModule();
-        /** K2GO-647: a Retry started a module run from here; a Forgejo run owes a seed after it. */
+        /** K2GO-647: a Retry started a module run from here. */
         void moduleRetryStarted();
     }
 
@@ -62,9 +62,10 @@ public final class SetupDetailHost {
     /**
      * ADFA-5074: whether a completed run should take this detail away again.
      *
-     * <p>Armed when a detail is opened over work still in flight, cleared when it fires. A detail
-     * opened over a run that had already finished is a deliberate look at the result: usually at a
-     * failed row, whose retry lives only there, and must not be closed underneath the user.
+     * <p>Armed when a detail is opened over work still in flight, or when a Retry in it starts work
+     * again; cleared when it fires. A detail opened over a run that had already finished is a
+     * deliberate look at the result: usually at a failed row, whose retry lives only there, and must
+     * not be closed underneath the user.
      */
     private boolean bounceOnComplete = false;
 
@@ -165,7 +166,7 @@ public final class SetupDetailHost {
         if ("forgejo".equals(detailKey)
                 && org.appdevforall.k2go.forgejo.presentation.ForgejoSeedRepository.get().isFailed()) {
             detailBackBtn.setText(R.string.k2go_home_retry);
-            detailBackBtn.setOnClickListener(v -> host.retryForgejoSeed());
+            detailBackBtn.setOnClickListener(v -> { bounceOnComplete = true; host.retryForgejoSeed(); });
             detailRunBgBtn.setText(R.string.k2go_setup_back);
             detailRunBgBtn.setOnClickListener(v -> backToIndex());
             detailRunBgBtn.setVisibility(View.VISIBLE);
@@ -182,7 +183,10 @@ public final class SetupDetailHost {
         boolean moduleRunning = isModule && mq.isInstalling(moduleKey);
         if (moduleFailed) {
             detailBackBtn.setText(R.string.k2go_home_retry);
-            detailBackBtn.setOnClickListener(v -> ModuleRetry.fire(v, moduleKey, host::moduleRetryStarted));
+            detailBackBtn.setOnClickListener(v -> ModuleRetry.fire(v, moduleKey, () -> {
+                bounceOnComplete = true;   // K2GO-647: there is work in flight again
+                host.moduleRetryStarted();
+            }));
             detailRunBgBtn.setText(R.string.k2go_setup_back);
             detailRunBgBtn.setOnClickListener(v -> backToIndex());
             detailRunBgBtn.setVisibility(View.VISIBLE);

@@ -15,6 +15,7 @@
  */
 package org.appdevforall.k2go.install.presentation;
 
+import androidx.annotation.MainThread;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -73,6 +74,16 @@ public final class ModuleQueueRepository {
     /** True when {@code moduleKey} is the module currently being installed. */
     public boolean isInstalling(String moduleKey) {
         return current().isInstalling(moduleKey);
+    }
+
+    /**
+     * K2GO-647: a run is about to be handed to InstallService. Drop the verdict of the earlier run now:
+     * the service publishes RUNNING only later, and until then a screen read the old DONE as its own.
+     */
+    @MainThread
+    public synchronized void expectRun() {
+        batch = Collections.emptyList();
+        state.setValue(ModuleQueueState.idle().withSeq(++seq));
     }
 
     /**

@@ -157,7 +157,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             @Override public void goHome(boolean clearSessions) { SetupProgressActivity.this.goHome(clearSessions); }
             @Override public void retryForgejoSeed() { SetupProgressActivity.this.retryForgejoSeed(); }
             @Override public void confirmCancelModule() { SetupProgressActivity.this.confirmCancelModule(); }
-            @Override public void moduleRetryStarted() { pipeline.resume(); }
+            @Override public void moduleRetryStarted() { pipeline.moduleRetryStarted(); }
         }, indexScroll, detailRoot, detailBackBtn, detailRunBgBtn);
 
         // ADFA-4842: own a ServerController so the index can restart the server after a module batch
@@ -421,6 +421,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     }
 
     private boolean forgejoSeedActive() {
+        if (forgejoRoleFailedHere(moduleInSession())) return false;   // K2GO-647: no seed follows, so nothing waits for it
         return org.appdevforall.k2go.forgejo.data.ForgejoInstallPrefs.isSeedPending(this)
                 || org.appdevforall.k2go.forgejo.presentation.ForgejoSeedRepository.get().isRunning();
     }
@@ -551,7 +552,11 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         // and anchors the wait timeout) always runs and serverObservedUp() / prootActive() can never hang.
         // Idempotent (guarded by the wait anchor).
         boolean queueTerminalNotRunning = prootTerminal && !ModuleQueueRepository.get().isRunning();
-        if (moduleShown && queueTerminalNotRunning) onModuleBatchTerminal();
+        // K2GO-647: the wait ends when the server is up, so a later short stop is timed from its own start.
+        if (moduleShown && queueTerminalNotRunning) {
+            if (serverObservedUp()) pipeline.endModuleServerWait();
+            else onModuleBatchTerminal();
+        }
 
         // ADFA-5343 (Phase 2): the module server state read from the observed phase, not a boot latch.
         //  up       = the poll observed /k2go-api answering;
@@ -569,17 +574,14 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         //  - only in a module (forgejo install) flow -- that is the only flow whose batch-terminal ->
         //    reconciler sequence brings the server up so the seed can start (a stranded seed in a
         //    non-module Get More flow never gets a server-up signal here; the Home resume drives it);
-        //  - not when the forgejo runrole FAILED -- the seed never starts then (it would clear the
-        //    marker), so waiting on it would hang; that run is already a failure (Finish + Retry);
+        //  - not when the forgejo runrole FAILED (forgejoSeedActive) -- the seed never starts then, so
+        //    waiting on it would hang; that run is already a failure (Finish + Retry);
         //  - not when the server is slow/failed -- also already a failure.
         // K2GO-422: also wait in a post-install seed run (the "Install repos" button, no module this
         // run). The stranded case (a banked seed leaking into an unrelated Get More flow) has neither
         // moduleShown nor the launch extra, so it still does not block -- no hang reintroduced.
         boolean seedPendingRun = forgejoSeedActive() && !batchServerSlow
-                && (moduleShown || postInstallSeed)
-                // The forgejo runrole failing releases the gate ONLY in a module-install flow; a
-                // post-install seed run (postInstallSeed) must not read a stale/unrelated queue verdict.
-                && !forgejoRoleFailedHere(moduleShown);
+                && (moduleShown || postInstallSeed);
         // ADFA-4900/4842: failed proot runroles count as failures too (Finish, not a false success).
         // On DONE the queue's failedModules covers maps + modules; before DONE, a start-timeout counts.
         // ADFA-4954: ModuleQueueRepository is process-scoped, so a DONE phase left by an
@@ -639,7 +641,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 .servicesReady(pipeline.servicesReady()).slowByPolls(pipeline.readyPolls() >= SetupProgressController.SLOW_AFTER_POLLS)
                 .success(verdict.success()).failure(verdict.failure()).partial(verdict.partial())
                 .redirectCancelled(redirectCancelled)
-                .runInBackgroundEnabled((pipeline.servicesReady() || forgejoSeedActive()) && !prootActive)
+                .runInBackgroundEnabled((pipeline.servicesReady() || forgejoSeedActive() || batchServerUp) && !prootActive)
                 .build();
         tint(dot, ui.tone == SetupUiState.StatusTone.WAITING ? R.color.k2go_amber : R.color.k2go_leaf);
         int statusRes = statusStringRes(ui.message);
@@ -1236,7 +1238,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
      *  timestamp anchors the "taking longer" UI. When actuation is disabled (rollback), we boot once here
      *  as before (and Home is a monitor again, so 5336 is not fixed in that mode). */
     private void onModuleBatchTerminal() {
-        if (!pipeline.beginModuleServerWait()) return;   // once: also the "taking longer" timeout anchor
+        if (!pipeline.beginModuleServerWait()) return;   // once per wait: also the "taking longer" timeout anchor
         new org.appdevforall.k2go.Preferences(this).setWatchdogEnable(true);   // persisted intent → desired = UP
         if (!org.appdevforall.k2go.env.ServerLifecycleReconciler.ACTUATES) {
             serverController.startEnvironment();   // rollback path: reconciler is log-only, boot here

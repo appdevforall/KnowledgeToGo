@@ -41,7 +41,9 @@ public final class RunVerdict {
                     && (!s.moduleShown || s.moduleServerSettled)
                     && !s.seedPendingRun;
         } else {
-            allComplete = s.drained
+            // K2GO-647: saved content starts only with the server up, so a server that stays away
+            // ends the run too. The order stays saved for the next start.
+            allComplete = (s.drained || s.batchServerSlow)
                     && s.zim.settledForCompletion()
                     && s.books.settledForCompletion()
                     && s.kolibri.settledForCompletion()
