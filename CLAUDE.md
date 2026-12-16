@@ -432,7 +432,7 @@ The medical references of several mirror directories show together under one cat
   resolves a key saved under the old category. `KiwixGroups` and `KiwixCategories` add the group
   and the card.
 
-**Slice (K2GO-647): module run list (`install/domain`, `setup/domain`)**
+**Slice (K2GO-647): module run list (`install/domain`)**
 One source for the modules of a run: the install queue. `ModuleBatch` (a copy in SharedPreferences
 that outlived its run) is removed.
 
@@ -440,10 +440,14 @@ that outlived its run) is removed.
   a module that is not maps". Unit-tested.
 - `ModuleQueueRepository.postStarted` sets the ordered list; every post of the run carries it in
   `ModuleQueueState.batch`; `postIdle` clears it. `InstallService` is the one writer.
-- `setup/domain/ModulePoll` (pure JVM): the index poll loop keeps running while the queue runs or
-  the server is not back. Unit-tested.
+- `ModuleQueueRepository.expectRun`: each hand-off of a run drops the verdict of the earlier run, so
+  a screen never reads an old DONE as its own.
+- `setup/domain/ServerWait` (pure JVM): the wait for the server after a run. A run asks for the server
+  one time, and each wait is timed from the last moment the server was up. Unit-tested.
+- The index observes the queue and `ServerStateRepository`, so a server that comes back redraws it.
+  The `SetupProgressController` loop only starts work: it runs while `orchestrateStep` has more.
 - **Seams:** `SetupProgressActivity` (rows, `moduleInSession`, `EXTRA_MODULE_RUN` from a Retry in
-  `ModuleDetailFragment`), `ModuleInstallFragment`, `SetupProgressController` (loop stop rule).
+  `ModuleDetailFragment`), `ModuleInstallFragment`.
 
 **Slice (K2GO-655): where a module install writes (`install/domain/ModuleWritePlaces`)**
 One list of the folders that the stall watch of `InstallService` looks at: the folders of the shared

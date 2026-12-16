@@ -101,6 +101,7 @@ public final class ModuleProvisioner {
         Intent i = new Intent(app, InstallService.class).setAction(InstallService.ACTION_START_MODULES);
         i.putExtra(InstallService.EXTRA_MODULES, modules);
         if (extras != null) i.putExtras(extras);
+        ModuleQueueRepository.get().expectRun();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) app.startForegroundService(i);
         else app.startService(i);
     }

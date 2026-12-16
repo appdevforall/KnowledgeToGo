@@ -136,6 +136,30 @@ public class RunVerdictTest {
     }
 
     @Test
+    public void slowServerEndsARunWhoseContentNeverStarted() {
+        // K2GO-647: the saved order waits for the server, so nothing can drain while it stays away.
+        RunVerdict v = RunVerdict.of(restDone().drained(false)
+                .moduleShown(true).moduleServerSettled(true).batchServerSlow(true).build());
+        assertTrue(v.allComplete());
+        assertTrue(v.failure());
+    }
+
+    @Test
+    public void slowServerDoesNotEndARunWithContentInFlight() {
+        RunVerdict v = RunVerdict.of(restDone().drained(false)
+                .moduleShown(true).moduleServerSettled(true).batchServerSlow(true)
+                .zim(new StreamState(true, false, 0)).build());
+        assertFalse(v.allComplete());
+    }
+
+    @Test
+    public void serverBackWaitsForTheSavedContent() {
+        RunVerdict v = RunVerdict.of(restDone().drained(false)
+                .moduleShown(true).moduleServerSettled(true).build());
+        assertFalse(v.allComplete());
+    }
+
+    @Test
     public void streamSettledForCompletion() {
         assertTrue(new StreamState(false, false, 0).settledForCompletion());   // no session
         assertFalse(new StreamState(true, false, 0).settledForCompletion());   // running
