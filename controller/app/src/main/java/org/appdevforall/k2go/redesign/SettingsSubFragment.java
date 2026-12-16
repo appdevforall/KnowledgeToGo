@@ -491,6 +491,7 @@ public class SettingsSubFragment extends Fragment {
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(-1, -2);
         wlp.topMargin = SettingsUi.dp(ctx, 8);
         list.addView(waitLine, wlp);
+        org.appdevforall.k2go.auth.presentation.UpdateWaitBar.add(list, getViewLifecycleOwner(), null);
         final java.util.Map<String, Runnable> askAgain = new java.util.HashMap<>();
         for (String id : services) {
             askAgain.put(id, authServiceRow(ctx, list, id, getString(org.appdevforall.k2go.auth.presentation.AuthScreenNames.of(id)),

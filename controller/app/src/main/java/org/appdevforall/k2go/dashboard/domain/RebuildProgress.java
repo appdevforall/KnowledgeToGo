@@ -60,6 +60,16 @@ public final class RebuildProgress {
     }
 
     /**
+     * K2GO-658: true when the log is of a run that ended (done, failed or canceled). At the start of a
+     * new run the box can still serve the log of the run before it, and its last phase is not progress
+     * of this one. The "] " keeps the transient "smoketest FAIL:" line out.
+     */
+    public static boolean isOfEndedRun(String log) {
+        return log != null && (log.contains("] rebuild complete") || log.contains("] FAIL: ")
+                || log.contains("] canceled") || log.contains("] live check FAILED"));
+    }
+
+    /**
      * The bar value (0-100) for {@code phase} after {@code elapsedInPhaseMs} in it. Monotonic in the
      * elapsed time and strictly below {@link RebuildPhase#endPercent} (asymptotic fill), so the whole
      * run climbs without overshoot or rollback. {@link RebuildPhase#NONE} and zero-width phases return

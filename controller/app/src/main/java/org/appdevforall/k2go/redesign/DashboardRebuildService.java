@@ -108,6 +108,9 @@ public final class DashboardRebuildService extends Service {
     // continuous clock: not in the fragment, where they reset to 0 on every recreation. percent + eta
     // are derived each poll and pushed to both the notification and a visible card.
     private RebuildPhase progressPhase = RebuildPhase.NONE;
+    /** K2GO-658: this run sent its end. A box call that was already on its way must not poll again, show
+     *  numbers, or send a second end: that could end the next run. */
+    private boolean ended;
     private long phaseStartMs = 0L;
     private int lastPercent = -1;
     private long lastEtaSeconds = -1L;
@@ -190,6 +193,8 @@ public final class DashboardRebuildService extends Service {
     /** Cancelled cleanly: drop the poll and the notification entirely (leave nothing behind) and tell a
      *  visible card to re-enable Rebuild. */
     private void finishCancelled() {
+        if (ended) return;
+        ended = true;
         poller.removeCallbacksAndMessages(null);
         RUNNING = false;
         stopForeground(Service.STOP_FOREGROUND_REMOVE);
@@ -231,7 +236,10 @@ public final class DashboardRebuildService extends Service {
     /** Derive the phase from the log and the percent/eta from the continuous phase clock kept here (so it
      *  survives the card's recreation), update the ongoing notification, and broadcast for a visible card. */
     private void publishProgress(String log) {
+        if (ended) return;
         RebuildPhase phase = RebuildProgress.phaseOf(log);
+        // K2GO-658: nothing seen of this run yet, and the log already ended: it is the log of the last run.
+        if (progressPhase == RebuildPhase.NONE && RebuildProgress.isOfEndedRun(log)) phase = RebuildPhase.NONE;
         if (phase != progressPhase) {
             progressPhase = phase;
             phaseStartMs = android.os.SystemClock.elapsedRealtime();
@@ -251,6 +259,7 @@ public final class DashboardRebuildService extends Service {
     }
 
     private void schedule() {
+        if (ended) return;
         // ADFA-5343 (Phase 3B): the stall backstop. A rebuild that never reaches terminal within
         // REBUILD_STALL_MS is failed here so RUNNING clears, the lock drops, and the reconciler resumes
         // (blue-green rolls back on failure, so failing a wedged rebuild is safe). A live rebuild reaches
@@ -266,6 +275,8 @@ public final class DashboardRebuildService extends Service {
     /** Terminal: replace the ongoing notification with a final dismissible one, broadcast the result so a
      *  visible card hides the indicator and refreshes in place, then stop. */
     private void finish(String state, @StringRes int msgRes) {
+        if (ended) return;
+        ended = true;
         poller.removeCallbacksAndMessages(null);
         RUNNING = false;
         if (STATE_ERROR.equals(state)) {
@@ -291,7 +302,7 @@ public final class DashboardRebuildService extends Service {
     }
 
     @Override public void onDestroy() {
-        if (RUNNING) {   // torn down early: no end was sent, and a screen or a request can wait for it
+        if (started && !ended) {   // torn down early: no end was sent, and a screen or a request can wait for it
             RUNNING = false;
             broadcastState(STATE_CANCELLED);
         }
