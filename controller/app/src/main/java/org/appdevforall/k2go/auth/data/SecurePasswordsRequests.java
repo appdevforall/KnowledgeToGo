@@ -29,6 +29,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
 import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
+import org.appdevforall.k2go.redesign.DashboardClient;
 import org.appdevforall.k2go.redesign.DashboardRebuildService;
 import org.appdevforall.k2go.redesign.DashboardVersion;
 import org.appdevforall.k2go.util.AppExecutors;
@@ -74,9 +75,19 @@ public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listen
                 if (DashboardRebuildService.STATE_RUNNING.equals(state) || !flow.isUpdating()) return;
                 final boolean done = DashboardRebuildService.STATE_DONE.equals(state);
                 progress.setValue(null);   // the update is over; the passwords come next
-                AppExecutors.get().io().execute(() -> {
+                final Runnable end = () -> AppExecutors.get().io().execute(() -> {
                     final String version = DashboardVersion.installed(app);
                     main.post(() -> flow.updateEnded(done, version));
+                });
+                if (done) { end.run(); return; }
+                // The app stopped waiting, but the box can still rebuild and restart dash-node in the middle
+                // of a password change. Only a box that says it is not busy may go on.
+                DashboardClient.rebuildStatus(new DashboardClient.RebuildStatusCb() {
+                    @Override public void onState(String box) {
+                        if (DashboardRebuildService.STATE_RUNNING.equals(box)) flow.updateEnded(false, null);
+                        else end.run();
+                    }
+                    @Override public void onErr(String message) { flow.updateEnded(false, null); }
                 });
             }
         }, filter, ContextCompat.RECEIVER_NOT_EXPORTED);

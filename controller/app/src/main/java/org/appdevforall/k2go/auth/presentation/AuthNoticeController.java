@@ -60,13 +60,20 @@ public final class AuthNoticeController {
      * counts toward Calibre-Web's lock (3 a minute, 40 a day).
      */
     public static void check(@NonNull FragmentActivity act, @NonNull Runnable openAuthentication) {
+        // The user already asked for these: the app changes them when the dashboard update ends. Read before
+        // and after the status calls: a wait that ends in between makes the answers old.
+        final List<String> asked = new ArrayList<>(waitingNow(act));
         gatherStates(act, (states, unanswered) -> {
-            // The user already asked for these: the app changes them when the dashboard update ends.
-            final List<String> waiting = SecurePasswordsRequests.of(act).waiting().getValue();
+            asked.addAll(waitingNow(act));
             final List<PasswordState> open = new ArrayList<>();
-            for (PasswordState st : states) if (waiting == null || !waiting.contains(st.service)) open.add(st);
+            for (PasswordState st : states) if (!asked.contains(st.service)) open.add(st);
             show(act, AuthNotice.decide(open, new FactoryReminderStore(act).isOff()), openAuthentication);
         });
+    }
+
+    private static List<String> waitingNow(Context ctx) {
+        final List<String> w = SecurePasswordsRequests.of(ctx).waiting().getValue();
+        return w == null ? new ArrayList<>() : w;
     }
 
     /** K2GO-649. For a fresh box: set a random password for every service still on the factory
@@ -172,6 +179,7 @@ public final class AuthNoticeController {
                     .show();
             return;
         }
+        DashUpdateFailureDialog.maybeShow(act);   // the passwords are set, but the update can still have failed
         if (f.outcome.allConfirmed()) {
             // The press was minutes ago: say it, and do not take the user away from the screen in use.
             Snackbars.make(root, R.string.k2go_auth_pw_randomized)
