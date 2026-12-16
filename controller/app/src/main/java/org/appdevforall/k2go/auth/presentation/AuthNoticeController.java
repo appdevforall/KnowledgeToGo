@@ -60,8 +60,13 @@ public final class AuthNoticeController {
      * counts toward Calibre-Web's lock (3 a minute, 40 a day).
      */
     public static void check(@NonNull FragmentActivity act, @NonNull Runnable openAuthentication) {
-        gatherStates(act, (states, unanswered) ->
-                show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication));
+        gatherStates(act, (states, unanswered) -> {
+            // The user already asked for these: the app changes them when the dashboard update ends.
+            final List<String> waiting = SecurePasswordsRequests.of(act).waiting().getValue();
+            final List<PasswordState> open = new ArrayList<>();
+            for (PasswordState st : states) if (waiting == null || !waiting.contains(st.service)) open.add(st);
+            show(act, AuthNotice.decide(open, new FactoryReminderStore(act).isOff()), openAuthentication);
+        });
     }
 
     /** K2GO-649. For a fresh box: set a random password for every service still on the factory

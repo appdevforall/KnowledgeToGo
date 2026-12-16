@@ -90,12 +90,11 @@ public final class SecurePasswordsFlow {
         if (pending == null) return;
         final List<String> services = pending;
         pending = null;
-        if (!done) {
-            listener.onFinished(new Finished(Kind.UPDATE_FAILED, null));
-        } else if (!DashNodeVersion.atLeast(installedNow, min)) {
-            listener.onFinished(new Finished(Kind.NOT_REACHED, null));
-        } else {
+        if (DashNodeVersion.atLeast(installedNow, min)) {
+            // Also after a failed update: a box that was new enough before it can still do the work.
             randomize(services, outcome -> listener.onFinished(new Finished(Kind.SECURED, outcome)));
+        } else {
+            listener.onFinished(new Finished(done ? Kind.NOT_REACHED : Kind.UPDATE_FAILED, null));
         }
     }
 }

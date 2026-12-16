@@ -107,11 +107,22 @@ public class SecurePasswordsFlowTest {
         Rec rec = new Rec();
         SecurePasswordsFlow flow = new SecurePasswordsFlow(repo, rec, MIN);
         flow.updateStarted(Arrays.asList("kolibri"));
-        flow.updateEnded(false, "1.6.9");
+        flow.updateEnded(false, "1.6.8");
         assertEquals(SecurePasswordsFlow.Kind.UPDATE_FAILED, rec.finished.kind);
         assertNull(rec.finished.outcome);
         assertFalse(flow.isUpdating());
         assertTrue(repo.calls.isEmpty());
+    }
+
+    @Test public void aFailedUpdateOnABoxThatIsNewEnoughStillSetsThePasswords() {
+        FakeRepo repo = new FakeRepo();
+        repo.answer.put("kolibri", true);
+        Rec rec = new Rec();
+        SecurePasswordsFlow flow = new SecurePasswordsFlow(repo, rec, MIN);
+        flow.updateStarted(Arrays.asList("kolibri"));   // joined an update that the dashboard card started
+        flow.updateEnded(false, "1.6.9");
+        assertEquals(SecurePasswordsFlow.Kind.SECURED, rec.finished.kind);
+        assertTrue(rec.finished.outcome.allConfirmed());
     }
 
     @Test public void aSecondRequestJoinsTheRunningUpdate() {

@@ -57,6 +57,8 @@ public final class SecurePasswords {
         final SecurePasswordsRequests requests = SecurePasswordsRequests.of(act);
         final List<String> asked = new ArrayList<>(services);
         belowMinimum(act, below -> {
+            final List<String> already = requests.waiting().getValue();   // also while it sets them after the update
+            if (already != null && already.containsAll(asked)) { waiting.run(); return; }
             // An update that runs (for a password or from the dashboard card) restarts dash-node: a change
             // now could be cut in half. Wait for its end.
             if (requests.flow().isUpdating() || DashboardRebuildService.isRunning()) {

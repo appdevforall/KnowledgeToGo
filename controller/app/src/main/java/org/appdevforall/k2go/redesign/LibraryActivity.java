@@ -1083,6 +1083,7 @@ public class LibraryActivity extends AppCompatActivity
      *  the OTA check), and only when Home says "Ready" (the services answered): warn about a broken
      *  auto-login or a factory admin password. Home calls it when its header turns "Ready". */
     void maybeCheckAuthNotice() {
+        maybeShowSecureResult();
         if (authNoticeChecked || installing || !gateDismissed) return;
         if (bootGate != null && bootGate.getVisibility() != View.GONE) return;
         androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.k2go_nav_host);
@@ -1102,11 +1103,17 @@ public class LibraryActivity extends AppCompatActivity
     private void observeSecurePasswords() {
         final org.appdevforall.k2go.auth.data.SecurePasswordsRequests requests =
                 org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(this);
-        requests.finished().observe(this, f -> {
-            if (f == null) return;
-            requests.consumeFinished();
-            org.appdevforall.k2go.auth.presentation.AuthNoticeController.showFinished(this, f, this::openAuthentication);
-        });
+        requests.finished().observe(this, f -> maybeShowSecureResult());
+    }
+
+    /** The result waits while the boot gate is in front; the next call after the gate shows it. */
+    private void maybeShowSecureResult() {
+        final org.appdevforall.k2go.auth.data.SecurePasswordsRequests requests =
+                org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(this);
+        final org.appdevforall.k2go.auth.domain.SecurePasswordsFlow.Finished f = requests.finished().getValue();
+        if (f == null || !gateDismissed || (bootGate != null && bootGate.getVisibility() != View.GONE)) return;
+        requests.consumeFinished();
+        org.appdevforall.k2go.auth.presentation.AuthNoticeController.showFinished(this, f, this::openAuthentication);
     }
 
     private void openAuthentication() {
