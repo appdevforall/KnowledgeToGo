@@ -129,6 +129,7 @@ public final class EnvironmentProcess {
                 Log.w(TAG, "ADFA-5061: could not kill environment pid " + pid, e);
             }
         }
+        EnvironmentProgress.cleared();   // K2GO-648: the output of a dead proot is not a launch in progress
         // K2GO-544: with PTRACE_O_EXITKILL the kernel kills every box process with the proot.
         // K2GO-550: kernels older than 3.8 have no EXITKILL, so reap what outlived it.
         return reapUntraced() > 0 || signalled;
