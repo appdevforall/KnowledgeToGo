@@ -1751,7 +1751,7 @@
     <string name="k2go_auth_provisioned_msg">Jeder Dienst hat jetzt sein eigenes zufälliges Passwort. Zum Anzeigen, Ändern oder Zurücksetzen gehe zu Einstellungen > Authentifizierung.</string>
     <string name="k2go_auth_provisioned_ok">Verstanden</string>
     <string name="k2go_auth_update_needed_fmt">Zufällige Passwörter benötigen die Dashboard-Version %1$s oder neuer. Die App aktualisiert zuerst das Dashboard.</string>
-    <string name="k2go_auth_update_offline_msg_fmt">Zufällige Passwörter benötigen die Dashboard-Version %1$s oder neuer, und die Aktualisierung braucht das Internet. Du hast „Offline bleiben“ gewählt. Du kannst das Internet nur für diese Aktion erlauben.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Zufällige Passwörter benötigen die Dashboard-Version %1$s oder neuer, und die Aktualisierung braucht das Internet. Du hast „Offline behalten“ gewählt. Du kannst das Internet nur für diese Aktion erlauben.</string>
     <string name="k2go_auth_update_metered_msg">Die App muss zuerst das Dashboard aktualisieren. Die Aktualisierung nutzt diese Verbindung. Sie kann Kosten verursachen oder dein Datenvolumen aufbrauchen. Möchtest du fortfahren?</string>
     <string name="k2go_auth_update_running">Das Dashboard wird aktualisiert. Danach legt die App die zufälligen Passwörter fest.</string>
     <string name="k2go_auth_update_not_reached_fmt">Das Dashboard ist noch älter als Version %1$s. Das Passwort wurde nicht geändert.</string>

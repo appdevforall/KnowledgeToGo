@@ -1770,7 +1770,7 @@
     <string name="k2go_auth_provisioned_msg">Dabar kiekviena paslauga turi savo atsitiktinį slaptažodį. Norėdami juos peržiūrėti, pakeisti ar atkurti, eikite į Nustatymai > Autentifikavimas.</string>
     <string name="k2go_auth_provisioned_ok">Supratau</string>
     <string name="k2go_auth_update_needed_fmt">Atsitiktiniams slaptažodžiams reikalinga valdymo skydelio %1$s ar naujesnė versija. Programa pirmiausia atnaujina valdymo skydelį.</string>
-    <string name="k2go_auth_update_offline_msg_fmt">Atsitiktiniams slaptažodžiams reikalinga valdymo skydelio %1$s ar naujesnė versija, o atnaujinimui reikia interneto. Pasirinkote likti neprisijungus. Internetą galite leisti tik šiam veiksmui.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Atsitiktiniams slaptažodžiams reikalinga valdymo skydelio %1$s ar naujesnė versija, o atnaujinimui reikia interneto. Pasirinkote „Palikti neprisijungus“. Internetą galite leisti tik šiam veiksmui.</string>
     <string name="k2go_auth_update_metered_msg">Programa pirmiausia turi atnaujinti valdymo skydelį. Atnaujinimas naudoja šį ryšį. Tai gali kainuoti arba išnaudoti jūsų duomenų planą. Ar norite tęsti?</string>
     <string name="k2go_auth_update_running">Atnaujinamas valdymo skydelis. Tada programa nustato atsitiktinius slaptažodžius.</string>
     <string name="k2go_auth_update_not_reached_fmt">Valdymo skydelis vis dar senesnis nei %1$s versija. Slaptažodis nepasikeitė.</string>

@@ -1763,7 +1763,7 @@
     <string name="k2go_auth_provisioned_msg">Każda usługa ma teraz własne losowe hasło. Aby je zobaczyć, zmienić lub zresetować, przejdź do Ustawienia > Uwierzytelnianie.</string>
     <string name="k2go_auth_provisioned_ok">Rozumiem</string>
     <string name="k2go_auth_update_needed_fmt">Losowe hasła wymagają panelu w wersji %1$s lub nowszej. Aplikacja najpierw aktualizuje panel.</string>
-    <string name="k2go_auth_update_offline_msg_fmt">Losowe hasła wymagają panelu w wersji %1$s lub nowszej, a aktualizacja potrzebuje internetu. Wybrano Pozostań offline. Możesz zezwolić na internet tylko dla tej czynności.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Losowe hasła wymagają panelu w wersji %1$s lub nowszej, a aktualizacja potrzebuje internetu. Wybrano Zachowaj offline. Możesz zezwolić na internet tylko dla tej czynności.</string>
     <string name="k2go_auth_update_metered_msg">Aplikacja musi najpierw zaktualizować panel. Aktualizacja korzysta z tego połączenia. Może to kosztować lub zużyć Twój pakiet danych. Czy chcesz kontynuować?</string>
     <string name="k2go_auth_update_running">Trwa aktualizacja panelu. Potem aplikacja ustawi losowe hasła.</string>
     <string name="k2go_auth_update_not_reached_fmt">Panel jest nadal starszy niż wersja %1$s. Hasło nie zostało zmienione.</string>

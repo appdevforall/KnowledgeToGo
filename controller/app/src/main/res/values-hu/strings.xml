@@ -1751,7 +1751,7 @@
     <string name="k2go_auth_provisioned_msg">Most minden szolgáltatásnak saját véletlen jelszava van. Megtekintésükhöz, módosításukhoz vagy visszaállításukhoz nyisd meg a Beállítások > Hitelesítés menüt.</string>
     <string name="k2go_auth_provisioned_ok">Értem</string>
     <string name="k2go_auth_update_needed_fmt">A véletlenszerű jelszavakhoz a vezérlőpult %1$s vagy újabb verziója kell. Az alkalmazás először frissíti a vezérlőpultot.</string>
-    <string name="k2go_auth_update_offline_msg_fmt">A véletlenszerű jelszavakhoz a vezérlőpult %1$s vagy újabb verziója kell, a frissítéshez pedig internet kell. Az Offline maradás lehetőséget választottad. Az internetet csak erre a műveletre engedélyezheted.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">A véletlenszerű jelszavakhoz a vezérlőpult %1$s vagy újabb verziója kell, a frissítéshez pedig internet kell. A Marad offline lehetőséget választottad. Az internetet csak erre a műveletre engedélyezheted.</string>
     <string name="k2go_auth_update_metered_msg">Az alkalmazásnak először frissítenie kell a vezérlőpultot. A frissítés ezt a kapcsolatot használja. Költséggel járhat, vagy felhasználhatja az adatcsomagodat. Folytatod?</string>
     <string name="k2go_auth_update_running">A vezérlőpult frissítése folyamatban. Utána az alkalmazás beállítja a véletlenszerű jelszavakat.</string>
     <string name="k2go_auth_update_not_reached_fmt">A vezérlőpult még régebbi, mint a(z) %1$s verzió. A jelszó nem változott.</string>

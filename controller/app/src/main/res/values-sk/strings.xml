@@ -1760,7 +1760,7 @@
     <string name="k2go_auth_provisioned_msg">Každá služba má teraz vlastné náhodné heslo. Ak ich chcete zobraziť, zmeniť alebo obnoviť, prejdite do Nastavenia > Overenie.</string>
     <string name="k2go_auth_provisioned_ok">Rozumiem</string>
     <string name="k2go_auth_update_needed_fmt">Náhodné heslá vyžadujú panel vo verzii %1$s alebo novšej. Aplikácia najprv aktualizuje panel.</string>
-    <string name="k2go_auth_update_offline_msg_fmt">Náhodné heslá vyžadujú panel vo verzii %1$s alebo novšej a aktualizácia potrebuje internet. Vybrali ste Zostať offline. Internet môžete povoliť len pre túto akciu.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Náhodné heslá vyžadujú panel vo verzii %1$s alebo novšej a aktualizácia potrebuje internet. Vybrali ste Ponechať offline. Internet môžete povoliť len pre túto akciu.</string>
     <string name="k2go_auth_update_metered_msg">Aplikácia musí najprv aktualizovať panel. Aktualizácia využije toto pripojenie. Môže stáť peniaze alebo minúť váš dátový balík. Chcete pokračovať?</string>
     <string name="k2go_auth_update_running">Panel sa aktualizuje. Potom aplikácia nastaví náhodné heslá.</string>
     <string name="k2go_auth_update_not_reached_fmt">Panel je stále starší ako verzia %1$s. Heslo sa nezmenilo.</string>
