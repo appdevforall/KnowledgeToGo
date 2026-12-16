@@ -118,19 +118,28 @@ public class DashboardCardStateTest {
         assertFalse(s.primaryIsUpdate());
     }
 
+    // stillHolds args: keptOfflineNow, onlineNow, checkAllowedNow.
     @Test public void aStateHoldsOnlyForTheChoiceAndTheNetworkItWasMadeFor() {
         DashboardCardState kept = DashboardCardState.resolve(true, true, false, false, false, null, null, true, true);
-        assertTrue(kept.stillHolds(true, true));
-        assertFalse("the button depends on the network", kept.stillHolds(true, false));
-        assertFalse("the user accepted online content", kept.stillHolds(false, true));
+        assertTrue(kept.stillHolds(true, true, false));
+        assertFalse("the button depends on the network", kept.stillHolds(true, false, false));
+        assertFalse("the user accepted online content", kept.stillHolds(false, true, true));
         DashboardCardState offline = DashboardCardState.resolve(false, false, false, false, false, null, null, false, false);
-        assertTrue(offline.stillHolds(false, false));
-        assertFalse("the network is back", offline.stillHolds(false, true));
+        assertTrue(offline.stillHolds(false, false, false));
+        assertFalse("the network is back", offline.stillHolds(false, true, true));
         DashboardCardState live = DashboardCardState.resolve(false, true, false, true, true, "1.6.8", "1.6.9", true, true);
-        assertTrue("a live result stays, with its arrow", live.stillHolds(false, true));
-        assertFalse(live.stillHolds(false, false));
-        assertFalse(live.stillHolds(true, true));
+        assertTrue("a live result stays, with its arrow", live.stillHolds(false, true, true));
+        assertFalse(live.stillHolds(false, false, false));
+        assertFalse(live.stillHolds(true, true, false));
+    }
+
+    @Test public void aSavedResultAsksAgainOnlyWhenACheckIsAllowedAndNoneRuns() {
+        DashboardCardState onMobileData = DashboardCardState.resolve(false, true, false, false, false, null, null, true, false);
+        assertTrue("still on mobile data: nothing to ask", onMobileData.stillHolds(false, true, false));
+        assertFalse("now on Wi-Fi", onMobileData.stillHolds(false, true, true));
+        DashboardCardState checking = DashboardCardState.resolve(false, true, true, false, false, null, null, true, false);
+        assertTrue("its check is on its way: no second one", checking.stillHolds(false, true, true));
         DashboardCardState none = DashboardCardState.resolve(false, true, false, false, false, null, null, false, false);
-        assertFalse("ask again", none.stillHolds(false, true));
+        assertFalse(none.stillHolds(false, true, true));
     }
 }

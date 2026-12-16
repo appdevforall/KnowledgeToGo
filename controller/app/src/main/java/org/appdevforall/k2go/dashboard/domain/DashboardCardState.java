@@ -45,19 +45,17 @@ public final class DashboardCardState {
     private final String installedVersion;   // may be null/empty when unknown
     private final String targetVersion;      // non-null only for a LIVE UPDATE_AVAILABLE
     private final boolean updateKnown;       // KEPT_OFFLINE only: the last known result says "update"
-    private final boolean online;            // KEPT_OFFLINE only: the network when it was resolved
+    private final boolean online;            // the network when it was resolved
+    private final boolean settled;           // a live result, or a check on its way
 
-    private DashboardCardState(Kind kind, String installedVersion, String targetVersion) {
-        this(kind, installedVersion, targetVersion, false, false);
-    }
-
-    private DashboardCardState(Kind kind, String installedVersion, String targetVersion,
-                               boolean updateKnown, boolean online) {
+    private DashboardCardState(Kind kind, String installedVersion, String targetVersion, boolean updateKnown,
+                               boolean online, boolean settled) {
         this.kind = kind;
         this.installedVersion = installedVersion;
         this.targetVersion = targetVersion;
         this.updateKnown = updateKnown;
         this.online = online;
+        this.settled = settled;
     }
 
     /**
@@ -78,32 +76,33 @@ public final class DashboardCardState {
         if (keptOffline) {
             // The button keeps the last known fact (a saved or live "update"), but only with a network.
             boolean known = online && (liveOk ? liveUpdate : hasCache && cachedUpdate);
-            return new DashboardCardState(Kind.KEPT_OFFLINE, installed, null, known, online);
+            return new DashboardCardState(Kind.KEPT_OFFLINE, installed, null, known, online, false);
         }
+        final boolean settled = liveOk || checkRuns;
         if (!online) {
-            return new DashboardCardState(Kind.OFFLINE, installed, null);
+            return new DashboardCardState(Kind.OFFLINE, installed, null, false, online, settled);
         }
         if (liveOk) {
             return liveUpdate
-                    ? new DashboardCardState(Kind.UPDATE_AVAILABLE, installed, available)
-                    : new DashboardCardState(Kind.UP_TO_DATE, installed, null);
+                    ? new DashboardCardState(Kind.UPDATE_AVAILABLE, installed, available, false, online, settled)
+                    : new DashboardCardState(Kind.UP_TO_DATE, installed, null, false, online, settled);
         }
         if (hasCache) {
             // Online but the check failed (box stopped): fall back to the last-known state. The cache
             // holds only the boolean, so an available UPDATE_AVAILABLE here has no target version.
             return cachedUpdate
-                    ? new DashboardCardState(Kind.UPDATE_AVAILABLE, installed, null)
-                    : new DashboardCardState(Kind.UP_TO_DATE, installed, null);
+                    ? new DashboardCardState(Kind.UPDATE_AVAILABLE, installed, null, false, online, settled)
+                    : new DashboardCardState(Kind.UP_TO_DATE, installed, null, false, online, settled);
         }
-        return new DashboardCardState(checkRuns ? Kind.CHECKING : Kind.NOT_CHECKED, installed, null);
+        return new DashboardCardState(checkRuns ? Kind.CHECKING : Kind.NOT_CHECKED, installed, null, false, online, settled);
     }
 
     /** False when this state no longer holds for the choice and the network of now, so a screen that comes
-     *  back must ask again. The same rule as {@link #resolve}, so no screen repeats it. */
-    public boolean stillHolds(boolean keptOfflineNow, boolean onlineNow) {
-        if (keptOfflineNow != (kind == Kind.KEPT_OFFLINE)) return false;
-        if (kind == Kind.KEPT_OFFLINE) return onlineNow == online;   // the button depends on the network
-        return kind != Kind.NOT_CHECKED && onlineNow != (kind == Kind.OFFLINE);
+     *  back must ask again: the choice or the network changed, or a check is allowed now and this state has
+     *  no live result and no check on its way. The same rule as {@link #resolve}, so no screen repeats it. */
+    public boolean stillHolds(boolean keptOfflineNow, boolean onlineNow, boolean checkAllowedNow) {
+        if (keptOfflineNow != (kind == Kind.KEPT_OFFLINE) || onlineNow != online) return false;
+        return keptOfflineNow || settled || !checkAllowedNow;
     }
 
     public Kind kind() { return kind; }

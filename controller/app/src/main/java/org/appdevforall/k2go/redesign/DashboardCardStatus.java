@@ -29,7 +29,8 @@ public final class DashboardCardStatus {
     /** K2GO-658: true when a screen that comes back must call {@link #fetch} again. */
     public static boolean isStale(Context ctx, DashboardCardState shown) {
         return shown == null || !shown.stillHolds(!org.appdevforall.k2go.delivery.data.OnlineConsent.isEnabled(ctx),
-                org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(ctx));
+                org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(ctx),
+                org.appdevforall.k2go.networkpolicy.data.NetworkCostAdmission.allowsAutomatic(ctx));
     }
 
     /**
@@ -58,7 +59,7 @@ public final class DashboardCardStatus {
         // only the boolean, so no versions -> no arrow from a cached state.
         if (UpdateStatusCache.has(ctx)) {
             l.onState(DashboardCardState.resolve(false,
-                    online, false, false, false, null, null, true, UpdateStatusCache.updateAvailable(ctx)));
+                    online, checks, false, false, null, null, true, UpdateStatusCache.updateAvailable(ctx)));
         } else {
             // Always deliver a state: the screen may still show the one from before the choice changed.
             l.onState(DashboardCardState.resolve(false, online, checks, false, false, null, null, false, false));
@@ -68,9 +69,10 @@ public final class DashboardCardStatus {
         DashboardClient.updateCheck(new DashboardClient.UpdateCb() {
             @Override public void onResult(String installed, String available, boolean updateAvailable) {
                 UpdateStatusCache.save(ctx, updateAvailable);
-                // A check can take long: read the choice again, the user may have turned Keep offline on.
+                // A check can take long: read the choice and the network again.
                 l.onState(DashboardCardState.resolve(!org.appdevforall.k2go.delivery.data.OnlineConsent.isEnabled(ctx),
-                        true, false, true, updateAvailable, installed, available, true, updateAvailable));
+                        org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(ctx), false,
+                        true, updateAvailable, installed, available, true, updateAvailable));
             }
             @Override public void onErr(String message) {
                 // Online but the check failed (box stopped): fall back to the cached state, or Not checked
