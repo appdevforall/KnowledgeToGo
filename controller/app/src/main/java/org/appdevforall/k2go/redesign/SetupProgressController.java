@@ -86,8 +86,8 @@ public final class SetupProgressController {
     }
 
     // ---- lifecycle (posted in onResume, cleared in onPause / onDestroy) ----
-    /** ADFA-5074: (re)arm the loop. Removing the callback first keeps this to one chain, since the
-     *  runnable re-arms itself. */
+    /** ADFA-5074: (re)arm the loop, also after a retry that gives it new work. Removing the callback
+     *  first keeps this to one chain, since the runnable re-arms itself. */
     public void resume() {
         main.removeCallbacks(readyPoll);
         main.post(readyPoll);
@@ -95,11 +95,6 @@ public final class SetupProgressController {
 
     public void pause() {
         main.removeCallbacks(readyPoll);
-    }
-
-    /** Kick the loop once (used after a retry re-banks work). */
-    public void kick() {
-        main.post(readyPoll);
     }
 
     // ---- readiness gate + serialized install pipeline (ADFA-4900) ----
@@ -162,20 +157,11 @@ public final class SetupProgressController {
             // observed here via render(). REST and REST+proot (mixed) keep their serialized apiReady path
             // below, untouched.
             if (host.moduleInSession()) {
-                orchestrateStep();   // drains on first entry; harmless no-op once the queue is running
+                boolean moreWork = orchestrateStep();   // drains on first entry
                 host.render();
-                // K2GO-423: keep polling past server-up while a Forgejo seed is pending/running: it
-                // starts only once the server is observed up (a live dash-node), and must be driven to
-                // completion here, not left for a silent Home drain.
-                // K2GO-408: also keep polling while a proot stage is HELD for network (the server is
-                // still up, so serverObservedUp() alone would stop the loop and never resume the hold).
-                // K2GO-647: also keep polling while the queue runs. The server is up while a run
-                // downloads; stopping then left nothing to redraw the restart after DONE.
-                if (org.appdevforall.k2go.setup.domain.ModulePoll.keepPolling(
-                        ModuleQueueRepository.get().isRunning(), host.serverObservedUp(),
-                        host.forgejoSeedActive(), moduleWaitingForNetwork || mapsWaitingForNetwork)) {
-                    main.postDelayed(readyPoll, READY_POLL_MS);
-                }
+                // K2GO-647: the loop only starts work. The index observes the queue and the server
+                // itself, so the loop does not wait here for the server to come back.
+                if (moreWork) main.postDelayed(readyPoll, READY_POLL_MS);
                 return;
             }
             // ADFA-5074: nothing to start means nothing to wait for. The readiness probe exists so we
@@ -292,9 +278,12 @@ public final class SetupProgressController {
         // Stage 2: REST. ADFA-4954: the three live streams serialize against each other (each defers
         // while another holds a session); calling them in a fixed order means the first one starts and
         // the rest retry on a later pass. Keep polling until all are complete.
-        if (ZimProvisioner.hasPending(c)) ZimProvisioner.drain(c);
-        if (BooksProvisioner.hasPending(c)) BooksProvisioner.drain(c);
-        if (KolibriProvisioner.hasPending(c)) KolibriProvisioner.drain(c);
+        // K2GO-647: a runrole leaves the server down, and a start request gives up after some seconds.
+        if (host.serverObservedUp()) {
+            if (ZimProvisioner.hasPending(c)) ZimProvisioner.drain(c);
+            if (BooksProvisioner.hasPending(c)) BooksProvisioner.drain(c);
+            if (KolibriProvisioner.hasPending(c)) KolibriProvisioner.drain(c);
+        }
         // K2GO-423: the Forgejo seed is a chained REST-stage sibling. It starts only when the forgejo
         // runrole SUCCEEDED (queue DONE, forgejo not failed), the module server is observed up, and no
         // session is open yet. This replaces the old silent Home drain (ForgejoSeedProvisioner).

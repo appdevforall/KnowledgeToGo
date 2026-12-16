@@ -157,6 +157,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             @Override public void goHome(boolean clearSessions) { SetupProgressActivity.this.goHome(clearSessions); }
             @Override public void retryForgejoSeed() { SetupProgressActivity.this.retryForgejoSeed(); }
             @Override public void confirmCancelModule() { SetupProgressActivity.this.confirmCancelModule(); }
+            @Override public void moduleRetryStarted() { pipeline.resume(); }
         }, indexScroll, detailRoot, detailBackBtn, detailRunBgBtn);
 
         // ADFA-4842: own a ServerController so the index can restart the server after a module batch
@@ -203,6 +204,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         // re-renders the index. The REST streams have service listeners; the proot stage had none,
         // so a proot-only install could finish without the index ever updating to Finish/redirect.
         ModuleQueueRepository.get().state().observe(this, st -> render());
+        // K2GO-647: a module run ends with the server down, and the queue posts nothing after DONE, so
+        // the server's own state redraws the index when it comes back (or stays away too long).
+        org.appdevforall.k2go.ServerStateRepository.get().state().observe(this, st -> render());
         // ADFA-4954: the Kolibri stream publishes state instead of pinging a listener,
         // so the index observes it here. Without this the row only refreshed while the
         // readiness poll happened to be ticking, and froze the moment it stopped.
@@ -281,6 +285,14 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             ZimDownloadService.setListener(null);
             BooksDownloadService.setListener(null);
         }
+    }
+
+    /** K2GO-647: the observers still render between onPause and onStop, so they can start these again. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (statusEllipsis != null) statusEllipsis.stop();
+        cancelRedirect();
     }
 
     /** K2GO-553: this screen's viewer of the boot output (one slot, shared with the Library). */
@@ -1265,12 +1277,12 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
 
     /** K2GO-423: re-run a Forgejo seed that gave up (the Retry on the failed seed detail). The give-up
      *  cleared the banked marker, so re-bank it with the opt-in the session used, restart the service,
-     *  and re-kick the pipeline poll so the index row and the completion gate track the retry. */
+     *  and re-arm the pipeline poll so the index row and the completion gate track the retry. */
     private void retryForgejoSeed() {
         boolean includeRepos = org.appdevforall.k2go.forgejo.presentation.ForgejoSeedRepository.get().includeRepos();
         org.appdevforall.k2go.forgejo.data.ForgejoInstallPrefs.bankSeed(this, includeRepos);
         org.appdevforall.k2go.forgejo.presentation.ForgejoSeedService.start(this);
-        pipeline.kick();
+        pipeline.resume();
     }
 
     /**

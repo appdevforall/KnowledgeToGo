@@ -45,6 +45,8 @@ public final class SetupDetailHost {
         void retryForgejoSeed();
         /** ADFA-4898 P5: confirm, then cancel a running module install. */
         void confirmCancelModule();
+        /** K2GO-647: a Retry started a module run from here; a Forgejo run owes a seed after it. */
+        void moduleRetryStarted();
     }
 
     private final Host host;
@@ -180,7 +182,7 @@ public final class SetupDetailHost {
         boolean moduleRunning = isModule && mq.isInstalling(moduleKey);
         if (moduleFailed) {
             detailBackBtn.setText(R.string.k2go_home_retry);
-            detailBackBtn.setOnClickListener(v -> ModuleRetry.fire(v, moduleKey));
+            detailBackBtn.setOnClickListener(v -> ModuleRetry.fire(v, moduleKey, host::moduleRetryStarted));
             detailRunBgBtn.setText(R.string.k2go_setup_back);
             detailRunBgBtn.setOnClickListener(v -> backToIndex());
             detailRunBgBtn.setVisibility(View.VISIBLE);
