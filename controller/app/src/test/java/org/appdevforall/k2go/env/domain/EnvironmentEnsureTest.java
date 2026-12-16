@@ -46,6 +46,24 @@ public class EnvironmentEnsureTest {
                         NO_SIGNAL, BOOT_SILENCE));
     }
 
+    /** K2GO-648: two reconciles 14 ms apart each launched a proot; the second found the ports taken. */
+    @Test
+    public void aLaunchWhoseProotIsNotVisibleYetIsNotLaunchedAgain() {
+        assertEquals(EnvironmentEnsure.Action.WAIT_BOOT_GRACE,
+                EnvironmentEnsure.decide(false, false, false, NO_SIGNAL, GRACE, 0L, BOOT_SILENCE));
+        assertEquals(EnvironmentEnsure.Action.WAIT_BOOT_GRACE,
+                EnvironmentEnsure.decide(false, false, false, NO_SIGNAL, GRACE,
+                        EnvironmentEnsure.LAUNCH_SPAWN_GRACE_MS - 1, BOOT_SILENCE));
+    }
+
+    /** A launch that never showed a proot, or one that died later, is launched again. */
+    @Test
+    public void aLaunchThatLeftNoProotIsRetriedAfterTheSpawnGrace() {
+        assertEquals(EnvironmentEnsure.Action.LAUNCH,
+                EnvironmentEnsure.decide(false, false, false, NO_SIGNAL, GRACE,
+                        EnvironmentEnsure.LAUNCH_SPAWN_GRACE_MS, BOOT_SILENCE));
+    }
+
     @Test
     public void aliveAndAnsweringIsANoOp() {
         // The redundant-call case: five of the six callers fire "ensure it is up" when it already is.
