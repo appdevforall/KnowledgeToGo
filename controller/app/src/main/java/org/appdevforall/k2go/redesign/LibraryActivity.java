@@ -850,9 +850,9 @@ public class LibraryActivity extends AppCompatActivity
         setGateStatusBar(false);   // gate is lifting; return the status-bar icons to the theme default
         hideInstallProgress();
         maybeAutoCheckUpdate();   // ADFA-4984: gate is open now — safe to run the one-per-launch check
-        // ADFA-4932: mount the feedback FAB only once the library is usable — never over the boot
-        // gate / install progress. 88dp bottom margin clears the bottom nav. Idempotent.
-        org.appdevforall.k2go.feedback.presentation.FeedbackFab.installOn(this, "library", 88);
+        // ADFA-4932: mount the feedback FAB only once the library is usable: never over the boot gate
+        // or the install progress.
+        placeFeedbackFab();
         if (reduceMotion()) { bootGate.setVisibility(View.GONE); askOnlineChoiceThenAuthNotice(); return; }
         bootGate.removeAllAnimatorListeners();
         bootGate.setRepeatCount(0);
@@ -906,6 +906,19 @@ public class LibraryActivity extends AppCompatActivity
         if (bottomNav != null) bottomNav.setVisibility(wide ? View.GONE : View.VISIBLE);
     }
 
+    /**
+     * Puts the feedback button above the "Get more" and "Manage" row (72dp, plus a 16dp gap). The tab
+     * bar is measured after layout: on Android 15+ it also holds the system bar inset, and a rotation
+     * can hide it.
+     */
+    private void placeFeedbackFab() {
+        bottomNav.post(() -> {
+            int tabsPx = bottomNav.getVisibility() == View.VISIBLE ? bottomNav.getHeight() : 0;
+            int tabsDp = Math.round(tabsPx / getResources().getDisplayMetrics().density);
+            org.appdevforall.k2go.feedback.presentation.FeedbackFab.installOn(this, "library", tabsDp + 88);
+        });
+    }
+
     /** Keep both nav widgets on the same selected tab without re-triggering the listener. */
     private void syncSelection(int id) {
         navSyncing = true;
@@ -929,6 +942,7 @@ public class LibraryActivity extends AppCompatActivity
         super.onConfigurationChanged(newConfig);
         // configChanges keeps the activity alive (no boot-gate replay); just re-pick the nav.
         applyNavForWidth();
+        if (gateDismissed) placeFeedbackFab();
         syncSelection(currentTab);
     }
 
