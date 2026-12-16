@@ -78,9 +78,10 @@ public final class ServicePasswordSection {
         final TextView state = K2GoText.body(ctx, ctx.getString(R.string.k2go_auth_pw_checking), R.color.k2go_muted);
         list.addView(state, top(ctx, 8));
 
-        final TextView updateNote = K2GoText.label(ctx, ctx.getString(R.string.k2go_auth_update_needed_fmt,
-                DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)), R.color.k2go_muted);
-        updateNote.setVisibility(View.GONE);   // K2GO-658: on an old box, says before the press that it updates first
+        final TextView updateNote = K2GoText.label(ctx, "", R.color.k2go_muted);
+        updateNote.setVisibility(View.GONE);   // K2GO-658: on an old box: it updates first, then that it is updating
+        androidx.core.view.ViewCompat.setAccessibilityLiveRegion(updateNote,
+                androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         list.addView(updateNote, top(ctx, 16));
 
         // Password (K2GO-649): set a strong random password, and view/copy it only when the box
@@ -243,7 +244,12 @@ public final class ServicePasswordSection {
             if (s != null) renderState(ctx, state, s);
             // No status route on a box before 1.6.4: the line below says why, not "is the service running?"
             state.setVisibility(s == null && !ui.busy && belowMin[0] ? View.GONE : View.VISIBLE);
-            updateNote.setVisibility(belowMin[0] ? View.VISIBLE : View.GONE);
+            // Over the button, so it is in view: the result line is below the forms.
+            updateNote.setText(waiting[0] ? ctx.getString(R.string.k2go_auth_update_running)
+                    : ctx.getString(R.string.k2go_auth_update_needed_fmt,
+                            DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)));
+            updateNote.setTextColor(ContextCompat.getColor(ctx, waiting[0] ? R.color.k2go_teal : R.color.k2go_muted));
+            updateNote.setVisibility(waiting[0] || belowMin[0] ? View.VISIBLE : View.GONE);
             boolean mismatch = s != null && s.sync == PasswordState.Sync.MISMATCH;
             boolean reachable = s != null && s.sync != PasswordState.Sync.UNREACHABLE;
             // No admin account in the service: nothing to change, repair or reset; all gray.
@@ -270,11 +276,7 @@ public final class ServicePasswordSection {
             pwValue.setText(shown ? ui.revealed : "");
             copyLink.setVisibility(shown ? View.VISIBLE : View.GONE);
             enable(copyLink, !ui.busy);
-            if (waiting[0]) {
-                result.setText(ctx.getString(R.string.k2go_auth_update_running));
-                result.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_teal));
-                result.setVisibility(View.VISIBLE);
-            } else if (belowMin[0] && s == null && ui.result == ServicePasswordViewModel.Result.LOAD_FAILED) {
+            if (waiting[0] || (belowMin[0] && s == null && ui.result == ServicePasswordViewModel.Result.LOAD_FAILED)) {
                 result.setVisibility(View.GONE);
             } else {
                 renderResult(ctx, result, ui);
