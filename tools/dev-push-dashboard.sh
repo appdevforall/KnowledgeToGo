@@ -44,12 +44,17 @@ echo "[dev-push] syncing $SRC -> $DEST (preserving node_modules + runtime state)
 # pure-source subdirs so removed files don't linger; these hold source only, so runtime
 # state (node_modules, dist, and *.sqlite3 job storage at the dashboard root) is untouched.
 for d in sockets views public test; do rm -rf "$DEST/$d"; done
+rm -f "$DEST/yarn.lock" "$DEST/package-lock.json"   # K2GO-658: the lock always comes from the pushed branch
 ( cd "$SRC" && tar --exclude=node_modules --exclude=dist -cf - . ) | ( cd "$DEST" && tar -xf - )
+
+echo "[dev-push] installing dependencies (yarn.lock)..."
+# Before dist/ is dropped: a lock that does not match package.json stops here, with the old build in place.
+( cd "$DEST" && yarn install --frozen-lockfile )
 
 echo "[dev-push] clean rebuild (TS -> dist/)..."
 # Drop stale compiled output so sources removed in the repo don't survive as .js in dist/.
 rm -rf "$DEST/dist"
-( cd "$DEST" && yarn install --frozen-lockfile && yarn build )
+( cd "$DEST" && yarn build )
 
 echo "[dev-push] deploying nginx vhost to $NGINX_CONF_DIR..."
 # The vhost ships inside the dashboard dir, but nginx reads $NGINX_CONF_DIR; the bootstrap
