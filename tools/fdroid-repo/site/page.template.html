@@ -73,9 +73,8 @@
     <li>Do you have {{app_name}} from Google Play? Then this repository cannot update it.
       Google Play signs the app with a different key. To change, back up your library,
       remove the app, and install it again from here.</li>
-    <li>The app from the App Dev for All website and the app from this repository have the
-      same signing key. Each one can update the other.</li>
-    <li>Signing key of the app (SHA-256):<br><span class="fingerprint">{{signer}}</span></li>
+    <li>Do you have {{app_name}} from the App Dev for All website? Then this repository can
+      update it.</li>
   </ul>
 
   <h2>Versions</h2>
@@ -86,7 +85,7 @@
     </tbody>
   </table>
   <p class="note">SHA-256 of the newest APK: <span class="fingerprint">{{apk_sha256}}</span><br>
-    Repository index: <a href="repo/index-v2.json">index-v2.json</a>. Updated {{generated}}.</p>
+    Repository index: <a href="repo/index-v2.json">index-v2.json</a></p>
 </main>
 <footer class="site-footer">
   <div class="cols">

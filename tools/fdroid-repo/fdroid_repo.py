@@ -282,11 +282,9 @@ def render(index: dict, fingerprint: str, template: str, assets: dict = None) ->
         "apk_sha256": esc(latest["file"]["sha256"]),
         "android": esc(ANDROID.get(min_sdk, f"API {min_sdk}")),
         "abis": esc(", ".join(manifest.get("nativecode", [])) or "all"),
-        "signer": esc(spaced(manifest["signer"]["sha256"][0])),
         "source": esc(meta.get("sourceCode", "")),
         "license": esc(meta.get("license", "")),
         "rows": rows,
-        "generated": esc(day(repo["timestamp"])),
         "asset_qr": esc(ADD_REPO_QR),
     }
     for name, url in (assets or {}).items():
