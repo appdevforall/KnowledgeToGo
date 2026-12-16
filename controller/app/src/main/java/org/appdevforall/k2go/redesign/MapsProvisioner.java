@@ -60,6 +60,7 @@ public final class MapsProvisioner {
         i.putExtra(InstallService.EXTRA_MAPS_SAT, MapsWishlist.sat(app));
         i.putExtra(InstallService.EXTRA_MAPS_TERRAIN, MapsWishlist.terrain(app));
         i.putExtra(InstallService.EXTRA_MAPS_SEARCH, MapsWishlist.search(app));
+        ModuleQueueRepository.get().expectRun();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) app.startForegroundService(i);
         else app.startService(i);
         Log.i(TAG, "maps drain: handed the banked selection to InstallService (runrole maps)");

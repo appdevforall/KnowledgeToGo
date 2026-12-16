@@ -26,6 +26,7 @@ import org.appdevforall.k2go.install.presentation.ModuleQueueRepository;
 import org.appdevforall.k2go.install.presentation.ModuleQueueState;
 import org.appdevforall.k2go.kolibri.presentation.KolibriProvisioner;
 import org.appdevforall.k2go.kolibri.presentation.KolibriSeedRepository;
+import org.appdevforall.k2go.setup.domain.ServerWait;
 import org.appdevforall.k2go.system.domain.OperationDispatcher;
 import org.appdevforall.k2go.util.AppExecutors;
 
@@ -67,10 +68,9 @@ public final class SetupProgressController {
     private boolean drained = false;
     private int readyPolls = 0;   // ADFA-4874: failed readiness polls so far (slow-start message)
     private boolean mapsLaunched = false;   // ADFA-4900: maps (proot) stage has been handed to the queue
-    private long mapsLaunchedAt = 0L;       // ADFA-4900: elapsedRealtime when maps was handed off
     private boolean mapsStartFailed = false; // ADFA-4900: queue never started within the timeout
     private boolean moduleLaunched = false;  // ADFA-4842: same shape as the maps stage tracking
-    private long moduleLaunchedAt = 0L;
+    private long runLaunchedAt = 0L;         // elapsedRealtime when the last run (maps or modules) was handed off
     private boolean moduleStartFailed = false;
     private boolean mapsWaitingForNetwork = false;   // K2GO-408: proot stage held on metered-without-consent / offline (non-terminal)
     private boolean moduleWaitingForNetwork = false;
@@ -79,15 +79,15 @@ public final class SetupProgressController {
     private boolean rebuildServerUp = false;      // REST core answered after the rebuild
     private boolean rebuildServerFailed = false;  // services didn't answer within the timeout
     private long rebuildServerAt = 0L;            // elapsedRealtime when the post-success wait began
-    private long moduleServerWaitAt = 0L;         // elapsedRealtime when the post-batch wait began (0 = not yet)
+    private final ServerWait serverWait = new ServerWait();   // the wait for the server after a module run
 
     public SetupProgressController(Host host) {
         this.host = host;
     }
 
     // ---- lifecycle (posted in onResume, cleared in onPause / onDestroy) ----
-    /** ADFA-5074: (re)arm the loop. Removing the callback first keeps this to one chain, since the
-     *  runnable re-arms itself. */
+    /** ADFA-5074: (re)arm the loop, also after a retry that gives it new work. Removing the callback
+     *  first keeps this to one chain, since the runnable re-arms itself. */
     public void resume() {
         main.removeCallbacks(readyPoll);
         main.post(readyPoll);
@@ -97,9 +97,11 @@ public final class SetupProgressController {
         main.removeCallbacks(readyPoll);
     }
 
-    /** Kick the loop once (used after a retry re-banks work). */
-    public void kick() {
-        main.post(readyPoll);
+    /** K2GO-647: a Retry handed a new run to the queue: time its start and its server wait again. */
+    public void moduleRetryStarted() {
+        runLaunchedAt = SystemClock.elapsedRealtime();
+        serverWait.reset();
+        resume();
     }
 
     // ---- readiness gate + serialized install pipeline (ADFA-4900) ----
@@ -162,20 +164,11 @@ public final class SetupProgressController {
             // observed here via render(). REST and REST+proot (mixed) keep their serialized apiReady path
             // below, untouched.
             if (host.moduleInSession()) {
-                orchestrateStep();   // drains on first entry; harmless no-op once the queue is running
+                boolean moreWork = orchestrateStep();   // drains on first entry
                 host.render();
-                // K2GO-423: keep polling past server-up while a Forgejo seed is pending/running: it
-                // starts only once the server is observed up (a live dash-node), and must be driven to
-                // completion here, not left for a silent Home drain.
-                // K2GO-408: also keep polling while a proot stage is HELD for network (the server is
-                // still up, so serverObservedUp() alone would stop the loop and never resume the hold).
-                // K2GO-647: also keep polling while the queue runs. The server is up while a run
-                // downloads; stopping then left nothing to redraw the restart after DONE.
-                if (org.appdevforall.k2go.setup.domain.ModulePoll.keepPolling(
-                        ModuleQueueRepository.get().isRunning(), host.serverObservedUp(),
-                        host.forgejoSeedActive(), moduleWaitingForNetwork || mapsWaitingForNetwork)) {
-                    main.postDelayed(readyPoll, READY_POLL_MS);
-                }
+                // K2GO-647: the loop only starts work. The index observes the queue and the server
+                // itself, so the loop does not wait here for the server to come back.
+                if (moreWork) main.postDelayed(readyPoll, READY_POLL_MS);
                 return;
             }
             // ADFA-5074: nothing to start means nothing to wait for. The readiness probe exists so we
@@ -253,7 +246,7 @@ public final class SetupProgressController {
                 } else {
                     mapsWaitingForNetwork = false;
                     if (launched(MapsProvisioner.drain(c))) {
-                        mapsLaunched = true; mapsLaunchedAt = SystemClock.elapsedRealtime();
+                        mapsLaunched = true; runLaunchedAt = SystemClock.elapsedRealtime();
                     } else {
                         mapsStartFailed = true;
                     }
@@ -269,7 +262,7 @@ public final class SetupProgressController {
                 } else {
                     moduleWaitingForNetwork = false;
                     if (launched(ModuleProvisioner.drain(c))) {
-                        moduleLaunched = true; moduleLaunchedAt = SystemClock.elapsedRealtime();
+                        moduleLaunched = true; runLaunchedAt = SystemClock.elapsedRealtime();
                     } else {
                         moduleStartFailed = true;
                     }
@@ -281,20 +274,23 @@ public final class SetupProgressController {
         if (mapsLaunched && !mapsStartFailed && mq.phase != ModuleQueueState.Phase.DONE) {
             // Launched but the queue hasn't reported RUNNING/DONE yet. Wait, but fail closed if it
             // never starts (ADFA-4900/#1) so the pipeline can't hang on a stage that never began.
-            if (SystemClock.elapsedRealtime() - mapsLaunchedAt > MAPS_START_TIMEOUT_MS) mapsStartFailed = true;
+            if (SystemClock.elapsedRealtime() - runLaunchedAt > MAPS_START_TIMEOUT_MS) mapsStartFailed = true;
             else return true;
         }
         if (moduleLaunched && !moduleStartFailed && mq.phase != ModuleQueueState.Phase.DONE) {
-            if (SystemClock.elapsedRealtime() - moduleLaunchedAt > MAPS_START_TIMEOUT_MS) moduleStartFailed = true;
+            if (SystemClock.elapsedRealtime() - runLaunchedAt > MAPS_START_TIMEOUT_MS) moduleStartFailed = true;
             else return true;
         }
 
         // Stage 2: REST. ADFA-4954: the three live streams serialize against each other (each defers
         // while another holds a session); calling them in a fixed order means the first one starts and
         // the rest retry on a later pass. Keep polling until all are complete.
-        if (ZimProvisioner.hasPending(c)) ZimProvisioner.drain(c);
-        if (BooksProvisioner.hasPending(c)) BooksProvisioner.drain(c);
-        if (KolibriProvisioner.hasPending(c)) KolibriProvisioner.drain(c);
+        // K2GO-647: a runrole leaves the server down, and a start request gives up after some seconds.
+        if (host.serverObservedUp()) {
+            if (ZimProvisioner.hasPending(c)) ZimProvisioner.drain(c);
+            if (BooksProvisioner.hasPending(c)) BooksProvisioner.drain(c);
+            if (KolibriProvisioner.hasPending(c)) KolibriProvisioner.drain(c);
+        }
         // K2GO-423: the Forgejo seed is a chained REST-stage sibling. It starts only when the forgejo
         // runrole SUCCEEDED (queue DONE, forgejo not failed), the module server is observed up, and no
         // session is open yet. This replaces the old silent Home drain (ForgejoSeedProvisioner).
@@ -330,21 +326,9 @@ public final class SetupProgressController {
     public boolean moduleWaitingForNetwork() { return moduleWaitingForNetwork; }
     public boolean rebuildServerUp() { return rebuildServerUp; }
     public boolean rebuildServerFailed() { return rebuildServerFailed; }
-    public long moduleServerWaitAt() { return moduleServerWaitAt; }
+    public ServerWait serverWait() { return serverWait; }
 
     /** ADFA-5011: renderRebuild() latches this once it observes the running state. */
     public void markRebuildRunningSeen() { rebuildRunningSeen = true; }
     public boolean rebuildRunningSeen() { return rebuildRunningSeen; }
-
-    /**
-     * ADFA-5343 (Phase 2): a module batch stopped the server for its runroles; when the batch is
-     * terminal the server should come back. Record the wait anchor once (also the "taking longer"
-     * timeout anchor). The caller (Activity) sets desired=UP and, in the reconciler-rollback path,
-     * boots here. Returns true the first time (so the caller performs its one-time side effects).
-     */
-    public boolean beginModuleServerWait() {
-        if (moduleServerWaitAt != 0L) return false;
-        moduleServerWaitAt = SystemClock.elapsedRealtime();
-        return true;
-    }
 }

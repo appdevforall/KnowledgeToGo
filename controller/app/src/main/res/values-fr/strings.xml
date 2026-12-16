@@ -1838,4 +1838,13 @@
     <string name="k2go_auth_provisioned_title">Votre boîte est protégée</string>
     <string name="k2go_auth_provisioned_msg">Chaque service a maintenant son propre mot de passe aléatoire. Pour les voir, les modifier ou les réinitialiser, allez dans Paramètres > Authentification.</string>
     <string name="k2go_auth_provisioned_ok">Compris</string>
+    <string name="k2go_auth_update_needed_fmt">Les mots de passe aléatoires nécessitent le tableau de bord en version %1$s ou plus récente. L’application met d’abord à jour le tableau de bord.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Les mots de passe aléatoires nécessitent le tableau de bord en version %1$s ou plus récente, et la mise à jour a besoin d’internet. Vous avez choisi Rester hors ligne. Vous pouvez autoriser internet pour cette action seulement.</string>
+    <string name="k2go_auth_update_metered_msg">L’application doit d’abord mettre à jour le tableau de bord. La mise à jour utilise cette connexion. Elle peut coûter de l’argent ou épuiser votre forfait de données. Voulez-vous continuer ?</string>
+    <string name="k2go_auth_update_running">Mise à jour du tableau de bord. Ensuite, l’application définit les mots de passe aléatoires.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Le tableau de bord est encore plus ancien que la version %1$s. Le mot de passe n’a pas changé.</string>
+    <string name="k2go_auth_secure_failed_title">Vérifiez vos mots de passe</string>
+    <string name="k2go_auth_secure_failed_in_fmt">L’application n’a pas pu confirmer un nouveau mot de passe pour : %1$s. Le mot de passe d’usine peut encore fonctionner là.</string>
+    <string name="k2go_dash_chip_kept_offline">Rester hors ligne : les mises à jour ne sont pas recherchées</string>
+    <string name="k2go_dash_chip_not_checked">Pas encore vérifié</string>
 </resources>

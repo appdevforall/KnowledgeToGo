@@ -276,7 +276,11 @@ public final class DashboardRebuildService extends Service {
             UpdateStatusCache.setPendingFailure(this, true);
             stopForeground(Service.STOP_FOREGROUND_REMOVE);
         } else {
-            if (STATE_DONE.equals(state)) UpdateStatusCache.setPendingFailure(this, false);   // success clears it
+            if (STATE_DONE.equals(state)) {
+                UpdateStatusCache.setPendingFailure(this, false);   // success clears it
+                // K2GO-658: the saved "update available" is done. With Keep offline no check corrects it.
+                UpdateStatusCache.save(this, false);
+            }
             // Success: keep the notification on screen and replace it with the quiet final one.
             stopForeground(Service.STOP_FOREGROUND_DETACH);
             NotificationManager m = getSystemService(NotificationManager.class);
@@ -287,7 +291,10 @@ public final class DashboardRebuildService extends Service {
     }
 
     @Override public void onDestroy() {
-        RUNNING = false;   // safety if torn down early
+        if (RUNNING) {   // torn down early: no end was sent, and a screen or a request can wait for it
+            RUNNING = false;
+            broadcastState(STATE_CANCELLED);
+        }
         super.onDestroy();
     }
 

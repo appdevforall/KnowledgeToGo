@@ -27,14 +27,17 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
 
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.auth.data.CredentialsClient;
+import org.appdevforall.k2go.auth.data.SecurePasswordsRequests;
 import org.appdevforall.k2go.auth.domain.PasswordRule;
 import org.appdevforall.k2go.auth.domain.PasswordState;
+import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
 import org.appdevforall.k2go.ui.K2GoInputs;
 import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
@@ -73,6 +76,12 @@ public final class ServicePasswordSection {
         final TextView state = K2GoText.body(ctx, ctx.getString(R.string.k2go_auth_pw_checking), R.color.k2go_muted);
         list.addView(state, top(ctx, 8));
 
+        final TextView updateNote = K2GoText.label(ctx, "", R.color.k2go_muted);
+        updateNote.setVisibility(View.GONE);   // K2GO-658: on an old box: it updates first, then that it is updating
+        androidx.core.view.ViewCompat.setAccessibilityLiveRegion(updateNote,
+                androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
+        list.addView(updateNote, top(ctx, 16));
+
         // Password (K2GO-649): set a strong random password, and view/copy it only when the box
         // generated it and the stored copy signs in now. The box never returns a user-typed password
         // or an out-of-sync value; this view only reflects what the box allows.
@@ -97,7 +106,23 @@ public final class ServicePasswordSection {
         copyLink.setVisibility(View.GONE);
         list.addView(copyLink, top(ctx, 4));
 
-        randomizeBtn.setOnClickListener(v -> vm.randomize());
+        // K2GO-658: below the minimum dash-node the button stays on and updates the dashboard first.
+        final FragmentActivity act = host.requireActivity();
+        final SecurePasswordsRequests secure = SecurePasswordsRequests.of(act);
+        final boolean[] belowMin = {false};
+        final boolean[] waiting = {false};
+        final Runnable[] redraw = {null};
+        final Runnable readVersion = () -> SecurePasswords.belowMinimum(act, below -> {
+            belowMin[0] = below;
+            if (host.isAdded() && redraw[0] != null) redraw[0].run();
+        });
+        readVersion.run();
+        randomizeBtn.setOnClickListener(v -> {
+            enable(randomizeBtn, false);   // one press, one prompt; then its state decides again
+            randomizeBtn.postDelayed(() -> { if (host.isAdded() && redraw[0] != null) redraw[0].run(); }, 1000);
+            SecurePasswords.request(act, randomizeBtn, java.util.Collections.singletonList(service),
+                    now -> vm.randomize(), () -> { });
+        });
         viewLink.setOnClickListener(v -> {
             ServicePasswordViewModel.UiState s = vm.ui().getValue();
             if (s != null && s.revealed != null) vm.hide(); else vm.reveal();
@@ -175,6 +200,8 @@ public final class ServicePasswordSection {
 
         final TextView result = K2GoText.label(ctx, "", R.color.k2go_muted);
         result.setVisibility(View.GONE);
+        androidx.core.view.ViewCompat.setAccessibilityLiveRegion(result,
+                androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         list.addView(result, top(ctx, 12));
 
         final TextView reset = K2GoText.label(ctx, ctx.getString(R.string.k2go_auth_pw_reset), R.color.k2go_teal);
@@ -200,7 +227,7 @@ public final class ServicePasswordSection {
                 user.setText(boldValue(ctx.getString(R.string.k2go_auth_pw_user, username), username));
                 user.setTag(username);   // the repair keeps the stored username
                 ServicePasswordViewModel.UiState now = vm.ui().getValue();
-                enable(repairSave, now != null && !now.busy);
+                enable(repairSave, !waiting[0] && now != null && !now.busy);
             }
             @Override public void onErr() {
                 // Repair needs the stored username; without it the button stays off, so say why.
@@ -208,27 +235,38 @@ public final class ServicePasswordSection {
             }
         });
 
-        vm.ui().observe(host.getViewLifecycleOwner(), ui -> {
+        final ServicePasswordViewModel.UiState[] lastUi = {null};
+        final java.util.function.Consumer<ServicePasswordViewModel.UiState> draw = ui -> {
+            lastUi[0] = ui;
             PasswordState s = ui.state;
             if (s != null) renderState(ctx, state, s);
+            // No status route on a box before 1.6.4: the line below says why, not "is the service running?"
+            state.setVisibility(s == null && !ui.busy && belowMin[0] ? View.GONE : View.VISIBLE);
+            // Over the button, so it is in view: the result line is below the forms.
+            say(updateNote, waiting[0] ? ctx.getString(R.string.k2go_auth_update_running)
+                    : ctx.getString(R.string.k2go_auth_update_needed_fmt,
+                            DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)));
+            updateNote.setTextColor(ContextCompat.getColor(ctx, waiting[0] ? R.color.k2go_teal : R.color.k2go_muted));
+            updateNote.setVisibility(waiting[0] || belowMin[0] ? View.VISIBLE : View.GONE);
             boolean mismatch = s != null && s.sync == PasswordState.Sync.MISMATCH;
             boolean reachable = s != null && s.sync != PasswordState.Sync.UNREACHABLE;
             // No admin account in the service: nothing to change, repair or reset; all gray.
             boolean noAccount = s != null && s.sync == PasswordState.Sync.NO_ACCOUNT;
             repair.setVisibility(mismatch ? View.VISIBLE : View.GONE);
-            canChange[0] = !ui.busy && reachable && !mismatch && !noAccount;
+            // While the service waits, its password is about to change: no other change until then.
+            canChange[0] = !waiting[0] && !ui.busy && reachable && !mismatch && !noAccount;
             if (s != null) { minLength[0] = s.minLength; letterAndDigit[0] = s.letterAndDigit; }
             checkRules.run();
             enable(newPw, !noAccount);
             enable(confirmPw, !noAccount);
-            enable(repairSave, !ui.busy && user.getTag() != null);
-            enable(reset, !ui.busy && reachable && !noAccount);
+            enable(repairSave, !waiting[0] && !ui.busy && user.getTag() != null);
+            enable(reset, !waiting[0] && !ui.busy && reachable && !noAccount);
             // Password controls (K2GO-649): randomize is available whenever the service can take a set;
             // view/copy appear only when the box says the stored password is shown-able (generated and
             // in sync) or a value is already shown.
             boolean revealable = s != null && s.revealable();
             boolean shown = ui.revealed != null;
-            enable(randomizeBtn, !ui.busy && reachable && !noAccount);
+            enable(randomizeBtn, !waiting[0] && !ui.busy && !noAccount && (reachable || (s == null && belowMin[0])));
             viewLink.setVisibility((revealable || shown) ? View.VISIBLE : View.GONE);
             viewLink.setText(ctx.getString(shown ? R.string.k2go_auth_pw_hide : R.string.k2go_auth_pw_view));
             enable(viewLink, !ui.busy);
@@ -236,7 +274,11 @@ public final class ServicePasswordSection {
             pwValue.setText(shown ? ui.revealed : "");
             copyLink.setVisibility(shown ? View.VISIBLE : View.GONE);
             enable(copyLink, !ui.busy);
-            renderResult(ctx, result, ui);
+            if (waiting[0] || (belowMin[0] && s == null && ui.result == ServicePasswordViewModel.Result.LOAD_FAILED)) {
+                result.setVisibility(View.GONE);
+            } else {
+                renderResult(ctx, result, ui);
+            }
             if (!ui.busy && (ui.result == ServicePasswordViewModel.Result.CHANGED
                     || ui.result == ServicePasswordViewModel.Result.CHANGED_UNVERIFIED)) {
                 newPw.setText("");
@@ -244,7 +286,23 @@ public final class ServicePasswordSection {
             }
             if (!ui.busy && (ui.result == ServicePasswordViewModel.Result.REPAIRED
                     || ui.result == ServicePasswordViewModel.Result.REPAIRED_UNVERIFIED)) repairPw.setText("");
+        };
+        redraw[0] = () -> { if (lastUi[0] != null) draw.accept(lastUi[0]); };
+        vm.ui().observe(host.getViewLifecycleOwner(), draw::accept);
+
+        // K2GO-658: while this service waits for the dashboard update, say so. When the wait ends, read the
+        // state from the box again; LibraryActivity says what happened.
+        secure.waiting().observe(host.getViewLifecycleOwner(), w -> {
+            boolean now = w != null && w.contains(service);
+            if (now == waiting[0]) return;
+            waiting[0] = now;
+            if (now) redraw[0].run(); else { readVersion.run(); vm.load(); }
         });
+    }
+
+    /** For a live region: the same text again would make TalkBack repeat it. */
+    private static void say(TextView v, String text) {
+        if (!text.contentEquals(v.getText())) v.setText(text);
     }
 
     /** The text with its value in bold ("User: **Admin**"). The value is found in the translated text,
@@ -307,7 +365,7 @@ public final class ServicePasswordSection {
         }
         if (ui.busy && ui.state != null) { text = R.string.k2go_auth_pw_working; bad = false; }
         if (text == 0) { v.setVisibility(View.GONE); return; }
-        v.setText(ctx.getString(text));
+        say(v, ctx.getString(text));
         v.setTextColor(ContextCompat.getColor(ctx, bad ? R.color.k2go_clay : R.color.k2go_teal));
         v.setVisibility(View.VISIBLE);
     }

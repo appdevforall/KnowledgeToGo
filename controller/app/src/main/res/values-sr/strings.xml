@@ -1764,4 +1764,13 @@
     <string name="k2go_auth_provisioned_title">Ваш уређај је заштићен</string>
     <string name="k2go_auth_provisioned_msg">Свака услуга сада има своју насумичну лозинку. Да бисте их видели, променили или ресетовали, идите на Подешавања > Аутентификација.</string>
     <string name="k2go_auth_provisioned_ok">Разумем</string>
+    <string name="k2go_auth_update_needed_fmt">Насумичне лозинке захтевају контролну таблу верзије %1$s или новије. Апликација прво ажурира контролну таблу.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Насумичне лозинке захтевају контролну таблу верзије %1$s или новије, а ажурирање захтева интернет. Изабрали сте Задржи офлајн. Интернет можете дозволити само за ову радњу.</string>
+    <string name="k2go_auth_update_metered_msg">Апликација прво мора да ажурира контролну таблу. Ажурирање користи ову везу. Може да кошта или потроши ваш пакет података. Желите ли да наставите?</string>
+    <string name="k2go_auth_update_running">Контролна табла се ажурира. Затим апликација поставља насумичне лозинке.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Контролна табла је и даље старија од верзије %1$s. Лозинка није промењена.</string>
+    <string name="k2go_auth_secure_failed_title">Проверите лозинке</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Апликација није могла да потврди нову лозинку у: %1$s. Фабричка лозинка тамо и даље може да ради.</string>
+    <string name="k2go_dash_chip_kept_offline">Задржано офлајн: ажурирања се не проверавају</string>
+    <string name="k2go_dash_chip_not_checked">Још није проверено</string>
 </resources>

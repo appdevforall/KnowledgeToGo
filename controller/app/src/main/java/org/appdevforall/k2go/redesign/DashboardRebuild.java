@@ -88,10 +88,7 @@ public final class DashboardRebuild {
             // pattern Operation's contract prescribes for a state-dependent class — instead of
             // forking on a bare boolean. dash-node >= 1.2.0 rebuilds itself LIVE over REST; older
             // installs take the STOPPED proot rebuild once as a bridge to 1.2.0.
-            final Operation.ExecutionClass cls =
-                    DashboardVersion.atLeast(DashboardVersion.installed(app), 1, 2, 0)
-                            ? Operation.ExecutionClass.LIVE
-                            : Operation.ExecutionClass.STOPPED;
+            final Operation.ExecutionClass cls = classFor(app);
             final Operation op = Operation.of("dashboard", Operation.Kind.APP_INSTALL, cls);
             main.post(() -> {
                 if (!host.isAdded()) return;
@@ -117,10 +114,55 @@ public final class DashboardRebuild {
         });
     }
 
+    private static Operation.ExecutionClass classFor(@NonNull Context app) {
+        return DashboardVersion.atLeast(DashboardVersion.installed(app), 1, 2, 0)
+                ? Operation.ExecutionClass.LIVE
+                : Operation.ExecutionClass.STOPPED;
+    }
+
+    /** K2GO-658: a feature that needs a newer dashboard starts the update for the user's own request (for
+     *  example random passwords). Same checks as the card, in the same order, but the confirm dialog is the
+     *  consent gate with the texts of the feature, and it does not refresh the website. {@code onLiveStarted}
+     *  runs only when a live update runs (started now, or already running), never on a decline. Below
+     *  1.2.0 the stopped rebuild opens its own screen and the feature does not continue by itself. */
+    public static void startForFeature(@NonNull androidx.fragment.app.FragmentActivity act, @NonNull View anchor,
+                                       @NonNull CharSequence offlineMsg, @NonNull CharSequence meteredMsg,
+                                       @NonNull Runnable onLiveStarted) {
+        if (DashboardRebuildService.isRunning()) { onLiveStarted.run(); return; }
+        if (org.appdevforall.k2go.env.EnvironmentLock.isHeld(act)) {
+            Snackbars.make(anchor, org.appdevforall.k2go.util.BusyMessage.resFor(act)).show();
+            return;
+        }
+        if (!org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(act)) {
+            Snackbars.make(anchor, R.string.k2go_netpolicy_offline).show();
+            return;
+        }
+        org.appdevforall.k2go.dashboard.presentation.LowMemoryGate.guard(act, () -> {
+            final Context app = act.getApplicationContext();
+            final Handler main = new Handler(Looper.getMainLooper());
+            AppExecutors.get().io().execute(() -> {
+                final boolean live = classFor(app) == Operation.ExecutionClass.LIVE;
+                main.post(() -> {
+                    if (act.isFinishing() || act.isDestroyed()) return;
+                    org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.guardThisAction(act, () -> {
+                        if (live) {
+                            DashboardRebuildService.start(app, false);
+                            onLiveStarted.run();
+                        } else {
+                            startProot(act);
+                        }
+                    }, () -> { }, offlineMsg, meteredMsg);
+                });
+            });
+        });
+    }
+
     /** Kick the foreground proot rebuild service and open the guarded progress screen (flagged as a
      *  rebuild so it stays on the animation and blocks leaving until the rebuild finishes). */
-    private static void startProot(@NonNull Fragment host) {
-        Context ctx = host.requireContext();
+    private static void startProot(@NonNull Fragment host) { startProot(host.requireActivity()); }
+
+    private static void startProot(@NonNull android.app.Activity host) {
+        Context ctx = host;
         Intent svc = new Intent(ctx, InstallService.class)
                 .setAction(InstallService.ACTION_REBUILD_DASHBOARD);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(svc);

@@ -1827,4 +1827,13 @@
     <string name="k2go_auth_provisioned_title">Tu sistema está protegido</string>
     <string name="k2go_auth_provisioned_msg">Cada servicio tiene ahora su propia contraseña aleatoria. Para verlas, cambiarlas o restablecerlas, ve a Ajustes > Autenticación.</string>
     <string name="k2go_auth_provisioned_ok">Entendido</string>
+    <string name="k2go_auth_update_needed_fmt">Las contraseñas aleatorias necesitan el panel en la versión %1$s o posterior. La aplicación actualiza primero el panel.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Las contraseñas aleatorias necesitan el panel en la versión %1$s o posterior, y la actualización necesita internet. Elegiste Mantener sin conexión. Puedes permitir internet solo para esta acción.</string>
+    <string name="k2go_auth_update_metered_msg">La aplicación debe actualizar primero el panel. La actualización usa esta conexión. Puede costar dinero o agotar tu plan de datos. ¿Quieres continuar?</string>
+    <string name="k2go_auth_update_running">Actualizando el panel. Después, la aplicación establece las contraseñas aleatorias.</string>
+    <string name="k2go_auth_update_not_reached_fmt">El panel sigue siendo anterior a la versión %1$s. La contraseña no cambió.</string>
+    <string name="k2go_auth_secure_failed_title">Revisa tus contraseñas</string>
+    <string name="k2go_auth_secure_failed_in_fmt">La aplicación no pudo confirmar una contraseña nueva en: %1$s. La contraseña de fábrica puede seguir funcionando allí.</string>
+    <string name="k2go_dash_chip_kept_offline">Se mantiene sin conexión: no se buscan actualizaciones</string>
+    <string name="k2go_dash_chip_not_checked">Aún sin comprobar</string>
 </resources>

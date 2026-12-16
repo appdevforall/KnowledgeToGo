@@ -1750,4 +1750,13 @@
     <string name="k2go_auth_provisioned_title">دستگاه شما محافظت شده است</string>
     <string name="k2go_auth_provisioned_msg">اکنون هر سرویس رمز تصادفی مختص به خود را دارد. برای مشاهده، تغییر یا بازنشانی آن‌ها به تنظیمات > احراز هویت بروید.</string>
     <string name="k2go_auth_provisioned_ok">متوجه شدم</string>
+    <string name="k2go_auth_update_needed_fmt">گذرواژه‌های تصادفی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارند. برنامه ابتدا داشبورد را به‌روزرسانی می‌کند.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">گذرواژه‌های تصادفی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارند و به‌روزرسانی به اینترنت نیاز دارد. شما «آفلاین بماند» را انتخاب کرده‌اید. می‌توانید اینترنت را فقط برای همین اقدام مجاز کنید.</string>
+    <string name="k2go_auth_update_metered_msg">برنامه باید ابتدا داشبورد را به‌روزرسانی کند. به‌روزرسانی از این اتصال استفاده می‌کند. ممکن است هزینه داشته باشد یا بستهٔ داده شما را تمام کند. می‌خواهید ادامه دهید؟</string>
+    <string name="k2go_auth_update_running">داشبورد در حال به‌روزرسانی است. سپس برنامه گذرواژه‌های تصادفی را تنظیم می‌کند.</string>
+    <string name="k2go_auth_update_not_reached_fmt">داشبورد هنوز قدیمی‌تر از نسخهٔ %1$s است. گذرواژه تغییر نکرد.</string>
+    <string name="k2go_auth_secure_failed_title">گذرواژه‌های خود را بررسی کنید</string>
+    <string name="k2go_auth_secure_failed_in_fmt">برنامه نتوانست گذرواژهٔ جدید را در این موارد تأیید کند: %1$s. گذرواژهٔ کارخانه ممکن است هنوز آنجا کار کند.</string>
+    <string name="k2go_dash_chip_kept_offline">آفلاین نگه داشته شده: به‌روزرسانی‌ها بررسی نمی‌شوند</string>
+    <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
 </resources>

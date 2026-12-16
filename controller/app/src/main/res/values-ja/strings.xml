@@ -1750,4 +1750,13 @@
     <string name="k2go_auth_provisioned_title">デバイスは保護されています</string>
     <string name="k2go_auth_provisioned_msg">各サービスにそれぞれランダムなパスワードが設定されました。表示・変更・リセットするには、設定 > 認証に移動してください。</string>
     <string name="k2go_auth_provisioned_ok">了解しました</string>
+    <string name="k2go_auth_update_needed_fmt">ランダムなパスワードにはダッシュボードのバージョン %1$s 以降が必要です。アプリは先にダッシュボードを更新します。</string>
+    <string name="k2go_auth_update_offline_msg_fmt">ランダムなパスワードにはダッシュボードのバージョン %1$s 以降が必要で、更新にはインターネットが必要です。「オフラインのまま」を選択しています。この操作に限りインターネットを許可できます。</string>
+    <string name="k2go_auth_update_metered_msg">アプリは先にダッシュボードを更新する必要があります。更新はこの接続を使用します。料金がかかったり、データ容量を使い切ったりする場合があります。続行しますか？</string>
+    <string name="k2go_auth_update_running">ダッシュボードを更新しています。その後、アプリがランダムなパスワードを設定します。</string>
+    <string name="k2go_auth_update_not_reached_fmt">ダッシュボードはまだバージョン %1$s より古いままです。パスワードは変更されませんでした。</string>
+    <string name="k2go_auth_secure_failed_title">パスワードを確認してください</string>
+    <string name="k2go_auth_secure_failed_in_fmt">アプリは次のサービスで新しいパスワードを確認できませんでした: %1$s。そこでは初期パスワードがまだ使える可能性があります。</string>
+    <string name="k2go_dash_chip_kept_offline">オフラインのままです: 更新は確認していません</string>
+    <string name="k2go_dash_chip_not_checked">まだ確認していません</string>
 </resources>

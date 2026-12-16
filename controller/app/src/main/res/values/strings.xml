@@ -2031,4 +2031,24 @@
     <string name="k2go_auth_provisioned_title">Your box is protected</string>
     <string name="k2go_auth_provisioned_msg">Each service now has its own random password. To view, change or reset them, go to Settings > Authentication.</string>
     <string name="k2go_auth_provisioned_ok">Got it</string>
+    <!-- K2GO-658. Service screen of Settings > Authentication on a box with an old dashboard. %1$s is the
+         minimum dashboard version (for example "1.6.9"). -->
+    <string name="k2go_auth_update_needed_fmt">Random passwords need dashboard version %1$s or newer. The app updates the dashboard first.</string>
+    <!-- K2GO-658. Offline prompt (Keep offline is on) before the dashboard update that random passwords need.
+         %1$s is the minimum dashboard version. -->
+    <string name="k2go_auth_update_offline_msg_fmt">Random passwords need dashboard version %1$s or newer, and the update needs the internet. You chose Keep offline. You can allow the internet for this action only.</string>
+    <!-- K2GO-658. Data prompt (mobile data or a Wi-Fi with a data limit) before that update. -->
+    <string name="k2go_auth_update_metered_msg">The app must update the dashboard first. The update uses this connection. It can add cost or use up your data plan. Do you want to continue?</string>
+    <!-- K2GO-658. Progress line on the service screen while the dashboard updates. -->
+    <string name="k2go_auth_update_running">Updating the dashboard. Then the app sets the random passwords.</string>
+    <!-- K2GO-658. Result line: the update ended but the dashboard is still older than the minimum. %1$s is that version. -->
+    <string name="k2go_auth_update_not_reached_fmt">The dashboard is still older than version %1$s. The password did not change.</string>
+    <!-- K2GO-658. Title of the message that says a new password was not confirmed. -->
+    <string name="k2go_auth_secure_failed_title">Check your passwords</string>
+    <!-- K2GO-658. %1$s is a list of product names (for example "Kolibri, Calibre-Web"). -->
+    <string name="k2go_auth_secure_failed_in_fmt">The app could not confirm a new password in: %1$s. The factory password can still work there.</string>
+    <!-- Dashboard status line (K2GO-658). The user chose Keep offline, so the app does not look for a newer version. -->
+    <string name="k2go_dash_chip_kept_offline">Kept offline: not checking for updates</string>
+    <!-- Dashboard status line (K2GO-658). No update check ran yet: the phone is on mobile data, or the check failed. -->
+    <string name="k2go_dash_chip_not_checked">Not checked yet</string>
 </resources>

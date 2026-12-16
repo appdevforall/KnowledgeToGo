@@ -3,6 +3,8 @@
 Status: Accepted
 Ticket: K2GO-99
 Date: 2026-10-01
+Amended: 2026-12-16 (K2GO-657, see "Amendment 1"). It replaces the fixed `v1/catalog.json` anchor of
+section 1 and of section 6.
 
 ## Context
 
@@ -177,3 +179,34 @@ pulls a large set of `.cgp` files).
   under the `/code-addons/` mount on a real device.
 - Page-body images. If an authored per-add-on page body references an image that the garden does not
   publish, it is already broken upstream; out of scope here.
+
+## Amendment 1 (K2GO-657, 2026-12-16): the page names the catalog, and the bake checks the content
+
+Section 1 called `v1/catalog.json` a permanent anchor: a breaking change would become `v2/`, a
+deliberate signal. The publisher did that: the page now loads `v2/catalog.json`, and `v1/` stays
+published for other readers. Nothing here read the signal. The mirror copied a page that loads v2 and
+only the v1 catalog, with no error, and the box showed "The addon list did not load".
+
+1. **One anchor: `index.html`.** The mirror reads the catalog path from the script that the page
+   loads (`fetch("<path>.json")`). A page that loads no JSON file, or more than one, is an error: the
+   page changed, and the mirror must change with it. Only that catalog is mirrored. Nothing on the
+   box reads another version, and the schema file is no longer copied.
+2. **No silent skip.** A file with no URL, or with a URL outside the site, is an error. The source
+   tarball is the one optional file: the template add-ons (`.cgt`) have none. An add-on with no
+   tarball has no proof for its icon and page, so the update downloads those two again.
+3. **The mirror checks its result.** After a mirror, and before the swap of an update, it follows the
+   same path in the new tree: page, catalog, every file. An update that fails this check keeps the
+   gallery that is served.
+4. **An outage is an error after a wait.** The downloads of one run share one waiting time
+   (`--retry-wait`; the role passes 240 seconds). It is below the 6 minutes after which the app stops
+   a module install with no progress.
+5. **The bake fails when the kit has no content.** `tools/rootfs-builder/kit_content_check.py` runs in
+   the smoke test of each image. It reads over HTTP what the box serves for Code on the Go, the
+   add-ons and the build assets. It shares no code with the mirrors, so an error in a mirror does not
+   hide itself. The smoke test names the parts that each tier promises, so a part that the installer
+   no longer enables also fails the bake. The installer (`iiab-android`) still only warns, because it
+   also runs outside a bake.
+6. **The pre-build tests read the live sites** (`tools/rootfs-builder/tests/kit/upstream/`): the mirror
+   runs against the published gallery, and a browser must show as many cards as the catalog has
+   add-ons. This runs on each PR and before each bake, so a change of the publisher stops a PR that
+   did not cause it. That is accepted: the next bake would fail for the same reason.

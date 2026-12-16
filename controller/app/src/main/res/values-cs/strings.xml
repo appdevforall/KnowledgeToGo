@@ -1759,4 +1759,13 @@
     <string name="k2go_auth_provisioned_title">Vaše zařízení je chráněno</string>
     <string name="k2go_auth_provisioned_msg">Každá služba má nyní vlastní náhodné heslo. Chcete-li je zobrazit, změnit nebo obnovit, přejděte do Nastavení > Ověření.</string>
     <string name="k2go_auth_provisioned_ok">Rozumím</string>
+    <string name="k2go_auth_update_needed_fmt">Náhodná hesla vyžadují panel ve verzi %1$s nebo novější. Aplikace nejdřív panel aktualizuje.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Náhodná hesla vyžadují panel ve verzi %1$s nebo novější a aktualizace potřebuje internet. Zvolili jste Ponechat offline. Internet můžete povolit jen pro tuto akci.</string>
+    <string name="k2go_auth_update_metered_msg">Aplikace musí nejdřív aktualizovat panel. Aktualizace využije toto připojení. Může stát peníze nebo spotřebovat vaše data. Chcete pokračovat?</string>
+    <string name="k2go_auth_update_running">Aktualizuje se panel. Potom aplikace nastaví náhodná hesla.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Panel je stále starší než verze %1$s. Heslo se nezměnilo.</string>
+    <string name="k2go_auth_secure_failed_title">Zkontrolujte svá hesla</string>
+    <string name="k2go_auth_secure_failed_in_fmt">Aplikace nemohla potvrdit nové heslo u: %1$s. Tovární heslo tam může stále fungovat.</string>
+    <string name="k2go_dash_chip_kept_offline">Ponecháno offline: aktualizace se nekontrolují</string>
+    <string name="k2go_dash_chip_not_checked">Zatím nezkontrolováno</string>
 </resources>

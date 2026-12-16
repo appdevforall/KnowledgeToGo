@@ -1750,4 +1750,13 @@
     <string name="k2go_auth_provisioned_title">Je apparaat is beveiligd</string>
     <string name="k2go_auth_provisioned_msg">Elke dienst heeft nu een eigen willekeurig wachtwoord. Ga naar Instellingen > Authenticatie om ze te bekijken, wijzigen of opnieuw in te stellen.</string>
     <string name="k2go_auth_provisioned_ok">Begrepen</string>
+    <string name="k2go_auth_update_needed_fmt">Willekeurige wachtwoorden hebben dashboardversie %1$s of nieuwer nodig. De app werkt eerst het dashboard bij.</string>
+    <string name="k2go_auth_update_offline_msg_fmt">Willekeurige wachtwoorden hebben dashboardversie %1$s of nieuwer nodig, en de update heeft internet nodig. Je koos Offline houden. Je kunt internet alleen voor deze actie toestaan.</string>
+    <string name="k2go_auth_update_metered_msg">De app moet eerst het dashboard bijwerken. De update gebruikt deze verbinding. Dit kan geld kosten of je databundel opmaken. Wil je doorgaan?</string>
+    <string name="k2go_auth_update_running">Het dashboard wordt bijgewerkt. Daarna stelt de app de willekeurige wachtwoorden in.</string>
+    <string name="k2go_auth_update_not_reached_fmt">Het dashboard is nog ouder dan versie %1$s. Het wachtwoord is niet gewijzigd.</string>
+    <string name="k2go_auth_secure_failed_title">Controleer je wachtwoorden</string>
+    <string name="k2go_auth_secure_failed_in_fmt">De app kon een nieuw wachtwoord niet bevestigen bij: %1$s. Daar kan het fabriekswachtwoord nog werken.</string>
+    <string name="k2go_dash_chip_kept_offline">Offline gehouden: er wordt niet naar updates gezocht</string>
+    <string name="k2go_dash_chip_not_checked">Nog niet gecontroleerd</string>
 </resources>
