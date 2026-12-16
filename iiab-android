@@ -714,7 +714,8 @@ rm -f "$tmp_install"
 # K2GO-444: mirror and serve the Code on the Go add-ons gallery (Standard and Full). The code_addons
 # role ships as an overlay with no 6-generic-apps include, so the main install does not run it; run it
 # here via runrole (the same path the app uses for on-demand installs). Needs internet, which the bake
-# has. Non-fatal: a failure leaves the box without the add-ons gallery but does not fail the bake.
+# has. Only a warning here: the installer goes on. The bake fails later, when its smoke test finds the
+# gallery without content (tools/rootfs-builder/kit_content_check.py, K2GO-657).
 #-----------------------------
 case "$LOCAL_VARS_URL" in
   *_small*)
@@ -732,7 +733,7 @@ esac
 # K2GO-437: mirror and serve the Code on the Go build assets (Full only). The code_assets role ships
 # as an overlay with no 6-generic-apps include, so the main install does not run it; run it here via
 # runrole (the same path the app uses for on-demand installs). Needs internet, which the bake has.
-# Non-fatal: a failure leaves the box without the build assets but does not fail the bake.
+# Only a warning here, as for the add-ons above: the smoke test of the bake fails later (K2GO-657).
 #-----------------------------
 case "$LOCAL_VARS_URL" in
   *_large*)

@@ -8,7 +8,7 @@
 # Design: controller/docs/ADR-addons-offline-gallery.md (K2GO-99).
 
 # The published gallery to mirror from (the public R2 site). The role follows
-# references from index.html and v1/catalog.json, so it needs no file list: a new
+# references from index.html and the catalog it loads, so it needs no file list: a new
 # add-on or a new shell asset is picked up on the next (re)install.
 # TO UPDATE a deployed box without a re-bake, dash-node re-runs the same mirror
 # in-server; a re-bake or 'runrole --reinstall code_addons' re-mirrors here.
@@ -20,3 +20,8 @@ code_addons_url: /code-addons
 
 # Served document root (static files, like roles/code).
 code_addons_serve_path: "{{ content_base }}/www/code-addons"   # /library/www/code-addons
+
+# Seconds that the mirror may wait in total for a source that does not answer
+# before the role fails. Below the 6 minutes after which the app stops a module
+# install that shows no progress.
+code_addons_retry_wait: 240

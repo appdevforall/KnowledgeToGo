@@ -21,6 +21,7 @@
     --source-base {{ code_assets_source_base }}
     --serve-base {{ code_assets_url }}
     --out {{ code_assets_serve_path }}
+    --retry-wait {{ code_assets_retry_wait }}
 
 
 - name: Record (final) disk space used
