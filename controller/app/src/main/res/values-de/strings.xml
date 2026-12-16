@@ -1750,4 +1750,5 @@
     <string name="k2go_auth_provisioned_title">Dein Gerät ist geschützt</string>
     <string name="k2go_auth_provisioned_msg">Jeder Dienst hat jetzt sein eigenes zufälliges Passwort. Zum Anzeigen, Ändern oder Zurücksetzen gehe zu Einstellungen > Authentifizierung.</string>
     <string name="k2go_auth_provisioned_ok">Verstanden</string>
+    <string name="k2go_dash_chip_kept_offline">Offline gehalten: Es wird nicht nach Updates gesucht</string>
 </resources>

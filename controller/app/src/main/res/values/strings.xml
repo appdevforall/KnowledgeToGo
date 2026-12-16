@@ -2031,4 +2031,6 @@
     <string name="k2go_auth_provisioned_title">Your box is protected</string>
     <string name="k2go_auth_provisioned_msg">Each service now has its own random password. To view, change or reset them, go to Settings > Authentication.</string>
     <string name="k2go_auth_provisioned_ok">Got it</string>
+    <!-- Dashboard status line (K2GO-658). The user chose Keep offline, so the app does not look for a newer version. -->
+    <string name="k2go_dash_chip_kept_offline">Kept offline: not checking for updates</string>
 </resources>

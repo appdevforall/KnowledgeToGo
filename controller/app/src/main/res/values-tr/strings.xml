@@ -1750,4 +1750,5 @@
     <string name="k2go_auth_provisioned_title">Cihazınız korunuyor</string>
     <string name="k2go_auth_provisioned_msg">Artık her hizmetin kendi rastgele parolası var. Bunları görmek, değiştirmek veya sıfırlamak için Ayarlar > Kimlik Doğrulama\'ya gidin.</string>
     <string name="k2go_auth_provisioned_ok">Anladım</string>
+    <string name="k2go_dash_chip_kept_offline">Çevrimdışı tutuluyor: güncellemeler denetlenmiyor</string>
 </resources>

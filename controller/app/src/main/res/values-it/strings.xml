@@ -1751,4 +1751,5 @@
     <string name="k2go_auth_provisioned_title">Il tuo dispositivo è protetto</string>
     <string name="k2go_auth_provisioned_msg">Ora ogni servizio ha la propria password casuale. Per vederle, modificarle o reimpostarle, vai su Impostazioni > Autenticazione.</string>
     <string name="k2go_auth_provisioned_ok">Ho capito</string>
+    <string name="k2go_dash_chip_kept_offline">Resta offline: gli aggiornamenti non vengono cercati</string>
 </resources>

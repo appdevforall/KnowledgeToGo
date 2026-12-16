@@ -1827,4 +1827,5 @@
     <string name="k2go_auth_provisioned_title">आपका उपकरण सुरक्षित है</string>
     <string name="k2go_auth_provisioned_msg">अब प्रत्येक सेवा का अपना अव्यवस्थित पासवर्ड है। उन्हें देखने, बदलने या रीसेट करने के लिए, सेटिंग्स > प्रमाणीकरण पर जाएं।</string>
     <string name="k2go_auth_provisioned_ok">समझ गया</string>
+    <string name="k2go_dash_chip_kept_offline">ऑफ़लाइन रखा गया है: अपडेट की जाँच नहीं हो रही</string>
 </resources>

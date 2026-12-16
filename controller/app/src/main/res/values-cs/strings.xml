@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_provisioned_title">Vaše zařízení je chráněno</string>
     <string name="k2go_auth_provisioned_msg">Každá služba má nyní vlastní náhodné heslo. Chcete-li je zobrazit, změnit nebo obnovit, přejděte do Nastavení > Ověření.</string>
     <string name="k2go_auth_provisioned_ok">Rozumím</string>
+    <string name="k2go_dash_chip_kept_offline">Zůstává offline: aktualizace se nekontrolují</string>
 </resources>

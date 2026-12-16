@@ -1763,4 +1763,5 @@
     <string name="k2go_auth_provisioned_title">તમારું ઉપકરણ સુરક્ષિત છે</string>
     <string name="k2go_auth_provisioned_msg">હવે પ્રત્યેક સેવાને પોતાનું રૅન્ડમ પાસવર્ડ છે. તેમને જવા, બદલવા અથવા રીસેટ કરવા માટે, સેટિંગ્સ > પ્રમાણીકરણ પર જાઓ.</string>
     <string name="k2go_auth_provisioned_ok">સમજાયું</string>
+    <string name="k2go_dash_chip_kept_offline">ઑફલાઇન રાખ્યું છે: અપડેટ તપાસાતા નથી</string>
 </resources>

@@ -145,9 +145,6 @@ public class DashboardDetailFragment extends Fragment {
         rebuildHint = buildRebuildHint(rebuild);   // ADFA-5026: "no rebuild needed" note (hidden until on-latest)
         updatingRow = buildUpdatingRow(rebuild);   // ADFA-5333: in-progress bar (hidden until updating)
 
-        // ADFA-5026: resolve the live update status (falls back to the last-known cache when offline).
-        fetchUpdateStatus();
-
         return root;
     }
 
@@ -161,6 +158,9 @@ public class DashboardDetailFragment extends Fragment {
         f.addAction(DashboardRebuildService.ACTION_PROGRESS);   // K2GO-383: per-tick percent + eta
         ContextCompat.registerReceiver(requireContext(), rebuildState, f,
                 ContextCompat.RECEIVER_NOT_EXPORTED);
+        // ADFA-5026: resolve the live update status (falls back to the last-known cache when offline).
+        // K2GO-658: in onStart, so the line follows the Keep offline choice each time the screen shows.
+        fetchUpdateStatus();
         resolveInitialUpdatingState();
         // K2GO-557: if a past update failed while this card was away, re-show it HERE (Try again retries
         // in place). onStart runs before the app-wide holder's resume, so the card's "Try again" wins over
@@ -224,6 +224,8 @@ public class DashboardDetailFragment extends Fragment {
             switch (s.kind()) {
                 case OFFLINE:
                     K2GoStatusBadge.style(statusChip, getString(R.string.k2go_dash_no_connection), R.color.k2go_muted); break;
+                case KEPT_OFFLINE:   // K2GO-658: the same blue as the Library "Ready" dot while kept offline
+                    K2GoStatusBadge.style(statusChip, getString(R.string.k2go_dash_chip_kept_offline), R.color.status_info); break;
                 case CHECKING:
                     K2GoStatusBadge.style(statusChip, getString(R.string.k2go_dash_chip_checking), R.color.k2go_muted); break;
                 case UP_TO_DATE:

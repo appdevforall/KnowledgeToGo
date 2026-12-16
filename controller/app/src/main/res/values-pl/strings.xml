@@ -1762,4 +1762,5 @@
     <string name="k2go_auth_provisioned_title">Twoje urządzenie jest chronione</string>
     <string name="k2go_auth_provisioned_msg">Każda usługa ma teraz własne losowe hasło. Aby je zobaczyć, zmienić lub zresetować, przejdź do Ustawienia > Uwierzytelnianie.</string>
     <string name="k2go_auth_provisioned_ok">Rozumiem</string>
+    <string name="k2go_dash_chip_kept_offline">Pozostaje offline: aktualizacje nie są sprawdzane</string>
 </resources>
