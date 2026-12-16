@@ -466,6 +466,7 @@ A box below dash-node 1.6.9 updates its dashboard first, then sets the random pa
 - `auth/data/SecurePasswordsRequests`: app-scoped owner of the request that waits; it takes the end
   signal of `DashboardRebuildService`, so it outlives the screens. `LibraryActivity` says how a wait
   ended; the other screens only read `waiting()` and ask the box again.
+- `auth/presentation/UpdateWaitBar`: the bar of that wait; the numbers come from `DashboardRebuildService`.
 - `auth/presentation/SecurePasswords`: the one entry point, and the one "is this box too old?".
 - **Seams:** `AuthNoticeController` (first install, reminder), `ServicePasswordSection`, the
   Authentication list in `SettingsSubFragment`, `DashboardRebuild.startForFeature`.

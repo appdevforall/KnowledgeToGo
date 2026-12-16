@@ -37,6 +37,13 @@ import java.util.List;
 
 public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listener {
 
+    /** The last numbers that DashboardRebuildService published; percent -1 = not known yet. */
+    public static final class Progress {
+        public final int percent;
+        public final long etaSeconds;
+        Progress(int percent, long etaSeconds) { this.percent = percent; this.etaSeconds = etaSeconds; }
+    }
+
     private static SecurePasswordsRequests instance;
 
     @MainThread
@@ -47,22 +54,32 @@ public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listen
 
     private final MutableLiveData<List<String>> waiting = new MutableLiveData<>(null);
     private final MutableLiveData<SecurePasswordsFlow.Finished> finished = new MutableLiveData<>(null);
+    private final MutableLiveData<Progress> progress = new MutableLiveData<>(null);
     private final SecurePasswordsFlow flow =
             new SecurePasswordsFlow(new PasswordRepositoryImpl(), this, SecurePasswordsUseCase.minimum());
 
     private SecurePasswordsRequests(Context app) {
         final Handler main = new Handler(Looper.getMainLooper());
+        final IntentFilter filter = new IntentFilter(DashboardRebuildService.ACTION_STATE);
+        filter.addAction(DashboardRebuildService.ACTION_PROGRESS);
         ContextCompat.registerReceiver(app, new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
+                if (DashboardRebuildService.ACTION_PROGRESS.equals(i.getAction())) {
+                    if (flow.isUpdating()) progress.setValue(new Progress(
+                            i.getIntExtra(DashboardRebuildService.EXTRA_PERCENT, -1),
+                            i.getLongExtra(DashboardRebuildService.EXTRA_ETA_SECONDS, -1L)));
+                    return;
+                }
                 final String state = i.getStringExtra(DashboardRebuildService.EXTRA_STATE);
                 if (DashboardRebuildService.STATE_RUNNING.equals(state) || !flow.isUpdating()) return;
                 final boolean done = DashboardRebuildService.STATE_DONE.equals(state);
+                progress.setValue(null);   // the update is over; the passwords come next
                 AppExecutors.get().io().execute(() -> {
                     final String version = DashboardVersion.installed(app);
                     main.post(() -> flow.updateEnded(done, version));
                 });
             }
-        }, new IntentFilter(DashboardRebuildService.ACTION_STATE), ContextCompat.RECEIVER_NOT_EXPORTED);
+        }, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     public SecurePasswordsFlow flow() { return flow; }
@@ -70,6 +87,9 @@ public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listen
     /** The services that wait for a dashboard update, or null when nothing waits. A screen that shows a
      *  service reads its state from the box again when the wait ends. */
     public LiveData<List<String>> waiting() { return waiting; }
+
+    /** The progress of the update that a request waits for, or null when there is nothing to show. */
+    public LiveData<Progress> progress() { return progress; }
 
     /** The end of a wait, until LibraryActivity takes it ({@link #consumeFinished()}), so one place speaks. */
     public LiveData<SecurePasswordsFlow.Finished> finished() { return finished; }

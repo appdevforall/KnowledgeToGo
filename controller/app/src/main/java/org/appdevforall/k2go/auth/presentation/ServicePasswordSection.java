@@ -81,6 +81,7 @@ public final class ServicePasswordSection {
         androidx.core.view.ViewCompat.setAccessibilityLiveRegion(updateNote,
                 androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         list.addView(updateNote, top(ctx, 16));
+        UpdateWaitBar.add(list, host.getViewLifecycleOwner(), service);
 
         // Password (K2GO-649): set a strong random password, and view/copy it only when the box
         // generated it and the stored copy signs in now. The box never returns a user-typed password
