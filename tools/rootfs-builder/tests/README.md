@@ -46,9 +46,10 @@ Forgejo and Kiwix.
 Developer kit content (K2GO-657): `../kit_content_check.py` reads over HTTP what the
 image serves at `/code/`, `/code-addons/` and `/code-assets/`: the page, the catalog
 that the page loads, and each file that the catalog names, with its size and checksum.
-It checks the parts that `etc/iiab/local_vars.yml` of the image enables. An empty or
-incomplete part fails the build. It does not run the JavaScript of the pages;
-`kit/upstream/` does that before the bake.
+It checks the parts that the tier promises (the list is in `smoke-rootfs.sh`: a tier
+that gets or loses a part needs a change there) and every other part that the image
+has. A missing, empty or incomplete part fails the build. It does not run the
+JavaScript of the pages; `kit/upstream/` does that before the bake.
 
 PHP is not tested. No K2Go service uses PHP, and PHP (php-fpm) must stay disabled.
 Do not enable PHP for a test.

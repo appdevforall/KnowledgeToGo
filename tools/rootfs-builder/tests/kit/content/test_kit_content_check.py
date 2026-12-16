@@ -95,10 +95,10 @@ class KitTest(unittest.TestCase):
     def write_catalog(self, rel="v2/catalog.json"):
         put(self.path(f"code-addons/{rel}"), json.dumps(self.catalog))
 
-    def check(self):
+    def check(self, *expect):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            rc = kit_content_check.main(["--root", self.root, "--base-url", self.base])
+            rc = kit_content_check.main(["--root", self.root, "--base-url", self.base, "--expect", *expect])
         return rc, out.getvalue()
 
     def assert_only_fails(self, part, *words):
@@ -206,6 +206,13 @@ class KitTest(unittest.TestCase):
         self.vars("code_enabled: 'True'\ncode_addons_enabled: yes\ncode_assets_enabled: \"False\"  # off\n")
         rc, out = self.check()
         self.assertEqual((rc, out.count("OK "), "build assets" in out), (0, 2, False), out)
+
+    def test_expected_part_that_the_installer_did_not_enable(self):
+        self.vars("code_enabled: True\n")
+        shutil.rmtree(self.path("code-addons"))
+        self.assertEqual(self.check()[0], 0)
+        rc, out = self.check("code", "code_addons")
+        self.assertEqual((rc, "FAIL add-ons: /code-addons/ answers HTTP 404" in out), (1, True), out)
 
     def test_enabled_part_that_was_not_installed(self):
         shutil.rmtree(self.path("code-assets"))

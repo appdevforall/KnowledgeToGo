@@ -7,10 +7,12 @@
 # every file that the catalog names. It shares no code with the mirror scripts, so an error in a
 # mirror does not hide itself here.
 #
-# The parts come from the image itself, so no tier table is kept here: a part is checked when
-# etc/iiab/local_vars.yml enables its role, or when nginx has a config for it.
+# A part is checked when the caller expects it (--expect: smoke-rootfs.sh names the parts of the
+# tier), when etc/iiab/local_vars.yml enables its role, or when nginx has a config for it. So a part
+# that the installer did not enable by mistake is also a finding.
 #
-# Usage: kit_content_check.py --root <rootfs> [--base-url http://127.0.0.1:8085]
+# Usage: kit_content_check.py --root <rootfs> [--expect code code_addons code_assets]
+#                             [--base-url http://127.0.0.1:8085]
 # Prints one line for each finding: "OK <part>: ..." or "FAIL <part>: ...".
 # Exit 0: no FAIL line. Exit 1: one or more FAIL lines. Exit 2: usage error.
 # Copyright (c) 2026 AppDevForAll.
@@ -268,8 +270,8 @@ PARTS = (
 )
 
 
-def parts_of(root):
-    """The parts that this image must serve."""
+def parts_of(root, expected):
+    """The parts that this image must serve: the expected ones, and every other one that it has."""
     with open(os.path.join(root, "etc/iiab/local_vars.yml"), encoding="utf-8") as f:
         text = f.read()
     out = []
@@ -277,7 +279,7 @@ def parts_of(root):
         values = re.findall(rf"(?m)^\s*{part[0]}_enabled\s*:\s*([^\s#]+)", text)
         # YAML: the last value wins. A value that is not clearly "off" counts as on: check the part.
         on = bool(values) and values[-1].strip("\"'").lower() not in ("false", "no", "off")
-        if on or os.path.exists(os.path.join(root, "etc/nginx/conf.d", part[2])):
+        if part[0] in expected or on or os.path.exists(os.path.join(root, "etc/nginx/conf.d", part[2])):
             out.append(part)
     return out
 
@@ -285,10 +287,12 @@ def parts_of(root):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Check the developer kit content of a started box.")
     ap.add_argument("--root", required=True, help="the rootfs of the box (to read which parts it has)")
+    ap.add_argument("--expect", nargs="*", default=[], choices=[part[0] for part in PARTS],
+                    help="the parts that this image must have")
     ap.add_argument("--base-url", default="http://127.0.0.1:8085")
     args = ap.parse_args(argv)
     try:
-        parts = parts_of(args.root)
+        parts = parts_of(args.root, args.expect)
     except OSError as e:
         print(f"FAIL kit: cannot read which parts this image has: {e}")
         return 1

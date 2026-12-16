@@ -203,7 +203,9 @@ only the v1 catalog, with no error, and the box showed "The addon list did not l
 5. **The bake fails when the kit has no content.** `tools/rootfs-builder/kit_content_check.py` runs in
    the smoke test of each image. It reads over HTTP what the box serves for Code on the Go, the
    add-ons and the build assets. It shares no code with the mirrors, so an error in a mirror does not
-   hide itself. The installer (`iiab-android`) still only warns, because it also runs outside a bake.
+   hide itself. The smoke test names the parts that each tier promises, so a part that the installer
+   no longer enables also fails the bake. The installer (`iiab-android`) still only warns, because it
+   also runs outside a bake.
 6. **The pre-build tests read the live sites** (`tools/rootfs-builder/tests/kit/upstream/`): the mirror
    runs against the published gallery, and a browser must show as many cards as the catalog has
    add-ons. This runs on each PR and before each bake, so a change of the publisher stops a PR that

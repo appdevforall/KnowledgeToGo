@@ -175,9 +175,18 @@ smoke_rootfs() {
     fi
   fi
 
-  # K2GO-657: the developer kit (Code on the Go, add-ons, build assets) serves its content. The check
-  # reads from the image which parts it has, and prints one OK or FAIL line for each.
-  local kit line; kit="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kit_content_check.py" --root "$root" 2>&1)" || true
+  # K2GO-657: the developer kit (Code on the Go, add-ons, build assets) serves its content. Each
+  # tier promises these parts (iiab-android enables them); a part that the image has on top is checked
+  # too. The check prints one OK or FAIL line for each part.
+  local kit line; local -a parts=()
+  case "$TIER_NAME" in
+    basic)    parts=(code) ;;
+    standard) parts=(code code_addons) ;;
+    full)     parts=(code code_addons code_assets) ;;
+    matomo)   ;;
+    *)        s_fail "kit: no list of parts for the tier ${TIER_NAME}" ;;
+  esac
+  kit="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kit_content_check.py" --root "$root" --expect "${parts[@]}" 2>&1)" || true
   while IFS= read -r line; do
     case "$line" in
       "OK "*) s_ok "kit: ${line#OK }" ;;
