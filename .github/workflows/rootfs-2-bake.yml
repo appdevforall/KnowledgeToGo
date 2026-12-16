@@ -49,9 +49,9 @@ on:
         options: [parallel, serial, dual]
         default: parallel
       fail_fast:
-        description: "Cancel every node as soon as one fails. Off: the good images finish, and Re-run failed jobs builds only the failed ones."
+        description: "Cancel every node as soon as one fails (nothing publishes anyway)."
         type: boolean
-        default: false
+        default: true
       run_prebuild_tests:
         description: "Run the pre-build tests first and gate the bake on them. Leave on unless you must bypass."
         type: boolean
@@ -189,7 +189,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 330   # under the 6h hard cap; an all-tier node (dual) is ~1.5h
     strategy:
-      # Default off: one bad node (often a runner with no 32-bit support) does not stop the others.
+      # Default on: one failed node cancels the rest, since nothing publishes anyway.
       fail-fast: ${{ inputs.fail_fast }}
       max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
       matrix:
