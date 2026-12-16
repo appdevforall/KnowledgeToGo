@@ -274,8 +274,9 @@ def parts_of(root):
         text = f.read()
     out = []
     for part in PARTS:
-        values = re.findall(rf"(?m)^\s*{part[0]}_enabled\s*:\s*(\w+)", text)
-        on = bool(values) and values[-1].lower() == "true"      # YAML: the last value wins
+        values = re.findall(rf"(?m)^\s*{part[0]}_enabled\s*:\s*([^\s#]+)", text)
+        # YAML: the last value wins. A value that is not clearly "off" counts as on: check the part.
+        on = bool(values) and values[-1].strip("\"'").lower() not in ("false", "no", "off")
         if on or os.path.exists(os.path.join(root, "etc/nginx/conf.d", part[2])):
             out.append(part)
     return out

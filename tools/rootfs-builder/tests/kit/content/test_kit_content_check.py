@@ -202,6 +202,11 @@ class KitTest(unittest.TestCase):
         rc, out = self.check()
         self.assertEqual((rc, out.count("OK "), out.count("Code on the Go")), (0, 1, 1), out)
 
+    def test_value_written_in_another_way_counts_as_enabled(self):
+        self.vars("code_enabled: 'True'\ncode_addons_enabled: yes\ncode_assets_enabled: \"False\"  # off\n")
+        rc, out = self.check()
+        self.assertEqual((rc, out.count("OK "), "build assets" in out), (0, 2, False), out)
+
     def test_enabled_part_that_was_not_installed(self):
         shutil.rmtree(self.path("code-assets"))
         self.assert_only_fails("build assets", "/code-assets/", "404")

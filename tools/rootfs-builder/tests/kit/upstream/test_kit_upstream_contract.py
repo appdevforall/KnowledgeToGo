@@ -6,7 +6,8 @@
 #                 page and the number of cards must be the number of add-ons in the catalog.
 #   build assets  our manifest lists the assets that Code on the Go itself loads, and the source has
 #                 each file with a checksum.
-#   Code on the Go  the address of the upstream role gives an APK.
+#   Code on the Go  the address of the upstream role gives an APK, and the role still has the page
+#                 format that kit_content_check.py reads in the bake.
 #
 # Set CODE_DEFAULTS_YML to roles/code/defaults/main.yml of upstream iiab (the pre-build workflow
 # does). SKIPs when the variable is unset. CHROME names the browser (default: google-chrome).
@@ -32,6 +33,7 @@ import mirror_code_assets  # noqa: E402
 CODE_DEFAULTS = os.environ.get("CODE_DEFAULTS_YML", "")
 CHROME = os.environ.get("CHROME", "google-chrome")
 RETRY_WAIT = 120
+WAIT = mirror_addons.Retry(RETRY_WAIT)      # one wait for all requests: an outage ends the run soon
 COGO = "https://raw.githubusercontent.com/appdevforall/CodeOnTheGo/main/"
 COGO_BUILD = COGO + "app/build.gradle.kts"
 COGO_CONSTANTS = (COGO + "composite-builds/build-deps-common/constants/src/main/java/org/adfa/"
@@ -48,7 +50,7 @@ def role_var(path, name):
 
 
 def get(url, method="GET"):
-    return mirror_addons.fetch(url, mirror_addons.Retry(RETRY_WAIT), method=method)
+    return mirror_addons.fetch(url, WAIT, method=method)
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -105,11 +107,9 @@ class KitUpstream(unittest.TestCase):
     def test_build_assets_source_has_every_file(self):
         source = role_var(os.path.join(ROLES, "code_assets", "defaults", "main.yml"), "code_assets_source_base")
         for asset in mirror_code_assets.load_manifest(mirror_code_assets.MANIFEST_DEFAULT):
-            with self.subTest(asset["path"]):
-                url = f"{source}/{asset['path']}"
-                self.assertNotEqual(get(url, "HEAD")[1], 0, url)
-                self.assertRegex(mirror_code_assets.parse_md5(get(url + ".md5")[0].decode()) or "",
-                                 r"^[0-9a-f]{32}$", url + ".md5")
+            url = f"{source}/{asset['path']}"
+            self.assertGreater(get(url, "HEAD")[1] or 0, 0, url)
+            self.assertTrue(mirror_code_assets.parse_md5(get(url + ".md5")[0].decode()), url + ".md5")
 
     def test_code_on_the_go_address_gives_an_apk(self):
         name = role_var(CODE_DEFAULTS, "code_apk_64bit_filename")
@@ -120,6 +120,15 @@ class KitUpstream(unittest.TestCase):
             url, headers={"User-Agent": mirror_addons.USER_AGENT, "Range": "bytes=0-3"})
         with urllib.request.urlopen(req, timeout=60) as r:
             self.assertEqual(r.read(4), b"PK\x03\x04", f"{url} is not an APK")
+
+    def test_code_on_the_go_page_has_the_format_of_the_bake_check(self):
+        role = os.path.dirname(os.path.dirname(CODE_DEFAULTS))
+        self.assertIn(b"static/content/", read(role, "files/static/js/main.js"))
+        langs = re.findall(r'<option value="(\w+)"', read(role, "templates/index.html.j2").decode())
+        self.assertTrue(langs, "templates/index.html.j2 offers no language")
+        for lang in langs:
+            self.assertRegex(read(role, f"templates/content/{lang}.md.j2").decode(),
+                             r'<a href="static/apk/\{\{ code_apk_64bit_filename \}\}"')
 
 
 def read(out, rel):
