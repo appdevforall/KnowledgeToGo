@@ -1750,4 +1750,6 @@
     <string name="k2go_auth_provisioned_title">Az eszközöd védett</string>
     <string name="k2go_auth_provisioned_msg">Most minden szolgáltatásnak saját véletlen jelszava van. Megtekintésükhöz, módosításukhoz vagy visszaállításukhoz nyisd meg a Beállítások > Hitelesítés menüt.</string>
     <string name="k2go_auth_provisioned_ok">Értem</string>
+    <string name="k2go_dash_chip_kept_offline">Offline marad: a frissítéseket nem keresi</string>
+    <string name="k2go_dash_chip_not_checked">Még nincs ellenőrizve</string>
 </resources>

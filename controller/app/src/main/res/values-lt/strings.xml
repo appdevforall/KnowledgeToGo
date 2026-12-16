@@ -1769,4 +1769,6 @@
     <string name="k2go_auth_provisioned_title">Jūsų įrenginys apsaugotas</string>
     <string name="k2go_auth_provisioned_msg">Dabar kiekviena paslauga turi savo atsitiktinį slaptažodį. Norėdami juos peržiūrėti, pakeisti ar atkurti, eikite į Nustatymai > Autentifikavimas.</string>
     <string name="k2go_auth_provisioned_ok">Supratau</string>
+    <string name="k2go_dash_chip_kept_offline">Likta neprisijungus: atnaujinimai netikrinami</string>
+    <string name="k2go_dash_chip_not_checked">Dar nepatikrinta</string>
 </resources>

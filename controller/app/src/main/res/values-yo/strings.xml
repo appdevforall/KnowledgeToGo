@@ -1769,4 +1769,6 @@
     <string name="k2go_auth_provisioned_title">A ti dabobo ẹrọ rẹ</string>
     <string name="k2go_auth_provisioned_msg">Nisìnsínyì, iṣẹ kòẹkan ní ɔrɔ igbaniwọlé aṣàyàn ti ara rẹ. Látì wò wọn, yí wọn pàdà tàbí ṣètẹ wọn àtẹ̀nùwà, lọ sí Àgètò > Ìfọwọsi.</string>
     <string name="k2go_auth_provisioned_ok">Mó yé mi</string>
+    <string name="k2go_dash_chip_kept_offline">A pa á mọ́ àìsí-íńtánẹ́ẹ̀tì: a kò ṣàyẹ̀wò àwọn àtúnṣe</string>
+    <string name="k2go_dash_chip_not_checked">A kò tíì ṣàyẹ̀wò</string>
 </resources>

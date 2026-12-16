@@ -1830,4 +1830,6 @@
     <string name="k2go_auth_provisioned_title">O seu dispositivo está protegido</string>
     <string name="k2go_auth_provisioned_msg">Agora cada serviço tem a sua própria senha aleatória. Para ver, alterar ou redefinir, vá em Configurações > Autenticação.</string>
     <string name="k2go_auth_provisioned_ok">Entendi</string>
+    <string name="k2go_dash_chip_kept_offline">Mantido offline: não procura atualizações</string>
+    <string name="k2go_dash_chip_not_checked">Ainda não verificado</string>
 </resources>

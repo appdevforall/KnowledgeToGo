@@ -1838,4 +1838,6 @@
     <string name="k2go_auth_provisioned_title">Votre boîte est protégée</string>
     <string name="k2go_auth_provisioned_msg">Chaque service a maintenant son propre mot de passe aléatoire. Pour les voir, les modifier ou les réinitialiser, allez dans Paramètres > Authentification.</string>
     <string name="k2go_auth_provisioned_ok">Compris</string>
+    <string name="k2go_dash_chip_kept_offline">Rester hors ligne : les mises à jour ne sont pas recherchées</string>
+    <string name="k2go_dash_chip_not_checked">Pas encore vérifié</string>
 </resources>

@@ -1828,4 +1828,6 @@
     <string name="k2go_auth_provisioned_title">Ваше устройство защищено</string>
     <string name="k2go_auth_provisioned_msg">Теперь у каждой службы есть свой случайный пароль. Чтобы посмотреть, изменить или сбросить их, откройте Настройки > Аутентификация.</string>
     <string name="k2go_auth_provisioned_ok">Понятно</string>
+    <string name="k2go_dash_chip_kept_offline">Оставлено офлайн: обновления не проверяются</string>
+    <string name="k2go_dash_chip_not_checked">Ещё не проверено</string>
 </resources>

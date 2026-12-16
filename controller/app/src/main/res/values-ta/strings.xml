@@ -1770,4 +1770,6 @@
     <string name="k2go_auth_provisioned_title">உங்கள் சாதனம் பாதுகாக்கப்பட்டுள்ளது</string>
     <string name="k2go_auth_provisioned_msg">இப்போது ஒவ்வொரு சேவைக்கும் தனதுவே ரேண்டம் கடவுச்சொல் உள்ளது. அவற்றைப் பார்க்க, மாற்ற அல்லது மீட்டமைக்க, அமைப்புகள் > அங்கீகாரம் க்குச் செல்க.</string>
     <string name="k2go_auth_provisioned_ok">புரிந்தது</string>
+    <string name="k2go_dash_chip_kept_offline">ஆஃப்லைனில் வைக்கப்பட்டுள்ளது: புதுப்பிப்புகள் சரிபார்க்கப்படவில்லை</string>
+    <string name="k2go_dash_chip_not_checked">இன்னும் சரிபார்க்கப்படவில்லை</string>
 </resources>

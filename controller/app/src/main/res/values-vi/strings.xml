@@ -1749,4 +1749,6 @@
     <string name="k2go_auth_provisioned_title">Thiết bị của bạn được bảo vệ</string>
     <string name="k2go_auth_provisioned_msg">Giờ đây mỗi dịch vụ có mật khẩu ngẫu nhiên riêng. Để xem, thay đổi hoặc đặt lại, hãy vào Cài đặt > Xác thực.</string>
     <string name="k2go_auth_provisioned_ok">Đã hiểu</string>
+    <string name="k2go_dash_chip_kept_offline">Giữ ngoại tuyến: không kiểm tra bản cập nhật</string>
+    <string name="k2go_dash_chip_not_checked">Chưa kiểm tra</string>
 </resources>

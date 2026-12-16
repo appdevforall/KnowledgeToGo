@@ -1751,4 +1751,6 @@
     <string name="k2go_auth_provisioned_title">Dispozitivul tău este protejat</string>
     <string name="k2go_auth_provisioned_msg">Acum fiecare serviciu are propria parolă aleatorie. Pentru a le vedea, schimba sau reseta, mergi la Setări > Autentificare.</string>
     <string name="k2go_auth_provisioned_ok">Am înțeles</string>
+    <string name="k2go_dash_chip_kept_offline">Păstrat offline: nu se caută actualizări</string>
+    <string name="k2go_dash_chip_not_checked">Încă neverificat</string>
 </resources>

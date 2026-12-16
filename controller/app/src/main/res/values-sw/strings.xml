@@ -1770,4 +1770,6 @@
     <string name="k2go_auth_provisioned_title">Kifaa chako kimelindwa</string>
     <string name="k2go_auth_provisioned_msg">Sasa kila huduma ina nenosiri lake nasibu. Ili kuyaona, kuyabadilisha au kuyaweka upya, nenda kwa Mipangilio > Uthibitishaji.</string>
     <string name="k2go_auth_provisioned_ok">Nimeelewa</string>
+    <string name="k2go_dash_chip_kept_offline">Imewekwa nje ya mtandao: haitafuti masasisho</string>
+    <string name="k2go_dash_chip_not_checked">Bado haijakaguliwa</string>
 </resources>

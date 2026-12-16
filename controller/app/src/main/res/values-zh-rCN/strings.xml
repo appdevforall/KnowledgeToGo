@@ -1750,4 +1750,6 @@
     <string name="k2go_auth_provisioned_title">您的设备已受保护</string>
     <string name="k2go_auth_provisioned_msg">现在每项服务都有自己的随机密码。要查看、更改或重置它们，请转到设置 > 身份验证。</string>
     <string name="k2go_auth_provisioned_ok">知道了</string>
+    <string name="k2go_dash_chip_kept_offline">保持离线：不检查更新</string>
+    <string name="k2go_dash_chip_not_checked">尚未检查</string>
 </resources>

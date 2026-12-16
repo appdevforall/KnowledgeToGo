@@ -1760,4 +1760,6 @@
     <string name="k2go_auth_provisioned_title">Enheten din er beskyttet</string>
     <string name="k2go_auth_provisioned_msg">Hver tjeneste har nå sitt eget tilfeldige passord. For å se, endre eller tilbakestille dem, gå til Innstillinger > Autentisering.</string>
     <string name="k2go_auth_provisioned_ok">Skjønner</string>
+    <string name="k2go_dash_chip_kept_offline">Holdes offline: søker ikke etter oppdateringer</string>
+    <string name="k2go_dash_chip_not_checked">Ikke sjekket ennå</string>
 </resources>

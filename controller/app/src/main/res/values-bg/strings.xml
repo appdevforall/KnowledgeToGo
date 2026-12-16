@@ -1757,4 +1757,6 @@
     <string name="k2go_auth_provisioned_title">Вашето устройство е защитено</string>
     <string name="k2go_auth_provisioned_msg">Сега всяка услуга има собствена случайна парола. За да ги видите, промените или нулирате, отидете в Настройки > Удостоверяване.</string>
     <string name="k2go_auth_provisioned_ok">Разбрах</string>
+    <string name="k2go_dash_chip_kept_offline">Само офлайн: не се търсят обновявания</string>
+    <string name="k2go_dash_chip_not_checked">Още не е проверено</string>
 </resources>

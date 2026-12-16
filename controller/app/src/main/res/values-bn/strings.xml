@@ -1763,4 +1763,6 @@
     <string name="k2go_auth_provisioned_title">আপনার ডিভাইস সুরক্ষিত</string>
     <string name="k2go_auth_provisioned_msg">এখন প্রতিটি পরিষেবার নিজস্ব এলোমেলো পাসওয়ার্ড রয়েছে। সেগুলো দেখতে, বদলাতে বা রিসেট করতে সেটিংস > আথেন্টিকেশন-এ যান।</string>
     <string name="k2go_auth_provisioned_ok">বুঝেছি</string>
+    <string name="k2go_dash_chip_kept_offline">অফলাইনে রাখা হয়েছে: আপডেট খোঁজা হচ্ছে না</string>
+    <string name="k2go_dash_chip_not_checked">এখনও পরীক্ষা করা হয়নি</string>
 </resources>

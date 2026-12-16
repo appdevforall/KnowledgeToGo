@@ -1757,4 +1757,6 @@
     <string name="k2go_auth_provisioned_title">Η συσκευή σας προστατεύεται</string>
     <string name="k2go_auth_provisioned_msg">Κάθε υπηρεσία έχει πλέον τον δικό της τυχαίο κωδικό. Για να τους δείτε, να τους αλλάξετε ή να τους επαναφέρετε, μεταβείτε στο Ρυθμίσεις > Έλεγχος ταυτότητας.</string>
     <string name="k2go_auth_provisioned_ok">Το κατάλαβα</string>
+    <string name="k2go_dash_chip_kept_offline">Διατήρηση εκτός σύνδεσης: δεν γίνεται έλεγχος για ενημερώσεις</string>
+    <string name="k2go_dash_chip_not_checked">Δεν έχει ελεγχθεί ακόμη</string>
 </resources>
