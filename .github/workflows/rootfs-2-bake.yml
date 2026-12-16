@@ -4,8 +4,8 @@ name: "RootFS: 2. bake + upload"
 # (native proot on arm64 runners) and publishes them to Cloudflare R2 (k2go-rootfs).
 # Supersedes the old QEMU/Docker bake (.github/deprecated-workflows/bake-rootfs-qemu.yml).
 #
-# Split by architecture into two parallel jobs (one arm64 node each), each building
-# ALL tiers (basic, standard, full, matomo). ~1.5h per node. The APK is NOT touched
+# By default, one arm64 node per tier (basic, standard, full, matomo) and arch, all 8 at once:
+# about 10 to 25 min each. The `layout` input gives fewer nodes. The APK is NOT touched
 # here; ADFA-5368 re-pointed the app at this bucket (config/DownloadEndpoints).
 #
 # A one-shot `seed-base` job runs first: it puts the STATIC proot-distro base (the two
@@ -44,10 +44,10 @@ on:
         required: false
         default: ""
       layout:
-        description: "Nodes. dual = 2 nodes (one per arch, tiers in series). serial = one node per tier and arch, 4 at a time. parallel = one node per tier and arch, all 8 at once."
+        description: "Nodes. parallel = one node per tier and arch, all 8 at once (default). serial = the same nodes, 4 at a time. dual = 2 nodes (one per arch, tiers in series)."
         type: choice
-        options: [dual, serial, parallel]
-        default: dual
+        options: [parallel, serial, dual]
+        default: parallel
       fail_fast:
         description: "Cancel every node as soon as one fails (nothing publishes anyway)."
         type: boolean
