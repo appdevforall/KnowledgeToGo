@@ -69,7 +69,7 @@ class PageTest(unittest.TestCase):
             out = fr.render(index([("v1.2.0", 10200990)]), FP, template, assets)
         self.assertNotIn("{{", out)
         for name in fr.SITE_ASSETS + (fr.ICON_ASSET,):
-            self.assertRegex(assets[name], r"^assets/[a-z0-9-]+\.[0-9a-f]{8}\.(css|svg)$")
+            self.assertRegex(assets[name], r"^assets/[a-z0-9-]+\.[0-9a-f]{8}\.(css|svg|png)$")
             self.assertIn(f'"{assets[name]}"', out)
         self.assertIn('src="add-repo-qr.png"', out)
 

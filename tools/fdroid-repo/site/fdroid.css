@@ -38,3 +38,14 @@
 .fingerprint { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
                font-size:.85rem; overflow-wrap:anywhere; }
 .page ol li, .page ul li { margin-bottom:8px; }
+
+/* A step: the text, and a crop of the F-Droid screen beside it (below it on a phone). The
+   crops have the light theme of F-Droid, so the border shows their edge on a light page. */
+.steps { padding-left:1.5rem; }
+.page .steps li { margin-bottom:22px; }
+.step { display:grid; grid-template-columns:1fr 20rem; gap:8px 28px; align-items:start; }
+.step > div { min-width:0; }
+.step img { display:block; width:100%; max-width:20rem; height:auto;
+            border:1px solid var(--rule); border-radius:8px; }
+.steps .old { display:block; color:var(--dim); font-size:.92rem; }
+@media (max-width:640px) { .step { grid-template-columns:1fr; } }

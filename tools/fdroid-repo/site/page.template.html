@@ -56,16 +56,28 @@
     <div>
       <p><a class="button" href="{{add_link}}">Add to F-Droid</a></p>
       <p class="note">On a phone with F-Droid, push the button.<br>
-        On a computer, scan the QR code with the phone camera.</p>
+        On a computer, scan the QR code with the phone camera.<br>
+        F-Droid checks the key of the repository for you.</p>
     </div>
   </div>
-  <p>To add it by hand:</p>
-  <ol>
+
+  <h3>Or add it by hand</h3>
+  <ol class="steps">
     <li>Install the F-Droid app from <a href="https://f-droid.org/">f-droid.org</a>.</li>
-    <li>In F-Droid, open Settings, then Repositories, then push "+".</li>
-    <li>Type this address: <code>{{address}}</code></li>
-    <li>Make sure that F-Droid shows this fingerprint of the repository key:<br>
-      <span class="fingerprint">{{fingerprint}}</span></li>
+    <li><div class="step"><div>Open F-Droid and push the box icon (Repositories) at the top.
+      <span class="old">F-Droid 1.x: open Settings, then Repositories.</span></div>
+      <img src="{{asset:step-repositories.png}}" alt="Top of the F-Droid main screen. A ring marks the box icon, to the left of the gear." width="640" height="95" loading="lazy"></div></li>
+    <li><div class="step"><div>Push "+".</div>
+      <img src="{{asset:step-new.png}}" alt="Bottom right corner of the Repositories screen. A ring marks the + button." width="640" height="157" loading="lazy"></div></li>
+    <li><div class="step"><div>Open "Enter repository URL manually", type this address, and push "Add":<br>
+      <code>{{address}}</code></div>
+      <img src="{{asset:step-address.png}}" alt="The Add repository screen, with the address typed in the field and the Add button below it." width="640" height="465" loading="lazy"></div></li>
+    <li><div class="step"><div>Push "Add repository".</div>
+      <img src="{{asset:step-confirm.png}}" alt="F-Droid shows the name and the address of the repository. A ring marks the Add repository button." width="640" height="246" loading="lazy"></div></li>
+    <li><div class="step"><div>Go back one screen and open "Signing key fingerprint". Make sure that it is the same as this one:<br>
+      <span class="fingerprint">{{fingerprint}}</span><br>
+      F-Droid can show it in small letters and without spaces. The app has the same signing key.</div>
+      <img src="{{asset:step-key.png}}" alt="The screen of the repository in F-Droid. A ring marks the line Signing key fingerprint (SHA-256)." width="640" height="101" loading="lazy"></div></li>
   </ol>
 
   <h2>Before you install</h2>
