@@ -442,6 +442,8 @@ that outlived its run) is removed.
   `ModuleQueueState.batch`; `postIdle` clears it. `InstallService` is the one writer.
 - `ModuleQueueRepository.expectRun`: each hand-off of a run drops the verdict of the earlier run, so
   a screen never reads an old DONE as its own.
+- `setup/domain/ServerWait` (pure JVM): the wait for the server after a run. A run asks for the server
+  one time, and each wait is timed from the last moment the server was up. Unit-tested.
 - The index observes the queue and `ServerStateRepository`, so a server that comes back redraws it.
   The `SetupProgressController` loop only starts work: it runs while `orchestrateStep` has more.
 - **Seams:** `SetupProgressActivity` (rows, `moduleInSession`, `EXTRA_MODULE_RUN` from a Retry in

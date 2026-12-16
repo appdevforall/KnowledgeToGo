@@ -552,10 +552,10 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         // and anchors the wait timeout) always runs and serverObservedUp() / prootActive() can never hang.
         // Idempotent (guarded by the wait anchor).
         boolean queueTerminalNotRunning = prootTerminal && !ModuleQueueRepository.get().isRunning();
-        // K2GO-647: the wait ends when the server is up, so a later short stop is timed from its own start.
         if (moduleShown && queueTerminalNotRunning) {
-            if (serverObservedUp()) pipeline.endModuleServerWait();
-            else onModuleBatchTerminal();
+            onModuleBatchTerminal();
+            // K2GO-647: a later short stop is timed from its own start.
+            if (serverObservedUp()) pipeline.serverWait().serverUp(SystemClock.elapsedRealtime());
         }
 
         // ADFA-5343 (Phase 2): the module server state read from the observed phase, not a boot latch.
@@ -565,8 +565,8 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         //  settling = terminal, not up yet, still within the timeout ((re)starting).
         boolean batchServerUp = moduleShown && queueTerminalNotRunning && serverObservedUp();
         boolean batchAwaitingServer = moduleShown && queueTerminalNotRunning && !serverObservedUp();
-        boolean batchServerSlow = batchAwaitingServer && pipeline.moduleServerWaitAt() != 0L
-                && SystemClock.elapsedRealtime() - pipeline.moduleServerWaitAt() > SetupProgressController.SERVER_UP_TIMEOUT_MS;
+        boolean batchServerSlow = batchAwaitingServer && pipeline.serverWait().isSlow(
+                SystemClock.elapsedRealtime(), SetupProgressController.SERVER_UP_TIMEOUT_MS);
         boolean batchServerSettling = batchAwaitingServer && !batchServerSlow;
 
         boolean moduleServerSettled = batchServerUp || batchServerSlow;   // ADFA-5343: up, or gave up waiting here
@@ -1238,7 +1238,8 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
      *  timestamp anchors the "taking longer" UI. When actuation is disabled (rollback), we boot once here
      *  as before (and Home is a monitor again, so 5336 is not fixed in that mode). */
     private void onModuleBatchTerminal() {
-        if (!pipeline.beginModuleServerWait()) return;   // once per wait: also the "taking longer" timeout anchor
+        // Once per run: a later stop can be on purpose (disk guard), so it must not ask for the server again.
+        if (!pipeline.serverWait().begin(SystemClock.elapsedRealtime())) return;
         new org.appdevforall.k2go.Preferences(this).setWatchdogEnable(true);   // persisted intent → desired = UP
         if (!org.appdevforall.k2go.env.ServerLifecycleReconciler.ACTUATES) {
             serverController.startEnvironment();   // rollback path: reconciler is log-only, boot here

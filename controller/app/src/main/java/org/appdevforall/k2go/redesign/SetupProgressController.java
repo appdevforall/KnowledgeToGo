@@ -26,6 +26,7 @@ import org.appdevforall.k2go.install.presentation.ModuleQueueRepository;
 import org.appdevforall.k2go.install.presentation.ModuleQueueState;
 import org.appdevforall.k2go.kolibri.presentation.KolibriProvisioner;
 import org.appdevforall.k2go.kolibri.presentation.KolibriSeedRepository;
+import org.appdevforall.k2go.setup.domain.ServerWait;
 import org.appdevforall.k2go.system.domain.OperationDispatcher;
 import org.appdevforall.k2go.util.AppExecutors;
 
@@ -78,7 +79,7 @@ public final class SetupProgressController {
     private boolean rebuildServerUp = false;      // REST core answered after the rebuild
     private boolean rebuildServerFailed = false;  // services didn't answer within the timeout
     private long rebuildServerAt = 0L;            // elapsedRealtime when the post-success wait began
-    private long moduleServerWaitAt = 0L;         // elapsedRealtime when the post-batch wait began (0 = not yet)
+    private final ServerWait serverWait = new ServerWait();   // the wait for the server after a module run
 
     public SetupProgressController(Host host) {
         this.host = host;
@@ -99,7 +100,7 @@ public final class SetupProgressController {
     /** K2GO-647: a Retry handed a new run to the queue: time its start and its server wait again. */
     public void moduleRetryStarted() {
         runLaunchedAt = SystemClock.elapsedRealtime();
-        endModuleServerWait();
+        serverWait.reset();
         resume();
     }
 
@@ -325,26 +326,9 @@ public final class SetupProgressController {
     public boolean moduleWaitingForNetwork() { return moduleWaitingForNetwork; }
     public boolean rebuildServerUp() { return rebuildServerUp; }
     public boolean rebuildServerFailed() { return rebuildServerFailed; }
-    public long moduleServerWaitAt() { return moduleServerWaitAt; }
+    public ServerWait serverWait() { return serverWait; }
 
     /** ADFA-5011: renderRebuild() latches this once it observes the running state. */
     public void markRebuildRunningSeen() { rebuildRunningSeen = true; }
     public boolean rebuildRunningSeen() { return rebuildRunningSeen; }
-
-    /**
-     * ADFA-5343 (Phase 2): a module batch stopped the server for its runroles; when the batch is
-     * terminal the server should come back. Record the wait anchor once per wait (also the "taking longer"
-     * timeout anchor). The caller (Activity) sets desired=UP and, in the reconciler-rollback path,
-     * boots here. Returns true the first time (so the caller performs its one-time side effects).
-     */
-    public boolean beginModuleServerWait() {
-        if (moduleServerWaitAt != 0L) return false;
-        moduleServerWaitAt = SystemClock.elapsedRealtime();
-        return true;
-    }
-
-    /** K2GO-647: the server is back, or a new run started: the next wait is timed from zero. */
-    public void endModuleServerWait() {
-        moduleServerWaitAt = 0L;
-    }
 }
