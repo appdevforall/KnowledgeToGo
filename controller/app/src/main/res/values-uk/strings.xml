@@ -1759,4 +1759,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Панель усе ще старіша за версію %1$s. Пароль не змінено.</string>
     <string name="k2go_auth_secure_failed_title">Перевірте свої паролі</string>
     <string name="k2go_auth_secure_failed_in_fmt">Застосунку не вдалося підтвердити новий пароль у: %1$s. Заводський пароль там може й далі працювати.</string>
+    <string name="k2go_dash_chip_kept_offline">Залишено офлайн: оновлення не перевіряються</string>
+    <string name="k2go_dash_chip_not_checked">Ще не перевірено</string>
 </resources>

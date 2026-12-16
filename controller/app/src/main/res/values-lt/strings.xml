@@ -1776,4 +1776,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Valdymo skydelis vis dar senesnis nei %1$s versija. Slaptažodis nepasikeitė.</string>
     <string name="k2go_auth_secure_failed_title">Patikrinkite slaptažodžius</string>
     <string name="k2go_auth_secure_failed_in_fmt">Programa negalėjo patvirtinti naujo slaptažodžio čia: %1$s. Ten gamyklinis slaptažodis vis dar gali veikti.</string>
+    <string name="k2go_dash_chip_kept_offline">Likta neprisijungus: atnaujinimai netikrinami</string>
+    <string name="k2go_dash_chip_not_checked">Dar nepatikrinta</string>
 </resources>

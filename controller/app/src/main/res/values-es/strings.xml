@@ -1834,4 +1834,6 @@
     <string name="k2go_auth_update_not_reached_fmt">El panel sigue siendo anterior a la versión %1$s. La contraseña no cambió.</string>
     <string name="k2go_auth_secure_failed_title">Revisa tus contraseñas</string>
     <string name="k2go_auth_secure_failed_in_fmt">La aplicación no pudo confirmar una contraseña nueva en: %1$s. La contraseña de fábrica puede seguir funcionando allí.</string>
+    <string name="k2go_dash_chip_kept_offline">Se mantiene sin conexión: no se buscan actualizaciones</string>
+    <string name="k2go_dash_chip_not_checked">Aún sin comprobar</string>
 </resources>

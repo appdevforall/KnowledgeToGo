@@ -18,7 +18,7 @@ Workflows (GitHub Actions): "RootFS: 1. pre-build tests", "RootFS: 2. bake + upl
 ## 2. Optional: test bake
 
 For an IIAB change, run "RootFS: 2. bake + upload" with mode `test`. It uploads nothing.
-Pick one tier and one arch, or `all`. The layout `parallel` is the fastest (about 10 to
+Pick one tier and one arch, or `all`. The default layout, `parallel`, is the fastest (about 10 to
 25 minutes for each node).
 
 ## 3. Dev bake

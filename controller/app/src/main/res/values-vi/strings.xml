@@ -1756,4 +1756,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Bảng điều khiển vẫn cũ hơn phiên bản %1$s. Mật khẩu chưa được đổi.</string>
     <string name="k2go_auth_secure_failed_title">Kiểm tra mật khẩu của bạn</string>
     <string name="k2go_auth_secure_failed_in_fmt">Ứng dụng không thể xác nhận mật khẩu mới ở: %1$s. Mật khẩu mặc định có thể vẫn dùng được ở đó.</string>
+    <string name="k2go_dash_chip_kept_offline">Giữ ngoại tuyến: không kiểm tra bản cập nhật</string>
+    <string name="k2go_dash_chip_not_checked">Chưa kiểm tra</string>
 </resources>

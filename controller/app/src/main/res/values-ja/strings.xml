@@ -1757,4 +1757,6 @@
     <string name="k2go_auth_update_not_reached_fmt">ダッシュボードはまだバージョン %1$s より古いままです。パスワードは変更されませんでした。</string>
     <string name="k2go_auth_secure_failed_title">パスワードを確認してください</string>
     <string name="k2go_auth_secure_failed_in_fmt">アプリは次のサービスで新しいパスワードを確認できませんでした: %1$s。そこでは初期パスワードがまだ使える可能性があります。</string>
+    <string name="k2go_dash_chip_kept_offline">オフラインのままです: 更新は確認していません</string>
+    <string name="k2go_dash_chip_not_checked">まだ確認していません</string>
 </resources>

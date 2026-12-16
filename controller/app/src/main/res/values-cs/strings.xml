@@ -1766,4 +1766,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Panel je stále starší než verze %1$s. Heslo se nezměnilo.</string>
     <string name="k2go_auth_secure_failed_title">Zkontrolujte svá hesla</string>
     <string name="k2go_auth_secure_failed_in_fmt">Aplikace nemohla potvrdit nové heslo u: %1$s. Tovární heslo tam může stále fungovat.</string>
+    <string name="k2go_dash_chip_kept_offline">Ponecháno offline: aktualizace se nekontrolují</string>
+    <string name="k2go_dash_chip_not_checked">Zatím nezkontrolováno</string>
 </resources>

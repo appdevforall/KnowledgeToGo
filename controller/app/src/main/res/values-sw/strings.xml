@@ -1777,4 +1777,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Dashibodi bado ni ya zamani kuliko toleo %1$s. Nenosiri halikubadilika.</string>
     <string name="k2go_auth_secure_failed_title">Kagua nenosiri lako</string>
     <string name="k2go_auth_secure_failed_in_fmt">Programu haikuweza kuthibitisha nenosiri jipya katika: %1$s. Nenosiri la kiwandani bado linaweza kufanya kazi huko.</string>
+    <string name="k2go_dash_chip_kept_offline">Imewekwa nje ya mtandao: haitafuti masasisho</string>
+    <string name="k2go_dash_chip_not_checked">Bado haijakaguliwa</string>
 </resources>

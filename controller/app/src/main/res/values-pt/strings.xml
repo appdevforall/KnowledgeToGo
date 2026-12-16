@@ -1837,4 +1837,6 @@
     <string name="k2go_auth_update_not_reached_fmt">O painel ainda é anterior à versão %1$s. A senha não foi alterada.</string>
     <string name="k2go_auth_secure_failed_title">Verifique suas senhas</string>
     <string name="k2go_auth_secure_failed_in_fmt">O aplicativo não conseguiu confirmar uma nova senha em: %1$s. A senha de fábrica ainda pode funcionar lá.</string>
+    <string name="k2go_dash_chip_kept_offline">Mantido offline: não procura atualizações</string>
+    <string name="k2go_dash_chip_not_checked">Ainda não verificado</string>
 </resources>

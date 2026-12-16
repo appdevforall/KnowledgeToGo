@@ -1764,4 +1764,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Ο πίνακας ελέγχου είναι ακόμη παλαιότερος από την έκδοση %1$s. Ο κωδικός δεν άλλαξε.</string>
     <string name="k2go_auth_secure_failed_title">Ελέγξτε τους κωδικούς σας</string>
     <string name="k2go_auth_secure_failed_in_fmt">Η εφαρμογή δεν μπόρεσε να επιβεβαιώσει νέο κωδικό σε: %1$s. Ο εργοστασιακός κωδικός μπορεί να λειτουργεί ακόμη εκεί.</string>
+    <string name="k2go_dash_chip_kept_offline">Διατήρηση εκτός σύνδεσης: δεν γίνεται έλεγχος για ενημερώσεις</string>
+    <string name="k2go_dash_chip_not_checked">Δεν έχει ελεγχθεί ακόμη</string>
 </resources>

@@ -1758,4 +1758,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Panoul este încă mai vechi decât versiunea %1$s. Parola nu s-a schimbat.</string>
     <string name="k2go_auth_secure_failed_title">Verifică parolele</string>
     <string name="k2go_auth_secure_failed_in_fmt">Aplicația nu a putut confirma o parolă nouă la: %1$s. Parola din fabrică poate încă funcționa acolo.</string>
+    <string name="k2go_dash_chip_kept_offline">Păstrat offline: nu se caută actualizări</string>
+    <string name="k2go_dash_chip_not_checked">Încă neverificat</string>
 </resources>

@@ -1767,4 +1767,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Dashbordet er fortsatt eldre enn versjon %1$s. Passordet ble ikke endret.</string>
     <string name="k2go_auth_secure_failed_title">Sjekk passordene dine</string>
     <string name="k2go_auth_secure_failed_in_fmt">Appen kunne ikke bekrefte et nytt passord i: %1$s. Fabrikkpassordet kan fortsatt fungere der.</string>
+    <string name="k2go_dash_chip_kept_offline">Holdes offline: søker ikke etter oppdateringer</string>
+    <string name="k2go_dash_chip_not_checked">Ikke sjekket ennå</string>
 </resources>

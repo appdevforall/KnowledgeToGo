@@ -1757,4 +1757,6 @@
     <string name="k2go_auth_update_not_reached_fmt">داشبورد هنوز قدیمی‌تر از نسخهٔ %1$s است. گذرواژه تغییر نکرد.</string>
     <string name="k2go_auth_secure_failed_title">گذرواژه‌های خود را بررسی کنید</string>
     <string name="k2go_auth_secure_failed_in_fmt">برنامه نتوانست گذرواژهٔ جدید را در این موارد تأیید کند: %1$s. گذرواژهٔ کارخانه ممکن است هنوز آنجا کار کند.</string>
+    <string name="k2go_dash_chip_kept_offline">آفلاین نگه داشته شده: به‌روزرسانی‌ها بررسی نمی‌شوند</string>
+    <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
 </resources>

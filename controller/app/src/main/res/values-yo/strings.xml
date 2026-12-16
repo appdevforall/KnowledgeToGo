@@ -1776,4 +1776,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Dashboard ṣì jẹ́ àtijọ́ ju ẹ̀yà %1$s lọ. Ọ̀rọ̀ìpamọ́ kò yípadà.</string>
     <string name="k2go_auth_secure_failed_title">Ṣàyẹ̀wò àwọn ọ̀rọ̀ìpamọ́ rẹ</string>
     <string name="k2go_auth_secure_failed_in_fmt">Ohun èlò náà kò lè jẹ́rìí ọ̀rọ̀ìpamọ́ tuntun ní: %1$s. Ọ̀rọ̀ìpamọ́ ilé-iṣẹ́ lè ṣì ṣiṣẹ́ níbẹ̀.</string>
+    <string name="k2go_dash_chip_kept_offline">A pa á mọ́ àìsí-íńtánẹ́ẹ̀tì: a kò ṣàyẹ̀wò àwọn àtúnṣe</string>
+    <string name="k2go_dash_chip_not_checked">A kò tíì ṣàyẹ̀wò</string>
 </resources>

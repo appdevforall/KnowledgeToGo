@@ -1777,4 +1777,6 @@
     <string name="k2go_auth_update_not_reached_fmt">டாஷ்போர்டு இன்னும் பதிப்பு %1$s ஐ விடப் பழையது. கடவுச்சொல் மாறவில்லை.</string>
     <string name="k2go_auth_secure_failed_title">உங்கள் கடவுச்சொற்களைச் சரிபார்க்கவும்</string>
     <string name="k2go_auth_secure_failed_in_fmt">இவற்றில் புதிய கடவுச்சொல்லை பயன்பாட்டால் உறுதிப்படுத்த முடியவில்லை: %1$s. அங்கு தொழிற்சாலை கடவுச்சொல் இன்னும் வேலை செய்யலாம்.</string>
+    <string name="k2go_dash_chip_kept_offline">ஆஃப்லைனில் வைக்கப்பட்டுள்ளது: புதுப்பிப்புகள் சரிபார்க்கப்படவில்லை</string>
+    <string name="k2go_dash_chip_not_checked">இன்னும் சரிபார்க்கப்படவில்லை</string>
 </resources>

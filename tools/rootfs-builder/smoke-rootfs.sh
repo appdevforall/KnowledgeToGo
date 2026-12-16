@@ -150,7 +150,10 @@ smoke_rootfs() {
         s_note "forgejo: public repos visible: $(grep -o '"full_name"' "$body" | wc -l) (HTTP $c)" ;;
       kiwix)
         c="$(s_wait "http://127.0.0.1:8085/kiwix/")"
-        [[ "$c" =~ ^[234] ]] && s_ok "kiwix: /kiwix/ answers ($c)" || s_fail "kiwix: /kiwix/ (HTTP $c)" ;;
+        [[ "$c" =~ ^[234] ]] && s_ok "kiwix: /kiwix/ answers ($c)" || s_fail "kiwix: /kiwix/ (HTTP $c)"
+        # K2GO-659: confirms on the image what tests/kiwix/old-engine checks before the bake.
+        local eng; eng="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kiwix_old_engine_check.py" --base http://127.0.0.1:8085 2>&1)" \
+          && s_ok "kiwix: ${eng#OK }" || s_fail "kiwix: ${eng#FAIL }" ;;
       *)
         # A service with no probe gives a warning only, not a failure: add a probe when the
         # warning shows.
@@ -174,6 +177,25 @@ smoke_rootfs() {
       s_note "maps: tile-extract.py not in this tier; no estimate probe"
     fi
   fi
+
+  # K2GO-657: the developer kit (Code on the Go, add-ons, build assets) serves its content. Each
+  # tier promises these parts (iiab-android enables them); a part that the image has on top is checked
+  # too. The check prints one OK or FAIL line for each part.
+  local kit line; local -a parts=()
+  case "$TIER_NAME" in
+    basic)    parts=(code) ;;
+    standard) parts=(code code_addons) ;;
+    full)     parts=(code code_addons code_assets) ;;
+    matomo)   ;;
+    *)        s_fail "kit: no list of parts for the tier ${TIER_NAME}" ;;
+  esac
+  kit="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kit_content_check.py" --root "$root" --expect "${parts[@]}" 2>&1)" || true
+  while IFS= read -r line; do
+    case "$line" in
+      "OK "*) s_ok "kit: ${line#OK }" ;;
+      *)      s_fail "kit: ${line#FAIL }" ;;
+    esac
+  done <<<"$kit"
 
   # pdsm start failed when its proot is gone: proot then ends every service with it.
   if kill -0 "$bgpid" 2>/dev/null; then s_ok "pdsm start: the box proot is still up"

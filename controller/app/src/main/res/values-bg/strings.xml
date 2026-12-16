@@ -1764,4 +1764,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Таблото все още е по-старо от версия %1$s. Паролата не е променена.</string>
     <string name="k2go_auth_secure_failed_title">Проверете паролите си</string>
     <string name="k2go_auth_secure_failed_in_fmt">Приложението не можа да потвърди нова парола в: %1$s. Фабричната парола може все още да работи там.</string>
+    <string name="k2go_dash_chip_kept_offline">Само офлайн: не се търсят обновявания</string>
+    <string name="k2go_dash_chip_not_checked">Още не е проверено</string>
 </resources>

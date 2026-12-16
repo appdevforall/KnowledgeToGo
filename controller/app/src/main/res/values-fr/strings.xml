@@ -1845,4 +1845,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Le tableau de bord est encore plus ancien que la version %1$s. Le mot de passe n’a pas changé.</string>
     <string name="k2go_auth_secure_failed_title">Vérifiez vos mots de passe</string>
     <string name="k2go_auth_secure_failed_in_fmt">L’application n’a pas pu confirmer un nouveau mot de passe pour : %1$s. Le mot de passe d’usine peut encore fonctionner là.</string>
+    <string name="k2go_dash_chip_kept_offline">Rester hors ligne : les mises à jour ne sont pas recherchées</string>
+    <string name="k2go_dash_chip_not_checked">Pas encore vérifié</string>
 </resources>

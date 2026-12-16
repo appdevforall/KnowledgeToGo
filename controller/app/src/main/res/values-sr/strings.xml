@@ -1771,4 +1771,6 @@
     <string name="k2go_auth_update_not_reached_fmt">Контролна табла је и даље старија од верзије %1$s. Лозинка није промењена.</string>
     <string name="k2go_auth_secure_failed_title">Проверите лозинке</string>
     <string name="k2go_auth_secure_failed_in_fmt">Апликација није могла да потврди нову лозинку у: %1$s. Фабричка лозинка тамо и даље може да ради.</string>
+    <string name="k2go_dash_chip_kept_offline">Задржано офлајн: ажурирања се не проверавају</string>
+    <string name="k2go_dash_chip_not_checked">Још није проверено</string>
 </resources>

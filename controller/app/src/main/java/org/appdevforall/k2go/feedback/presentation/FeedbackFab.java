@@ -204,7 +204,20 @@ public final class FeedbackFab {
                 ((ViewGroup) fab.getParent()).removeView(fab);
                 break;
             default:
+                if (fab != null) {
+                    setBottomMargin(fab, (Placement) placement);
+                }
                 break;
+        }
+    }
+
+    /** A screen can install again with a new margin, for example after a rotation. */
+    private static void setBottomMargin(View fab, Placement p) {
+        ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) fab.getLayoutParams();
+        int bottom = Math.round(p.bottomMarginDp * fab.getResources().getDisplayMetrics().density);
+        if (lp.bottomMargin != bottom) {
+            lp.bottomMargin = bottom;
+            fab.setLayoutParams(lp);
         }
     }
 
