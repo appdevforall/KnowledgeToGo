@@ -13,6 +13,9 @@ directory and fixtures.
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
       privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
       kernel/min-kernel/ - unit tests of min_kernel_scan.py, the minimum kernel check (K2GO-613)
+      kit/content/       - unit tests of kit_content_check.py, the smoke check of the developer kit (K2GO-657)
+      kit/mirror/        - unit tests of the add-ons and build-assets mirrors (K2GO-657)
+      kit/upstream/      - what the kit publishers serve today can be mirrored and shown (K2GO-657)
 
 Conventions:
 
@@ -23,7 +26,8 @@ Conventions:
   env var (for example `TILE_EXTRACT_PY`) and SKIPS when the var is unset, so it is
   safe to run anywhere; the pre-build workflow sets the var before it runs.
 - Keep tests native: pure Python stdlib or `npm`. No proot, no root, no network
-  unless the test owns a cheap, pinned fetch.
+  unless the test owns a cheap, pinned fetch. Exception: `kit/upstream/` reads the
+  live sites, because their current content is what the bake takes. It needs Chrome.
 
 # Post-build smoke test (K2GO-542)
 
@@ -38,6 +42,14 @@ line with no client address, User-Agent or X-Forwarded-For, K2GO-626), dash-node
 `tools/dashboard-smoketest.sh`, `POST /maps/estimate`), the seeded admin accounts
 through dash-node (Kolibri, Calibre-Web, Forgejo), conex-core, Kolibri, Calibre-Web,
 Forgejo and Kiwix.
+
+Developer kit content (K2GO-657): `../kit_content_check.py` reads over HTTP what the
+image serves at `/code/`, `/code-addons/` and `/code-assets/`: the page, the catalog
+that the page loads, and each file that the catalog names, with its size and checksum.
+It checks the parts that the tier promises (the list is in `smoke-rootfs.sh`: a tier
+that gets or loses a part needs a change there) and every other part that the image
+has. A missing, empty or incomplete part fails the build. It does not run the
+JavaScript of the pages; `kit/upstream/` does that before the bake.
 
 PHP is not tested. No K2Go service uses PHP, and PHP (php-fpm) must stay disabled.
 Do not enable PHP for a test.

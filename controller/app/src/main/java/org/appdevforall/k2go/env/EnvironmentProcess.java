@@ -125,6 +125,9 @@ public final class EnvironmentProcess {
                 signalled = true;
                 // Its guests show TracerPid 0 only once the proot has exited.
                 awaitExit(pid);
+                // K2GO-648: the output of a dead proot is not a launch in progress. Only here: with no
+                // proot found, the stamp can be of a launch that is not visible yet.
+                EnvironmentProgress.cleared();
             } catch (Exception e) {
                 Log.w(TAG, "ADFA-5061: could not kill environment pid " + pid, e);
             }

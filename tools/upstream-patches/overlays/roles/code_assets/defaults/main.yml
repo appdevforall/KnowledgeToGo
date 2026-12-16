@@ -23,3 +23,8 @@ code_assets_url: /code-assets
 
 # Served document root (static files, like roles/code_addons).
 code_assets_serve_path: "{{ content_base }}/www/code-assets"   # /library/www/code-assets
+
+# Seconds that the mirror may wait in total for a source that does not answer
+# before the role fails. Below the 6 minutes after which the app stops a module
+# install that shows no progress.
+code_assets_retry_wait: 240
