@@ -20,8 +20,9 @@ import java.util.List;
 
 public final class SecurePasswordsFlow {
 
-    /** SECURED: the calls ran (see the outcome). NOT_REACHED: the update ended but the version is still below
-     *  the minimum. UPDATE_FAILED: the update failed or was cancelled. Only SECURED has an outcome. */
+    /** SECURED: the calls ran (see the outcome); this can also follow a failed update, on a box that was
+     *  already new enough. NOT_REACHED: the update ended but the version is still below the minimum.
+     *  UPDATE_FAILED: the update failed or was cancelled, and the box is below the minimum or still busy. */
     public enum Kind { SECURED, NOT_REACHED, UPDATE_FAILED }
 
     public static final class Finished {

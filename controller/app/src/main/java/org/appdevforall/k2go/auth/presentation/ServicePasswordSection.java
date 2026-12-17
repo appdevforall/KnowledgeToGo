@@ -244,11 +244,11 @@ public final class ServicePasswordSection {
             // No status route on a box before 1.6.4: the line below says why, not "is the service running?"
             state.setVisibility(s == null && !ui.busy && belowMin[0] ? View.GONE : View.VISIBLE);
             // Over the button, so it is in view: the result line is below the forms.
+            updateNote.setVisibility(waiting[0] || belowMin[0] ? View.VISIBLE : View.GONE);   // first: a hidden live region does not speak
             say(updateNote, waiting[0] ? ctx.getString(R.string.k2go_auth_update_running)
                     : ctx.getString(R.string.k2go_auth_update_needed_fmt,
                             DashNodeRequirement.minLabel(DashNodeRequirement.RANDOM_PASSWORDS)));
             updateNote.setTextColor(ContextCompat.getColor(ctx, waiting[0] ? R.color.k2go_teal : R.color.k2go_muted));
-            updateNote.setVisibility(waiting[0] || belowMin[0] ? View.VISIBLE : View.GONE);
             boolean mismatch = s != null && s.sync == PasswordState.Sync.MISMATCH;
             boolean reachable = s != null && s.sync != PasswordState.Sync.UNREACHABLE;
             // No admin account in the service: nothing to change, repair or reset; all gray.

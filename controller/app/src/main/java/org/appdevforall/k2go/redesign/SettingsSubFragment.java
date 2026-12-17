@@ -486,8 +486,8 @@ public class SettingsSubFragment extends Fragment {
         // K2GO-658: the reminder sends the user here while a dashboard update runs; say what the app waits for.
         final TextView waitLine = K2GoText.body(ctx, getString(R.string.k2go_auth_update_running), R.color.k2go_teal);
         waitLine.setVisibility(View.GONE);
-        androidx.core.view.ViewCompat.setAccessibilityLiveRegion(waitLine,
-                androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
+        // A live region speaks only when its text changes; a pane title speaks when the line appears.
+        androidx.core.view.ViewCompat.setAccessibilityPaneTitle(waitLine, waitLine.getText());
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(-1, -2);
         wlp.topMargin = SettingsUi.dp(ctx, 8);
         list.addView(waitLine, wlp);

@@ -111,6 +111,10 @@ public final class DashboardRebuildService extends Service {
     /** K2GO-658: this run sent its end. A box call that was already on its way must not poll again, show
      *  numbers, or send a second end: that could end the next run. */
     private boolean ended;
+    /** For stopSelf(id): a start that is already queued keeps the service, and its foreground promise. */
+    private int lastStartId;
+    /** A run asked for after this one ended; the next instance does it. */
+    @Nullable private Intent nextRun;
     private long phaseStartMs = 0L;
     private int lastPercent = -1;
     private long lastEtaSeconds = -1L;
@@ -140,8 +144,20 @@ public final class DashboardRebuildService extends Service {
         // start delivered while a rebuild is already in flight (user re-taps Rebuild) or a cancel request
         // — otherwise the system raises "did not call startForeground". It's idempotent, so satisfy the
         // contract first.
+        lastStartId = startId;
         startForeground(NOTIFICATION_ID, buildOngoing());
         final String action = intent != null ? intent.getAction() : null;
+        if (ended) {
+            // K2GO-658: this instance is on its way out. A new run gets its own instance, so a late call of
+            // the old run can never reach it.
+            if (ACTION_START.equals(action) || ACTION_ATTACH.equals(action)) nextRun = new Intent(intent);
+            // False while a later start is queued: that one decides, so the run is sent again only once.
+            if (stopSelfResult(startId) && nextRun != null) {
+                ContextCompat.startForegroundService(getApplicationContext(), nextRun);
+                nextRun = null;
+            }
+            return START_NOT_STICKY;
+        }
         if (ACTION_CANCEL.equals(action)) { requestCancel(); return START_NOT_STICKY; }
         if (started) return START_NOT_STICKY;
         started = true;
@@ -172,6 +188,7 @@ public final class DashboardRebuildService extends Service {
         cancelling = true;
         DashboardClient.rebuildCancel(new DashboardClient.RebuildCancelCb() {
             @Override public void onResult(boolean cancelled, boolean promoting) {
+                if (ended) return;
                 if (cancelled) { finishCancelled(); return; }
                 cancelling = false;
                 // Not cancelled. If this instance isn't actually running a rebuild (a stale cancel-only
@@ -182,6 +199,7 @@ public final class DashboardRebuildService extends Service {
                 toast(promoting ? R.string.k2go_dash_cancel_too_late : R.string.k2go_dash_cancel_failed);
             }
             @Override public void onErr(String message) {
+                if (ended) return;
                 cancelling = false;
                 if (!started) { finishCancelled(); return; }   // couldn't reach the box, nothing to keep
                 broadcastState(STATE_RUNNING);                  // update keeps going; let the card retry
@@ -199,7 +217,7 @@ public final class DashboardRebuildService extends Service {
         RUNNING = false;
         stopForeground(Service.STOP_FOREGROUND_REMOVE);
         broadcastState(STATE_CANCELLED);
-        stopSelf();
+        stopSelf(lastStartId);
     }
 
     private void toast(@StringRes int msgRes) {
@@ -210,6 +228,7 @@ public final class DashboardRebuildService extends Service {
      *  (done/error), not a clock. A `running` state or a transient unreachable window (dash-node
      *  restarting during the swap) just means "keep waiting". */
     private void pollStatus() {
+        if (ended) return;
         DashboardClient.rebuildStatus(new DashboardClient.RebuildStatusCb() {
             @Override public void onState(String state) {
                 if (STATE_DONE.equals(state)) { finish(STATE_DONE, R.string.k2go_dash_live_done); return; }
@@ -239,7 +258,10 @@ public final class DashboardRebuildService extends Service {
         if (ended) return;
         RebuildPhase phase = RebuildProgress.phaseOf(log);
         // K2GO-658: nothing seen of this run yet, and the log already ended: it is the log of the last run.
-        if (progressPhase == RebuildPhase.NONE && RebuildProgress.isOfEndedRun(log)) phase = RebuildPhase.NONE;
+        if (progressPhase == RebuildPhase.NONE && RebuildProgress.isOfEndedRun(log)) {
+            phase = RebuildPhase.NONE;
+            log = "";
+        }
         if (phase != progressPhase) {
             progressPhase = phase;
             phaseStartMs = android.os.SystemClock.elapsedRealtime();
@@ -298,11 +320,13 @@ public final class DashboardRebuildService extends Service {
             if (m != null) m.notify(NOTIFICATION_ID, buildFinal(msgRes));
         }
         broadcastState(state);
-        stopSelf();
+        stopSelf(lastStartId);
     }
 
     @Override public void onDestroy() {
+        poller.removeCallbacksAndMessages(null);
         if (started && !ended) {   // torn down early: no end was sent, and a screen or a request can wait for it
+            ended = true;
             RUNNING = false;
             broadcastState(STATE_CANCELLED);
         }
