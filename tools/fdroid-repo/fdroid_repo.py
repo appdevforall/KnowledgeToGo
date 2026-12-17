@@ -36,7 +36,9 @@ ADD_REPO_QR = "add-repo-qr.png"
 # under assets/ with a content hash in the name. Cloudflare can keep a .css or .svg in a browser
 # for hours whatever Cache-Control says, so new bytes get a new name (the add-ons site does the same).
 SITE = HERE / "site"
-SITE_ASSETS = ("styles.css", "fdroid.css", "adfa-logo.svg")
+# The step-*.png files are crops of the F-Droid app: see README.md before you change them.
+SITE_ASSETS = ("styles.css", "fdroid.css", "adfa-logo.svg", "step-repositories.png", "step-new.png",
+               "step-address.png", "step-confirm.png", "step-key.png")
 # The app icon on the page is an SVG made from the adaptive icon of the app (one source for the
 # icon: these vector drawables). A PNG of 512 px goes soft on a phone screen at 3x density.
 APP_RES = HERE.parent.parent / "controller" / "app" / "src" / "main" / "res" / "drawable"
@@ -282,11 +284,9 @@ def render(index: dict, fingerprint: str, template: str, assets: dict = None) ->
         "apk_sha256": esc(latest["file"]["sha256"]),
         "android": esc(ANDROID.get(min_sdk, f"API {min_sdk}")),
         "abis": esc(", ".join(manifest.get("nativecode", [])) or "all"),
-        "signer": esc(spaced(manifest["signer"]["sha256"][0])),
         "source": esc(meta.get("sourceCode", "")),
         "license": esc(meta.get("license", "")),
         "rows": rows,
-        "generated": esc(day(repo["timestamp"])),
         "asset_qr": esc(ADD_REPO_QR),
     }
     for name, url in (assets or {}).items():

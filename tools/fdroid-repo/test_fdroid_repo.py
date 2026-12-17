@@ -1,4 +1,5 @@
 """Unit tests for fdroid_repo. Run: python -m unittest -v test_fdroid_repo"""
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,9 +69,18 @@ class PageTest(unittest.TestCase):
             out = fr.render(index([("v1.2.0", 10200990)]), FP, template, assets)
         self.assertNotIn("{{", out)
         for name in fr.SITE_ASSETS + (fr.ICON_ASSET,):
-            self.assertRegex(assets[name], r"^assets/[a-z0-9-]+\.[0-9a-f]{8}\.(css|svg)$")
+            self.assertRegex(assets[name], r"^assets/[a-z0-9-]+\.[0-9a-f]{8}\.(css|svg|png)$")
             self.assertIn(f'"{assets[name]}"', out)
         self.assertIn('src="add-repo-qr.png"', out)
+
+    def test_the_fingerprint_shows_one_time(self):
+        # The release APK has the key of the repository (verify stops the run if not), so a second
+        # place that shows the signer repeats the same 64 digits.
+        idx = index([("v1.2.0", 10200990)])
+        idx["packages"][fr.APP_ID]["versions"]["10200990"]["manifest"]["signer"]["sha256"] = [FP.lower()]
+        template = (fr.SITE / "page.template.html").read_text(encoding="utf-8")
+        text = re.sub(r"<[^>]*>", "", fr.render(idx, FP, template))
+        self.assertEqual(1, re.sub(r"[\s:]", "", text).upper().count(FP))
 
     def test_hashed_name_changes_with_the_bytes(self):
         self.assertRegex(fr.hashed_name("styles.css", b"a"), r"^styles\.[0-9a-f]{8}\.css$")

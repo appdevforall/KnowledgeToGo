@@ -19,7 +19,7 @@ Workflow: `.github/workflows/app-fdroid-repo.yml`.
 | `fdroid_repo.py` | `config`, `qr`, `verify`, `page` and `plan` steps (Python stdlib; `qr` runs in the container with python3-qrcode). |
 | `test_fdroid_repo.py` | Unit tests: `python -m unittest -v test_fdroid_repo` |
 | `metadata/org.appdevforall.k2go.yml` | App text for the F-Droid client. The version, permissions and signer come from the APK. |
-| `site/` | The landing page: `page.template.html`, and the look of the add-ons site (`styles.css` and `adfa-logo.svg` copied from `appdevforall/plugin-examples` `site/`; `fdroid.css` for this page only). |
+| `site/` | The landing page: `page.template.html`, and the look of the add-ons site (`styles.css` and `adfa-logo.svg` copied from `appdevforall/plugin-examples` `site/`; `fdroid.css` for this page only). `step-*.png` are crops of F-Droid 2.0.3 with a ring on the thing to push: make them again when F-Droid changes these screens. |
 | `r2_mock_server.py` | Local test: serves a folder the way R2 does (no listing, no implicit index). |
 
 ## Rules that the run keeps

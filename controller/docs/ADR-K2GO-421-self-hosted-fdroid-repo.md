@@ -70,7 +70,7 @@ channel that we control while the official f-droid.org inclusion (K2GO-399) goes
 - D7b. Look. The landing page uses the look of the add-ons site (`addons.appdevforall.org`,
   also static files on R2): the same `styles.css`, logo, header and footer, copied from
   `appdevforall/plugin-examples` `site/` into `tools/fdroid-repo/site/`. As on the add-ons site,
-  the page links its CSS and SVG under `assets/` with a content hash in the name, because the zone
+  the page links its CSS, SVG and step pictures under `assets/` with a content hash in the name, because the zone
   can keep these file types in a browser for hours. The app icon on the page is an SVG that each
   run makes from the adaptive icon of the app (`res/drawable/ic_launcher_*.xml`), so the icon has
   one source and stays sharp on a phone. The F-Droid index keeps the PNG icon.
