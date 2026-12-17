@@ -77,7 +77,9 @@ public final class SecurePasswordsRequests implements SecurePasswordsFlow.Listen
                 progress.setValue(null);   // the update is over; the passwords come next
                 final Runnable end = () -> AppExecutors.get().io().execute(() -> {
                     final String version = DashboardVersion.installed(app);
-                    main.post(() -> flow.updateEnded(done, version));
+                    main.post(() -> {
+                        if (!DashboardRebuildService.isRunning()) flow.updateEnded(done, version);   // else the new run decides
+                    });
                 });
                 if (done) { end.run(); return; }
                 // The app stopped waiting, but the box can still rebuild and restart dash-node in the middle

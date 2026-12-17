@@ -113,6 +113,8 @@ public final class DashboardRebuildService extends Service {
     private boolean ended;
     /** For stopSelf(id): a start that is already queued keeps the service, and its foreground promise. */
     private int lastStartId;
+    /** A run asked for after this one ended; the next instance does it. */
+    @Nullable private Intent nextRun;
     private long phaseStartMs = 0L;
     private int lastPercent = -1;
     private long lastEtaSeconds = -1L;
@@ -148,9 +150,11 @@ public final class DashboardRebuildService extends Service {
         if (ended) {
             // K2GO-658: this instance is on its way out. A new run gets its own instance, so a late call of
             // the old run can never reach it.
-            stopSelf(startId);
-            if (ACTION_START.equals(action) || ACTION_ATTACH.equals(action)) {
-                ContextCompat.startForegroundService(getApplicationContext(), new Intent(intent));
+            if (ACTION_START.equals(action) || ACTION_ATTACH.equals(action)) nextRun = new Intent(intent);
+            // False while a later start is queued: that one decides, so the run is sent again only once.
+            if (stopSelfResult(startId) && nextRun != null) {
+                ContextCompat.startForegroundService(getApplicationContext(), nextRun);
+                nextRun = null;
             }
             return START_NOT_STICKY;
         }
