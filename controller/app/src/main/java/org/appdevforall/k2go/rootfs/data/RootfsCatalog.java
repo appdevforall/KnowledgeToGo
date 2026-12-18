@@ -123,16 +123,22 @@ public class RootfsCatalog {
         return "latest_";
     }
 
+    /** The rootfs store, or the local mirror of a debug build when its marker is set (LocalRootfsMirror). */
+    private String baseUrl() {
+        String mirror = LocalRootfsMirror.base(appContext);
+        return mirror != null ? mirror + "/" : BASE_URL;
+    }
+
     /** Builds the Metalink URL, e.g. {@code .../latest_basic_arm64-v8a.meta4} (dev_latest_* when the
      *  dev-channel marker is set). */
     public String metaUrl(RootfsTier tier, RootfsAbi abi) {
-        return BASE_URL + pointerPrefix() + tier.id() + "_" + abi.id() + ".meta4";
+        return baseUrl() + pointerPrefix() + tier.id() + "_" + abi.id() + ".meta4";
     }
 
     /** Sidecar URL for the UNCOMPRESSED size (ADFA-5110), e.g. {@code .../latest_full_arm64-v8a.installed}
      *  (dev_latest_* when the dev-channel marker is set) : a single integer, bytes. */
     public String installedUrl(RootfsTier tier, RootfsAbi abi) {
-        return BASE_URL + pointerPrefix() + tier.id() + "_" + abi.id() + ".installed";
+        return baseUrl() + pointerPrefix() + tier.id() + "_" + abi.id() + ".installed";
     }
 
     /**
