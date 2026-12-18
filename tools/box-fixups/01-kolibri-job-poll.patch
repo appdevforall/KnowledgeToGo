@@ -3,7 +3,7 @@ K2GO-651: Kolibri job checker poll from 0.2 s to 2 s (proot).
 The job checker thread queries job_storage.sqlite3 at each tick, also when no job is queued.
 Under PRoot each query is many traced system calls, so the poll is a steady idle CPU cost on
 slow phones. A job now starts or stops up to 2 s later; dash-node polls a job every 2 s.
-Applied by roles/kolibri/tasks/install.yml (K2Go carry patch 0014).
+Applied by tools/box-fixups/01-kolibri-job-poll.sh (ADR-K2GO-651).
 
 --- a/usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py
 +++ b/usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py

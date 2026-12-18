@@ -12,7 +12,7 @@ directory and fixtures.
       kiwix/arch/        - kiwix-tools build follows the userland arch (32-bit libraries)
       kiwix/old-engine/  - the pages of the real kiwix-tools release need no new part of import.meta (K2GO-659)
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
-      kolibri/job-poll/  - the job poll patch applies to the real Kolibri package of the bake (K2GO-651)
+      kolibri/job-poll/  - the job poll box fixup on the real Kolibri package of the bake (K2GO-651)
       privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
       kernel/min-kernel/ - unit tests of min_kernel_scan.py, the minimum kernel check (K2GO-613)
       kit/content/       - unit tests of kit_content_check.py, the smoke check of the developer kit (K2GO-657)

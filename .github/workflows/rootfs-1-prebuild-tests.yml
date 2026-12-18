@@ -108,8 +108,6 @@ jobs:
           dpkg-deb --fsys-tarfile /tmp/kolibri.deb \
             | tar -x -C /tmp/kolibri ./usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py
           echo "KOLIBRI_WORKER_PY=/tmp/kolibri/usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py" >> "$GITHUB_ENV"
-          echo "KOLIBRI_JOB_POLL_PATCH=/tmp/iiab/roles/proot_services/files/kolibri-01-job-check-interval.patch" >> "$GITHUB_ENV"
-          echo "KOLIBRI_INSTALL_YML=/tmp/iiab/roles/kolibri/tasks/install.yml" >> "$GITHUB_ENV"
 
       - name: Contract tests (real + patched upstream)
         run: |
