@@ -30,9 +30,15 @@ Takes no arguments. Run inside the proot box, at DEPLOY time (rootfs build + reb
 It overrides the inherited nginx/php-fpm logrotate snippets, installs /etc/logrotate.d/k2go
 (copytruncate + size-based), validates with `logrotate -d`, and rolls back on failure. Idempotent.
 dash-node triggers the rotation itself on a 10-min timer; this script only installs the config.
+It also runs the box fixups first (tools/run-box-fixups.sh, ADR-K2GO-651).
 USAGE
 }
 case "${1:-}" in -h|--help) usage; exit 0 ;; esac
+
+# K2GO-651 (ADR-K2GO-651): every deploy path runs this script from the fetched clone, also the
+# rebuild script that is already on an old box, so the box fixups start here. They run first, so
+# a logging failure below does not skip them. The runner always exits 0.
+sh "$(dirname "$0")/run-box-fixups.sh" || true
 
 LR_D="/etc/logrotate.d"
 OVERRIDDEN="/etc/logrotate.d.k2go-overridden"   # OUTSIDE LR_D, so logrotate never reads it
