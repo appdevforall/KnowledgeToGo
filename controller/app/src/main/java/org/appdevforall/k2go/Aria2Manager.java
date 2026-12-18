@@ -415,6 +415,13 @@ public class Aria2Manager {
                     command.add("--disable-ipv6=true");
                 }
 
+                // Local mirror whose server sends no byte ranges: one connection, start at zero.
+                if (fromMirror && mf != null && org.appdevforall.k2go.download.data.NoRangeFallback.needed(
+                        mf.mirrors().isEmpty() ? "" : mf.mirrors().get(0))) {
+                    Log.w(TAG, "Local mirror sends no byte ranges: one connection, no resume.");
+                    org.appdevforall.k2go.download.data.NoRangeFallback.apply(command, downloadDir, mf.fileName());
+                }
+
                 command.add(source);
 
                 ProcessBuilder pb = new ProcessBuilder(command);
