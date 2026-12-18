@@ -233,9 +233,15 @@ public class Aria2Manager {
                 File httpOnlyMeta = new File(context.getFilesDir(), "rootfs-http-only.meta4");
                 MetalinkFile mf = null;
                 String source = url;
+                boolean fromMirror = false;
                 if (MetalinkSplit.isMetalinkUrl(url)) {
                     int[] failExit = {6};
-                    mf = fetchMetalink(url, httpOnlyMeta, failExit);
+                    // A meta4 that is not from the rootfs store (the LocalRootfsMirror of a debug build)
+                    // has no TLS: it must pass the signed gate in fetchMetalink before any byte of the
+                    // tarball. The URL decides, so a marker changed in between cannot skip the gate.
+                    fromMirror = !url.startsWith(
+                            org.appdevforall.k2go.config.DownloadEndpoints.ROOTFS_STORE + "/");
+                    mf = fetchMetalink(url, httpOnlyMeta, failExit, fromMirror, signedTarget);
                     if (mf == null) {
                         if (postLatchedStop(mainHandler, listener)) return;
                         // Answer as aria2 would: exit 6 (network) offers a retry; exit 3 (not found,
@@ -654,8 +660,14 @@ public class Aria2Manager {
      * ADFA-4676: fetch + parse the .meta4 into a verifiable MetalinkFile, or null on any error. On
      * null, {@code failExit[0]} is the aria2 exit code that matches: 6 for a network problem, 3 for
      * an HTTP 4xx or a body that is not a usable HTTP-only .meta4.
+     *
+     * <p>{@code gated}: the meta4 is not from the rootfs store (a local mirror, plain HTTP). It is
+     * used only when the signed manifest of its tarball vouches for these exact meta4 bytes, for
+     * {@code target} (RootfsManifest.judgeMeta4); else null and exit 3, so nothing is downloaded.
+     * Then the local copy names only the mirror, the base of {@code url}.
      */
-    private MetalinkFile fetchMetalink(String url, File httpOnlyCopy, int[] failExit) {
+    private MetalinkFile fetchMetalink(String url, File httpOnlyCopy, int[] failExit,
+                                       boolean gated, RootfsManifest.Target target) {
         HttpURLConnection conn = null;
         try {
             conn = (HttpURLConnection) new URL(url).openConnection();
@@ -698,6 +710,26 @@ public class Aria2Manager {
                 failExit[0] = 3;
                 return null;
             }
+            if (gated) {
+                String mirror = org.appdevforall.k2go.rootfs.domain.LocalMirrorUrl.baseOf(url);
+                RootfsManifest.Verdict v = mirror == null ? RootfsManifest.Verdict.WRONG_TARGET
+                        : mirrorGate(mirror, raw, mf, target);
+                if (v != RootfsManifest.Verdict.TRUSTED) {
+                    // The UI shows the generic "not found" of exit 3; the cause is here.
+                    Log.w(TAG, "Local mirror gate refused " + url + " (" + mf.fileName() + "): " + v);
+                    failExit[0] = 3;
+                    return null;
+                }
+                Log.i(TAG, "Local mirror gate " + mf.fileName() + ": " + v);
+                httpOnly = org.appdevforall.k2go.download.domain.MetalinkUrls.pointAt(
+                        httpOnly, mirror, mf.fileName());
+                failExit[0] = 3;   // a bad rewritten meta4 is not a network problem
+                if (httpOnly == null) {
+                    return null;
+                }
+                mf = MetalinkFile.parse(new java.io.ByteArrayInputStream(
+                        httpOnly.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            }
             try (java.io.Writer w = new java.io.OutputStreamWriter(
                     new java.io.FileOutputStream(httpOnlyCopy), java.nio.charset.StandardCharsets.UTF_8)) {
                 w.write(httpOnly);
@@ -709,6 +741,28 @@ public class Aria2Manager {
         } finally {
             if (conn != null) conn.disconnect();
         }
+    }
+
+    /**
+     * The local mirror gate: is this meta4 the one the bake signed, for {@code target}? The file name
+     * comes from the unsigned meta4, so it must have the bake form before it goes into the sidecar
+     * URL. Fail closed: no target, a bad name, no sidecar or any mismatch is not TRUSTED.
+     */
+    private RootfsManifest.Verdict mirrorGate(String mirror, byte[] rawMeta4, MetalinkFile mf,
+                                              RootfsManifest.Target target) {
+        if (target == null || !RootfsManifest.isBakeName(mf.fileName(), target)) {
+            return RootfsManifest.Verdict.WRONG_TARGET;
+        }
+        String sig = fetchText(mirror + "/" + mf.fileName() + ".minisig");
+        String comment = MinisignVerifier.authenticatedComment(sig, TrustedSigningKeys.PRODUCTION);
+        String meta4Sha;
+        try {
+            meta4Sha = DownloadVerifier.toHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(rawMeta4));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            return RootfsManifest.Verdict.MISMATCH;
+        }
+        return RootfsManifest.judgeMeta4(comment, meta4Sha, mf.fileName(), mf.sizeBytes(), mf.sha256(), target);
     }
 
     /**
