@@ -87,6 +87,30 @@ jobs:
           command -v nginx >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq nginx-light; }
           echo "KIWIX_SERVE=/tmp/kiwix/kiwix-serve" >> "$GITHUB_ENV"
 
+      # K2GO-651: the Kolibri package that the kolibri role installs (the newest in the apt repo of
+      # the role), so the job poll patch is checked against the real worker.py.
+      - name: Fetch the Kolibri package of the bake
+        run: |
+          set -euo pipefail
+          defaults=/tmp/iiab/roles/kolibri/defaults/main.yml
+          repo="$(sed -n 's/^kolibri_repo_uris: *\([^ ]*\).*/\1/p' "$defaults")"
+          suite="$(sed -n 's/^kolibri_suite: *\([^ ]*\).*/\1/p' "$defaults")"
+          fetch() { curl -fsSL --retry 3 "$@" || { echo "::error::could not check: download failed ($*), not a patch fault"; exit 1; }; }
+          fetch -o /tmp/kolibri.Packages "${repo%/}/dists/${suite}/main/binary-arm64/Packages"
+          stanza="$(awk 'BEGIN{RS=""} /(^|\n)Package: kolibri\n/{print; exit}' /tmp/kolibri.Packages)"
+          file="$(printf '%s\n' "$stanza" | sed -n 's/^Filename: //p')"
+          sum="$(printf '%s\n' "$stanza" | sed -n 's/^SHA256: //p')"
+          [ -n "$file" ] && [ -n "$sum" ] || { echo "::error::no kolibri package with Filename and SHA256 in the apt index of the role"; exit 1; }
+          printf '%s\n' "$stanza" | grep '^Version: '
+          fetch -o /tmp/kolibri.deb "${repo%/}/${file}"
+          echo "${sum}  /tmp/kolibri.deb" | sha256sum -c -
+          mkdir -p /tmp/kolibri
+          dpkg-deb --fsys-tarfile /tmp/kolibri.deb \
+            | tar -x -C /tmp/kolibri ./usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py
+          echo "KOLIBRI_WORKER_PY=/tmp/kolibri/usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py" >> "$GITHUB_ENV"
+          echo "KOLIBRI_JOB_POLL_PATCH=/tmp/iiab/roles/proot_services/files/kolibri-01-job-check-interval.patch" >> "$GITHUB_ENV"
+          echo "KOLIBRI_INSTALL_YML=/tmp/iiab/roles/kolibri/tasks/install.yml" >> "$GITHUB_ENV"
+
       - name: Contract tests (real + patched upstream)
         run: |
           set -euo pipefail
