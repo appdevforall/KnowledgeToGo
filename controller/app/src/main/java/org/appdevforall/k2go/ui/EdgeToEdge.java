@@ -45,6 +45,10 @@ public final class EdgeToEdge {
     /**
      * Like {@link #padAll} but the bottom edge also clears the soft keyboard (IME), so a focused
      * field is not hidden. Use for a screen's own content, not for a bottom bar that should stay put.
+     * Below Android 15 the app is not edge-to-edge, and the IME inset gets here only when the window
+     * uses adjustResize. A screen with a text field and no scroll container must set
+     * android:windowSoftInputMode="adjustResize" in the manifest (TerminalActivity does), else the
+     * keyboard covers its bottom on Android 7 to 14.
      */
     public static void padAllAndIme(View v) { apply(v, true, true, true, true, true); }
 

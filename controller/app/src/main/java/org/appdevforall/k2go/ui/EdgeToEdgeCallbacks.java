@@ -31,6 +31,7 @@ public final class EdgeToEdgeCallbacks implements Application.ActivityLifecycleC
         if (a instanceof EdgeToEdge.SelfManaged) return;
         // android.R.id.content is the frame that holds setContentView's view; padding it insets the screen.
         // These screens have no bottom bar, so clearing the keyboard (IME) on the bottom is safe.
+        // Below Android 15 the IME inset arrives only with adjustResize (see EdgeToEdge.padAllAndIme).
         EdgeToEdge.padAllAndIme(a.findViewById(android.R.id.content));
     }
 
