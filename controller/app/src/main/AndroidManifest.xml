@@ -88,14 +88,17 @@
              the IME. singleTop lets the keep-alive notification's SINGLE_TOP intent reuse the running
              instance. Not exported: launched only in-app (redesign Settings, the terminal's own
              notification PendingIntent). -->
-        <!-- K2GO-439: no adjustResize; the global edge-to-edge handler pads the IME inset (padAllAndIme),
-             so a single mechanism keeps the terminal input above the keyboard. -->
+        <!-- K2GO-669: adjustResize stays (K2GO-439 had removed it). Below Android 15 the window is
+             not edge-to-edge, so no IME inset reaches the global handler (padAllAndIme): only the
+             resize keeps the extra keys above the keyboard. On Android 15+ the window does not
+             resize and padAllAndIme pads the IME. -->
         <activity
             android:name=".TerminalActivity"
             android:theme="@style/Theme.IIABController.Terminal"
             android:exported="false"
             android:launchMode="singleTop"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".PortalActivity"
