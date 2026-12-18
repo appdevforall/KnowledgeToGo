@@ -9,6 +9,8 @@
  */
 package org.appdevforall.k2go.system.data;
 
+import android.os.SystemClock;
+
 import org.appdevforall.k2go.system.domain.PlatformPresence;
 
 import java.util.Map;
@@ -40,6 +42,10 @@ public final class PlatformEvidence {
     /** Keyed by the card/probe endpoint: "books", "kiwix", "kolibri", "maps", "code". */
     private static final Map<String, PlatformPresence.Evidence> LAST = new ConcurrentHashMap<>();
 
+    /** K2GO-671: when each answer came ({@link SystemClock#elapsedRealtime()}), so a caller can ask
+     *  for an answer of this box run only. */
+    private static final Map<String, Long> AT = new ConcurrentHashMap<>();
+
     private PlatformEvidence() {
     }
 
@@ -49,6 +55,15 @@ public final class PlatformEvidence {
             return;
         }
         LAST.put(endpoint, evidence);
+        AT.put(endpoint, SystemClock.elapsedRealtime());   // after LAST: a reader never takes an old answer as new
+    }
+
+    /** K2GO-671: the last answer for this endpoint if it came at {@code sinceMs} or later (elapsed
+     *  realtime), else null. An answer from before a box restart or a reinstall says nothing now. */
+    public static PlatformPresence.Evidence lastSince(String endpoint, long sinceMs) {
+        if (endpoint == null) return null;
+        Long at = AT.get(endpoint);
+        return at == null || at < sinceMs ? null : LAST.get(endpoint);
     }
 
     /** The last answer for this endpoint, or null when nothing has been established yet. */
@@ -65,5 +80,6 @@ public final class PlatformEvidence {
      */
     public static void clear() {
         LAST.clear();
+        AT.clear();
     }
 }

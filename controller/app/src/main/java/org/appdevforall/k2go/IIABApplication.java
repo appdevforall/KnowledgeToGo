@@ -44,6 +44,9 @@ public class IIABApplication extends Application {
         // Proactive alert on crossing into metered + clears the session metered-consent on leaving
         // metered. Reuses the existing NetworkStateLiveData callback (one source of the change fact).
         org.appdevforall.k2go.networkpolicy.presentation.MeteredNetworkObserver.start(this);
+        // K2GO-671: random passwords that a fresh install left due (a process death cut the job) go on
+        // at the next box start, with no screen.
+        org.appdevforall.k2go.auth.data.FreshBoxPasswords.of(this).start();
         // We inject Conscrypt as the app's primary security provider
         try {
             Security.insertProviderAt(Conscrypt.newProvider(), 1);

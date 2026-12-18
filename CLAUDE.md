@@ -471,6 +471,21 @@ A box below dash-node 1.6.9 updates its dashboard first, then sets the random pa
 - **Seams:** `AuthNoticeController` (first install, reminder), `ServicePasswordSection`, the
   Authentication list in `SettingsSubFragment`, `DashboardRebuild.startForFeature`.
 
+**Slice (K2GO-671): random passwords of a fresh box with no screen (`auth`)**
+After a fresh install the box gets its random passwords also under the screensaver, after a relaunch
+or after a process death. The screen only shows the result.
+
+- `auth/domain/`: `FreshBoxSecuring` (when a service may be asked: its Home probe of this box run;
+  the probe waits 30 s to 8 min, 5 probes; sign-ins after every answer; what a status means) and
+  `FreshBoxLedger` (due services and the result for the screen). Pure JVM, unit-tested.
+- `auth/data/FreshBoxStore`: SharedPreferences "fresh_box_passwords", the one record of "still due".
+  `auth/data/FreshBoxPasswords`: the app-scoped owner. It runs on the reconciler tick
+  (`ServerStateRepository`), reads `PlatformEvidence.lastSince` (the answers of this box run) and
+  starts a new run only on a new launch (`EnvironmentProgress.launches()`).
+- **Seams:** `InstallService.finishSuccess` arms it (stored before SUCCESS), `IIABApplication`
+  starts it, `LibraryActivity.maybeCheckAuthNotice` shows the result
+  (`AuthNoticeController.showFreshBoxResult`). The screen latch `provisionedThisRun` is removed.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
