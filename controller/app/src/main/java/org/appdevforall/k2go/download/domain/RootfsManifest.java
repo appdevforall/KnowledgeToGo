@@ -106,12 +106,38 @@ public final class RootfsManifest {
     }
 
     /**
+     * The check before a download from a local mirror, where no TLS protects the meta4: the meta4
+     * itself must be the one the bake signed (A6 of the ADR, used here only as a gate). TRUSTED
+     * needs an authenticated manifest whose {@code meta4} equals the sha-256 of the raw meta4 bytes
+     * that were read, and that names the same file, size and sha-256 as that meta4, for the
+     * requested tier and ABI. Then every hash that aria2 and DownloadVerifier use is signed data.
+     *
+     * @param meta4Sha256Hex sha-256 of the meta4 bytes as fetched, before any local edit
+     */
+    public static Verdict judgeMeta4(String authenticatedComment, String meta4Sha256Hex,
+                                     String fileName, long sizeBytes, String sha256Hex, Target expected) {
+        if (authenticatedComment == null) return Verdict.NOT_AUTHENTIC;
+        RootfsManifest m = parse(authenticatedComment);
+        if (m == null || m.meta4 == null) return Verdict.NO_MANIFEST;
+        if (meta4Sha256Hex == null || !m.meta4.equals(meta4Sha256Hex.trim().toLowerCase(Locale.ROOT))
+                || !m.vouchesFor(fileName, sizeBytes, sha256Hex)) {
+            return Verdict.MISMATCH;
+        }
+        return m.isFor(expected) ? Verdict.TRUSTED : Verdict.WRONG_TARGET;
+    }
+
+    /**
      * True when the signed file name is the bake artifact for this tier and ABI:
      * {@code k2go_<yyyy.ddd>_<tier>_<sha>_<abi>.tar.gz} (tools/rootfs-builder/build-iiab-rootfs.sh).
      */
     public boolean isFor(Target expected) {
-        return expected != null && expected.tier != null && expected.abi != null
-                && file.matches("k2go_[0-9]{4}\\.[0-9]{3}_" + Pattern.quote(expected.tier)
+        return isBakeName(file, expected);
+    }
+
+    /** True when {@code fileName} has the form of the bake artifact for this tier and ABI (see {@link #isFor}). */
+    public static boolean isBakeName(String fileName, Target expected) {
+        return fileName != null && expected != null && expected.tier != null && expected.abi != null
+                && fileName.matches("k2go_[0-9]{4}\\.[0-9]{3}_" + Pattern.quote(expected.tier)
                         + "_[0-9a-f]+_" + Pattern.quote(expected.abi) + "\\.tar\\.gz");
     }
 

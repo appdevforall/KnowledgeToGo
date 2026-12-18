@@ -26,15 +26,18 @@ public class Step1SystemFragment extends Fragment {
     private static final class Edition {
         final InstallationPlanner.Tier tier; final String name;
         final String desc;
-        ImageView radio; TextView sizeView;
+        ImageView radio; TextView sizeView; View row;
         Edition(InstallationPlanner.Tier t, String n, String d) {
             tier = t; name = n; desc = d;
         }
     }
 
+    /** Material 3 disabled emphasis for a row that cannot be selected. */
+    private static final float DISABLED_ALPHA = 0.38f;
+
     private final List<Edition> editions = new ArrayList<>();
     private InstallationPlanner.Tier selected = InstallationPlanner.Tier.STANDARD;
-    private View barUsed, barSystem, barFree;
+    private View barUsed, barSystem, barFree, next;
     private LinearLayout bar;
     private TextView legend;
 
@@ -73,12 +76,26 @@ public class Step1SystemFragment extends Fragment {
             e.sizeView = row.findViewById(R.id.k2go_edition_size);
             e.sizeView.setText(sizeText(InstallationPlanner.fallbackOsSizeGb(e.tier))); // instant last-known
             e.radio = row.findViewById(R.id.k2go_edition_radio);
+            e.row = row;
             row.setOnClickListener(v -> select(e.tier));
             host.addView(row);
             resolveEditionSize(e); // refine to the live .meta4 size when online
         }
 
-        root.findViewById(R.id.k2go_step1_next).setOnClickListener(v -> {
+        next = root.findViewById(R.id.k2go_step1_next);
+        // Debug builds with a local rootfs mirror: an edition the mirror does not serve cannot be
+        // selected. Nothing is selectable until the mirror answered.
+        org.appdevforall.k2go.rootfs.presentation.MirrorEditionsViewModel mirror =
+                new androidx.lifecycle.ViewModelProvider(this,
+                        new org.appdevforall.k2go.rootfs.presentation.MirrorEditionsViewModel.Factory(requireContext()))
+                        .get(org.appdevforall.k2go.rootfs.presentation.MirrorEditionsViewModel.class);
+        if (mirror.mirrorMode()) {
+            applyMirrorEditions(null);
+            mirror.available().observe(getViewLifecycleOwner(), this::applyMirrorEditions);
+            mirror.load();
+        }
+
+        next.setOnClickListener(v -> {
             if (getActivity() instanceof SetupLibraryActivity) {
                 ((SetupLibraryActivity) getActivity()).setSelectedTier(selected);
                 ((SetupLibraryActivity) getActivity()).goToWizardContent();
@@ -123,6 +140,23 @@ public class Step1SystemFragment extends Fragment {
             }
         }
         recomputeBar(tier);
+    }
+
+    /** {@code available} null = the mirror has not answered yet: nothing can be selected. */
+    private void applyMirrorEditions(@Nullable java.util.Set<org.appdevforall.k2go.rootfs.domain.RootfsTier> available) {
+        Edition firstOk = null;
+        boolean selectedOk = false;
+        for (Edition e : editions) {
+            boolean ok = available != null
+                    && available.contains(org.appdevforall.k2go.rootfs.domain.RootfsTier.valueOf(e.tier.name()));
+            e.row.setEnabled(ok);
+            e.row.setAlpha(ok ? 1f : DISABLED_ALPHA);
+            if (ok && firstOk == null) firstOk = e;
+            if (ok && e.tier == selected) selectedOk = true;
+        }
+        next.setEnabled(firstOk != null);
+        next.setAlpha(firstOk != null ? 1f : DISABLED_ALPHA);   // the button tint has no disabled state
+        if (!selectedOk && firstOk != null) select(firstOk.tier);
     }
 
     private void recomputeBar(InstallationPlanner.Tier tier) {

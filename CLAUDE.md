@@ -471,6 +471,24 @@ A box below dash-node 1.6.9 updates its dashboard first, then sets the random pa
 - **Seams:** `AuthNoticeController` (first install, reminder), `ServicePasswordSection`, the
   Authentication list in `SettingsSubFragment`, `DashboardRebuild.startForFeature`.
 
+**Slice: local rootfs mirror for debug builds (`rootfs`)**
+A test phone gets the rootfs from a LAN copy of the R2 files: `filesDir/enable-local-rootfs` holds
+the base URL. A release build ignores it. The mirror is plain HTTP, so a signed gate runs first.
+
+- `rootfs/domain/`: `LocalMirrorUrl` (allow list for the base URL; `baseOf` a meta4 URL),
+  `GetMirrorEditionsUseCase` (an edition counts when the mirror answers its pointer). Pure JVM.
+- `download/domain/`: `RootfsManifest.judgeMeta4` (the signed `meta4=` equals the sha-256 of the
+  fetched meta4, and the manifest names its file, size and sha-256 for the tier and ABI) and
+  `MetalinkUrls` (every `<url>` names the mirror). Unit-tested.
+- `rootfs/data/LocalRootfsMirror`: the one reader of the marker (debug only, no copy).
+- **Seams:** `RootfsCatalog` (base URL), `Aria2Manager.fetchMetalink` (a meta4 that is not from the
+  rootfs store must be TRUSTED before any download), `Step1SystemFragment` with
+  `MirrorEditionsViewModel` (an edition the mirror does not serve cannot be selected).
+- `download/data/NoRangeFallback`: a mirror server that sends no byte ranges (for example
+  `python3 -m http.server`) gets one aria2 connection and no resume. It only adds flags at the end
+  of the command, so the main download path does not change; remove the class and its one block in
+  `Aria2Manager` to take it out.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
