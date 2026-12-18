@@ -786,6 +786,12 @@ chk "no Kolibri facility key ships"             "test \"\$(db_rows '$ROOTFS/libr
 chk "no machine-id or IIAB uuid ships"          "test ! -s '$ROOTFS/etc/machine-id' && test ! -e '$ROOTFS/var/lib/dbus/machine-id' && test ! -e '$ROOTFS/etc/iiab/uuid'"
 chk "no per-phone binding ships"                "test ! -e '$ROOTFS/etc/k2go/binding'"
 
+# K2GO-651: Kolibri polls its job storage every 2 s, not 0.2 s (the pre-build test checks the patch first).
+KOLIBRI_WORKER="$ROOTFS/usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py"
+if [[ -e "$KOLIBRI_WORKER" ]]; then
+  chk "Kolibri job poll is 2 s (K2GO-651)"     "grep -q 'thread_name=\"JOBCHECKER\", wait_between_runs=2\$' '$KOLIBRI_WORKER'"
+fi
+
 # K2GO-626: the nginx access log must not identify who used the server (K2GO-559). The allowed
 # variables live in nginx_log_privacy.py; a patch that applies does not prove this.
 if [[ -e "$ROOTFS/usr/sbin/nginx" ]]; then
