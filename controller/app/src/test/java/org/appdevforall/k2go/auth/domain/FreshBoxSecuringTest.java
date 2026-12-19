@@ -74,4 +74,13 @@ public class FreshBoxSecuringTest {
         assertEquals(FreshBoxSecuring.Step.NOT_NOW,
                 FreshBoxSecuring.onStatus(new PasswordState("calibre", PasswordState.Sync.OK, null)));
     }
+
+    @Test
+    public void retriesWaitLongerEachTimeAndEnd() {
+        assertEquals(60_000L, FreshBoxSecuring.retryDelayMs(0));
+        assertEquals(120_000L, FreshBoxSecuring.retryDelayMs(1));
+        assertEquals(240_000L, FreshBoxSecuring.retryDelayMs(2));
+        assertEquals(-1L, FreshBoxSecuring.retryDelayMs(FreshBoxSecuring.MAX_RETRIES));
+        assertEquals(-1L, FreshBoxSecuring.retryDelayMs(-1));
+    }
 }

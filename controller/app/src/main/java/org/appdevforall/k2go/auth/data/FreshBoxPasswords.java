@@ -48,8 +48,10 @@ import org.appdevforall.k2go.system.domain.PlatformPresence;
 import org.appdevforall.k2go.util.AppExecutors;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public final class FreshBoxPasswords {
@@ -102,6 +104,9 @@ public final class FreshBoxPasswords {
     private long nextProbeAt;
     /** The services that had their one try in this box run. */
     private final Set<String> triedThisRun = new HashSet<>();
+    /** Tries of a service that was not ready, and the earliest time of its next try, in this box run. */
+    private final Map<String, Integer> retries = new HashMap<>();
+    private final Map<String, Long> retryAt = new HashMap<>();
     /** A new install starts a new generation: a late answer of the job before it is dropped. */
     private int generation;
 
@@ -140,6 +145,8 @@ public final class FreshBoxPasswords {
         busy = false;
         boxUpAt = 0L;   // a new install: an answer of the box before it says nothing
         triedThisRun.clear();
+        retries.clear();
+        retryAt.clear();
         publishState();
         start();
     }
@@ -156,6 +163,8 @@ public final class FreshBoxPasswords {
             probesDone = 0;
             nextProbeAt = now + FreshBoxSecuring.probeDelayMs(0);
             triedThisRun.clear();
+            retries.clear();
+            retryAt.clear();
             Log.i(TAG, "box up (launch " + launch + "), due: " + ledger.due());
             publishState();
         }
@@ -166,7 +175,10 @@ public final class FreshBoxPasswords {
         final List<String> ask = new ArrayList<>();
         final List<String> drop = new ArrayList<>();
         final List<String> unanswered = new ArrayList<>();
+        boolean retryLater = false;
         for (String svc : open) {
+            final Long at = retryAt.get(svc);
+            if (at != null && now < at) { retryLater = true; continue; }
             switch (FreshBoxSecuring.onEvidence(PlatformEvidence.lastSince(AuthServices.homeEndpoint(svc), boxUpAt))) {
                 case ASK:  ask.add(svc); break;
                 case DROP: drop.add(svc); break;
@@ -182,7 +194,10 @@ public final class FreshBoxPasswords {
             if (now >= nextProbeAt) probe(unanswered);
             return;
         }
-        if (ask.isEmpty()) { endOfRun(); return; }
+        if (ask.isEmpty()) {
+            if (!retryLater) endOfRun();
+            return;
+        }
         // A dashboard update restarts dash-node: a change now could be cut in half. The next tick asks again.
         if (DashboardRebuildService.isRunning() || SecurePasswordsRequests.of(app).flow().isUpdating()) return;
         busy = true;
@@ -267,7 +282,18 @@ public final class FreshBoxPasswords {
                 return;
             case CONFIRMED:  ledger.confirm(svc); break;
             case MISMATCH:   ledger.mismatch(svc); break;
-            case NOT_NOW:    ledger.fail(svc); break;
+            case NOT_NOW: {
+                final int n = retries.containsKey(svc) ? retries.get(svc) : 0;
+                final long wait = FreshBoxSecuring.retryDelayMs(n);
+                if (wait < 0) { ledger.fail(svc); break; }
+                retries.put(svc, n + 1);
+                retryAt.put(svc, SystemClock.elapsedRealtime() + wait);
+                triedThisRun.remove(svc);
+                Log.i(TAG, svc + " not ready: try " + (n + 1) + "/" + FreshBoxSecuring.MAX_RETRIES
+                        + " in " + (wait / 1000) + " s");
+                signIn(services, i + 1, gen);
+                return;
+            }
             default:         ledger.drop(svc); break;   // SAFE, NO_ACCOUNT
         }
         store.save(ledger);
