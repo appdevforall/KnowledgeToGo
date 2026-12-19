@@ -148,7 +148,7 @@ public final class FqrController {
     private final List<Region> regions = new ArrayList<>();
     private String highlight;   // region to float to the top / tint (the one just clicked on the map)
     // K2GO-672: the region whose delete call runs now (up to 35 s on a slow phone). Set when the call
-    // starts, cleared by its result. Its row is dimmed, so a second tap does not start a second delete.
+    // starts, cleared by its result. Its row is dimmed and every delete button is off until then.
     private String deleting;
     private boolean deleteToolOn = false;   // mirrors the map's trash tool on/off so a 2nd press closes
     // The delete list is a bottom sheet covering this fraction of the screen; fly-to reserves the
@@ -1113,10 +1113,8 @@ public final class FqrController {
         del.setPadding(delPad, delPad, delPad, delPad);
         del.setContentDescription(str(R.string.k2go_fqr_delete_confirm_title, r.name));
         del.setOnClickListener(v -> confirmDelete(r.name));
-        if (r.name.equals(deleting)) {
-            row.setAlpha(0.38f);
-            del.setEnabled(false);
-        }
+        if (r.name.equals(deleting)) row.setAlpha(0.38f);
+        del.setEnabled(deleting == null);     // the box runs one delete at a time
         row.addView(del, new LinearLayout.LayoutParams(dp(40), dp(40)));
         return row;
     }
@@ -1148,6 +1146,7 @@ public final class FqrController {
         client.deleteRegion(name, new MapsRegionClient.DeleteListener() {
             @Override public void onOk() {
                 deleting = null;
+                if (activity.isFinishing() || activity.isDestroyed()) return;   // the answer can come 40 s later
                 toast(str(R.string.k2go_fqr_deleted, name));
                 highlight = null;
                 webView.reload();     // map redraws without the region
@@ -1155,6 +1154,7 @@ public final class FqrController {
             }
             @Override public void onError(String m) {
                 deleting = null;
+                if (activity.isFinishing() || activity.isDestroyed()) return;
                 errorDialog(R.string.k2go_fqr_delete_failed, m);
                 refreshRegions();     // K2GO-672: the list shows what the box has
             }
