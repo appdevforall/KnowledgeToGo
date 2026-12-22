@@ -102,9 +102,9 @@ public final class FreshBoxPasswords {
     private long runLaunch = -1L;
     private int probesDone;
     private long nextProbeAt;
-    /** The services that had their one try in this box run. */
+    /** The services with no more tries in this box run. */
     private final Set<String> triedThisRun = new HashSet<>();
-    /** Tries of a service that was not ready, and the earliest time of its next try, in this box run. */
+    /** The extra tries of a service, and the earliest time of its next one, in this box run. */
     private final Map<String, Integer> retries = new HashMap<>();
     private final Map<String, Long> retryAt = new HashMap<>();
     /** A new install starts a new generation: a late answer of the job before it is dropped. */
@@ -267,14 +267,15 @@ public final class FreshBoxPasswords {
                     @Override public void onResult(PasswordRepository.RandomizeResult r) {
                         if (gen != generation) return;
                         Log.i(TAG, svc + " change verified=" + r.verified);
-                        if (r.verified) ledger.confirm(svc); else ledger.fail(svc);
+                        if (r.verified) ledger.confirm(svc);
+                        else if (!tryLater(svc)) ledger.fail(svc);
                         store.save(ledger);
                         signIn(services, i + 1, gen);
                     }
                     @Override public void onFailure(PasswordRepository.Failure f) {
                         if (gen != generation) return;
                         Log.i(TAG, svc + " change failed: " + f);
-                        ledger.fail(svc);
+                        if (!tryLater(svc)) ledger.fail(svc);
                         store.save(ledger);
                         signIn(services, i + 1, gen);
                     }
@@ -282,25 +283,28 @@ public final class FreshBoxPasswords {
                 return;
             case CONFIRMED:  ledger.confirm(svc); break;
             case MISMATCH:   ledger.mismatch(svc); break;
-            case NOT_NOW: {
-                final int n = retries.containsKey(svc) ? retries.get(svc) : 0;
-                final long wait = FreshBoxSecuring.retryDelayMs(n);
-                if (wait < 0) { ledger.fail(svc); break; }
-                retries.put(svc, n + 1);
-                retryAt.put(svc, SystemClock.elapsedRealtime() + wait);
-                triedThisRun.remove(svc);
-                Log.i(TAG, svc + " not ready: try " + (n + 1) + "/" + FreshBoxSecuring.MAX_RETRIES
-                        + " in " + (wait / 1000) + " s");
-                signIn(services, i + 1, gen);
-                return;
-            }
+            case NOT_NOW:    if (!tryLater(svc)) ledger.fail(svc); break;
             default:         ledger.drop(svc); break;   // SAFE, NO_ACCOUNT
         }
         store.save(ledger);
         signIn(services, i + 1, gen);
     }
 
-    /** The due services that did not have their try in this box run yet. */
+    /** One more try of a service later in this box run: its status then says whether a change that
+     *  did not confirm got through. False when it has no more tries. */
+    private boolean tryLater(String svc) {
+        final int n = retries.containsKey(svc) ? retries.get(svc) : 0;
+        final long wait = FreshBoxSecuring.retryDelayMs(n);
+        if (wait < 0) return false;
+        retries.put(svc, n + 1);
+        retryAt.put(svc, SystemClock.elapsedRealtime() + wait);
+        triedThisRun.remove(svc);
+        Log.i(TAG, svc + " not confirmed: try " + (n + 1) + "/" + FreshBoxSecuring.MAX_RETRIES
+                + " in " + (wait / 1000) + " s");
+        return true;
+    }
+
+    /** The due services that still have a try in this box run. */
     private List<String> openServices() {
         final List<String> open = new ArrayList<>();
         for (String svc : ledger.due()) if (!triedThisRun.contains(svc)) open.add(svc);

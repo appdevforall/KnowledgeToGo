@@ -31,7 +31,7 @@ public final class FreshBoxSecuring {
      *  probe or the next box start, and sends no more requests to a busy phone (ENG-10). */
     public static final int MAX_PROBES = 5;
 
-    /** A service that is not ready for a sign-in (dash-node 503, or no answer) gets more tries in the
+    /** A service that is not ready, or whose change did not confirm, gets more tries in the
      *  same box run, 60, 120 and 240 s after the one before. An unattended phone can run for days with
      *  no new box start, so the next start is too late; on a busy phone the waits grow (ENG-10). */
     public static final long FIRST_RETRY_MS = 60_000L;
