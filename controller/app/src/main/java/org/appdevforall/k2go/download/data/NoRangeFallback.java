@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Only for the local rootfs mirror of a debug build (LocalRootfsMirror). A simple server such as
+ * Only for the local rootfs mirror (LocalRootfsMirror). A simple server such as
  * "python3 -m http.server" answers each range request with the whole file. Then aria2 stops each of
  * its connections with exit 8, and it cannot continue a partial file either.
  *
