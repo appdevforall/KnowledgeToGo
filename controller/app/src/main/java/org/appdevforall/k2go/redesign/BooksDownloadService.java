@@ -44,9 +44,6 @@ public final class BooksDownloadService extends ContentDownloadServiceBase {
     public static final int DONE = ContentDownloadSession.DONE;
     public static final int FAILED = ContentDownloadSession.FAILED;
 
-    /** Kept for the callers that pass {@code this::render}; adapts to the session listener. */
-    public interface Listener { void onUpdate(); }
-
     private static final ContentDownloadSession SESSION = new ContentDownloadSession("books");
     // The whole per-item snapshot (id/title/url-as-bodies, titles-as-labels) lives in SESSION, so
     // status and the metadata the UI indexes off it stay length-consistent by construction (ADFA-4893).
@@ -64,7 +61,8 @@ public final class BooksDownloadService extends ContentDownloadServiceBase {
     public static int index() { return SESSION.index(); }
     public static int overallPercent() { return SESSION.overallPercent(); }
     public static String[] titles() { return SESSION.labels(); }
-    public static void setListener(Listener l) { SESSION.setListener(l == null ? null : l::onUpdate); }
+    public static void setListener(ContentDownloadSession.Listener l) { SESSION.setListener(l); }
+    public static void clearListener(ContentDownloadSession.Listener l) { SESSION.clearListener(l); }
 
     public static void start(Context ctx, String[] ids, String[] titles, String[] urls) {
         Intent i = new Intent(ctx, BooksDownloadService.class).setAction(ACTION_START)

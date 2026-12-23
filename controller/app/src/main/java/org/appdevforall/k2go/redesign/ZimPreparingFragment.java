@@ -33,6 +33,9 @@ import org.appdevforall.k2go.R;
 
 public class ZimPreparingFragment extends Fragment {
 
+    /** One object: {@code clearListener} compares it, and each {@code this::render} is a new one. */
+    private final ContentDownloadSession.Listener onUpdate = this::render;
+
     private TextView label, pct, detail;
     private ProgressBar bar;
     private LinearLayout listv;
@@ -83,7 +86,7 @@ public class ZimPreparingFragment extends Fragment {
         org.appdevforall.k2go.util.ProgressVisuals.apply(root, org.appdevforall.k2go.system.domain.ContentType.ZIM);
 
         // Observe the session; the service is the source of truth and outlives this view.
-        ZimDownloadService.setListener(this::render);
+        ZimDownloadService.setListener(onUpdate);
         render();
         return root;
     }
@@ -188,7 +191,7 @@ public class ZimPreparingFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        ZimDownloadService.setListener(null);
+        ZimDownloadService.clearListener(onUpdate);
         super.onDestroyView();
     }
 }
