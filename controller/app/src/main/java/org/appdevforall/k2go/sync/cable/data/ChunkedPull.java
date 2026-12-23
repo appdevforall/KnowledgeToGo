@@ -297,8 +297,8 @@ public final class ChunkedPull {
     private void work(boolean cable) {
         AtomicLong current = cable ? cableBytes : wifiBytes;
         int failures = 0;
+        TransferChunk c = null;
         try {
-            TransferChunk c;
             while (!cancelled && (c = queue.take()) != null) {
                 String host = cable ? "127.0.0.1" : paths.wifiHost();
                 int port = cable ? paths.cablePort() : paths.wifiPort();
@@ -335,6 +335,8 @@ public final class ChunkedPull {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (IOException e) {
+            // K2GO-661: no list file or no route for this chunk. A chunk that stays taken never finishes.
+            if (c != null) queue.requeue(c);
             Log.w(TAG, (cable ? "cable" : "Wi-Fi") + " path stopped: " + e.getMessage());
         }
     }
