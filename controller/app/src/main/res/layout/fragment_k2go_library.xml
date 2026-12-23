@@ -93,17 +93,11 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Pinned footer: Get more stays visible while the cards scroll (like Turn off in Settings).
-         ADFA-4799: shown in compact; in medium/expanded the actions become the last grid cells
-         and this footer is hidden.
+    <!-- Pinned: stays visible while the cards scroll, at every width (K2GO-643).
          Asymmetric row: "Get more" is the primary action (filled, wider); "Manage" opens the
          content manager and is the secondary action (outlined, narrower) on the same row. -->
     <LinearLayout
-        android:id="@+id/k2go_get_more_footer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="@color/k2go_paper"
+        style="@style/Widget.K2Go.ButtonBar.Row"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:paddingTop="8dp"
@@ -115,9 +109,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="3"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="@string/k2go_get_more" />
 
         <Button
@@ -127,9 +120,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="2"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="@string/k2go_manage" />
     </LinearLayout>
 </LinearLayout>
