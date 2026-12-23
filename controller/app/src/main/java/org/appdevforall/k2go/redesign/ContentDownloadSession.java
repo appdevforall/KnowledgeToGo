@@ -48,7 +48,7 @@ public final class ContentDownloadSession {
     private final Handler main = new Handler(Looper.getMainLooper());
 
     private Host host;
-    private Listener listener;
+    Listener listener;                        // one slot: the screen in front. The unit test reads it.
     private RestContentClient client;
 
     private volatile boolean running = false;
@@ -77,6 +77,8 @@ public final class ContentDownloadSession {
     /** The Service attaches itself before dispatching an action (foreground/notification live there). */
     public void attach(Host h) { this.host = h; }
     public void setListener(Listener l) { this.listener = l; }
+    /** Clears the listener only if it is still {@code l}, so one screen never unhooks another. */
+    public void clearListener(Listener l) { if (listener == l) listener = null; }
 
     // ---- observed state (the services' static getters delegate here) --------------------------
     public boolean isRunning() { return running; }

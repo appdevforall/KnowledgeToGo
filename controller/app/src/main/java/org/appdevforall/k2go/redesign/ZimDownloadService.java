@@ -45,9 +45,6 @@ public final class ZimDownloadService extends ContentDownloadServiceBase {
     public static final int DONE = ContentDownloadSession.DONE;
     public static final int FAILED = ContentDownloadSession.FAILED;
 
-    /** Kept for the callers that pass {@code this::render}; adapts to the session listener. */
-    public interface Listener { void onUpdate(); }
-
     private static final ContentDownloadSession SESSION = new ContentDownloadSession("kiwix");
     // The whole per-item snapshot (files-as-bodies/labels/sizes) lives in SESSION, so status and the
     // metadata the UI indexes off it stay length-consistent by construction (ADFA-4893).
@@ -68,7 +65,8 @@ public final class ZimDownloadService extends ContentDownloadServiceBase {
     public static int overallPercent() { return SESSION.overallPercent(); }
     public static String[] labels() { return SESSION.labels(); }
     public static long[] bytes() { return SESSION.sizes(); }
-    public static void setListener(Listener l) { SESSION.setListener(l == null ? null : l::onUpdate); }
+    public static void setListener(ContentDownloadSession.Listener l) { SESSION.setListener(l); }
+    public static void clearListener(ContentDownloadSession.Listener l) { SESSION.clearListener(l); }
 
     public static void start(Context ctx, String[] keys, String[] files, String[] labels, long[] bytes) {
         Intent i = new Intent(ctx, ZimDownloadService.class).setAction(ACTION_START)

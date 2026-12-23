@@ -37,6 +37,9 @@ import org.appdevforall.k2go.R;
 
 public class BooksDownloadsFragment extends Fragment {
 
+    /** One object: {@code clearListener} compares it, and each {@code this::render} is a new one. */
+    private final ContentDownloadSession.Listener onUpdate = this::render;
+
     private TextView detail;
     private LinearLayout listv;
     private Button finishBtn, runBgBtn;
@@ -68,7 +71,7 @@ public class BooksDownloadsFragment extends Fragment {
 
         runBgBtn = root.findViewById(R.id.k2go_bdl_run_bg);
         runBgBtn.setOnClickListener(v -> {
-            BooksDownloadService.setListener(null);   // stop observing; the server keeps going
+            BooksDownloadService.clearListener(onUpdate);   // stop observing; the server keeps going
             requireActivity().getSupportFragmentManager().popBackStack();
         });
         finishBtn = root.findViewById(R.id.k2go_bdl_finish);
@@ -103,7 +106,7 @@ public class BooksDownloadsFragment extends Fragment {
             runBgBtn.setVisibility(View.GONE);
         }
 
-        BooksDownloadService.setListener(this::render);
+        BooksDownloadService.setListener(onUpdate);
         render();
         return root;
     }
@@ -158,7 +161,7 @@ public class BooksDownloadsFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        BooksDownloadService.setListener(null);
+        BooksDownloadService.clearListener(onUpdate);
         super.onDestroyView();
     }
 }
