@@ -526,6 +526,16 @@ or after a process death. The screen only shows the result.
   `forgejo/presentation/`: `ForgejoReposViewModel` asks one time per screen, `ForgejoReposSection` shows
   the wait and the result in `ModuleDetailFragment`.
 
+**Slice (K2GO-545): Share hotspot lifecycle (`hotspot`, `contentexchange`)**
+The system keeps a Wi-Fi Direct group up when the process that made it dies.
+
+- `hotspot/domain/LeftoverGroup` (pure JVM): the group is ours only when this phone owns it and its
+  full name is a name of this app. Unit-tested.
+- `hotspot/data/LeftoverGroupCleaner`: at app start, removes that group when no hotspot runs or starts
+  (`LocalHotspotManager.isIdle`). It keeps no state.
+- **Seams:** `IIABApplication` starts it; every exit of `ContentShareFragment`, also "Back to Library"
+  on the checklist, ends the share (`ContentShareService.dismiss`).
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

@@ -35,6 +35,8 @@ public class IIABApplication extends Application {
         org.appdevforall.k2go.RsyncManager.deleteDaemonLog(this);
         // K2GO-481: and its rsync password files (no share or copy runs before this point).
         org.appdevforall.k2go.RsyncManager.deleteSecrets(this);
+        // K2GO-545: and its Wi-Fi Direct group, which the system keeps up without us.
+        org.appdevforall.k2go.hotspot.data.LeftoverGroupCleaner.run(this);
         // ADFA-5343 (Phase 1): establish the app-scoped server-lifecycle reconciler.
         // ADFA-5343 (Phase 4a): start its own background tick so it can bring the box up / re-drive a flap
         // with NO foreground Activity. The tick stands down while an Activity is foregrounded (the Activity

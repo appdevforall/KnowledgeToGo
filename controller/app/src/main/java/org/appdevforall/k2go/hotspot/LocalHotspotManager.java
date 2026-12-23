@@ -181,6 +181,9 @@ public final class LocalHotspotManager {
         return s != null && s.phase == Phase.FAILED;
     }
 
+    /** Nothing runs and nothing starts. Main thread. */
+    public boolean isIdle() { return !starting && wifiDirect == null && !isOn(); }
+
     /**
      * Starts a LocalOnlyHotspot. Caller must have already granted CHANGE_WIFI_STATE and the
      * hotspot permission (see HotspotPermissions); on API 32 and below that also needs Location
