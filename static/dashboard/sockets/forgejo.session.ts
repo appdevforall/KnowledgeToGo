@@ -15,11 +15,11 @@ import { getCredential } from './credentials';
 import { mergeCookies } from './kolibri.session';
 
 export const FORGEJO_BASE = process.env.K2GO_FORGEJO_URL || 'http://127.0.0.1:3300';
-/** The login page needs no password check, so a Forgejo that hangs still fails fast here. */
-const PAGE_TIMEOUT_MS = 8000;
-/** Forgejo hashes the password before it answers. Slowest measured: 9.4 s on an idle Q8 (32-bit),
- *  26.6 s with its CPU busy (K2GO-671). */
-const SIGN_IN_TIMEOUT_MS = 60_000;
+/** A request with no password check (the login page), so a Forgejo that hangs still fails fast here. */
+export const PAGE_TIMEOUT_MS = 8000;
+/** Forgejo hashes the password before it answers a sign-in, or an API call that carries one. Slowest
+ *  measured: 9.4 s on an idle Q8 (32-bit), 26.6 s with its CPU busy (K2GO-671). */
+export const SIGN_IN_TIMEOUT_MS = 60_000;
 
 export interface ForgejoSession {
     /** Cookie header, already assembled, to inject into the WebView. */
