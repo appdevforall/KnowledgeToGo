@@ -29,6 +29,9 @@ import java.util.Map;
  */
 public final class ProotEnvironment {
 
+    /** TMPDIR inside Debian. The Android one does not exist there, so every launch must set it. */
+    public static final String GUEST_TMPDIR = "/tmp";
+
     /** The guest PATH; a login shell re-derives it, but proot's own exec needs it set. */
     public static final String GUEST_PATH =
             "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";
@@ -78,7 +81,7 @@ public final class ProotEnvironment {
         }
 
         env.put("PROOT_TMP_DIR", prootTmpPath);
-        env.put("TMPDIR", "/tmp");
+        env.put("TMPDIR", GUEST_TMPDIR);
         env.put("HOME", "/root");
         env.put("PATH", GUEST_PATH);
         env.put("TERM", "xterm-256color");

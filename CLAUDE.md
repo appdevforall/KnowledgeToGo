@@ -494,6 +494,9 @@ fill script: `tools/rootfs-mirror/sync-rootfs-mirror.sh`.
   `python3 -m http.server`) gets one aria2 connection and no resume. It only adds flags at the end
   of the command, so the main download path does not change; remove the class and its one block in
   `Aria2Manager` to take it out.
+- `proot/data/ResetScript`: the block of the terminal command `iiab --reset`. It gets and reads the
+  Debian base before the wipe, and shows SUCCESS only when the setup ends with no error. The
+  `TMPDIR` inside Debian has one source: `ProotEnvironment.GUEST_TMPDIR`. Unit-tested.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above

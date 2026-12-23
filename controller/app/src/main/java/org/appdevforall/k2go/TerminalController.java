@@ -729,7 +729,7 @@ public class TerminalController {
                 cliStr.append("        PROOT_CMD=\"$PROOT_CMD -b \\\"$BACKUPS_DIR:/backups\\\"\"\n");
                 cliStr.append("    fi\n");
 
-                cliStr.append("    PROOT_CMD=\"$PROOT_CMD -w /root /usr/bin/env HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TERM=xterm-256color HISTFILE=/root/.bash_history HISTSIZE=5000 HISTFILESIZE=20000 HISTCONTROL=ignoreboth PROMPT_COMMAND='history -a' /bin/bash -l -i\"\n");
+                cliStr.append("    PROOT_CMD=\"$PROOT_CMD -w /root /usr/bin/env HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TERM=xterm-256color TMPDIR=" + org.appdevforall.k2go.proot.data.ProotEnvironment.GUEST_TMPDIR + " HISTFILE=/root/.bash_history HISTSIZE=5000 HISTFILESIZE=20000 HISTCONTROL=ignoreboth PROMPT_COMMAND='history -a' /bin/bash -l -i\"\n");
 
                 // Execute!
                 // ADFA-4630: seed the guest resolv.conf from the app's effective DNS before entering,
@@ -808,48 +808,10 @@ public class TerminalController {
 
                 // Execute based on ACTION
                 cliStr.append("if [ \"$ACTION\" = \"reset\" ]; then\n");
-                cliStr.append("    echo -e '\\033[31m[WARNING] This will DESTROY the current Debian installation!\\033[0m'\n");
-                cliStr.append("    echo -n 'Are you sure you want to reset the system? [y/N]: '\n");
-                cliStr.append("    read ans\n");
-                cliStr.append("    if [ \"$ans\" != \"y\" ] && [ \"$ans\" != \"Y\" ]; then echo 'Aborted.'; exit 0; fi\n\n");
-                cliStr.append("    DL_DIR=\"/storage/emulated/0/Download\"\n");
-                cliStr.append("    ARCH=$(uname -m)\n");
-                cliStr.append("    if [ \"$ARCH\" = \"aarch64\" ]; then TERMUX_ARCH=\"aarch64\"; else TERMUX_ARCH=\"arm\"; fi\n");
-                cliStr.append("    TARBALL=\"debian-trixie-${TERMUX_ARCH}-pd-v4.29.0.tar.xz\"\n");
-                cliStr.append("    URL=\"" + org.appdevforall.k2go.config.DownloadEndpoints.prootDistroBase()
-                        + "${TARBALL}\"\n");
-                cliStr.append("    CA_CERT=\"").append(caCertFile.getAbsolutePath()).append("\"\n\n");
-                cliStr.append("    echo -e '\\n\\033[36m[1/4] Wiping current environment...\\033[0m'\n");
-                cliStr.append("    rm -rf \"$ROOTFS_DIR\" 2>/dev/null || true\n");
-                cliStr.append("    mkdir -p \"$ROOTFS_DIR\"\n\n");
-                cliStr.append("    echo -e '\\033[36m[2/4] Downloading clean Debian base...\\033[0m'\n");
-                cliStr.append("    if [ ! -f \"$DL_DIR/$TARBALL\" ]; then\n");
-                cliStr.append("        aria2c --ca-certificate=\"$CA_CERT\" --dir=\"$DL_DIR\" --out=\"$TARBALL\" \"$URL\" || { echo -e '\\033[31mDownload failed!\\033[0m'; exit 1; }\n");
-                cliStr.append("    else\n");
-                cliStr.append("        echo 'Base tarball found in Downloads. Skipping download.'\n");
-                cliStr.append("    fi\n\n");
-                cliStr.append("    echo -e '\\033[36m[3/4] Extracting Debian (This may take a minute)...\\033[0m'\n");
-                cliStr.append("    tar --exclude='*/dev/*' --strip-components=1 -xJf \"$DL_DIR/$TARBALL\" -C \"$ROOTFS_DIR\" || true\n\n");
-                cliStr.append("    echo -e '\\033[36m[4/4] Bootstrapping environment via PRoot...\\033[0m'\n");
-                cliStr.append("    rm -f \"$ROOTFS_DIR/etc/resolv.conf\" 2>/dev/null || true\n");
-                cliStr.append("    echo 'nameserver ").append(termDnsPrimary).append("' > \"$ROOTFS_DIR/etc/resolv.conf\"\n");
-                if (!termDnsSecondary.isEmpty()) {
-                    cliStr.append("    echo 'nameserver ").append(termDnsSecondary).append("' >> \"$ROOTFS_DIR/etc/resolv.conf\"\n");
-                }
-                cliStr.append("    echo '127.0.0.1 localhost' > \"$ROOTFS_DIR/etc/hosts\"\n");
-                cliStr.append("    ").append(libproot.getAbsolutePath()).append(" --sysvipc -0 --link2symlink -k 6.1.0 -r \"$ROOTFS_DIR\" \\\n");
-                cliStr.append("      -b /dev -b /proc -b /sys -b /storage/emulated/0:/sdcard \\\n");
-                cliStr.append("      -b \"$PROOT_TMP_DIR\":/tmp \\\n");
-                cliStr.append("      -b \"$PROOT_TMP_DIR\":/dev/shm \\\n");
-                cliStr.append("      -w /root /bin/bash -c '" +
-                        "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin && " +
-                        "export DEBIAN_FRONTEND=noninteractive && " +
-                        "apt-get update && apt-get install -y curl ca-certificates nano sudo && " +
-                        "curl -fsSL https://raw.githubusercontent.com/appdevforall/KnowledgeToGo/main/iiab-android -o /usr/local/sbin/iiab-android && " +
-                        "chmod +x /usr/local/sbin/iiab-android && " +
-                        "apt-get clean && apt-get autoremove -y && " +
-                        "rm -rf /var/lib/apt/lists/* /tmp/* /root/.cache'\n\n");
-                cliStr.append("    echo -e '\\n\\033[32m[SUCCESS] System is clean and ready!\\033[0m'\n");
+                cliStr.append(org.appdevforall.k2go.proot.data.ResetScript.build(
+                        libproot.getAbsolutePath(),
+                        org.appdevforall.k2go.config.DownloadEndpoints.prootDistroBase(),
+                        caCertFile.getAbsolutePath(), termDnsPrimary, termDnsSecondary));
 
                 cliStr.append("elif [ \"$ACTION\" = \"backup\" ]; then\n");
                 cliStr.append("    echo -e '\\033[33m[iiab]\\033[0m Triggering backup in UI...'\n");
