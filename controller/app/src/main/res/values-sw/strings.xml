@@ -1779,4 +1779,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Programu haikuweza kuthibitisha nenosiri jipya katika: %1$s. Nenosiri la kiwandani bado linaweza kufanya kazi huko.</string>
     <string name="k2go_dash_chip_kept_offline">Imewekwa nje ya mtandao: haitafuti masasisho</string>
     <string name="k2go_dash_chip_not_checked">Bado haijakaguliwa</string>
+    <string name="k2go_connect_no_internet_hint">Simu yako ikisema kuwa Wi-Fi hii haina intaneti, chagua kubaki umeunganishwa kila wakati.</string>
 </resources>

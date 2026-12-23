@@ -1836,4 +1836,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">ऐप इनमें नया पासवर्ड पक्का नहीं कर सका: %1$s। वहाँ फ़ैक्टरी पासवर्ड अब भी काम कर सकता है।</string>
     <string name="k2go_dash_chip_kept_offline">ऑफ़लाइन रखा गया है: अपडेट की जाँच नहीं हो रही</string>
     <string name="k2go_dash_chip_not_checked">अभी जाँच नहीं हुई</string>
+    <string name="k2go_connect_no_internet_hint">अगर आपका फ़ोन बताए कि इस Wi-Fi में इंटरनेट नहीं है, तो हमेशा कनेक्ट रहने का विकल्प चुनें।</string>
 </resources>

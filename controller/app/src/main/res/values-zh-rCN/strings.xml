@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">应用无法确认以下服务的新密码：%1$s。那里的出厂密码可能仍然有效。</string>
     <string name="k2go_dash_chip_kept_offline">保持离线：不检查更新</string>
     <string name="k2go_dash_chip_not_checked">尚未检查</string>
+    <string name="k2go_connect_no_internet_hint">如果手机提示此 Wi-Fi 无法访问互联网，请选择始终保持连接。</string>
 </resources>
