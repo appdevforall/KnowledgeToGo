@@ -169,7 +169,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:indeterminate="true"
-            android:importantForAccessibility="no" />
+            android:importantForAccessibility="no"
+            app:trackColor="@color/k2go_teal_tonal" />
     </LinearLayout>
 
     <Button
