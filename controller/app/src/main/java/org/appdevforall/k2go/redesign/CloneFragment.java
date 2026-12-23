@@ -220,7 +220,7 @@ public class CloneFragment extends Fragment {
         actionFooter = v.findViewById(R.id.k2go_clone_action_footer);   // ADFA-5154: pinned action button
         contentScroll = v.findViewById(R.id.k2go_clone_scroll);
         footer = v.findViewById(R.id.k2go_clone_footer);
-        startingDots = new org.appdevforall.k2go.util.EllipsisAnimator(caption, true);   // animated "Starting service…"
+        startingDots = new org.appdevforall.k2go.util.EllipsisAnimator(caption);   // animated "Starting service..."
         shareCard = v.findViewById(R.id.k2go_clone_sharecard);
         sizeSys = v.findViewById(R.id.k2go_clone_size_sys);
         sizeContent = v.findViewById(R.id.k2go_clone_size_content);

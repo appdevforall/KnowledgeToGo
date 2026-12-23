@@ -33,13 +33,13 @@ public final class ModuleActions {
     /** Runs a module's installed action, anchored to a view (for the snackbar / inline progress). */
     public interface Handler { void run(Activity act, View anchor); }
 
-    /** Decides whether an installed action should be offered now. Run OFF the main thread (it may hit
+    /** Decides whether an installed action can run now. Run OFF the main thread (it may hit
      *  the box), so a module can gate its action on live server status. */
-    public interface Gate { boolean canShow(); }
+    public interface Gate { boolean canRun(); }
 
     /** The update action a module offers once installed: a labeled, iconed row that runs {@link #handler}.
-     *  When {@link #gate} is null the row always shows; otherwise the UI runs the gate off the main thread
-     *  and shows the row only if it returns true. */
+     *  When {@link #gate} is null the row is always enabled; otherwise the UI runs the gate off the main
+     *  thread and enables the row only if it returns true. */
     public static final class InstalledAction {
         public final int labelRes;
         public final int iconRes;
@@ -69,11 +69,8 @@ public final class ModuleActions {
         INSTALLED.put("forgejo", new InstalledAction(
                 R.string.k2go_forgejo_update_repos, R.drawable.ic_refresh,
                 (act, v) -> org.appdevforall.k2go.forgejo.presentation.ForgejoRepoRefresh.start(act, v),
-                () -> {
-                    org.appdevforall.k2go.forgejo.data.ForgejoStatusClient.Status st =
-                            new org.appdevforall.k2go.forgejo.data.ForgejoStatusClient().fetch();
-                    return st != null && st.canUpdateRepos();
-                }));
+                () -> new org.appdevforall.k2go.forgejo.data.ForgejoStatusClient().fetch()
+                        == org.appdevforall.k2go.forgejo.domain.RepoOffer.UPDATE));
     }
 
     /** The installed action for {@code key}, or null when the module has none. */

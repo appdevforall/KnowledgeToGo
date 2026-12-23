@@ -13,9 +13,11 @@
  */
 package org.appdevforall.k2go.forgejo.data;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.appdevforall.k2go.config.BoxEndpoints;
+import org.appdevforall.k2go.forgejo.domain.RepoOffer;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -25,73 +27,39 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-/** Fetches the box Forgejo status. {@link #fetch()} BLOCKS (one HTTP GET), so callers run it off the
- *  main thread. Returns {@code null} when the box did not answer (unreachable / not ready). */
+/** Asks the box what K2Go can do with the Forgejo repos. {@link #fetch()} BLOCKS (one HTTP GET), so
+ *  callers run it off the main thread. */
 public final class ForgejoStatusClient {
-
-    /** Immutable snapshot of the box Forgejo, as the status endpoint reports it. */
-    public static final class Status {
-        public final boolean reachable;
-        public final boolean adminExists;
-        public final boolean adminAuthenticable;
-        public final boolean manageable;
-        public final int repoCount;
-
-        Status(boolean reachable, boolean adminExists, boolean adminAuthenticable,
-               boolean manageable, int repoCount) {
-            this.reachable = reachable;
-            this.adminExists = adminExists;
-            this.adminAuthenticable = adminAuthenticable;
-            this.manageable = manageable;
-            this.repoCount = repoCount;
-        }
-
-        /** K2Go can administer the forge and it has no example repos yet -> offer "Install repos". */
-        public boolean canInstallRepos() { return manageable && repoCount == 0; }
-
-        /** The example repos are present -> nothing to install (refresh/update is K2GO-422 section A). */
-        public boolean hasRepos() { return repoCount > 0; }
-
-        /** K2Go can administer the forge AND example repos exist -> offer "Update repos". Gated on
-         *  manageable so a forge we cannot authenticate (changed admin password) never offers a refresh
-         *  that would 401; a blocked forge shows the blocked note instead. */
-        public boolean canUpdateRepos() { return manageable && repoCount > 0; }
-
-        /** An admin exists that K2Go cannot authenticate -> do not offer any repo action. */
-        public boolean blocked() { return !manageable; }
-    }
 
     private static final String STATUS_URL = BoxEndpoints.API + "/forgejo/status";
 
-    /** GET the status; null on any read/parse error (treat as "cannot tell", offer nothing). */
-    @Nullable
-    public Status fetch() {
+    /** The box waits up to 60 s for Forgejo to check the password, then up to 8 s for the admin
+     *  account (forgejo.session.ts). */
+    private static final int READ_TIMEOUT_MS = 75_000;
+
+    @NonNull
+    public RepoOffer fetch() {
         try {
             HttpURLConnection c = (HttpURLConnection) new URL(STATUS_URL).openConnection();
             c.setUseCaches(false);
             c.setConnectTimeout(4000);
-            // The box may do a couple of short HTTP calls to the forge before answering; keep the read
-            // timeout comfortably above their combined worst case so a warming forge does not make the
-            // status read time out (which would silently hide the button).
-            c.setReadTimeout(30000);
+            c.setReadTimeout(READ_TIMEOUT_MS);
             c.setRequestMethod("GET");
             c.setRequestProperty("Accept", "application/json");
             int code = c.getResponseCode();
             boolean ok = code >= 200 && code < 300;
             String text = readAll(ok ? c.getInputStream() : c.getErrorStream());
             c.disconnect();
-            if (!ok) return null;
-            JSONObject j = new JSONObject(text.isEmpty() ? "{}" : text);
+            if (code == 404) return RepoOffer.NOT_SUPPORTED;   // a dash-node before 1.3.6
+            if (!ok) return RepoOffer.NO_ANSWER;
+            JSONObject j = new JSONObject(text);
             JSONArray repos = j.optJSONArray("repos");
-            int repoCount = repos != null ? repos.length() : 0;
-            return new Status(
+            return RepoOffer.of(
                     j.optBoolean("reachable", false),
-                    j.optBoolean("adminExists", false),
-                    j.optBoolean("adminAuthenticable", false),
                     j.optBoolean("manageable", false),
-                    repoCount);
+                    repos != null ? repos.length() : 0);
         } catch (Exception e) {
-            return null;
+            return RepoOffer.NO_ANSWER;
         }
     }
 

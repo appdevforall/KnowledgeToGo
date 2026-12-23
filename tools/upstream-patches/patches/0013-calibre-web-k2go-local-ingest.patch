@@ -2,13 +2,13 @@ Upstream-PR:     not yet submitted (K2Go carry; offer upstream only on the maint
 Upstream-Status: open
 Applies-to:      roles/calibre-web/tasks/install.yml
 Summary:         Install the K2Go local-ingest route (POST /k2go/ingest) into the Calibre-Web checkout: copy files/k2go/k2go_ingest.py and apply files/k2go/register-k2go-ingest.patch after the clone or pull, and take the registration out before a pull. The two files come from the overlays/ tree.
-Rebased:         on iiab master of 2026-12-07, where the Calibre-Web venv moved into the .venv subdirectory: the checkout is now calibreweb_src_path (stat: calibreweb_src), and calibreweb_venv_path is the .venv directory.
+Rebased:         on iiab master of 2026-12-22, which removed the debug task after the git pull. The venv is in the .venv subdirectory since 2026-12-07: the checkout is calibreweb_src_path (stat: calibreweb_src), and calibreweb_venv_path is the .venv directory.
 
 diff --git a/roles/calibre-web/tasks/install.yml b/roles/calibre-web/tasks/install.yml
-index b75941644..384100a74 100644
+index 7a6d738..1aa3d34 100644
 --- a/roles/calibre-web/tasks/install.yml
 +++ b/roles/calibre-web/tasks/install.yml
-@@ -121,12 +121,38 @@
+@@ -122,12 +122,38 @@
      version: "{{ calibreweb_version }}"    # e.g. master, 0.6.22
    when: not calibreweb_src.stat.exists
  
@@ -44,6 +44,6 @@ index b75941644..384100a74 100644
 +  register: k2go_ingest_route
 +  changed_when: "'registration applied' in k2go_ingest_route.stdout"
 +
- - debug:
-     msg:
-       - "NEED BETTER/EXPERIMENTAL YouTube SCRAPING?  RUN THE NEXT LINE -- for the latest yt-dlp 'nightly' release:"
+ - name: Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment {{ calibreweb_venv_path }}
+   pip:
+     requirements: "{{ calibreweb_src_path }}/requirements.txt"

@@ -63,9 +63,6 @@ public class LibraryActivity extends AppCompatActivity
      */
     public static final String EXTRA_SETTING_UP = "settingUp";
     private boolean installing = false;
-    // K2GO-649: this instance just finished a fresh install, so the first "ready" randomizes the
-    // factory passwords and shows the acknowledge dialog (not the reminder). One-shot.
-    private boolean provisionedThisRun = false;
 
     /** ADFA-4799: bottom bar (compact) and rail (medium/expanded) share the NavigationBarView
      *  API and the same menu; we just toggle which one is visible by window width. */
@@ -109,8 +106,7 @@ public class LibraryActivity extends AppCompatActivity
     /** K2GO-552: the admin-password notice runs once per launch, once the library is usable. */
     private boolean authNoticeChecked = false;
 
-    // ADFA-4837/4947: animated "…" on the boot status + extract-detail lines, via the shared
-    // EllipsisAnimator (fixed-width mode so the centered lines don't jiggle as the dots grow).
+    // ADFA-4837/4947: animated "..." on the boot status + extract-detail lines.
     private org.appdevforall.k2go.util.EllipsisAnimator bootEllipsis;
     private org.appdevforall.k2go.util.EllipsisAnimator readingEllipsis;
 
@@ -153,6 +149,11 @@ public class LibraryActivity extends AppCompatActivity
         // navigation bar by default, so padding the container's bottom too would double the inset (a gap
         // under the nav). The boot-gate overlay is a sibling and stays full-screen.
         org.appdevforall.k2go.ui.EdgeToEdge.padTop(findViewById(R.id.k2go_nav_host));
+        org.appdevforall.k2go.ui.EdgeToEdge.padSides(findViewById(R.id.k2go_shell));
+        // K2GO-643: the tab bar grows when its inset arrives, which can be after the button was placed.
+        bottomNav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (gateDismissed && b - t != ob - ot) v.post(this::placeFeedbackFab);
+        });
         // K2GO-439: the install overlay is a sibling of the content container (not inside it), so inset
         // its bottom too, else its controls draw under the navigation bar during install.
         org.appdevforall.k2go.ui.EdgeToEdge.padBottom(findViewById(R.id.k2go_install_progress));
@@ -213,9 +214,8 @@ public class LibraryActivity extends AppCompatActivity
         dlCancel = findViewById(R.id.k2go_dl_cancel);
         dlToggle.setOnClickListener(v -> onDownloadToggle());
         dlCancel.setOnClickListener(v -> confirmCancelDownload());
-        // ADFA-4947: shared ellipsis animators (fixed-width so the centered lines don't shift).
-        bootEllipsis = new org.appdevforall.k2go.util.EllipsisAnimator(installStatus, true);
-        readingEllipsis = new org.appdevforall.k2go.util.EllipsisAnimator(installDetail, true);
+        bootEllipsis = new org.appdevforall.k2go.util.EllipsisAnimator(installStatus);
+        readingEllipsis = new org.appdevforall.k2go.util.EllipsisAnimator(installDetail);
         // ADFA-4915: extract detail is one middle-ellipsized line so long file names never overlap.
         installDetail.setMaxLines(1);
         installDetail.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
@@ -316,11 +316,6 @@ public class LibraryActivity extends AppCompatActivity
                 // open / it saw the install run.) Captured before the reset below; see the CANCELLED branch.
                 boolean wasMonitoringInstall = installing;
                 installing = false; // install finished; let the server-alive observer lift the gate
-                // K2GO-649: a fresh install that finished (not cancelled, not failed) is the provisioning
-                // moment; latch it so the first "ready" secures the factory passwords and acknowledges.
-                // K2GO-658: only an INSTALL counts; a dashboard rebuild or a reset also ends here.
-                provisionedThisRun |= wasMonitoringInstall && st.op == InstallState.Op.INSTALL
-                        && st.phase != InstallState.Phase.CANCELLED && st.phase != InstallState.Phase.FAILED;
                 // ADFA-5119: the user gave up on this install. The service has already removed the
                 // partial download, the half-written rootfs and the wishlists, and cleared
                 // setup_complete — so there is no system for the gate to lift onto. Falling through
@@ -1088,15 +1083,21 @@ public class LibraryActivity extends AppCompatActivity
         if (bootGate != null && bootGate.getVisibility() != View.GONE) return;
         androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.k2go_nav_host);
         if (!(f instanceof LibraryHomeFragment) || !((LibraryHomeFragment) f).isReady()) return;
-        authNoticeChecked = true;
-        // K2GO-649: a fresh box secures its factory passwords automatically and only acknowledges it;
-        // every later start keeps the reminder (with its one-tap Resolve and dismiss).
-        if (provisionedThisRun) {
-            provisionedThisRun = false;
-            org.appdevforall.k2go.auth.presentation.AuthNoticeController.provisionRandomize(this, this::openAuthentication);
-        } else {
-            org.appdevforall.k2go.auth.presentation.AuthNoticeController.check(this, this::openAuthentication);
+        // K2GO-671: a fresh box gets its random passwords from FreshBoxPasswords, with no screen. Home
+        // shows only its result; while the job runs, no reminder (the passwords are about to change).
+        final org.appdevforall.k2go.auth.data.FreshBoxPasswords fresh =
+                org.appdevforall.k2go.auth.data.FreshBoxPasswords.of(this);
+        final org.appdevforall.k2go.auth.data.FreshBoxPasswords.Snapshot snap = fresh.state().getValue();
+        if (snap != null && snap.outcome != null) {
+            authNoticeChecked = true;
+            org.appdevforall.k2go.auth.presentation.AuthNoticeController.showFreshBoxResult(
+                    this, snap.outcome, this::openAuthentication);
+            fresh.resultShown();
+            return;
         }
+        if (snap != null && snap.due) return;   // the state observer calls again when the job ends
+        authNoticeChecked = true;
+        org.appdevforall.k2go.auth.presentation.AuthNoticeController.check(this, this::openAuthentication);
     }
 
     /** K2GO-658: a password request waited for a dashboard update: when the wait ends, say what happened. */
@@ -1104,6 +1105,8 @@ public class LibraryActivity extends AppCompatActivity
         final org.appdevforall.k2go.auth.data.SecurePasswordsRequests requests =
                 org.appdevforall.k2go.auth.data.SecurePasswordsRequests.of(this);
         requests.finished().observe(this, f -> maybeShowSecureResult());
+        // K2GO-671: the fresh-box job ended or has a result: Home may speak now (its own rules decide).
+        org.appdevforall.k2go.auth.data.FreshBoxPasswords.of(this).state().observe(this, s -> maybeCheckAuthNotice());
     }
 
     /** The result waits while the boot gate is in front; the next call after the gate shows it.

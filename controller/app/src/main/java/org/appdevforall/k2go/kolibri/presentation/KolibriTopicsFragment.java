@@ -81,6 +81,8 @@ public final class KolibriTopicsFragment extends Fragment {
     private TextView updated;
     private TextView status;
     private LinearLayout list;
+    private View scroll;
+    private List<String> shownTrail;
     private TextView storageLabel;
     private ProgressBar storageBar;
     private Button done;
@@ -117,6 +119,7 @@ public final class KolibriTopicsFragment extends Fragment {
         updated = v.findViewById(R.id.k2go_ktopics_updated);
         status = v.findViewById(R.id.k2go_ktopics_status);
         list = v.findViewById(R.id.k2go_ktopics_list);
+        scroll = v.findViewById(R.id.k2go_ktopics_scroll);
         storageLabel = v.findViewById(R.id.k2go_ktopics_storage_label);
         storageBar = v.findViewById(R.id.k2go_ktopics_storage_bar);
         done = v.findViewById(R.id.k2go_ktopics_done);
@@ -243,6 +246,12 @@ public final class KolibriTopicsFragment extends Fragment {
         title.setText(s.title());
 
         List<String> crumbs = s.trail();
+        if (!crumbs.equals(shownTrail)) {
+            // K2GO-643: the title scrolls too, so a new level starts at its title. The first level keeps
+            // the position that the view restores after a rotation.
+            if (shownTrail != null) scroll.scrollTo(0, 0);
+            shownTrail = new ArrayList<>(crumbs);
+        }
         if (crumbs.size() > 1) {
             trail.setVisibility(View.VISIBLE);
             trail.setText(joinTrail(crumbs));

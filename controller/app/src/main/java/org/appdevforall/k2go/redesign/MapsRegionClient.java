@@ -177,9 +177,24 @@ public final class MapsRegionClient {
                 httpJson("POST", BASE + "/delete", new JSONObject().put("name", name));
                 main.post(l::onOk);
             } catch (Exception e) {
-                main.post(() -> l.onError("delete failed"));
+                if (deletedOnBox(readRegionsOrNull(), name)) main.post(l::onOk);
+                else main.post(() -> l.onError("delete failed"));
             }
         });
+    }
+
+    /** K2GO-672: the region list of the box is the one source. A delete call that failed counts as done
+     *  when the box no longer lists the region; a list that cannot be read proves nothing. */
+    static boolean deletedOnBox(JSONObject regions, String name) {
+        return regions != null && !regions.has(name);
+    }
+
+    private static JSONObject readRegionsOrNull() {
+        try {
+            return httpJson("GET", BoxEndpoints.API + "/maps/regions", null).optJSONObject("regions");
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /** Stop polling locally and release the listener WITHOUT canceling the server job. Used when the
@@ -255,13 +270,24 @@ public final class MapsRegionClient {
         return raw != null && raw.toLowerCase(java.util.Locale.ROOT).contains("overlap");
     }
 
+    // K2GO-672: the box stops a delete after DELETE_TIMEOUT_MS (static/dashboard/sockets/maps.exec.ts);
+    // the delete starts a Python program in PRoot (11.6 s on a Nokia 6). Wait past that limit, so the
+    // box always gives the result first.
+    static final int DELETE_READ_TIMEOUT_MS = 35_000;
+
+    static int readTimeoutMs(String url) {
+        // The estimate runs a network dry-run on the server; give it room.
+        if (url.endsWith("/estimate")) return 65_000;
+        if (url.endsWith("/delete")) return DELETE_READ_TIMEOUT_MS;
+        return 5_000;
+    }
+
     private static JSONObject httpJson(String method, String urlStr, JSONObject body) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
         try {
             c.setUseCaches(false);
             c.setConnectTimeout(4000);
-            // The estimate runs a network dry-run on the server; give it room.
-            c.setReadTimeout(urlStr.endsWith("/estimate") ? 65000 : 5000);
+            c.setReadTimeout(readTimeoutMs(urlStr));
             c.setRequestMethod(method);
             c.setRequestProperty("Accept", "application/json");
             if (body != null) {
