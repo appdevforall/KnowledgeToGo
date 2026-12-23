@@ -1,0 +1,51 @@
+K2GO-685: the Kiwix service makes its library again when the installed kiwix-tools cannot read it.
+
+kiwix-tools 4.0 does not read the XML library of 3.8, and 3.8 finds no book in the OPDS library of
+4.0. When only the program changes, Wikipedia does not open and a restart does not repair it.
+The context is 2 lines, so it fits the service with and without carry patch 0009.
+Applied by tools/box-fixups/02-kiwix-library-check.sh (ADR-K2GO-651).
+
+--- a/usr/local/pdsm/services-available/kiwix
++++ b/usr/local/pdsm/services-available/kiwix
+@@ -24,4 +24,34 @@
+ }
+ 
++# K2Go: library.xml is the list of the ZIM files, and kiwix-manage writes it in its own format. A
++# kiwix-tools release with another format finds no book in it or cannot start (3.8 writes XML, 4.0
++# writes OPDS). So the installed kiwix-manage reads the list first, and makes it again from the ZIM
++# files when it finds no book. A ZIM that it cannot read stays out of the list.
++library_has_book() {
++  books="$("$manage" "$KIWIX_LIBRARY" show 2>/dev/null)" && printf '%s\n' "$books" | grep -q '^id:'
++}
++
++check_library() {
++  manage="${KIWIX_BIN%/*}/kiwix-manage"
++  library_has_book && return 0
++
++  # Its own name for each run: two starts at the same time do not write one file. It is in the
++  # folder of the library, because the paths in the list are relative to it.
++  new="$KIWIX_LIBRARY.$$"
++  rm -f "$new"
++  for zim in "${KIWIX_LIBRARY%/*}"/content/*.zim "${KIWIX_LIBRARY%/*}"/content/*.zimaa; do
++    [ -f "$zim" ] || continue
++    "$manage" "$new" add "${zim%aa}" >/dev/null 2>&1 ||
++      echo "[pdsm:$SERVICE_NAME] not in the library, kiwix-manage cannot read it: ${zim##*/}"
++  done
++  # iiab-make-kiwix-lib can write a newer list during the loop: that one stays.
++  if [ ! -s "$new" ] || library_has_book; then
++    rm -f "$new"
++    return 0
++  fi
++  mv -f "$new" "$KIWIX_LIBRARY"
++  echo "[pdsm:$SERVICE_NAME] no book in the library: made it again from the ZIM files"
++}
++
+ start() {
+   if running; then
+@@ -32,4 +62,6 @@
+   # Ensure nginx is up as a requirement
+   require_service "nginx"
++
++  check_library
+ 
+   echo "[pdsm:$SERVICE_NAME] starting..."

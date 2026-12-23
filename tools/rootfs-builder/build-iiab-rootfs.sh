@@ -786,6 +786,12 @@ chk "no Kolibri facility key ships"             "test \"\$(db_rows '$ROOTFS/libr
 chk "no machine-id or IIAB uuid ships"          "test ! -s '$ROOTFS/etc/machine-id' && test ! -e '$ROOTFS/var/lib/dbus/machine-id' && test ! -e '$ROOTFS/etc/iiab/uuid'"
 chk "no per-phone binding ships"                "test ! -e '$ROOTFS/etc/k2go/binding'"
 
+# K2GO-685: the Kiwix service checks its library at the start (the pre-build test checks the patch first).
+KIWIX_SERVICE="$ROOTFS/usr/local/pdsm/services-available/kiwix"
+if [[ -f "$KIWIX_SERVICE" ]]; then
+  chk "Kiwix service checks its library (K2GO-685)" "test -x '$KIWIX_SERVICE' && grep -q '^  check_library\$' '$KIWIX_SERVICE'"
+fi
+
 # K2GO-651: Kolibri polls its job storage every 2 s, not 0.2 s (the pre-build test checks the patch first).
 KOLIBRI_WORKER="$ROOTFS/usr/lib/python3/dist-packages/kolibri/core/tasks/worker.py"
 if [[ -e "$KOLIBRI_WORKER" ]]; then
