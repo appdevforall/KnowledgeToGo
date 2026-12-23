@@ -1779,4 +1779,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Tətbiq bu xidmətlərdə yeni parolu təsdiqləyə bilmədi: %1$s. Orada fabrik parolu hələ də işləyə bilər.</string>
     <string name="k2go_dash_chip_kept_offline">Oflayn saxlanılır: yeniliklər yoxlanılmır</string>
     <string name="k2go_dash_chip_not_checked">Hələ yoxlanılmayıb</string>
+    <string name="k2go_connect_no_internet_hint">Telefonunuz bu Wi-Fi şəbəkəsində internet olmadığını bildirsə, həmişə qoşulu qalmağı seçin.</string>
 </resources>

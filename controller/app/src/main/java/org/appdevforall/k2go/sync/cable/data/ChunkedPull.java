@@ -39,6 +39,7 @@ import org.appdevforall.k2go.sync.domain.RsyncOutcome;
 import org.appdevforall.k2go.sync.domain.RsyncProgress;
 import org.appdevforall.k2go.sync.domain.ShareConfig;
 import org.appdevforall.k2go.sync.transport.SecretStore;
+import org.appdevforall.k2go.sync.transport.SenderRoute;
 import org.appdevforall.k2go.sync.transport.TransportEngine;
 import org.appdevforall.k2go.sync.transport.WifiNetworkBinder;
 
@@ -245,13 +246,16 @@ public final class ChunkedPull {
         for (int i = 0; i < FIRST_PATH_WAIT_S && !cancelled && targets().isEmpty(); i++) Thread.sleep(1000);
         for (String[] target : targets()) {
             List<TransferChunk.FileEntry> files = new ArrayList<>();
-            List<String> args = RsyncConfig.withExcludes(RsyncConfig.listArgs(rsyncBin.getAbsolutePath(),
-                    passFile.getAbsolutePath(), url(target), destDir, DryRunFiles.OUT_FORMAT),
-                    CopyExcludeFiles.rsync(app).getAbsolutePath(), CopyExcludes.rsyncProtectRules());
-            int code = runRsync(args, line -> {
-                TransferChunk.FileEntry e = DryRunFiles.parse(line);
-                if (e != null) files.add(e);
-            }, null);
+            int code;
+            try (SenderRoute route = route(target)) {
+                List<String> args = RsyncConfig.withExcludes(RsyncConfig.listArgs(rsyncBin.getAbsolutePath(),
+                        passFile.getAbsolutePath(), url(route), destDir, DryRunFiles.OUT_FORMAT),
+                        CopyExcludeFiles.rsync(app).getAbsolutePath(), CopyExcludes.rsyncProtectRules());
+                code = route.exitCode(runRsync(args, line -> {
+                    TransferChunk.FileEntry e = DryRunFiles.parse(line);
+                    if (e != null) files.add(e);
+                }, null));
+            }
             if (RsyncOutcome.isSuccess(code)) return files;
             lastFailedExit = code;
             Log.w(TAG, "file list over " + target[0] + " failed: exit " + code);
@@ -265,7 +269,7 @@ public final class ChunkedPull {
         if (!alive(wifiWorker) && paths.wifiHost() != null && now - lastWifiTry >= WIFI_RETRY_MS) {
             lastWifiTry = now;
             // Re-pin to the network that reaches the sender now: after Wi-Fi off/on, the old pinned
-            // network is gone and every app socket would fail (rsync children are not pinned).
+            // network is gone and every app socket would fail (rsync has its own SenderRoute).
             // No network reaches it (Wi-Fi off): drop a pin to a network that is gone.
             if (!WifiNetworkBinder.bindToHostNetwork(app, paths.wifiHost())) WifiNetworkBinder.unbind(app);
             Probe p = probe(paths.wifiHost(), paths.wifiPort());
@@ -293,8 +297,8 @@ public final class ChunkedPull {
     private void work(boolean cable) {
         AtomicLong current = cable ? cableBytes : wifiBytes;
         int failures = 0;
+        TransferChunk c = null;
         try {
-            TransferChunk c;
             while (!cancelled && (c = queue.take()) != null) {
                 String host = cable ? "127.0.0.1" : paths.wifiHost();
                 int port = cable ? paths.cablePort() : paths.wifiPort();
@@ -304,9 +308,11 @@ public final class ChunkedPull {
                     try (Writer w = new FileWriter(list)) {
                         for (String p : c.paths) w.write(p + "\n");
                     }
-                    code = runRsync(RsyncConfig.chunkArgs(rsyncBin.getAbsolutePath(), passFile.getAbsolutePath(),
-                            url(new String[]{host, String.valueOf(port)}), destDir, list.getAbsolutePath()),
-                            null, current::set);
+                    try (SenderRoute route = SenderRoute.open(app, host, port)) {
+                        code = route.exitCode(runRsync(RsyncConfig.chunkArgs(rsyncBin.getAbsolutePath(),
+                                passFile.getAbsolutePath(), url(route), destDir, list.getAbsolutePath()),
+                                null, current::set));
+                    }
                 }
                 //noinspection ResultOfMethodCallIgnored
                 list.delete();
@@ -329,6 +335,8 @@ public final class ChunkedPull {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (IOException e) {
+            // K2GO-661: no list file or no route for this chunk. A chunk that stays taken never finishes.
+            if (c != null) queue.requeue(c);
             Log.w(TAG, (cable ? "cable" : "Wi-Fi") + " path stopped: " + e.getMessage());
         }
     }
@@ -336,10 +344,13 @@ public final class ChunkedPull {
     /** The whole tree once more with --delete, over Wi-Fi first, else over the cable. */
     private void finalPass() throws IOException, InterruptedException {
         for (String[] target : targets()) {
-            List<String> args = RsyncConfig.withExcludes(RsyncConfig.clientArgs(rsyncBin.getAbsolutePath(),
-                    passFile.getAbsolutePath(), url(target), destDir),
-                    CopyExcludeFiles.rsync(app).getAbsolutePath(), CopyExcludes.rsyncProtectRules());
-            int code = runRsync(args, null, null);
+            int code;
+            try (SenderRoute route = route(target)) {
+                List<String> args = RsyncConfig.withExcludes(RsyncConfig.clientArgs(rsyncBin.getAbsolutePath(),
+                        passFile.getAbsolutePath(), url(route), destDir),
+                        CopyExcludeFiles.rsync(app).getAbsolutePath(), CopyExcludes.rsyncProtectRules());
+                code = route.exitCode(runRsync(args, null, null));
+            }
             if (cancelled) return;
             if (RsyncOutcome.isSuccess(code)) {
                 endStatus = CloneStatus.done(copyId);
@@ -365,8 +376,12 @@ public final class ChunkedPull {
         return t;
     }
 
-    private String url(String[] target) {
-        return RsyncConfig.buildRemoteUrl(user, target[0], Integer.parseInt(target[1]), config.moduleName);
+    private SenderRoute route(String[] target) throws IOException {
+        return SenderRoute.open(app, target[0], Integer.parseInt(target[1]));
+    }
+
+    private String url(SenderRoute route) {
+        return RsyncConfig.buildRemoteUrl(user, route.host(), route.port(), config.moduleName);
     }
 
     /** Runs one rsync; feeds each line and the progress2 byte count. Returns the exit code. */
@@ -500,13 +515,12 @@ public final class ChunkedPull {
         File dir = new File(app.getCacheDir(), "clone-status-out");
         File out = new File(dir, CloneStatus.FILE);
         Process p = null;
-        try {
+        try (SenderRoute route = route(t.get(0))) {
             if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no dir " + dir);
             try (Writer w = new FileWriter(out)) {
                 w.write(status.format());
             }
-            String url = RsyncConfig.buildRemoteUrl(user, t.get(0)[0], Integer.parseInt(t.get(0)[1]),
-                    CloneStatus.MODULE);
+            String url = RsyncConfig.buildRemoteUrl(user, route.host(), route.port(), CloneStatus.MODULE);
             p = new ProcessBuilder(RsyncConfig.statusPushArgs(rsyncBin.getAbsolutePath(),
                     passFile.getAbsolutePath(), out.getAbsolutePath(), url)).redirectErrorStream(true).start();
             StringBuilder said = new StringBuilder();

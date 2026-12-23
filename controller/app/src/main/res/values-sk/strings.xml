@@ -1768,4 +1768,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Aplikácia nemohla potvrdiť nové heslo v: %1$s. Tovarenské heslo tam môže stále fungovať.</string>
     <string name="k2go_dash_chip_kept_offline">Ponechané offline: aktualizácie sa nekontrolujú</string>
     <string name="k2go_dash_chip_not_checked">Zatiaľ neskontrolované</string>
+    <string name="k2go_connect_no_internet_hint">Ak telefón hlási, že táto sieť Wi-Fi nemá internet, vyberte možnosť zostať vždy pripojení.</string>
 </resources>

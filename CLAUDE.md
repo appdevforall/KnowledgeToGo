@@ -370,6 +370,15 @@ Each known failure names its cause and the phone that must act.
   Retry keeps the pairing code until it is refused or the share stops (`SyncListener.onFailed`).
   Next: PR 3 (status channel, decisions D1 to D3 and D6 taken on 2026-12-04).
 
+**Slice (K2GO-661): route of each rsync run (`sync/transport/SenderRoute`)**
+A bind of the app process to a Network does not pass to a child process, so Android routes rsync by
+the default network: mobile data, when the Wi-Fi of the sender has no internet.
+
+- `SenderRoute`: open one per rsync run, dial its `host()` and `port()`, close it at the end. It is
+  direct when the default network reaches the sender, else a loopback `ShareRelay` on the Wi-Fi.
+  `SenderRouteTest` fails when an rsync run dials the sender address itself.
+- `SenderReach` opens its check on the Network that reaches the sender (`WifiNetworkBinder`).
+
 **Slice: screensaver (`org.appdevforall.k2go.screensaver`)**
 A phone that runs as a server keeps its screen on for hours: after an idle time with the app in
 front, a dark moving drawing covers the screen against burn-in. It never locks the phone.

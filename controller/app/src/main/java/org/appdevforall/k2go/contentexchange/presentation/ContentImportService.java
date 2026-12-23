@@ -38,7 +38,6 @@ import org.appdevforall.k2go.contentexchange.data.ConexCoreDataSource;
 import org.appdevforall.k2go.contentexchange.data.ConexCoreImportSource;
 import org.appdevforall.k2go.contentexchange.data.NetworkImportCarrier;
 import org.appdevforall.k2go.contentexchange.data.SafImportCarrier;
-import org.appdevforall.k2go.contentexchange.data.ShareRelay;
 import org.appdevforall.k2go.contentexchange.data.ShareRsyncTarget;
 import org.appdevforall.k2go.contentexchange.domain.ExportJob;
 import org.appdevforall.k2go.contentexchange.domain.ImportCarrier;
@@ -49,6 +48,7 @@ import org.appdevforall.k2go.contentexchange.domain.ItemRef;
 import org.appdevforall.k2go.contentexchange.domain.PullUnsupportedException;
 import org.appdevforall.k2go.download.domain.DownloadEta;
 import org.appdevforall.k2go.notifications.NotificationIds;
+import org.appdevforall.k2go.sync.transport.ShareRelay;
 
 import java.io.IOException;
 import java.io.InputStream;

@@ -1763,4 +1763,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">تعذّر على التطبيق تأكيد كلمة مرور جديدة في: %1$s. قد تظل كلمة المرور الافتراضية تعمل هناك.</string>
     <string name="k2go_dash_chip_kept_offline">الإبقاء دون اتصال: لا يتم البحث عن تحديثات</string>
     <string name="k2go_dash_chip_not_checked">لم يتم التحقق بعد</string>
+    <string name="k2go_connect_no_internet_hint">إذا أخبرك هاتفك أن شبكة Wi-Fi هذه غير متصلة بالإنترنت، فاختر البقاء متصلاً دائمًا.</string>
 </resources>
