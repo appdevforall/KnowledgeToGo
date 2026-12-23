@@ -2,8 +2,8 @@
 <!-- K2Go redesign dimensions. -->
 <resources>
     <!-- ADFA-4799: fixed Library card height sized to the 2-line worst case, so a longer
-         translated title never grows one card and unbalances its row. Shared by the card
-         layout and the programmatic "Get more" grid cell. -->
+         translated title never grows one card and unbalances its row. Used by the card
+         layout and LibraryHomeFragment. -->
     <dimen name="k2go_card_height">176dp</dimen>
     <dimen name="k2go_gm_card_height">200dp</dimen>
     <!-- ADFA-5236: on-screen QR size (Connect/Clone). Bigger modules = easier scans on weak

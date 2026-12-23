@@ -18,6 +18,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.ui.text.FitToOneLine;
 
 public final class DownloadControls {
 
@@ -40,6 +41,9 @@ public final class DownloadControls {
 
     public DownloadControls(LinearLayout row, Button primary, Button cancel, Controller c) {
         this.row = row; this.primary = primary; this.cancel = cancel; this.c = c;
+        // Two buttons share the row: with a large font a short word ("Cancelar") breaks in two.
+        FitToOneLine.apply(primary);
+        FitToOneLine.apply(cancel);
         // The action is decided at tap time from the live state, so we never remove/re-add buttons.
         primary.setOnClickListener(v -> {
             if (!c.isRunning() && c.hasFailed()) c.retryFailed();

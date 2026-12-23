@@ -152,6 +152,11 @@ public class LibraryActivity extends AppCompatActivity
         // navigation bar by default, so padding the container's bottom too would double the inset (a gap
         // under the nav). The boot-gate overlay is a sibling and stays full-screen.
         org.appdevforall.k2go.ui.EdgeToEdge.padTop(findViewById(R.id.k2go_nav_host));
+        org.appdevforall.k2go.ui.EdgeToEdge.padSides(findViewById(R.id.k2go_shell));
+        // K2GO-643: the tab bar grows when its inset arrives, which can be after the button was placed.
+        bottomNav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (gateDismissed && b - t != ob - ot) v.post(this::placeFeedbackFab);
+        });
         // K2GO-439: the install overlay is a sibling of the content container (not inside it), so inset
         // its bottom too, else its controls draw under the navigation bar during install.
         org.appdevforall.k2go.ui.EdgeToEdge.padBottom(findViewById(R.id.k2go_install_progress));

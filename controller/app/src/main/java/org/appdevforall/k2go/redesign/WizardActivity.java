@@ -190,16 +190,15 @@ public class WizardActivity extends AppCompatActivity {
 
     private void onPrimary() {
         if (step == 0) {
-            step = 1;
-            render();
+            showStep(1);
         } else if (step == 1) {
             step = 2;               // set before apply so it survives the recreate
             applyLanguage();
-            render();
+            showStep(2);
         } else if (step == 2) {
             // ADFA-4802: after permissions, ask once for anonymous usage-stats consent
             // (mirrors the legacy flow), then advance to "Set up your library".
-            if (allPermsGranted()) maybeAskAnalytics(() -> { step = 3; render(); });
+            if (allPermsGranted()) maybeAskAnalytics(() -> showStep(3));
         }
     }
 
@@ -209,12 +208,19 @@ public class WizardActivity extends AppCompatActivity {
     }
 
     private void goBack() {
-        if (step > 0) { step--; render(); }
+        if (step > 0) showStep(step - 1);
+    }
+
+    /** K2GO-643: a new step starts at its title. Not in render(), which also runs after each permission. */
+    private void showStep(int newStep) {
+        step = newStep;
+        render();
+        findViewById(R.id.wiz_scroll).scrollTo(0, 0);
     }
 
     @Override
     public void onBackPressed() {
-        if (step > 0) { step--; render(); }
+        if (step > 0) goBack();
         else super.onBackPressed();
     }
 
