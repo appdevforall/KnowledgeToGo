@@ -9,9 +9,9 @@
  *               (Wi-Fi or hotspot) is flagged "no internet", Android may not
  *               give the app a usable default network, so a plain socket has no
  *               route and the connection fails. Binding the *process* to the
- *               matching Network restores the route - and being process-level it
- *               also covers the native rsync child (ProcessBuilder), which a
- *               per-socket bind could not.
+ *               matching Network restores the route for the sockets of the app.
+ *               It does not pass to a child process: the native rsync uses
+ *               SenderRoute (K2GO-661).
  *
  *               It selects the Network whose link subnet contains the host IP,
  *               so it covers both the Wi-Fi (wlan0) and the hotspot path (and is
@@ -60,8 +60,8 @@ public final class WifiNetworkBinder {
      * The local {@link Network} whose link subnet contains {@code hostIp}, or {@code null} when none
      * matches (this device is itself the AP, or the host is reached by the default route). Caller can
      * open a connection on the returned Network to pin ONLY that socket to the peer's Wi-Fi / hotspot,
-     * instead of {@link #bindToHostNetwork} which pins the whole process (needed only for a native
-     * child such as rsync). The subnet match is the single source for "which Network reaches the host".
+     * instead of {@link #bindToHostNetwork} which pins the whole process. The subnet match is the
+     * single source for "which Network reaches the host".
      */
     public static Network findHostNetwork(Context ctx, String hostIp) {
         if (ctx == null || hostIp == null) return null;

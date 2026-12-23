@@ -3,20 +3,19 @@
  * Name        : ShareRelay.java
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
- * Description : K2GO-577. A loopback TCP relay from the box to the sender's rsync daemon. The box's
- *               rsync is a Linux process that Android routes by the default network, which on a
- *               hotspot without internet can be cellular, so it may never reach the sender. The relay
- *               accepts on 127.0.0.1 and opens each outbound socket on the Network whose subnet holds
- *               the sender (WifiNetworkBinder), the same pinning NetworkImportCarrier uses for HTTP.
+ * Description : K2GO-577. A loopback TCP relay from an rsync process to the sender's rsync daemon.
+ *               That rsync (of the box, or of Clone: K2GO-661) is a process that Android routes by
+ *               the default network, which on a hotspot without internet can be cellular, so it may
+ *               never reach the sender. The relay accepts on 127.0.0.1 and opens each outbound
+ *               socket on the Network whose subnet holds the sender (WifiNetworkBinder), the same
+ *               pinning NetworkImportCarrier uses for HTTP.
  * ============================================================================
  */
-package org.appdevforall.k2go.contentexchange.data;
+package org.appdevforall.k2go.sync.transport;
 
 import android.content.Context;
 import android.net.Network;
 import android.util.Log;
-
-import org.appdevforall.k2go.sync.transport.WifiNetworkBinder;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -31,8 +30,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Forwards each loopback connection to {@code host:port}. Lifecycle: the import service opens one per
- * network run and closes it when the run ends; close() also ends every live connection, so a stopped
- * run never leaves a transfer flowing.
+ * network run, and {@link SenderRoute} one per rsync run. They close it when the run ends; close()
+ * also ends every live connection, so a stopped run never leaves a transfer flowing.
  */
 public final class ShareRelay implements Closeable {
 
@@ -46,6 +45,7 @@ public final class ShareRelay implements Closeable {
     private final ServerSocket server;
     private final Set<Socket> live = ConcurrentHashMap.newKeySet();
     private volatile boolean closed;
+    private volatile boolean connectFailed;
 
     public ShareRelay(Context context, String host, int port) throws IOException {
         this.appContext = context.getApplicationContext();
@@ -60,6 +60,11 @@ public final class ShareRelay implements Closeable {
     /** The loopback port the box connects to. */
     public int localPort() {
         return server.getLocalPort();
+    }
+
+    /** An outbound connection could not open: the sender was not reached. */
+    boolean connectFailed() {
+        return connectFailed;
     }
 
     @Override
@@ -94,7 +99,12 @@ public final class ShareRelay implements Closeable {
             Network net = WifiNetworkBinder.findHostNetwork(appContext, host);
             outbound = net != null ? net.getSocketFactory().createSocket() : new Socket();
             live.add(outbound);
-            outbound.connect(new InetSocketAddress(host, port), CONNECT_TIMEOUT_MS);
+            try {
+                outbound.connect(new InetSocketAddress(host, port), CONNECT_TIMEOUT_MS);
+            } catch (IOException e) {
+                connectFailed = true;
+                throw e;
+            }
             Socket out = outbound;
             Thread up = new Thread(() -> pump(inbound, out), "share-relay-up");
             up.setDaemon(true);

@@ -16,11 +16,13 @@
 package org.appdevforall.k2go.sync.cable.data;
 
 import android.content.Context;
+import android.net.Network;
 import android.net.wifi.WifiManager;
 import android.util.Log;
 
 import org.appdevforall.k2go.sync.cable.domain.DirectLinkRepair;
 import org.appdevforall.k2go.sync.cable.domain.DirectLinkRepair.Outcome;
+import org.appdevforall.k2go.sync.transport.WifiNetworkBinder;
 
 import java.net.ConnectException;
 import java.net.InetAddress;
@@ -64,14 +66,14 @@ public final class SenderReach {
      */
     public static Result connect(Context c, String host, int port, int timeoutMs, boolean triedInThisRun) {
         if (host == null) return new Result(false, false, "no address");
-        Try first = attempt(host, port, timeoutMs);
+        Try first = attempt(c, host, port, timeoutMs);
         if (first.outcome == Outcome.ANSWERS) return new Result(true, false, null);
         WifiManager wm = (WifiManager) c.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         if (!DirectLinkRepair.shouldRepair(first.outcome, host.equals(gateway(wm)), triedInThisRun)
                 || !dropDirectLink(wm, host)) {
             return new Result(false, false, first.why);
         }
-        Try second = attempt(host, port, timeoutMs);
+        Try second = attempt(c, host, port, timeoutMs);
         return new Result(second.outcome == Outcome.ANSWERS, true, second.why);
     }
 
@@ -83,8 +85,11 @@ public final class SenderReach {
         return (le & 0xFF) + "." + ((le >> 8) & 0xFF) + "." + ((le >> 16) & 0xFF) + "." + ((le >> 24) & 0xFF);
     }
 
-    private static Try attempt(String host, int port, int timeoutMs) {
-        try (Socket s = new Socket()) {
+    private static Try attempt(Context c, String host, int port, int timeoutMs) {
+        // K2GO-661: on a Wi-Fi with no internet the default network can be mobile data, and a plain
+        // socket to the sender then goes out over mobile data. Open it on the Wi-Fi that reaches it.
+        Network net = WifiNetworkBinder.findHostNetwork(c, host);
+        try (Socket s = net != null ? net.getSocketFactory().createSocket() : new Socket()) {
             s.connect(new InetSocketAddress(host, port), timeoutMs);
             return new Try(Outcome.ANSWERS, null);
         } catch (Exception e) {
