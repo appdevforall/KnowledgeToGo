@@ -1485,7 +1485,7 @@
     <string name="k2go_cx_receive_scan_prompt">મોકલનારનો આમંત્રણ કોડ સ્કૅન કરો</string>
     <string name="k2go_cx_receive_invalid">આ કોડ શેર આમંત્રણ નથી.</string>
     <string name="k2go_cx_receive_connecting">મોકલનાર સાથે કનેક્ટ થઈ રહ્યું છે...</string>
-    <string name="k2go_cx_receive_error">મોકલનાર સુધી પહોંચી શકાયું નથી. પહેલા મોકલનારના Wi-Fi સાથે જોડાઓ, પછી ફરી પ્રયાસ કરો.</string>
+    <string name="k2go_cx_receive_error">મોકલનાર સુધી પહોંચી શકાયું નથી. પહેલા મોકલનારના Wi-Fi સાથે જોડાઓ, પછી ફરી પ્રયાસ કરો. તમે ફોનનું Wi-Fi બંધ કરીને ફરી ચાલુ પણ કરી શકો છો, પછી ફરી પ્રયાસ કરો.</string>
     <string name="k2go_cx_receive_nothing">મોકલનાર પાસે મેળવવા માટે કંઈ નથી.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d આઇટમ મેળવવાની છે : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">આ કદાચ ન સમાય. જો ઉપકરણમાં જગ્યા ખૂટી જાય તો મેળવવાનું બંધ થઈ જાય છે.</string>

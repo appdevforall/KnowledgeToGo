@@ -1551,7 +1551,7 @@
     <string name="k2go_cx_receive_scan_prompt">Leia o código de convite do remetente</string>
     <string name="k2go_cx_receive_invalid">Esse código não é um convite de compartilhamento.</string>
     <string name="k2go_cx_receive_connecting">Conectando ao remetente...</string>
-    <string name="k2go_cx_receive_error">Não foi possível alcançar o remetente. Conecte-se primeiro ao Wi-Fi do remetente e tente novamente.</string>
+    <string name="k2go_cx_receive_error">Não foi possível alcançar o remetente. Conecte-se primeiro ao Wi-Fi do remetente e tente novamente. Você também pode desligar e ligar o Wi-Fi do telefone e tentar novamente.</string>
     <string name="k2go_cx_receive_nothing">O remetente não tem nada para receber.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d itens para receber : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Isso pode não caber. A recepção para se o dispositivo ficar sem espaço.</string>

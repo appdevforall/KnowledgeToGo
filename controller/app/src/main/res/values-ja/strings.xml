@@ -1473,7 +1473,7 @@
     <string name="k2go_cx_receive_scan_prompt">送信者の招待コードをスキャン</string>
     <string name="k2go_cx_receive_invalid">そのコードは共有の招待ではありません。</string>
     <string name="k2go_cx_receive_connecting">送信者に接続しています...</string>
-    <string name="k2go_cx_receive_error">送信者に接続できませんでした。先に送信者の Wi-Fi に接続してから、もう一度お試しください。</string>
+    <string name="k2go_cx_receive_error">送信者に接続できませんでした。先に送信者の Wi-Fi に接続してから、もう一度お試しください。スマートフォンの Wi-Fi をオフにしてからオンにし、もう一度お試しいただくこともできます。</string>
     <string name="k2go_cx_receive_nothing">送信者に受信できるものがありません。</string>
     <string name="k2go_cx_receive_ready_fmt">受信する項目 %1$d 件 : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">収まらない可能性があります。デバイスの空き容量がなくなると受信は停止します。</string>

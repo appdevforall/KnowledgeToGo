@@ -62,6 +62,7 @@ public class ContentShareFragment extends Fragment {
     private TextView transportHotspot;
     private TextView transportWifi;
     private Button done;
+    private Button retry;
     private View progressBlock;
     private com.google.android.material.progressindicator.LinearProgressIndicator progressBar;
     private TextView progressDetail;
@@ -102,6 +103,7 @@ public class ContentShareFragment extends Fragment {
         status = root.findViewById(R.id.k2go_cxs_status);
         waiting = root.findViewById(R.id.k2go_cxs_waiting);
         done = root.findViewById(R.id.k2go_cxs_done);
+        retry = root.findViewById(R.id.k2go_cxs_retry);
         progressBlock = root.findViewById(R.id.k2go_cxs_progress);
         progressBar = root.findViewById(R.id.k2go_cxs_progress_bar);
         progressDetail = root.findViewById(R.id.k2go_cxs_progress_detail);
@@ -127,6 +129,7 @@ public class ContentShareFragment extends Fragment {
         transportWifi.setOnClickListener(v -> requestMode(HotspotMode.Mode.WIFI));
 
         done.setOnClickListener(v -> stopAndLeave());
+        retry.setOnClickListener(v -> setMode(HotspotMode.Mode.HOTSPOT));
         // Back ends the share like Done (a share left running would make the next Share reopen it
         // instead of the new selection), but asks first, as Clone does: Back is easy to hit mid-transfer.
         requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
@@ -204,8 +207,10 @@ public class ContentShareFragment extends Fragment {
         super.onDestroyView();
     }
 
-    /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped). */
+    /** K2GO-641: the checklist's red button and system Back exit to the Library tab (never trapped).
+     *  It is a way out of the screen, so it ends the share like Done and Back (K2GO-545). */
     private void backToLibrary() {
+        ContentShareService.dismiss(requireContext());
         LibraryActivity.openLibraryTab(requireContext());
     }
 
@@ -305,19 +310,19 @@ public class ContentShareFragment extends Fragment {
                     && !HotspotPrereqReader.missing(requireContext()).isEmpty()) {
                 // K2GO-641: a system toggle off (Location on API 32 and below) is the usual cause and has
                 // no runtime prompt; offer the actionable checklist instead of the dead-end hint.
-                showModeStatus(R.string.k2go_cx_share_hotspot_failed, 0);
+                showHotspotFailed(0);
                 if (wifiPrompt == null || !wifiPrompt.getDialog().isShowing()) {
                     wifiPrompt = HotspotPrereqChecklist.show(this, this::backToLibrary);
                 }
                 return;
             }
             if (phase == LocalHotspotManager.Phase.FAILED) {
-                showModeStatus(R.string.k2go_cx_share_hotspot_failed, R.string.k2go_connect_try_wifi);
+                showHotspotFailed(R.string.k2go_connect_try_wifi);
                 return;
             }
             if (phase != LocalHotspotManager.Phase.ON && !HotspotPermissions.granted(requireContext())) {
-                // Denied: a tap on Hotspot asks once more (HotspotMode.choose).
-                showModeStatus(R.string.k2go_cx_share_hotspot_failed, R.string.k2go_connect_enable_location);
+                // Denied: Retry, or a tap on Hotspot, asks once more (HotspotMode.choose).
+                showHotspotFailed(R.string.k2go_connect_enable_location);
                 return;
             }
             if (phase != LocalHotspotManager.Phase.ON) {
@@ -423,6 +428,7 @@ public class ContentShareFragment extends Fragment {
         transportRow.setVisibility(View.GONE);
         progressBlock.setVisibility(View.GONE);
         waiting.setVisibility(View.GONE);
+        retry.setVisibility(View.GONE);
         showInviteText(null);
     }
 
@@ -430,6 +436,12 @@ public class ContentShareFragment extends Fragment {
     private void showModeStatus(int message, int hint) {
         showStatus(hint != 0 ? getString(message) + "\n" + getString(hint) : getString(message));
         paintTabs();
+    }
+
+    /** The hotspot did not start: say so and offer Retry (K2GO-545). */
+    private void showHotspotFailed(int hint) {
+        showModeStatus(R.string.k2go_cx_share_hotspot_failed, hint);
+        retry.setVisibility(View.VISIBLE);
     }
 
     private void paintTabs() {
@@ -443,6 +455,7 @@ public class ContentShareFragment extends Fragment {
     private void showSections(boolean join) {
         status.setVisibility(View.GONE);
         progressBlock.setVisibility(View.GONE);
+        retry.setVisibility(View.GONE);
         joinRoot.setVisibility(join ? View.VISIBLE : View.GONE);
         receiveRoot.setVisibility(View.VISIBLE);
         paintTabs();

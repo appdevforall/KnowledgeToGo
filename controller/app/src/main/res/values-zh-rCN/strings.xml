@@ -1473,7 +1473,7 @@
     <string name="k2go_cx_receive_scan_prompt">扫描发送方的邀请码</string>
     <string name="k2go_cx_receive_invalid">该代码不是共享邀请。</string>
     <string name="k2go_cx_receive_connecting">正在连接发送方...</string>
-    <string name="k2go_cx_receive_error">无法连接到发送方。请先加入发送方的 Wi-Fi，然后重试。</string>
+    <string name="k2go_cx_receive_error">无法连接到发送方。请先加入发送方的 Wi-Fi，然后重试。您也可以关闭再打开手机的 Wi-Fi，然后重试。</string>
     <string name="k2go_cx_receive_nothing">发送方没有可接收的内容。</string>
     <string name="k2go_cx_receive_ready_fmt">待接收 %1$d 个项目 : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">可能放不下。如果设备空间不足，接收将停止。</string>

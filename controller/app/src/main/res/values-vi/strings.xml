@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">Quét mã lời mời của người gửi</string>
     <string name="k2go_cx_receive_invalid">Mã đó không phải là lời mời Chia sẻ.</string>
     <string name="k2go_cx_receive_connecting">Đang kết nối với người gửi...</string>
-    <string name="k2go_cx_receive_error">Không thể kết nối với người gửi. Trước tiên hãy tham gia Wi-Fi của người gửi, rồi thử lại.</string>
+    <string name="k2go_cx_receive_error">Không thể kết nối với người gửi. Trước tiên hãy tham gia Wi-Fi của người gửi, rồi thử lại. Bạn cũng có thể tắt rồi bật lại Wi-Fi của điện thoại, rồi thử lại.</string>
     <string name="k2go_cx_receive_nothing">Người gửi không có gì để nhận.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d mục cần nhận : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Có thể không đủ chỗ. Việc nhận sẽ dừng nếu thiết bị hết dung lượng.</string>

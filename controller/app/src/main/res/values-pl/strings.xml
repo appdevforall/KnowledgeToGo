@@ -1482,7 +1482,7 @@
     <string name="k2go_cx_receive_scan_prompt">Zeskanuj kod zaproszenia nadawcy</string>
     <string name="k2go_cx_receive_invalid">Ten kod nie jest zaproszeniem do udostępniania.</string>
     <string name="k2go_cx_receive_connecting">Łączenie z nadawcą...</string>
-    <string name="k2go_cx_receive_error">Nie można połączyć się z nadawcą. Najpierw połącz się z Wi-Fi nadawcy, a potem spróbuj ponownie.</string>
+    <string name="k2go_cx_receive_error">Nie można połączyć się z nadawcą. Najpierw połącz się z Wi-Fi nadawcy, a potem spróbuj ponownie. Możesz też wyłączyć i włączyć Wi-Fi telefonu, a potem spróbować ponownie.</string>
     <string name="k2go_cx_receive_nothing">Nadawca nie ma nic do odebrania.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d elementów do odebrania : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">To może się nie zmieścić. Odbieranie zatrzyma się, gdy w urządzeniu zabraknie miejsca.</string>

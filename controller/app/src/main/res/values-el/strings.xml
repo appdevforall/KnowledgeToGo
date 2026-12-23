@@ -1479,7 +1479,7 @@
     <string name="k2go_cx_receive_scan_prompt">Σαρώστε τον κωδικό πρόσκλησης του αποστολέα</string>
     <string name="k2go_cx_receive_invalid">Αυτός ο κωδικός δεν είναι πρόσκληση κοινής χρήσης.</string>
     <string name="k2go_cx_receive_connecting">Σύνδεση με τον αποστολέα...</string>
-    <string name="k2go_cx_receive_error">Δεν ήταν δυνατή η σύνδεση με τον αποστολέα. Συνδεθείτε πρώτα στο Wi-Fi του αποστολέα και δοκιμάστε ξανά.</string>
+    <string name="k2go_cx_receive_error">Δεν ήταν δυνατή η σύνδεση με τον αποστολέα. Συνδεθείτε πρώτα στο Wi-Fi του αποστολέα και δοκιμάστε ξανά. Μπορείτε επίσης να απενεργοποιήσετε και να ενεργοποιήσετε ξανά το Wi-Fi του τηλεφώνου και να δοκιμάσετε ξανά.</string>
     <string name="k2go_cx_receive_nothing">Ο αποστολέας δεν έχει τίποτα να λάβετε.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d στοιχεία προς λήψη : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Ίσως να μην χωράει. Η λήψη σταματά αν ο χώρος της συσκευής εξαντληθεί.</string>

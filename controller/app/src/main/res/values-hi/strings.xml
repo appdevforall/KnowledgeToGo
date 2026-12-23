@@ -1549,7 +1549,7 @@
     <string name="k2go_cx_receive_scan_prompt">भेजने वाले का आमंत्रण कोड स्कैन करें</string>
     <string name="k2go_cx_receive_invalid">यह कोड शेयर आमंत्रण नहीं है।</string>
     <string name="k2go_cx_receive_connecting">भेजने वाले से कनेक्ट हो रहा है...</string>
-    <string name="k2go_cx_receive_error">भेजने वाले तक नहीं पहुँचा जा सका। पहले भेजने वाले के Wi-Fi से जुड़ें, फिर दोबारा प्रयास करें।</string>
+    <string name="k2go_cx_receive_error">भेजने वाले तक नहीं पहुँचा जा सका। पहले भेजने वाले के Wi-Fi से जुड़ें, फिर दोबारा प्रयास करें। आप फ़ोन का Wi-Fi बंद करके फिर चालू भी कर सकते हैं, फिर दोबारा कोशिश करें।</string>
     <string name="k2go_cx_receive_nothing">भेजने वाले के पास प्राप्त करने के लिए कुछ नहीं है।</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d आइटम प्राप्त करने हैं : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">यह शायद न समाए। यदि डिवाइस में जगह समाप्त हो जाती है तो प्राप्त करना रुक जाता है।</string>
