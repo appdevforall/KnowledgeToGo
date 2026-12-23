@@ -1759,5 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">برنامه نتوانست گذرواژهٔ جدید را در این موارد تأیید کند: %1$s. گذرواژهٔ کارخانه ممکن است هنوز آنجا کار کند.</string>
     <string name="k2go_dash_chip_kept_offline">آفلاین نگه داشته شده: به‌روزرسانی‌ها بررسی نمی‌شوند</string>
     <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
-    <string name="k2go_connect_no_internet_hint">اگر تلفن شما اعلام کرد که این Wi-Fi اینترنت ندارد، گزینهٔ همیشه متصل ماندن را انتخاب کنید.</string>
+    <string name="k2go_connect_no_internet_hint">اگر گوشی شما اعلام کرد که این Wi-Fi اینترنت ندارد، گزینهٔ همیشه متصل ماندن را انتخاب کنید.</string>
 </resources>

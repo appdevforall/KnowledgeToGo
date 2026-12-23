@@ -1759,5 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">アプリは次のサービスで新しいパスワードを確認できませんでした: %1$s。そこでは初期パスワードがまだ使える可能性があります。</string>
     <string name="k2go_dash_chip_kept_offline">オフラインのままです: 更新は確認していません</string>
     <string name="k2go_dash_chip_not_checked">まだ確認していません</string>
-    <string name="k2go_connect_no_internet_hint">この Wi-Fi はインターネットに接続されていないとスマートフォンに表示されたら、常に接続を維持するよう選択してください。</string>
+    <string name="k2go_connect_no_internet_hint">この Wi-Fi はインターネットに接続されていないとスマホに表示されたら、常に接続を維持するよう選択してください。</string>
 </resources>
