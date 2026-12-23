@@ -16,7 +16,7 @@ import org.junit.Test;
 public class ResetScriptTest {
 
     private static final String SCRIPT =
-            ResetScript.build("/lib/libproot.so", "https://example.org/base/", "/ca.pem", "1.1.1.1", "8.8.8.8");
+            ResetScript.build("/app/bin", "/lib/libproot.so", "https://example.org/base/", "/ca.pem", "1.1.1.1", "8.8.8.8");
 
     private static int at(String text) {
         int i = SCRIPT.indexOf(text);
@@ -29,6 +29,12 @@ public class ResetScriptTest {
         int wipe = at("rm -rf \"$ROOTFS_DIR\"");
         assertTrue(at("aria2c ") < wipe);
         assertTrue(at("xz -t ") < wipe);
+    }
+
+    @Test
+    public void theToolsOfTheAppComeBeforeTheSystemOnes() {
+        int path = at("PATH=\"/app/bin:$PATH\"");
+        assertTrue(path < at("aria2c ") && path < at("xz -t ") && path < at("tar --exclude"));
     }
 
     @Test
@@ -53,7 +59,7 @@ public class ResetScriptTest {
 
     @Test
     public void noSecondNameServerWritesOneLine() {
-        String one = ResetScript.build("/p", "https://example.org/", "/ca.pem", "1.1.1.1", "");
+        String one = ResetScript.build("/app/bin", "/p", "https://example.org/", "/ca.pem", "1.1.1.1", "");
         assertEquals(one.indexOf("nameserver"), one.lastIndexOf("nameserver"));
         assertFalse(one.contains(">> \"$ROOTFS_DIR/etc/resolv.conf\""));
     }

@@ -23,19 +23,22 @@ public final class ResetScript {
     }
 
     /**
+     * @param toolsDir     folder with the programs of the app (aria2c, tar, xz).
      * @param prootBin     path of the proot program.
      * @param baseUrl      folder URL of the Debian base files, with the last slash.
      * @param caCert       path of the CA file for the download.
      * @param dnsPrimary   first name server (an IP literal).
      * @param dnsSecondary second name server, or empty.
      */
-    public static String build(String prootBin, String baseUrl, String caCert,
+    public static String build(String toolsDir, String prootBin, String baseUrl, String caCert,
                                String dnsPrimary, String dnsSecondary) {
         StringBuilder s = new StringBuilder();
         s.append("    echo -e '\\033[31m[WARNING] This will DESTROY the current Debian installation!\\033[0m'\n");
         s.append("    echo -n 'Are you sure you want to reset the system? [y/N]: '\n");
         s.append("    read ans\n");
         s.append("    if [ \"$ans\" != \"y\" ] && [ \"$ans\" != \"Y\" ]; then echo 'Aborted.'; exit 0; fi\n\n");
+        // The system tar of Android 7 to 9 has no --strip-components: use the tools of the app first.
+        s.append("    PATH=\"").append(toolsDir).append(":$PATH\"\n");
         s.append("    DL_DIR=\"/storage/emulated/0/Download\"\n");
         s.append("    ARCH=$(uname -m)\n");
         s.append("    if [ \"$ARCH\" = \"aarch64\" ]; then TERMUX_ARCH=\"aarch64\"; else TERMUX_ARCH=\"arm\"; fi\n");

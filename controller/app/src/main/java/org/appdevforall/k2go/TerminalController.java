@@ -809,7 +809,7 @@ public class TerminalController {
                 // Execute based on ACTION
                 cliStr.append("if [ \"$ACTION\" = \"reset\" ]; then\n");
                 cliStr.append(org.appdevforall.k2go.proot.data.ResetScript.build(
-                        libproot.getAbsolutePath(),
+                        hostBinDir.getAbsolutePath(), libproot.getAbsolutePath(),
                         org.appdevforall.k2go.config.DownloadEndpoints.prootDistroBase(),
                         caCertFile.getAbsolutePath(), termDnsPrimary, termDnsSecondary));
 
