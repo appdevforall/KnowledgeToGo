@@ -1758,4 +1758,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Ứng dụng không thể xác nhận mật khẩu mới ở: %1$s. Mật khẩu mặc định có thể vẫn dùng được ở đó.</string>
     <string name="k2go_dash_chip_kept_offline">Giữ ngoại tuyến: không kiểm tra bản cập nhật</string>
     <string name="k2go_dash_chip_not_checked">Chưa kiểm tra</string>
+    <string name="install_error_source">Hiện không thể tải xuống hệ thống mới. Nguồn không phản hồi hoặc các tệp của nguồn không vượt qua bước kiểm tra. Hãy thử lại sau.</string>
 </resources>

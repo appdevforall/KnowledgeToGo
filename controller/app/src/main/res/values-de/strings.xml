@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Die App konnte ein neues Passwort nicht bestätigen bei: %1$s. Dort kann das Werkspasswort weiterhin funktionieren.</string>
     <string name="k2go_dash_chip_kept_offline">Offline gehalten: Es wird nicht nach Updates gesucht</string>
     <string name="k2go_dash_chip_not_checked">Noch nicht geprüft</string>
+    <string name="install_error_source">Das neue System kann derzeit nicht heruntergeladen werden. Die Quelle antwortet nicht, oder ihre Dateien haben die Prüfung nicht bestanden. Versuchen Sie es später erneut.</string>
 </resources>

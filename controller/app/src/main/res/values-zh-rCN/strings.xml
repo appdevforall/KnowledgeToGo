@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">应用无法确认以下服务的新密码：%1$s。那里的出厂密码可能仍然有效。</string>
     <string name="k2go_dash_chip_kept_offline">保持离线：不检查更新</string>
     <string name="k2go_dash_chip_not_checked">尚未检查</string>
+    <string name="install_error_source">目前无法下载新系统。下载源没有响应，或其文件未通过检查。请稍后重试。</string>
 </resources>

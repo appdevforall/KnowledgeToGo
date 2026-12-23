@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">アプリは次のサービスで新しいパスワードを確認できませんでした: %1$s。そこでは初期パスワードがまだ使える可能性があります。</string>
     <string name="k2go_dash_chip_kept_offline">オフラインのままです: 更新は確認していません</string>
     <string name="k2go_dash_chip_not_checked">まだ確認していません</string>
+    <string name="install_error_source">現在、新しいシステムをダウンロードできません。ダウンロード元が応答しないか、ファイルが検証に合格しませんでした。後でもう一度お試しください。</string>
 </resources>

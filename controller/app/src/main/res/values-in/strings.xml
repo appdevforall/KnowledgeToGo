@@ -1765,4 +1765,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Aplikasi tidak dapat mengonfirmasi kata sandi baru di: %1$s. Kata sandi bawaan mungkin masih berfungsi di sana.</string>
     <string name="k2go_dash_chip_kept_offline">Tetap luring: tidak memeriksa pembaruan</string>
     <string name="k2go_dash_chip_not_checked">Belum diperiksa</string>
+    <string name="install_error_source">Sistem baru tidak dapat diunduh sekarang. Sumber tidak merespons, atau filenya tidak lolos pemeriksaan. Coba lagi nanti.</string>
 </resources>

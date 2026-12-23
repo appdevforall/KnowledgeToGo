@@ -1837,4 +1837,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Приложению не удалось подтвердить новый пароль в: %1$s. Заводской пароль там может по-прежнему работать.</string>
     <string name="k2go_dash_chip_kept_offline">Оставлено офлайн: обновления не проверяются</string>
     <string name="k2go_dash_chip_not_checked">Ещё не проверено</string>
+    <string name="install_error_source">Сейчас невозможно скачать новую систему. Источник не отвечает, или его файлы не прошли проверку. Повторите попытку позже.</string>
 </resources>

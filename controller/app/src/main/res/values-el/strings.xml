@@ -1766,4 +1766,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Η εφαρμογή δεν μπόρεσε να επιβεβαιώσει νέο κωδικό σε: %1$s. Ο εργοστασιακός κωδικός μπορεί να λειτουργεί ακόμη εκεί.</string>
     <string name="k2go_dash_chip_kept_offline">Διατήρηση εκτός σύνδεσης: δεν γίνεται έλεγχος για ενημερώσεις</string>
     <string name="k2go_dash_chip_not_checked">Δεν έχει ελεγχθεί ακόμη</string>
+    <string name="install_error_source">Δεν είναι δυνατή η λήψη του νέου συστήματος αυτή τη στιγμή. Η πηγή δεν αποκρίνεται ή τα αρχεία της δεν πέρασαν τον έλεγχο. Δοκιμάστε ξανά αργότερα.</string>
 </resources>

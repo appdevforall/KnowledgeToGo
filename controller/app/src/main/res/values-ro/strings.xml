@@ -1760,4 +1760,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Aplicația nu a putut confirma o parolă nouă la: %1$s. Parola din fabrică poate încă funcționa acolo.</string>
     <string name="k2go_dash_chip_kept_offline">Păstrat offline: nu se caută actualizări</string>
     <string name="k2go_dash_chip_not_checked">Încă neverificat</string>
+    <string name="install_error_source">Noul sistem nu poate fi descărcat acum. Sursa nu răspunde sau fișierele ei nu au trecut verificarea. Încearcă din nou mai târziu.</string>
 </resources>

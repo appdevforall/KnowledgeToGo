@@ -2051,4 +2051,6 @@
     <string name="k2go_dash_chip_kept_offline">Kept offline: not checking for updates</string>
     <!-- Dashboard status line (K2GO-658). No update check ran yet: the phone is on mobile data, or the check failed. -->
     <string name="k2go_dash_chip_not_checked">Not checked yet</string>
+    <!-- Reason in the dialog after a reinstall that stopped before it erased the system (InstallService). -->
+    <string name="install_error_source">The new system cannot be downloaded now. The source does not answer, or its files did not pass the check. Try again later.</string>
 </resources>

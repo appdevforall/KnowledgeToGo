@@ -1772,4 +1772,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">એપ આમાં નવો પાસવર્ડ પુષ્ટિ કરી શકી નથી: %1$s. ત્યાં ફેક્ટરી પાસવર્ડ હજુ ચાલી શકે છે.</string>
     <string name="k2go_dash_chip_kept_offline">ઑફલાઇન રાખ્યું છે: અપડેટ તપાસાતા નથી</string>
     <string name="k2go_dash_chip_not_checked">હજુ તપાસ્યું નથી</string>
+    <string name="install_error_source">નવી સિસ્ટમ હમણાં ડાઉનલોડ કરી શકાતી નથી. સ્રોત જવાબ આપતો નથી, અથવા તેની ફાઇલો ચકાસણીમાં પાસ થઈ નથી. પછીથી ફરી પ્રયાસ કરો.</string>
 </resources>

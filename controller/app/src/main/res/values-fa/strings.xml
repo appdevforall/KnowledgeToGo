@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">برنامه نتوانست گذرواژهٔ جدید را در این موارد تأیید کند: %1$s. گذرواژهٔ کارخانه ممکن است هنوز آنجا کار کند.</string>
     <string name="k2go_dash_chip_kept_offline">آفلاین نگه داشته شده: به‌روزرسانی‌ها بررسی نمی‌شوند</string>
     <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
+    <string name="install_error_source">سیستم جدید اکنون قابل دانلود نیست. منبع پاسخ نمی‌دهد یا فایل‌های آن بررسی را با موفقیت نگذرانده‌اند. بعداً دوباره امتحان کنید.</string>
 </resources>

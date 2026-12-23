@@ -1759,4 +1759,5 @@
     <string name="k2go_auth_secure_failed_in_fmt">Az alkalmazás nem tudta megerősíteni az új jelszót itt: %1$s. Ott a gyári jelszó még működhet.</string>
     <string name="k2go_dash_chip_kept_offline">Offline marad: a frissítéseket nem keresi</string>
     <string name="k2go_dash_chip_not_checked">Még nincs ellenőrizve</string>
+    <string name="install_error_source">Az új rendszer most nem tölthető le. A forrás nem válaszol, vagy a fájljai nem feleltek meg az ellenőrzésen. Próbálja újra később.</string>
 </resources>
