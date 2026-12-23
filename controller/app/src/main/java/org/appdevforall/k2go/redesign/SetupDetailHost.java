@@ -52,8 +52,8 @@ public final class SetupDetailHost {
     private final Host host;
     private final View indexScroll;
     private final View detailRoot;
-    private final Button detailBackBtn;
-    private final Button detailRunBgBtn;
+    private final Button detailRetryBtn;
+    private final Button detailSecondaryBtn;
 
     private boolean showingDetail = false;
     /** ADFA-4898: the key currently shown in the detail host ("mod:<k>", "zim", ...), or null on the index. */
@@ -73,19 +73,13 @@ public final class SetupDetailHost {
     private boolean lastAllComplete = false;
 
     public SetupDetailHost(Host host, View indexScroll, View detailRoot,
-                           Button detailBackBtn, Button detailRunBgBtn) {
+                           Button detailBackBtn, Button detailRetryBtn, Button detailSecondaryBtn) {
         this.host = host;
         this.indexScroll = indexScroll;
         this.detailRoot = detailRoot;
-        this.detailBackBtn = detailBackBtn;
-        this.detailRunBgBtn = detailRunBgBtn;
-        // ADFA-4898: the two detail buttons are (re)configured per shown detail by configureDetailBar()
-        // : normally [Back (primary) / Run in background (secondary, LIVE only)], and for a failed module
-        // [Retry (primary) / Back (secondary)]. The defaults here cover the window before the first
-        // configure and any non-module detail.
-        detailBackBtn.setOnClickListener(v -> backToIndex());
-        detailRunBgBtn.setText(R.string.k2go_zim_run_bg);   // in a detail, secondary = leave (never abort)
-        detailRunBgBtn.setOnClickListener(v -> host.goHome(false));   // K2GO-382: land on Home, keep provisioning
+        this.detailRetryBtn = detailRetryBtn;
+        this.detailSecondaryBtn = detailSecondaryBtn;
+        detailBackBtn.setOnClickListener(v -> backToIndex());   // the action beside it: configureDetailBar()
     }
 
     public boolean isShowingDetail() { return showingDetail; }
@@ -101,7 +95,7 @@ public final class SetupDetailHost {
      */
     public void refreshWhileShowing(boolean allComplete, boolean resumed) {
         // ADFA-4898: keep the detail bar in step with the queue : a module that fails shows Retry,
-        // and a Retry that puts it back to RUNNING restores Back/Run-in-background on the next tick.
+        // and a Retry that puts it back to RUNNING restores the running action on the next tick.
         configureDetailBar();
         if (allComplete && bounceOnComplete && resumed) {
             bounceOnComplete = false;
@@ -148,28 +142,21 @@ public final class SetupDetailHost {
     }
 
     /**
-     * ADFA-4898: (re)configure the two-button detail bar for the currently shown detail. Reuses the one
-     * existing template : a filled primary (k2go_sp_back) over an outlined secondary (k2go_sp_detail_finish):
-     *   - a failed module -> Retry (primary) + Back (secondary), so the recovery action sits where the LIVE
-     *     details put Run-in-background, instead of a bespoke button in the card;
-     *   - anything else -> Back (primary) + Run in background (secondary, LIVE only).
+     * ADFA-4898, K2GO-643: the bar of the detail on screen is Back plus at most one action:
+     *   - a failed module or a failed Forgejo seed: Retry;
+     *   - a module that installs now: Cancel;
+     *   - another LIVE operation: Run in background.
      * Recomputed on every render while a detail is open, so a Retry that puts the module back to RUNNING
-     * flips the bar back to Back/Run-in-background on the next tick (no stale Retry). Retry stays on the
-     * card: this detail is the live progress view and follows the re-run with its log.
+     * changes the action on the next tick (no stale Retry). Retry stays on the card: this detail is the
+     * live progress view and follows the re-run with its log.
      */
     private void configureDetailBar() {
         if (!showingDetail || detailKey == null) return;
-        // K2GO-423: the Forgejo seed detail offers Retry on failure, mirroring the module Retry. The
-        // seed's give-up cleared the banked marker (A), so retryForgejoSeed() re-banks with the same
-        // repo opt-in and restarts the service; the bar flips back to Back/Run-in-background on the
-        // next tick once the seed is running again. (A durable/one-tap re-seed after leaving is K2GO-422.)
+        // K2GO-423: the seed's give-up cleared the banked marker (A), so retryForgejoSeed() re-banks with
+        // the same repo opt-in and restarts the service. (A durable/one-tap re-seed after leaving is K2GO-422.)
         if ("forgejo".equals(detailKey)
                 && org.appdevforall.k2go.forgejo.presentation.ForgejoSeedRepository.get().isFailed()) {
-            detailBackBtn.setText(R.string.k2go_home_retry);
-            detailBackBtn.setOnClickListener(v -> { bounceOnComplete = true; host.retryForgejoSeed(); });
-            detailRunBgBtn.setText(R.string.k2go_setup_back);
-            detailRunBgBtn.setOnClickListener(v -> backToIndex());
-            detailRunBgBtn.setVisibility(View.VISIBLE);
+            showRetry(v -> { bounceOnComplete = true; host.retryForgejoSeed(); });
             return;
         }
         // K2GO-394: the maps detail opens under the legacy key "maps" (not "mod:maps"), but maps IS a
@@ -179,33 +166,34 @@ public final class SetupDetailHost {
         final String moduleKey = !isModule ? null
                 : (detailKey.startsWith("mod:") ? detailKey.substring(4) : detailKey);
         ModuleQueueState mq = ModuleQueueRepository.get().current();
-        boolean moduleFailed = isModule && mq.didFail(moduleKey);
-        boolean moduleRunning = isModule && mq.isInstalling(moduleKey);
-        if (moduleFailed) {
-            detailBackBtn.setText(R.string.k2go_home_retry);
-            detailBackBtn.setOnClickListener(v -> ModuleRetry.fire(v, moduleKey, () -> {
+        if (isModule && mq.didFail(moduleKey)) {
+            showRetry(v -> ModuleRetry.fire(v, moduleKey, () -> {
                 bounceOnComplete = true;   // K2GO-647: there is work in flight again
                 host.moduleRetryStarted();
             }));
-            detailRunBgBtn.setText(R.string.k2go_setup_back);
-            detailRunBgBtn.setOnClickListener(v -> backToIndex());
-            detailRunBgBtn.setVisibility(View.VISIBLE);
-        } else if (moduleRunning) {
-            // ADFA-4898 P5: while this module's runrole runs, offer a confirmed Cancel in the same
-            // secondary slot (Back stays primary). Cancel kills the runrole and surfaces the module as
-            // failed, so the Retry above appears on the next tick : the "immediate retry" of the ticket.
-            detailBackBtn.setText(R.string.k2go_setup_back);
-            detailBackBtn.setOnClickListener(v -> backToIndex());
-            detailRunBgBtn.setText(R.string.k2go_setup_cancel);
-            detailRunBgBtn.setOnClickListener(v -> host.confirmCancelModule());
-            detailRunBgBtn.setVisibility(View.VISIBLE);
+        } else if (isModule && mq.isInstalling(moduleKey)) {
+            // ADFA-4898 P5: Cancel kills the runrole and surfaces the module as failed, so Retry appears
+            // on the next tick : the "immediate retry" of the ticket.
+            showSecondary(R.string.k2go_setup_cancel, v -> host.confirmCancelModule());
+        } else if (isLiveDetail(detailKey)) {
+            showSecondary(R.string.k2go_zim_run_bg, v -> host.goHome(false));   // K2GO-382: land on Home, keep provisioning
         } else {
-            detailBackBtn.setText(R.string.k2go_setup_back);
-            detailBackBtn.setOnClickListener(v -> backToIndex());
-            detailRunBgBtn.setText(R.string.k2go_zim_run_bg);
-            detailRunBgBtn.setOnClickListener(v -> host.goHome(false));   // K2GO-382: land on Home, keep provisioning
-            detailRunBgBtn.setVisibility(isLiveDetail(detailKey) ? View.VISIBLE : View.GONE);
+            detailRetryBtn.setVisibility(View.GONE);
+            detailSecondaryBtn.setVisibility(View.GONE);
         }
+    }
+
+    private void showRetry(View.OnClickListener retry) {
+        detailRetryBtn.setOnClickListener(retry);
+        detailRetryBtn.setVisibility(View.VISIBLE);
+        detailSecondaryBtn.setVisibility(View.GONE);
+    }
+
+    private void showSecondary(int text, View.OnClickListener action) {
+        detailSecondaryBtn.setText(text);
+        detailSecondaryBtn.setOnClickListener(action);
+        detailSecondaryBtn.setVisibility(View.VISIBLE);
+        detailRetryBtn.setVisibility(View.GONE);
     }
 
     public void backToIndex() {
