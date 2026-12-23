@@ -69,11 +69,8 @@ public final class ModuleActions {
         INSTALLED.put("forgejo", new InstalledAction(
                 R.string.k2go_forgejo_update_repos, R.drawable.ic_refresh,
                 (act, v) -> org.appdevforall.k2go.forgejo.presentation.ForgejoRepoRefresh.start(act, v),
-                () -> {
-                    org.appdevforall.k2go.forgejo.data.ForgejoStatusClient.Status st =
-                            new org.appdevforall.k2go.forgejo.data.ForgejoStatusClient().fetch();
-                    return st != null && st.canUpdateRepos();
-                }));
+                () -> new org.appdevforall.k2go.forgejo.data.ForgejoStatusClient().fetch()
+                        == org.appdevforall.k2go.forgejo.domain.RepoOffer.UPDATE));
     }
 
     /** The installed action for {@code key}, or null when the module has none. */

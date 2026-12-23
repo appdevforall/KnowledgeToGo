@@ -503,6 +503,10 @@ or after a process death. The screen only shows the result.
 - **Seams:** `InstallService.finishSuccess` arms it (stored before SUCCESS), `IIABApplication`
   starts it, `LibraryActivity.maybeCheckAuthNotice` shows the result
   (`AuthNoticeController.showFreshBoxResult`). The screen latch `provisionedThisRun` is removed.
+- `forgejo/domain/RepoOffer` (pure, unit-tested): install, update, blocked or no answer, from one
+  password check in the box; "no answer" is never read as a refused password.
+  `forgejo/presentation/`: `ForgejoReposViewModel` asks one time per screen, `ForgejoReposSection` shows
+  the wait and the result in `ModuleDetailFragment`.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
