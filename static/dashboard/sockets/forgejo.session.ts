@@ -15,7 +15,11 @@ import { getCredential } from './credentials';
 import { mergeCookies } from './kolibri.session';
 
 export const FORGEJO_BASE = process.env.K2GO_FORGEJO_URL || 'http://127.0.0.1:3300';
-const DEFAULT_TIMEOUT_MS = 8000;
+/** The login page needs no password check, so a Forgejo that hangs still fails fast here. */
+const PAGE_TIMEOUT_MS = 8000;
+/** Forgejo hashes the password before it answers. Slowest measured: 9.4 s on an idle Q8 (32-bit),
+ *  26.6 s with its CPU busy (K2GO-671). */
+const SIGN_IN_TIMEOUT_MS = 60_000;
 
 export interface ForgejoSession {
     /** Cookie header, already assembled, to inject into the WebView. */
@@ -37,8 +41,8 @@ export class ForgejoAuthError extends Error {
 
 async function fetchWithTimeout(
     url: string,
-    init: RequestInit = {},
-    timeoutMs = DEFAULT_TIMEOUT_MS,
+    init: RequestInit,
+    timeoutMs: number,
 ): Promise<Response> {
     return fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
 }
@@ -75,7 +79,7 @@ export async function login(
     // Seed any cookies the login page sets (harmless; login itself is CSRF-exempt).
     let cookie = '';
     try {
-        const seed = await fetchWithTimeout(`${FORGEJO_BASE}/user/login`, { headers: { ...agent } });
+        const seed = await fetchWithTimeout(`${FORGEJO_BASE}/user/login`, { headers: { ...agent } }, PAGE_TIMEOUT_MS);
         cookie = mergeCookies('', dropClears(seed.headers.getSetCookie()));
     } catch (e) {
         throw new ForgejoAuthError('unreachable',
@@ -96,7 +100,7 @@ export async function login(
                 Cookie: cookie,
             },
             body: body.toString(),
-        });
+        }, SIGN_IN_TIMEOUT_MS);
     } catch (e) {
         throw new ForgejoAuthError('unreachable',
             `Forgejo dropped the connection during login: ${e instanceof Error ? e.message : String(e)}`);
