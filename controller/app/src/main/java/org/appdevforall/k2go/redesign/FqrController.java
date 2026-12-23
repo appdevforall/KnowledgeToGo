@@ -1054,7 +1054,11 @@ public final class FqrController {
                 }
                 renderRows(searchField != null ? searchField.getText().toString() : "");
             }
-            @Override public void onError(String m) { toast(m); }
+            @Override public void onError(String m) {
+                // K2GO-672: draw the old rows again; after a delete their buttons are still off.
+                renderRows(searchField != null ? searchField.getText().toString() : "");
+                toast(m);
+            }
         });
     }
 
