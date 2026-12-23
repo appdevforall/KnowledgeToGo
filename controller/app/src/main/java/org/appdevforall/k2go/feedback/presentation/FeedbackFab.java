@@ -23,6 +23,9 @@ public final class FeedbackFab {
     /** K2GO-269: the gap a dragged or restored FAB keeps from every screen edge (the layout margin). */
     private static final float EDGE_DP = 16f;
 
+    /** Clears the tallest fixed button bar: storage line, progress and one button. */
+    private static final int BUTTON_BAR_DP = 140;
+
     private FeedbackFab() {
     }
 
@@ -160,10 +163,15 @@ public final class FeedbackFab {
      * K2GO-269: the one placement for every setup-wizard screen. The wizard spans WizardActivity
      * (welcome, permissions) and SetupLibraryActivity (library steps), and both show a top-right help
      * icon and a bottom CTA cluster. One method, so the FAB does not drop back over the CTA when the
-     * wizard moves to the next activity. 140dp clears the tallest cluster (primary button + "Back").
+     * wizard moves to the next activity.
      */
     public static void installOnWizard(android.app.Activity activity, String screenTag) {
-        installOn(activity, screenTag, 140, 72, 140);
+        installOn(activity, screenTag, BUTTON_BAR_DP, 72, BUTTON_BAR_DP);
+    }
+
+    /** K2GO-643: for the screens with a fixed button bar and no help icon, so the FAB stays off the bar. */
+    public static void installAboveButtonBar(android.app.Activity activity, String screenTag) {
+        installOn(activity, screenTag, BUTTON_BAR_DP, 0, BUTTON_BAR_DP);
     }
 
     /** K2GO-406: {@code topExclusionDp}/{@code bottomExclusionDp} keep the draggable FAB clear of a
@@ -209,6 +217,25 @@ public final class FeedbackFab {
                 }
                 break;
         }
+    }
+
+    /** K2GO-643: in landscape the navigation bar can be on a side. A root with side padding clears it already. */
+    private static void clearSideBars(View fab, View root, int marginPx) {
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(fab, (v, insets) -> {
+            androidx.core.graphics.Insets bars = insets.getInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                            | androidx.core.view.WindowInsetsCompat.Type.displayCutout());
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            int left = marginPx + Math.max(0, bars.left - root.getPaddingLeft());
+            int right = marginPx + Math.max(0, bars.right - root.getPaddingRight());
+            if (lp.leftMargin != left || lp.rightMargin != right) {
+                lp.leftMargin = left;
+                lp.rightMargin = right;
+                v.setLayoutParams(lp);
+            }
+            return insets;
+        });
+        androidx.core.view.ViewCompat.requestApplyInsets(fab);
     }
 
     /** A screen can install again with a new margin, for example after a rotation. */
@@ -263,6 +290,7 @@ public final class FeedbackFab {
                 android.view.Gravity.BOTTOM | android.view.Gravity.END);
         lp.setMargins(m, m, m, Math.round(p.bottomMarginDp * d));
         root.addView(fab, lp);
+        clearSideBars(fab, root, m);
         org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(fab);
         attach(fab, () -> sendFeedback(activity, p.screenTag), p.topExclusionDp, p.bottomExclusionDp);
     }

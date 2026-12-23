@@ -32,6 +32,13 @@ public class EdgeToEdgeTest {
     }
 
     @Test
+    public void padSidesAddsOnlyTheSideEdges() {
+        assertArrayEquals(new int[]{15, 5, 35, 5},
+                EdgeToEdge.resolvePadding(5, 5, 5, 5, 10, 20, 30, 40,
+                        false, true, true, false));
+    }
+
+    @Test
     public void noEdgesKeepsTheOriginalPadding() {
         assertArrayEquals(new int[]{5, 5, 5, 5},
                 EdgeToEdge.resolvePadding(5, 5, 5, 5, 10, 20, 30, 40,
