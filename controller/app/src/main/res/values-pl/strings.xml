@@ -1772,4 +1772,5 @@
     <string name="k2go_dash_chip_kept_offline">Zachowano offline: aktualizacje nie są sprawdzane</string>
     <string name="k2go_dash_chip_not_checked">Jeszcze nie sprawdzono</string>
     <string name="k2go_connect_no_internet_hint">Jeśli telefon informuje, że ta sieć Wi-Fi nie ma internetu, wybierz opcję stałego utrzymywania połączenia.</string>
+    <string name="install_error_source">Nie można teraz pobrać nowego systemu. Źródło nie odpowiada lub jego pliki nie przeszły weryfikacji. Spróbuj ponownie później.</string>
 </resources>

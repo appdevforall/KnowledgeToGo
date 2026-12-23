@@ -1761,4 +1761,5 @@
     <string name="k2go_dash_chip_kept_offline">Păstrat offline: nu se caută actualizări</string>
     <string name="k2go_dash_chip_not_checked">Încă neverificat</string>
     <string name="k2go_connect_no_internet_hint">Dacă telefonul spune că această rețea Wi-Fi nu are internet, alege să rămâi mereu conectat.</string>
+    <string name="install_error_source">Noul sistem nu poate fi descărcat acum. Sursa nu răspunde sau fișierele ei nu au trecut verificarea. Încearcă din nou mai târziu.</string>
 </resources>

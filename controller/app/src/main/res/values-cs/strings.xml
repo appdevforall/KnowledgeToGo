@@ -1769,4 +1769,5 @@
     <string name="k2go_dash_chip_kept_offline">Ponecháno offline: aktualizace se nekontrolují</string>
     <string name="k2go_dash_chip_not_checked">Zatím nezkontrolováno</string>
     <string name="k2go_connect_no_internet_hint">Pokud telefon hlásí, že tato síť Wi-Fi nemá internet, zvolte možnost zůstat vždy připojeni.</string>
+    <string name="install_error_source">Nový systém teď nelze stáhnout. Zdroj neodpovídá nebo jeho soubory neprošly kontrolou. Zkuste to znovu později.</string>
 </resources>

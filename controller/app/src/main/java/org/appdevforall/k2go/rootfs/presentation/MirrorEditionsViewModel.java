@@ -31,11 +31,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * {@link #mirrorMode()}: a debug build with the local mirror marker. Then {@link #available()} is
+ * {@link #mirrorMode()}: the local mirror marker is set. Then {@link #available()} is
  * null until the mirror answered, and then the set of editions it serves.
  *
- * <p>The read goes to the developer's own LAN host that the marker names, in a debug build, so it
- * does not ask NetworkCostAdmission (that policy is about internet traffic of a user).
+ * <p>The read goes to the host that the marker names, which the person who wrote the marker chose,
+ * so it does not ask NetworkCostAdmission (that policy is about the internet traffic of a user).
  */
 public class MirrorEditionsViewModel extends ViewModel {
 
@@ -71,7 +71,7 @@ public class MirrorEditionsViewModel extends ViewModel {
         executor.execute(() -> {
             Set<RootfsTier> found = useCase.execute(abi);
             if (found.isEmpty()) {
-                // Step 1 then has nothing to select: say why, for the developer who set the marker.
+                // Step 1 then has nothing to select: say why, for the person who set the marker.
                 Log.w(TAG, "The local rootfs mirror serves no edition for " + abi.id()
                         + ": check the server and filesDir/enable-local-rootfs");
             }

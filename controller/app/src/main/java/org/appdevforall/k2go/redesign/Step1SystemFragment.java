@@ -83,7 +83,7 @@ public class Step1SystemFragment extends Fragment {
         }
 
         next = root.findViewById(R.id.k2go_step1_next);
-        // Debug builds with a local rootfs mirror: an edition the mirror does not serve cannot be
+        // With a local rootfs mirror: an edition the mirror does not serve cannot be
         // selected. Nothing is selectable until the mirror answered.
         org.appdevforall.k2go.rootfs.presentation.MirrorEditionsViewModel mirror =
                 new androidx.lifecycle.ViewModelProvider(this,

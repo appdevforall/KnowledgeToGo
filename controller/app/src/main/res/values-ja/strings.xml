@@ -1760,4 +1760,5 @@
     <string name="k2go_dash_chip_kept_offline">オフラインのままです: 更新は確認していません</string>
     <string name="k2go_dash_chip_not_checked">まだ確認していません</string>
     <string name="k2go_connect_no_internet_hint">この Wi-Fi はインターネットに接続されていないとスマホに表示されたら、常に接続を維持するよう選択してください。</string>
+    <string name="install_error_source">現在、新しいシステムをダウンロードできません。ダウンロード元が応答しないか、ファイルが検証に合格しませんでした。後でもう一度お試しください。</string>
 </resources>

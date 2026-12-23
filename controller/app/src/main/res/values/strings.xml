@@ -2053,4 +2053,6 @@
     <string name="k2go_dash_chip_not_checked">Not checked yet</string>
     <!-- Connect, Hotspot tab, under the QR that joins the hotspot (K2GO-661). The person who joins reads it. The words of the phone's own prompt differ by brand, so do not name a button. -->
     <string name="k2go_connect_no_internet_hint">If your phone says this Wi-Fi has no internet, choose to always stay connected.</string>
+    <!-- Reason in the dialog after a reinstall that stopped before it erased the system (InstallService). -->
+    <string name="install_error_source">The new system cannot be downloaded now. The source does not answer, or its files did not pass the check. Try again later.</string>
 </resources>

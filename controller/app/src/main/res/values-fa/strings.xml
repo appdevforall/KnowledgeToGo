@@ -1760,4 +1760,5 @@
     <string name="k2go_dash_chip_kept_offline">آفلاین نگه داشته شده: به‌روزرسانی‌ها بررسی نمی‌شوند</string>
     <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
     <string name="k2go_connect_no_internet_hint">اگر گوشی شما اعلام کرد که این Wi-Fi اینترنت ندارد، گزینهٔ همیشه متصل ماندن را انتخاب کنید.</string>
+    <string name="install_error_source">سیستم جدید اکنون قابل دانلود نیست. منبع پاسخ نمی‌دهد یا فایل‌های آن بررسی را با موفقیت نگذرانده‌اند. بعداً دوباره امتحان کنید.</string>
 </resources>

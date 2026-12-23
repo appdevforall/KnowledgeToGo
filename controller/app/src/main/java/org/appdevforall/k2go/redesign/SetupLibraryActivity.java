@@ -386,6 +386,8 @@ public class SetupLibraryActivity extends AppCompatActivity implements org.appde
             org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.allow(org.appdevforall.k2go.system.domain.ContentType.BOOKS.key());
             org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.allow(org.appdevforall.k2go.system.domain.ContentType.COURSES.key());
             org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.allow(org.appdevforall.k2go.system.domain.ContentType.MAPS.key());
+            // K2GO-670: read before begin() takes the marker over; the service cannot tell any more.
+            boolean overDamaged = org.appdevforall.k2go.InstallGuard.inProgress(this);
             org.appdevforall.k2go.InstallGuard.begin(this);
             Intent i = new Intent(this, InstallService.class);
             i.setAction(InstallService.ACTION_START);
@@ -395,6 +397,7 @@ public class SetupLibraryActivity extends AppCompatActivity implements org.appde
             // done by the SERVICE (InstallService.runPipeline) — NOT here — so this navigation stays instant:
             // one tap goes straight to the boot gate instead of the wizard sitting there during stopEnvironment.
             i.putExtra(InstallService.EXTRA_REINSTALL, reinstallMode);
+            i.putExtra(InstallService.EXTRA_OVER_DAMAGED, overDamaged);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i);
             else startService(i);
             // ADFA-5023: plain startActivity so a FRESH LibraryActivity is created and reads EXTRA_INSTALLING

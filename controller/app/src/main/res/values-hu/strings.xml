@@ -1760,4 +1760,5 @@
     <string name="k2go_dash_chip_kept_offline">Offline marad: a frissítéseket nem keresi</string>
     <string name="k2go_dash_chip_not_checked">Még nincs ellenőrizve</string>
     <string name="k2go_connect_no_internet_hint">Ha a telefon azt jelzi, hogy ezen a Wi-Fi-n nincs internet, válassza azt, hogy mindig csatlakozva marad.</string>
+    <string name="install_error_source">Az új rendszer most nem tölthető le. A forrás nem válaszol, vagy a fájljai nem feleltek meg az ellenőrzésen. Próbálja újra később.</string>
 </resources>

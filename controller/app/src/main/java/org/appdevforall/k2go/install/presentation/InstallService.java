@@ -90,6 +90,7 @@ public final class InstallService extends Service {
     public static final String EXTRA_TIER = "tier";              // InstallationPlanner.Tier.name()
     public static final String EXTRA_ARCH = "arch";              // termux arch, e.g. arm64-v8a
     public static final String EXTRA_REINSTALL = "reinstall";    // boolean: wipe existing rootfs first
+    public static final String EXTRA_OVER_DAMAGED = "overDamaged"; // boolean: an earlier install or copy did not finish
     public static final String EXTRA_MODULES = "modules";        // String[]: module yamlBaseKeys to install
 
     // Which pipeline to run (ADFA-4476). Absent/"install" -> normal install; "reset" -> scratch reset.
@@ -377,6 +378,11 @@ public final class InstallService extends Service {
         arch = intent.getStringExtra(EXTRA_ARCH);
         if (arch == null) arch = "arm64-v8a";
         reinstall = intent.getBooleanExtra(EXTRA_REINSTALL, false);
+        // K2GO-670: a damaged system is no system. A refusal before the wipe must then keep the marker
+        // and offer recovery, not say that the library works as before.
+        if (intent.getBooleanExtra(EXTRA_OVER_DAMAGED, false)) {
+            work = org.appdevforall.k2go.install.domain.AbandonedInstall.Work.ROOTFS_BUILD;
+        }
         resetMode = MODE_RESET.equals(intent.getStringExtra(EXTRA_MODE));
 
         startForeground(InstallNotifications.ONGOING_ID, buildNotification(getString(R.string.install_busy_provisioning)));
@@ -439,6 +445,8 @@ public final class InstallService extends Service {
             // UNKNOWN free space refuses too (a wipe that then runs out of disk leaves no bootable OS).
             if (!ensureSpaceForRootfs(reinstall)) return;
             if (reinstall && debianRootfs.exists() && debianRootfs.isDirectory()) {
+                // K2GO-670: no wipe for a source that cannot give a new system.
+                if (!ensureRootfsSource()) return;
                 // ADFA-5023: a reinstall wipes the LIVE rootfs. Doing rm -rf while the server proot is up
                 // is the corruption the legacy reset/delete guarded against (they refused when alive). If a
                 // server is running, quiesce it (pdsm stop) FIRST, then wipe + download; the stop is async
@@ -486,6 +494,39 @@ public final class InstallService extends Service {
         startRootfsDownload();
     }
 
+    /** False, with the reason through fail(), when the rootfs source is not usable. The system stays. */
+    private boolean ensureRootfsSource() {
+        if (aria2Manager == null) aria2Manager = new Aria2Manager();
+        boolean usable = aria2Manager.sourceIsUsable(this, rootfsUrl(), rootfsTarget());
+        if (cancelled) return false;
+        log("[Install] source check: ok=" + usable);
+        if (!usable) fail(getString(R.string.install_error_source));
+        return usable;
+    }
+
+    private org.appdevforall.k2go.rootfs.domain.RootfsTier rootfsTier() {
+        return (tier == null) ? org.appdevforall.k2go.rootfs.domain.RootfsTier.BASIC
+                : org.appdevforall.k2go.rootfs.domain.RootfsTier.valueOf(tier.name());
+    }
+
+    private org.appdevforall.k2go.rootfs.domain.RootfsAbi rootfsAbi() {
+        return (arch.contains("arm") && !arch.contains("64"))
+                ? org.appdevforall.k2go.rootfs.domain.RootfsAbi.ARMEABI_V7A
+                : org.appdevforall.k2go.rootfs.domain.RootfsAbi.ARM64_V8A;
+    }
+
+    private org.appdevforall.k2go.download.domain.RootfsManifest.Target rootfsTarget() {
+        return new org.appdevforall.k2go.download.domain.RootfsManifest.Target(
+                rootfsTier().id(), rootfsAbi().id());
+    }
+
+    // Unify the rootfs pointer URL through RootfsCatalog (single builder). The Context-aware
+    // catalog routes to the dev_latest_* staging channel when the enable-rootfs-dev marker is set
+    // in filesDir (K2GO-511), else the stable latest_*.
+    private String rootfsUrl() {
+        return new org.appdevforall.k2go.rootfs.data.RootfsCatalog(this).metaUrl(rootfsTier(), rootfsAbi());
+    }
+
     private void startRootfsDownload() {
         // ADFA-5119: the one place where "there is no usable system" becomes certain. Both callers
         // reach here only after that is true — a fresh install found no rootfs, and a reinstall has
@@ -493,24 +534,9 @@ public final class InstallService extends Service {
         // Setting it earlier would catch a reinstall during its pdsm stop, while the old system is
         // still intact and still bootable.
         work = org.appdevforall.k2go.install.domain.AbandonedInstall.Work.ROOTFS_BUILD;
-        String archSuffix = (arch.contains("arm") && !arch.contains("64")) ? "armeabi-v7a" : "arm64-v8a";
-        // Unify the rootfs pointer URL through RootfsCatalog (single builder). The Context-aware
-        // catalog routes to the dev_latest_* staging channel when the enable-rootfs-dev marker is set
-        // in filesDir (K2GO-511), else the stable latest_*.
-        org.appdevforall.k2go.rootfs.domain.RootfsTier rTier =
-                (tier == null) ? org.appdevforall.k2go.rootfs.domain.RootfsTier.BASIC
-                               : org.appdevforall.k2go.rootfs.domain.RootfsTier.valueOf(tier.name());
-        org.appdevforall.k2go.rootfs.domain.RootfsAbi rAbi =
-                "armeabi-v7a".equals(archSuffix)
-                        ? org.appdevforall.k2go.rootfs.domain.RootfsAbi.ARMEABI_V7A
-                        : org.appdevforall.k2go.rootfs.domain.RootfsAbi.ARM64_V8A;
-        org.appdevforall.k2go.rootfs.data.RootfsCatalog catalog =
-                new org.appdevforall.k2go.rootfs.data.RootfsCatalog(this);
-        String directUrl = catalog.metaUrl(rTier, rAbi);
-
         if (aria2Manager == null) aria2Manager = new Aria2Manager();
-        aria2Manager.startDownload(this, directUrl,   // K2GO-554: rootfs opts into signature trust for this tier/ABI
-                new org.appdevforall.k2go.download.domain.RootfsManifest.Target(rTier.id(), rAbi.id()),
+        aria2Manager.startDownload(this, rootfsUrl(),
+                rootfsTarget(),   // K2GO-554: rootfs opts into signature trust for this tier/ABI
                 new Aria2Manager.DownloadListener() {
             @Override
             public void onProgress(int percentage, String speed, String eta) {

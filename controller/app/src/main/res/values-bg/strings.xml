@@ -1767,4 +1767,5 @@
     <string name="k2go_dash_chip_kept_offline">Само офлайн: не се търсят обновявания</string>
     <string name="k2go_dash_chip_not_checked">Още не е проверено</string>
     <string name="k2go_connect_no_internet_hint">Ако телефонът ви съобщи, че тази Wi-Fi мрежа няма интернет, изберете винаги да оставате свързани.</string>
+    <string name="install_error_source">Новата система не може да бъде изтеглена сега. Източникът не отговаря или файловете му не преминаха проверката. Опитайте отново по-късно.</string>
 </resources>

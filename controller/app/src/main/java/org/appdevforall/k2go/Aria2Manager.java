@@ -230,17 +230,16 @@ public class Aria2Manager {
                 // K2GO-588 (ADR-K2GO-554 Amendment 3): aria2 gets a local copy of the .meta4 without
                 // its <metaurl>, so the download is HTTP only. Without that copy aria2 would read the
                 // URL and turn the torrent metaurl into a BitTorrent session, so a failed read stops.
-                File httpOnlyMeta = new File(context.getFilesDir(), "rootfs-http-only.meta4");
+                File httpOnlyMeta = httpOnlyMeta(context);
                 MetalinkFile mf = null;
                 String source = url;
                 boolean fromMirror = false;
                 if (MetalinkSplit.isMetalinkUrl(url)) {
                     int[] failExit = {6};
-                    // A meta4 that is not from the rootfs store (the LocalRootfsMirror of a debug build)
+                    // A meta4 that is not from the rootfs store (the LocalRootfsMirror)
                     // has no TLS: it must pass the signed gate in fetchMetalink before any byte of the
                     // tarball. The URL decides, so a marker changed in between cannot skip the gate.
-                    fromMirror = !url.startsWith(
-                            org.appdevforall.k2go.config.DownloadEndpoints.ROOTFS_STORE + "/");
+                    fromMirror = isFromMirror(url);
                     mf = fetchMetalink(url, httpOnlyMeta, failExit, fromMirror, signedTarget);
                     if (mf == null) {
                         if (postLatchedStop(mainHandler, listener)) return;
@@ -660,6 +659,29 @@ public class Aria2Manager {
             mainHandler.post(listener::onPaused);
             return true;
         }
+        return false;
+    }
+
+    private static File httpOnlyMeta(Context context) {
+        return new File(context.getFilesDir(), "rootfs-http-only.meta4");
+    }
+
+    private static boolean isFromMirror(String url) {
+        return !url.startsWith(org.appdevforall.k2go.config.DownloadEndpoints.ROOTFS_STORE + "/");
+    }
+
+    /**
+     * Can this source give the rootfs? Blocking; for a caller that destroys something before it
+     * calls {@link #startDownload}. The same checks as the download (the .meta4, and the signed gate
+     * for a local mirror), plus one byte of the tarball. The download runs its checks again.
+     */
+    public boolean sourceIsUsable(Context context, String url, RootfsManifest.Target target) {
+        MetalinkFile mf = fetchMetalink(url, httpOnlyMeta(context), new int[] {6}, isFromMirror(url), target);
+        if (mf == null) return false;
+        for (String tarball : mf.mirrors()) {
+            if (org.appdevforall.k2go.download.data.TarballProbe.served(tarball, mf.sizeBytes())) return true;
+        }
+        Log.w(TAG, "No mirror serves " + mf.fileName() + " with " + mf.sizeBytes() + " bytes");
         return false;
     }
 

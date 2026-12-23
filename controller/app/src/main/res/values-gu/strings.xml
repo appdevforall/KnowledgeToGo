@@ -1773,4 +1773,5 @@
     <string name="k2go_dash_chip_kept_offline">ઑફલાઇન રાખ્યું છે: અપડેટ તપાસાતા નથી</string>
     <string name="k2go_dash_chip_not_checked">હજુ તપાસ્યું નથી</string>
     <string name="k2go_connect_no_internet_hint">જો તમારો ફોન જણાવે કે આ Wi-Fi પર ઇન્ટરનેટ નથી, તો હંમેશાં કનેક્ટેડ રહેવાનું પસંદ કરો.</string>
+    <string name="install_error_source">નવી સિસ્ટમ હમણાં ડાઉનલોડ કરી શકાતી નથી. સ્રોત જવાબ આપતો નથી, અથવા તેની ફાઇલો ચકાસણીમાં પાસ થઈ નથી. પછીથી ફરી પ્રયાસ કરો.</string>
 </resources>

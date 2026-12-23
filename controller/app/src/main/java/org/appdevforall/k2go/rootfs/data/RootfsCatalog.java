@@ -123,7 +123,7 @@ public class RootfsCatalog {
         return "latest_";
     }
 
-    /** The rootfs store, or the local mirror of a debug build when its marker is set (LocalRootfsMirror). */
+    /** The rootfs store, or the local mirror when its marker is set (LocalRootfsMirror). */
     private String baseUrl() {
         String mirror = LocalRootfsMirror.base(appContext);
         return mirror != null ? mirror + "/" : BASE_URL;
