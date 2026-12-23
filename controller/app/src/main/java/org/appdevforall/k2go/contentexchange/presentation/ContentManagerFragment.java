@@ -178,10 +178,9 @@ public class ContentManagerFragment extends Fragment {
                 break;
         }
         status.setVisibility(View.GONE);
-        entryBar.setVisibility(View.VISIBLE);
         list.setVisibility(View.VISIBLE);
         adapter.submit(buildRows(st.content, st.storage));
-        renderSelection(viewModel.selection().getValue());   // the ERROR branch hid the action bar
+        renderSelection(viewModel.selection().getValue());   // the ERROR branch hid both bars
     }
 
     private void showStatus(String text) {
@@ -241,7 +240,10 @@ public class ContentManagerFragment extends Fragment {
                 : getString(R.string.k2go_cx_free_unavailable);
     }
 
-    /** Updates the bottom action bar from the selection. Export, Share and Delete all act on it. */
+    /**
+     * Updates the bottom bars from the selection. Export, Share and Delete act on it. K2GO-643: one bar at
+     * a time, because the two together leave no room for the list on a phone in landscape.
+     */
     private void renderSelection(SelectionSummary sel) {
         // Rebind rows so group headers (tri-state) and item checkboxes match the new selection.
         if (adapter != null) {
@@ -249,8 +251,11 @@ public class ContentManagerFragment extends Fragment {
         }
         if (sel == null || sel.isEmpty()) {
             actionBar.setVisibility(View.GONE);
+            // With no list there is an error or a load: render() decides then.
+            if (list.getVisibility() == View.VISIBLE) entryBar.setVisibility(View.VISIBLE);
             return;
         }
+        entryBar.setVisibility(View.GONE);
         selectionLabel.setText(getString(R.string.k2go_cx_selected_fmt,
                 sel.count, ByteFormatter.humanBytes(sel.bytes)));
         actionBar.setVisibility(View.VISIBLE);
