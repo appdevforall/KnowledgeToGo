@@ -15,49 +15,64 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- K2GO-385: optional leading state icon (e.g. a clay error icon) beside the title. The icon is
-             GONE unless BrandDialog.setIcon is called, so dialogs without one are unchanged. -->
-        <LinearLayout
+        <!-- K2GO-643: only the text scrolls, so a long message never pushes the buttons off screen. The
+             weight makes this part give up its height first; a short dialog keeps its own height. -->
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_weight="1"
+            android:scrollIndicators="top|bottom">
 
-            <ImageView
-                android:id="@+id/brand_dialog_icon"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_marginEnd="12dp"
-                android:importantForAccessibility="no"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/brand_dialog_title"
-                android:layout_width="0dp"
-                android:layout_weight="1"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/dash_text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
-        </LinearLayout>
+                android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/brand_dialog_message"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:lineSpacingExtra="4dp"
-            android:textColor="@color/dash_text_secondary"
-            android:textSize="14sp"
-            android:visibility="gone" />
+                <!-- K2GO-385: optional leading state icon (e.g. a clay error icon) beside the title. The icon is
+                     GONE unless BrandDialog.setIcon is called, so dialogs without one are unchanged. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-        <FrameLayout
-            android:id="@+id/brand_dialog_content"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:visibility="gone" />
+                    <ImageView
+                        android:id="@+id/brand_dialog_icon"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="12dp"
+                        android:importantForAccessibility="no"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/brand_dialog_title"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/dash_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/brand_dialog_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/dash_text_secondary"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <FrameLayout
+                    android:id="@+id/brand_dialog_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
 
         <!-- ADFA-5346 / K2GO-385: dialog buttons use the one app-wide button system (filled primary,
              text secondaries) so they share the stadium shape, ripple and type with every other button.

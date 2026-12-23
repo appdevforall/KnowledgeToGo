@@ -12,7 +12,6 @@ package org.appdevforall.k2go.redesign;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -48,11 +47,7 @@ public final class WizardHelpButton {
         b.setContentDescription(activity.getString(R.string.k2go_settings_help));
         int pad = Math.round(8 * d);
         b.setPadding(pad, pad, pad, pad);
-        // Borderless ripple, no opaque fill: it floats over the wizard header.
-        TypedValue tv = new TypedValue();
-        activity.getTheme().resolveAttribute(
-                android.R.attr.selectableItemBackgroundBorderless, tv, true);
-        b.setBackgroundResource(tv.resourceId);
+        b.setBackgroundResource(R.drawable.k2go_help_button_bg);
 
         int size = Math.round(48 * d);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size,
