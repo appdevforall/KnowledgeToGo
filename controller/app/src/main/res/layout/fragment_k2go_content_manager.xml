@@ -44,7 +44,7 @@
         android:paddingBottom="24dp"
         android:scrollbars="vertical" />
 
-    <!-- Entry actions: pinned below the list, always visible. Import reads a drive and Receive pulls
+    <!-- Entry actions: pinned below the list while nothing is selected. Import reads a drive and Receive pulls
          from a paired sender, so both start from outside the on-box content (not from the selection). -->
     <LinearLayout
         android:id="@+id/k2go_cx_entrybar"
@@ -91,10 +91,11 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal"
             android:layout_marginTop="8dp">
 
-            <!-- maxLines=1 + autosize: the label shrinks to fit the third-width slot (down to ~20% from
+            <!-- maxLines=1 + autosize: the label shrinks to fit the third-width slot (down to 10sp from
                  14sp) instead of wrapping to two lines; the outlined pair also trims its horizontal
                  padding a little so a word like "Compartir" keeps its size on most screens. M3-compliant. -->
             <Button
@@ -104,11 +105,11 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
                 android:maxLines="1"
                 app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="11sp"
+                app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="14sp"
                 app:autoSizeStepGranularity="1sp"
                 android:enabled="false"
@@ -121,11 +122,11 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
                 android:maxLines="1"
                 app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="11sp"
+                app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="14sp"
                 app:autoSizeStepGranularity="1sp"
                 android:enabled="false"
@@ -139,7 +140,7 @@
                 android:layout_weight="1"
                 android:maxLines="1"
                 app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="11sp"
+                app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="14sp"
                 app:autoSizeStepGranularity="1sp"
                 android:enabled="false"

@@ -359,6 +359,9 @@ public final class BrandDialog {
                 if (checkbox != null && checkboxRequired && !checkbox.isChecked()) {
                     if (checkboxError != null) {
                         checkboxError.setVisibility(View.VISIBLE);
+                        // K2GO-643: the text part scrolls; bring the reason into view (after its layout).
+                        checkboxError.post(() -> checkboxError.requestRectangleOnScreen(
+                                new android.graphics.Rect(0, 0, checkboxError.getWidth(), checkboxError.getHeight())));
                     }
                     return;   // gate: keep the dialog open, fire nothing, until the box is ticked
                 }

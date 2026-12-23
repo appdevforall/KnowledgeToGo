@@ -1,79 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ADFA-4850: Get More Books. Fixed header (search + category chips); scrolling cover grid;
-     fixed bottom "Add to library" bar. Grid + chips built programmatically. -->
+<!-- ADFA-4850: Get More Books. The header (search + category chips) scrolls with the cover
+     grid; only the "Add to library" bar is fixed. Grid + chips built programmatically. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="8dp">
-
-        <TextView
-            android:id="@+id/k2go_books_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="4dp"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="@color/k2go_teal" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/k2go_books_title"
-            android:textAppearance="?attr/textAppearanceHeadlineMedium"
-            android:textColor="@color/k2go_ink" />
-
-        <EditText
-            android:id="@+id/k2go_books_search"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:padding="12dp"
-            android:background="@drawable/k2go_card_bg"
-            android:hint="@string/k2go_books_search_hint"
-            android:inputType="text"
-            android:imeOptions="actionSearch"
-            android:maxLines="1"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="@color/k2go_ink"
-            android:textColorHint="@color/k2go_muted" />
-
-        <!-- K2GO-385 (pill roles Q3B): the language selector is a dropdown / menu button, not a filter
-             chip. A leading globe and a trailing caret frame the current value, and a tap opens the
-             single-choice picker; no check or selected-fill (that is the chip language). -->
-        <TextView
-            android:id="@+id/k2go_books_lang"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:paddingLeft="14dp"
-            android:paddingRight="14dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp"
-            android:background="@drawable/k2go_pill_bg"
-            android:drawableStart="@drawable/ic_language"
-            android:drawableEnd="@drawable/ic_expand_more"
-            android:drawableTint="@color/k2go_teal"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/k2go_ink" />
-
-        <LinearLayout
-            android:id="@+id/k2go_books_chips"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal" />
-    </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
@@ -82,40 +13,103 @@
         android:fillViewport="true">
 
         <LinearLayout
-            android:id="@+id/k2go_books_grid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="8dp" />
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/k2go_books_back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/k2go_teal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/k2go_books_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="@color/k2go_ink" />
+
+                <EditText
+                    android:id="@+id/k2go_books_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:padding="12dp"
+                    android:background="@drawable/k2go_card_bg"
+                    android:hint="@string/k2go_books_search_hint"
+                    android:inputType="text"
+                    android:imeOptions="actionSearch"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/k2go_ink"
+                    android:textColorHint="@color/k2go_muted" />
+
+                <!-- K2GO-385 (pill roles Q3B): the language selector is a dropdown / menu button, not a filter
+                     chip. A leading globe and a trailing caret frame the current value, and a tap opens the
+                     single-choice picker; no check or selected-fill (that is the chip language). -->
+                <TextView
+                    android:id="@+id/k2go_books_lang"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:background="@drawable/k2go_pill_bg"
+                    android:drawableStart="@drawable/ic_language"
+                    android:drawableEnd="@drawable/ic_expand_more"
+                    android:drawableTint="@color/k2go_teal"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/k2go_ink" />
+
+                <LinearLayout
+                    android:id="@+id/k2go_books_chips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/k2go_books_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/k2go_muted"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/k2go_books_grid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="8dp" />
+        </LinearLayout>
     </ScrollView>
 
-    <TextView
-        android:id="@+id/k2go_books_status"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="@color/k2go_muted"
-        android:visibility="gone" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/k2go_hairline" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="16dp">
+    <LinearLayout style="@style/Widget.K2Go.ButtonBar">
 
         <TextView
             android:id="@+id/k2go_books_downloads_link"
@@ -131,7 +125,7 @@
         <Button
             android:id="@+id/k2go_books_add"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="wrap_content"
             android:enabled="false" />
     </LinearLayout>
 </LinearLayout>

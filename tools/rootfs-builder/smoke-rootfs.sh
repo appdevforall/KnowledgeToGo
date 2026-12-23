@@ -151,6 +151,10 @@ smoke_rootfs() {
       kiwix)
         c="$(s_wait "http://127.0.0.1:8085/kiwix/")"
         [[ "$c" =~ ^[234] ]] && s_ok "kiwix: /kiwix/ answers ($c)" || s_fail "kiwix: /kiwix/ (HTTP $c)"
+        # K2GO-685: with a library that it cannot read, kiwix-serve can answer with no books.
+        c="$(s_code "http://127.0.0.1:8085/kiwix/catalog/v2/entries?count=1")"
+        [[ "$c" == 200 ]] && grep -q '<entry>' "$body" && s_ok "kiwix: the library has a book" \
+          || s_fail "kiwix: no book in the library (HTTP $c)"
         # K2GO-659: confirms on the image what tests/kiwix/old-engine checks before the bake.
         local eng; eng="$(python3 "$(dirname "${BASH_SOURCE[0]}")/kiwix_old_engine_check.py" --base http://127.0.0.1:8085 2>&1)" \
           && s_ok "kiwix: ${eng#OK }" || s_fail "kiwix: ${eng#FAIL }" ;;

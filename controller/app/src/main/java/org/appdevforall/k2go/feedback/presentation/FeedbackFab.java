@@ -23,6 +23,13 @@ public final class FeedbackFab {
     /** K2GO-269: the gap a dragged or restored FAB keeps from every screen edge (the layout margin). */
     private static final float EDGE_DP = 16f;
 
+    /**
+     * K2GO-643: clears the tallest fixed button bar (storage line, progress and one button) at the normal
+     * font size, and what the bar grows by at a font of 200% (measured: 205dp on Android 16).
+     */
+    private static final int BUTTON_BAR_DP = 140;
+    private static final int BUTTON_BAR_GROWTH_DP = 70;
+
     private FeedbackFab() {
     }
 
@@ -50,9 +57,11 @@ public final class FeedbackFab {
         final float edgePx = EDGE_DP * density;
         final float topPx = Math.max(topExclusionDp * density, edgePx);
         final float botPx = Math.max(bottomExclusionDp * density, edgePx);
+        final Limits limits = new Limits(edgePx, topPx, botPx);
 
-        fab.post(() -> applySaved(fab, edgePx, topPx, botPx));
-        fab.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, orr, ob) -> applySaved(fab, edgePx, topPx, botPx));
+        fab.post(() -> applySaved(fab, limits));
+        fab.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, orr, ob) -> applySaved(fab, limits));
+        clearSystemBars(fab, limits);
 
         fab.setOnTouchListener(new View.OnTouchListener() {
             float downX, downY, dX, dY;
@@ -77,11 +86,8 @@ public final class FeedbackFab {
                             if (parent == null) {
                                 return true;
                             }
-                            float nx = clamp(e.getRawX() + dX, edgePx, parent.getWidth() - v.getWidth() - edgePx);
-                            float ny = clamp(e.getRawY() + dY, topPx,
-                                    parent.getHeight() - v.getHeight() - botPx);
-                            v.setX(nx);
-                            v.setY(ny);
+                            v.setX(limits.x(e.getRawX() + dX, parent, v));
+                            v.setY(limits.y(e.getRawY() + dY, parent, v));
                         }
                         return true;
                     case MotionEvent.ACTION_UP:
@@ -108,7 +114,38 @@ public final class FeedbackFab {
         return Math.max(lo, Math.min(v, hi));
     }
 
-    private static void applySaved(FloatingActionButton fab, float edgePx, float topPx, float botPx) {
+    /**
+     * K2GO-643: the area where the button can be: inside the padding of the parent, off the system bars
+     * that this padding does not clear, and off the strips that the screen keeps free.
+     */
+    private static final class Limits {
+        final float edgePx, topPx, bottomPx;
+        /** The part of the system bars that the padding of the parent does not clear. */
+        final android.graphics.Rect bars = new android.graphics.Rect();
+
+        Limits(float edgePx, float topPx, float bottomPx) {
+            this.edgePx = edgePx;
+            this.topPx = topPx;
+            this.bottomPx = bottomPx;
+        }
+
+        float x(float wanted, View parent, View v) {
+            return within(wanted, parent.getWidth(), v.getWidth(),
+                    parent.getPaddingLeft() + bars.left + edgePx, parent.getPaddingRight() + bars.right + edgePx);
+        }
+
+        float y(float wanted, View parent, View v) {
+            return within(wanted, parent.getHeight(), v.getHeight(),
+                    parent.getPaddingTop() + bars.top + topPx, parent.getPaddingBottom() + bars.bottom + bottomPx);
+        }
+    }
+
+    /** Pure rule: the position nearest to {@code wanted} that keeps both strips free; the first strip wins. */
+    static float within(float wanted, int parentSize, int viewSize, float before, float after) {
+        return clamp(wanted, before, parentSize - after - viewSize);
+    }
+
+    private static void applySaved(FloatingActionButton fab, Limits limits) {
         ViewGroup parent = (ViewGroup) fab.getParent();
         if (parent == null || parent.getWidth() == 0 || parent.getHeight() == 0) {
             return;
@@ -121,11 +158,9 @@ public final class FeedbackFab {
         }
         float availX = parent.getWidth() - fab.getWidth();
         float availY = parent.getHeight() - fab.getHeight();
-        // K2GO-406: keep a restored position inside the same top/bottom exclusions the drag uses.
-        float top = Math.min(topPx, availY);
-        float bottom = Math.max(top, availY - botPx);
-        fab.setX(clamp(xr * availX, Math.min(edgePx, availX), availX - edgePx));
-        fab.setY(clamp(yr * availY, top, bottom));
+        // K2GO-406: a restored position has the same limits as the drag.
+        fab.setX(limits.x(xr * availX, parent, fab));
+        fab.setY(limits.y(yr * availY, parent, fab));
     }
 
     private static void savePosition(FloatingActionButton fab) {
@@ -160,10 +195,26 @@ public final class FeedbackFab {
      * K2GO-269: the one placement for every setup-wizard screen. The wizard spans WizardActivity
      * (welcome, permissions) and SetupLibraryActivity (library steps), and both show a top-right help
      * icon and a bottom CTA cluster. One method, so the FAB does not drop back over the CTA when the
-     * wizard moves to the next activity. 140dp clears the tallest cluster (primary button + "Back").
+     * wizard moves to the next activity.
      */
     public static void installOnWizard(android.app.Activity activity, String screenTag) {
-        installOn(activity, screenTag, 140, 72, 140);
+        int bar = buttonBarDp(activity);
+        installOn(activity, screenTag, bar, 72, bar);
+    }
+
+    /** K2GO-643: for the screens with a fixed button bar and no help icon, so the FAB stays off the bar. */
+    public static void installAboveButtonBar(android.app.Activity activity, String screenTag) {
+        int bar = buttonBarDp(activity);
+        installOn(activity, screenTag, bar, 0, bar);
+    }
+
+    private static int buttonBarDp(Context ctx) {
+        return buttonBarDp(ctx.getResources().getConfiguration().fontScale);
+    }
+
+    /** Pure rule: the space for the button bar grows with the font size of the phone. */
+    static int buttonBarDp(float fontScale) {
+        return BUTTON_BAR_DP + Math.round(BUTTON_BAR_GROWTH_DP * Math.max(0f, fontScale - 1f));
     }
 
     /** K2GO-406: {@code topExclusionDp}/{@code bottomExclusionDp} keep the draggable FAB clear of a
@@ -209,6 +260,32 @@ public final class FeedbackFab {
                 }
                 break;
         }
+    }
+
+    /** K2GO-643: in landscape the navigation bar can be on a side. A parent with side padding clears it already. */
+    private static void clearSystemBars(FloatingActionButton fab, Limits limits) {
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(fab, (v, insets) -> {
+            View parent = (View) v.getParent();
+            if (parent == null) {
+                return insets;
+            }
+            androidx.core.graphics.Insets b = insets.getInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                            | androidx.core.view.WindowInsetsCompat.Type.displayCutout());
+            limits.bars.set(Math.max(0, b.left - parent.getPaddingLeft()), Math.max(0, b.top - parent.getPaddingTop()),
+                    Math.max(0, b.right - parent.getPaddingRight()), Math.max(0, b.bottom - parent.getPaddingBottom()));
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            int left = Math.round(limits.edgePx) + limits.bars.left;
+            int right = Math.round(limits.edgePx) + limits.bars.right;
+            if (lp.leftMargin != left || lp.rightMargin != right) {
+                lp.leftMargin = left;
+                lp.rightMargin = right;
+                v.setLayoutParams(lp);
+            }
+            applySaved(fab, limits);
+            return insets;
+        });
+        androidx.core.view.ViewCompat.requestApplyInsets(fab);
     }
 
     /** A screen can install again with a new margin, for example after a rotation. */

@@ -120,6 +120,26 @@
         <item name="strokeWidth">2dp</item>
     </style>
 
+    <!-- K2GO-643: the bar that holds the main action of a screen, below the scroll part, so the action
+         stays on screen with a large font, in landscape and with the keyboard up. All the other content
+         (the header too) goes in the scroll part. ButtonBarLayoutTest checks it. -->
+    <style name="Widget.K2Go.ButtonBar" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/k2go_button_bar_bg</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <!-- The same bar for a step of a linear flow: Back (Widget.K2Go.Button.Text) beside the main action. -->
+    <style name="Widget.K2Go.ButtonBar.Row">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
     <!-- K2GO-385 (PR3): boot-surface button variants. The rootfs download progress (activity_library) lives
          on a fixed light "paper" in BOTH light and dark themes (ADFA-4814), so a theme-coloured button
          (colorPrimary, tuned for the dark night background) would be unreadable there. These keep the app

@@ -170,9 +170,7 @@ public class BackupJobFragment extends Fragment {
         cancel = v.findViewById(R.id.k2go_bj_cancel);
         finish = v.findViewById(R.id.k2go_bj_finish);
         waitCard = v.findViewById(R.id.k2go_bj_wait_card);
-        // ADFA-4947 fixed-width mode: this status line is centred, so variable-width dots slide the
-        // whole label left and right as they grow. Same choice LibraryActivity's boot lines make.
-        statusDots = new org.appdevforall.k2go.util.EllipsisAnimator(status, true);
+        statusDots = new org.appdevforall.k2go.util.EllipsisAnimator(status);
 
         title.setText(getString(isRestore() ? R.string.k2go_br_restore_title : R.string.k2go_br_backup_title));
         sub.setText(getString(isRestore() ? R.string.k2go_br_restore_sub : R.string.k2go_br_backup_sub));

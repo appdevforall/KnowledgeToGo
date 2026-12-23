@@ -39,6 +39,9 @@ public final class EdgeToEdge {
     /** Pad the view's bottom by the navigation-bar inset. */
     public static void padBottom(View v) { apply(v, false, false, false, true, false); }
 
+    /** Pad the view's left and right: in landscape the navigation bar or a cutout can be on a side. */
+    public static void padSides(View v) { apply(v, false, true, true, false, false); }
+
     /** Pad the view on every system-bar edge (top, bottom, and the sides for cutouts/landscape). */
     public static void padAll(View v) { apply(v, true, true, true, true, false); }
 

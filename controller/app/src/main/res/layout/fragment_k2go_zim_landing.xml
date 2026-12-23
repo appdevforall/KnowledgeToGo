@@ -164,28 +164,11 @@
          is selected, so its place in the layout is predictable. -->
     <LinearLayout
         android:id="@+id/k2go_zim_bottombar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        style="@style/Widget.K2Go.ButtonBar">
 
-        <View
+        <Button
+            android:id="@+id/k2go_zim_review"
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/k2go_hairline" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="16dp">
-
-            <Button
-                android:id="@+id/k2go_zim_review"
-                android:layout_width="match_parent"
-                android:layout_height="52dp" />
-        </LinearLayout>
+            android:layout_height="wrap_content" />
     </LinearLayout>
 </LinearLayout>

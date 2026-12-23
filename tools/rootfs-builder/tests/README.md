@@ -43,7 +43,7 @@ Probes: the identity step of the first start, nginx (front page, and an access l
 line with no client address, User-Agent or X-Forwarded-For, K2GO-626), dash-node (`/system/version`,
 `tools/dashboard-smoketest.sh`, `POST /maps/estimate`), the seeded admin accounts
 through dash-node (Kolibri, Calibre-Web, Forgejo), conex-core, Kolibri, Calibre-Web,
-Forgejo and Kiwix (with `../kiwix_old_engine_check.py`, which confirms on the image what
+Forgejo and Kiwix (at least one book, K2GO-685, and `../kiwix_old_engine_check.py`, which confirms on the image what
 `kiwix/old-engine/` checks before the bake, K2GO-659).
 
 Developer kit content (K2GO-657): `../kit_content_check.py` reads over HTTP what the

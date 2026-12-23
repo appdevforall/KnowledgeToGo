@@ -92,7 +92,7 @@ public final class QrSection {
     public void setQrPending(Context ctx, String label) {
         qr.setImageBitmap(null);
         ph.setVisibility(View.VISIBLE);
-        if (phDots == null) phDots = new EllipsisAnimator(ph, true);   // fixed-width: centered, no jiggle
+        if (phDots == null) phDots = new EllipsisAnimator(ph);
         phDots.start(label);
     }
 

@@ -51,6 +51,8 @@ public final class FitToOneLine {
             float target = size(normalPx, width, available, MIN_RATIO);
             if (Math.abs(view.getTextSize() - target) > 0.5f) {
                 view.setTextSize(TypedValue.COMPLEX_UNIT_PX, target);
+                // A layout request during a layout can be lost: the view keeps the height of two lines.
+                view.post(view::requestLayout);
             }
         });
     }
