@@ -1761,5 +1761,6 @@
     <string name="k2go_auth_secure_failed_in_fmt">Застосунку не вдалося підтвердити новий пароль у: %1$s. Заводський пароль там може й далі працювати.</string>
     <string name="k2go_dash_chip_kept_offline">Залишено офлайн: оновлення не перевіряються</string>
     <string name="k2go_dash_chip_not_checked">Ще не перевірено</string>
+    <string name="k2go_connect_no_internet_hint">Якщо телефон повідомляє, що в цій мережі Wi-Fi немає інтернету, виберіть варіант завжди залишатися підключеними.</string>
     <string name="install_error_source">Зараз неможливо завантажити нову систему. Джерело не відповідає, або його файли не пройшли перевірку. Спробуйте ще раз пізніше.</string>
 </resources>

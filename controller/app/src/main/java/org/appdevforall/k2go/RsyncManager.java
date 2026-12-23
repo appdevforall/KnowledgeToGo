@@ -24,6 +24,7 @@ import org.appdevforall.k2go.sync.domain.RsyncProcessMatcher;
 import org.appdevforall.k2go.sync.domain.ShareConfig;
 import org.appdevforall.k2go.sync.domain.SyncCredentialValidator;
 import org.appdevforall.k2go.sync.transport.SecretStore;
+import org.appdevforall.k2go.sync.transport.SenderRoute;
 import org.appdevforall.k2go.sync.transport.TransportEngine;
 
 import java.io.BufferedReader;
@@ -128,7 +129,7 @@ public class RsyncManager implements TransportEngine {
         Handler mainHandler = new Handler(Looper.getMainLooper());
 
         new Thread(() -> {
-            try {
+            try (SenderRoute route = SenderRoute.open(context, hostIp, port)) {
                 File nativeLibDir = new File(context.getApplicationInfo().nativeLibraryDir);
                 File rsyncBin = new File(nativeLibDir, "librsync.so");
             rsyncBinPath = rsyncBin.getAbsolutePath();
@@ -147,7 +148,7 @@ public class RsyncManager implements TransportEngine {
                 secretStore = new SecretStore(secretsDir(context));
                 File passFile = secretStore.writeClientPassword(pass);
 
-                String remoteUrl = RsyncConfig.buildRemoteUrl(user, hostIp, port, config.moduleName);
+                String remoteUrl = RsyncConfig.buildRemoteUrl(user, route.host(), route.port(), config.moduleName);
 
                 // K2GO-549: also filter here, for a sender whose APK has no exclude list.
                 ProcessBuilder pb = new ProcessBuilder(RsyncConfig.withExcludes(RsyncConfig.clientArgs(
@@ -242,7 +243,7 @@ public class RsyncManager implements TransportEngine {
                     }
                 }
 
-                int exitCode = rsyncProcess.waitFor();
+                int exitCode = route.exitCode(rsyncProcess.waitFor());
 
                 secretStore.deleteClientPassword();
 
@@ -310,7 +311,7 @@ public class RsyncManager implements TransportEngine {
         Handler mainHandler = new Handler(Looper.getMainLooper());
 
         new Thread(() -> {
-            try {
+            try (SenderRoute route = SenderRoute.open(context, hostIp, port)) {
                 File nativeLibDir = new File(context.getApplicationInfo().nativeLibraryDir);
                 File rsyncBin = new File(nativeLibDir, "librsync.so");
             rsyncBinPath = rsyncBin.getAbsolutePath();
@@ -328,7 +329,7 @@ public class RsyncManager implements TransportEngine {
                 secretStore = new SecretStore(secretsDir(context));
                 File passFile = secretStore.writeClientPassword(pass);
 
-                String remoteUrl = RsyncConfig.buildRemoteUrl(user, hostIp, port, config.moduleName);
+                String remoteUrl = RsyncConfig.buildRemoteUrl(user, route.host(), route.port(), config.moduleName);
 
                 ProcessBuilder pb = new ProcessBuilder(RsyncConfig.withExcludes(RsyncConfig.dryRunArgs(
                         rsyncBin.getAbsolutePath(), passFile.getAbsolutePath(), remoteUrl, destinationDir),
@@ -349,7 +350,7 @@ public class RsyncManager implements TransportEngine {
                     totalTransferredBytes = RsyncProgress.parseTransferredBytes(line, totalTransferredBytes);
                 }
 
-                int exitCode = rsyncProcess.waitFor();
+                int exitCode = route.exitCode(rsyncProcess.waitFor());
                 secretStore.deleteClientPassword();
 
                 if (isCancelled) {

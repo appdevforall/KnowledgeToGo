@@ -1760,5 +1760,6 @@
     <string name="k2go_auth_secure_failed_in_fmt">L’app non ha potuto confermare una nuova password in: %1$s. La password di fabbrica può ancora funzionare lì.</string>
     <string name="k2go_dash_chip_kept_offline">Mantenuto offline: gli aggiornamenti non vengono cercati</string>
     <string name="k2go_dash_chip_not_checked">Non ancora controllato</string>
+    <string name="k2go_connect_no_internet_hint">Se il telefono segnala che questa rete Wi-Fi non ha accesso a Internet, scegli di restare sempre connesso.</string>
     <string name="install_error_source">Al momento non è possibile scaricare il nuovo sistema. La sorgente non risponde oppure i suoi file non hanno superato la verifica. Riprova più tardi.</string>
 </resources>

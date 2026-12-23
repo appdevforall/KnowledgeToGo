@@ -1778,5 +1778,6 @@
     <string name="k2go_auth_secure_failed_in_fmt">Ohun èlò náà kò lè jẹ́rìí ọ̀rọ̀ìpamọ́ tuntun ní: %1$s. Ọ̀rọ̀ìpamọ́ ilé-iṣẹ́ lè ṣì ṣiṣẹ́ níbẹ̀.</string>
     <string name="k2go_dash_chip_kept_offline">A pa á mọ́ àìsí-íńtánẹ́ẹ̀tì: a kò ṣàyẹ̀wò àwọn àtúnṣe</string>
     <string name="k2go_dash_chip_not_checked">A kò tíì ṣàyẹ̀wò</string>
+    <string name="k2go_connect_no_internet_hint">Bí fóònù rẹ bá sọ pé Wi-Fi yìí kò ní íńtánẹ́ẹ̀tì, yan láti máa wà ní ìsopọ̀ nígbà gbogbo.</string>
     <string name="install_error_source">A kò lè gba ètò tuntun sílẹ̀ báyìí. Orísun náà kò dáhùn, tàbí àwọn fáìlì rẹ̀ kò yege nínú àyẹ̀wò. Gbìyànjú lẹ́ẹ̀kan sí i nígbà mìíràn.</string>
 </resources>

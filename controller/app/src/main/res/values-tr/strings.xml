@@ -1759,5 +1759,6 @@
     <string name="k2go_auth_secure_failed_in_fmt">Uygulama şurada yeni parolayı doğrulayamadı: %1$s. Orada fabrika parolası hâlâ çalışabilir.</string>
     <string name="k2go_dash_chip_kept_offline">Çevrimdışı tutuluyor: güncellemeler denetlenmiyor</string>
     <string name="k2go_dash_chip_not_checked">Henüz denetlenmedi</string>
+    <string name="k2go_connect_no_internet_hint">Telefonunuz bu Wi-Fi ağında internet olmadığını söylerse her zaman bağlı kalmayı seçin.</string>
     <string name="install_error_source">Yeni sistem şu anda indirilemiyor. Kaynak yanıt vermiyor veya dosyaları denetimden geçmedi. Daha sonra tekrar deneyin.</string>
 </resources>

@@ -151,7 +151,7 @@ public class SetupLibraryActivity extends AppCompatActivity implements org.appde
             org.appdevforall.k2go.feedback.presentation.FeedbackFab.installOnWizard(this, "getmore");
             WizardHelpButton.installOn(this);
         } else {
-            org.appdevforall.k2go.feedback.presentation.FeedbackFab.installOn(this, "getmore");
+            org.appdevforall.k2go.feedback.presentation.FeedbackFab.installAboveButtonBar(this, "getmore");
         }
         // ADFA-5023: read reinstall mode from the intent every onCreate (survives a config-change
         // recreation) so the wizard's final install wipes first.

@@ -1491,6 +1491,9 @@ public final class InstallService extends Service {
             org.appdevforall.k2go.env.ServerLifecycleReconciler reconciler =
                     org.appdevforall.k2go.env.ServerLifecycleReconciler.get();
             reconciler.setUserWantsOn(this, true);
+            // K2GO-671: the random passwords of the new box are due. Stored before SUCCESS, so a process
+            // death from here on keeps the job; FreshBoxPasswords does it when each service answers.
+            org.appdevforall.k2go.auth.data.FreshBoxPasswords.arm(this);
             InstallProgressRepository.get().postSuccess();
             reconciler.requestReconcileNow(this::teardown);
             return;

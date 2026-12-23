@@ -107,9 +107,9 @@ public class SyncStateViewModel extends ViewModel {
             // Cancelled, or a newer scan replaced this probe, while waiting. Not the repo phase: it is
             // posted async, so this thread can still read the IDLE before CONNECTING.
             if (pendingCreds != creds) return;
-            // ADFA-4496: pin this app's sockets (incl. the native rsync child) to the local network
-            // that reaches the host, so the probe/dry-run/transfer don't fail when the only network
-            // (Wi-Fi/hotspot) is flagged "no internet" and Android gives the app no default network.
+            // ADFA-4496: pin this app's sockets to the local network that reaches the host, so the probe
+            // does not fail when the only network (Wi-Fi/hotspot) is flagged "no internet" and Android
+            // gives the app no default network. The rsync runs have their own SenderRoute (K2GO-661).
             WifiNetworkBinder.bindToHostNetwork(appCtx, creds.ip);
 
             // A pull start is its own run of checks: it may use one direct-link repair (K2GO-587).

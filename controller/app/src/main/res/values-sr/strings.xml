@@ -1773,5 +1773,6 @@
     <string name="k2go_auth_secure_failed_in_fmt">Апликација није могла да потврди нову лозинку у: %1$s. Фабричка лозинка тамо и даље може да ради.</string>
     <string name="k2go_dash_chip_kept_offline">Задржано офлајн: ажурирања се не проверавају</string>
     <string name="k2go_dash_chip_not_checked">Још није проверено</string>
+    <string name="k2go_connect_no_internet_hint">Ако телефон јави да ова Wi-Fi мрежа нема интернет, изаберите да увек останете повезани.</string>
     <string name="install_error_source">Нови систем тренутно не може да се преузме. Извор не одговара или његове датотеке нису прошле проверу. Покушајте поново касније.</string>
 </resources>

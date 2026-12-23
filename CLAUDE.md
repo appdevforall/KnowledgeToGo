@@ -370,6 +370,15 @@ Each known failure names its cause and the phone that must act.
   Retry keeps the pairing code until it is refused or the share stops (`SyncListener.onFailed`).
   Next: PR 3 (status channel, decisions D1 to D3 and D6 taken on 2026-12-04).
 
+**Slice (K2GO-661): route of each rsync run (`sync/transport/SenderRoute`)**
+A bind of the app process to a Network does not pass to a child process, so Android routes rsync by
+the default network: mobile data, when the Wi-Fi of the sender has no internet.
+
+- `SenderRoute`: open one per rsync run, dial its `host()` and `port()`, close it at the end. It is
+  direct when the default network reaches the sender, else a loopback `ShareRelay` on the Wi-Fi.
+  `SenderRouteTest` fails when an rsync run dials the sender address itself.
+- `SenderReach` opens its check on the Network that reaches the sender (`WifiNetworkBinder`).
+
 **Slice: screensaver (`org.appdevforall.k2go.screensaver`)**
 A phone that runs as a server keeps its screen on for hours: after an idle time with the app in
 front, a dark moving drawing covers the screen against burn-in. It never locks the phone.
@@ -497,6 +506,25 @@ fill script: `tools/rootfs-mirror/sync-rootfs-mirror.sh`.
 - `proot/data/ResetScript`: the block of the terminal command `iiab --reset`. It gets and reads the
   Debian base before the wipe, and shows SUCCESS only when the setup ends with no error. The
   `TMPDIR` inside Debian has one source: `ProotEnvironment.GUEST_TMPDIR`. Unit-tested.
+
+**Slice (K2GO-671): random passwords of a fresh box with no screen (`auth`)**
+After a fresh install the box gets its random passwords also under the screensaver, after a relaunch
+or after a process death. The screen only shows the result.
+
+- `auth/domain/`: `FreshBoxSecuring` (when a service may be asked: its Home probe of this box run;
+  the probe waits 30 s to 8 min, 5 probes; sign-ins after every answer; what a status means) and
+  `FreshBoxLedger` (due services and the result for the screen). Pure JVM, unit-tested.
+- `auth/data/FreshBoxStore`: SharedPreferences "fresh_box_passwords", the one record of "still due".
+  `auth/data/FreshBoxPasswords`: the app-scoped owner. It runs on the reconciler tick
+  (`ServerStateRepository`), reads `PlatformEvidence.lastSince` (the answers of this box run) and
+  starts a new run only on a new launch (`EnvironmentProgress.launches()`).
+- **Seams:** `InstallService.finishSuccess` arms it (stored before SUCCESS), `IIABApplication`
+  starts it, `LibraryActivity.maybeCheckAuthNotice` shows the result
+  (`AuthNoticeController.showFreshBoxResult`). The screen latch `provisionedThisRun` is removed.
+- `forgejo/domain/RepoOffer` (pure, unit-tested): install, update, blocked or no answer, from one
+  password check in the box; "no answer" is never read as a refused password.
+  `forgejo/presentation/`: `ForgejoReposViewModel` asks one time per screen, `ForgejoReposSection` shows
+  the wait and the result in `ModuleDetailFragment`.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above

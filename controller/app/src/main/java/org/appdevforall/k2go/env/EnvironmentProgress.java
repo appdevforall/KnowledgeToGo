@@ -45,6 +45,10 @@ public final class EnvironmentProgress {
      */
     private static volatile boolean preparingLaunch = false;
 
+    /** K2GO-671: how many launches this process made. A new value is a new box start; a box that only
+     *  missed one liveness poll keeps its value. */
+    private static final java.util.concurrent.atomic.AtomicLong LAUNCHES = new java.util.concurrent.atomic.AtomicLong();
+
     private EnvironmentProgress() {
     }
 
@@ -56,6 +60,12 @@ public final class EnvironmentProgress {
     public static void launched() {
         lastSignOfLifeMs = SystemClock.elapsedRealtime();
         preparingLaunch = false;
+        LAUNCHES.incrementAndGet();
+    }
+
+    /** K2GO-671: the number of the last launch in this process (0 = none yet). */
+    public static long launches() {
+        return LAUNCHES.get();
     }
 
     /** The environment produced output: it is still moving. */

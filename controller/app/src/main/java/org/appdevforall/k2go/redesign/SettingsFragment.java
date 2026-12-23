@@ -74,7 +74,7 @@ public class SettingsFragment extends Fragment {
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_hotspot), getString(R.string.k2go_settings_hotspot_sub), null, v -> openSub("hotspot"));
         SettingsUi.row(ctx, list, getString(R.string.k2go_settings_advanced), getString(R.string.k2go_settings_advanced_sub), null, v -> openSub("advanced"));
 
-        buildFooter(ctx, footer);
+        buildFooter(ctx, list, footer);
         return root;
     }
 
@@ -133,14 +133,15 @@ public class SettingsFragment extends Fragment {
         }
     }
 
-    private void buildFooter(Context ctx, LinearLayout footer) {
+    /** The note scrolls with the list; the pinned bar holds only the button. */
+    private void buildFooter(Context ctx, LinearLayout list, LinearLayout footer) {
         TextView note = new TextView(ctx);
         note.setText(getString(R.string.k2go_settings_running_note));
         note.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
         note.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_muted));
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, -2);
-        np.bottomMargin = SettingsUi.dp(ctx, 8);
-        footer.addView(note, np);
+        np.topMargin = SettingsUi.dp(ctx, 8);
+        list.addView(note, np);
 
         // ADFA-5346: destructive button via the shared M3 style (overlay points at Widget.K2Go.Button.
         // Destructive — no color/recipe duplicated in code). Shape/size/clay outline all come from the style.

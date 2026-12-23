@@ -91,7 +91,6 @@ public class LibraryHomeFragment extends Fragment {
     /** Shown instead of a button while the app is doing something the user cannot press. */
     private View homeStatusSpinner;
     private LinearLayout cardsHost;
-    private View getMoreFooter;
 
     /** Material 3 breakpoint: >= 600dp wide → medium/expanded (3 columns + nav rail). */
     private static final int MEDIUM_MIN_DP = 600;
@@ -165,9 +164,12 @@ public class LibraryHomeFragment extends Fragment {
         populateCards();
 
         cardsHost = root.findViewById(R.id.k2go_cards);
-        getMoreFooter = root.findViewById(R.id.k2go_get_more_footer);
-        root.findViewById(R.id.k2go_get_more).setOnClickListener(v -> openGetMore());
-        root.findViewById(R.id.k2go_manage).setOnClickListener(v -> openContentManager());
+        TextView getMore = root.findViewById(R.id.k2go_get_more);
+        TextView manage = root.findViewById(R.id.k2go_manage);
+        getMore.setOnClickListener(v -> openGetMore());
+        manage.setOnClickListener(v -> openContentManager());
+        org.appdevforall.k2go.ui.text.FitToOneLine.apply(getMore);
+        org.appdevforall.k2go.ui.text.FitToOneLine.apply(manage);
         relayout();
         return root;
     }
@@ -179,10 +181,10 @@ public class LibraryHomeFragment extends Fragment {
     }
 
     /**
-     * ADFA-4799: lay out by window width (not orientation). Compact (&lt; 600dp) = 2 columns +
-     * pinned "Get more" footer; medium/expanded (&gt;= 600dp) = 3 columns with "Get more" as the
-     * last grid cell. The card is fixed-height with an autosizing 2-line title, so the grid stays
-     * balanced under any translation.
+     * ADFA-4799: lay out by window width (not orientation). Compact (&lt; 600dp) = 2 columns;
+     * medium/expanded (&gt;= 600dp) = 3 columns. "Get more" and "Manage" stay in the pinned bar at every
+     * width (K2GO-643): as the last grid cells they were off screen on a phone in landscape. The card is
+     * fixed-height with an autosizing 2-line title, so the grid stays balanced under any translation.
      */
     // ADFA-4958: build the experience list, dropping modules the user hid from Home (Restore lives
     // in Module management). Rebuilt on a Hide from the action sheet.
@@ -255,13 +257,11 @@ public class LibraryHomeFragment extends Fragment {
     private void relayout() {
         if (cardsHost == null || !isAdded()) return;
         int columns = getResources().getConfiguration().screenWidthDp >= MEDIUM_MIN_DP ? 3 : 2;
-        boolean getMoreInGrid = columns >= 3;
-        if (getMoreFooter != null) getMoreFooter.setVisibility(getMoreInGrid ? View.GONE : View.VISIBLE);
-        buildCards(getLayoutInflater(), cardsHost, columns, getMoreInGrid);
+        buildCards(getLayoutInflater(), cardsHost, columns);
         refreshStatuses();
     }
 
-    private void buildCards(LayoutInflater inflater, LinearLayout host, int columns, boolean getMoreInGrid) {
+    private void buildCards(LayoutInflater inflater, LinearLayout host, int columns) {
         host.removeAllViews();
         final int cardH = getResources().getDimensionPixelSize(R.dimen.k2go_card_height);
 
@@ -284,11 +284,6 @@ public class LibraryHomeFragment extends Fragment {
             }
             applyState(c, c.state);   // keep the live status across a relayout
             cells.add(card);
-        }
-        if (getMoreInGrid) {
-            // ADFA-4799: the footer actions fold into the grid as the last cells on wide screens.
-            cells.add(makeActionCell(cardH, getString(R.string.k2go_get_more), v -> openGetMore()));
-            cells.add(makeActionCell(cardH, getString(R.string.k2go_manage), v -> openContentManager()));
         }
 
         int i = 0, n = cells.size();
@@ -314,24 +309,6 @@ public class LibraryHomeFragment extends Fragment {
                 row.addView(spacer, sp);
             }
         }
-    }
-
-    /** Card-shaped footer-action cell used as a last grid cell in medium/expanded (Get more, Manage). */
-    private View makeActionCell(int cardH, CharSequence label, View.OnClickListener onClick) {
-        TextView t = new TextView(requireContext());
-        t.setText(label);
-        t.setGravity(Gravity.CENTER);
-        t.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge);
-        t.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_teal));
-        t.setBackgroundResource(R.drawable.k2go_getmore_bg);
-        t.setClickable(true);
-        t.setFocusable(true);
-        t.setOnClickListener(onClick);
-        int m = Math.round(getResources().getDisplayMetrics().density * 8);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, cardH);
-        lp.setMargins(m, m, m, m);
-        t.setLayoutParams(lp);
-        return t;
     }
 
     private void openGetMore() {

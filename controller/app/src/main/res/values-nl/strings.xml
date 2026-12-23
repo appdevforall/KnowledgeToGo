@@ -1759,5 +1759,6 @@
     <string name="k2go_auth_secure_failed_in_fmt">De app kon een nieuw wachtwoord niet bevestigen bij: %1$s. Daar kan het fabriekswachtwoord nog werken.</string>
     <string name="k2go_dash_chip_kept_offline">Offline gehouden: er wordt niet naar updates gezocht</string>
     <string name="k2go_dash_chip_not_checked">Nog niet gecontroleerd</string>
+    <string name="k2go_connect_no_internet_hint">Als je telefoon meldt dat deze wifi geen internet heeft, kies dan om altijd verbonden te blijven.</string>
     <string name="install_error_source">Het nieuwe systeem kan nu niet worden gedownload. De bron reageert niet, of de bestanden zijn niet door de controle gekomen. Probeer het later opnieuw.</string>
 </resources>

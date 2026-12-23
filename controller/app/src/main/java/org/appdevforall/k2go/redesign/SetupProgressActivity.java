@@ -147,6 +147,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         cancel.setOnClickListener(v -> { redirectCancelled = true; cancelRedirect(); render(); });
 
         Button detailBackBtn = findViewById(R.id.k2go_sp_back);
+        Button detailRetryBtn = findViewById(R.id.k2go_sp_detail_retry);
         Button detailRunBgBtn = findViewById(R.id.k2go_sp_detail_finish);
         // K2GO-434 (slice 6): the detail host owns opening a row's detail over the index, the detail
         // action bar (its button defaults included), and the return to the index. The actions a bar can
@@ -158,7 +159,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             @Override public void retryForgejoSeed() { SetupProgressActivity.this.retryForgejoSeed(); }
             @Override public void confirmCancelModule() { SetupProgressActivity.this.confirmCancelModule(); }
             @Override public void moduleRetryStarted() { pipeline.moduleRetryStarted(); }
-        }, indexScroll, detailRoot, detailBackBtn, detailRunBgBtn);
+        }, indexScroll, detailRoot, detailBackBtn, detailRetryBtn, detailRunBgBtn);
 
         // ADFA-4842: own a ServerController so the index can restart the server after a module batch
         // (it was pdsm-stopped for the runroles) and keep ServerStateRepository fresh so the start
@@ -698,6 +699,13 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 show(finishBtn, false); show(finishNote, false); show(redirect, false); show(cancel, false);
                 break;
         }
+        showIndexBar();
+    }
+
+    /** K2GO-643: an empty bar would leave its line and its space on the screen. */
+    private void showIndexBar() {
+        show(findViewById(R.id.k2go_sp_index_bar), finishBtn.getVisibility() == View.VISIBLE
+                || runBgBtn.getVisibility() == View.VISIBLE || cancel.getVisibility() == View.VISIBLE);
     }
 
     /** ADFA-5011: dedicated render for a dashboard rebuild — one row + a status line driven by
@@ -784,6 +792,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 show(redirect, false); show(cancel, false);
                 break;
         }
+        showIndexBar();
     }
 
     /** K2GO-647: the row view of one key, empty and with no click action. The builder fills it. */

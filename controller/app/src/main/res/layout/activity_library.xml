@@ -7,8 +7,10 @@
 
     <!-- ADFA-4799: rail (leading) + content. The rail is shown and the bottom bar hidden in
          medium/expanded (>= 600dp wide); the reverse in compact. Toggled at runtime by width in
-         LibraryActivity, so rotation never recreates the activity (the boot gate is preserved). -->
+         LibraryActivity, so rotation never recreates the activity (the boot gate is preserved).
+         K2GO-643: this row clears the system bars on both sides, so the rail does not add its own. -->
     <LinearLayout
+        android:id="@+id/k2go_shell"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="horizontal">
@@ -22,6 +24,7 @@
             app:elevation="0dp"
             app:labelVisibilityMode="labeled"
             app:menuGravity="center"
+            app:paddingStartSystemWindowInsets="false"
             app:itemIconTint="@color/k2go_nav_item"
             app:itemTextColor="@color/k2go_nav_item"
             app:menu="@menu/bottom_nav_k2go" />

@@ -83,6 +83,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
+            android:baselineAligned="false"
             android:orientation="horizontal"
             android:visibility="gone">
 
@@ -90,7 +91,7 @@
                 android:id="@+id/k2go_zprep_pause"
                 style="@style/Widget.K2Go.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
                 android:text="@string/k2go_dl_pause" />
@@ -99,7 +100,7 @@
                 android:id="@+id/k2go_zprep_cancel"
                 style="@style/Widget.K2Go.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/k2go_zim_notif_cancel"
                 android:textColor="@color/k2go_ink" />

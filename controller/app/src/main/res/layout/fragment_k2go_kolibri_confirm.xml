@@ -9,51 +9,11 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingLeft="12dp"
-        android:paddingRight="20dp"
-        android:paddingTop="12dp">
-
-        <ImageView
-            android:id="@+id/k2go_kconf_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:padding="8dp"
-            android:src="@drawable/ic_arrow_left"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/k2go_back" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:text="@string/k2go_zim_confirm_title"
-            android:textAppearance="?attr/textAppearanceHeadlineMedium"
-            android:textColor="@color/k2go_ink" />
-    </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginTop="4dp"
-        android:text="@string/k2go_kolibri_confirm_sub"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="@color/k2go_muted" />
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingTop="16dp">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -61,56 +21,95 @@
             android:orientation="vertical">
 
             <LinearLayout
-                android:id="@+id/k2go_kconf_breakdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="12dp"
+                android:paddingRight="20dp"
+                android:paddingTop="12dp">
+
+                <ImageView
+                    android:id="@+id/k2go_kconf_back"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_arrow_left"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/k2go_back" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/k2go_zim_confirm_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="@color/k2go_ink" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/k2go_kconf_fits"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:padding="12dp"
-                android:textAppearance="?attr/textAppearanceBodyMedium" />
-
-            <!-- ADFA-4954: why the forward action is doing what it is doing — checking,
-                 not installed, needs the box started, damaged, busy. Its own view rather
-                 than reusing the fit banner: the size-versus-free-space verdict is the one
-                 thing this screen exists to state, and overwriting it removed it.
-                 The text is set from the dispatcher's answer, so it starts empty. -->
-            <TextView
-                android:id="@+id/k2go_kconf_live_note"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:padding="12dp"
-                android:background="@drawable/k2go_info_bg"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/k2go_kolibri_confirm_sub"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/k2go_info_ink"
-                android:visibility="gone" />
+                android:textColor="@color/k2go_muted" />
 
-            <TextView
-                android:id="@+id/k2go_kconf_takes"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/k2go_kolibri_takes_body"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="@color/k2go_muted" />
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:paddingTop="16dp">
+
+                <LinearLayout
+                    android:id="@+id/k2go_kconf_breakdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/k2go_kconf_fits"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:padding="12dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <!-- ADFA-4954: why the forward action is doing what it is doing — checking,
+                     not installed, needs the box started, damaged, busy. Its own view rather
+                     than reusing the fit banner: the size-versus-free-space verdict is the one
+                     thing this screen exists to state, and overwriting it removed it.
+                     The text is set from the dispatcher's answer, so it starts empty. -->
+                <TextView
+                    android:id="@+id/k2go_kconf_live_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:padding="12dp"
+                    android:background="@drawable/k2go_info_bg"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/k2go_info_ink"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/k2go_kconf_takes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/k2go_kolibri_takes_body"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/k2go_muted" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@color/surface_card"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="16dp">
+    <LinearLayout style="@style/Widget.K2Go.ButtonBar">
 
         <Button
             android:id="@+id/k2go_kconf_confirm"

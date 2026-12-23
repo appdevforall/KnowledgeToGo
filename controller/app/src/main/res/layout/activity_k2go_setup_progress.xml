@@ -6,115 +6,122 @@
     android:layout_height="match_parent"
     android:background="@color/k2go_paper">
 
-    <ScrollView
+    <LinearLayout
         android:id="@+id/k2go_sp_index"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:orientation="vertical">
 
-        <LinearLayout
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/k2go_setup_progress_title"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:textColor="@color/k2go_ink" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <View
-                    android:id="@+id/k2go_sp_dot"
-                    android:layout_width="10dp"
-                    android:layout_height="10dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@drawable/k2go_dot" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
                 <TextView
-                    android:id="@+id/k2go_sp_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/k2go_setup_progress_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="@color/k2go_ink" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/k2go_setup_starting"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/k2go_sp_dot"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/k2go_dot" />
+
+                    <TextView
+                        android:id="@+id/k2go_sp_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/k2go_setup_starting"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/k2go_ink" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/k2go_sp_context"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/k2go_setup_context"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/k2go_muted" />
+
+                <LinearLayout
+                    android:id="@+id/k2go_sp_sections"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/k2go_sp_redirect"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/k2go_setup_redirect"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/k2go_ink" />
+                    android:textColor="@color/k2go_leaf"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/k2go_sp_finish_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/k2go_setup_finish_note"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/k2go_muted"
+                    android:visibility="gone" />
             </LinearLayout>
+        </ScrollView>
 
-            <TextView
-                android:id="@+id/k2go_sp_context"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="@string/k2go_setup_context"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="@color/k2go_muted" />
-
-            <LinearLayout
-                android:id="@+id/k2go_sp_sections"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="vertical" />
-
-            <TextView
-                android:id="@+id/k2go_sp_redirect"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/k2go_setup_redirect"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/k2go_leaf"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/k2go_sp_cancel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                android:padding="12dp"
-                android:text="@string/k2go_setup_cancel"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/k2go_teal"
-                android:textStyle="bold"
-                android:visibility="gone" />
+        <!-- One button at a time; the bar is hidden while the run offers no action. -->
+        <LinearLayout
+            android:id="@+id/k2go_sp_index_bar"
+            style="@style/Widget.K2Go.ButtonBar"
+            android:visibility="gone">
 
             <Button
                 android:id="@+id/k2go_sp_finish"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
-                android:text="@string/k2go_zim_finish"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/k2go_sp_finish_note"
-                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/k2go_setup_finish_note"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="@color/k2go_muted"
+                android:text="@string/k2go_zim_finish"
                 android:visibility="gone" />
 
             <Button
                 android:id="@+id/k2go_sp_runbg"
                 style="@style/Widget.K2Go.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="wrap_content"
                 android:text="@string/k2go_zim_run_bg"
                 android:visibility="gone" />
+
+            <Button
+                android:id="@+id/k2go_sp_cancel"
+                style="@style/Widget.K2Go.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/k2go_setup_cancel"
+                android:visibility="gone" />
         </LinearLayout>
-    </ScrollView>
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/k2go_sp_detail"
@@ -130,28 +137,33 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="16dp">
+        <!-- Back beside the one action of the detail: Retry after a failure, else Cancel or Run in
+             background (SetupDetailHost). -->
+        <LinearLayout style="@style/Widget.K2Go.ButtonBar.Row">
 
             <Button
                 android:id="@+id/k2go_sp_back"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="@string/k2go_setup_back" />
+                style="@style/Widget.K2Go.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/k2go_back_link" />
+
+            <Button
+                android:id="@+id/k2go_sp_detail_retry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/k2go_home_retry"
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/k2go_sp_detail_finish"
                 style="@style/Widget.K2Go.Button.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/k2go_zim_finish" />
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/k2go_zim_run_bg" />
         </LinearLayout>
     </LinearLayout>
 
