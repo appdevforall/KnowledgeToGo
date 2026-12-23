@@ -29,11 +29,11 @@ import org.appdevforall.k2go.auth.data.PasswordRepositoryImpl;
 import org.appdevforall.k2go.auth.data.SecurePasswordsRequests;
 import org.appdevforall.k2go.auth.domain.AuthNotice;
 import org.appdevforall.k2go.auth.domain.AuthServices;
+import org.appdevforall.k2go.auth.domain.FreshBoxLedger;
 import org.appdevforall.k2go.auth.domain.PasswordRepository;
 import org.appdevforall.k2go.auth.domain.PasswordState;
 import org.appdevforall.k2go.auth.domain.SecureOutcome;
 import org.appdevforall.k2go.auth.domain.SecurePasswordsFlow;
-import org.appdevforall.k2go.auth.domain.SecurePasswordsUseCase;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
 import org.appdevforall.k2go.dashboard.presentation.DashUpdateFailureDialog;
 import org.appdevforall.k2go.redesign.UpdateStatusCache;
@@ -76,42 +76,21 @@ public final class AuthNoticeController {
         return w == null ? new ArrayList<>() : w;
     }
 
-    /** K2GO-649. For a fresh box: set a random password for every service still on the factory
-     *  default, then say so. K2GO-658: the box must be new enough (the version is read from its files),
-     *  and the card "Your box is protected" shows only when every service CONFIRMED its new password.
-     *  Below the minimum nothing is tried and the normal reminder shows. A box that is already off the
-     *  factory default is left alone and no dialog is shown. Call it once, when the box first turns
-     *  ready after its install (LibraryActivity). */
-    public static void provisionRandomize(@NonNull FragmentActivity act, @NonNull Runnable openAuthentication) {
-        gatherStates(act, (states, unanswered) -> {
-            final List<String> factory = new ArrayList<>();
-            for (PasswordState st : states) if (st.usesFactoryPassword()) factory.add(st.service);
-            // Not tried, but not known to be safe either: the card must not cover them.
-            final List<String> untried = new ArrayList<>(unanswered);
-            untried.addAll(SecurePasswordsUseCase.notKnownSafe(states));
-            // A service that rejects the stored password has its own notice, and the card must not cover it.
-            final AuthNotice mismatch = AuthNotice.decide(states, true);
-            if (factory.isEmpty() && untried.isEmpty()) {   // nothing to change
-                show(act, mismatch, openAuthentication);
-                return;
-            }
-            SecurePasswords.belowMinimum(act, below -> {
-                if (below) {
-                    // No press and no consent for an update: the reminder explains and the user decides.
-                    show(act, AuthNotice.decide(states, new FactoryReminderStore(act).isOff()), openAuthentication);
-                    return;
-                }
-                final ContextThemeWrapper ctx = new ContextThemeWrapper(act, R.style.Theme_K2Go);
-                final BrandDialog.Handle working = factory.isEmpty() ? null : workingDialog(ctx);
-                SecurePasswordsRequests.of(act).flow().randomize(factory, outcome -> {
-                    if (act.isFinishing() || act.isDestroyed()) return;   // its dialog went with the window
-                    if (working != null) working.dismiss();
-                    final SecureOutcome all = outcome.withUnasked(untried);
-                    if (all.allConfirmed() && mismatch.kind != AuthNotice.Kind.NONE) show(act, mismatch, openAuthentication);
-                    else showSecureResult(act, ctx, all, openAuthentication, true);
-                });
-            });
-        });
+    /** K2GO-671. The result of the fresh-box job (FreshBoxPasswords), which set the random passwords
+     *  with no screen. K2GO-658: the card "Your box is protected" shows only when every service CONFIRMED
+     *  its new password; a service that rejects the stored password has its own notice, and the card
+     *  must not cover it. Call it when Home turns "Ready" (LibraryActivity). */
+    public static void showFreshBoxResult(@NonNull FragmentActivity act, @NonNull FreshBoxLedger.Outcome o,
+                                          @NonNull Runnable openAuthentication) {
+        final List<PasswordState> mismatch = new ArrayList<>();
+        for (String s : o.mismatch) mismatch.add(new PasswordState(s, PasswordState.Sync.MISMATCH, null));
+        final AuthNotice notice = AuthNotice.decide(mismatch, true);
+        final boolean changes = !o.secure.confirmed.isEmpty() || !o.secure.notConfirmed.isEmpty();
+        if (!changes || (o.secure.allConfirmed() && notice.kind != AuthNotice.Kind.NONE)) {
+            show(act, notice, openAuthentication);
+            return;
+        }
+        showSecureResult(act, new ContextThemeWrapper(act, R.style.Theme_K2Go), o.secure, openAuthentication, true);
     }
 
     private static BrandDialog.Handle workingDialog(Context ctx) {

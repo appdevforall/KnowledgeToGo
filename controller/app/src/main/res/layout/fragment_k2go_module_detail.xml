@@ -147,6 +147,32 @@
         android:layout_marginRight="20dp"
         android:layout_marginTop="8dp" />
 
+    <!-- K2GO-671: the wait for the box answer, in the place of the button that comes after it. -->
+    <LinearLayout
+        android:id="@+id/k2go_moddet_wait"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/k2go_auth_pw_working"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/k2go_muted" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:indeterminate="true"
+            android:importantForAccessibility="no"
+            app:trackColor="@color/k2go_teal_tonal" />
+    </LinearLayout>
+
     <Button
         android:id="@+id/k2go_moddet_install_now"
         style="@style/Widget.K2Go.Button.Outlined"

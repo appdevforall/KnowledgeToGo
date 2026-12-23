@@ -14,7 +14,7 @@ import {
 } from './credentials';
 import { login as kolibriLogin, KolibriAuthError } from './kolibri.session';
 import { login as forgejoLogin, ForgejoAuthError } from './forgejo.session';
-import { forgejoStatus } from './forgejo.status';
+import { forgejoAdminExists } from './forgejo.status';
 import { verifyCalibreCredentials } from './books.query';
 
 /** The shortest admin password K2Go takes. With hasLetterAndDigit it is the whole rule: simple to
@@ -124,10 +124,7 @@ export const probeLogin: Probe = async (service, cred) => {
 /** Is the admin account present in Forgejo or Calibre-Web? Asked only after a rejected sign-in. null = could not
  *  tell: the caller keeps 'rejected', so a real changed password is never hidden. */
 async function accountPresent(service: ServiceName, username: string): Promise<boolean | null> {
-    if (service === 'forgejo') {
-        const s = await forgejoStatus();   // owns the "admin exists" fact (public GET /users/{admin})
-        return s.reachable ? s.adminExists : null;
-    }
+    if (service === 'forgejo') return forgejoAdminExists();
     if (service !== 'calibre') return null;   // Kolibri answers it in the sign-in itself (above)
     const code = await exitCode(calibrePython(), ['-c', CALIBRE_HAS, CALIBRE_DB], { K2GO_USER: username });
     return code === 0 ? true : code === 3 ? false : null;

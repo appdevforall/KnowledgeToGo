@@ -191,9 +191,8 @@ public final class ModuleActionSheet {
                 content.addView(about);
                 // K2GO-449: an installed content module's update action comes from the ModuleActions
                 // registry. A plain entry (code_addons, code_assets) shows its row now; a gated entry
-                // (forgejo "Update repos") checks its gate off the main thread and, if it passes and the
-                // sheet is still up, inserts the row after About. The module detail screen keeps Forgejo's
-                // richer install-repos / blocked flow.
+                // (forgejo "Update repos") checks its gate off the main thread and, if it passes,
+                // enables the row. The module detail screen keeps Forgejo's richer install-repos / blocked flow.
                 final ModuleActions.InstalledAction ia = ModuleActions.installed(key);
                 final ModuleActions.Gate gate = ia == null ? null : ia.gate;
                 if (ia != null && gate == null) {
@@ -202,15 +201,18 @@ public final class ModuleActionSheet {
                     org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(urow);   // K2GO-588
                     content.addView(urow);
                 } else if (ia != null) {
-                    final LinearLayout host = content;
+                    // K2GO-671: the answer can take 9 s or more on a slow phone. The row is there from the
+                    // start, dim and disabled, so that the other rows do not move under a finger.
+                    final View arow = row(ctx, ia.iconRes, act.getString(ia.labelRes),
+                            Emphasis.ACCENT, null, false, v -> ia.handler.run(act, v));
+                    arow.setEnabled(false);
+                    arow.setAlpha(0.5f);
+                    content.addView(arow);
                     org.appdevforall.k2go.util.AppExecutors.get().io().execute(() -> {
-                        if (!gate.canShow()) return;
+                        if (!gate.canRun()) return;
                         act.runOnUiThread(() -> {
-                            if (!dlg.isShowing()) return;
-                            View arow = row(ctx, ia.iconRes, act.getString(ia.labelRes),
-                                    Emphasis.ACCENT, null, false, v -> ia.handler.run(act, v));
+                            arow.setEnabled(true);
                             org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(arow);   // K2GO-588
-                            host.addView(arow, host.indexOfChild(about) + 1);
                         });
                     });
                 }

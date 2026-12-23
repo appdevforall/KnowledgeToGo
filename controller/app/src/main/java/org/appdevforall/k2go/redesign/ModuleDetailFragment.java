@@ -153,50 +153,12 @@ public class ModuleDetailFragment extends Fragment {
                 }
                 if (isInstalled) {
                     addStatus(statusRow, K2GoStatusBadge.create(requireContext(), getString(R.string.k2go_mod_phase_done), R.color.k2go_leaf));
-                    // K2GO-422: an installed Forgejo can still be missing its example repos (installed
-                    // with the opt-in off, or a seed that never completed). Offer "Install repos" when
-                    // the box status says the forge is manageable and has no repos yet. Read the status
-                    // off the main thread; a null read (box not ready) or repos already present offers
-                    // nothing, and an admin we cannot authenticate shows a blocked note.
+                    // K2GO-422: an installed Forgejo can still be missing its example repos, or can update them.
                     if (isForgejo) {
-                        org.appdevforall.k2go.util.AppExecutors.get().io().execute(() -> {
-                            final org.appdevforall.k2go.forgejo.data.ForgejoStatusClient.Status st =
-                                    new org.appdevforall.k2go.forgejo.data.ForgejoStatusClient().fetch();
-                            root.post(() -> {
-                                if (!isAdded() || st == null) return;
-                                if (st.canInstallRepos()) {
-                                    installNowBtn.setText(R.string.k2go_forgejo_install_repos);
-                                    installNowBtn.setOnClickListener(v -> {
-                                        // Get More style: bank the seed, start the foreground service, and
-                                        // hand off to the tasks index (SetupProgressActivity), which tracks
-                                        // the running seed to completion (EXTRA_FORGEJO_SEED).
-                                        org.appdevforall.k2go.forgejo.data.ForgejoInstallPrefs.bankSeed(requireContext(), true);
-                                        // force: this is an intentional re-seed; do not let a prior seed's
-                                        // leftover "done" status short-circuit it (K2GO-422).
-                                        org.appdevforall.k2go.forgejo.presentation.ForgejoSeedService.start(requireContext(), true);
-                                        startActivity(new android.content.Intent(requireContext(), SetupProgressActivity.class)
-                                                .putExtra(SetupProgressActivity.EXTRA_FORGEJO_SEED, true));
-                                    });
-                                    installNowBtn.setVisibility(View.VISIBLE);
-                                } else if (st.blocked()) {
-                                    addStatus(statusRow, K2GoStatusBadge.create(requireContext(),
-                                            getString(R.string.k2go_forgejo_repos_blocked), R.color.k2go_amber_text));
-                                } else if (st.canUpdateRepos()) {
-                                    // K2GO-422: manageable + repos present -> offer a non-destructive refresh. Minimal
-                                    // inline progress (a label + an indeterminate bar) reusing the dashboard
-                                    // update idiom; no service/index because the box refresh is fast and
-                                    // detached (leaving mid-refresh is safe: the box finishes on its own).
-                                    installNowBtn.setText(R.string.k2go_forgejo_update_repos);
-                                    // Shared flow (gates + inline progress + result), also used by the
-                                    // module action sheet, so the refresh lives in one place.
-                                    installNowBtn.setOnClickListener(v ->
-                                            org.appdevforall.k2go.forgejo.presentation.ForgejoRepoRefresh.start(
-                                                    requireActivity(), installNowBtn));
-                                    org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(installNowBtn);   // K2GO-588
-                                    installNowBtn.setVisibility(View.VISIBLE);
-                                }
-                            });
-                        });
+                        org.appdevforall.k2go.forgejo.presentation.ForgejoReposSection.bind(this,
+                                root.findViewById(R.id.k2go_moddet_wait), installNowBtn,
+                                textRes -> addStatus(statusRow, K2GoStatusBadge.create(requireContext(),
+                                        getString(textRes), R.color.k2go_amber_text)));
                     }
                     // K2GO-449: an installed content module's update action comes from the ModuleActions
                     // registry (code_addons, code_assets, ...). A gated entry (forgejo) is handled by the
