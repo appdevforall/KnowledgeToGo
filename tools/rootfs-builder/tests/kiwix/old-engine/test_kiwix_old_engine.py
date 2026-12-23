@@ -64,8 +64,9 @@ class KiwixOldEngineTest(unittest.TestCase):
         os.chmod(cls.tmp, 0o755)    # started by root, nginx serves as another user
         cls.addClassCleanup(shutil.rmtree, cls.tmp, True)
         library = os.path.join(cls.tmp, "library.xml")
-        with open(library, "w", encoding="utf-8") as handle:
-            handle.write('<?xml version="1.0" encoding="UTF-8"?>\n<library version="20110515">\n</library>\n')
+        # The kiwix-manage of the same release writes the library, as in the box: the format is its own.
+        subprocess.run([os.path.join(os.path.dirname(KIWIX_SERVE), "kiwix-manage"), library, "add",
+                        os.path.join(ROLE, "files", "test.zim")], check=True)
         cls.kiwix = free_port()
         cls.start([KIWIX_SERVE, "--port", str(cls.kiwix), "--library", library,
                    "--urlRootLocation=/kiwix/"], cls.kiwix)
