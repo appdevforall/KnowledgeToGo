@@ -1,0 +1,38 @@
+Upstream-PR:     none (K2Go carry patch)
+Upstream-Status: not sent upstream (upstream is dropping 32-bit; K2Go keeps it)
+Applies-to:      roles/calibre-web/tasks/install.yml, roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
+Summary:         Calibre-Web on a 32-bit box: install libffi-dev, so that pip can compile cffi, and QuickJS, the JavaScript engine of yt-dlp for YouTube; the pdsm service turns QuickJS on. The role copies the service file at each install, so the change is in that file. The context is 2 lines, so it fits the roles of the installed boxes too: tools/box-fixups/03-calibre-web-32bit.sh applies this same file there.
+
+diff --git a/roles/calibre-web/tasks/install.yml b/roles/calibre-web/tasks/install.yml
+--- a/roles/calibre-web/tasks/install.yml
++++ b/roles/calibre-web/tasks/install.yml
+@@ -37,4 +37,15 @@
+       #- python3-netifaces
+     state: present
++
++# K2Go: PyPI has no 32-bit ARM build of cffi, so pip compiles it and needs ffi.h. Deno has no 32-bit
++# ARM build either: QuickJS is the JavaScript engine that yt-dlp needs for YouTube (the pdsm service
++# file turns it on).
++- name: "K2Go: install packages for 32-bit ARM: libffi-dev quickjs"
++  package:
++    name:
++      - libffi-dev
++      - quickjs
++    state: present
++  when: dpkg_arch.stdout | default('') == 'armhf'
+ 
+ # https://github.com/iiab/iiab/pull/3496#issuecomment-1475094542
+diff --git a/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web b/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
+--- a/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
++++ b/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
+@@ -15,4 +15,10 @@
+ LOG_DIR="/var/log"
+ LOG_FILE="$LOG_DIR/calibre-web.log"
++
++# K2Go: QuickJS is the JavaScript engine of yt-dlp on 32-bit ARM (Deno has no build for it).
++# lb-wrapper adds these options to lb. With "=": lb reads a separate word as a search term.
++if command -v qjs >/dev/null 2>&1; then
++  export YT_DLP_EXTRA_OPTIONS="--js-runtimes=quickjs"
++fi
+ 
+ running() {

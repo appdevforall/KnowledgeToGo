@@ -21,6 +21,7 @@ public class CalibreWebRunroleTableTest {
     /** The steps that take time, and the last ones, as Ansible prints them (iiab of 2026-12-22). */
     private static final String[] NEWEST_ROLE = {
             "Install packages: imagemagick ffmpeg",
+            "K2Go: install packages for 32-bit ARM: libffi-dev quickjs",
             "git clone Calibre-Web (master) from https://github.com/iiab/calibre-web to " + SRC
                     + " (~217 MB initially, ~384+ MB later) -- if " + SRC + " doesn't exist",
             "K2Go: add the local-ingest route to Calibre-Web (fails if the registration no longer fits cps/main.py)",

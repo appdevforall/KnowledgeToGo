@@ -6,6 +6,7 @@ Stop 'calibre-web' systemd service for safety (RED ERROR CAN BE IGNORED!)
 Stop 'calibre-web' via pdsm (proot)
 Install package: imagemagick
 Install packages: imagemagick ffmpeg
+K2Go: install packages for 32-bit ARM: libffi-dev quickjs
 Does /etc/ImageMagick-6/policy.xml exist?
 Allow ImageMagick to read PDFs, per /etc/ImageMagick-6/policy.xml, to create book cover thumbnails
 Create 2 Calibre-Web folders to store data and config files: /library/calibre-web, /library/calibre-web/config (each set to root:www-data, default to 0755)

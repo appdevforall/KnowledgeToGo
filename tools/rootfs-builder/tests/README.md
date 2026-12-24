@@ -12,6 +12,7 @@ directory and fixtures.
       kiwix/arch/        - kiwix-tools build follows the userland arch (32-bit libraries)
       kiwix/old-engine/  - the pages of the real kiwix-tools release need no new part of import.meta (K2GO-659)
       kiwix/library-check/ - the service start makes an unreadable library again: the box fixup on the real service and kiwix-manage (K2GO-685)
+      calibre-web/arm32/ - the 32-bit tasks fit the real Calibre-Web role, by the carry patch and by the box fixup (K2GO-692)
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
       kolibri/job-poll/  - the job poll box fixup on the real Kolibri package of the bake (K2GO-651)
       privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
