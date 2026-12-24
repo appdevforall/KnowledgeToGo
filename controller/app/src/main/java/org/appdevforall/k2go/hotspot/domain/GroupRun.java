@@ -10,7 +10,7 @@
  *               Android keeps a group that nobody removes, and it refuses to remove one that still
  *               forms or that came up a moment ago. So a stop() while the group forms waits for it
  *               (ENDING), a refusal counts as "gone" only when Android shows no group, and every end
- *               of a run goes through tearDown().
+ *               of a run goes through gone().
  * ============================================================================
  */
 package org.appdevforall.k2go.hotspot.domain;
@@ -103,7 +103,7 @@ public final class GroupRun {
     public void stop(Runnable onGone) {
         if (state == State.GONE) { onGone.run(); return; }
         whenGone.add(onGone);
-        if (state == State.FORMING) state = State.ENDING;   // the poll removes the group when it is there
+        if (state == State.FORMING) state = State.ENDING;   // endForming() removes the group when it is there
         else if (state == State.STARTING || state == State.UP) tearDown();
     }
 
@@ -135,12 +135,14 @@ public final class GroupRun {
 
     // The group shows its interface and its address a moment after Android accepts the request.
     private void poll(int triesLeft, int retriesLeft) {
-        if (!isForming()) return;
+        if (state == State.ENDING) { endForming(triesLeft); return; }
+        if (state != State.FORMING) return;
         port.query(group -> {
-            if (!isForming()) return;
             boolean last = triesLeft <= 0;
-            if (state == State.ENDING && (group != null || last)) {
-                tearDown();
+            if (state == State.ENDING) {
+                endForming(triesLeft);
+            } else if (state != State.FORMING) {
+                return;
             } else if (group != null && (group.ipv4 != null || last)) {
                 // K2GO-641: with no address after all polls, keep the working group.
                 state = State.UP;
@@ -158,6 +160,17 @@ public final class GroupRun {
         });
     }
 
+    // Stopped while the group forms. Android 10 to 12 hides the group while Location is off, so the sign
+    // that it is there is an accepted removal, not the query.
+    private void endForming(int triesLeft) {
+        port.remove(accepted -> {
+            if (state != State.ENDING) return;
+            if (accepted) gone();
+            else if (triesLeft <= 0) tearDown();
+            else port.later(POLL_MS, () -> { if (state == State.ENDING) endForming(triesLeft - 1); });
+        });
+    }
+
     // Only a group that is still missing a moment later counts as lost.
     private void recheck(boolean confirming) {
         if (state != State.UP) return;
@@ -168,8 +181,6 @@ public final class GroupRun {
             else port.later(RECHECK_MS, () -> recheck(true));
         });
     }
-
-    private boolean isForming() { return state == State.FORMING || state == State.ENDING; }
 
     // The report waits for the removal: the caller then starts another kind of hotspot, and that one
     // cannot start while this group holds the Wi-Fi radio.
@@ -201,15 +212,17 @@ public final class GroupRun {
         });
     }
 
-    /** The one way out of a run. The release waits: before the answer it aborts the removal (K2GO-470). */
+    /** Ends a run that does not form any more. The release waits: before the answer it aborts the removal (K2GO-470). */
     private void tearDown() {
         state = State.LEAVING;
-        remove(POLLS, () -> {
-            state = State.GONE;
-            port.release();
-            List<Runnable> waiting = new ArrayList<>(whenGone);
-            whenGone.clear();
-            for (Runnable r : waiting) r.run();
-        });
+        remove(POLLS, this::gone);
+    }
+
+    private void gone() {
+        state = State.GONE;
+        port.release();
+        List<Runnable> waiting = new ArrayList<>(whenGone);
+        whenGone.clear();
+        for (Runnable r : waiting) r.run();
     }
 }

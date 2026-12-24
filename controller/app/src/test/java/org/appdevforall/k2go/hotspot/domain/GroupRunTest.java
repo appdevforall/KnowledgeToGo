@@ -145,6 +145,17 @@ public final class GroupRunTest {
         assertEquals(List.of("gone groupUp=false"), events);
     }
 
+    /** Android 10 to 12 with Location off: the group that forms is there, but Android does not show it. */
+    @Test public void aStopWhileAHiddenGroupForms_removesItAtOnce() {
+        android.hidden = true;
+        run.start();
+        android.runFor(100);
+        stop();
+        android.runFor(2000);
+        assertEquals(List.of("gone"), events);
+        assertFalse(android.groupUp);
+    }
+
     @Test public void aSecondStopWaitsForTheSameEnd() {
         run.start();
         android.runFor(2000);
