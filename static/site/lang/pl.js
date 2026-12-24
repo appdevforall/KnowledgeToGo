@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "napędzane przez Internet-in-a-Box",
     "books": "Przeczytaj książkę",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Odkrywaj Wikipedię",
     "kolibri": "Ucz się na kursach",
     "maps": "Przeglądaj mapy",

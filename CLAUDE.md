@@ -545,6 +545,21 @@ The system keeps a Wi-Fi Direct group that nobody removes, also when the process
 - **Seams:** `IIABApplication` starts it; every exit of `ContentShareFragment`, also "Back to Library"
   on the checklist, ends the share (`ContentShareService.dismiss`).
 
+**Slice (K2GO-686): one place for messages that ask for an action (`ui/notice`)**
+A message that asks the user to do something always shows in the same card: directly under the QR code
+of step 1, or under the main button on a screen with no code. A new message goes there, not above the code.
+
+- `ui/notice/`: `ActionNotice` (up to two messages, a button for the first one) over
+  `view_k2go_action_notice`; `NoticePlacement` (pure, unit-tested) keeps the start of the card in view
+  (it hides the step circles, scrolls a little, or lets the card peek over a code that does not fit);
+  `BottomFadeScrollView` fades the edge that cuts the card. `view_k2go_qr_section` already holds the card.
+- The hotspot channel has one source: `LocalHotspotManager.State.frequencyMhz` (from the Wi-Fi Direct
+  group; 0 when it is not known), read through `hiddenFromOnly24()`.
+- `LocalHotspotManager.switchTo24Ghz` restarts the running group for its holders; the saved band stays.
+  `hotspot/presentation/HotspotBandSwitch` asks first when a device can be joined.
+- **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1), `ContentShareFragment` and
+  `ContentReceiveStartFragment` (step 1).
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

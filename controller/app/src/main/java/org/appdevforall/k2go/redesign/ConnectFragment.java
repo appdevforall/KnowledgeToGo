@@ -28,6 +28,8 @@ import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.sync.cable.presentation.CloneLinkRows;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
+import org.appdevforall.k2go.ui.notice.ActionNotice;
+import org.appdevforall.k2go.hotspot.presentation.HotspotBandSwitch;
 
 /**
  * Connect tab (ADFA-4776; redesigned ADFA-5154). Let a nearby device browse the library.
@@ -65,6 +67,7 @@ public class ConnectFragment extends Fragment {
     private com.google.android.material.button.MaterialButton advance;
     private LinearLayout steps, two, single, hint;
     private QrSection secJoin, secOpen, secSingle;
+    private ActionNotice notice;
     // K2GO-641: the shared "Wi-Fi is off" prompt, shown once while the hotspot is parked on NEEDS_WIFI.
     private BrandDialog.Handle wifiPrompt;
 
@@ -100,6 +103,10 @@ public class ConnectFragment extends Fragment {
         secSingle = new QrSection(v, R.id.k2go_conn_qrS_frame, R.id.k2go_conn_qrS, R.id.k2go_conn_qrS_ph,
                 R.id.k2go_conn_captionS, R.id.k2go_conn_subcaptionS,
                 R.id.k2go_conn_fallback_toggleS, R.id.k2go_conn_fallbackS, R.id.k2go_conn_fallback_valuesS);
+
+        notice = new ActionNotice(v.findViewById(R.id.k2go_conn_scroll), v.findViewById(R.id.k2go_conn_notice),
+                v.findViewById(R.id.k2go_conn_qr1_frame), ActionNotice.QR_MARGIN_DP, steps,
+                () -> HotspotBandSwitch.to24Ghz(this));
 
         advance = v.findViewById(R.id.k2go_conn_advance);
         finish = v.findViewById(R.id.k2go_conn_finish);
@@ -301,6 +308,8 @@ public class ConnectFragment extends Fragment {
 
         // OFF / STARTING / ON all show the two sections; only ON has scannable codes.
         showTwo();
+        notice.show(st != null && st.hiddenFromOnly24() ? getString(R.string.k2go_notice_only_24) : null,
+                getString(R.string.k2go_connect_no_internet_hint));
         buildSteps();
         boolean on = (phase == LocalHotspotManager.Phase.ON);
 
@@ -377,7 +386,7 @@ public class ConnectFragment extends Fragment {
     // ---- 1·2 stepper for orientation. Both are present at once, so both read as active. ----
     private void buildSteps() {
         steps.removeAllViews();
-        steps.setVisibility(View.VISIBLE);
+        steps.setVisibility(notice.stepsVisibility());
         steps.addView(badge("1", getString(R.string.k2go_connect_step_join)));
         steps.addView(arrow());
         steps.addView(badge("2", getString(R.string.k2go_connect_step_open)));

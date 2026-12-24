@@ -58,11 +58,14 @@ public final class GroupRun {
         /** Null when Android gives no address (yet). */
         public final String ipv4;
         public final int clients;
-        public Group(String ssid, String passphrase, String ipv4, int clients) {
+        /** The channel; 0 when Android does not tell it. */
+        public final int frequencyMhz;
+        public Group(String ssid, String passphrase, String ipv4, int clients, int frequencyMhz) {
             this.ssid = ssid;
             this.passphrase = passphrase;
             this.ipv4 = ipv4;
             this.clients = clients;
+            this.frequencyMhz = frequencyMhz;
         }
     }
 
@@ -73,7 +76,8 @@ public final class GroupRun {
         void onFailed(String reason);
         /** A running group ended on its own (for example: Wi-Fi switched off). */
         void onLost(String reason);
-        void onClients(int count);
+        /** The clients or the channel of the running group can have changed. */
+        void onGroup(Group group);
     }
 
     private enum State { STARTING, FORMING, ENDING, UP, LEAVING, GONE }
@@ -159,7 +163,7 @@ public final class GroupRun {
         if (state != State.UP) return;
         port.query(group -> {
             if (state != State.UP) return;
-            if (group != null) listener.onClients(group.clients);
+            if (group != null) listener.onGroup(group);
             else if (confirming) lost("the Wi-Fi Direct group stopped");
             else port.later(RECHECK_MS, () -> recheck(true));
         });

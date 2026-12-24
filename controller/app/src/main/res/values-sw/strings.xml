@@ -1781,4 +1781,7 @@
     <string name="k2go_dash_chip_not_checked">Bado haijakaguliwa</string>
     <string name="k2go_connect_no_internet_hint">Simu yako ikisema kuwa Wi-Fi hii haina intaneti, chagua kubaki umeunganishwa kila wakati.</string>
     <string name="install_error_source">Mfumo mpya hauwezi kupakuliwa sasa. Chanzo hakijibu, au faili zake hazikupita ukaguzi. Jaribu tena baadaye.</string>
+    <string name="k2go_notice_only_24">Ikiwa simu nyingine haipati Wi-Fi hii, huenda ina 2.4 GHz pekee.</string>
+    <string name="k2go_notice_switch_24">Badilisha hadi 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Simu hii ina Wi-Fi ya 2.4 GHz pekee. Ikiwa hupati Wi-Fi ya simu nyingine, omba ibadilishwe hadi 2.4 GHz.</string>
 </resources>

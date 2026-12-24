@@ -61,6 +61,11 @@ jobs:
         working-directory: static/box-identity
         run: python -m unittest -v test_k2go_box_identity
 
+      # K2GO-688: every app language has a box home page language file, and every file has
+      # all keys of en.js and is in the loader list of app.js.
+      - name: box home page languages
+        run: python tools/i18n/validate_i18n.py
+
       # Fetch the real upstream maps role (the artifact the bake uses) and apply our in-flight
       # patches, so the contract test checks what will actually be baked, not a frozen fixture.
       # A patch that no longer applies (context drift) fails here, which is itself a useful signal.
@@ -70,6 +75,10 @@ jobs:
           ref='${{ inputs.iiab_ref }}'
           git clone --depth 1 --branch "${ref:-master}" https://github.com/iiab/iiab.git /tmp/iiab
           tools/upstream-patches/apply-upstream-patches.sh --root /tmp/iiab
+          # A patch that applied with fuzz can look absent, and then a second run adds it again.
+          tools/upstream-patches/apply-upstream-patches.sh --root /tmp/iiab | tee /tmp/second-run.txt
+          grep -q 'summary: applied=0 ' /tmp/second-run.txt \
+            || { echo "::error::a second run of the patches is not a no-op: rebase the patch it applied"; exit 1; }
           echo "TILE_EXTRACT_PY=/tmp/iiab/roles/maps/templates/tile-extract.py.j2" >> "$GITHUB_ENV"
           echo "KIWIX_DEFAULTS_YML=/tmp/iiab/roles/kiwix/defaults/main.yml" >> "$GITHUB_ENV"
           echo "CODE_DEFAULTS_YML=/tmp/iiab/roles/code/defaults/main.yml" >> "$GITHUB_ENV"

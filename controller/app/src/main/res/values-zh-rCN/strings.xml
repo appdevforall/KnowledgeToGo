@@ -1761,4 +1761,7 @@
     <string name="k2go_dash_chip_not_checked">尚未检查</string>
     <string name="k2go_connect_no_internet_hint">如果手机提示此 Wi-Fi 无法访问互联网，请选择始终保持连接。</string>
     <string name="install_error_source">目前无法下载新系统。下载源没有响应，或其文件未通过检查。请稍后重试。</string>
+    <string name="k2go_notice_only_24">如果对方手机找不到此 Wi-Fi，可能是因为它仅支持 2.4 GHz。</string>
+    <string name="k2go_notice_switch_24">切换到 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">此手机仅支持 2.4 GHz Wi-Fi。如果找不到对方手机的 Wi-Fi，请让对方切换到 2.4 GHz。</string>
 </resources>

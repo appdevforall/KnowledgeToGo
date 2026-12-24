@@ -47,6 +47,8 @@ import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
 import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
 import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
+import org.appdevforall.k2go.hotspot.presentation.HotspotBandSwitch;
+import org.appdevforall.k2go.ui.notice.ActionNotice;
 import org.appdevforall.k2go.sync.domain.ShareConfig;
 import org.appdevforall.k2go.sync.presentation.SyncProgressRepository;
 import org.appdevforall.k2go.sync.presentation.SyncStateViewModel;
@@ -144,6 +146,7 @@ public class CloneFragment extends Fragment {
     private TextView pStatus, pFile, pStats, cancel;
     private LinearProgressIndicator pbar;   // ADFA-5143: typed as itself, so setProgressCompat is available
     private com.airbnb.lottie.LottieAnimationView anim;   // ADFA-5143: the clone loop
+    private ActionNotice sendNotice, receiveNotice;
     // ADFA-5143: read once — renderReceive() runs on every progress tick and this is a Settings read.
     private boolean reduceMotion = false;
     private long lastSeq = -1L;
@@ -219,6 +222,10 @@ public class CloneFragment extends Fragment {
         stop = v.findViewById(R.id.k2go_clone_stop);
         actionFooter = v.findViewById(R.id.k2go_clone_action_footer);   // ADFA-5154: pinned action button
         contentScroll = v.findViewById(R.id.k2go_clone_scroll);
+        sendNotice = new ActionNotice(v.findViewById(R.id.k2go_clone_scroll), joinRoot.findViewById(R.id.sec_notice),
+                secJoin.frame, ActionNotice.QR_MARGIN_DP, steps, () -> HotspotBandSwitch.to24Ghz(this));
+        receiveNotice = new ActionNotice(v.findViewById(R.id.k2go_clone_scroll), v.findViewById(R.id.k2go_rcv_action_notice),
+                v.findViewById(R.id.k2go_rcv_scan), 0, v.findViewById(R.id.k2go_rcv_steps), null);
         footer = v.findViewById(R.id.k2go_clone_footer);
         startingDots = new org.appdevforall.k2go.util.EllipsisAnimator(caption);   // animated "Starting service..."
         shareCard = v.findViewById(R.id.k2go_clone_sharecard);
@@ -443,11 +450,11 @@ public class CloneFragment extends Fragment {
     private void setMode(Mode m) {
         // A switch is a fresh attempt: one more permission prompt; Wi-Fi gives the hotspot back.
         if (hsMode.choose(m)) hotspotPerm.launch(HotspotPermissions.required());
-        render();   // ADFA-4785: keep the current step; switching Hotspot/Wi-Fi no longer resets to step 1
-        // ADFA-5154: Hotspot ① has a QR, Wi-Fi ① doesn't, so the two tabs differ in height — switching
+        // ADFA-5154: Hotspot step 1 has a QR, Wi-Fi step 1 doesn't, so the two tabs differ in height: switching
         // mid-scroll would leave the view offset. Snap back to the top (Connect avoids this: single QR
-        // that fits one screen).
-        if (contentScroll != null) contentScroll.post(() -> contentScroll.smoothScrollTo(0, 0));
+        // that fits one screen). Before the render: a later scroll would undo the notice placement (K2GO-686).
+        if (contentScroll != null) contentScroll.scrollTo(0, 0);
+        render();   // ADFA-4785: keep the current step; switching Hotspot/Wi-Fi no longer resets to step 1
     }
 
     // Runs on every render (ADFA-5158: start() ignores a call while a start is in flight). Asks the
@@ -663,7 +670,9 @@ public class CloneFragment extends Fragment {
         netRow.setVisibility(View.VISIBLE);
         SegmentedTabs.paint(tabHotspot, hsMode.isHotspot());
         SegmentedTabs.paint(tabWifi, !hsMode.isHotspot());
-        steps.setVisibility(View.VISIBLE);
+        LocalHotspotManager.State hotspot = hs.state().getValue();
+        sendNotice.show(page == Page.PREPARE && hsMode.isHotspot() && hotspot != null && hotspot.hiddenFromOnly24()
+                ? getString(R.string.k2go_notice_only_24) : null, null);
         buildSteps();
         advance.setVisibility(View.VISIBLE);
         if (page == Page.PREPARE) {
@@ -1150,6 +1159,9 @@ public class CloneFragment extends Fragment {
     private void renderReceive() {
         SyncTransferState st = SyncProgressRepository.get().current();
         boolean busy = (st != null && st.isActive());
+        receiveNotice.show(!busy && incompatHostBits < 0 && rStage == RStage.JOIN
+                && LocalHotspotManager.hasOnly24Ghz(requireContext())
+                ? getString(R.string.k2go_notice_receive_only_24) : null, null);
         // K2GO-576: the cable is watched only on this screen. Its pairing data acts as a scan, and
         // only while no probe or pull runs. K2GO-584: not after a finished copy.
         if (!exitInProgress && !CableSession.get().copyDone()) CableSession.get().watch(requireContext(), CableSession.Role.RECEIVE, 0, null, payload ->
@@ -1235,7 +1247,7 @@ public class CloneFragment extends Fragment {
         }
         buildReceiveSteps();
         boolean atJoin = (rStage == RStage.JOIN);
-        rcvSteps.setVisibility(View.VISIBLE);
+        rcvSteps.setVisibility(receiveNotice.stepsVisibility());
         rcvCaption.setVisibility(View.VISIBLE);
         rcvCaption.setText(atJoin ? getString(R.string.k2go_clone_rcv_join_caption)
                 : getString(R.string.k2go_clone_rcv_scan_or_cable));   // K2GO-576: the cable can replace the scan
@@ -1521,10 +1533,11 @@ public class CloneFragment extends Fragment {
         if (anim != null && reduceMotion && anim.isAnimating()) anim.pauseAnimation();
         if (progressBox != null) showProgress(progressBox.getVisibility() == View.VISIBLE);
         // ADFA-5150: a system may have been recovered while away (Send's Recover sends them off and
-        // back). Refresh so the Send empty state clears once a system exists, and redraw if on Send.
+        // back). Refresh so the Send empty state clears once a system exists.
         systemPresent = org.appdevforall.k2go.SystemStateEvaluator.isSystemInstalled(requireContext());
         hsMode.allowNewStart();   // K2GO-615: a failed hotspot may start again once on return
-        if (!atFork && side == Side.SEND) render();
+        // K2GO-686: Receive too. Below Android 13 the Wi-Fi observer gives no first value on return.
+        if (!atFork) render();
     }
 
     @Override
@@ -1599,7 +1612,7 @@ public class CloneFragment extends Fragment {
     // Page 2 (Copy) lights ③ and marks ①·② done. ----
     private void buildSteps() {
         steps.removeAllViews();
-        steps.setVisibility(View.VISIBLE);
+        steps.setVisibility(sendNotice.stepsVisibility());
         boolean copy = (page == Page.COPY);
         steps.addView(badge("1", getString(R.string.k2go_badge_join), !copy, copy));
         steps.addView(arrow());

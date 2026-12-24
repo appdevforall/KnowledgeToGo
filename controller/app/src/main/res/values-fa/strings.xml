@@ -1761,4 +1761,7 @@
     <string name="k2go_dash_chip_not_checked">هنوز بررسی نشده</string>
     <string name="k2go_connect_no_internet_hint">اگر گوشی شما اعلام کرد که این Wi-Fi اینترنت ندارد، گزینهٔ همیشه متصل ماندن را انتخاب کنید.</string>
     <string name="install_error_source">سیستم جدید اکنون قابل دانلود نیست. منبع پاسخ نمی‌دهد یا فایل‌های آن بررسی را با موفقیت نگذرانده‌اند. بعداً دوباره امتحان کنید.</string>
+    <string name="k2go_notice_only_24">اگر گوشی دیگر این Wi-Fi را پیدا نمی‌کند، شاید فقط از ۲٫۴ گیگاهرتز پشتیبانی کند.</string>
+    <string name="k2go_notice_switch_24">تغییر به ۲٫۴ گیگاهرتز</string>
+    <string name="k2go_notice_receive_only_24">این گوشی فقط از Wi-Fi با باند ۲٫۴ گیگاهرتز پشتیبانی می‌کند. اگر Wi-Fi گوشی دیگر را پیدا نمی‌کنید، بخواهید آن را به ۲٫۴ گیگاهرتز تغییر دهند.</string>
 </resources>

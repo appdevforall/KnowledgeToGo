@@ -1773,4 +1773,7 @@
     <string name="k2go_dash_chip_not_checked">Jeszcze nie sprawdzono</string>
     <string name="k2go_connect_no_internet_hint">Jeśli telefon informuje, że ta sieć Wi-Fi nie ma internetu, wybierz opcję stałego utrzymywania połączenia.</string>
     <string name="install_error_source">Nie można teraz pobrać nowego systemu. Źródło nie odpowiada lub jego pliki nie przeszły weryfikacji. Spróbuj ponownie później.</string>
+    <string name="k2go_notice_only_24">Jeśli drugi telefon nie znajduje tej sieci Wi-Fi, być może obsługuje tylko 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Przełącz na 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Ten telefon obsługuje tylko Wi-Fi 2.4 GHz. Jeśli nie możesz znaleźć sieci Wi-Fi drugiego telefonu, poproś o przełączenie jej na 2.4 GHz.</string>
 </resources>

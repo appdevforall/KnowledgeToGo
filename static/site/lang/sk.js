@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "poháňané technológiou Internet-in-a-Box",
     "books": "Prečítať knihu",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Objavujte Wikipediu",
     "kolibri": "Absolvovať kurzy",
     "maps": "Prehliadať mapy",

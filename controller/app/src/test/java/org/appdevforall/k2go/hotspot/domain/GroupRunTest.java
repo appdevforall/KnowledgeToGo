@@ -39,6 +39,8 @@ public final class GroupRunTest {
         boolean hidden;
         boolean formsNever;
         String ip = "192.168.49.1";
+        int clients;
+        int mhz = 5180;
         int released;
 
         @Override public void create(Consumer<GroupRun.Refusal> answer) {
@@ -60,7 +62,7 @@ public final class GroupRunTest {
         @Override public void query(Consumer<GroupRun.Group> answer) {
             assertEquals("a call after the release", 0, released);
             later(1, () -> answer.accept(groupUp && !hidden
-                    ? new GroupRun.Group("DIRECT-K2GO-774", "pass", ip, 0) : null));
+                    ? new GroupRun.Group("DIRECT-K2GO-774", "pass", ip, clients, mhz) : null));
         }
         @Override public void watch() { }
         @Override public void release() { released++; }
@@ -85,7 +87,7 @@ public final class GroupRunTest {
         @Override public void onUp(GroupRun.Group g) { events.add("up " + g.ipv4); }
         @Override public void onFailed(String reason) { events.add("failed groupUp=" + android.groupUp); }
         @Override public void onLost(String reason) { events.add("lost groupUp=" + android.groupUp); }
-        @Override public void onClients(int count) { }
+        @Override public void onGroup(GroupRun.Group g) { events.add("clients " + g.clients + " on " + g.frequencyMhz); }
     });
 
     private void stop() { run.stop(() -> events.add("gone")); }
@@ -99,7 +101,7 @@ public final class GroupRunTest {
                 @Override public void onUp(GroupRun.Group g) { }
                 @Override public void onFailed(String reason) { }
                 @Override public void onLost(String reason) { }
-                @Override public void onClients(int count) { }
+                @Override public void onGroup(GroupRun.Group g) { }
             });
             r.start();
             a.runFor(at);
@@ -109,6 +111,17 @@ public final class GroupRunTest {
             assertTrue("stop at " + at + " ms never ended", gone[0]);
             assertEquals(1, a.released);
         }
+    }
+
+    @Test public void aChangeOfTheGroup_reportsItsClientsAndItsChannel() {
+        run.start();
+        android.runFor(2000);
+        events.clear();
+        android.clients = 1;
+        android.mhz = 2437;
+        run.changed(false);
+        android.runFor(100);
+        assertEquals(List.of("clients 1 on 2437"), events);
     }
 
     /** Else the removal of a stopped run can hit the group of the next run. */

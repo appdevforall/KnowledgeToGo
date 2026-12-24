@@ -1761,4 +1761,7 @@
     <string name="k2go_dash_chip_not_checked">Nog niet gecontroleerd</string>
     <string name="k2go_connect_no_internet_hint">Als je telefoon meldt dat deze wifi geen internet heeft, kies dan om altijd verbonden te blijven.</string>
     <string name="install_error_source">Het nieuwe systeem kan nu niet worden gedownload. De bron reageert niet, of de bestanden zijn niet door de controle gekomen. Probeer het later opnieuw.</string>
+    <string name="k2go_notice_only_24">Als de andere telefoon deze wifi niet kan vinden, heeft die misschien alleen 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Overschakelen naar 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Deze telefoon heeft alleen 2.4 GHz-wifi. Als je de wifi van de andere telefoon niet kunt vinden, vraag dan om over te schakelen naar 2.4 GHz.</string>
 </resources>

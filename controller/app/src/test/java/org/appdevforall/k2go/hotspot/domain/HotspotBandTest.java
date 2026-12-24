@@ -35,4 +35,17 @@ public final class HotspotBandTest {
         assertEquals(1, HotspotBand.FIVE_GHZ.id);
         assertEquals(2, HotspotBand.AUTO.id);
     }
+
+    @Test public void hiddenFromOnly24_isTrueAbove24Ghz() {
+        assertEquals(true, HotspotBand.hiddenFromOnly24(5765));
+        assertEquals(true, HotspotBand.hiddenFromOnly24(5180));
+        assertEquals(true, HotspotBand.hiddenFromOnly24(5975));   // 6 GHz
+    }
+
+    @Test public void hiddenFromOnly24_isFalseOn24GhzOrUnknown() {
+        assertEquals(false, HotspotBand.hiddenFromOnly24(2412));
+        assertEquals(false, HotspotBand.hiddenFromOnly24(2484));
+        assertEquals(false, HotspotBand.hiddenFromOnly24(0));
+        assertEquals(false, HotspotBand.hiddenFromOnly24(-1));
+    }
 }

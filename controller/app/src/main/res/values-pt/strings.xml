@@ -1841,4 +1841,7 @@
     <string name="k2go_dash_chip_not_checked">Ainda não verificado</string>
     <string name="k2go_connect_no_internet_hint">Se o seu telemóvel indicar que este Wi-Fi não tem Internet, escolha manter sempre a ligação.</string>
     <string name="install_error_source">Não é possível baixar o novo sistema agora. A origem não responde ou os arquivos dela não passaram na verificação. Tente novamente mais tarde.</string>
+    <string name="k2go_notice_only_24">Se o outro telemóvel não encontrar esta Wi-Fi, pode ter apenas 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Mudar para 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Este telemóvel tem apenas Wi-Fi de 2.4 GHz. Se não encontrar a Wi-Fi do outro telemóvel, peça para a mudarem para 2.4 GHz.</string>
 </resources>

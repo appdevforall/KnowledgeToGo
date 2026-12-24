@@ -64,14 +64,14 @@ public final class WifiDirectHotspotManager {
     /** Results flow back here; all callbacks run on the main thread, exactly one terminal per start(). A group
      *  that failed or got lost is removed before the report. */
     public interface Callbacks {
-        /** The group is up and reachable at [ipv4] with the given credentials. */
-        void onUp(String ssid, String passphrase, String ipv4);
+        /** The group is up at [ipv4] with the given credentials, on the channel [frequencyMhz]. */
+        void onUp(String ssid, String passphrase, String ipv4, int frequencyMhz);
         /** The group would not start (no capability, denied, invalid creds, or no address): fall back. */
         void onFailed(String reason);
         /** A running group died on its own (e.g. Wi-Fi switched off). */
         void onLost(String reason);
-        /** The number of devices joined to the running group changed (K2GO-577). */
-        default void onClients(int count) { }
+        /** The devices joined to the running group (K2GO-577) or its channel can have changed. */
+        default void onGroup(int clients, int frequencyMhz) { }
     }
 
     private final Context app;
@@ -104,12 +104,13 @@ public final class WifiDirectHotspotManager {
 
         run = new GroupRun(new P2pPort(mgr, channel, config), new GroupRun.Listener() {
             @Override public void onUp(GroupRun.Group g) {
-                Log.i(TAG, "group up: " + g.ssid + " at " + g.ipv4);
-                callbacks.onUp(g.ssid, g.passphrase, g.ipv4 != null ? g.ipv4 : lastResortAddress());
+                Log.i(TAG, "group up: " + g.ssid + " at " + g.ipv4 + ", " + g.frequencyMhz + " MHz");
+                callbacks.onUp(g.ssid, g.passphrase, g.ipv4 != null ? g.ipv4 : lastResortAddress(),
+                        g.frequencyMhz);
             }
             @Override public void onFailed(String reason) { callbacks.onFailed(reason); }
             @Override public void onLost(String reason) { callbacks.onLost(reason); }
-            @Override public void onClients(int count) { callbacks.onClients(count); }
+            @Override public void onGroup(GroupRun.Group g) { callbacks.onGroup(g.clients, g.frequencyMhz); }
         });
         run.start();
     }
@@ -180,7 +181,7 @@ public final class WifiDirectHotspotManager {
                 mgr.requestGroupInfo(channel, g -> answer.accept(g == null ? null
                         : new GroupRun.Group(g.getNetworkName(), g.getPassphrase(),
                                 ApAddressResolver.resolveOnce(app, g.getInterface()),
-                                g.getClientList().size())));
+                                g.getClientList().size(), g.getFrequency())));
             } catch (SecurityException e) {
                 Log.w(TAG, "requestGroupInfo denied: " + e.getMessage());
                 answer.accept(null);

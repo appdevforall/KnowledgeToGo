@@ -1763,4 +1763,7 @@
     <string name="k2go_dash_chip_not_checked">Ще не перевірено</string>
     <string name="k2go_connect_no_internet_hint">Якщо телефон повідомляє, що в цій мережі Wi-Fi немає інтернету, виберіть варіант завжди залишатися підключеними.</string>
     <string name="install_error_source">Зараз неможливо завантажити нову систему. Джерело не відповідає, або його файли не пройшли перевірку. Спробуйте ще раз пізніше.</string>
+    <string name="k2go_notice_only_24">Якщо інший телефон не знаходить цю мережу Wi-Fi, можливо, він підтримує лише 2.4 ГГц.</string>
+    <string name="k2go_notice_switch_24">Перейти на 2.4 ГГц</string>
+    <string name="k2go_notice_receive_only_24">Цей телефон підтримує лише Wi-Fi 2.4 ГГц. Якщо ви не знаходите мережу Wi-Fi іншого телефона, попросіть переключити її на 2.4 ГГц.</string>
 </resources>

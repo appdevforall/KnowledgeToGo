@@ -1838,4 +1838,7 @@
     <string name="k2go_dash_chip_not_checked">अभी जाँच नहीं हुई</string>
     <string name="k2go_connect_no_internet_hint">अगर आपका फ़ोन बताए कि इस Wi-Fi में इंटरनेट नहीं है, तो हमेशा कनेक्ट रहने का विकल्प चुनें।</string>
     <string name="install_error_source">नया सिस्टम अभी डाउनलोड नहीं हो सकता। स्रोत जवाब नहीं दे रहा है, या उसकी फ़ाइलें जाँच में सफल नहीं हुईं। बाद में फिर कोशिश करें।</string>
+    <string name="k2go_notice_only_24">अगर दूसरे फ़ोन को यह Wi-Fi नहीं मिलता, तो हो सकता है कि उसमें सिर्फ़ 2.4 GHz हो।</string>
+    <string name="k2go_notice_switch_24">2.4 GHz पर स्विच करें</string>
+    <string name="k2go_notice_receive_only_24">इस फ़ोन में सिर्फ़ 2.4 GHz Wi-Fi है। अगर आपको दूसरे फ़ोन का Wi-Fi नहीं मिलता, तो उसे 2.4 GHz पर स्विच करने के लिए कहें।</string>
 </resources>

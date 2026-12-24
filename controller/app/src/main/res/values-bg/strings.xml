@@ -1768,4 +1768,7 @@
     <string name="k2go_dash_chip_not_checked">Още не е проверено</string>
     <string name="k2go_connect_no_internet_hint">Ако телефонът ви съобщи, че тази Wi-Fi мрежа няма интернет, изберете винаги да оставате свързани.</string>
     <string name="install_error_source">Новата система не може да бъде изтеглена сега. Източникът не отговаря или файловете му не преминаха проверката. Опитайте отново по-късно.</string>
+    <string name="k2go_notice_only_24">Ако другият телефон не намира тази Wi-Fi мрежа, възможно е да поддържа само 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Превключване към 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Този телефон поддържа само Wi-Fi на 2.4 GHz. Ако не намирате Wi-Fi мрежата на другия телефон, помолете да я превключат към 2.4 GHz.</string>
 </resources>

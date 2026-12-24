@@ -1761,4 +1761,7 @@
     <string name="k2go_dash_chip_not_checked">Noch nicht geprüft</string>
     <string name="k2go_connect_no_internet_hint">Wenn dein Telefon meldet, dass dieses WLAN kein Internet hat, wähle, immer verbunden zu bleiben.</string>
     <string name="install_error_source">Das neue System kann derzeit nicht heruntergeladen werden. Die Quelle antwortet nicht, oder ihre Dateien haben die Prüfung nicht bestanden. Versuchen Sie es später erneut.</string>
+    <string name="k2go_notice_only_24">Wenn das andere Telefon dieses WLAN nicht findet, unterstützt es vielleicht nur 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Zu 2.4 GHz wechseln</string>
+    <string name="k2go_notice_receive_only_24">Dieses Telefon unterstützt nur WLAN mit 2.4 GHz. Wenn du das WLAN des anderen Telefons nicht findest, bitte darum, es auf 2.4 GHz umzustellen.</string>
 </resources>

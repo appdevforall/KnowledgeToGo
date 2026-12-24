@@ -1765,4 +1765,7 @@
     <string name="k2go_dash_chip_not_checked">لم يتم التحقق بعد</string>
     <string name="k2go_connect_no_internet_hint">إذا أخبرك هاتفك أن شبكة Wi-Fi هذه غير متصلة بالإنترنت، فاختر البقاء متصلاً دائمًا.</string>
     <string name="install_error_source">لا يمكن تنزيل النظام الجديد الآن. المصدر لا يستجيب، أو لم تجتز ملفاته الفحص. حاول مرة أخرى لاحقًا.</string>
+    <string name="k2go_notice_only_24">إذا لم يعثر الهاتف الآخر على شبكة Wi-Fi هذه، فقد يكون يدعم 2.4 جيجاهرتز فقط.</string>
+    <string name="k2go_notice_switch_24">التبديل إلى 2.4 جيجاهرتز</string>
+    <string name="k2go_notice_receive_only_24">يدعم هذا الهاتف شبكات Wi-Fi بتردد 2.4 جيجاهرتز فقط. إذا لم تعثر على شبكة Wi-Fi الخاصة بالهاتف الآخر، فاطلب تبديلها إلى 2.4 جيجاهرتز.</string>
 </resources>

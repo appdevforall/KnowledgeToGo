@@ -1761,4 +1761,7 @@
     <string name="k2go_dash_chip_not_checked">Még nincs ellenőrizve</string>
     <string name="k2go_connect_no_internet_hint">Ha a telefon azt jelzi, hogy ezen a Wi-Fi-n nincs internet, válassza azt, hogy mindig csatlakozva marad.</string>
     <string name="install_error_source">Az új rendszer most nem tölthető le. A forrás nem válaszol, vagy a fájljai nem feleltek meg az ellenőrzésen. Próbálja újra később.</string>
+    <string name="k2go_notice_only_24">Ha a másik telefon nem találja ezt a Wi-Fi-t, lehet, hogy csak a 2.4 GHz-et támogatja.</string>
+    <string name="k2go_notice_switch_24">Váltás 2.4 GHz-re</string>
+    <string name="k2go_notice_receive_only_24">Ez a telefon csak a 2.4 GHz-es Wi-Fi-t támogatja. Ha nem találod a másik telefon Wi-Fi-jét, kérd meg, hogy váltsák 2.4 GHz-re.</string>
 </resources>

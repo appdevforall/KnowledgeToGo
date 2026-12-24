@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "Internet-in-a-Box দ্বারা চালিত",
     "books": "একটি বই পড়ুন",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Wikipedia অন্বেষণ করুন",
     "kolibri": "কোর্স করুন",
     "maps": "মানচিত্রে চলাচল করুন",
