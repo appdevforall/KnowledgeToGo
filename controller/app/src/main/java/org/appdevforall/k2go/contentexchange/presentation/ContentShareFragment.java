@@ -259,7 +259,7 @@ public class ContentShareFragment extends Fragment {
 
     /** The receiver is pulling: overall bar and bytes, no invite (K2GO-577). */
     private void showTransfer(ShareProgress p) {
-        hideCards();
+        hideCards(false, false);
         status.setVisibility(View.GONE);
         progressBlock.setVisibility(View.VISIBLE);
         int percent = p.percent(session.totalBytes(), session.itemCount());
@@ -414,34 +414,45 @@ public class ContentShareFragment extends Fragment {
 
     /** Show a single status line (preparing / hotspot / error) instead of the two QR cards. */
     private void showStatus(String text) {
-        status.setText(text);
-        status.setVisibility(View.VISIBLE);
-        hideCards();
+        showStatus(text, false, false);
     }
 
-    /** Hide the invite cards, the strip, the progress and the invite text. */
-    private void hideCards() {
+    private void showStatus(String text, boolean strip, boolean canRetry) {
+        status.setText(text);
+        status.setVisibility(View.VISIBLE);
+        hideCards(strip, canRetry);
+    }
+
+    /**
+     * Hide the invite cards, the progress and the invite text; the strip and Retry only when not asked
+     * for. Each view is set one time: each poll draws this screen again, and a hide followed by a show
+     * takes the focus of TalkBack or a keyboard away.
+     */
+    private void hideCards(boolean strip, boolean canRetry) {
         secJoin.stopPending();
         secReceive.stopPending();
         joinRoot.setVisibility(View.GONE);
         receiveRoot.setVisibility(View.GONE);
-        transportRow.setVisibility(View.GONE);
+        transportRow.setVisibility(strip ? View.VISIBLE : View.GONE);
         progressBlock.setVisibility(View.GONE);
         waiting.setVisibility(View.GONE);
-        retry.setVisibility(View.GONE);
+        retry.setVisibility(canRetry ? View.VISIBLE : View.GONE);
         showInviteText(null);
     }
 
     /** A status under the strip: the chosen transport cannot carry the share yet. [hint] 0 = none. */
     private void showModeStatus(int message, int hint) {
-        showStatus(hint != 0 ? getString(message) + "\n" + getString(hint) : getString(message));
+        showModeStatus(message, hint, false);
+    }
+
+    private void showModeStatus(int message, int hint, boolean canRetry) {
+        showStatus(hint != 0 ? getString(message) + "\n" + getString(hint) : getString(message), true, canRetry);
         paintTabs();
     }
 
     /** The hotspot did not start: say so and offer Retry (K2GO-545). */
     private void showHotspotFailed(int hint) {
-        showModeStatus(R.string.k2go_cx_share_hotspot_failed, hint);
-        retry.setVisibility(View.VISIBLE);
+        showModeStatus(R.string.k2go_cx_share_hotspot_failed, hint, true);
     }
 
     private void paintTabs() {
