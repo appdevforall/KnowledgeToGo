@@ -46,7 +46,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // source of truth + fallback. tools/i18n/validate_i18n.py
     // checks this list against lang/ and the app languages.
     // ==========================================================
+    // Browsers send nb (Bokmal) or nn (Nynorsk) for Norwegian, never no.
+    const LANG_ALIASES = { nb: 'no', nn: 'no' };
     let userLang = (navigator.language || navigator.userLanguage || "en").substring(0, 2).toLowerCase();
+    userLang = LANG_ALIASES[userLang] || userLang;
 
     const applyTranslations = () => {
         if (!window.i18n) return;
