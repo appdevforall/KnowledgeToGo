@@ -35,6 +35,7 @@ import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
+import org.appdevforall.k2go.hotspot.presentation.HotspotBandSwitch;
 import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
 import org.appdevforall.k2go.redesign.LibraryActivity;
 import org.appdevforall.k2go.redesign.CodeText;
@@ -42,6 +43,8 @@ import org.appdevforall.k2go.redesign.QrSection;
 import org.appdevforall.k2go.redesign.SegmentedTabs;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
+import org.appdevforall.k2go.ui.notice.ActionNotice;
+import org.appdevforall.k2go.ui.notice.BottomFadeScrollView;
 import org.appdevforall.k2go.util.ByteFormatter;
 
 public class ContentShareFragment extends Fragment {
@@ -56,6 +59,8 @@ public class ContentShareFragment extends Fragment {
     private View codeLabel;
     private View codeBlock;
     private TextView codeText;
+    private BottomFadeScrollView scroll;
+    private ActionNotice joinNotice;
     /** The invite shown as text; Copy / Share hand out this exact payload. */
     private String invitePayload = "";
     private View transportRow;
@@ -113,6 +118,9 @@ public class ContentShareFragment extends Fragment {
         secReceive = new QrSection(receiveRoot, R.id.sec_qr_frame, R.id.sec_qr, R.id.sec_qr_ph,
                 R.id.sec_caption, R.id.sec_subcaption, R.id.sec_fallback_toggle, R.id.sec_fallback, R.id.sec_fallback_values);
         QrSection.setStep(joinRoot, "1", getString(R.string.k2go_cx_share_step_join));
+        scroll = root.findViewById(R.id.k2go_cxs_scroll);
+        joinNotice = new ActionNotice(scroll, joinRoot.findViewById(R.id.sec_notice), secJoin.frame,
+                ActionNotice.QR_MARGIN_DP, null, () -> HotspotBandSwitch.to24Ghz(this));
 
         codeLabel = root.findViewById(R.id.k2go_code_label);
         codeBlock = root.findViewById(R.id.k2go_code_block);
@@ -404,6 +412,7 @@ public class ContentShareFragment extends Fragment {
         if (mode().choose(target)) {
             hotspotPerm.launch(HotspotPermissions.required());
         }
+        scroll.scrollTo(0, 0);   // before the render: a later scroll would undo the notice placement
         render();
     }
 
@@ -445,6 +454,9 @@ public class ContentShareFragment extends Fragment {
         progressBlock.setVisibility(View.GONE);
         joinRoot.setVisibility(join ? View.VISIBLE : View.GONE);
         receiveRoot.setVisibility(View.VISIBLE);
+        LocalHotspotManager.State st = hs.state().getValue();
+        joinNotice.show(join && st != null && st.hiddenFromOnly24()
+                ? getString(R.string.k2go_notice_only_24) : null, null);
         paintTabs();
         numberSteps();
     }

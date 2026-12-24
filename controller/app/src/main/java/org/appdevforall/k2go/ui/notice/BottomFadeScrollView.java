@@ -26,6 +26,7 @@ public class BottomFadeScrollView extends ScrollView {
 
     public BottomFadeScrollView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
+        setSaveEnabled(false);   // a notice finds its place from the top; a restored scroll would hide it
     }
 
     void onScroll(Runnable watcher) { scrollWatchers.add(watcher); }

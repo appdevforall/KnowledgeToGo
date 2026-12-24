@@ -538,8 +538,8 @@ of step 1, or under the main button on a screen with no code. A new message goes
   group; 0 when it is not known), read through `hiddenFromOnly24()`.
 - `LocalHotspotManager.switchTo24Ghz` restarts the running group for its holders; the saved band stays.
   `hotspot/presentation/HotspotBandSwitch` asks first when a device can be joined.
-- **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1). Content Exchange waits
-  for K2GO-545.
+- **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1), `ContentShareFragment` and
+  `ContentReceiveStartFragment` (step 1).
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
