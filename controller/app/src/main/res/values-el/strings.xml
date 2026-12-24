@@ -1768,4 +1768,7 @@
     <string name="k2go_dash_chip_not_checked">Δεν έχει ελεγχθεί ακόμη</string>
     <string name="k2go_connect_no_internet_hint">Αν το τηλέφωνό σας αναφέρει ότι αυτό το Wi-Fi δεν έχει internet, επιλέξτε να παραμένετε πάντα συνδεδεμένοι.</string>
     <string name="install_error_source">Δεν είναι δυνατή η λήψη του νέου συστήματος αυτή τη στιγμή. Η πηγή δεν αποκρίνεται ή τα αρχεία της δεν πέρασαν τον έλεγχο. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="k2go_notice_only_24">Αν το άλλο τηλέφωνο δεν βρίσκει αυτό το Wi-Fi, μπορεί να υποστηρίζει μόνο 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Εναλλαγή σε 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Αυτό το τηλέφωνο υποστηρίζει μόνο Wi-Fi 2.4 GHz. Αν δεν βρίσκετε το Wi-Fi του άλλου τηλεφώνου, ζητήστε να το αλλάξουν σε 2.4 GHz.</string>
 </resources>

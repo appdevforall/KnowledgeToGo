@@ -1780,4 +1780,7 @@
     <string name="k2go_dash_chip_not_checked">Dar nepatikrinta</string>
     <string name="k2go_connect_no_internet_hint">Jei telefonas praneša, kad šis Wi-Fi tinklas neturi interneto, pasirinkite visada likti prisijungę.</string>
     <string name="install_error_source">Naujos sistemos dabar atsisiųsti negalima. Šaltinis neatsako arba jo failai nepraėjo patikros. Bandykite dar kartą vėliau.</string>
+    <string name="k2go_notice_only_24">Jei kitas telefonas neranda šio Wi-Fi tinklo, galbūt jis palaiko tik 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Perjungti į 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Šis telefonas palaiko tik 2.4 GHz Wi-Fi. Jei nerandate kito telefono Wi-Fi tinklo, paprašykite perjungti jį į 2.4 GHz.</string>
 </resources>

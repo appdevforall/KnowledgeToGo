@@ -1771,4 +1771,7 @@
     <string name="k2go_dash_chip_not_checked">Ikke sjekket ennå</string>
     <string name="k2go_connect_no_internet_hint">Hvis telefonen sier at dette Wi-Fi-nettverket ikke har internett, velger du å alltid forbli tilkoblet.</string>
     <string name="install_error_source">Det nye systemet kan ikke lastes ned nå. Kilden svarer ikke, eller filene besto ikke kontrollen. Prøv igjen senere.</string>
+    <string name="k2go_notice_only_24">Hvis den andre telefonen ikke finner dette Wi-Fi-nettverket, har den kanskje bare 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Bytt til 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Denne telefonen har bare Wi-Fi på 2.4 GHz. Hvis du ikke finner Wi-Fi-nettverket til den andre telefonen, kan du be om at det byttes til 2.4 GHz.</string>
 </resources>

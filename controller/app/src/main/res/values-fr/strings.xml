@@ -1849,4 +1849,7 @@
     <string name="k2go_dash_chip_not_checked">Pas encore vérifié</string>
     <string name="k2go_connect_no_internet_hint">Si votre téléphone indique que ce Wi-Fi n\'a pas d\'accès à Internet, choisissez de toujours rester connecté.</string>
     <string name="install_error_source">Le nouveau système ne peut pas être téléchargé pour le moment. La source ne répond pas, ou ses fichiers n\'ont pas passé la vérification. Réessayez plus tard.</string>
+    <string name="k2go_notice_only_24">Si l\'autre téléphone ne trouve pas ce Wi-Fi, il n\'a peut-être que le 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Passer à 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Ce téléphone n\'a que le Wi-Fi 2.4 GHz. Si vous ne trouvez pas le Wi-Fi de l\'autre téléphone, demandez de le passer à 2.4 GHz.</string>
 </resources>

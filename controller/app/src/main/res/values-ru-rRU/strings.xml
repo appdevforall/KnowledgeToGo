@@ -1839,4 +1839,7 @@
     <string name="k2go_dash_chip_not_checked">Ещё не проверено</string>
     <string name="k2go_connect_no_internet_hint">Если телефон сообщает, что в этой сети Wi-Fi нет интернета, разрешите всегда оставаться подключенным к ней.</string>
     <string name="install_error_source">Сейчас невозможно скачать новую систему. Источник не отвечает, или его файлы не прошли проверку. Повторите попытку позже.</string>
+    <string name="k2go_notice_only_24">Если другой телефон не находит эту сеть Wi-Fi, возможно, он поддерживает только 2.4 ГГц.</string>
+    <string name="k2go_notice_switch_24">Переключиться на 2.4 ГГц</string>
+    <string name="k2go_notice_receive_only_24">Этот телефон поддерживает только Wi-Fi 2.4 ГГц. Если вы не находите сеть Wi-Fi другого телефона, попросите переключить её на 2.4 ГГц.</string>
 </resources>

@@ -1775,4 +1775,7 @@
     <string name="k2go_dash_chip_not_checked">Још није проверено</string>
     <string name="k2go_connect_no_internet_hint">Ако телефон јави да ова Wi-Fi мрежа нема интернет, изаберите да увек останете повезани.</string>
     <string name="install_error_source">Нови систем тренутно не може да се преузме. Извор не одговара или његове датотеке нису прошле проверу. Покушајте поново касније.</string>
+    <string name="k2go_notice_only_24">Ако други телефон не може да пронађе ову Wi-Fi мрежу, можда има само 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Пребаци на 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Овај телефон има само Wi-Fi од 2.4 GHz. Ако не можете да пронађете Wi-Fi мрежу другог телефона, замолите да је пребаце на 2.4 GHz.</string>
 </resources>

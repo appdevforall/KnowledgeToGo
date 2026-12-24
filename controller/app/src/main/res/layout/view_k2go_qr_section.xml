@@ -24,6 +24,9 @@
             android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="@color/k2go_muted" android:visibility="gone" />
     </FrameLayout>
 
+    <!-- K2GO-686: the one place for a message that asks for an action. Gone until the host shows one. -->
+    <include android:id="@+id/sec_notice" layout="@layout/view_k2go_action_notice" />
+
     <TextView android:id="@+id/sec_caption" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:gravity="center" android:layout_marginTop="12dp" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="@color/k2go_ink" />
     <TextView android:id="@+id/sec_subcaption" android:layout_width="match_parent" android:layout_height="wrap_content"
