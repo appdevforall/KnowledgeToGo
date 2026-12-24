@@ -32,7 +32,7 @@
             android:textColor="@color/k2go_muted" />
 
         <!-- K2GO-376 transport selector (segmented strip, same pattern as Connect/Clone, painted by
-             SegmentedTabs). Hotspot (the default) holds the hotspot and the receiver joins it; Wi-Fi
+             SegmentedTabs). It starts on Wi-Fi when the phone is on a network. Hotspot holds the hotspot and the receiver joins it; Wi-Fi
              gives the hotspot back and the receiver uses the same network, so the join section hides
              (K2GO-577). Shown once the invite is ready. -->
         <LinearLayout
