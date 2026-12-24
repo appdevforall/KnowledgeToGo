@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "Internet-in-a-Box மூலம் இயக்கப்படுகிறது",
     "books": "ஒரு புத்தகம் படி",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Wikipedia-ஐ ஆராய்",
     "kolibri": "பாடநெறிகளை எடு",
     "maps": "வரைபடங்களில் வழிசெலுத்து",

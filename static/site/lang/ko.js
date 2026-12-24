@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "Internet-in-a-Box 제공",
     "books": "책 읽기",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Wikipedia 탐색",
     "kolibri": "강좌 수강",
     "maps": "지도 탐색",
