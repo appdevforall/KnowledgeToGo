@@ -15,6 +15,8 @@ And per track:
   * every app UI language (controller/app/src/main/res/xml/locales_config.xml) has a
     locale file, so a user of an app language sees the box home page in that language
     (K2GO-688: Portuguese was in the app but not on the site)
+  * every LANG_ALIASES entry in app.js points to a listed code, and a code that
+    browsers never send (no: they send nb or nn) has an alias for each tag
 
 Exit code is non-zero if any HARD error is found, so it can gate a commit or CI.
 If `node` is on PATH, each file is additionally eval'd with node as an exact
@@ -219,6 +221,50 @@ def app_locales(path):
                    for t in re.findall(r'android:name="([^"]+)"', txt)})
 
 
+# Site codes that a browser never sends in navigator.language, and the tags that it
+# sends for that language. app.js must map each tag to the code (LANG_ALIASES).
+BROWSER_TAGS = {'no': ('nb', 'nn')}
+
+
+def loader_aliases(path):
+    """Return the LANG_ALIASES object of app.js as a dict, or None."""
+    if not os.path.exists(path):
+        return None
+    txt = open(path, encoding='utf-8').read()
+    m = re.search(r'LANG_ALIASES\s*=\s*\{(.*?)\}', txt, re.S)
+    if not m:
+        return None
+    return dict(re.findall(r"['\"]?(\w+)['\"]?\s*:\s*['\"](\w+)['\"]", m.group(1)))
+
+
+def check_aliases(loader_path, loader_var):
+    """Every alias points to a listed code, and every listed code that a browser
+    never sends has an alias for each tag that the browser sends instead."""
+    errors = []
+    listed = set(loader_langs(loader_path, loader_var) or [])
+    aliases = loader_aliases(loader_path)
+    if aliases is None:
+        aliases = {}
+    for src, dst in sorted(aliases.items()):
+        if dst not in listed:
+            errors.append("LANG_ALIASES maps '%s' to '%s', which is not in %s"
+                          % (src, dst, loader_var))
+        if src in listed:
+            errors.append("LANG_ALIASES maps '%s', but '%s' has its own file "
+                          "(the alias hides it)" % (src, src))
+    for code, tags in sorted(BROWSER_TAGS.items()):
+        if code not in listed:
+            continue
+        for t in tags:
+            if aliases.get(t) != code:
+                errors.append("browsers send '%s' for %s.js, but LANG_ALIASES does not "
+                              "map '%s' to '%s' (the box home page shows English)"
+                              % (t, code, t, code))
+    if not errors:
+        print("browser aliases: %d, all point to a listed code" % len(aliases))
+    return errors
+
+
 def check_app_parity(lang_dir, locales_path):
     """Every app UI language must have a site locale file."""
     errors = []
@@ -280,6 +326,11 @@ def main():
 
     e = check_app_parity(os.path.join(repo, "static/site/lang"),
                          os.path.join(repo, "controller/app/src/main/res/xml/locales_config.xml"))
+    for x in e:
+        print("  ERROR " + x)
+    all_err += e
+
+    e = check_aliases(os.path.join(repo, "static/site/js/app.js"), "supportedLangs")
     for x in e:
         print("  ERROR " + x)
     all_err += e
