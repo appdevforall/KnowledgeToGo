@@ -22,7 +22,6 @@ import androidx.annotation.RequiresApi;
 
 import org.appdevforall.k2go.hotspot.HotspotPermissions;
 import org.appdevforall.k2go.hotspot.LocalHotspotManager;
-import org.appdevforall.k2go.hotspot.domain.HotspotCredentials;
 import org.appdevforall.k2go.hotspot.domain.LeftoverGroup;
 import org.appdevforall.k2go.util.AppExecutors;
 
@@ -39,16 +38,14 @@ public final class LeftoverGroupCleaner {
         final Context app = context.getApplicationContext();
         if (!LocalHotspotManager.supportsFixedCredentials(app) || !HotspotPermissions.granted(app)) return;
         AppExecutors.get().io().execute(() -> {   // the first preferences read hits the disk
-            HotspotCredentialsStore store = new HotspotCredentialsStore(app);
-            final String defaultName = HotspotCredentials.name(store.defaultSuffix());
-            final String customName = HotspotCredentials.name(store.customSuffix());
-            new Handler(Looper.getMainLooper()).post(() -> check(app, defaultName, customName));
+            final String lastStarted = new HotspotCredentialsStore(app).lastStarted();
+            new Handler(Looper.getMainLooper()).post(() -> check(app, lastStarted));
         });
     }
 
     @RequiresApi(29)
     @SuppressLint("MissingPermission")   // run() checked it
-    private static void check(Context app, String... ownNames) {
+    private static void check(Context app, String lastStarted) {
         final WifiP2pManager mgr = (WifiP2pManager) app.getSystemService(Context.WIFI_P2P_SERVICE);
         final WifiP2pManager.Channel channel =
                 mgr == null ? null : mgr.initialize(app, Looper.getMainLooper(), null);
@@ -57,7 +54,7 @@ public final class LeftoverGroupCleaner {
             mgr.requestGroupInfo(channel, group -> {
                 // A hotspot that started in the meantime removes the old group itself, then makes its own.
                 if (group == null || !LocalHotspotManager.get().isIdle()
-                        || !LeftoverGroup.isOurs(group.isGroupOwner(), group.getNetworkName(), ownNames)) {
+                        || !LeftoverGroup.isOurs(group.isGroupOwner(), group.getNetworkName(), lastStarted)) {
                     channel.close();
                     return;
                 }

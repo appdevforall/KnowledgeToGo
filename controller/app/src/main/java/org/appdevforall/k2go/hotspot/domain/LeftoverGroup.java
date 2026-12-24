@@ -15,14 +15,10 @@ public final class LeftoverGroup {
     private LeftoverGroup() {}
 
     /**
-     * Only a group that this phone owns, with a name that this app uses, is ours. The full name decides,
-     * not the prefix: another build of the app on the same phone has its own name.
+     * Only a group that this phone owns, with the name that this app started last, is ours. The full name
+     * decides, not the prefix: another build of the app on the same phone has its own name.
      */
-    public static boolean isOurs(boolean groupOwner, String groupName, String... ownNames) {
-        if (!groupOwner || groupName == null) return false;
-        for (String own : ownNames) {
-            if (groupName.equals(own)) return true;
-        }
-        return false;
+    public static boolean isOurs(boolean groupOwner, String groupName, String lastStarted) {
+        return groupOwner && groupName != null && groupName.equals(lastStarted);
     }
 }

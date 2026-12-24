@@ -114,7 +114,8 @@ public final class LocalHotspotManager {
     private Object reservation; // WifiManager.LocalOnlyHotspotReservation
 
     // K2GO-127: the preferred fixed-credential Wi-Fi Direct path. Non-null while a WFD group is
-    // attempting or up; the LocalOnlyHotspot is the fallback below it. At most one is active.
+    // attempting, up or on its way out (K2GO-545); the LocalOnlyHotspot is the fallback below it. At
+    // most one is active: a new start waits in whenGroupGone().
     private Object wifiDirect;  // WifiDirectHotspotManager (Object so this file compiles on API < 29)
     private org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore credsStore;
 
@@ -181,7 +182,7 @@ public final class LocalHotspotManager {
         return s != null && s.phase == Phase.FAILED;
     }
 
-    /** Nothing runs and nothing starts. Main thread. */
+    /** Nothing runs, nothing starts and no group is on its way out. Main thread. */
     public boolean isIdle() { return !starting && wifiDirect == null && !isOn(); }
 
     /**
@@ -232,7 +233,7 @@ public final class LocalHotspotManager {
             startWifiDirect(app);
             return;
         }
-        startLocalOnly(app);
+        startLocalOnlyWhenFree(app);
     }
 
     /**
@@ -254,7 +255,19 @@ public final class LocalHotspotManager {
         starting = true;
         generation++;
         publish(State.starting());
-        startLocalOnly(context.getApplicationContext());
+        startLocalOnlyWhenFree(context.getApplicationContext());
+    }
+
+    private void startLocalOnlyWhenFree(Context app) {
+        final int gen = generation;
+        whenGroupGone(() -> { if (gen == generation) startLocalOnly(app); });
+    }
+
+    /** Runs [r] when no Wi-Fi Direct group of this manager is left: at once, or after its removal. */
+    @SuppressLint("NewApi")   // wifiDirect is set only on API 29+
+    private void whenGroupGone(Runnable r) {
+        if (wifiDirect == null) r.run();
+        else ((WifiDirectHotspotManager) wifiDirect).stop(r);
     }
 
     @androidx.annotation.RequiresApi(29)
@@ -269,10 +282,11 @@ public final class LocalHotspotManager {
         org.appdevforall.k2go.util.AppExecutors.get().io().execute(() -> {
             final org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore.Creds c = store.resolve();
             final org.appdevforall.k2go.hotspot.domain.HotspotBand band = store.band();
-            new Handler(Looper.getMainLooper()).post(() -> {
-                if (gen != generation) return;   // superseded by a newer start/stop while resolving
+            store.setLastStarted(c.name);
+            new Handler(Looper.getMainLooper()).post(() -> whenGroupGone(() -> {
+                if (gen != generation) return;   // superseded by a newer start/stop in the meantime
                 launchWifiDirect(app, c, band, gen);
-            });
+            }));
         });
     }
 
@@ -297,7 +311,7 @@ public final class LocalHotspotManager {
         m.start(c.name, c.passphrase, p2pBand(band),
                 new WifiDirectHotspotManager.Callbacks() {
                     @Override public void onUp(String ssid, String pass, String ip) {
-                        if (gen != generation) { m.stop(); return; }   // superseded by a newer start/stop
+                        if (gen != generation) return;   // superseded: stop() already ended this run
                         Log.d(TAG, "Wi-Fi Direct up, ssid=" + ssid);
                         publish(State.on(ssid, pass, ip, 0));
                     }
@@ -309,14 +323,14 @@ public final class LocalHotspotManager {
                     }
                     @Override public void onFailed(String reason) {
                         Log.w(TAG, "Wi-Fi Direct unavailable, falling back to LocalOnlyHotspot: " + reason);
+                        if (wifiDirect == m) wifiDirect = null;
                         if (gen != generation) return;
-                        wifiDirect = null;
                         startLocalOnly(app);   // the proven fallback (random credentials)
                     }
                     @Override public void onLost(String reason) {
                         Log.w(TAG, "Wi-Fi Direct group lost: " + reason);
+                        if (wifiDirect == m) wifiDirect = null;
                         if (gen != generation) return;
-                        wifiDirect = null;
                         publish(State.off());
                     }
                 });
@@ -414,27 +428,15 @@ public final class LocalHotspotManager {
      * K2Go") can wait for the radio to be gone before it kills the process (K2GO-470): the Wi-Fi Direct
      * group is autonomous and outlives the process otherwise. [onDone] runs at once when nothing is up.
      */
-    @SuppressLint("NewApi")
     public void stop(Runnable onDone) {
         holders.clear();
         generation++;   // K2GO-375: stop any in-flight AP-IP poll before any async teardown
-        // K2GO-127: tear down a Wi-Fi Direct group if that path is active (it outlives the process,
-        // so an explicit removeGroup matters). WifiDirectHotspotManager.stop() is safe when idle.
-        Object wd = wifiDirect;
-        wifiDirect = null;
         closeReservation();
-        // The Wi-Fi Direct removeGroup is async; onDone fires once it has really completed (K2GO-470).
-        if (Build.VERSION.SDK_INT >= 29 && wd instanceof WifiDirectHotspotManager) {
-            final Runnable done = onDone;
-            try {
-                ((WifiDirectHotspotManager) wd).stop(() -> { if (done != null) done.run(); });
-            } catch (Throwable t) {
-                Log.w(TAG, "Error stopping Wi-Fi Direct: " + t.getMessage());
-                if (onDone != null) onDone.run();
-            }
-        } else if (onDone != null) {
-            onDone.run();
-        }
+        // K2GO-127: the group outlives the process, so it needs an explicit removal. The removal is async:
+        // onDone, and a start that comes now, wait until it is over (K2GO-470, K2GO-545).
+        final Object leaving = wifiDirect;
+        whenGroupGone(() -> { if (wifiDirect == leaving) wifiDirect = null; });
+        if (onDone != null) whenGroupGone(onDone);
         publish(State.off());   // UI reflects OFF now; the Wi-Fi Direct removeGroup finishes in the bg
     }
 

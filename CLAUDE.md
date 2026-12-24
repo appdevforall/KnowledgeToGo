@@ -527,10 +527,14 @@ or after a process death. The screen only shows the result.
   the wait and the result in `ModuleDetailFragment`.
 
 **Slice (K2GO-545): Share hotspot lifecycle (`hotspot`, `contentexchange`)**
-The system keeps a Wi-Fi Direct group up when the process that made it dies.
+The system keeps a Wi-Fi Direct group that nobody removes, also when the process that made it dies.
 
-- `hotspot/domain/LeftoverGroup` (pure JVM): the group is ours only when this phone owns it and its
-  full name is a name of this app. Unit-tested.
+- `hotspot/domain/GroupRun` (pure JVM): the one owner of a group from the request to its removal.
+  Android refuses to remove a group that still forms, so a refusal counts as "gone" only when Android
+  shows no group. `WifiDirectHotspotManager` holds only the framework calls. Unit-tested.
+- `LocalHotspotManager.whenGroupGone`: a new start and "Turn off" wait for the removal.
+- `hotspot/domain/LeftoverGroup` (pure JVM): the group is ours only when this phone owns it and it has
+  the name that the app started last (`HotspotCredentialsStore.lastStarted`). Unit-tested.
 - `hotspot/data/LeftoverGroupCleaner`: at app start, removes that group when no hotspot runs or starts
   (`LocalHotspotManager.isIdle`). It keeps no state.
 - **Seams:** `IIABApplication` starts it; every exit of `ContentShareFragment`, also "Back to Library"
