@@ -532,6 +532,9 @@ The system keeps a Wi-Fi Direct group that nobody removes, also when the process
 - `hotspot/domain/GroupRun` (pure JVM): the one owner of a group from the request to its removal.
   Android refuses to remove a group that still forms, so a refusal counts as "gone" only when Android
   shows no group. `WifiDirectHotspotManager` holds only the framework calls. Unit-tested.
+- `hotspot/domain/LocalOnlyRun` (pure JVM): the same for the LocalOnlyHotspot. A stop before Android
+  answers closes the hotspot when it comes up. It keeps each used reservation: on Android 9 the garbage
+  collector closes an old one again, and that stops the hotspot that runs then. Unit-tested.
 - `LocalHotspotManager.whenGroupGone`: a new start and "Turn off" wait for the removal.
 - `hotspot/domain/LeftoverGroup` (pure JVM): the group is ours only when this phone owns it and it has
   the name that the app started last (`HotspotCredentialsStore.lastStarted`). Unit-tested.

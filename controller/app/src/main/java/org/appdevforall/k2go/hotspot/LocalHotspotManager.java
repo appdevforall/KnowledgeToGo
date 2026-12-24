@@ -34,6 +34,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
+import org.appdevforall.k2go.hotspot.domain.LocalOnlyRun;
 
 /**
  * App-scoped singleton that starts/stops a LocalOnlyHotspot and publishes its state.
@@ -110,8 +111,8 @@ public final class LocalHotspotManager {
     /** {@link State#clients} when the hotspot cannot report its clients (LocalOnlyHotspot). */
     public static final int CLIENTS_UNKNOWN = -1;
 
-    // Object type kept generic so this file compiles on API < 26; cast at use sites.
-    private Object reservation; // WifiManager.LocalOnlyHotspotReservation
+    // K2GO-545: the one owner of the LocalOnlyHotspot. Set at its first start (API 26+).
+    private LocalOnlyRun<WifiManager.LocalOnlyHotspotReservation> localOnly;
 
     // K2GO-127: the preferred fixed-credential Wi-Fi Direct path. Non-null while a WFD group is
     // attempting, up or on its way out (K2GO-545); the LocalOnlyHotspot is the fallback below it. At
@@ -336,69 +337,99 @@ public final class LocalHotspotManager {
                 });
     }
 
-    @SuppressLint({"MissingPermission", "NewApi"})
-    private void startLocalOnly(Context context) {
-        WifiManager wifi = (WifiManager) context.getApplicationContext()
-                .getSystemService(Context.WIFI_SERVICE);
-        if (wifi == null) {
-            publish(State.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC));
-            return;
-        }
-        Handler handler = new Handler(Looper.getMainLooper());
-        final int gen = generation;
-        try {
-            wifi.startLocalOnlyHotspot(new WifiManager.LocalOnlyHotspotCallback() {
-                @Override
-                public void onStarted(WifiManager.LocalOnlyHotspotReservation res) {
-                    reservation = res;
-                    String ssid = null, pass = null;
-                    try {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                                && res.getSoftApConfiguration() != null) {
-                            android.net.wifi.SoftApConfiguration c = res.getSoftApConfiguration();
-                            ssid = c.getSsid();
-                            pass = c.getPassphrase();
-                        } else if (res.getWifiConfiguration() != null) {
-                            android.net.wifi.WifiConfiguration wc = res.getWifiConfiguration();
-                            ssid = wc.SSID;
-                            pass = wc.preSharedKey;
-                        }
-                    } catch (Throwable t) {
-                        Log.w(TAG, "Could not read hotspot config: " + t.getMessage());
+    @SuppressLint("NewApi")
+    private void startLocalOnly(Context app) {
+        if (localOnly == null) localOnly = new LocalOnlyRun<>(new LocalOnlyPort(app));
+        localOnly.start(new LocalOnlyRun.Listener<WifiManager.LocalOnlyHotspotReservation>() {
+            @Override
+            public void onUp(WifiManager.LocalOnlyHotspotReservation res) {
+                String ssid = null, pass = null;
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                            && res.getSoftApConfiguration() != null) {
+                        android.net.wifi.SoftApConfiguration c = res.getSoftApConfiguration();
+                        ssid = c.getSsid();
+                        pass = c.getPassphrase();
+                    } else if (res.getWifiConfiguration() != null) {
+                        android.net.wifi.WifiConfiguration wc = res.getWifiConfiguration();
+                        ssid = wc.SSID;
+                        pass = wc.preSharedKey;
                     }
-                    ssid = unquote(ssid);
-                    pass = unquote(pass);
-                    Log.d(TAG, "LocalOnlyHotspot started, ssid=" + ssid);
-                    // ON is emitted with no IP yet; the poll re-emits once the AP interface has one.
-                    publish(State.on(ssid, pass, null, CLIENTS_UNKNOWN));
-                    beginHotspotIpPoll(context.getApplicationContext(), ssid, pass);
+                } catch (Throwable t) {
+                    Log.w(TAG, "Could not read hotspot config: " + t.getMessage());
                 }
+                ssid = unquote(ssid);
+                pass = unquote(pass);
+                // ON is emitted with no IP yet; the poll re-emits once the AP interface has one.
+                publish(State.on(ssid, pass, null, CLIENTS_UNKNOWN));
+                beginHotspotIpPoll(app, ssid, pass);
+            }
 
-                @Override
-                public void onStopped() {
-                    Log.d(TAG, "LocalOnlyHotspot stopped");
-                    if (gen != generation) return;   // K2GO-615: a reservation this manager already let go
-                    reservation = null;
-                    generation++;   // K2GO-375: stop any in-flight AP-IP poll
-                    publish(State.off());
-                }
+            @Override
+            public void onStopped() {
+                generation++;   // K2GO-375: stop any in-flight AP-IP poll
+                publish(State.off());
+            }
 
-                @Override
-                public void onFailed(int reason) {
-                    Log.w(TAG, "LocalOnlyHotspot failed, reason=" + reason);
-                    if (gen != generation) return;
-                    reservation = null;
-                    generation++;   // K2GO-375: stop any in-flight AP-IP poll
-                    publish(State.failed(reason));
-                }
-            }, handler);
-        } catch (SecurityException se) {
-            Log.w(TAG, "startLocalOnlyHotspot denied: " + se.getMessage());
-            publish(State.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC));
-        } catch (IllegalStateException ise) {
-            // e.g. Wi-Fi off, or a hotspot already active.
-            Log.w(TAG, "startLocalOnlyHotspot illegal state: " + ise.getMessage());
-            publish(State.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_INCOMPATIBLE_MODE));
+            @Override
+            public void onFailed(int reason) {
+                generation++;   // K2GO-375: stop any in-flight AP-IP poll
+                publish(State.failed(reason));
+            }
+        });
+    }
+
+    /** The framework calls for LocalOnlyRun. */
+    @SuppressLint({"MissingPermission", "NewApi"})
+    private static final class LocalOnlyPort implements LocalOnlyRun.Port<WifiManager.LocalOnlyHotspotReservation> {
+        private final Context app;
+
+        LocalOnlyPort(Context app) { this.app = app; }
+
+        @Override
+        public void request(LocalOnlyRun.Answer<WifiManager.LocalOnlyHotspotReservation> answer) {
+            WifiManager wifi = (WifiManager) app.getSystemService(Context.WIFI_SERVICE);
+            if (wifi == null) {
+                answer.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC);
+                return;
+            }
+            try {
+                wifi.startLocalOnlyHotspot(new WifiManager.LocalOnlyHotspotCallback() {
+                    @Override
+                    public void onStarted(WifiManager.LocalOnlyHotspotReservation res) {
+                        Log.d(TAG, "LocalOnlyHotspot started");
+                        answer.started(res);
+                    }
+
+                    @Override
+                    public void onStopped() {
+                        Log.d(TAG, "LocalOnlyHotspot stopped");
+                        answer.stopped();
+                    }
+
+                    @Override
+                    public void onFailed(int reason) {
+                        Log.w(TAG, "LocalOnlyHotspot failed, reason=" + reason);
+                        answer.failed(reason);
+                    }
+                }, new Handler(Looper.getMainLooper()));
+            } catch (SecurityException se) {
+                Log.w(TAG, "startLocalOnlyHotspot denied: " + se.getMessage());
+                answer.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC);
+            } catch (IllegalStateException ise) {
+                // e.g. Wi-Fi off, or a hotspot already active.
+                Log.w(TAG, "startLocalOnlyHotspot illegal state: " + ise.getMessage());
+                answer.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_INCOMPATIBLE_MODE);
+            }
+        }
+
+        @Override
+        public void close(WifiManager.LocalOnlyHotspotReservation reservation) {
+            try {
+                reservation.close();
+            } catch (Throwable t) {
+                Log.w(TAG, "Error closing reservation: " + t.getMessage());
+            }
         }
     }
 
@@ -431,7 +462,7 @@ public final class LocalHotspotManager {
     public void stop(Runnable onDone) {
         holders.clear();
         generation++;   // K2GO-375: stop any in-flight AP-IP poll before any async teardown
-        closeReservation();
+        if (localOnly != null) localOnly.stop();
         // K2GO-127: the group outlives the process, so it needs an explicit removal. The removal is async:
         // onDone, and a start that comes now, wait until it is over (K2GO-470, K2GO-545).
         final Object leaving = wifiDirect;
@@ -464,31 +495,15 @@ public final class LocalHotspotManager {
                 }
                 if (++tries >= AP_IP_MAX_POLLS) {                    // K2GO-471: terminal, not a silent stop
                     // K2GO-615: a terminal gives the reservation back. Else the system keeps it, and each
-                    // later start fails at once with "Caller already has an active request". The new
-                    // generation makes a late onStopped of this reservation unable to replace FAILED.
+                    // later start fails at once with "Caller already has an active request".
                     generation++;
-                    closeReservation();
+                    if (localOnly != null) localOnly.stop();
                     publish(State.failed(REASON_ADDRESS_UNRESOLVED));
                     return;
                 }
                 pollHandler.postDelayed(this, AP_IP_POLL_MS);
             }
         });
-    }
-
-    /** Closes the LocalOnlyHotspot reservation, if any (synchronous; the reservation is process-bound). */
-    @SuppressLint("NewApi")
-    private void closeReservation() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                    && reservation instanceof WifiManager.LocalOnlyHotspotReservation) {
-                ((WifiManager.LocalOnlyHotspotReservation) reservation).close();
-            }
-        } catch (Throwable t) {
-            Log.w(TAG, "Error closing reservation: " + t.getMessage());
-        } finally {
-            reservation = null;
-        }
     }
 
     private static String unquote(String s) {
