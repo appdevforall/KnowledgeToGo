@@ -1533,10 +1533,11 @@ public class CloneFragment extends Fragment {
         if (anim != null && reduceMotion && anim.isAnimating()) anim.pauseAnimation();
         if (progressBox != null) showProgress(progressBox.getVisibility() == View.VISIBLE);
         // ADFA-5150: a system may have been recovered while away (Send's Recover sends them off and
-        // back). Refresh so the Send empty state clears once a system exists, and redraw if on Send.
+        // back). Refresh so the Send empty state clears once a system exists.
         systemPresent = org.appdevforall.k2go.SystemStateEvaluator.isSystemInstalled(requireContext());
         hsMode.allowNewStart();   // K2GO-615: a failed hotspot may start again once on return
-        if (!atFork && side == Side.SEND) render();
+        // K2GO-686: Receive too. Below Android 13 the Wi-Fi observer gives no first value on return.
+        if (!atFork) render();
     }
 
     @Override
