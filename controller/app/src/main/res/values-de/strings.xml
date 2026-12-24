@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">Scanne den Einladungscode des Absenders</string>
     <string name="k2go_cx_receive_invalid">Dieser Code ist keine Freigabe-Einladung.</string>
     <string name="k2go_cx_receive_connecting">Verbindung zum Absender wird hergestellt...</string>
-    <string name="k2go_cx_receive_error">Absender nicht erreichbar. Verbinde dich zuerst mit dem WLAN des Absenders und versuche es dann erneut.</string>
+    <string name="k2go_cx_receive_error">Absender nicht erreichbar. Verbinde dich zuerst mit dem WLAN des Absenders und versuche es dann erneut. Du kannst auch das WLAN des Telefons aus- und wieder einschalten und es dann erneut versuchen.</string>
     <string name="k2go_cx_receive_nothing">Der Absender hat nichts zu empfangen.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d Elemente zum Empfangen : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Das passt möglicherweise nicht. Der Empfang stoppt, wenn auf dem Gerät kein Speicher mehr frei ist.</string>

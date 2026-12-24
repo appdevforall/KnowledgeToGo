@@ -25,6 +25,7 @@ import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
 import org.appdevforall.k2go.hotspot.data.HotspotPrereqReader;
 import org.appdevforall.k2go.hotspot.presentation.HotspotPrereqChecklist;
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
+import org.appdevforall.k2go.sync.cable.presentation.CloneLinkRows;
 import org.appdevforall.k2go.sync.transport.NetworkStateLiveData;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
 import org.appdevforall.k2go.ui.notice.ActionNotice;
@@ -137,7 +138,7 @@ public class ConnectFragment extends Fragment {
         new org.appdevforall.k2go.hotspot.WifiStateLiveData(requireContext()).observe(getViewLifecycleOwner(),
                 t -> { if (LocalHotspotManager.isWifiEnabled(requireContext())) { hsMode.resume(); render(); } });
 
-        setMode(Mode.HOTSPOT);
+        setMode(hsMode.onEnter(CloneLinkRows.onWifiNetwork(requireContext())));
         return v;
     }
 

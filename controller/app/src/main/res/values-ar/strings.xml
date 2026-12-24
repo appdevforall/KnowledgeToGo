@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">امسح رمز الدعوة من المُرسِل</string>
     <string name="k2go_cx_receive_invalid">هذا الرمز ليس دعوة مشاركة.</string>
     <string name="k2go_cx_receive_connecting">جارٍ الاتصال بالمُرسِل...</string>
-    <string name="k2go_cx_receive_error">تعذّر الوصول إلى المُرسِل. اتصل أولاً بشبكة Wi-Fi الخاصة بالمُرسِل ثم حاول مرة أخرى.</string>
+    <string name="k2go_cx_receive_error">تعذّر الوصول إلى المُرسِل. اتصل أولاً بشبكة Wi-Fi الخاصة بالمُرسِل ثم حاول مرة أخرى. يمكنك أيضًا إيقاف Wi-Fi في الهاتف وتشغيله، ثم المحاولة مرة أخرى.</string>
     <string name="k2go_cx_receive_nothing">لا يوجد لدى المُرسِل ما يمكن استلامه.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d عناصر للاستلام : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">قد لا تتسع المساحة. يتوقف الاستلام إذا نفدت مساحة الجهاز.</string>

@@ -1492,7 +1492,7 @@
     <string name="k2go_cx_receive_scan_prompt">Göndərənin dəvət kodunu skan edin</string>
     <string name="k2go_cx_receive_invalid">Bu kod paylaşma dəvəti deyil.</string>
     <string name="k2go_cx_receive_connecting">Göndərənə qoşulur...</string>
-    <string name="k2go_cx_receive_error">Göndərənə çatmaq mümkün olmadı. Əvvəlcə göndərənin Wi-Fi şəbəkəsinə qoşulun, sonra yenidən cəhd edin.</string>
+    <string name="k2go_cx_receive_error">Göndərənə çatmaq mümkün olmadı. Əvvəlcə göndərənin Wi-Fi şəbəkəsinə qoşulun, sonra yenidən cəhd edin. Telefonun Wi-Fi-nı söndürüb yandıra, sonra yenidən cəhd edə bilərsiniz.</string>
     <string name="k2go_cx_receive_nothing">Göndərəndə qəbul ediləcək heç nə yoxdur.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d element qəbul ediləcək : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Bu sığmaya bilər. Cihazda yer bitərsə, qəbul dayanır.</string>

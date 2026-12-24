@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">Olvassa be a küldő meghívókódját</string>
     <string name="k2go_cx_receive_invalid">Ez a kód nem megosztási meghívó.</string>
     <string name="k2go_cx_receive_connecting">Csatlakozás a küldőhöz...</string>
-    <string name="k2go_cx_receive_error">Nem sikerült elérni a küldőt. Előbb csatlakozzon a küldő Wi-Fi hálózatához, majd próbálja újra.</string>
+    <string name="k2go_cx_receive_error">Nem sikerült elérni a küldőt. Előbb csatlakozzon a küldő Wi-Fi hálózatához, majd próbálja újra. Ki- és bekapcsolhatja a telefon Wi-Fi-jét is, majd próbálja újra.</string>
     <string name="k2go_cx_receive_nothing">A küldőnek nincs mit fogadnia.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d elem fogadható : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Lehet, hogy nem fér el. A fogadás leáll, ha az eszközön elfogy a hely.</string>

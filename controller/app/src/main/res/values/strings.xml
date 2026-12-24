@@ -1670,7 +1670,7 @@
     <string name="k2go_cx_receive_scan_prompt">Scan the sender invite code</string>
     <string name="k2go_cx_receive_invalid">That code is not a Share invite.</string>
     <string name="k2go_cx_receive_connecting">Connecting to the sender...</string>
-    <string name="k2go_cx_receive_error">Could not reach the sender. Join the sender Wi-Fi first, then try again.</string>
+    <string name="k2go_cx_receive_error">Could not reach the sender. Join the sender Wi-Fi first, then try again. You can also turn the phone\'s Wi-Fi off and on, then try again.</string>
     <string name="k2go_cx_receive_nothing">The sender has nothing to receive.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d items to receive : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">This may not fit. The receive stops if the device runs out of space.</string>

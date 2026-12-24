@@ -32,7 +32,7 @@
             android:textColor="@color/k2go_muted" />
 
         <!-- K2GO-376 transport selector (segmented strip, same pattern as Connect/Clone, painted by
-             SegmentedTabs). Hotspot (the default) holds the hotspot and the receiver joins it; Wi-Fi
+             SegmentedTabs). It starts on Wi-Fi when the phone is on a network. Hotspot holds the hotspot and the receiver joins it; Wi-Fi
              gives the hotspot back and the receiver uses the same network, so the join section hides
              (K2GO-577). Shown once the invite is ready. -->
         <LinearLayout
@@ -152,7 +152,7 @@
         </LinearLayout>
     </org.appdevforall.k2go.ui.notice.BottomFadeScrollView>
 
-    <!-- Done: pinned below the scroll, always visible. -->
+    <!-- Pinned below the scroll: Done always, Retry only when the hotspot did not start (K2GO-545). -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -169,11 +169,29 @@
             android:text="@string/k2go_cx_share_waiting"
             android:visibility="gone" />
 
-        <Button
-            android:id="@+id/k2go_cxs_done"
-            style="@style/Widget.K2Go.Button.Outlined"
+        <!-- One row, so the bar keeps its height on a short screen. -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/k2go_cx_share_done" />
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/k2go_cxs_done"
+                style="@style/Widget.K2Go.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/k2go_cx_share_done" />
+
+            <Button
+                android:id="@+id/k2go_cxs_retry"
+                style="@style/Widget.K2Go.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/k2go_home_retry"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

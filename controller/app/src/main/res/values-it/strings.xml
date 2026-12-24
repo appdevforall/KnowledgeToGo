@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">Scansiona il codice di invito del mittente</string>
     <string name="k2go_cx_receive_invalid">Questo codice non è un invito alla condivisione.</string>
     <string name="k2go_cx_receive_connecting">Connessione al mittente...</string>
-    <string name="k2go_cx_receive_error">Impossibile raggiungere il mittente. Connettiti prima al Wi-Fi del mittente, poi riprova.</string>
+    <string name="k2go_cx_receive_error">Impossibile raggiungere il mittente. Connettiti prima al Wi-Fi del mittente, poi riprova. Puoi anche disattivare e riattivare il Wi-Fi del telefono, poi riprovare.</string>
     <string name="k2go_cx_receive_nothing">Il mittente non ha nulla da ricevere.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d elementi da ricevere : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Potrebbe non entrare. La ricezione si interrompe se il dispositivo esaurisce lo spazio.</string>

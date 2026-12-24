@@ -1485,7 +1485,7 @@
     <string name="k2go_cx_receive_scan_prompt">Скенирајте позивни код пошиљаоца</string>
     <string name="k2go_cx_receive_invalid">Тај код није позивница за дељење.</string>
     <string name="k2go_cx_receive_connecting">Повезивање са пошиљаоцем...</string>
-    <string name="k2go_cx_receive_error">Није могуће доћи до пошиљаоца. Прво се повежите на Wi-Fi пошиљаоца, па покушајте поново.</string>
+    <string name="k2go_cx_receive_error">Није могуће доћи до пошиљаоца. Прво се повежите на Wi-Fi пошиљаоца, па покушајте поново. Можете и да искључите и укључите Wi-Fi телефона, па да покушате поново.</string>
     <string name="k2go_cx_receive_nothing">Пошиљалац нема ништа за пријем.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d ставки за пријем : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Можда неће стати. Пријем се зауставља ако на уређају понестане простора.</string>

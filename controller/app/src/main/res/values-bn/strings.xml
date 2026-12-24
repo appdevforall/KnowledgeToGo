@@ -1485,7 +1485,7 @@
     <string name="k2go_cx_receive_scan_prompt">প্রেরকের আমন্ত্রণ কোড স্ক্যান করুন</string>
     <string name="k2go_cx_receive_invalid">এই কোডটি কোনো শেয়ার আমন্ত্রণ নয়।</string>
     <string name="k2go_cx_receive_connecting">প্রেরকের সাথে সংযোগ করা হচ্ছে...</string>
-    <string name="k2go_cx_receive_error">প্রেরকের কাছে পৌঁছানো যায়নি। প্রথমে প্রেরকের Wi-Fi এ যোগ দিন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="k2go_cx_receive_error">প্রেরকের কাছে পৌঁছানো যায়নি। প্রথমে প্রেরকের Wi-Fi এ যোগ দিন, তারপর আবার চেষ্টা করুন। আপনি ফোনের Wi-Fi বন্ধ করে আবার চালু করে আবার চেষ্টা করতে পারেন।</string>
     <string name="k2go_cx_receive_nothing">প্রেরকের কাছে গ্রহণ করার কিছু নেই।</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d টি আইটেম গ্রহণ করতে হবে : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">এটি নাও আঁটতে পারে। ডিভাইসে জায়গা ফুরিয়ে গেলে গ্রহণ বন্ধ হয়ে যায়।</string>

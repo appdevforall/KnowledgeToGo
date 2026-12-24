@@ -28,6 +28,8 @@ public final class HotspotMode {
         boolean isOn();
         /** The last start ended in a failure (it stays so until a new start). */
         boolean failed();
+        /** This screen asked for the hotspot and did not give it back. */
+        boolean held();
         void acquire();
         void release();
         boolean releaseDropsClients();
@@ -56,6 +58,7 @@ public final class HotspotMode {
             @Override public boolean permitted() { return HotspotPermissions.granted(app); }
             @Override public boolean isOn() { return hs.isOn(); }
             @Override public boolean failed() { return hs.isFailed(); }
+            @Override public boolean held() { return hs.isHeldBy(holder); }
             @Override public void acquire() { hs.acquire(app, holder); }
             @Override public void release() { hs.release(holder); }
             @Override public boolean releaseDropsClients() { return hs.releaseDropsClients(holder); }
@@ -69,6 +72,14 @@ public final class HotspotMode {
      */
     public static Mode initialFor(boolean onWifiNetwork) {
         return onWifiNetwork ? Mode.WIFI : Mode.HOTSPOT;
+    }
+
+    /**
+     * The mode when the user enters the screen. A hotspot that this screen still holds stays: the user
+     * asked for it, and a Wi-Fi network that came later does not change that (K2GO-545).
+     */
+    public Mode onEnter(boolean onWifiNetwork) {
+        return port.held() ? Mode.HOTSPOT : initialFor(onWifiNetwork);
     }
 
     public Mode mode() {

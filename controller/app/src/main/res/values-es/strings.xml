@@ -1548,7 +1548,7 @@
     <string name="k2go_cx_receive_scan_prompt">Escanea el código de invitación del emisor</string>
     <string name="k2go_cx_receive_invalid">Ese código no es una invitación para compartir.</string>
     <string name="k2go_cx_receive_connecting">Conectando con el emisor...</string>
-    <string name="k2go_cx_receive_error">No se pudo conectar con el emisor. Primero únete al Wi-Fi del emisor y vuelve a intentarlo.</string>
+    <string name="k2go_cx_receive_error">No se pudo conectar con el emisor. Primero únete al Wi-Fi del emisor y vuelve a intentarlo. También puedes apagar y encender el Wi-Fi del teléfono y volver a intentarlo.</string>
     <string name="k2go_cx_receive_nothing">El emisor no tiene nada para recibir.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d elementos para recibir : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Puede que no quepa. La recepción se detiene si el dispositivo se queda sin espacio.</string>

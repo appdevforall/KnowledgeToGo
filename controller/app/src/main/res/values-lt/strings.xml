@@ -1489,7 +1489,7 @@
     <string name="k2go_cx_receive_scan_prompt">Nuskaitykite siuntėjo kvietimo kodą</string>
     <string name="k2go_cx_receive_invalid">Šis kodas nėra bendrinimo kvietimas.</string>
     <string name="k2go_cx_receive_connecting">Jungiamasi prie siuntėjo...</string>
-    <string name="k2go_cx_receive_error">Nepavyko pasiekti siuntėjo. Pirmiausia prisijunkite prie siuntėjo Wi-Fi, tada bandykite dar kartą.</string>
+    <string name="k2go_cx_receive_error">Nepavyko pasiekti siuntėjo. Pirmiausia prisijunkite prie siuntėjo Wi-Fi, tada bandykite dar kartą. Taip pat galite išjungti ir vėl įjungti telefono Wi-Fi, tada bandyti dar kartą.</string>
     <string name="k2go_cx_receive_nothing">Siuntėjas neturi ką gauti.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d elementų, kuriuos reikia gauti : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Gali netilpti. Gavimas sustoja, jei įrenginyje baigiasi vieta.</string>

@@ -1492,7 +1492,7 @@
     <string name="k2go_cx_receive_scan_prompt">Ṣayẹ̀wò kóòdù ìpè olùfiránṣẹ́</string>
     <string name="k2go_cx_receive_invalid">Kóòdù yẹn kì í ṣe ìpè Pínpín.</string>
     <string name="k2go_cx_receive_connecting">Ń sopọ̀ sí olùfiránṣẹ́...</string>
-    <string name="k2go_cx_receive_error">Kò lè dé ọ̀dọ̀ olùfiránṣẹ́. Kọ́kọ́ darapọ̀ mọ́ Wi-Fi olùfiránṣẹ́, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</string>
+    <string name="k2go_cx_receive_error">Kò lè dé ọ̀dọ̀ olùfiránṣẹ́. Kọ́kọ́ darapọ̀ mọ́ Wi-Fi olùfiránṣẹ́, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i. O tún lè pa Wi-Fi fóònù náà kí o sì tún un tàn, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</string>
     <string name="k2go_cx_receive_nothing">Olùfiránṣẹ́ kò ní nǹkan kankan láti gbà.</string>
     <string name="k2go_cx_receive_ready_fmt">Àwọn nǹkan %1$d láti gbà : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Èyí lè má bá a mu. Gbígbà yóò dúró bí ààyè ẹ̀rọ bá tán.</string>

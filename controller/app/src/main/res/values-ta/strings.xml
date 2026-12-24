@@ -1492,7 +1492,7 @@
     <string name="k2go_cx_receive_scan_prompt">அனுப்புநரின் அழைப்புக் குறியீட்டை ஸ்கேன் செய்யவும்</string>
     <string name="k2go_cx_receive_invalid">அந்தக் குறியீடு பகிர்வு அழைப்பு அல்ல.</string>
     <string name="k2go_cx_receive_connecting">அனுப்புநருடன் இணைக்கிறது...</string>
-    <string name="k2go_cx_receive_error">அனுப்புநரை அடைய முடியவில்லை. முதலில் அனுப்புநரின் Wi-Fi உடன் இணையவும், பிறகு மீண்டும் முயலவும்.</string>
+    <string name="k2go_cx_receive_error">அனுப்புநரை அடைய முடியவில்லை. முதலில் அனுப்புநரின் Wi-Fi உடன் இணையவும், பிறகு மீண்டும் முயலவும். தொலைபேசியின் Wi-Fi ஐ அணைத்து மீண்டும் இயக்கி, பிறகு மீண்டும் முயற்சிக்கலாம்.</string>
     <string name="k2go_cx_receive_nothing">அனுப்புநரிடம் பெற எதுவும் இல்லை.</string>
     <string name="k2go_cx_receive_ready_fmt">பெற வேண்டிய உருப்படிகள் %1$d : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">இது பொருந்தாமல் போகலாம். சாதனத்தில் இடம் தீர்ந்தால் பெறுதல் நிற்கும்.</string>

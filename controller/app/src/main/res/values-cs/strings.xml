@@ -1479,7 +1479,7 @@
     <string name="k2go_cx_receive_scan_prompt">Naskenujte kód pozvánky odesílatele</string>
     <string name="k2go_cx_receive_invalid">Tento kód není pozvánka ke sdílení.</string>
     <string name="k2go_cx_receive_connecting">Připojování k odesílateli...</string>
-    <string name="k2go_cx_receive_error">K odesílateli se nepodařilo připojit. Nejprve se připojte k Wi-Fi odesílatele a zkuste to znovu.</string>
+    <string name="k2go_cx_receive_error">K odesílateli se nepodařilo připojit. Nejprve se připojte k Wi-Fi odesílatele a zkuste to znovu. Můžete také vypnout a zapnout Wi-Fi telefonu a zkusit to znovu.</string>
     <string name="k2go_cx_receive_nothing">Odesílatel nemá nic k přijetí.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d položek k přijetí : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Možná se to nevejde. Přijímání se zastaví, pokud v zařízení dojde místo.</string>

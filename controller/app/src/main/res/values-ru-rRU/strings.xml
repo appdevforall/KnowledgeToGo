@@ -1548,7 +1548,7 @@
     <string name="k2go_cx_receive_scan_prompt">Отсканируйте код приглашения отправителя</string>
     <string name="k2go_cx_receive_invalid">Этот код не является приглашением к обмену.</string>
     <string name="k2go_cx_receive_connecting">Подключение к отправителю...</string>
-    <string name="k2go_cx_receive_error">Не удалось связаться с отправителем. Сначала подключитесь к Wi-Fi отправителя, затем повторите попытку.</string>
+    <string name="k2go_cx_receive_error">Не удалось связаться с отправителем. Сначала подключитесь к Wi-Fi отправителя, затем повторите попытку. Можно также выключить и снова включить Wi-Fi телефона, затем повторить попытку.</string>
     <string name="k2go_cx_receive_nothing">У отправителя нет ничего для получения.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d элементов для получения : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Это может не поместиться. Получение остановится, если на устройстве закончится место.</string>

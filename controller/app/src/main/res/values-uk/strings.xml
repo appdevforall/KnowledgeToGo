@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">Відскануйте код запрошення відправника</string>
     <string name="k2go_cx_receive_invalid">Цей код не є запрошенням до спільного доступу.</string>
     <string name="k2go_cx_receive_connecting">Підключення до відправника...</string>
-    <string name="k2go_cx_receive_error">Не вдалося зв\'язатися з відправником. Спершу приєднайтеся до Wi-Fi відправника, а потім повторіть спробу.</string>
+    <string name="k2go_cx_receive_error">Не вдалося зв\'язатися з відправником. Спершу приєднайтеся до Wi-Fi відправника, а потім повторіть спробу. Можна також вимкнути й знову ввімкнути Wi-Fi телефону, а потім повторити спробу.</string>
     <string name="k2go_cx_receive_nothing">У відправника немає нічого для отримання.</string>
     <string name="k2go_cx_receive_ready_fmt">%1$d елементів для отримання : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Це може не вміститися. Отримання припиняється, якщо на пристрої закінчується місце.</string>

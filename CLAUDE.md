@@ -526,6 +526,25 @@ or after a process death. The screen only shows the result.
   `forgejo/presentation/`: `ForgejoReposViewModel` asks one time per screen, `ForgejoReposSection` shows
   the wait and the result in `ModuleDetailFragment`.
 
+**Slice (K2GO-545): Share hotspot lifecycle (`hotspot`, `contentexchange`)**
+The system keeps a Wi-Fi Direct group that nobody removes, also when the process that made it dies.
+
+- `hotspot/domain/GroupRun` (pure JVM): the one owner of a group from the request to its removal.
+  Android refuses to remove a group that still forms, so a refusal counts as "gone" only when Android
+  shows no group. `WifiDirectHotspotManager` holds only the framework calls. Unit-tested.
+- `hotspot/domain/LocalOnlyRun` (pure JVM): the same for the LocalOnlyHotspot. A stop before Android
+  answers closes the hotspot when it comes up. It keeps each used reservation: on Android 9 the garbage
+  collector closes an old one again, and that stops the hotspot that runs then. Unit-tested.
+- `LocalHotspotManager.whenGroupGone`: a new start and "Turn off" wait for the removal.
+- `hotspot/domain/LeftoverGroup` (pure JVM): the group is ours only when this phone owns it and it has
+  the name that the app started last (`HotspotCredentialsStore.lastStarted`). Unit-tested.
+- `hotspot/data/LeftoverGroupCleaner`: at app start, removes that group when no hotspot runs or starts
+  (`LocalHotspotManager.isIdle`). It keeps no state.
+- Share, Connect and Clone Send start on Wi-Fi when the phone is on a Wi-Fi network
+  (`HotspotMode.initialFor`). A hotspot that the screen still holds stays on a return (`onEnter`).
+- **Seams:** `IIABApplication` starts it; every exit of `ContentShareFragment`, also "Back to Library"
+  on the checklist, ends the share (`ContentShareService.dismiss`).
+
 **Slice (K2GO-686): one place for messages that ask for an action (`ui/notice`)**
 A message that asks the user to do something always shows in the same card: directly under the QR code
 of step 1, or under the main button on a screen with no code. A new message goes there, not above the code.

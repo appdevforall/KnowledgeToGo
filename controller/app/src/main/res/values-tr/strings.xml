@@ -1472,7 +1472,7 @@
     <string name="k2go_cx_receive_scan_prompt">Gönderenin davet kodunu tarayın</string>
     <string name="k2go_cx_receive_invalid">Bu kod bir Paylaşım daveti değil.</string>
     <string name="k2go_cx_receive_connecting">Gönderene bağlanılıyor...</string>
-    <string name="k2go_cx_receive_error">Gönderene ulaşılamadı. Önce gönderenin Wi-Fi ağına bağlanın, sonra tekrar deneyin.</string>
+    <string name="k2go_cx_receive_error">Gönderene ulaşılamadı. Önce gönderenin Wi-Fi ağına bağlanın, sonra tekrar deneyin. Telefonun Wi-Fi bağlantısını kapatıp açarak da tekrar deneyebilirsiniz.</string>
     <string name="k2go_cx_receive_nothing">Gönderende alınacak bir şey yok.</string>
     <string name="k2go_cx_receive_ready_fmt">Alınacak %1$d öğe : %2$s</string>
     <string name="k2go_cx_receive_wont_fit">Bu sığmayabilir. Cihazda yer kalmazsa alma işlemi durur.</string>
