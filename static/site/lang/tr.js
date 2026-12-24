@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "Internet-in-a-Box tarafından desteklenmektedir",
     "books": "Kitap oku",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Wikipedia'yı keşfet",
     "kolibri": "Kurs al",
     "maps": "Haritalarda gezin",

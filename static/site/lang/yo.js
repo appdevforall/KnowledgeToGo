@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "ó ń ṣiṣẹ́ pẹ̀lú Internet-in-a-Box",
     "books": "Ka ìwé",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Ṣàwárí Wikipedia",
     "kolibri": "Kópa nínú àwọn ẹ̀kọ́",
     "maps": "Tọ́ka máàpù",

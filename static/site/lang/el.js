@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "με την υποστήριξη του Internet-in-a-Box",
     "books": "Διαβάστε ένα βιβλίο",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Εξερευνήστε τη Wikipedia",
     "kolibri": "Παρακολουθήστε μαθήματα",
     "maps": "Πλοηγηθείτε σε χάρτες",
