@@ -61,5 +61,7 @@ file system as the library (`/library/calibre-web`), so the move is a rename.
   that already moved stays in the library dir with no book row.
 - A client that times out while the route still works (for example ffmpeg on a video with no
   cover) can retry and add the book twice. conex-core waits up to 600 s for the answer.
-- `iiab-update -f` runs a plain `git pull` in the Calibre-Web dir. It fails if upstream changed
-  `cps/main.py`. Run the calibre-web role again, which takes the registration out first.
+- `iiab-update` (with or without `-f`) does not update Calibre-Web on a K2Go box. It stops before
+  any `git pull` when `/opt/iiab/iiab` has a modified tracked file, and our patches modify some.
+  `-f` makes the same check in the Calibre-Web dir, where the registration modifies `cps/main.py`.
+  To update Calibre-Web, run the calibre-web role again: it takes the registration out first.
