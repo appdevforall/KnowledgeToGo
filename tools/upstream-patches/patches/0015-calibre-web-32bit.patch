@@ -1,7 +1,7 @@
 Upstream-PR:     none (K2Go carry patch)
 Upstream-Status: not sent upstream (upstream is dropping 32-bit; K2Go keeps it)
 Applies-to:      roles/calibre-web/tasks/install.yml, roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
-Summary:         Calibre-Web on a 32-bit box: install libffi-dev, so that pip can compile cffi, and QuickJS, the JavaScript engine of yt-dlp for YouTube; the pdsm service turns QuickJS on. The role copies the service file at each install, so the change is in that file. The context is 2 lines, so it fits the roles of the installed boxes too: tools/box-fixups/03-calibre-web-32bit.sh applies this same file there.
+Summary:         Calibre-Web on a 32-bit box: install libffi-dev, so that pip can compile cffi, and QuickJS, the JavaScript engine of yt-dlp for YouTube; the pdsm service turns QuickJS on; curl_cffi is hidden from yt-dlp, because its HTTPS never ends on a 64-bit kernel. The role copies the service file at each install, so the change is in that file. The context is 2 lines, so it fits the roles of the installed boxes too: tools/box-fixups/03-calibre-web-32bit.sh applies this same file there.
 
 diff --git a/roles/calibre-web/tasks/install.yml b/roles/calibre-web/tasks/install.yml
 --- a/roles/calibre-web/tasks/install.yml
@@ -22,6 +22,21 @@ diff --git a/roles/calibre-web/tasks/install.yml b/roles/calibre-web/tasks/insta
 +  when: dpkg_arch.stdout | default('') == 'armhf'
  
  # https://github.com/iiab/iiab/pull/3496#issuecomment-1475094542
+@@ -164,4 +175,14 @@
+     extra_args: --prefer-binary    # 2023-10-01: Lifesaver when recent wheels (e.g. piwheels.org) are inevitably not yet built!  SEE #3560
+ 
++# K2Go: on a 64-bit kernel, the 32-bit ARM build of curl_cffi hangs in each HTTPS request: the kernel
++# emulates its old CP15 barriers, and then its ldrex/strex loop never ends. yt-dlp works without it.
++# scripts/yt-dlp-updater installs it again, so hide it from Python and do not remove it.
++- name: "K2Go: hide curl_cffi from yt-dlp on 32-bit ARM"
++  shell: |
++    set -e
++    site=$("{{ calibreweb_venv_path }}/bin/python3" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
++    echo "import sys; sys.modules['curl_cffi'] = None" > "$site/k2go-no-curl-cffi.pth"
++  when: dpkg_arch.stdout | default('') == 'armhf'
++
+ # 2023-10-11: RasPiOS Bookworm doc for Python with venv (PEP 668 now enforced!)
+ # https://www.raspberrypi.com/documentation/computers/os.html#use-python-on-a-raspberry-pi
 diff --git a/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web b/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
 --- a/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web
 +++ b/roles/proot_services/files/pdsm/usr_local_pdsm/services-available/calibre-web

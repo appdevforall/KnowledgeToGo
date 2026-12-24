@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-# Contract test (K2GO-692): the 32-bit change (libffi-dev, QuickJS) fits the REAL Calibre-Web role and
+# Contract test (K2GO-692): the 32-bit change (packages, QuickJS, curl_cffi) fits the REAL Calibre-Web role and
 # service file that the bake uses. It runs the REAL box fixup (tools/box-fixups/03-calibre-web-32bit.sh), which applies
 # the carry patch of the bake. The workflow patches its role before the tests, so the test accepts
 # the role with and without the patch. KIWIX_DEFAULTS_YML (it names the roles) unset = SKIP.
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -79,8 +80,23 @@ class CalibreWebArm32Test(unittest.TestCase):
     def test_the_real_role_gets_the_packages_once(self):
         self.real_role()
         self.assertEqual(self.fixup(), "APPLIED")
-        for once in ("      - libffi-dev\n", "      - quickjs\n"):
+        for once in ("      - libffi-dev\n", "      - quickjs\n", "k2go-no-curl-cffi.pth"):
             self.assertEqual(read(self.box(ROLE)).count(once), 1, once)
+
+    def test_curl_cffi_is_hidden_after_pip_makes_the_venv(self):
+        self.real_role()
+        role = read(self.box(ROLE))
+        self.assertGreater(role.index("K2Go: hide curl_cffi"), role.index("- name: Download Calibre-Web dependencies"))
+        line = re.search(r'echo "(import sys; [^"]+)" > ', role).group(1)
+        site = os.path.join(self.root, "site")
+        os.makedirs(os.path.join(site, "curl_cffi"))
+        open(os.path.join(site, "curl_cffi", "__init__.py"), "w").close()
+        code = "import site, sys; site.addsitedir(sys.argv[1]); import curl_cffi"
+        self.assertEqual(subprocess.run([sys.executable, "-c", code, site]).returncode, 0)
+        with open(os.path.join(site, "k2go-no-curl-cffi.pth"), "w", encoding="utf-8") as handle:
+            handle.write(line + "\n")
+        run = subprocess.run([sys.executable, "-c", code, site], text=True, capture_output=True)
+        self.assertIn("ModuleNotFoundError", run.stderr)
 
     def test_the_service_turns_quickjs_on_only_when_it_is_installed(self):
         self.real_role()

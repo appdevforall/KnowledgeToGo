@@ -26,6 +26,7 @@ public class CalibreWebRunroleTableTest {
                     + " (~217 MB initially, ~384+ MB later) -- if " + SRC + " doesn't exist",
             "K2Go: add the local-ingest route to Calibre-Web (fails if the registration no longer fits cps/main.py)",
             "Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment " + SRC + "/.venv",
+            "K2Go: hide curl_cffi from yt-dlp on 32-bit ARM",
             "Check whether " + SRC + " has the audio/video feature (scripts/lb-wrapper)",
             "Link lb and yt-dlp from " + SRC + "/.venv/bin into /usr/local/bin",
             "Install or upgrade deno (~100 MB) into " + SRC
