@@ -1767,4 +1767,7 @@
     <string name="k2go_dash_chip_not_checked">Belum diperiksa</string>
     <string name="k2go_connect_no_internet_hint">Jika ponsel Anda memberi tahu bahwa Wi-Fi ini tidak memiliki internet, pilih untuk selalu tetap terhubung.</string>
     <string name="install_error_source">Sistem baru tidak dapat diunduh sekarang. Sumber tidak merespons, atau filenya tidak lolos pemeriksaan. Coba lagi nanti.</string>
+    <string name="k2go_notice_only_24">Jika ponsel lain tidak dapat menemukan Wi-Fi ini, mungkin ponsel itu hanya mendukung 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Beralih ke 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Ponsel ini hanya mendukung Wi-Fi 2.4 GHz. Jika Anda tidak menemukan Wi-Fi ponsel lain, minta agar dialihkan ke 2.4 GHz.</string>
 </resources>

@@ -33,6 +33,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
+import org.appdevforall.k2go.hotspot.domain.HotspotBand;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
 
 /**
@@ -59,29 +60,39 @@ public final class LocalHotspotManager {
         // K2GO-577: devices joined to the hotspot, so a screen can warn before it turns the hotspot off.
         // Known only for the Wi-Fi Direct group; CLIENTS_UNKNOWN for a LocalOnlyHotspot (no public API).
         public final int clients;
+        // K2GO-686: the channel of the hotspot in MHz. Known only for the Wi-Fi Direct group; 0 for a
+        // LocalOnlyHotspot (its band cannot be read before Android 16).
+        public final int frequencyMhz;
 
-        State(Phase phase, String ssid, String passphrase, int failureReason, String hotspotIp, int clients) {
+        State(Phase phase, String ssid, String passphrase, int failureReason, String hotspotIp, int clients,
+              int frequencyMhz) {
             this.phase = phase;
             this.ssid = ssid;
             this.passphrase = passphrase;
             this.failureReason = failureReason;
             this.hotspotIp = hotspotIp;
             this.clients = clients;
+            this.frequencyMhz = frequencyMhz;
         }
 
         /** True when someone is, or may be, joined to the hotspot. */
         public boolean mayHaveClients() { return phase == Phase.ON && clients != 0; }
 
-        static State off() { return new State(Phase.OFF, null, null, 0, null, 0); }
+        /** True when the hotspot is up and a phone with only 2.4 GHz cannot see it. */
+        public boolean hiddenFromOnly24() {
+            return phase == Phase.ON && HotspotBand.hiddenFromOnly24(frequencyMhz);
+        }
+
+        static State off() { return new State(Phase.OFF, null, null, 0, null, 0, 0); }
         // K2GO-641: a fixed-credential Wi-Fi Direct hotspot needs Wi-Fi on, and an app on Android 10+
         // cannot enable it in code. Parked here until the user turns Wi-Fi on or picks the Android
         // hotspot. No ssid/pass/ip and no clients, so it mirrors off().
-        static State needsWifi() { return new State(Phase.NEEDS_WIFI, null, null, 0, null, 0); }
-        static State starting() { return new State(Phase.STARTING, null, null, 0, null, 0); }
-        static State on(String ssid, String pass, String ip, int clients) {
-            return new State(Phase.ON, ssid, pass, 0, ip, clients);
+        static State needsWifi() { return new State(Phase.NEEDS_WIFI, null, null, 0, null, 0, 0); }
+        static State starting() { return new State(Phase.STARTING, null, null, 0, null, 0, 0); }
+        static State on(String ssid, String pass, String ip, int clients, int frequencyMhz) {
+            return new State(Phase.ON, ssid, pass, 0, ip, clients, frequencyMhz);
         }
-        static State failed(int reason) { return new State(Phase.FAILED, null, null, reason, null, 0); }
+        static State failed(int reason) { return new State(Phase.FAILED, null, null, reason, null, 0, 0); }
     }
 
     private static final LocalHotspotManager INSTANCE = new LocalHotspotManager();
@@ -167,6 +178,16 @@ public final class LocalHotspotManager {
         return wifi != null && wifi.isWifiEnabled();
     }
 
+    /**
+     * K2GO-686: true when this phone has no 5 GHz Wi-Fi, so it cannot see a 5 GHz hotspot. False while
+     * Wi-Fi is off: an older Android then reports no band at all.
+     */
+    public static boolean hasOnly24Ghz(Context ctx) {
+        WifiManager wifi = (WifiManager) ctx.getApplicationContext()
+                .getSystemService(Context.WIFI_SERVICE);
+        return wifi != null && wifi.isWifiEnabled() && !wifi.is5GHzBandSupported();
+    }
+
     public void markNativeHotspotAttempted() { nativeHotspotAttempted = true; }
     public boolean wasNativeHotspotAttempted() { return nativeHotspotAttempted; }
     public void clearNativeHotspotAttempted() { nativeHotspotAttempted = false; }
@@ -226,7 +247,7 @@ public final class LocalHotspotManager {
                 publish(State.needsWifi());
                 return;
             }
-            startWifiDirect(app);
+            startWifiDirect(app, null);
             return;
         }
         startLocalOnly(app);
@@ -254,8 +275,23 @@ public final class LocalHotspotManager {
         startLocalOnly(context.getApplicationContext());
     }
 
+    /**
+     * K2GO-686: starts the running hotspot again on 2.4 GHz, for phones that have no 5 GHz. The name and
+     * the password stay, and so do the holders. The saved band does not change: the next start uses it.
+     * Joined devices lose their connection, so the screen asks first when {@link State#mayHaveClients()}.
+     */
+    @SuppressLint("NewApi")   // wifiDirect is set only on API 29+
+    public void switchTo24Ghz(Context context) {
+        if (starting || !isOn() || wifiDirect == null) return;
+        starting = true;
+        generation++;
+        publish(State.starting());
+        startWifiDirect(context.getApplicationContext(), HotspotBand.TWO_GHZ);
+    }
+
+    /** [forced] is the band of this start only; null uses the saved band. */
     @androidx.annotation.RequiresApi(29)
-    private void startWifiDirect(final Context app) {
+    private void startWifiDirect(final Context app, final HotspotBand forced) {
         if (credsStore == null) {
             credsStore = new org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore(app);
         }
@@ -265,7 +301,7 @@ public final class LocalHotspotManager {
         // disk), then launch Wi-Fi Direct back on the main thread where the P2P callbacks must run.
         org.appdevforall.k2go.util.AppExecutors.get().io().execute(() -> {
             final org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore.Creds c = store.resolve();
-            final org.appdevforall.k2go.hotspot.domain.HotspotBand band = store.band();
+            final HotspotBand band = forced != null ? forced : store.band();
             new Handler(Looper.getMainLooper()).post(() -> {
                 if (gen != generation) return;   // superseded by a newer start/stop while resolving
                 launchWifiDirect(app, c, band, gen);
@@ -274,7 +310,7 @@ public final class LocalHotspotManager {
     }
 
     @androidx.annotation.RequiresApi(29)
-    private static int p2pBand(org.appdevforall.k2go.hotspot.domain.HotspotBand band) {
+    private static int p2pBand(HotspotBand band) {
         switch (band) {
             case FIVE_GHZ:
                 return android.net.wifi.p2p.WifiP2pConfig.GROUP_OWNER_BAND_5GHZ;
@@ -288,21 +324,24 @@ public final class LocalHotspotManager {
     @androidx.annotation.RequiresApi(29)
     private void launchWifiDirect(final Context app,
             final org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore.Creds c,
-            final org.appdevforall.k2go.hotspot.domain.HotspotBand band, final int gen) {
-        final WifiDirectHotspotManager m = new WifiDirectHotspotManager(app);
+            final HotspotBand band, final int gen) {
+        // A restart keeps the manager of the running group: its start() removes that group first, and a
+        // stop() at any moment still has the group to remove.
+        final WifiDirectHotspotManager m = wifiDirect instanceof WifiDirectHotspotManager
+                ? (WifiDirectHotspotManager) wifiDirect : new WifiDirectHotspotManager(app);
         wifiDirect = m;
         m.start(c.name, c.passphrase, p2pBand(band),
                 new WifiDirectHotspotManager.Callbacks() {
-                    @Override public void onUp(String ssid, String pass, String ip) {
+                    @Override public void onUp(String ssid, String pass, String ip, int mhz) {
                         if (gen != generation) { m.stop(); return; }   // superseded by a newer start/stop
                         Log.d(TAG, "Wi-Fi Direct up, ssid=" + ssid);
-                        publish(State.on(ssid, pass, ip, 0));
+                        publish(State.on(ssid, pass, ip, 0, mhz));
                     }
-                    @Override public void onClients(int count) {
+                    @Override public void onGroup(int count, int mhz) {
                         State cur = state.getValue();
                         if (gen != generation || cur == null || cur.phase != Phase.ON
-                                || cur.clients == count) return;
-                        publish(State.on(cur.ssid, cur.passphrase, cur.hotspotIp, count));
+                                || (cur.clients == count && cur.frequencyMhz == mhz)) return;
+                        publish(State.on(cur.ssid, cur.passphrase, cur.hotspotIp, count, mhz));
                     }
                     @Override public void onFailed(String reason) {
                         Log.w(TAG, "Wi-Fi Direct unavailable, falling back to LocalOnlyHotspot: " + reason);
@@ -353,7 +392,7 @@ public final class LocalHotspotManager {
                     pass = unquote(pass);
                     Log.d(TAG, "LocalOnlyHotspot started, ssid=" + ssid);
                     // ON is emitted with no IP yet; the poll re-emits once the AP interface has one.
-                    publish(State.on(ssid, pass, null, CLIENTS_UNKNOWN));
+                    publish(State.on(ssid, pass, null, CLIENTS_UNKNOWN, 0));
                     beginHotspotIpPoll(context.getApplicationContext(), ssid, pass);
                 }
 
@@ -454,7 +493,7 @@ public final class LocalHotspotManager {
                 if (cur.hotspotIp != null) return;                  // already resolved
                 String ip = ApAddressResolver.resolveOnce(ctx, null);
                 if (ip != null) {
-                    publish(State.on(ssid, pass, ip, CLIENTS_UNKNOWN));            // resolved: re-emit through the one path
+                    publish(State.on(ssid, pass, ip, CLIENTS_UNKNOWN, 0));            // resolved: re-emit through the one path
                     return;
                 }
                 if (++tries >= AP_IP_MAX_POLLS) {                    // K2GO-471: terminal, not a silent stop

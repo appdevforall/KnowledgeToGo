@@ -71,14 +71,14 @@ public final class WifiDirectHotspotManager {
 
     /** Results flow back here; all callbacks run on the main thread, exactly one terminal per start(). */
     public interface Callbacks {
-        /** The group is up and reachable at [ipv4] with the given credentials. */
-        void onUp(String ssid, String passphrase, String ipv4);
+        /** The group is up at [ipv4] with the given credentials, on the channel [frequencyMhz]. */
+        void onUp(String ssid, String passphrase, String ipv4, int frequencyMhz);
         /** The group would not start (no capability, denied, invalid creds, or no address): fall back. */
         void onFailed(String reason);
         /** A running group died on its own (e.g. Wi-Fi switched off). */
         void onLost(String reason);
-        /** The number of devices joined to the running group changed (K2GO-577). */
-        default void onClients(int count) { }
+        /** The devices joined to the running group (K2GO-577) or its channel can have changed. */
+        default void onGroup(int clients, int frequencyMhz) { }
     }
 
     // The one owner of this manager's liveness; every async callback checks it before touching mgr/channel.
@@ -99,15 +99,17 @@ public final class WifiDirectHotspotManager {
     /**
      * Starts the group with the fixed [ssid]/[passphrase] on [band]
      * (WifiP2pConfig.GROUP_OWNER_BAND_2GHZ / _5GHZ / _AUTO). Reports through [callbacks] exactly once.
+     * On a running group it is a restart: the group is removed and created again (K2GO-686).
      */
     @SuppressLint("MissingPermission")
     public void start(String ssid, String passphrase, int band, Callbacks callbacks) {
         this.cb = callbacks;
         runState = RunState.STARTING;
+        unwatch();   // a restart: the end of the old group is not a loss
 
         mgr = (WifiP2pManager) app.getSystemService(Context.WIFI_P2P_SERVICE);
         if (mgr == null) { fail("Wi-Fi Direct is not available on this phone"); return; }
-        channel = mgr.initialize(app, Looper.getMainLooper(), null);
+        if (channel == null) channel = mgr.initialize(app, Looper.getMainLooper(), null);
         if (channel == null) { fail("Wi-Fi Direct could not be initialized (Wi-Fi off?)"); return; }
 
         final WifiP2pConfig config;
@@ -198,8 +200,9 @@ public final class WifiDirectHotspotManager {
                     runState = RunState.UP;
                     cancelWatchdog();
                     watchGroup();
-                    Log.i(TAG, "group up: " + group.getNetworkName() + " at " + ip);
-                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), ip);
+                    Log.i(TAG, "group up: " + group.getNetworkName() + " at " + ip
+                            + ", " + group.getFrequency() + " MHz");
+                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), ip, group.getFrequency());
                 } else if (triesLeft > 0) {
                     main.postDelayed(() -> pollForAddress(triesLeft - 1, config, retriesLeft), 500);
                 } else if (group != null) {
@@ -215,7 +218,10 @@ public final class WifiDirectHotspotManager {
                             + "; using the spec GO address " + GO_ADDRESS_LAST_RESORT
                             + " [" + Build.MANUFACTURER + " " + Build.MODEL
                             + ", Android " + Build.VERSION.RELEASE + " / API " + Build.VERSION.SDK_INT + "]");
-                    if (cb != null) cb.onUp(group.getNetworkName(), group.getPassphrase(), GO_ADDRESS_LAST_RESORT);
+                    if (cb != null) {
+                        cb.onUp(group.getNetworkName(), group.getPassphrase(), GO_ADDRESS_LAST_RESORT,
+                                group.getFrequency());
+                    }
                 } else if (retriesLeft > 0 && runState == RunState.STARTING) {
                     // K2GO-641: createGroup succeeded but the group never formed (requestGroupInfo stayed
                     // null), a transient right after Wi-Fi comes back on. Remove the partial group and
@@ -281,7 +287,7 @@ public final class WifiDirectHotspotManager {
                 if (runState != RunState.UP) return;
                 if (group != null) {
                     // The same recheck that guards the group also reports who is joined (K2GO-577).
-                    if (cb != null) cb.onClients(group.getClientList().size());
+                    if (cb != null) cb.onGroup(group.getClientList().size(), group.getFrequency());
                     return;
                 }
                 if (confirming) lost("the Wi-Fi Direct group stopped");

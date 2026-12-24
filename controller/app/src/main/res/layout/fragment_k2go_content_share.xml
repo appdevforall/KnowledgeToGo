@@ -71,7 +71,8 @@
         </LinearLayout>
     </LinearLayout>
 
-    <ScrollView
+    <org.appdevforall.k2go.ui.notice.BottomFadeScrollView
+        android:id="@+id/k2go_cxs_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -149,7 +150,7 @@
             <!-- The invite as text (Copy / Share), for a receiver whose camera cannot scan (same block as Clone). -->
             <include layout="@layout/view_k2go_code_text" />
         </LinearLayout>
-    </ScrollView>
+    </org.appdevforall.k2go.ui.notice.BottomFadeScrollView>
 
     <!-- Done: pinned below the scroll, always visible. -->
     <LinearLayout

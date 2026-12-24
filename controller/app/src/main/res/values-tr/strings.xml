@@ -1761,4 +1761,7 @@
     <string name="k2go_dash_chip_not_checked">Henüz denetlenmedi</string>
     <string name="k2go_connect_no_internet_hint">Telefonunuz bu Wi-Fi ağında internet olmadığını söylerse her zaman bağlı kalmayı seçin.</string>
     <string name="install_error_source">Yeni sistem şu anda indirilemiyor. Kaynak yanıt vermiyor veya dosyaları denetimden geçmedi. Daha sonra tekrar deneyin.</string>
+    <string name="k2go_notice_only_24">Diğer telefon bu Wi-Fi ağını bulamıyorsa yalnızca 2.4 GHz destekliyor olabilir.</string>
+    <string name="k2go_notice_switch_24">2.4 GHz\'e geç</string>
+    <string name="k2go_notice_receive_only_24">Bu telefon yalnızca 2.4 GHz Wi-Fi destekler. Diğer telefonun Wi-Fi ağını bulamıyorsanız ağın 2.4 GHz\'e geçirilmesini isteyin.</string>
 </resources>

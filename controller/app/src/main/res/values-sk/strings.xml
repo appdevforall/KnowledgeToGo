@@ -1770,4 +1770,7 @@
     <string name="k2go_dash_chip_not_checked">Zatiaľ neskontrolované</string>
     <string name="k2go_connect_no_internet_hint">Ak telefón hlási, že táto sieť Wi-Fi nemá internet, vyberte možnosť zostať vždy pripojení.</string>
     <string name="install_error_source">Nový systém sa teraz nedá stiahnuť. Zdroj neodpovedá alebo jeho súbory neprešli kontrolou. Skúste to znova neskôr.</string>
+    <string name="k2go_notice_only_24">Ak druhý telefón túto sieť Wi-Fi nenájde, možno podporuje iba 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Prepnúť na 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Tento telefón podporuje iba Wi-Fi 2.4 GHz. Ak nenájdete Wi-Fi druhého telefónu, požiadajte o prepnutie na 2.4 GHz.</string>
 </resources>

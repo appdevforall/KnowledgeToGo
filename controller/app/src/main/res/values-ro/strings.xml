@@ -1762,4 +1762,7 @@
     <string name="k2go_dash_chip_not_checked">Încă neverificat</string>
     <string name="k2go_connect_no_internet_hint">Dacă telefonul spune că această rețea Wi-Fi nu are internet, alege să rămâi mereu conectat.</string>
     <string name="install_error_source">Noul sistem nu poate fi descărcat acum. Sursa nu răspunde sau fișierele ei nu au trecut verificarea. Încearcă din nou mai târziu.</string>
+    <string name="k2go_notice_only_24">Dacă celălalt telefon nu găsește această rețea Wi-Fi, este posibil să aibă doar 2.4 GHz.</string>
+    <string name="k2go_notice_switch_24">Comută la 2.4 GHz</string>
+    <string name="k2go_notice_receive_only_24">Acest telefon are doar Wi-Fi de 2.4 GHz. Dacă nu găsești rețeaua Wi-Fi a celuilalt telefon, cere să fie comutată la 2.4 GHz.</string>
 </resources>
