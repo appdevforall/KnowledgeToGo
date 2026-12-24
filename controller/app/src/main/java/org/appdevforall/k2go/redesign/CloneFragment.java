@@ -417,7 +417,7 @@ public class CloneFragment extends Fragment {
             systemPresent = org.appdevforall.k2go.SystemStateEvaluator.isSystemInstalled(requireContext());
             page = Page.PREPARE;
             // ADFA-4785: enter Send at step 1. K2GO-587: on the phone's Wi-Fi network when it is on one.
-            if (systemPresent) setMode(HotspotMode.initialFor(CloneLinkRows.onWifiNetwork(requireContext())));
+            if (systemPresent) setMode(hsMode.onEnter(CloneLinkRows.onWifiNetwork(requireContext())));
             else render();
             return;
         }

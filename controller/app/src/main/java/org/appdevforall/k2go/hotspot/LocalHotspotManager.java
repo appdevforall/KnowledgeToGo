@@ -439,6 +439,9 @@ public final class LocalHotspotManager {
         start(context);
     }
 
+    /** True when [holder] asked for the hotspot and did not give it back, also while it waits for Wi-Fi. */
+    public boolean isHeldBy(HotspotHolders.Holder holder) { return holders.isHeldBy(holder); }
+
     /** True when releasing [holder] stops a hotspot that someone is, or may be, joined to. */
     public boolean releaseDropsClients(HotspotHolders.Holder holder) {
         State s = state.getValue();

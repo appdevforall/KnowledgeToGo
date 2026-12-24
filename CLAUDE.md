@@ -540,7 +540,8 @@ The system keeps a Wi-Fi Direct group that nobody removes, also when the process
   the name that the app started last (`HotspotCredentialsStore.lastStarted`). Unit-tested.
 - `hotspot/data/LeftoverGroupCleaner`: at app start, removes that group when no hotspot runs or starts
   (`LocalHotspotManager.isIdle`). It keeps no state.
-- Share starts on Wi-Fi when the phone is on a Wi-Fi network (`HotspotMode.initialFor`, as Clone).
+- Share, Connect and Clone Send start on Wi-Fi when the phone is on a Wi-Fi network
+  (`HotspotMode.initialFor`). A hotspot that the screen still holds stays on a return (`onEnter`).
 - **Seams:** `IIABApplication` starts it; every exit of `ContentShareFragment`, also "Back to Library"
   on the checklist, ends the share (`ContentShareService.dismiss`).
 
