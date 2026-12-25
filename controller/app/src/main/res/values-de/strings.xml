@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">Die Elemente wurden geschrieben, aber das Manifest konnte nicht gespeichert werden. Erneut exportieren, um es neu zu schreiben.</string>
     <string name="k2go_cx_import_err_source">Quelle konnte nicht geöffnet werden: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Nicht genug Speicherplatz auf dem Gerät.</string>
+    <string name="adb_notif_pairing_title">Kopplung gestartet</string>
+    <string name="adb_notif_pairing_text">Zurück zur App...</string>
+    <string name="adb_notif_paired_title">Gekoppelt</string>
+    <string name="adb_notif_paired_text">Tippe, um zu K2Go zurückzukehren</string>
+    <string name="adb_toast_pair_failed">Kopplung fehlgeschlagen. Prüfe die PIN und versuche es erneut.</string>
+    <string name="adb_toast_pair_error">Fehler: %1$s</string>
 </resources>

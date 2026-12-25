@@ -1805,4 +1805,10 @@
     <string name="k2go_cx_export_err_manifest">Item sudah ditulis, tetapi manifes tidak dapat disimpan. Ekspor ulang untuk menulisnya kembali.</string>
     <string name="k2go_cx_import_err_source">Tidak dapat membuka sumber: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Ruang di perangkat tidak cukup.</string>
+    <string name="adb_notif_pairing_title">Penyandingan dimulai</string>
+    <string name="adb_notif_pairing_text">Kembali ke aplikasi...</string>
+    <string name="adb_notif_paired_title">Tersandingkan</string>
+    <string name="adb_notif_paired_text">Ketuk untuk kembali ke K2Go</string>
+    <string name="adb_toast_pair_failed">Penyandingan gagal. Periksa PIN dan coba lagi.</string>
+    <string name="adb_toast_pair_error">Kesalahan: %1$s</string>
 </resources>

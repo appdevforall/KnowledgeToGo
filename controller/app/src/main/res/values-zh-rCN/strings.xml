@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">项目已写入，但无法保存清单文件。请重新导出以重新写入。</string>
     <string name="k2go_cx_import_err_source">无法打开来源：%1$s</string>
     <string name="k2go_cx_import_err_no_space">设备空间不足。</string>
+    <string name="adb_notif_pairing_title">已开始配对</string>
+    <string name="adb_notif_pairing_text">正在返回应用...</string>
+    <string name="adb_notif_paired_title">已配对</string>
+    <string name="adb_notif_paired_text">点按即可返回 K2Go</string>
+    <string name="adb_toast_pair_failed">配对失败。请检查 PIN 码后重试。</string>
+    <string name="adb_toast_pair_error">错误：%1$s</string>
 </resources>

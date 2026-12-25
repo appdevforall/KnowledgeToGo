@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">項目は書き込まれましたが、マニフェストを保存できませんでした。もう一度エクスポートして書き直してください。</string>
     <string name="k2go_cx_import_err_source">ソースを開けませんでした: %1$s</string>
     <string name="k2go_cx_import_err_no_space">デバイスの空き容量が足りません。</string>
+    <string name="adb_notif_pairing_title">ペア設定を開始しました</string>
+    <string name="adb_notif_pairing_text">アプリに戻っています...</string>
+    <string name="adb_notif_paired_title">ペア設定しました</string>
+    <string name="adb_notif_paired_text">タップして K2Go に戻る</string>
+    <string name="adb_toast_pair_failed">ペア設定に失敗しました。PIN を確認して、もう一度お試しください。</string>
+    <string name="adb_toast_pair_error">エラー: %1$s</string>
 </resources>

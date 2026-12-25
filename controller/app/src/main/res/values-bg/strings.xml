@@ -1806,4 +1806,10 @@
     <string name="k2go_cx_export_err_manifest">Елементите са записани, но манифестът не може да се запази. Експортирайте отново, за да го презапишете.</string>
     <string name="k2go_cx_import_err_source">Източникът не може да се отвори: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Няма достатъчно място на устройството.</string>
+    <string name="adb_notif_pairing_title">Сдвояването започна</string>
+    <string name="adb_notif_pairing_text">Връщане към приложението...</string>
+    <string name="adb_notif_paired_title">Сдвоено</string>
+    <string name="adb_notif_paired_text">Докоснете, за да се върнете в K2Go</string>
+    <string name="adb_toast_pair_failed">Сдвояването не бе успешно. Проверете ПИН кода и опитайте отново.</string>
+    <string name="adb_toast_pair_error">Грешка: %1$s</string>
 </resources>

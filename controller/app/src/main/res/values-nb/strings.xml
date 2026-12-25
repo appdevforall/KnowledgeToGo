@@ -1809,4 +1809,10 @@
     <string name="k2go_cx_export_err_manifest">Elementene ble skrevet, men manifestet kunne ikke lagres. Eksporter på nytt for å skrive det på nytt.</string>
     <string name="k2go_cx_import_err_source">Kunne ikke åpne kilden: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Ikke nok plass på enheten.</string>
+    <string name="adb_notif_pairing_title">Paring startet</string>
+    <string name="adb_notif_pairing_text">Går tilbake til appen...</string>
+    <string name="adb_notif_paired_title">Paret</string>
+    <string name="adb_notif_paired_text">Trykk for å gå tilbake til K2Go</string>
+    <string name="adb_toast_pair_failed">Paringen mislyktes. Sjekk PIN-koden og prøv igjen.</string>
+    <string name="adb_toast_pair_error">Feil: %1$s</string>
 </resources>

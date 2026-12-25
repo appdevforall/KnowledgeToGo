@@ -1800,4 +1800,10 @@
     <string name="k2go_cx_export_err_manifest">Elementele au fost scrise, dar manifestul nu a putut fi salvat. Exportă din nou ca să fie rescris.</string>
     <string name="k2go_cx_import_err_source">Sursa nu a putut fi deschisă: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Nu există suficient spațiu pe dispozitiv.</string>
+    <string name="adb_notif_pairing_title">Asocierea a început</string>
+    <string name="adb_notif_pairing_text">Revenire la aplicație...</string>
+    <string name="adb_notif_paired_title">Asociat</string>
+    <string name="adb_notif_paired_text">Atingeți pentru a reveni la K2Go</string>
+    <string name="adb_toast_pair_failed">Asocierea nu a reușit. Verificați codul PIN și încercați din nou.</string>
+    <string name="adb_toast_pair_error">Eroare: %1$s</string>
 </resources>

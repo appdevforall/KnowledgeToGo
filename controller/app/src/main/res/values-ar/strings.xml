@@ -1803,4 +1803,10 @@
     <string name="k2go_cx_export_err_manifest">تمت كتابة العناصر، لكن تعذّر حفظ ملف الفهرس. صدّر مرة أخرى لإعادة كتابته.</string>
     <string name="k2go_cx_import_err_source">تعذّر فتح المصدر: %1$s</string>
     <string name="k2go_cx_import_err_no_space">لا توجد مساحة كافية على الجهاز.</string>
+    <string name="adb_notif_pairing_title">بدأ الاقتران</string>
+    <string name="adb_notif_pairing_text">جارٍ العودة إلى التطبيق...</string>
+    <string name="adb_notif_paired_title">تم الاقتران</string>
+    <string name="adb_notif_paired_text">انقر للعودة إلى K2Go</string>
+    <string name="adb_toast_pair_failed">فشل الاقتران. تحقق من رمز PIN وحاول مرة أخرى.</string>
+    <string name="adb_toast_pair_error">خطأ: %1$s</string>
 </resources>

@@ -1876,4 +1876,10 @@
     <string name="k2go_cx_export_err_manifest">Se escribieron los elementos, pero no se pudo guardar el manifiesto. Vuelve a exportar para escribirlo de nuevo.</string>
     <string name="k2go_cx_import_err_source">No se pudo abrir el origen: %1$s</string>
     <string name="k2go_cx_import_err_no_space">No hay espacio suficiente en el dispositivo.</string>
+    <string name="adb_notif_pairing_title">Vinculación iniciada</string>
+    <string name="adb_notif_pairing_text">Volviendo a la app...</string>
+    <string name="adb_notif_paired_title">Vinculado</string>
+    <string name="adb_notif_paired_text">Toque para volver a K2Go</string>
+    <string name="adb_toast_pair_failed">La vinculación falló. Revise el PIN e inténtelo de nuevo.</string>
+    <string name="adb_toast_pair_error">Error: %1$s</string>
 </resources>

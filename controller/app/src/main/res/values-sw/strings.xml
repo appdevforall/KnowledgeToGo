@@ -1819,4 +1819,10 @@
     <string name="k2go_cx_export_err_manifest">Vipengee vimeandikwa, lakini faili ya orodha haikuweza kuhifadhiwa. Hamisha tena ili kuiandika upya.</string>
     <string name="k2go_cx_import_err_source">Imeshindwa kufungua chanzo: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Hakuna nafasi ya kutosha kwenye kifaa.</string>
+    <string name="adb_notif_pairing_title">Kuoanisha kumeanza</string>
+    <string name="adb_notif_pairing_text">Inarudi kwenye programu...</string>
+    <string name="adb_notif_paired_title">Imeoanishwa</string>
+    <string name="adb_notif_paired_text">Gusa ili urudi kwenye K2Go</string>
+    <string name="adb_toast_pair_failed">Kuoanisha kumeshindwa. Kagua PIN na ujaribu tena.</string>
+    <string name="adb_toast_pair_error">Hitilafu: %1$s</string>
 </resources>

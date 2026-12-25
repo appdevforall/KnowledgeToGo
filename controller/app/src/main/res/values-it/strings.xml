@@ -1800,4 +1800,10 @@
     <string name="k2go_cx_export_err_manifest">Gli elementi sono stati scritti, ma non è stato possibile salvare il manifest. Esporta di nuovo per riscriverlo.</string>
     <string name="k2go_cx_import_err_source">Impossibile aprire l\'origine: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Spazio insufficiente sul dispositivo.</string>
+    <string name="adb_notif_pairing_title">Associazione avviata</string>
+    <string name="adb_notif_pairing_text">Ritorno all\'app...</string>
+    <string name="adb_notif_paired_title">Associato</string>
+    <string name="adb_notif_paired_text">Tocca per tornare a K2Go</string>
+    <string name="adb_toast_pair_failed">Associazione non riuscita. Controlla il PIN e riprova.</string>
+    <string name="adb_toast_pair_error">Errore: %1$s</string>
 </resources>

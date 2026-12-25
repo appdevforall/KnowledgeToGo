@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">항목은 기록되었지만 매니페스트를 저장할 수 없습니다. 다시 내보내서 새로 기록하세요.</string>
     <string name="k2go_cx_import_err_source">원본을 열 수 없습니다: %1$s</string>
     <string name="k2go_cx_import_err_no_space">기기에 공간이 부족합니다.</string>
+    <string name="adb_notif_pairing_title">페어링 시작됨</string>
+    <string name="adb_notif_pairing_text">앱으로 돌아가는 중...</string>
+    <string name="adb_notif_paired_title">페어링됨</string>
+    <string name="adb_notif_paired_text">탭하여 K2Go로 돌아가기</string>
+    <string name="adb_toast_pair_failed">페어링에 실패했습니다. PIN을 확인하고 다시 시도하세요.</string>
+    <string name="adb_toast_pair_error">오류: %1$s</string>
 </resources>

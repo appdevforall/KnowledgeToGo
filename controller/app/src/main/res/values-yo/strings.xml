@@ -1818,4 +1818,10 @@
     <string name="k2go_cx_export_err_manifest">A ti kọ àwọn nǹkan náà, ṣùgbọ́n a kò lè fi ìwé àkọsílẹ̀ pamọ́. Tún gbé e jáde láti tún un kọ.</string>
     <string name="k2go_cx_import_err_source">Kò lè ṣí orísun náà: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Kò sí àyè tó tó lórí ẹ̀rọ náà.</string>
+    <string name="adb_notif_pairing_title">Ìsopọ̀ ti bẹ̀rẹ̀</string>
+    <string name="adb_notif_pairing_text">Ń padà sí áàpù...</string>
+    <string name="adb_notif_paired_title">Ti so pọ̀</string>
+    <string name="adb_notif_paired_text">Tẹ̀ láti padà sí K2Go</string>
+    <string name="adb_toast_pair_failed">Ìsopọ̀ kùnà. Ṣàyẹ̀wò PIN kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</string>
+    <string name="adb_toast_pair_error">Àṣìṣe: %1$s</string>
 </resources>

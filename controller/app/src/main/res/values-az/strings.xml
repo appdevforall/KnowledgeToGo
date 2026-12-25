@@ -1819,4 +1819,10 @@
     <string name="k2go_cx_export_err_manifest">Elementlər yazıldı, lakin manifest saxlanıla bilmədi. Onu yenidən yazmaq üçün yenidən ixrac edin.</string>
     <string name="k2go_cx_import_err_source">Mənbəni açmaq mümkün olmadı: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Cihazda kifayət qədər yer yoxdur.</string>
+    <string name="adb_notif_pairing_title">Cütləşmə başladı</string>
+    <string name="adb_notif_pairing_text">Tətbiqə qayıdılır...</string>
+    <string name="adb_notif_paired_title">Cütləşdi</string>
+    <string name="adb_notif_paired_text">K2Go-ya qayıtmaq üçün toxunun</string>
+    <string name="adb_toast_pair_failed">Cütləşmə alınmadı. PIN-i yoxlayın və yenidən cəhd edin.</string>
+    <string name="adb_toast_pair_error">Xəta: %1$s</string>
 </resources>

@@ -1801,4 +1801,10 @@
     <string name="k2go_cx_export_err_manifest">Елементи записано, але маніфест не вдалося зберегти. Експортуйте знову, щоб перезаписати його.</string>
     <string name="k2go_cx_import_err_source">Не вдалося відкрити джерело: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Недостатньо місця на пристрої.</string>
+    <string name="adb_notif_pairing_title">Сполучення розпочато</string>
+    <string name="adb_notif_pairing_text">Повернення до застосунку...</string>
+    <string name="adb_notif_paired_title">Сполучено</string>
+    <string name="adb_notif_paired_text">Торкніться, щоб повернутися до K2Go</string>
+    <string name="adb_toast_pair_failed">Не вдалося виконати сполучення. Перевірте PIN-код і спробуйте ще раз.</string>
+    <string name="adb_toast_pair_error">Помилка: %1$s</string>
 </resources>

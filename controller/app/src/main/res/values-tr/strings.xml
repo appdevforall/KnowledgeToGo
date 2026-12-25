@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">Öğeler yazıldı ancak manifest kaydedilemedi. Yeniden yazmak için tekrar dışa aktarın.</string>
     <string name="k2go_cx_import_err_source">Kaynak açılamadı: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Cihazda yeterli alan yok.</string>
+    <string name="adb_notif_pairing_title">Eşleme başlatıldı</string>
+    <string name="adb_notif_pairing_text">Uygulamaya dönülüyor...</string>
+    <string name="adb_notif_paired_title">Eşlendi</string>
+    <string name="adb_notif_paired_text">K2Go\'ya dönmek için dokunun</string>
+    <string name="adb_toast_pair_failed">Eşleme başarısız oldu. PIN\'i kontrol edip tekrar deneyin.</string>
+    <string name="adb_toast_pair_error">Hata: %1$s</string>
 </resources>
