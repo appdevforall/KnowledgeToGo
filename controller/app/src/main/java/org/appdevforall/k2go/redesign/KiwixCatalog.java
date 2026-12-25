@@ -27,6 +27,7 @@ import android.util.Log;
 
 import org.json.JSONObject;
 
+import org.appdevforall.k2go.applang.domain.LanguageCodes;
 import org.appdevforall.k2go.catalog.data.CatalogOverlay;
 import org.appdevforall.k2go.catalog.data.CatalogRefreshScheduler;
 import org.appdevforall.k2go.config.DownloadEndpoints;
@@ -169,7 +170,9 @@ public final class KiwixCatalog {
                 if (p.length < 7) continue;
                 String dir = p[0].trim();   // project directory on the mirror
                 String creator = p[1].trim();
-                String lang = p[2].trim().isEmpty() ? MUL : p[2].trim();
+                // K2GO-693: an old code joins its language ("no" files show for nb).
+                String lang = p[2].trim().isEmpty() ? MUL
+                        : LanguageCodes.catalogFile(p[2]);
                 String flavour = p[3].trim();
                 long bytes;
                 try { bytes = Long.parseLong(p[4].trim()); } catch (NumberFormatException e) { bytes = 0; }
@@ -197,6 +200,8 @@ public final class KiwixCatalog {
                     // sure to be unique here. Keep both files rather than overwrite one.
                     if (langObj.has(entryKey)) entryKey = entryKey + KEY_SEP + dir;
                 }
+                // Two catalog codes of one language (nb, no) can name the same creator + flavour.
+                if (langObj.has(entryKey)) entryKey = entryKey + KEY_SEP + p[2].trim();
                 langObj.put(entryKey, v);
             }
         } catch (Exception e) {
@@ -213,7 +218,10 @@ public final class KiwixCatalog {
     public static JSONObject langData(JSONObject catalog, String project, String lang) {
         if (catalog == null) return null;
         JSONObject p = catalog.optJSONObject(project);
-        return p == null ? null : p.optJSONObject(lang);
+        if (p == null) return null;
+        JSONObject ld = p.optJSONObject(lang);
+        // A key saved under an old code ("gutenberg|no|...") finds the files under the new one.
+        return ld != null || lang == null ? ld : p.optJSONObject(LanguageCodes.catalogFile(lang));
     }
 
     /** Files available for a project in a language (strict; "mul" is its own language). 0 => disabled. */

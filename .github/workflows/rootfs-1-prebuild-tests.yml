@@ -63,7 +63,10 @@ jobs:
 
       # K2GO-688: every app language has a box home page language file, and every file has
       # all keys of en.js and is in the loader list of app.js.
-      - name: box home page languages
+      # K2GO-693: every app language folder uses a code that phones ask for, and the generated
+      # folders (sr-Latn, zh-Hant, nn, no) are in sync with their source. With no OpenCC here,
+      # the Traditional Chinese folder is checked by the hashes in its header.
+      - name: box home page and app languages
         run: python tools/i18n/validate_i18n.py
 
       # Fetch the real upstream maps role (the artifact the bake uses) and apply our in-flight

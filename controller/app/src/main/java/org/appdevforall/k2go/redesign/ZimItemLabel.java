@@ -43,9 +43,8 @@ public final class ZimItemLabel {
      * bug. The condition is now "or the tail came out empty", which covers both without
      * changing any label that was already right.
      */
-    public static String of(String project, String creator, String flavour) {
-        KiwixCategories.Category c = KiwixCategories.byKey(project);
-        String cat = c != null ? c.title : project;
+    public static String of(KiwixCategories.Names names, String project, String creator, String flavour) {
+        String cat = names.title(project);
         if (creator == null) creator = "";
         if (flavour == null || flavour.isEmpty()) flavour = "all";
         // A flavour that starts with the category word repeats it: in "Medicine", the Wikipedia
