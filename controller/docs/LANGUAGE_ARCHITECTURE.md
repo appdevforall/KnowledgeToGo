@@ -10,11 +10,11 @@
 
 The same language is named differently by each subsystem:
 
-| Subsystem | Code form | Example (Indonesian / Russian / Chinese) |
+| Subsystem | Code form | Example (Indonesian / Russian / Chinese / Norwegian) |
 |-----------|-----------|-------------------------------------------|
-| App UI (AppCompat per-app locale, `values-*`) | BCP-47, region-qualified | `id` / `ru-RU` / `zh-CN` |
-| Kiwix content catalog | base ISO-639 (modern) | `id` / `ru` / `zh` |
-| Help / dashboard (`.po` → `help.db`) | base, legacy-flavoured | `in` / `ru` / `zh` |
+| App UI (AppCompat per-app locale, `values-*`) | BCP-47, region-qualified | `id` / `ru-RU` / `zh-CN` / `nb` |
+| Kiwix content catalog | base ISO-639 (modern) | `id` / `ru` / `zh` / `nb` |
+| Help / dashboard (`.po` → `help.db`) | base, legacy-flavoured | `in` / `ru` / `zh` / `no` |
 
 Historically each consumer resolved the language on its own (strip region here, fall back to
 `en` there, use the legacy `in` in one place and modern `id` in another). That drift is the
@@ -26,7 +26,7 @@ new app or a new content backend plugs in without touching the others.
 
 ## 2. Components
 
-All of this lives in `app/src/main/java/org/iiab/controller/applang/`.
+All of this lives in `app/src/main/java/org/appdevforall/k2go/applang/`.
 
 - **`domain/SupportedAppLanguages.java`** — the *canonical table*. One row per shipped language:
   `{ tag, endonym, English name }` (e.g. `{"ru-RU", "Русский", "Russian"}`). This is the single
@@ -34,6 +34,14 @@ All of this lives in `app/src/main/java/org/iiab/controller/applang/`.
   (`forPicker`, `all`, `indexOfTag`).
 - **`domain/AppLanguage.java`** — a pure value type: `tag`, `label` (endonym shown), `searchName`
   (extra text the search box matches, e.g. the English name). No Android, JVM-testable.
+- **`domain/LanguageCodes.java`** (K2GO-693) — the *one table of code aliases*: for each code that
+  is not the same in every consumer, its app code, its catalog code and its help code (`no`/`nb`/`nn`,
+  `in`/`id`, `iw`/`he`, `ji`/`yi`). Pure JVM, unit-tested. `appTag("no") = "nb"`,
+  `catalog("no") = "nb"`, `help("nb") = "no"`. A code with no row is the same everywhere.
+- **`data/OldLanguageCodeMigration.java`** (K2GO-693) — at each start, moves a stored old code
+  (`no`) to the app code: the app locale (AppCompat; on Android 13+ the system per-app language),
+  `content_lang_tag` and `selected_lang_minimal`. It keeps no flag; after the first start it
+  changes nothing.
 - **`data/LanguageResolver.java`** — the **resolver**. Turns a chosen tag into the code each
   consumer needs, with a deterministic fallback chain `specific region → base → en`:
   - `forUi(tag)` — BCP-47 tag for the app UI (`""`/null = follow the system).
@@ -43,13 +51,32 @@ All of this lives in `app/src/main/java/org/iiab/controller/applang/`.
     means "same as app language" and follows the app tag.
   This is where per-language and per-consumer exceptions live. **New consumers add a `forX()`
   here; they never re-derive codes themselves.**
-- **`data/ContentLanguage.java`** — low-level helpers used by the resolver: `normalize()` (legacy
-  ISO-639 → modern: `iw→he`, `in→id`, `ji→yi`) and `systemDefault()` (device language, else `en`).
+- **`data/ContentLanguage.java`** — low-level helpers used by the resolver: `normalize()` (the
+  catalog code from `LanguageCodes`: `iw→he`, `in→id`, `ji→yi`, `no→nb`) and `systemDefault()`
+  (device language, else `en`).
 - **`data/AppLocaleController.java`** — thin wrapper over AppCompat per-app locales
   (`apply(tag)` recreates activities; `currentTag()` reads the current override).
 - **`redesign/WizardLanguagePickerActivity.java`** — the reusable searchable picker. Driven by
   the canonical table; parametrised by `EXTRA_TITLE` and `EXTRA_PINNED` (the neutral top option)
   and returns a tag via `EXTRA_TAG`. Backs the wizard step and both Settings selectors.
+
+### Generated app languages (K2GO-693)
+
+Some phone languages get a translation that is generated from another one (maintainer decision,
+K2GO-693). `tools/i18n/gen_locale_variants.py` writes them; nobody edits them:
+
+| Folder | Phones | Source | How |
+|--------|--------|--------|-----|
+| `values-b+sr+Latn` | `sr-Latn`, `sr-ME` | `values-sr` | fixed Cyrillic -> Latin letter map |
+| `values-b+zh+Hant` | `zh-TW`, `zh-HK`, `zh-MO`, `zh-Hant` | `values-zh-rCN` | OpenCC s2tw (pinned in `tools/i18n/requirements.txt`) |
+| `values-nn` | `nn` | `values-nb` | copy |
+| `values-no` | `no` (old code) | `values-nb` | copy: Android does not match `no` to `nb` |
+
+They are not in the picker (`SupportedAppLanguages`) or in `locales_config.xml`: they only follow
+the phone. Edit the source and run the tool. `tools/i18n/validate_i18n.py` (PR check) fails when a
+generated folder is not in sync with its source, and when a folder that a person edits uses a code
+that phones never ask for (`no`). Tooltips (`help.db`) and the box home page have no generated
+variant: these phones get the tooltips of the source (`sr`, `zh`, `no`).
 
 ## 3. Where the choice is stored
 
@@ -68,7 +95,11 @@ All of this lives in `app/src/main/java/org/iiab/controller/applang/`.
    `zh-CN → values-zh-rCN`, `id → values-in`).
 3. Add a `<locale>` entry to `res/xml/locales_config.xml`.
 4. Add the help `.po` for it under `controller/app/tools/help/i18n/` if help should be localized.
-5. If the tag needs a non-derivable code for some consumer, add the exception in `LanguageResolver`.
+5. Use the code that phones ask for (`nb`, not `no`): `LanguageCodesTest` and `validate_i18n.py`
+   check it. If a consumer needs another code for it, add a row to `LanguageCodes`.
+
+**After any change to `values-sr`, `values-zh-rCN` or `values-nb`:** run
+`python3 tools/i18n/gen_locale_variants.py` and commit the generated folders with the change.
 
 **Add a new translation of existing strings** (no new language): run the l10n sweep — flip the
 strings from `translatable="false"` in `values/strings_k2go.xml`, then add them to every
@@ -89,7 +120,8 @@ side does not change.
 
 Never resolve a language code ad hoc. If you find yourself writing `tag.split("-")[0]`, a
 hardcoded `"en"` fallback, or a `switch` over language codes outside `applang/`, route it through
-`LanguageResolver` instead (or add the case there). One table, one resolver, every consumer asks.
+`LanguageResolver` instead (or add the row to `LanguageCodes`). One table, one resolver, every
+consumer asks.
 
 See also: ADFA-4537 (per-app UI picker), ADFA-4797 (wizard picker), ADFA-4798 (Settings app/content
-split + this resolver).
+split + this resolver), K2GO-693 (code aliases, Norwegian `nb`, generated languages).
