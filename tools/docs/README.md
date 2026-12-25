@@ -49,8 +49,8 @@ Only the text files are translated (the pages, `jstopics/*.js`, `js/hmcontent.js
   English file as the fallback for each path (`help/data/BundledHelpManuals`, `HelpPathHandler`).
 - **Box:** the deploy step in `iiab-android` runs `help_l10n.py build --site-dir`: one
   `/k2go-docs/<lang>/` folder with the translated pages and links to the English skin, plus
-  `/k2go-docs/languages.json`, which the box home page reads to open the manual in the browser
-  language.
+  `/k2go-docs/languages.json`. `static/site/js/docs-lang.js` (`k2goDocsLanguage(root)`) is the one
+  box rule that picks the folder for the browser language; another docs root on the box calls it.
 
 ## Where it goes from here
 

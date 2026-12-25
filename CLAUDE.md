@@ -574,8 +574,8 @@ English is the one source of the manual; each language is one `static/k2go-docs/
   locale of the screen, not `AppLocaleController.currentTag()`, which is empty when the app follows
   the system).
 - Build: `tools/docs/help_l10n.py` (stdlib) + Gradle `buildHelpL10n`; text fixes to the export in
-  `static/k2go-docs/source-fixes.json`. Box: `iiab-android` deploy step + `languages.json` read by
-  `static/site/js/app.js`.
+  `static/k2go-docs/source-fixes.json`. Box: `iiab-android` deploy step + `languages.json`; the one
+  box rule for a docs language is `static/site/js/docs-lang.js` (`k2goDocsLanguage(root)`), for every docs root.
 
 **Slice (K2GO-693): language codes and generated app languages (`applang`)**
 A phone language must not show English when the app has its text.

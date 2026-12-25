@@ -79,25 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
     loadScript(userLang);
 
     // K2GO-689: open the help manual in the browser language when the box has it translated
-    // (/k2go-docs/languages.json, written by tools/docs/help_l10n.py); else the English manual.
-    // The full tag wins (a manual such as pt-BR), then the 2-letter page language.
-    const pickManual = (langs) => {
-        const tag = (navigator.language || "").replace('_', '-').toLowerCase();
-        const wanted = [tag, userLang];
-        for (const w of wanted) {
-            const hit = langs.find(l => typeof l === 'string' && l.toLowerCase() === w);
-            if (hit) return hit;
-        }
-        return null;
-    };
-    fetch('/k2go-docs/languages.json', { cache: "no-store" })
-        .then(r => r.ok ? r.json() : null)
-        .then(j => {
-            const card = document.querySelector('.card-k2go-docs');
-            const manual = (j && Array.isArray(j.languages)) ? pickManual(j.languages) : null;
-            if (card && manual) card.href = `/k2go-docs/${manual}/`;
-        })
-        .catch(() => {});
+    // (the one rule lives in js/docs-lang.js); else the English manual.
+    const docsLanguage = window.k2goDocsLanguage || (() => Promise.resolve(null));
+    docsLanguage('/k2go-docs').then(href => {
+        const card = document.querySelector('.card-k2go-docs');
+        if (card && href) card.href = href;
+    });
 
     // ==========================================================
     // DISCOVERY + MONITOR (kept): hide anything not installed
