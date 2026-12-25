@@ -63,6 +63,18 @@ public final class LanguageCodes {
         return column(base(tag), CATALOG);
     }
 
+    /**
+     * The language that a catalog file belongs to, from the code in the catalog: an old code
+     * joins its language ({@code "no" -> "nb"}: the Norwegian Gutenberg file), any other code
+     * stays as it is, also with a script or region ({@code "zh-hant"}), so files of different
+     * writing systems do not mix.
+     */
+    public static String catalogFile(String code) {
+        if (isBlank(code)) return "";
+        String c = code.trim().toLowerCase(Locale.ROOT);
+        return c.contains("-") || c.contains("_") ? c : column(c, CATALOG);
+    }
+
     /** The base code of the help tooltips ({@code "nb" -> "no"}, {@code "id" -> "in"}). */
     public static String help(String tag) {
         return column(base(tag), HELP);

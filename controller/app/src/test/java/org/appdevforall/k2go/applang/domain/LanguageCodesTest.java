@@ -29,6 +29,18 @@ public class LanguageCodesTest {
     }
 
     @Test
+    public void aCatalogFileUnderTheOldNorwegianCodeShowsForNb() {
+        assertEquals("nb", LanguageCodes.catalogFile("no"));
+        assertEquals("nb", LanguageCodes.catalogFile("nb"));
+        assertEquals("nn", LanguageCodes.catalogFile("nn"));
+        assertEquals("he", LanguageCodes.catalogFile("iw"));
+        // A code with a script or region keeps its own files: no mix of writing systems.
+        assertEquals("zh-hant", LanguageCodes.catalogFile("zh-hant"));
+        assertEquals("zh", LanguageCodes.catalogFile("zh"));
+        assertEquals("en", LanguageCodes.catalogFile(" EN "));
+    }
+
+    @Test
     public void nynorskKeepsItsCatalogFilesAndGetsTheNorwegianTooltips() {
         assertEquals("nn", LanguageCodes.appTag("nn"));
         assertEquals("nn", LanguageCodes.catalog("nn-NO"));
