@@ -26,6 +26,12 @@ public class SplashActivity extends AppCompatActivity
     private static final long EXIT_AT_MS = 3100L;
     private static final long EXIT_FADE_MS = 400L;
 
+    // K2GO-693: a locale change (the stored language migration) recreates this screen; only the
+    // live instance may route on, so the old one drops its exit.
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private Runnable exit;
+    private View fade;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,19 +67,23 @@ public class SplashActivity extends AppCompatActivity
         credit.animate().alpha(1f).setStartDelay(1450L).setDuration(480L).start();
 
         // Exit: fade the whole screen to the base color, then route to MainActivity.
-        final View fade = findViewById(R.id.fade);
+        fade = findViewById(R.id.fade);
         fade.setBackgroundColor(base);
         fade.setAlpha(0f);
-        new Handler(Looper.getMainLooper()).postDelayed(() ->
+        exit = () ->
                 fade.animate().alpha(1f).setDuration(EXIT_FADE_MS).withEndAction(() -> {
+                    if (isDestroyed()) return;
                     startActivity(new Intent(SplashActivity.this, org.appdevforall.k2go.redesign.LibraryActivity.class));
                     overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
                     finish();
-                }).start(), EXIT_AT_MS);
+                }).start();
+        handler.postDelayed(exit, EXIT_AT_MS);
     }
 
     @Override
     protected void onDestroy() {
+        handler.removeCallbacks(exit);
+        if (fade != null) fade.animate().cancel();
         super.onDestroy();
     }
 }
