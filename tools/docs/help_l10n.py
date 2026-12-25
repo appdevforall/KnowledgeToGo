@@ -407,9 +407,10 @@ def walk_title_bar(src, lookup, collect):
             return m.group(0)
         if collect is not None:
             collect(text)
-        if lookup is None:
+        tr = lookup(text) if lookup else None
+        if tr is None:
             return m.group(0)
-        return m.group(1) + '"' + js_escape(lookup(text, text)) + '"'
+        return m.group(1) + '"' + js_escape(tr) + '"'
     out = TITLE_BAR.sub(repl, src)
     return out if lookup else src
 
