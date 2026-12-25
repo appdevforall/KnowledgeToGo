@@ -15,6 +15,7 @@ directory and fixtures.
       calibre-web/arm32/ - the 32-bit tasks fit the real Calibre-Web role, by the carry patch and by the box fixup (K2GO-692)
       kiwix/downloads/   - (future) Kiwix binary download + R2 rescue
       kolibri/job-poll/  - the job poll box fixup on the real Kolibri package of the bake (K2GO-651)
+      pip/wheels/        - pip of a new and of an installed box reads the published page of wheels (K2GO-692)
       privacy/nginx-log/ - unit tests of nginx_log_privacy.py, the access log check (K2GO-626)
       kernel/min-kernel/ - unit tests of min_kernel_scan.py, the minimum kernel check (K2GO-613)
       kit/content/       - unit tests of kit_content_check.py, the smoke check of the developer kit (K2GO-657)
