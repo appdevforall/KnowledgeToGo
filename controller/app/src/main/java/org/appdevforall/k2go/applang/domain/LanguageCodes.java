@@ -1,0 +1,87 @@
+/*
+ * ============================================================================
+ * Name        : LanguageCodes.java
+ * Author      : AppDevForAll
+ * Copyright   : Copyright (c) 2026 AppDevForAll
+ * Description : K2GO-693. The one table of language-code aliases between the app, the
+ *               Kiwix catalog and the help tooltips.
+ * ============================================================================
+ */
+package org.appdevforall.k2go.applang.domain;
+
+import java.util.Locale;
+
+/**
+ * The one table of language codes that are not the same in each consumer (K2GO-693).
+ * For example Norwegian Bokmal: phones ask for {@code nb}, app versions before K2GO-693
+ * stored {@code no}, the Kiwix catalog files use {@code nb}, and the help tooltips
+ * ({@code help.db}, built from {@code tools/help/i18n/*.po}) use {@code no}.
+ *
+ * <p>A code with no row is the same in every consumer. Each method takes a full tag
+ * ({@code "nb-NO"}, {@code "zh-Hant-TW"}) or a bare code, in any case. Pure JVM.
+ *
+ * <p>The box home page has its own alias table ({@code LANG_ALIASES} in
+ * {@code static/site/js/app.js}): the browser, not the app, selects that file.
+ * {@code tools/i18n/validate_i18n.py} checks that each app language has a page there.
+ */
+public final class LanguageCodes {
+
+    /** {code that a phone, a catalog or an old app version can give, app, catalog, help}. */
+    private static final String[][] ALIASES = {
+        {"nb", "nb", "nb", "no"},
+        {"no", "nb", "nb", "no"},
+        {"nn", "nn", "nn", "no"},
+        {"id", "id", "id", "in"},
+        {"in", "id", "id", "in"},
+        {"iw", "he", "he", "he"},
+        {"he", "he", "he", "he"},
+        {"ji", "yi", "yi", "yi"},
+        {"yi", "yi", "yi", "yi"},
+    };
+
+    private static final int APP = 1;
+    private static final int CATALOG = 2;
+    private static final int HELP = 3;
+
+    private LanguageCodes() {
+    }
+
+    /**
+     * The tag that the app ships for a stored or asked tag: only the language subtag
+     * changes ({@code "no" -> "nb"}, {@code "no-NO" -> "nb-NO"}). Null or blank gives "".
+     */
+    public static String appTag(String tag) {
+        if (isBlank(tag)) return "";
+        String t = tag.trim();
+        String base = base(t);
+        String mapped = column(base, APP);
+        return mapped.equals(base) ? t : mapped + t.substring(base.length());
+    }
+
+    /** The base code of the Kiwix catalog ({@code "no" -> "nb"}, {@code "iw" -> "he"}). */
+    public static String catalog(String tag) {
+        return column(base(tag), CATALOG);
+    }
+
+    /** The base code of the help tooltips ({@code "nb" -> "no"}, {@code "id" -> "in"}). */
+    public static String help(String tag) {
+        return column(base(tag), HELP);
+    }
+
+    /** The language subtag, lower case: {@code "ru-RU" -> "ru"}, {@code "nb_NO" -> "nb"}. */
+    public static String base(String tag) {
+        if (isBlank(tag)) return "";
+        return tag.trim().split("[-_]")[0].toLowerCase(Locale.ROOT);
+    }
+
+    private static String column(String base, int col) {
+        for (String[] row : ALIASES) {
+            if (row[0].equals(base)) return row[col];
+        }
+        return base;
+    }
+
+    private static boolean isBlank(String s) {
+        return s == null || s.trim().isEmpty();
+    }
+}

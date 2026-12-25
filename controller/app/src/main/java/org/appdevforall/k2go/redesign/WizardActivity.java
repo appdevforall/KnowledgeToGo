@@ -17,7 +17,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.applang.data.AppLocaleController;
-import org.appdevforall.k2go.applang.data.ContentLanguage;
+import org.appdevforall.k2go.applang.data.LanguageResolver;
 import org.appdevforall.k2go.applang.domain.AppLanguage;
 import org.appdevforall.k2go.applang.domain.SupportedAppLanguages;
 import java.util.Locale;
@@ -271,12 +271,9 @@ public class WizardActivity extends AppCompatActivity {
 
     // --- language ---
     private void applyLanguage() {
-        // Content language = base subtag normalized to the Kiwix form (ru-RU -> ru); empty
-        // tag (follow system) derives from the system locale. Mirrors SettingsSubFragment.
-        String content = langTag.isEmpty()
-                ? ContentLanguage.systemDefault()
-                : ContentLanguage.normalize(langTag.split("-")[0]);
-        prefs().edit().putString("selected_lang_minimal", content).apply();
+        // Content language = the Kiwix code of the app tag (ru-RU -> ru); empty tag (follow
+        // system) derives from the system locale. Mirrors SettingsSubFragment.
+        prefs().edit().putString("selected_lang_minimal", LanguageResolver.forKiwix(langTag)).apply();
         // Applying the UI locale recreates the activities (AppCompat persists the choice).
         AppLocaleController.apply(langTag);
     }

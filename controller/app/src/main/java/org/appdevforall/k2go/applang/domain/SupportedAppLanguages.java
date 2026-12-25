@@ -12,7 +12,9 @@ import java.util.List;
  * labelled {@code "<endonym> (<English name>)"} — e.g. {@code "Español (Spanish)"} — so a
  * user can find their language under its Roman-alphabet name regardless of its own script.
  * Pure and JVM-testable. Region-qualified tags (e.g. {@code ru-RU}) match the corresponding
- * {@code values-*} resource folders. See ADFA-4537.
+ * {@code values-*} resource folders. Each tag is the code that phones ask for (Norwegian is
+ * {@code nb}, K2GO-693). The generated variants (sr-Latn, zh-Hant, nn) only follow the phone
+ * and are not listed here (maintainer decision, K2GO-693). See ADFA-4537.
  */
 public final class SupportedAppLanguages {
 
@@ -39,7 +41,7 @@ public final class SupportedAppLanguages {
         {"bg", "Български", "Bulgarian"},
         {"sr", "Српски", "Serbian"},
         {"lt", "Lietuvių", "Lithuanian"},
-        {"no", "Norsk", "Norwegian"},
+        {"nb", "Norsk", "Norwegian"},
         {"hu", "Magyar", "Hungarian"},
         {"az", "Azərbaycan", "Azerbaijani"},
         {"bn", "বাংলা", "Bengali"},
@@ -92,9 +94,10 @@ public final class SupportedAppLanguages {
         return Collections.unmodifiableList(list);
     }
 
-    /** Index of the entry matching {@code tag}, or 0 (system default) if none matches. */
+    /** Index of the entry matching {@code tag} (an old code counts: {@code no} is {@code nb}),
+     *  or 0 (system default) if none matches. */
     public static int indexOfTag(List<AppLanguage> list, String tag) {
-        String t = tag == null ? "" : tag;
+        String t = LanguageCodes.appTag(tag);
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).tag().equals(t)) {
                 return i;

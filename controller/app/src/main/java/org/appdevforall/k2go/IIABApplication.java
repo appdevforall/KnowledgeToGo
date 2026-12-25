@@ -29,6 +29,8 @@ public class IIABApplication extends Application {
         super.onCreate();
         // K2GO-478: the saved light/dark choice, before any activity inflates.
         org.appdevforall.k2go.apptheme.data.AppThemeController.restore(this);
+        // K2GO-693: a language stored as "no" by an older version becomes "nb", the code the app ships.
+        org.appdevforall.k2go.applang.data.OldLanguageCodeMigration.install(this);
         // ADFA-4640: wire up persistence for the server log (survives app restarts).
         org.appdevforall.k2go.LogRepository.get().init(this);
         // K2GO-584 (privacy): a share log left by a process that died while sharing.
