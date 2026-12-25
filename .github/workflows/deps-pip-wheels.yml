@@ -18,7 +18,7 @@ on:
 
 concurrency:
   group: pip-wheels-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # never stop a publish
 
 permissions:
   contents: read

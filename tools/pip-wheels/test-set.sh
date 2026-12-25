@@ -20,7 +20,7 @@ if [ "$rc" != 0 ]; then grep -E "^ERROR" "$log" | head -5; echo "FAILED: $log"; 
 /v/bin/pip check
 /v/bin/python - <<'P'
 # Load each compiled module of the packages that have a wheel in /out/wheels
-import glob, importlib.util, importlib.metadata as m, os, re, sys
+import ctypes, glob, importlib.util, importlib.metadata as m, os, re, sys
 norm = lambda n: re.sub(r"[-_.]+", "-", n).lower()
 ours = {norm(os.path.basename(w).split("-")[0]) for w in glob.glob("/out/wheels/*.whl")}
 loaded, bad = 0, 0
@@ -30,7 +30,12 @@ for d in m.distributions():
     for f in d.files or []:
         if not str(f).endswith(".so") or "tests" in f.parts: continue
         mod = str(f)[:-3].split(".cpython-")[0].split(".abi3")[0].replace("/", ".")
-        try: importlib.import_module(mod); loaded += 1
+        try:
+            try: importlib.import_module(mod)
+            except ImportError as e:   # a plain C library, not a Python module (pycryptodomex)
+                if "module export function" not in str(e): raise
+                ctypes.CDLL(str(f.locate()))
+            loaded += 1
         except Exception as e: bad += 1; print("does not load:", mod, repr(e))
 print(loaded, "compiled modules load,", bad, "do not")
 sys.exit(bad > 0)
