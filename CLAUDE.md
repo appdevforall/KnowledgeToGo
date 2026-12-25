@@ -572,6 +572,14 @@ A phone language must not show English when the app has its text.
   checks the sync on each PR. Doc: `controller/docs/LANGUAGE_ARCHITECTURE.md`.
 - `redesign/KiwixCategories.Names`: the ZIM category names and descriptions in the app language.
 
+**Slice (K2GO-693): boot sign text fit (`org.appdevforall.k2go.bootgate`)**
+A translated word on the OPEN / CLOSED sign of the boot animation stays inside its board.
+
+- `bootgate/domain/SignLabel` (pure JVM): the board of the boot animation (its width, outline,
+  label size and tracking; `SignLabelTest` checks them against `library_animation.json`).
+- `bootgate/presentation/SignLabelSize` measures both words and sets one smaller Lottie `TEXT_SIZE`
+  when the wider word does not fit (`FitToOneLine.size`, down only). **Seam:** `LibraryActivity`.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
