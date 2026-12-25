@@ -596,6 +596,31 @@ tasks.register("copyHelpAssets", Sync) {
 }
 tasks.matching { it.name == "preBuild" }.configureEach { dependsOn "copyHelpAssets" }
 
+// ---- K2GO-689: the translated manuals ------------------------------------------
+// One <lang>.tar.xz per static/k2go-docs/l10n/<lang>.po, built from the English manual by
+// tools/docs/help_l10n.py (Python stdlib only). Only the translated pages go in (about 50 KiB a
+// language); the app extracts one language on first use (help/data/BundledHelpManuals).
+// assets/help-l10n/ is generated (gitignored). Without Python the app ships the English manual only.
+def helpL10nSource = rootProject.file("../static/k2go-docs/l10n")
+def helpL10nTool = rootProject.file("../tools/docs/help_l10n.py")
+def helpL10nAssets = file("src/main/assets/help-l10n")
+if (helpPython == null) {
+    logger.warn("K2GO-689: Python not found; the translated help manuals are not built "
+            + "(English only). Install Python 3 for the full build (required in CI).")
+} else {
+    tasks.register("buildHelpL10n", Exec) {
+        group = "help"
+        description = "Build the translated help manuals (assets/help-l10n/<lang>.tar.xz)."
+        inputs.dir helpL10nSource
+        inputs.dir helpManualContent
+        inputs.file helpL10nTool
+        outputs.dir helpL10nAssets
+        workingDir projectDir
+        commandLine helpPython, helpL10nTool.absolutePath, "build", "--tar-dir", helpL10nAssets.absolutePath
+    }
+    tasks.matching { it.name == "preBuild" }.configureEach { dependsOn "buildHelpL10n" }
+}
+
 // ---- K2GO-504: release manifest privacy guard ---------------------------------
 // Play held a build over its Data safety form. Firebase Analytics merges advertising permissions that
 // the flavor manifests remove with tools:node="remove", and its collection must start OFF until the
