@@ -39,6 +39,15 @@ public final class LanguageCodes {
         {"yi", "yi", "yi", "yi"},
     };
 
+    /**
+     * {code, script of the app text}: the app writes the script in the tag, because some phones
+     * complete a bare {@code sr} as Latin (Huawei EMUI 9) and showed Latin for the Cyrillic
+     * picker entry.
+     */
+    private static final String[][] APP_SCRIPT = {
+        {"sr", "Cyrl"},
+    };
+
     private static final int APP = 1;
     private static final int CATALOG = 2;
     private static final int HELP = 3;
@@ -47,15 +56,23 @@ public final class LanguageCodes {
     }
 
     /**
-     * The tag that the app ships for a stored or asked tag: only the language subtag
-     * changes ({@code "no" -> "nb"}, {@code "no-NO" -> "nb-NO"}). Null or blank gives "".
+     * The tag that the app ships for a stored or asked tag: the language subtag changes
+     * ({@code "no" -> "nb"}, {@code "no-NO" -> "nb-NO"}), and a language with an app script
+     * gets it when the tag has no script ({@code "sr" -> "sr-Cyrl"}; {@code "sr-Latn"} stays).
+     * Null or blank gives "".
      */
     public static String appTag(String tag) {
         if (isBlank(tag)) return "";
         String t = tag.trim();
         String base = base(t);
         String mapped = column(base, APP);
-        return mapped.equals(base) ? t : mapped + t.substring(base.length());
+        String rest = t.substring(base.length());
+        for (String[] row : APP_SCRIPT) {
+            if (row[0].equals(mapped) && !rest.matches("[-_][A-Za-z]{4}([-_].*)?")) {
+                rest = "-" + row[1] + rest;
+            }
+        }
+        return mapped + rest;
     }
 
     /** The base code of the Kiwix catalog ({@code "no" -> "nb"}, {@code "iw" -> "he"}). */

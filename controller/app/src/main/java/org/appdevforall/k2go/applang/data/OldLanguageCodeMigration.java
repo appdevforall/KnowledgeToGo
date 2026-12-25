@@ -21,7 +21,8 @@ import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.applang.domain.LanguageCodes;
 
 /**
- * App versions before K2GO-693 stored Norwegian as {@code no}; the app now ships {@code nb}.
+ * App versions before K2GO-693 stored Norwegian as {@code no} and Serbian as {@code sr}; the app
+ * now ships {@code nb} and {@code sr-Cyrl} (some phones complete a bare {@code sr} as Latin).
  * This moves each stored language value to its app code: the app locale (AppCompat, which on
  * Android 13+ reads and writes the per-app language of the system), the content choice and the
  * resolved content code. It keeps no flag: it reads the stored values at each start and writes

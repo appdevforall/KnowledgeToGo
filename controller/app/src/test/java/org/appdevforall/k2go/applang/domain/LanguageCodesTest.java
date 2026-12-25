@@ -40,6 +40,18 @@ public class LanguageCodesTest {
         assertEquals("en", LanguageCodes.catalogFile(" EN "));
     }
 
+    /** Huawei EMUI 9 completes a bare "sr" as Latin: the Cyrillic picker entry showed Latin. */
+    @Test
+    public void serbianInTheAppAlwaysNamesItsScript() {
+        assertEquals("sr-Cyrl", LanguageCodes.appTag("sr"));
+        assertEquals("sr-Cyrl-RS", LanguageCodes.appTag("sr-RS"));
+        assertEquals("sr-Cyrl", LanguageCodes.appTag("sr-Cyrl"));
+        assertEquals("sr-Latn", LanguageCodes.appTag("sr-Latn"));
+        assertEquals("sr-Latn-ME", LanguageCodes.appTag("sr-Latn-ME"));
+        assertEquals("sr", LanguageCodes.catalog("sr-Cyrl"));
+        assertEquals("sr", LanguageCodes.help("sr-Cyrl"));
+    }
+
     @Test
     public void nynorskKeepsItsCatalogFilesAndGetsTheNorwegianTooltips() {
         assertEquals("nn", LanguageCodes.appTag("nn"));
@@ -85,6 +97,9 @@ public class LanguageCodesTest {
         int nb = SupportedAppLanguages.indexOfTag(list, "nb");
         assertTrue(nb > 0);
         assertEquals(nb, SupportedAppLanguages.indexOfTag(list, "no"));
+        int sr = SupportedAppLanguages.indexOfTag(list, "sr-Cyrl");
+        assertTrue(sr > 0);
+        assertEquals(sr, SupportedAppLanguages.indexOfTag(list, "sr"));
     }
 
     /**
@@ -105,7 +120,8 @@ public class LanguageCodesTest {
         for (AppLanguage l : list) {
             if (l.isSystemDefault()) continue;
             String tag = l.tag();
-            assertEquals("not the code that phones ask for: " + tag, tag, LanguageCodes.appTag(tag));
+            assertEquals("not the code that phones ask for: " + tag,
+                    tag, LanguageCodes.appTag(tag));
             assertTrue("no locales_config entry: " + tag, configTags.contains(tag));
             if (tag.equals("en")) continue;
             assertTrue("no strings for " + tag + " in " + folder(tag),
@@ -113,10 +129,16 @@ public class LanguageCodesTest {
         }
     }
 
-    /** values folder of a tag: "zh-CN" -> values-zh-rCN; Android keeps "in" for Indonesian. */
+    /**
+     * values folder of a tag: "zh-CN" -> values-zh-rCN, "sr-Cyrl" -> values-b+sr+Cyrl; Android
+     * keeps "in" for Indonesian.
+     */
     private static String folder(String tag) {
         String[] p = tag.split("-");
         String lang = p[0].equals("id") ? "in" : p[0];
-        return p.length == 1 ? "values-" + lang : "values-" + lang + "-r" + p[1];
+        if (p.length == 1) return "values-" + lang;
+        return p[1].length() == 4
+                ? "values-b+" + lang + "+" + p[1]
+                : "values-" + lang + "-r" + p[1];
     }
 }

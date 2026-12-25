@@ -9,6 +9,8 @@ that the app already has, so that a phone in these languages does not show Engli
   values-nn         Norwegian Nynorsk   from values-nb      a copy of the Bokmal text
   values-no         Norwegian (old)     from values-nb      a copy, for a phone that asks for "no"
                                                             (Android does not match "no" to "nb")
+  values-b+sr+Cyrl  Cyrillic Serbian    from values-sr      a copy, for the picker tag "sr-Cyrl": some
+                                                            phones complete a bare "sr" as Latin
 
 Each output file is generated: do not edit it. Edit the source file and run this tool.
 The second line of each output file records the SHA-256 of the source and of the output
@@ -93,6 +95,7 @@ VARIANTS = [
     ('values-b+zh+Hant', 'values-zh-rCN', 'OpenCC %s s2tw' % OPENCC_VERSION, zh_hant),
     ('values-nn', 'values-nb', 'copy of the Bokmal text', same_text),
     ('values-no', 'values-nb', 'copy of the Bokmal text', same_text),
+    ('values-b+sr+Cyrl', 'values-sr', 'copy of the Cyrillic text', same_text),
 ]
 
 XML_DECL = '<?xml version="1.0" encoding="utf-8"?>\n'

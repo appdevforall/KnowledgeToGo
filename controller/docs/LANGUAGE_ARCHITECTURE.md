@@ -71,9 +71,11 @@ K2GO-693). `tools/i18n/gen_locale_variants.py` writes them; nobody edits them:
 | `values-b+zh+Hant` | `zh-TW`, `zh-HK`, `zh-MO`, `zh-Hant` | `values-zh-rCN` | OpenCC s2tw (pinned in `tools/i18n/requirements.txt`) |
 | `values-nn` | `nn` | `values-nb` | copy |
 | `values-no` | `no` (old code) | `values-nb` | copy: Android does not match `no` to `nb` |
+| `values-b+sr+Cyrl` | `sr-Cyrl` (the picker) | `values-sr` | copy: some phones (Huawei EMUI 9) complete a bare `sr` as Latin |
 
 They are not in the picker (`SupportedAppLanguages`) or in `locales_config.xml`: they only follow
-the phone. Edit the source and run the tool. `tools/i18n/validate_i18n.py` (PR check) fails when a
+the phone. The one exception is `values-b+sr+Cyrl`: the picker stores Serbian as `sr-Cyrl`, so
+the app shows Cyrillic also where the phone treats `sr` as Latin. Edit the source and run the tool. `tools/i18n/validate_i18n.py` (PR check) fails when a
 generated folder is not in sync with its source, and when a folder that a person edits uses a code
 that phones never ask for (`no`). Tooltips (`help.db`) and the box home page have no generated
 variant: these phones get the tooltips of the source (`sr`, `zh`, `no`).

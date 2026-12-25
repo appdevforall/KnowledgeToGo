@@ -565,9 +565,10 @@ A phone language must not show English when the app has its text.
 
 - `applang/domain/LanguageCodes` (pure JVM): the one table of code aliases (app, Kiwix catalog,
   help tooltips): `no`/`nb`/`nn`, `in`/`id`, `iw`/`he`, `ji`/`yi`. Unit-tested.
-- `applang/data/OldLanguageCodeMigration`: a stored `no` becomes `nb` at start (no flag).
-- `tools/i18n/gen_locale_variants.py`: `values-b+sr+Latn`, `values-b+zh+Hant`, `values-nn` and
-  `values-no` are generated from `values-sr`, `values-zh-rCN` and `values-nb`; `validate_i18n.py`
+- `applang/data/OldLanguageCodeMigration`: a stored `no` becomes `nb`, a stored `sr` becomes `sr-Cyrl`
+  (some phones complete a bare `sr` as Latin), at start (no flag).
+- `tools/i18n/gen_locale_variants.py`: `values-b+sr+Latn`, `values-b+zh+Hant`, `values-nn`,
+  `values-no` and `values-b+sr+Cyrl` are generated from `values-sr`, `values-zh-rCN` and `values-nb`; `validate_i18n.py`
   checks the sync on each PR. Doc: `controller/docs/LANGUAGE_ARCHITECTURE.md`.
 - `redesign/KiwixCategories.Names`: the ZIM category names and descriptions in the app language.
 

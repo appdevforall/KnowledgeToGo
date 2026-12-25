@@ -39,7 +39,7 @@ public final class SupportedAppLanguages {
         {"el", "Ελληνικά", "Greek"},
         {"sk", "Slovenčina", "Slovak"},
         {"bg", "Български", "Bulgarian"},
-        {"sr", "Српски", "Serbian"},
+        {"sr-Cyrl", "Српски", "Serbian"},
         {"lt", "Lietuvių", "Lithuanian"},
         {"nb", "Norsk", "Norwegian"},
         {"hu", "Magyar", "Hungarian"},
