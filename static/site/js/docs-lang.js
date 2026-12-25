@@ -3,11 +3,12 @@
 // A docs root (for example /k2go-docs) lists its languages in <root>/languages.json, written by
 // tools/docs/help_l10n.py. The full browser tag wins (pt-BR), then the language and its script
 // (sr-Latn for sr-Latn-RS), then its primary subtag (the part before the first hyphen, any length:
-// kok, guz), with the old and alternate codes nb/nn -> no and in -> id. k2goDocsLanguage(root)
-// resolves to "<root>/<lang>/", or to null for the English docs.
+// kok, guz). The old codes map to the codes that the app ships, as LanguageCodes.appTag does in the
+// app (no -> nb, in -> id, iw -> he, ji -> yi); the manual names are those codes.
+// k2goDocsLanguage(root) resolves to "<root>/<lang>/", or to null for the English docs.
 // Every docs page on the box calls this function; do not copy the rule.
 (function () {
-    const ALIASES = { nb: 'no', nn: 'no', in: 'id' };
+    const ALIASES = { no: 'nb', in: 'id', iw: 'he', ji: 'yi' };
     window.k2goDocsLanguage = function (root) {
         const tag = (navigator.language || "").replace('_', '-').toLowerCase();
         const parts = tag.split('-');

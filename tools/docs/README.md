@@ -55,13 +55,15 @@ Only the text files are translated (the pages, `jstopics/*.js`, `js/hmcontent.js
 To add a language: copy the header entry of `l10n/es.po` to `l10n/<lang>.po` and change its
 `Language:` line, run `help_l10n.py update` (it fills the file with empty entries), translate,
 and run `help_l10n.py check --strict`. `<lang>` is the language tag, not the Android folder name:
-`ru` for `values-ru-rRU`, `id` for `values-in`, `no` for `values-no` (the app and the box map `nb`
-and `nn` to it). Use the exact words of the app strings of that language for each screen and
+`ru` for `values-ru-rRU`, `id` for `values-in`, `nb` for Norwegian. These are the codes that the
+app ships (`applang/domain/LanguageCodes.appTag`); the app and the box map the old codes `in`, `iw`,
+`ji` and `no` to them. Use the exact words of the app strings of that language for each screen and
 button that the manual names. One language is one commit.
 
-Latin Serbian (`sr-Latn`) has no PO file: the build makes it from `l10n/sr.po` with the
-Cyrillic -> Latin letter map of the app strings (`sr_latin` in `tools/i18n/gen_locale_variants.py`,
-K2GO-693). Fix a Serbian text in `sr.po`; both scripts get the fix.
+Latin Serbian (`sr-Latn`) and Norwegian Nynorsk (`nn`) have no PO file, as in the app strings
+(K2GO-693). The build makes `sr-Latn` from `l10n/sr.po` with the Cyrillic -> Latin letter map
+(`sr_latin` in `tools/i18n/gen_locale_variants.py`), and `nn` as a copy of `l10n/nb.po`. Fix the
+text in the source PO file; the derived manual gets the fix.
 
 ## Where it goes from here
 
