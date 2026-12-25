@@ -52,6 +52,13 @@ Only the text files are translated (the pages, `jstopics/*.js`, `js/hmcontent.js
   `/k2go-docs/languages.json`. `static/site/js/docs-lang.js` (`k2goDocsLanguage(root)`) is the one
   box rule that picks the folder for the browser language; another docs root on the box calls it.
 
+To add a language: copy the header entry of `l10n/es.po` to `l10n/<lang>.po` and change its
+`Language:` line, run `help_l10n.py update` (it fills the file with empty entries), translate,
+and run `help_l10n.py check --strict`. `<lang>` is the language tag, not the Android folder name:
+`ru` for `values-ru-rRU`, `id` for `values-in`, `no` for `values-no` (the app and the box map `nb`
+and `nn` to it). Use the exact words of the app strings of that language for each screen and
+button that the manual names. One language is one commit.
+
 ## Where it goes from here
 
 - **APK (K2GO-406):** a Gradle step copies `static/k2go-docs/content/` into the app's assets,
