@@ -560,6 +560,14 @@ of step 1, or under the main button on a screen with no code. A new message goes
 - **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1), `ContentShareFragment` and
   `ContentReceiveStartFragment` (step 1).
 
+**Slice (K2GO-693): boot sign text fit (`org.appdevforall.k2go.bootgate`)**
+A translated word on the OPEN / CLOSED sign of the boot animation stays inside its board.
+
+- `bootgate/domain/SignLabel` (pure JVM): the board of the boot animation (its width, outline,
+  label size and tracking; `SignLabelTest` checks them against `library_animation.json`).
+- `bootgate/presentation/SignLabelSize` measures both words and sets one smaller Lottie `TEXT_SIZE`
+  when the wider word does not fit (`FitToOneLine.size`, down only). **Seam:** `LibraryActivity`.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
