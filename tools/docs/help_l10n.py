@@ -12,6 +12,9 @@
 # A segment with no translation (or a bad one) stays in English. So a new English export only adds
 # or removes entries; the translations that did not change are kept.
 #
+# A derived language has no PO file: it is made from the PO file of another language (DERIVED).
+# Latin Serbian (sr-Latn) comes from sr.po through the letter map of the app strings (K2GO-693).
+#
 # Only the files that carry text are translated (the topic pages, the topic scripts in jstopics/,
 # the contents script). The skin (css, js, images) is not copied: the app and the box take it from
 # the English manual. A missing translated file also falls back to the English file.
@@ -25,7 +28,8 @@
 #   build --site-dir DIR    Write DIR/<lang>/ for each language, link the skin from DIR, and write
 #                           DIR/languages.json (the box web root, /k2go-docs/).
 #
-# Python 3 standard library only, so the Gradle build and the box need no extra package.
+# Python 3 standard library only, so the Gradle build and the box need no extra package
+# (tools/i18n/gen_locale_variants.py is also standard library for the Serbian map).
 # =============================================================================
 import argparse
 import html
@@ -42,6 +46,14 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 CONTENT = os.path.join(REPO, "static", "k2go-docs", "content")
 L10N = os.path.join(REPO, "static", "k2go-docs", "l10n")
 POT_NAME = "help-manual.pot"
+
+# The app strings and the manual use one Serbian Cyrillic -> Latin map.
+sys.path.insert(0, os.path.join(REPO, "tools", "i18n"))
+from gen_locale_variants import sr_latin  # noqa: E402
+
+# {derived language: (the language of its PO file, the text conversion)}. A derived language
+# never reads a PO file of its own name.
+DERIVED = {"sr-Latn": ("sr", sr_latin)}
 
 # The files that carry text. Everything else is the skin and is shared with English.
 HTML_EXT = (".html", ".htm")
@@ -583,6 +595,12 @@ def languages(l10n_dir):
         if os.path.isdir(l10n_dir) else []
 
 
+def all_languages(l10n_dir):
+    """The PO languages, and each derived language whose source language has a PO file."""
+    langs = languages(l10n_dir)
+    return sorted(set(langs) | {d for d, (src, _) in DERIVED.items() if src in langs})
+
+
 def cmd_extract(args):
     order, refs = collect_msgids(args.content)
     os.makedirs(args.l10n, exist_ok=True)
@@ -604,6 +622,13 @@ def cmd_update(args):
 
 
 def load_language(l10n_dir, lang):
+    if lang in DERIVED:
+        src, convert = DERIVED[lang]
+        good, bad = load_language(l10n_dir, src)
+        try:
+            return {m: convert(t) for m, t in good.items()}, bad
+        except ValueError as e:
+            raise ValueError("%s (the text comes from %s.po)" % (e, src))
     entries, _ = read_po(os.path.join(l10n_dir, lang + ".po"))
     good, bad = {}, []
     for msgid, msgstr in entries.items():
@@ -617,11 +642,17 @@ def load_language(l10n_dir, lang):
 def cmd_check(args):
     order, _ = collect_msgids(args.content)
     failed = False
-    for lang in languages(args.l10n):
-        good, bad = load_language(args.l10n, lang)
+    for lang in all_languages(args.l10n):
+        try:
+            good, bad = load_language(args.l10n, lang)
+        except ValueError as e:
+            log("%s: %s" % (lang, e))
+            failed = True
+            continue
         done = sum(1 for m in order if m in good)
-        log("%s: %d of %d segments translated (%d%%), %d with bad placeholders" %
-            (lang, done, len(order), 100 * done // max(1, len(order)), len(bad)))
+        log("%s: %d of %d segments translated (%d%%), %d with bad placeholders%s" %
+            (lang, done, len(order), 100 * done // max(1, len(order)), len(bad),
+             " (made from %s.po)" % DERIVED[lang][0] if lang in DERIVED else ""))
         for m in bad[:5]:
             log("  bad: " + m[:100])
         failed = failed or bool(bad)
@@ -654,7 +685,7 @@ def translate_language(content_dir, l10n_dir, lang):
 
 
 def cmd_build(args):
-    langs = languages(args.l10n)
+    langs = all_languages(args.l10n)
     if args.tar_dir:
         os.makedirs(args.tar_dir, exist_ok=True)
         for old in os.listdir(args.tar_dir):

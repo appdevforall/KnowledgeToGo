@@ -42,6 +42,14 @@ public class HelpLanguageTest {
         assertEquals("zh", HelpLanguage.pick("zh-CN", zh));
     }
 
+    @Test public void serbianGetsTheManualOfItsScript() {
+        List<String> sr = Arrays.asList("sr", "sr-Latn");
+        assertEquals("sr-Latn", HelpLanguage.pick("sr-Latn-RS", sr));
+        assertEquals("sr-Latn", HelpLanguage.pick("sr-Latn", sr));
+        assertEquals("sr", HelpLanguage.pick("sr-Cyrl-RS", sr));
+        assertEquals("sr", HelpLanguage.pick("sr-RS", sr));
+    }
+
     @Test public void oldAndAlternateCodesMapToOneManual() {
         assertEquals("id", HelpLanguage.pick("in-ID", Collections.singletonList("id")));
         assertEquals("id", HelpLanguage.pick("id", Collections.singletonList("id")));
