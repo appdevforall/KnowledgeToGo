@@ -560,6 +560,18 @@ of step 1, or under the main button on a screen with no code. A new message goes
 - **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1), `ContentShareFragment` and
   `ContentReceiveStartFragment` (step 1).
 
+**Slice (K2GO-693): language codes and generated app languages (`applang`)**
+A phone language must not show English when the app has its text.
+
+- `applang/domain/LanguageCodes` (pure JVM): the one table of code aliases (app, Kiwix catalog,
+  help tooltips): `no`/`nb`/`nn`, `in`/`id`, `iw`/`he`, `ji`/`yi`. Unit-tested.
+- `applang/data/OldLanguageCodeMigration`: a stored `no` becomes `nb`, a stored `sr` becomes `sr-Cyrl`
+  (some phones complete a bare `sr` as Latin), at start (no flag).
+- `tools/i18n/gen_locale_variants.py`: `values-b+sr+Latn`, `values-b+zh+Hant`, `values-nn`,
+  `values-no` and `values-b+sr+Cyrl` are generated from `values-sr`, `values-zh-rCN` and `values-nb`; `validate_i18n.py`
+  checks the sync on each PR. Doc: `controller/docs/LANGUAGE_ARCHITECTURE.md`.
+- `redesign/KiwixCategories.Names`: the ZIM category names and descriptions in the app language.
+
 **Slice (K2GO-693): boot sign text fit (`org.appdevforall.k2go.bootgate`)**
 A translated word on the OPEN / CLOSED sign of the boot animation stays inside its board.
 

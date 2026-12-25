@@ -2061,4 +2061,75 @@
     <string name="k2go_notice_switch_24">Switch to 2.4 GHz</string>
     <!-- Card under the main button of Clone Receive and Content Exchange Receive, on a phone that has no 5 GHz Wi-Fi. -->
     <string name="k2go_notice_receive_only_24">This phone has only 2.4 GHz Wi-Fi. If you cannot find the Wi-Fi of the other phone, ask to switch it to 2.4 GHz.</string>
+    <!-- K2GO-693: Get more > Wikipedia &amp; ZIM category names (brand names stay in KiwixCategories.java) and descriptions. -->
+    <!-- Get more > Wikipedia &amp; ZIM: name of the category of medical references. -->
+    <string name="k2go_zim_cat_title_medicine">Medicine</string>
+    <!-- Get more > Wikipedia &amp; ZIM: name of the category of TED video talks. TED is a brand. -->
+    <string name="k2go_zim_cat_title_ted">TED talks</string>
+    <!-- Get more > Wikipedia &amp; ZIM: name of the category of educational videos. -->
+    <string name="k2go_zim_cat_title_videos">Videos</string>
+    <!-- Get more > Wikipedia &amp; ZIM: name of the category of the files that are in no other category. -->
+    <string name="k2go_zim_cat_title_other">Other</string>
+    <!-- Get more > Wikipedia &amp; ZIM: name of the category of offline maps. -->
+    <string name="k2go_zim_cat_title_maps">Maps</string>
+    <!-- Get more > Wikipedia &amp; ZIM: one-line description under a category name (here Wikipedia). -->
+    <string name="k2go_zim_cat_sub_wikipedia">Encyclopedia</string>
+    <!-- Description of the category Medicine. -->
+    <string name="k2go_zim_cat_sub_medicine">Medical references</string>
+    <!-- Description of the category TED talks. -->
+    <string name="k2go_zim_cat_sub_ted">Video talks</string>
+    <!-- Description of the category Dev docs (programming documentation). -->
+    <string name="k2go_zim_cat_sub_devdocs">Programming</string>
+    <!-- Description of the category Videos. -->
+    <string name="k2go_zim_cat_sub_videos">Educational video</string>
+    <!-- Description of the category Stack Exchange: questions and answers. -->
+    <string name="k2go_zim_cat_sub_stack_exchange">Q&amp;A</string>
+    <!-- Description of the category Other. -->
+    <string name="k2go_zim_cat_sub_other">Mixed collections</string>
+    <!-- Description of the category Wikibooks. -->
+    <string name="k2go_zim_cat_sub_wikibooks">Textbooks</string>
+    <!-- Description of the category Wiktionary. -->
+    <string name="k2go_zim_cat_sub_wiktionary">Dictionary</string>
+    <!-- Description of the category Wikiquote. -->
+    <string name="k2go_zim_cat_sub_wikiquote">Quotations</string>
+    <!-- Description of the category Wikisource: original texts. -->
+    <string name="k2go_zim_cat_sub_wikisource">Source texts</string>
+    <!-- Description of the category PhET: science simulations. -->
+    <string name="k2go_zim_cat_sub_phet">Science sims</string>
+    <!-- Description of the category Gutenberg (Project Gutenberg books). -->
+    <string name="k2go_zim_cat_sub_gutenberg">Books</string>
+    <!-- Description of the category Maps. -->
+    <string name="k2go_zim_cat_sub_maps">Offline maps</string>
+    <!-- Description of the category Zimit: copies of websites. -->
+    <string name="k2go_zim_cat_sub_zimit">Archived sites</string>
+    <!-- Description of the category Wikivoyage. -->
+    <string name="k2go_zim_cat_sub_wikivoyage">Travel guides</string>
+    <!-- Description of the category freeCodeCamp. -->
+    <string name="k2go_zim_cat_sub_freecodecamp">Learn to code</string>
+    <!-- Description of the category Wikiversity. -->
+    <string name="k2go_zim_cat_sub_wikiversity">Learning</string>
+    <!-- Description of the category Vikidia: an encyclopedia for children. -->
+    <string name="k2go_zim_cat_sub_vikidia">Kids\' encyclopedia</string>
+    <!-- Description of the category iFixit. -->
+    <string name="k2go_zim_cat_sub_ifixit">Repair guides</string>
+    <!-- Description of the category LibreTexts. -->
+    <string name="k2go_zim_cat_sub_libretexts">Textbooks</string>
+    <!-- Description of the category MOOC (online courses). -->
+    <string name="k2go_zim_cat_sub_mooc">Courses</string>
+    <!-- Description of the category Psiram: a wiki that examines doubtful claims. -->
+    <string name="k2go_zim_cat_sub_psiram">Skeptic wiki</string>
+    <!-- Description of the category Wikinews. -->
+    <string name="k2go_zim_cat_sub_wikinews">News</string>
+    <!-- Content Exchange export, error at the end. %1$s is the technical reason (English system text). -->
+    <string name="k2go_cx_export_err_destination">Could not open the destination: %1$s</string>
+    <!-- Content Exchange export, error at the end. %1$s is the technical reason (English system text). -->
+    <string name="k2go_cx_export_err_box">Could not reach the box: %1$s</string>
+    <!-- Content Exchange export, error at the end: the USB drive or memory card is full. -->
+    <string name="k2go_cx_export_err_drive_full">The drive is out of space.</string>
+    <!-- Content Exchange export, error at the end: the files are on the drive, but the index file of the export is not. -->
+    <string name="k2go_cx_export_err_manifest">Items were written but the manifest could not be saved. Re-export to rewrite it.</string>
+    <!-- Content Exchange import, error at the end. %1$s is the technical reason (English system text). -->
+    <string name="k2go_cx_import_err_source">Could not open the source: %1$s</string>
+    <!-- Content Exchange import, error at the end: this phone is full. -->
+    <string name="k2go_cx_import_err_no_space">Not enough space on the device.</string>
 </resources>

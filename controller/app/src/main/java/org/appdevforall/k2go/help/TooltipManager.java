@@ -36,6 +36,7 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
+import org.appdevforall.k2go.applang.data.LanguageResolver;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
 import org.appdevforall.k2go.util.ResilientWebViewClient;
 
@@ -123,7 +124,7 @@ public final class TooltipManager {
             db = openDatabase(context);
             if (db == null) return null;
 
-            String lang = Locale.getDefault().getLanguage();
+            String lang = LanguageResolver.forHelp(Locale.getDefault().toLanguageTag());
             TooltipItem item = queryTooltip(db, category, tag, lang);
             if (item == null && !"en".equals(lang)) {
                 item = queryTooltip(db, category, tag, "en"); // fall back to the source language

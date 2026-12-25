@@ -25,13 +25,13 @@
     <locale android:name="ko" />
     <locale android:name="lt" />
     <locale android:name="nl" />
-    <locale android:name="no" />
+    <locale android:name="nb" />
     <locale android:name="pl" />
     <locale android:name="pt" />
     <locale android:name="ro" />
     <locale android:name="ru-RU" />
     <locale android:name="sk" />
-    <locale android:name="sr" />
+    <locale android:name="sr-Cyrl" />
     <locale android:name="sw" />
     <locale android:name="ta" />
     <locale android:name="tr" />

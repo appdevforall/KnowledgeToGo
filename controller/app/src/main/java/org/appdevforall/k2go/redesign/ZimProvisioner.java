@@ -44,14 +44,17 @@ public final class ZimProvisioner {
         if (!org.appdevforall.k2go.system.data.ContentAdmission.canStart(ctx, org.appdevforall.k2go.system.domain.ContentType.ZIM)) return;
         if (ZimWishlist.size(ctx) == 0) return;
         final Context app = ctx.getApplicationContext();
+        // The labels are shown later by the download screens: name the categories now, in the
+        // language of this screen (before Android 13 the app context keeps the phone language).
+        final KiwixCategories.Names names = KiwixCategories.Names.of(ctx);
         Log.i(TAG, "zim drain: " + ZimWishlist.size(app) + " in wishlist; loading catalog");
         KiwixCatalog.getOrFetch(app, new KiwixCatalog.Listener() {
-            @Override public void onReady(JSONObject catalog) { resolveAndStart(app, catalog); }
+            @Override public void onReady(JSONObject catalog) { resolveAndStart(app, catalog, names); }
             @Override public void onError(String message) { Log.w(TAG, "zim drain: catalog load failed: " + message); }
         });
     }
 
-    private static void resolveAndStart(Context app, JSONObject catalog) {
+    private static void resolveAndStart(Context app, JSONObject catalog, KiwixCategories.Names names) {
         JSONArray order = ZimWishlist.all(app);
         List<String> keys = new ArrayList<>(), files = new ArrayList<>(), labels = new ArrayList<>();
         List<Long> bytes = new ArrayList<>();
@@ -70,7 +73,7 @@ public final class ZimProvisioner {
             }
             keys.add(key);     // wishlist key ("project|lang|flavour") — dropped per-item once done
             files.add(it.id);   // "<mirror dir>/<file>" (ADFA-5042)
-            labels.add(ZimItemLabel.of(it.project,
+            labels.add(ZimItemLabel.of(names, it.project,
                     it.entry.optString("creator"), it.entry.optString("flavour")));
             bytes.add(it.entry.optLong("size", o.optLong("bytes", 0)));
         }
