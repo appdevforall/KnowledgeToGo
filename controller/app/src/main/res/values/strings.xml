@@ -2132,4 +2132,17 @@
     <string name="k2go_cx_import_err_source">Could not open the source: %1$s</string>
     <!-- Content Exchange import, error at the end: this phone is full. -->
     <string name="k2go_cx_import_err_no_space">Not enough space on the device.</string>
+    <!-- K2GO-693: ADB pairing notifications and messages in the app language. -->
+    <!-- ADB pairing notification, title, after the user sends the PIN. -->
+    <string name="adb_notif_pairing_title">Pairing initiated</string>
+    <!-- ADB pairing notification, text, after the user sends the PIN. -->
+    <string name="adb_notif_pairing_text">Returning to app...</string>
+    <!-- ADB pairing notification, title, when the pairing succeeded. -->
+    <string name="adb_notif_paired_title">Paired</string>
+    <!-- ADB pairing notification, text, when the pairing succeeded. A tap opens the app. -->
+    <string name="adb_notif_paired_text">Tap to return to K2Go</string>
+    <!-- ADB pairing, message when the pairing failed. -->
+    <string name="adb_toast_pair_failed">Pairing failed. Please check the PIN and try again.</string>
+    <!-- ADB pairing, message when the pairing stopped on an error. %1$s is the technical reason (English system text). -->
+    <string name="adb_toast_pair_error">Error: %1$s</string>
 </resources>

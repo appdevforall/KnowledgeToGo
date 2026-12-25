@@ -1879,4 +1879,10 @@
     <string name="k2go_cx_export_err_manifest">Os itens foram gravados, mas o manifesto não pôde ser salvo. Exporte novamente para gravá-lo de novo.</string>
     <string name="k2go_cx_import_err_source">Não foi possível abrir a origem: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Não há espaço suficiente no dispositivo.</string>
+    <string name="adb_notif_pairing_title">Pareamento iniciado</string>
+    <string name="adb_notif_pairing_text">Voltando ao app...</string>
+    <string name="adb_notif_paired_title">Pareado</string>
+    <string name="adb_notif_paired_text">Toque para voltar ao K2Go</string>
+    <string name="adb_toast_pair_failed">Falha no pareamento. Verifique o PIN e tente novamente.</string>
+    <string name="adb_toast_pair_error">Erro: %1$s</string>
 </resources>

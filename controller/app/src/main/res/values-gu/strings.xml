@@ -1812,4 +1812,10 @@
     <string name="k2go_cx_export_err_manifest">આઇટમ્સ લખાઈ ગઈ, પણ મેનિફેસ્ટ સાચવી શકાયું નહીં. તેને ફરી લખવા માટે ફરીથી નિકાસ કરો.</string>
     <string name="k2go_cx_import_err_source">સ્રોત ખોલી શકાયો નહીં: %1$s</string>
     <string name="k2go_cx_import_err_no_space">ઉપકરણ પર પૂરતી જગ્યા નથી.</string>
+    <string name="adb_notif_pairing_title">જોડાણ શરૂ થયું</string>
+    <string name="adb_notif_pairing_text">ઍપ પર પાછા જઈ રહ્યા છીએ...</string>
+    <string name="adb_notif_paired_title">જોડાયેલ</string>
+    <string name="adb_notif_paired_text">K2Go પર પાછા જવા માટે ટૅપ કરો</string>
+    <string name="adb_toast_pair_failed">જોડાણ નિષ્ફળ થયું. PIN તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="adb_toast_pair_error">ભૂલ: %1$s</string>
 </resources>

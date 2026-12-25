@@ -1798,4 +1798,10 @@
     <string name="k2go_cx_export_err_manifest">Các mục đã được ghi nhưng không thể lưu tệp kê khai. Hãy xuất lại để ghi lại tệp này.</string>
     <string name="k2go_cx_import_err_source">Không thể mở nguồn: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Không đủ dung lượng trên thiết bị.</string>
+    <string name="adb_notif_pairing_title">Đã bắt đầu ghép nối</string>
+    <string name="adb_notif_pairing_text">Đang quay lại ứng dụng...</string>
+    <string name="adb_notif_paired_title">Đã ghép nối</string>
+    <string name="adb_notif_paired_text">Nhấn để quay lại K2Go</string>
+    <string name="adb_toast_pair_failed">Ghép nối không thành công. Hãy kiểm tra mã PIN và thử lại.</string>
+    <string name="adb_toast_pair_error">Lỗi: %1$s</string>
 </resources>

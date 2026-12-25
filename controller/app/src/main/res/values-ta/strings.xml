@@ -1819,4 +1819,10 @@
     <string name="k2go_cx_export_err_manifest">உருப்படிகள் எழுதப்பட்டன, ஆனால் மேனிஃபெஸ்டைச் சேமிக்க முடியவில்லை. அதை மீண்டும் எழுத மீண்டும் ஏற்றுமதி செய்யவும்.</string>
     <string name="k2go_cx_import_err_source">மூலத்தைத் திறக்க முடியவில்லை: %1$s</string>
     <string name="k2go_cx_import_err_no_space">சாதனத்தில் போதுமான இடம் இல்லை.</string>
+    <string name="adb_notif_pairing_title">இணைத்தல் தொடங்கியது</string>
+    <string name="adb_notif_pairing_text">பயன்பாட்டிற்குத் திரும்புகிறது...</string>
+    <string name="adb_notif_paired_title">இணைக்கப்பட்டது</string>
+    <string name="adb_notif_paired_text">K2Go-க்குத் திரும்ப தட்டவும்</string>
+    <string name="adb_toast_pair_failed">இணைத்தல் தோல்வியடைந்தது. PIN-ஐச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="adb_toast_pair_error">பிழை: %1$s</string>
 </resources>

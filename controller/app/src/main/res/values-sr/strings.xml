@@ -1813,4 +1813,10 @@
     <string name="k2go_cx_export_err_manifest">Ставке су записане, али манифест није могао да се сачува. Извезите поново да бисте га поново записали.</string>
     <string name="k2go_cx_import_err_source">Извор није могао да се отвори: %1$s</string>
     <string name="k2go_cx_import_err_no_space">На уређају нема довољно места.</string>
+    <string name="adb_notif_pairing_title">Упаривање је започето</string>
+    <string name="adb_notif_pairing_text">Враћање у апликацију...</string>
+    <string name="adb_notif_paired_title">Упарено</string>
+    <string name="adb_notif_paired_text">Додирните да бисте се вратили у K2Go</string>
+    <string name="adb_toast_pair_failed">Упаривање није успело. Проверите PIN и покушајте поново.</string>
+    <string name="adb_toast_pair_error">Грешка: %1$s</string>
 </resources>

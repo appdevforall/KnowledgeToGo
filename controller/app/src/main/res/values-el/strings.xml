@@ -1806,4 +1806,10 @@
     <string name="k2go_cx_export_err_manifest">Τα στοιχεία γράφτηκαν, αλλά το manifest δεν αποθηκεύτηκε. Κάντε ξανά εξαγωγή για να γραφτεί από την αρχή.</string>
     <string name="k2go_cx_import_err_source">Δεν ήταν δυνατό το άνοιγμα της πηγής: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Δεν υπάρχει αρκετός χώρος στη συσκευή.</string>
+    <string name="adb_notif_pairing_title">Η σύζευξη ξεκίνησε</string>
+    <string name="adb_notif_pairing_text">Επιστροφή στην εφαρμογή...</string>
+    <string name="adb_notif_paired_title">Έγινε σύζευξη</string>
+    <string name="adb_notif_paired_text">Πατήστε για επιστροφή στο K2Go</string>
+    <string name="adb_toast_pair_failed">Η σύζευξη απέτυχε. Ελέγξτε το PIN και δοκιμάστε ξανά.</string>
+    <string name="adb_toast_pair_error">Σφάλμα: %1$s</string>
 </resources>

@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">موارد نوشته شدند، اما فایل مانیفست ذخیره نشد. برای نوشتن دوباره، دوباره صادر کنید.</string>
     <string name="k2go_cx_import_err_source">باز کردن منبع ممکن نشد: %1$s</string>
     <string name="k2go_cx_import_err_no_space">فضای کافی روی دستگاه نیست.</string>
+    <string name="adb_notif_pairing_title">جفت‌سازی شروع شد</string>
+    <string name="adb_notif_pairing_text">در حال بازگشت به برنامه...</string>
+    <string name="adb_notif_paired_title">جفت شد</string>
+    <string name="adb_notif_paired_text">برای بازگشت به K2Go ضربه بزنید</string>
+    <string name="adb_toast_pair_failed">جفت‌سازی ناموفق بود. PIN را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="adb_toast_pair_error">خطا: %1$s</string>
 </resources>

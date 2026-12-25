@@ -1811,4 +1811,10 @@
     <string name="k2go_cx_export_err_manifest">Elementy zostały zapisane, ale nie można zapisać manifestu. Wyeksportuj ponownie, aby go zapisać od nowa.</string>
     <string name="k2go_cx_import_err_source">Nie można otworzyć źródła: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Za mało miejsca na urządzeniu.</string>
+    <string name="adb_notif_pairing_title">Rozpoczęto parowanie</string>
+    <string name="adb_notif_pairing_text">Powrót do aplikacji...</string>
+    <string name="adb_notif_paired_title">Sparowano</string>
+    <string name="adb_notif_paired_text">Dotknij, aby wrócić do K2Go</string>
+    <string name="adb_toast_pair_failed">Parowanie nie powiodło się. Sprawdź kod PIN i spróbuj ponownie.</string>
+    <string name="adb_toast_pair_error">Błąd: %1$s</string>
 </resources>

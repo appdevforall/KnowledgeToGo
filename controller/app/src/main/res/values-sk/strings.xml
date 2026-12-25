@@ -1808,4 +1808,10 @@
     <string name="k2go_cx_export_err_manifest">Položky sa zapísali, ale manifest sa nedá uložiť. Exportujte znova, aby sa prepísal.</string>
     <string name="k2go_cx_import_err_source">Zdroj sa nedá otvoriť: %1$s</string>
     <string name="k2go_cx_import_err_no_space">V zariadení nie je dosť miesta.</string>
+    <string name="adb_notif_pairing_title">Párovanie sa začalo</string>
+    <string name="adb_notif_pairing_text">Návrat do aplikácie...</string>
+    <string name="adb_notif_paired_title">Spárované</string>
+    <string name="adb_notif_paired_text">Klepnutím sa vrátite do K2Go</string>
+    <string name="adb_toast_pair_failed">Párovanie zlyhalo. Skontrolujte PIN a skúste to znova.</string>
+    <string name="adb_toast_pair_error">Chyba: %1$s</string>
 </resources>

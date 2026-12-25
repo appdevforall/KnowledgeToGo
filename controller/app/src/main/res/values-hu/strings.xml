@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">Az elemek kiírása megtörtént, de a manifest nem menthető. Exportálja újra, hogy újraíródjon.</string>
     <string name="k2go_cx_import_err_source">A forrás nem nyitható meg: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Nincs elég hely az eszközön.</string>
+    <string name="adb_notif_pairing_title">Párosítás elindítva</string>
+    <string name="adb_notif_pairing_text">Visszatérés az alkalmazásba...</string>
+    <string name="adb_notif_paired_title">Párosítva</string>
+    <string name="adb_notif_paired_text">Koppintson a K2Go-hoz való visszatéréshez</string>
+    <string name="adb_toast_pair_failed">A párosítás nem sikerült. Ellenőrizze a PIN-kódot, és próbálja újra.</string>
+    <string name="adb_toast_pair_error">Hiba: %1$s</string>
 </resources>

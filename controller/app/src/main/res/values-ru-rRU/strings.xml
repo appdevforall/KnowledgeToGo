@@ -1877,4 +1877,10 @@
     <string name="k2go_cx_export_err_manifest">Элементы записаны, но манифест не удалось сохранить. Экспортируйте снова, чтобы перезаписать его.</string>
     <string name="k2go_cx_import_err_source">Не удалось открыть источник: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Недостаточно места на устройстве.</string>
+    <string name="adb_notif_pairing_title">Сопряжение начато</string>
+    <string name="adb_notif_pairing_text">Возврат в приложение...</string>
+    <string name="adb_notif_paired_title">Сопряжено</string>
+    <string name="adb_notif_paired_text">Нажмите, чтобы вернуться в K2Go</string>
+    <string name="adb_toast_pair_failed">Не удалось выполнить сопряжение. Проверьте PIN-код и повторите попытку.</string>
+    <string name="adb_toast_pair_error">Ошибка: %1$s</string>
 </resources>

@@ -1799,4 +1799,10 @@
     <string name="k2go_cx_export_err_manifest">De items zijn geschreven, maar het manifest kon niet worden opgeslagen. Exporteer opnieuw om het opnieuw te schrijven.</string>
     <string name="k2go_cx_import_err_source">Kan de bron niet openen: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Niet genoeg ruimte op het apparaat.</string>
+    <string name="adb_notif_pairing_title">Koppelen gestart</string>
+    <string name="adb_notif_pairing_text">Terug naar de app...</string>
+    <string name="adb_notif_paired_title">Gekoppeld</string>
+    <string name="adb_notif_paired_text">Tik om terug te gaan naar K2Go</string>
+    <string name="adb_toast_pair_failed">Koppelen mislukt. Controleer de pincode en probeer het opnieuw.</string>
+    <string name="adb_toast_pair_error">Fout: %1$s</string>
 </resources>

@@ -54,8 +54,8 @@ public class AdbPairingReceiver extends BroadcastReceiver {
                         ensureChannel(nm);
                         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                                 .setSmallIcon(R.drawable.ic_stat_k2go)
-                                .setContentTitle("Pairing initiated")
-                                .setContentText("Returning to app...");
+                                .setContentTitle(context.getString(R.string.adb_notif_pairing_title))
+                                .setContentText(context.getString(R.string.adb_notif_pairing_text));
                         nm.notify(NOTIFICATION_ID, builder.build());
                         new Handler(Looper.getMainLooper()).postDelayed(() -> nm.cancel(NOTIFICATION_ID), 1500);
                     }
@@ -99,8 +99,8 @@ public class AdbPairingReceiver extends BroadcastReceiver {
                         ensureChannel(nmReturn);
                         NotificationCompat.Builder rb = new NotificationCompat.Builder(context, CHANNEL_ID)
                                 .setSmallIcon(R.drawable.ic_stat_k2go)
-                                .setContentTitle("Paired")
-                                .setContentText("Tap to return to K2Go")
+                                .setContentTitle(context.getString(R.string.adb_notif_paired_title))
+                                .setContentText(context.getString(R.string.adb_notif_paired_text))
                                 .setAutoCancel(true)
                                 .setContentIntent(pi);
                         nmReturn.notify(RETURN_NOTIFICATION_ID, rb.build());
@@ -108,11 +108,11 @@ public class AdbPairingReceiver extends BroadcastReceiver {
 
                 } else {
                     Log.e(TAG, "Native pairing failed.");
-                    showToastOnMainThread(context, "Pairing failed. Please check the PIN and try again.");
+                    showToastOnMainThread(context, context.getString(R.string.adb_toast_pair_failed));
                 }
             } catch (Exception e) {
                 Log.e(TAG, "Exception in native ADB pairing", e);
-                showToastOnMainThread(context, "Error: " + e.getMessage());
+                showToastOnMainThread(context, context.getString(R.string.adb_toast_pair_error, e.getMessage()));
             }
         });
     }

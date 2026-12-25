@@ -1818,4 +1818,10 @@
     <string name="k2go_cx_export_err_manifest">Elementai įrašyti, bet manifesto išsaugoti nepavyko. Eksportuokite dar kartą, kad jis būtų perrašytas.</string>
     <string name="k2go_cx_import_err_source">Nepavyko atidaryti šaltinio: %1$s</string>
     <string name="k2go_cx_import_err_no_space">Įrenginyje nepakanka vietos.</string>
+    <string name="adb_notif_pairing_title">Susiejimas pradėtas</string>
+    <string name="adb_notif_pairing_text">Grįžtama į programą...</string>
+    <string name="adb_notif_paired_title">Susieta</string>
+    <string name="adb_notif_paired_text">Palieskite, kad grįžtumėte į K2Go</string>
+    <string name="adb_toast_pair_failed">Susieti nepavyko. Patikrinkite PIN kodą ir bandykite dar kartą.</string>
+    <string name="adb_toast_pair_error">Klaida: %1$s</string>
 </resources>
