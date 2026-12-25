@@ -13,6 +13,8 @@ import java.util.List;
 /** K2GO-546: the adapter reads every language and keeps the selection key parts. */
 public class KiwixCatalogSourceTest {
 
+    private static final KiwixCategories.Names NAMES = new KiwixCategories.Names(id -> "text " + id);
+
     @Test public void readsEveryLanguageOfEveryCategory() throws Exception {
         JSONObject wikiEn = new JSONObject().put("wikipedia\u0001chemistry_maxi",
                 new JSONObject().put("creator", "wikipedia").put("flavour", "chemistry_maxi").put("size", 500L));
@@ -24,7 +26,7 @@ public class KiwixCatalogSourceTest {
                 .put("wikipedia", new JSONObject().put("en", wikiEn).put("es", wikiEs))
                 .put("other", new JSONObject().put("es", other));
 
-        List<ZimFile> files = new KiwixCatalogSource(catalog).files();
+        List<ZimFile> files = new KiwixCatalogSource(catalog, NAMES).files();
 
         assertEquals(3, files.size());
         long total = 0;
@@ -38,10 +40,10 @@ public class KiwixCatalogSourceTest {
     }
 
     @Test public void categoriesComeFromTheOneTable() {
-        assertEquals(KiwixCategories.ALL.length, new KiwixCatalogSource(new JSONObject()).categories().size());
+        assertEquals(KiwixCategories.ALL.length, new KiwixCatalogSource(new JSONObject(), NAMES).categories().size());
     }
 
     @Test public void noCatalogGivesNoFiles() {
-        assertTrue(new KiwixCatalogSource(null).files().isEmpty());
+        assertTrue(new KiwixCatalogSource(null, NAMES).files().isEmpty());
     }
 }

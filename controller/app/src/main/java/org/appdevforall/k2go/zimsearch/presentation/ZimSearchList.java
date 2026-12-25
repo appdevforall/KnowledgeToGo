@@ -31,6 +31,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.redesign.KiwixCategories;
 import org.appdevforall.k2go.redesign.ZimItemLabel;
 import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.util.ByteFormatter;
@@ -81,7 +82,8 @@ public final class ZimSearchList {
         }
         if (!r.files.isEmpty()) {
             list.addView(header(ctx, ctx.getString(R.string.k2go_zsearch_hdr_files)));
-            for (ZimFile f : r.files) list.addView(fileRow(ctx, f, actions));
+            KiwixCategories.Names names = KiwixCategories.Names.of(ctx);
+            for (ZimFile f : r.files) list.addView(fileRow(ctx, f, names, actions));
         }
         if (r.hasMoreFiles()) {
             MaterialButton more = new MaterialButton(ctx, null,
@@ -184,7 +186,7 @@ public final class ZimSearchList {
         return withHairline(ctx, row);
     }
 
-    private static View fileRow(Context ctx, ZimFile f, Actions actions) {
+    private static View fileRow(Context ctx, ZimFile f, KiwixCategories.Names names, Actions actions) {
         long free = actions.freeBytes();
         boolean fits = free <= 0 || f.bytes <= free;
         boolean selected = actions.isSelected(f);
@@ -210,7 +212,7 @@ public final class ZimSearchList {
 
         LinearLayout texts = new LinearLayout(ctx);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView name = text(ctx, ZimItemLabel.of(f.category, f.creator, f.flavour),
+        TextView name = text(ctx, ZimItemLabel.of(names, f.category, f.creator, f.flavour),
                 R.style.TextAppearance_K2Go_Body, R.color.k2go_ink);
         if (selected) name.setTypeface(name.getTypeface(), Typeface.BOLD);
         texts.addView(name);

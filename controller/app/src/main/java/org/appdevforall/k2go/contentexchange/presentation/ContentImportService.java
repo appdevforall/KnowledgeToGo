@@ -351,7 +351,7 @@ public final class ContentImportService extends Service {
                 carrier = new SafImportCarrier(getApplicationContext(), Uri.parse(SESSION.treeUri()));
             }
         } catch (Exception e) {
-            finishWithError("Could not open the source: " + e.getMessage());
+            finishWithError(getString(R.string.k2go_cx_import_err_source, String.valueOf(e.getMessage())));
             return;
         }
         SESSION.setSource(carrier.sourceLabel());
@@ -420,7 +420,7 @@ public final class ContentImportService extends Service {
                 staging.remove(stored);
                 if (isNoSpace(e)) {
                     // No room on the shared phone/box disk: stop, leave the rest pending for a Retry.
-                    finishWithError("Not enough space on the device.");
+                    finishWithError(getString(R.string.k2go_cx_import_err_no_space));
                     return;
                 }
                 continue;
