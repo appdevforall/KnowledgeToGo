@@ -33,7 +33,9 @@ class DashNodeSupervisor(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, True)
         self.addCleanup(self.kill_all)
         os.makedirs(self.path("var", "run"))
-        self.write("node", "#!/bin/sh\nwhile :; do sleep 0.2; done\n")
+        # TERM ends the real node, also when its parent ignores TERM
+        self.write("node", "#!/usr/bin/env python3\nimport signal\n"
+                           "signal.signal(signal.SIGTERM, signal.SIG_DFL)\nsignal.pause()\n")
         service = read("static", "pdsm", "dash-node")
         for name, value in (("APP_DIR", self.root), ("ENTRY", ENTRY), ("LOGFILE", self.path("log")),
                             ("SUP_PIDFILE", self.path("var", "run", "dash-node.sup.pid"))):
@@ -41,7 +43,7 @@ class DashNodeSupervisor(unittest.TestCase):
             self.assertEqual(1, n, name)
         self.write("pdsm-dash-node", service)
         self.write("pdsm", '#!/bin/sh\nexec sh "$(dirname "$0")/pdsm-$2" "$1"\n')
-        self.env = {**os.environ, "PATH": self.root + ":" + os.environ["PATH"], "BOX_ROOT": self.root}
+        self.env = {**os.environ, "PATH": self.root + ":" + os.environ["PATH"], "PDSM": self.path("pdsm")}
 
     def path(self, *p):
         return os.path.join(self.root, *p)
@@ -86,15 +88,20 @@ class DashNodeSupervisor(unittest.TestCase):
         self.assertEqual("APPLIED", self.sh(f'sh "{FIXUP}"'))
         self.assertTrue(self.stays_stopped())
 
-    def test_the_fixup_ends_the_supervisor_of_an_old_update_script(self):
+    def test_the_fixup_replaces_the_supervisor_of_an_old_update_script(self):
         self.restart("pdsm restart dash-node")
         self.assertFalse(self.stays_stopped(), "the fault does not show: this test proves nothing")
         self.kill_all()
         self.restart("pdsm restart dash-node")
-        server = pids("node " + ENTRY)
+        old = self.supervisor()
         self.assertEqual("CHANGED", self.sh(f"trap '' INT TERM; sh \"{FIXUP}\""))
-        self.assertEqual(server, pids("node " + ENTRY), "the server must continue")
-        self.assertFalse(os.path.exists(self.path("var", "run", "dash-node.sup.pid")))
+        self.seen.append(self.supervisor())
+        self.assertNotEqual(old, self.supervisor())
+        for pid in pids("node " + ENTRY):
+            os.kill(pid, signal.SIGKILL)
+        time.sleep(4)
+        self.assertTrue(pids("node " + ENTRY), "a crash of the server must be repaired")
+        self.assertEqual("APPLIED", self.sh(f'sh "{FIXUP}"'))
         self.assertTrue(self.stays_stopped())
 
     def test_no_supervisor(self):
