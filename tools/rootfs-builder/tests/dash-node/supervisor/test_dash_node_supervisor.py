@@ -16,6 +16,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), *[".."] * 5))
 FIXUP = os.path.join(REPO, "tools", "box-fixups", "05-dash-node-supervisor.sh")
 ENTRY = f"dist/server-test-{os.getpid()}.js"   # its own name: a real dash-node can run on this machine
 
+SUPERVISOR = r'^sh -c while :; do node "\$ENTRY"'
+
 
 def read(*path):
     with open(os.path.join(REPO, *path), encoding="utf-8") as f:
@@ -104,8 +106,19 @@ class DashNodeSupervisor(unittest.TestCase):
         self.assertEqual("APPLIED", self.sh(f'sh "{FIXUP}"'))
         self.assertTrue(self.stays_stopped())
 
+    def test_the_fixup_starts_dash_node_when_the_restart_starts_nothing(self):
+        if pids(SUPERVISOR):
+            self.skipTest("a real dash-node runs here")
+        self.write("pdsm-lost", '#!/bin/sh\n[ "$1" = restart ] || exec pdsm "$@"\npdsm stop "$2"\nexit 0\n')
+        self.env["PDSM"] = self.path("pdsm-lost")
+        self.restart("pdsm restart dash-node")
+        self.assertEqual("CHANGED", self.sh(f"trap '' INT TERM; sh \"{FIXUP}\""))
+        self.seen.append(self.supervisor())
+        self.assertTrue(pids("node " + ENTRY))
+        self.assertTrue(self.stays_stopped())
+
     def test_no_supervisor(self):
-        if pids(r'^sh -c while :; do node "\$ENTRY"'):
+        if pids(SUPERVISOR):
             self.skipTest("a real dash-node runs here")
         self.assertTrue(self.sh(f'sh "{FIXUP}"').startswith("NOT-APPLICABLE"))
 

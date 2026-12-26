@@ -5,9 +5,12 @@
 set -u
 
 PDSM="${PDSM:-/usr/local/bin/pdsm}"
+supervisors() { pgrep -f '^sh -c while :; do node "\$ENTRY"'; }
+# The update script ignores TERM, and a shell cannot undo what it got at its start: env does it.
+dash_node() { env --default-signal=INT,TERM "$PDSM" "$1" dash-node >/dev/null 2>&1; }
 
 result="NOT-APPLICABLE: no dash-node supervisor runs"
-for pid in $(pgrep -f '^sh -c while :; do node "\$ENTRY"'); do
+for pid in $(supervisors); do
   # SigIgn is a hex mask: TERM (15) is the bit 0x4000.
   case "$(sed -n 's/^SigIgn:[[:space:]]*//p' "/proc/$pid/status" 2>/dev/null)" in
     *[4-7c-f]???)
@@ -16,8 +19,11 @@ for pid in $(pgrep -f '^sh -c while :; do node "\$ENTRY"'); do
     ?*) [ "$result" = "CHANGED" ] || result="APPLIED" ;;
   esac
 done
-# The update script ignores TERM, and a shell cannot undo what it got at its start: env does it.
-if [ "$result" = "CHANGED" ] && ! env --default-signal=INT,TERM "$PDSM" restart dash-node >/dev/null 2>&1; then
-  echo "FAILED: dash-node did not restart"; exit 1
+if [ "$result" = "CHANGED" ]; then
+  dash_node restart
+  # `restart` starts nothing, and still returns 0, when it sees the old server that it has just killed.
+  sleep 1
+  supervisors >/dev/null || dash_node start
+  supervisors >/dev/null || { echo "FAILED: dash-node did not start"; exit 1; }
 fi
 echo "$result"
