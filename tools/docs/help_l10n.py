@@ -312,8 +312,11 @@ class Segment:
 
 
 def escape_text(text):
-    # msgid keeps < and > as &lt; &gt; so placeholders are the only tags; & stays literal.
-    return text.replace("&", "&amp;").replace("&amp;lt;", "&lt;").replace("&amp;gt;", "&gt;")
+    # msgid keeps < and > as &lt; &gt; so placeholders are the only tags; & stays literal. A < or >
+    # that a translation writes outside its placeholders is text too: escape it, so a translation
+    # can never add markup to the page.
+    return (text.replace("&", "&amp;").replace("&amp;lt;", "&lt;").replace("&amp;gt;", "&gt;")
+            .replace("<", "&lt;").replace(">", "&gt;"))
 
 
 def segments_of(tokens, empty_classes):
