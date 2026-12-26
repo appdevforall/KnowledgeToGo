@@ -62,9 +62,9 @@ public class ZimConfirmFragment extends Fragment {
 
         LinearLayout box = root.findViewById(R.id.k2go_zconf_breakdown);
         long total = 0;
+        KiwixCategories.Names names = KiwixCategories.Names.of(requireContext());
         for (Map.Entry<String, long[]> e : byCat.entrySet()) {
-            KiwixCategories.Category c = KiwixCategories.byKey(e.getKey());
-            String name = c != null ? c.title : e.getKey();
+            String name = names.title(e.getKey());
             long bytes = e.getValue()[0];
             int count = (int) e.getValue()[1];
             total += bytes;

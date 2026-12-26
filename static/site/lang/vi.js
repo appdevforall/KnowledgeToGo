@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "được cung cấp bởi Internet-in-a-Box",
     "books": "Đọc sách",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Khám phá Wikipedia",
     "kolibri": "Học khóa học",
     "maps": "Xem bản đồ",

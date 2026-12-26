@@ -25,6 +25,12 @@ public enum HotspotBand {
 
     public static final HotspotBand DEFAULT = AUTO;
 
+    /**
+     * True when a phone that has only 2.4 GHz cannot see a hotspot on [frequencyMhz]. False for 2.4 GHz
+     * and for 0 (the frequency is not known): the screens then give no advice (K2GO-686).
+     */
+    public static boolean hiddenFromOnly24(int frequencyMhz) { return frequencyMhz >= 3000; }
+
     /** The band for a stored id, or {@link #DEFAULT} for an unknown/corrupt id. */
     public static HotspotBand fromId(int id) {
         for (HotspotBand b : values()) {

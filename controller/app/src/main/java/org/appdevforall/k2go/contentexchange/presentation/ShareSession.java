@@ -18,6 +18,7 @@ import android.os.Looper;
 import org.appdevforall.k2go.contentexchange.domain.ShareProgress;
 import org.appdevforall.k2go.hotspot.HotspotMode;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
+import org.appdevforall.k2go.sync.cable.presentation.CloneLinkRows;
 
 final class ShareSession {
 
@@ -41,7 +42,7 @@ final class ShareSession {
     private String token;
     private String manifestUrl;
     private String errorMessage;
-    /** The sender's Hotspot / Wi-Fi choice for this run (K2GO-577); fresh per run, Hotspot first. */
+    /** The sender's Hotspot / Wi-Fi choice for this run (K2GO-577); fresh per run. */
     private HotspotMode hotspotMode;
     /** The receiver's last reported progress, or how the session ended (K2GO-577). Null until
      *  the first poll, and when the box cannot report it. */
@@ -179,7 +180,8 @@ final class ShareSession {
     /** This run's Hotspot / Wi-Fi rule, made on first use. The service releases the hold on exit. */
     HotspotMode hotspotMode(Context context) {
         if (hotspotMode == null) {
-            hotspotMode = HotspotMode.of(context, HotspotHolders.Holder.CONTENT_SHARE, HotspotMode.Mode.HOTSPOT);
+            hotspotMode = HotspotMode.of(context, HotspotHolders.Holder.CONTENT_SHARE,
+                    HotspotMode.initialFor(CloneLinkRows.onWifiNetwork(context)));
         }
         return hotspotMode;
     }

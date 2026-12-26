@@ -1,0 +1,4 @@
+# Tools of tools/i18n (not in the APK).
+# gen_locale_variants.py: the Traditional Chinese variant. Pinned: a new version can change
+# the output, and validate_i18n.py compares the output with a new generation.
+opencc==1.4.2

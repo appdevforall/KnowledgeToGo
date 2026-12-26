@@ -224,7 +224,7 @@ public final class ContentExportService extends Service {
         try {
             carrier = new SafExportCarrier(getApplicationContext(), Uri.parse(SESSION.treeUri()));
         } catch (Exception e) {
-            finishWithError("Could not open the destination: " + e.getMessage());
+            finishWithError(getString(R.string.k2go_cx_export_err_destination, String.valueOf(e.getMessage())));
             return;
         }
         SESSION.setDestination(carrier.destinationLabel());
@@ -236,7 +236,7 @@ public final class ContentExportService extends Service {
             }
         } catch (Exception e) {
             // The box is unreachable: fail the run (keep any items a prior run finished).
-            finishWithError("Could not reach the box: " + e.getMessage());
+            finishWithError(getString(R.string.k2go_cx_export_err_box, String.valueOf(e.getMessage())));
             return;
         }
 
@@ -279,7 +279,7 @@ public final class ContentExportService extends Service {
                 SESSION.publish();
                 if (isNoSpace(e)) {
                     // The drive is full: stop and leave the rest pending for a Retry after space is freed.
-                    finishWithError("The drive is out of space.");
+                    finishWithError(getString(R.string.k2go_cx_export_err_drive_full));
                     return;
                 }
                 continue;   // a per-item failure: skip it, keep going
@@ -465,7 +465,7 @@ public final class ContentExportService extends Service {
             out.flush();
         } catch (Exception e) {
             // Rare (the manifest is tiny): the payloads are on the drive but the index is missing.
-            SESSION.fail("Items were written but the manifest could not be saved. Re-export to rewrite it.");
+            SESSION.fail(getString(R.string.k2go_cx_export_err_manifest));
         }
     }
 

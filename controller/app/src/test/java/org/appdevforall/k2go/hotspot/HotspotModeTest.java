@@ -17,13 +17,15 @@ public class HotspotModeTest {
         int acquires;
         int releases;
         boolean dropsClients;
+        boolean held;
 
         @Override public boolean supported() { return supported; }
         @Override public boolean permitted() { return permitted; }
         @Override public boolean isOn() { return on; }
         @Override public boolean failed() { return failed; }
-        @Override public void acquire() { acquires++; on = true; }
-        @Override public void release() { releases++; }
+        @Override public boolean held() { return held; }
+        @Override public void acquire() { acquires++; on = true; held = true; }
+        @Override public void release() { releases++; held = false; }
         @Override public boolean releaseDropsClients() { return dropsClients; }
     }
 
@@ -31,6 +33,19 @@ public class HotspotModeTest {
     public void startsOnTheWifiNetworkOnlyWhenThePhoneIsOnOne() {
         assertEquals(HotspotMode.Mode.WIFI, HotspotMode.initialFor(true));
         assertEquals(HotspotMode.Mode.HOTSPOT, HotspotMode.initialFor(false));
+    }
+
+    @Test
+    public void aHotspotInUseStaysWhenTheUserComesBackOnAWifiNetwork() {   // K2GO-545
+        FakePort port = new FakePort();
+        HotspotMode first = new HotspotMode(port, HotspotMode.Mode.HOTSPOT);
+        first.choose(first.onEnter(false));
+        HotspotMode back = new HotspotMode(port, HotspotMode.Mode.HOTSPOT);   // the screen is made again
+        back.choose(back.onEnter(true));
+        assertTrue(back.isHotspot());
+        assertEquals(0, port.releases);
+        back.choose(HotspotMode.Mode.WIFI);
+        assertEquals(HotspotMode.Mode.WIFI, back.onEnter(true));
     }
 
     @Test

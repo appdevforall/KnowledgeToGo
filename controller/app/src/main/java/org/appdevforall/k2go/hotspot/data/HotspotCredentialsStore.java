@@ -88,6 +88,19 @@ public final class HotspotCredentialsStore {
         prefs.edit().putBoolean(KEY_CUSTOM, false).apply();
     }
 
+    private static final String KEY_LAST_STARTED = "last_started";
+
+    /**
+     * K2GO-545: the name of the last group that the app asked for. A group that a dead process left up has
+     * this name, also when the owner changed the name after. An earlier version kept no record: the
+     * effective name.
+     */
+    public String lastStarted() { return prefs.getString(KEY_LAST_STARTED, resolve().name); }
+
+    /** On disk before the group starts, so a process death cannot lose it. Not on the main thread. */
+    @android.annotation.SuppressLint("ApplySharedPref")
+    public void setLastStarted(String name) { prefs.edit().putString(KEY_LAST_STARTED, name).commit(); }
+
     // Hotspot band choice, persisted by its stable id (see domain HotspotBand). Default Automatic.
     private static final String KEY_BAND = "band";
 

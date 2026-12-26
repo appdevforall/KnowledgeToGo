@@ -136,7 +136,8 @@ public class ButtonBarLayoutTest {
     }
 
     private static boolean isScroll(Element e) {
-        return simpleName(e).equals("ScrollView") || simpleName(e).equals("NestedScrollView");
+        return simpleName(e).equals("ScrollView") || simpleName(e).equals("NestedScrollView")
+                || simpleName(e).equals("BottomFadeScrollView");
     }
 
     private static String simpleName(Element e) {

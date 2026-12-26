@@ -33,7 +33,9 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import org.appdevforall.k2go.hotspot.data.ApAddressResolver;
+import org.appdevforall.k2go.hotspot.domain.HotspotBand;
 import org.appdevforall.k2go.hotspot.domain.HotspotHolders;
+import org.appdevforall.k2go.hotspot.domain.LocalOnlyRun;
 
 /**
  * App-scoped singleton that starts/stops a LocalOnlyHotspot and publishes its state.
@@ -59,29 +61,39 @@ public final class LocalHotspotManager {
         // K2GO-577: devices joined to the hotspot, so a screen can warn before it turns the hotspot off.
         // Known only for the Wi-Fi Direct group; CLIENTS_UNKNOWN for a LocalOnlyHotspot (no public API).
         public final int clients;
+        // K2GO-686: the channel of the hotspot in MHz. Known only for the Wi-Fi Direct group; 0 for a
+        // LocalOnlyHotspot (its band cannot be read before Android 16).
+        public final int frequencyMhz;
 
-        State(Phase phase, String ssid, String passphrase, int failureReason, String hotspotIp, int clients) {
+        State(Phase phase, String ssid, String passphrase, int failureReason, String hotspotIp, int clients,
+              int frequencyMhz) {
             this.phase = phase;
             this.ssid = ssid;
             this.passphrase = passphrase;
             this.failureReason = failureReason;
             this.hotspotIp = hotspotIp;
             this.clients = clients;
+            this.frequencyMhz = frequencyMhz;
         }
 
         /** True when someone is, or may be, joined to the hotspot. */
         public boolean mayHaveClients() { return phase == Phase.ON && clients != 0; }
 
-        static State off() { return new State(Phase.OFF, null, null, 0, null, 0); }
+        /** True when the hotspot is up and a phone with only 2.4 GHz cannot see it. */
+        public boolean hiddenFromOnly24() {
+            return phase == Phase.ON && HotspotBand.hiddenFromOnly24(frequencyMhz);
+        }
+
+        static State off() { return new State(Phase.OFF, null, null, 0, null, 0, 0); }
         // K2GO-641: a fixed-credential Wi-Fi Direct hotspot needs Wi-Fi on, and an app on Android 10+
         // cannot enable it in code. Parked here until the user turns Wi-Fi on or picks the Android
         // hotspot. No ssid/pass/ip and no clients, so it mirrors off().
-        static State needsWifi() { return new State(Phase.NEEDS_WIFI, null, null, 0, null, 0); }
-        static State starting() { return new State(Phase.STARTING, null, null, 0, null, 0); }
-        static State on(String ssid, String pass, String ip, int clients) {
-            return new State(Phase.ON, ssid, pass, 0, ip, clients);
+        static State needsWifi() { return new State(Phase.NEEDS_WIFI, null, null, 0, null, 0, 0); }
+        static State starting() { return new State(Phase.STARTING, null, null, 0, null, 0, 0); }
+        static State on(String ssid, String pass, String ip, int clients, int frequencyMhz) {
+            return new State(Phase.ON, ssid, pass, 0, ip, clients, frequencyMhz);
         }
-        static State failed(int reason) { return new State(Phase.FAILED, null, null, reason, null, 0); }
+        static State failed(int reason) { return new State(Phase.FAILED, null, null, reason, null, 0, 0); }
     }
 
     private static final LocalHotspotManager INSTANCE = new LocalHotspotManager();
@@ -110,11 +122,12 @@ public final class LocalHotspotManager {
     /** {@link State#clients} when the hotspot cannot report its clients (LocalOnlyHotspot). */
     public static final int CLIENTS_UNKNOWN = -1;
 
-    // Object type kept generic so this file compiles on API < 26; cast at use sites.
-    private Object reservation; // WifiManager.LocalOnlyHotspotReservation
+    // K2GO-545: the one owner of the LocalOnlyHotspot. Set at its first start (API 26+).
+    private LocalOnlyRun<WifiManager.LocalOnlyHotspotReservation> localOnly;
 
     // K2GO-127: the preferred fixed-credential Wi-Fi Direct path. Non-null while a WFD group is
-    // attempting or up; the LocalOnlyHotspot is the fallback below it. At most one is active.
+    // attempting, up or on its way out (K2GO-545); the LocalOnlyHotspot is the fallback below it. At
+    // most one is active: a new start waits in whenGroupGone().
     private Object wifiDirect;  // WifiDirectHotspotManager (Object so this file compiles on API < 29)
     private org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore credsStore;
 
@@ -167,6 +180,16 @@ public final class LocalHotspotManager {
         return wifi != null && wifi.isWifiEnabled();
     }
 
+    /**
+     * K2GO-686: true when this phone has no 5 GHz Wi-Fi, so it cannot see a 5 GHz hotspot. False while
+     * Wi-Fi is off: an older Android then reports no band at all.
+     */
+    public static boolean hasOnly24Ghz(Context ctx) {
+        WifiManager wifi = (WifiManager) ctx.getApplicationContext()
+                .getSystemService(Context.WIFI_SERVICE);
+        return wifi != null && wifi.isWifiEnabled() && !wifi.is5GHzBandSupported();
+    }
+
     public void markNativeHotspotAttempted() { nativeHotspotAttempted = true; }
     public boolean wasNativeHotspotAttempted() { return nativeHotspotAttempted; }
     public void clearNativeHotspotAttempted() { nativeHotspotAttempted = false; }
@@ -180,6 +203,9 @@ public final class LocalHotspotManager {
         State s = state.getValue();
         return s != null && s.phase == Phase.FAILED;
     }
+
+    /** Nothing runs, nothing starts and no group is on its way out. Main thread. */
+    public boolean isIdle() { return !starting && wifiDirect == null && !isOn(); }
 
     /**
      * Starts a LocalOnlyHotspot. Caller must have already granted CHANGE_WIFI_STATE and the
@@ -226,10 +252,10 @@ public final class LocalHotspotManager {
                 publish(State.needsWifi());
                 return;
             }
-            startWifiDirect(app);
+            startWifiDirect(app, null);
             return;
         }
-        startLocalOnly(app);
+        startLocalOnlyWhenFree(app);
     }
 
     /**
@@ -251,11 +277,38 @@ public final class LocalHotspotManager {
         starting = true;
         generation++;
         publish(State.starting());
-        startLocalOnly(context.getApplicationContext());
+        startLocalOnlyWhenFree(context.getApplicationContext());
     }
 
+    private void startLocalOnlyWhenFree(Context app) {
+        final int gen = generation;
+        whenGroupGone(() -> { if (gen == generation) startLocalOnly(app); });
+    }
+
+    /** Runs [r] when no Wi-Fi Direct group of this manager is left: at once, or after its removal. */
+    @SuppressLint("NewApi")   // wifiDirect is set only on API 29+
+    private void whenGroupGone(Runnable r) {
+        if (wifiDirect == null) r.run();
+        else ((WifiDirectHotspotManager) wifiDirect).stop(r);
+    }
+
+    /**
+     * K2GO-686: starts the running hotspot again on 2.4 GHz, for phones that have no 5 GHz. The name and
+     * the password stay, and so do the holders. The saved band does not change: the next start uses it.
+     * Joined devices lose their connection, so the screen asks first when {@link State#mayHaveClients()}.
+     */
+    @SuppressLint("NewApi")   // wifiDirect is set only on API 29+
+    public void switchTo24Ghz(Context context) {
+        if (starting || !isOn() || wifiDirect == null) return;
+        starting = true;
+        generation++;
+        publish(State.starting());
+        startWifiDirect(context.getApplicationContext(), HotspotBand.TWO_GHZ);
+    }
+
+    /** [forced] is the band of this start only; null uses the saved band. */
     @androidx.annotation.RequiresApi(29)
-    private void startWifiDirect(final Context app) {
+    private void startWifiDirect(final Context app, final HotspotBand forced) {
         if (credsStore == null) {
             credsStore = new org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore(app);
         }
@@ -265,16 +318,17 @@ public final class LocalHotspotManager {
         // disk), then launch Wi-Fi Direct back on the main thread where the P2P callbacks must run.
         org.appdevforall.k2go.util.AppExecutors.get().io().execute(() -> {
             final org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore.Creds c = store.resolve();
-            final org.appdevforall.k2go.hotspot.domain.HotspotBand band = store.band();
-            new Handler(Looper.getMainLooper()).post(() -> {
-                if (gen != generation) return;   // superseded by a newer start/stop while resolving
+            final HotspotBand band = forced != null ? forced : store.band();
+            store.setLastStarted(c.name);
+            new Handler(Looper.getMainLooper()).post(() -> whenGroupGone(() -> {
+                if (gen != generation) return;   // superseded by a newer start/stop in the meantime
                 launchWifiDirect(app, c, band, gen);
-            });
+            }));
         });
     }
 
     @androidx.annotation.RequiresApi(29)
-    private static int p2pBand(org.appdevforall.k2go.hotspot.domain.HotspotBand band) {
+    private static int p2pBand(HotspotBand band) {
         switch (band) {
             case FIVE_GHZ:
                 return android.net.wifi.p2p.WifiP2pConfig.GROUP_OWNER_BAND_5GHZ;
@@ -288,100 +342,130 @@ public final class LocalHotspotManager {
     @androidx.annotation.RequiresApi(29)
     private void launchWifiDirect(final Context app,
             final org.appdevforall.k2go.hotspot.data.HotspotCredentialsStore.Creds c,
-            final org.appdevforall.k2go.hotspot.domain.HotspotBand band, final int gen) {
+            final HotspotBand band, final int gen) {
         final WifiDirectHotspotManager m = new WifiDirectHotspotManager(app);
         wifiDirect = m;
         m.start(c.name, c.passphrase, p2pBand(band),
                 new WifiDirectHotspotManager.Callbacks() {
-                    @Override public void onUp(String ssid, String pass, String ip) {
-                        if (gen != generation) { m.stop(); return; }   // superseded by a newer start/stop
+                    @Override public void onUp(String ssid, String pass, String ip, int mhz) {
+                        if (gen != generation) return;   // superseded: stop() already ended this run
                         Log.d(TAG, "Wi-Fi Direct up, ssid=" + ssid);
-                        publish(State.on(ssid, pass, ip, 0));
+                        publish(State.on(ssid, pass, ip, 0, mhz));
                     }
-                    @Override public void onClients(int count) {
+                    @Override public void onGroup(int count, int mhz) {
                         State cur = state.getValue();
                         if (gen != generation || cur == null || cur.phase != Phase.ON
-                                || cur.clients == count) return;
-                        publish(State.on(cur.ssid, cur.passphrase, cur.hotspotIp, count));
+                                || (cur.clients == count && cur.frequencyMhz == mhz)) return;
+                        publish(State.on(cur.ssid, cur.passphrase, cur.hotspotIp, count, mhz));
                     }
                     @Override public void onFailed(String reason) {
                         Log.w(TAG, "Wi-Fi Direct unavailable, falling back to LocalOnlyHotspot: " + reason);
+                        if (wifiDirect == m) wifiDirect = null;
                         if (gen != generation) return;
-                        wifiDirect = null;
                         startLocalOnly(app);   // the proven fallback (random credentials)
                     }
                     @Override public void onLost(String reason) {
                         Log.w(TAG, "Wi-Fi Direct group lost: " + reason);
+                        if (wifiDirect == m) wifiDirect = null;
                         if (gen != generation) return;
-                        wifiDirect = null;
                         publish(State.off());
                     }
                 });
     }
 
-    @SuppressLint({"MissingPermission", "NewApi"})
-    private void startLocalOnly(Context context) {
-        WifiManager wifi = (WifiManager) context.getApplicationContext()
-                .getSystemService(Context.WIFI_SERVICE);
-        if (wifi == null) {
-            publish(State.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC));
-            return;
-        }
-        Handler handler = new Handler(Looper.getMainLooper());
-        final int gen = generation;
-        try {
-            wifi.startLocalOnlyHotspot(new WifiManager.LocalOnlyHotspotCallback() {
-                @Override
-                public void onStarted(WifiManager.LocalOnlyHotspotReservation res) {
-                    reservation = res;
-                    String ssid = null, pass = null;
-                    try {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                                && res.getSoftApConfiguration() != null) {
-                            android.net.wifi.SoftApConfiguration c = res.getSoftApConfiguration();
-                            ssid = c.getSsid();
-                            pass = c.getPassphrase();
-                        } else if (res.getWifiConfiguration() != null) {
-                            android.net.wifi.WifiConfiguration wc = res.getWifiConfiguration();
-                            ssid = wc.SSID;
-                            pass = wc.preSharedKey;
-                        }
-                    } catch (Throwable t) {
-                        Log.w(TAG, "Could not read hotspot config: " + t.getMessage());
+    @SuppressLint("NewApi")
+    private void startLocalOnly(Context app) {
+        if (localOnly == null) localOnly = new LocalOnlyRun<>(new LocalOnlyPort(app));
+        localOnly.start(new LocalOnlyRun.Listener<WifiManager.LocalOnlyHotspotReservation>() {
+            @Override
+            public void onUp(WifiManager.LocalOnlyHotspotReservation res) {
+                String ssid = null, pass = null;
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                            && res.getSoftApConfiguration() != null) {
+                        android.net.wifi.SoftApConfiguration c = res.getSoftApConfiguration();
+                        ssid = c.getSsid();
+                        pass = c.getPassphrase();
+                    } else if (res.getWifiConfiguration() != null) {
+                        android.net.wifi.WifiConfiguration wc = res.getWifiConfiguration();
+                        ssid = wc.SSID;
+                        pass = wc.preSharedKey;
                     }
-                    ssid = unquote(ssid);
-                    pass = unquote(pass);
-                    Log.d(TAG, "LocalOnlyHotspot started, ssid=" + ssid);
-                    // ON is emitted with no IP yet; the poll re-emits once the AP interface has one.
-                    publish(State.on(ssid, pass, null, CLIENTS_UNKNOWN));
-                    beginHotspotIpPoll(context.getApplicationContext(), ssid, pass);
+                } catch (Throwable t) {
+                    Log.w(TAG, "Could not read hotspot config: " + t.getMessage());
                 }
+                ssid = unquote(ssid);
+                pass = unquote(pass);
+                // ON is emitted with no IP yet; the poll re-emits once the AP interface has one.
+                publish(State.on(ssid, pass, null, CLIENTS_UNKNOWN, 0));
+                beginHotspotIpPoll(app, ssid, pass);
+            }
 
-                @Override
-                public void onStopped() {
-                    Log.d(TAG, "LocalOnlyHotspot stopped");
-                    if (gen != generation) return;   // K2GO-615: a reservation this manager already let go
-                    reservation = null;
-                    generation++;   // K2GO-375: stop any in-flight AP-IP poll
-                    publish(State.off());
-                }
+            @Override
+            public void onStopped() {
+                generation++;   // K2GO-375: stop any in-flight AP-IP poll
+                publish(State.off());
+            }
 
-                @Override
-                public void onFailed(int reason) {
-                    Log.w(TAG, "LocalOnlyHotspot failed, reason=" + reason);
-                    if (gen != generation) return;
-                    reservation = null;
-                    generation++;   // K2GO-375: stop any in-flight AP-IP poll
-                    publish(State.failed(reason));
-                }
-            }, handler);
-        } catch (SecurityException se) {
-            Log.w(TAG, "startLocalOnlyHotspot denied: " + se.getMessage());
-            publish(State.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC));
-        } catch (IllegalStateException ise) {
-            // e.g. Wi-Fi off, or a hotspot already active.
-            Log.w(TAG, "startLocalOnlyHotspot illegal state: " + ise.getMessage());
-            publish(State.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_INCOMPATIBLE_MODE));
+            @Override
+            public void onFailed(int reason) {
+                generation++;   // K2GO-375: stop any in-flight AP-IP poll
+                publish(State.failed(reason));
+            }
+        });
+    }
+
+    /** The framework calls for LocalOnlyRun. */
+    @SuppressLint({"MissingPermission", "NewApi"})
+    private static final class LocalOnlyPort implements LocalOnlyRun.Port<WifiManager.LocalOnlyHotspotReservation> {
+        private final Context app;
+
+        LocalOnlyPort(Context app) { this.app = app; }
+
+        @Override
+        public void request(LocalOnlyRun.Answer<WifiManager.LocalOnlyHotspotReservation> answer) {
+            WifiManager wifi = (WifiManager) app.getSystemService(Context.WIFI_SERVICE);
+            if (wifi == null) {
+                answer.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC);
+                return;
+            }
+            try {
+                wifi.startLocalOnlyHotspot(new WifiManager.LocalOnlyHotspotCallback() {
+                    @Override
+                    public void onStarted(WifiManager.LocalOnlyHotspotReservation res) {
+                        Log.d(TAG, "LocalOnlyHotspot started");
+                        answer.started(res);
+                    }
+
+                    @Override
+                    public void onStopped() {
+                        Log.d(TAG, "LocalOnlyHotspot stopped");
+                        answer.stopped();
+                    }
+
+                    @Override
+                    public void onFailed(int reason) {
+                        Log.w(TAG, "LocalOnlyHotspot failed, reason=" + reason);
+                        answer.failed(reason);
+                    }
+                }, new Handler(Looper.getMainLooper()));
+            } catch (SecurityException se) {
+                Log.w(TAG, "startLocalOnlyHotspot denied: " + se.getMessage());
+                answer.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_GENERIC);
+            } catch (IllegalStateException ise) {
+                // e.g. Wi-Fi off, or a hotspot already active.
+                Log.w(TAG, "startLocalOnlyHotspot illegal state: " + ise.getMessage());
+                answer.failed(WifiManager.LocalOnlyHotspotCallback.ERROR_INCOMPATIBLE_MODE);
+            }
+        }
+
+        @Override
+        public void close(WifiManager.LocalOnlyHotspotReservation reservation) {
+            try {
+                reservation.close();
+            } catch (Throwable t) {
+                Log.w(TAG, "Error closing reservation: " + t.getMessage());
+            }
         }
     }
 
@@ -390,6 +474,9 @@ public final class LocalHotspotManager {
         holders.add(holder);
         start(context);
     }
+
+    /** True when [holder] asked for the hotspot and did not give it back, also while it waits for Wi-Fi. */
+    public boolean isHeldBy(HotspotHolders.Holder holder) { return holders.isHeldBy(holder); }
 
     /** True when releasing [holder] stops a hotspot that someone is, or may be, joined to. */
     public boolean releaseDropsClients(HotspotHolders.Holder holder) {
@@ -411,27 +498,15 @@ public final class LocalHotspotManager {
      * K2Go") can wait for the radio to be gone before it kills the process (K2GO-470): the Wi-Fi Direct
      * group is autonomous and outlives the process otherwise. [onDone] runs at once when nothing is up.
      */
-    @SuppressLint("NewApi")
     public void stop(Runnable onDone) {
         holders.clear();
         generation++;   // K2GO-375: stop any in-flight AP-IP poll before any async teardown
-        // K2GO-127: tear down a Wi-Fi Direct group if that path is active (it outlives the process,
-        // so an explicit removeGroup matters). WifiDirectHotspotManager.stop() is safe when idle.
-        Object wd = wifiDirect;
-        wifiDirect = null;
-        closeReservation();
-        // The Wi-Fi Direct removeGroup is async; onDone fires once it has really completed (K2GO-470).
-        if (Build.VERSION.SDK_INT >= 29 && wd instanceof WifiDirectHotspotManager) {
-            final Runnable done = onDone;
-            try {
-                ((WifiDirectHotspotManager) wd).stop(() -> { if (done != null) done.run(); });
-            } catch (Throwable t) {
-                Log.w(TAG, "Error stopping Wi-Fi Direct: " + t.getMessage());
-                if (onDone != null) onDone.run();
-            }
-        } else if (onDone != null) {
-            onDone.run();
-        }
+        if (localOnly != null) localOnly.stop();
+        // K2GO-127: the group outlives the process, so it needs an explicit removal. The removal is async:
+        // onDone, and a start that comes now, wait until it is over (K2GO-470, K2GO-545).
+        final Object leaving = wifiDirect;
+        whenGroupGone(() -> { if (wifiDirect == leaving) wifiDirect = null; });
+        if (onDone != null) whenGroupGone(onDone);
         publish(State.off());   // UI reflects OFF now; the Wi-Fi Direct removeGroup finishes in the bg
     }
 
@@ -454,36 +529,20 @@ public final class LocalHotspotManager {
                 if (cur.hotspotIp != null) return;                  // already resolved
                 String ip = ApAddressResolver.resolveOnce(ctx, null);
                 if (ip != null) {
-                    publish(State.on(ssid, pass, ip, CLIENTS_UNKNOWN));            // resolved: re-emit through the one path
+                    publish(State.on(ssid, pass, ip, CLIENTS_UNKNOWN, 0));            // resolved: re-emit through the one path
                     return;
                 }
                 if (++tries >= AP_IP_MAX_POLLS) {                    // K2GO-471: terminal, not a silent stop
                     // K2GO-615: a terminal gives the reservation back. Else the system keeps it, and each
-                    // later start fails at once with "Caller already has an active request". The new
-                    // generation makes a late onStopped of this reservation unable to replace FAILED.
+                    // later start fails at once with "Caller already has an active request".
                     generation++;
-                    closeReservation();
+                    if (localOnly != null) localOnly.stop();
                     publish(State.failed(REASON_ADDRESS_UNRESOLVED));
                     return;
                 }
                 pollHandler.postDelayed(this, AP_IP_POLL_MS);
             }
         });
-    }
-
-    /** Closes the LocalOnlyHotspot reservation, if any (synchronous; the reservation is process-bound). */
-    @SuppressLint("NewApi")
-    private void closeReservation() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                    && reservation instanceof WifiManager.LocalOnlyHotspotReservation) {
-                ((WifiManager.LocalOnlyHotspotReservation) reservation).close();
-            }
-        } catch (Throwable t) {
-            Log.w(TAG, "Error closing reservation: " + t.getMessage());
-        } finally {
-            reservation = null;
-        }
     }
 
     private static String unquote(String s) {

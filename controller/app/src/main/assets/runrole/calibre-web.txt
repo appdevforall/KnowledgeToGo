@@ -5,6 +5,7 @@ Record (initial) disk space used
 Stop 'calibre-web' systemd service for safety (RED ERROR CAN BE IGNORED!)
 Stop 'calibre-web' via pdsm (proot)
 Install package: imagemagick
+Install packages: imagemagick ffmpeg
 Does /etc/ImageMagick-6/policy.xml exist?
 Allow ImageMagick to read PDFs, per /etc/ImageMagick-6/policy.xml, to create book cover thumbnails
 Create 2 Calibre-Web folders to store data and config files: /library/calibre-web, /library/calibre-web/config (each set to root:www-data, default to 0755)
@@ -23,6 +24,12 @@ debug
 If Calibre-Web is being enhanced with audio/video "books" too, install/upgrade additional prereqs -- SEE https://github.com/iiab/calibre-web/wiki
 Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment /usr/local/calibre-web-py3/.venv
 Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment /usr/local/calibre-web-py3
+Check whether /usr/local/calibre-web-py3 has the audio/video feature (scripts/lb-wrapper)
+Link lb and yt-dlp from /usr/local/calibre-web-py3/.venv/bin into /usr/local/bin
+Install or upgrade deno (~100 MB) into /usr/local/calibre-web-py3/.venv, so yt-dlp can download from YouTube -- on amd64 and arm64
+Check /usr/local/bin/deno (a deno the admin put there is kept)
+Link deno from /usr/local/calibre-web-py3/.venv/bin into /usr/local/bin
+WARNING: Deno has no 32-bit armhf build, so YouTube downloads may fail here
 Install /etc/systemd/system/calibre-web.service from template
 Update the pdsm Calibre-Web wrapper for the .venv layout (proot)
 Ensure log dir exists for Calibre-Web (proot)
@@ -30,6 +37,8 @@ Does /library/calibre-web/metadata.db exist?
 Provision/Copy both default metadata files (metadata.db, metadata_db_prefs_backup.json) into /library/calibre-web IF metadata.db did not exist
 Does /library/calibre-web/config/app.db exist?
 Provision/Copy default admin settings to /library/calibre-web/config/app.db IF it did not exist
+Set config_calibre_dir in newly provisioned app.db to /library/calibre-web
+Point the pdsm Calibre-Web wrapper at /library/calibre-web/config/app.db (proot)
 Set the Calibre-Web log level to INFO in the new app.db (the shipped app.db is DEBUG, which logs session data)
 Record (final) disk space used
 Add 'calibreweb_disk_usage = 1564987392' to /etc/iiab/iiab.ini
@@ -37,9 +46,10 @@ Set 'calibreweb_installed: True'
 Add 'calibreweb_installed: True' to /etc/iiab/iiab_state.yml
 include_tasks
 Enable & Restart 'calibre-web' systemd service, if calibreweb_enabled
-Enable & Restart 'calibre-web' via pdsm (proot)
+Enable 'calibre-web' via pdsm (proot)
+Restart 'calibre-web' via pdsm (proot)
 Disable & Stop 'calibre-web' systemd service, if not calibreweb_enabled
-Disable & Stop 'calibre-web' via pdsm (proot)
+Disable 'calibre-web' via pdsm (proot)
 Enable http://box/books via NGINX, by installing /etc/nginx/conf.d/calibre-web-nginx.conf from template
 If enabling with Calibre-Web enhanced for large audio/video "books" too, also append onto calibre-web-nginx.conf AND symlink /library/www/html/calibre-web -> /library/calibre-web (WIP)
 Disable http://box/books via NGINX, by removing /etc/nginx/conf.d/calibre-web-nginx.conf

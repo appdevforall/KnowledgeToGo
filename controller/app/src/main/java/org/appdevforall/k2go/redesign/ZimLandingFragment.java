@@ -126,7 +126,7 @@ public class ZimLandingFragment extends Fragment {
                 if (!isAdded()) return;
                 catalog = c;
                 status.setText("");
-                search.setSource(new KiwixCatalogSource(c));
+                search.setSource(new KiwixCatalogSource(c, KiwixCategories.Names.of(requireContext())));
                 buildRows();
             }
             @Override public void onError(String message) {
@@ -436,8 +436,9 @@ public class ZimLandingFragment extends Fragment {
 
         LinearLayout text = new LinearLayout(requireContext());
         text.setOrientation(LinearLayout.VERTICAL);
-        text.addView(text(c.title, R.color.k2go_ink, true));
-        text.addView(text(c.subtitle, R.color.k2go_muted, false));
+        KiwixCategories.Names names = KiwixCategories.Names.of(requireContext());
+        text.addView(text(names.title(c.key), R.color.k2go_ink, true));
+        text.addView(text(names.subtitle(c.key), R.color.k2go_muted, false));
         row.addView(text, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView count = new TextView(requireContext());

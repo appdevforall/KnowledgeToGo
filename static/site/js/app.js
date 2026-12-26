@@ -41,10 +41,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==========================================================
-    // LANGUAGE (kept): navigator.language -> lang/<code>.js, 33
-    // locales, RTL for ar/fa, 'en' as source of truth + fallback.
+    // LANGUAGE (kept): navigator.language -> lang/<code>.js (the
+    // first 2 letters, so pt-BR -> pt), RTL for ar/fa, 'en' as
+    // source of truth + fallback. tools/i18n/validate_i18n.py
+    // checks this list against lang/ and the app languages.
     // ==========================================================
+    // Browsers send nb (Bokmal) or nn (Nynorsk) for Norwegian, never no.
+    const LANG_ALIASES = { nb: 'no', nn: 'no' };
     let userLang = (navigator.language || navigator.userLanguage || "en").substring(0, 2).toLowerCase();
+    userLang = LANG_ALIASES[userLang] || userLang;
 
     const applyTranslations = () => {
         if (!window.i18n) return;
@@ -57,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const supportedLangs = ['en', 'es', 'fr', 'hi', 'ru', 'de', 'it', 'ar', 'ja', 'zh',
         'ko', 'nl', 'tr', 'vi', 'pl', 'cs', 'id', 'fa', 'uk', 'ro', 'el', 'sk', 'bg',
-        'sr', 'lt', 'no', 'hu', 'az', 'bn', 'gu', 'ta', 'sw', 'yo'];
+        'sr', 'lt', 'no', 'hu', 'az', 'bn', 'gu', 'ta', 'sw', 'yo', 'pt'];
     const RTL_LANGS = ['ar', 'fa'];
 
     // Same cache-bust token index.html carries, so the lang file is refetched after a deploy too.

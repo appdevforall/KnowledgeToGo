@@ -1,0 +1,23 @@
+window.i18n = {
+    "title": "Escolha o conteúdo",
+    "powered_by": "com tecnologia Internet-in-a-Box",
+    "books": "Ler um livro",
+    "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
+    "forgejo": "Hospedar código",
+    "kiwix": "Explorar a Wikipedia",
+    "kolibri": "Fazer cursos",
+    "maps": "Navegar mapas",
+    "matomo": "Análise de uso",
+    "k2go_docs": "Ajuda e guias",
+    "ready": "Pronto",
+    "connecting": "A ligar",
+    "loading": "A carregar…",
+    "opening": "A abrir",
+    "theme_label": "Tema",
+    "theme_system": "Sistema",
+    "theme_light": "Claro",
+    "theme_dark": "Escuro",
+    "backend_error": "O servidor do Knowledge to Go não responde. Verifique se o Knowledge to Go está aberto no dispositivo anfitrião e se o seu dispositivo está na mesma Wi-Fi ou ligado ao hotspot dele."
+};

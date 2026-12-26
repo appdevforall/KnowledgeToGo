@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "didukung oleh Internet-in-a-Box",
     "books": "Baca buku",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Jelajahi Wikipedia",
     "kolibri": "Ikuti kursus",
     "maps": "Navigasi peta",

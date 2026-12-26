@@ -103,11 +103,10 @@ public class ZimCategoryFragment extends Fragment {
         lang = (getActivity() instanceof SetupLibraryActivity)
                 ? ((SetupLibraryActivity) getActivity()).getZimLang() : "en";
 
-        KiwixCategories.Category cat = KiwixCategories.byKey(project);
         TextView back = root.findViewById(R.id.k2go_zc_back);
         back.setText("‹ " + getString(R.string.k2go_zim_title));
         back.setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack());
-        ((TextView) root.findViewById(R.id.k2go_zc_title)).setText(cat != null ? cat.title : project);
+        ((TextView) root.findViewById(R.id.k2go_zc_title)).setText(KiwixCategories.Names.of(requireContext()).title(project));
 
         list = root.findViewById(R.id.k2go_zc_list);
         freeLabel = root.findViewById(R.id.k2go_zc_free);
@@ -149,7 +148,7 @@ public class ZimCategoryFragment extends Fragment {
             @Override public void onReady(JSONObject c) {
                 if (!isAdded()) return;
                 catalog = c;
-                search.setSource(new KiwixCatalogSource(c));
+                search.setSource(new KiwixCatalogSource(c, KiwixCategories.Names.of(requireContext())));
                 rebuild();
             }
             @Override public void onError(String m) { if (isAdded()) freeLabel.setText(getString(R.string.k2go_zim_unavailable)); }

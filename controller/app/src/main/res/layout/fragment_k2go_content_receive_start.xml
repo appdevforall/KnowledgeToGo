@@ -13,7 +13,8 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         app:k2goTitle="@string/k2go_cx_receive_title" />
 
-    <ScrollView
+    <org.appdevforall.k2go.ui.notice.BottomFadeScrollView
+        android:id="@+id/k2go_cxst_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -53,6 +54,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="@string/k2go_clone_rcv_scan_wifi" />
+
+                <include android:id="@+id/k2go_cxst_notice" layout="@layout/view_k2go_action_notice" />
             </LinearLayout>
 
             <!-- Step 2: scan the sender invite, or paste it as text. -->
@@ -85,5 +88,5 @@
                 <include layout="@layout/view_k2go_code_paste" />
             </LinearLayout>
         </LinearLayout>
-    </ScrollView>
+    </org.appdevforall.k2go.ui.notice.BottomFadeScrollView>
 </LinearLayout>

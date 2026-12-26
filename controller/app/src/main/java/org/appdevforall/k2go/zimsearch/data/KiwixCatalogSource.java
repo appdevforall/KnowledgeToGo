@@ -30,9 +30,11 @@ public final class KiwixCatalogSource implements ZimCatalogSource {
     private final List<ZimCategory> categories;
     private final List<ZimFile> files;
 
-    public KiwixCatalogSource(JSONObject catalog) {
+    public KiwixCatalogSource(JSONObject catalog, KiwixCategories.Names names) {
         List<ZimCategory> cats = new ArrayList<>();
-        for (KiwixCategories.Category c : KiwixCategories.ALL) cats.add(new ZimCategory(c.key, c.title, c.subtitle));
+        for (KiwixCategories.Category c : KiwixCategories.ALL) {
+            cats.add(new ZimCategory(c.key, names.title(c.key), names.subtitle(c.key)));
+        }
         this.categories = Collections.unmodifiableList(cats);
         this.files = Collections.unmodifiableList(readFiles(catalog));
     }

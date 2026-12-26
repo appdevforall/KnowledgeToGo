@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "由 Internet-in-a-Box 提供支持",
     "books": "读一本书",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "探索 Wikipedia",
     "kolibri": "学习课程",
     "maps": "浏览地图",

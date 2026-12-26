@@ -50,7 +50,7 @@
     </LinearLayout>
 
     <!-- ADFA-5154: SCROLLABLE content — fork, stepper, the two Send pages and the Receive box. -->
-    <ScrollView android:id="@+id/k2go_clone_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+    <org.appdevforall.k2go.ui.notice.BottomFadeScrollView android:id="@+id/k2go_clone_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:fillViewport="true" android:scrollbars="vertical" android:scrollbarStyle="outsideOverlay">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:paddingLeft="16dp" android:paddingRight="16dp"
@@ -221,6 +221,8 @@
 
             <Button android:id="@+id/k2go_rcv_scan" style="@style/Widget.K2Go.Button" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:gravity="center" android:text="@string/k2go_clone_scan_to_join" />
+
+            <include android:id="@+id/k2go_rcv_action_notice" layout="@layout/view_k2go_action_notice" />
 
             <TextView android:id="@+id/k2go_rcv_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:gravity="center" android:layout_marginTop="8dp" android:textColor="@color/k2go_muted" android:textAppearance="?attr/textAppearanceBodySmall" />
@@ -416,7 +418,7 @@
             </LinearLayout>
         </LinearLayout>
         </LinearLayout>
-    </ScrollView>
+    </org.appdevforall.k2go.ui.notice.BottomFadeScrollView>
 
     <!-- ADFA-5154: pinned action footer (Stop sharing / Start sharing / Share anyway / Recover) — stays
          fixed at the bottom like Library's "Get more" and Settings' "Turn off K2Go". The fragment toggles

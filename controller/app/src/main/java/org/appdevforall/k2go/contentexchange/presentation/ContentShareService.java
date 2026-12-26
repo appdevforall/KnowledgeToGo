@@ -138,8 +138,9 @@ public final class ContentShareService extends Service {
             return START_NOT_STICKY;
         }
 
-        // A sticky restart after a process kill delivers a null intent. The hotspot is process-bound, so
-        // it died with the process and there is nothing to resume; do not re-hold locks for a dead share.
+        // A sticky restart after a process kill delivers a null intent. The session died with the process
+        // and there is nothing to resume; do not re-hold locks for a dead share. The app start removes a
+        // Wi-Fi Direct group that stayed up (LeftoverGroupCleaner, K2GO-545).
         if (intent == null && !SESSION.hasSession()) {
             stopSelf();
             return START_NOT_STICKY;

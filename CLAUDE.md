@@ -526,6 +526,60 @@ or after a process death. The screen only shows the result.
   `forgejo/presentation/`: `ForgejoReposViewModel` asks one time per screen, `ForgejoReposSection` shows
   the wait and the result in `ModuleDetailFragment`.
 
+**Slice (K2GO-545): Share hotspot lifecycle (`hotspot`, `contentexchange`)**
+The system keeps a Wi-Fi Direct group that nobody removes, also when the process that made it dies.
+
+- `hotspot/domain/GroupRun` (pure JVM): the one owner of a group from the request to its removal.
+  Android refuses to remove a group that still forms, so a refusal counts as "gone" only when Android
+  shows no group. `WifiDirectHotspotManager` holds only the framework calls. Unit-tested.
+- `hotspot/domain/LocalOnlyRun` (pure JVM): the same for the LocalOnlyHotspot. A stop before Android
+  answers closes the hotspot when it comes up. It keeps each used reservation: on Android 9 the garbage
+  collector closes an old one again, and that stops the hotspot that runs then. Unit-tested.
+- `LocalHotspotManager.whenGroupGone`: a new start and "Turn off" wait for the removal.
+- `hotspot/domain/LeftoverGroup` (pure JVM): the group is ours only when this phone owns it and it has
+  the name that the app started last (`HotspotCredentialsStore.lastStarted`). Unit-tested.
+- `hotspot/data/LeftoverGroupCleaner`: at app start, removes that group when no hotspot runs or starts
+  (`LocalHotspotManager.isIdle`). It keeps no state.
+- Share, Connect and Clone Send start on Wi-Fi when the phone is on a Wi-Fi network
+  (`HotspotMode.initialFor`). A hotspot that the screen still holds stays on a return (`onEnter`).
+- **Seams:** `IIABApplication` starts it; every exit of `ContentShareFragment`, also "Back to Library"
+  on the checklist, ends the share (`ContentShareService.dismiss`).
+
+**Slice (K2GO-686): one place for messages that ask for an action (`ui/notice`)**
+A message that asks the user to do something always shows in the same card: directly under the QR code
+of step 1, or under the main button on a screen with no code. A new message goes there, not above the code.
+
+- `ui/notice/`: `ActionNotice` (up to two messages, a button for the first one) over
+  `view_k2go_action_notice`; `NoticePlacement` (pure, unit-tested) keeps the start of the card in view
+  (it hides the step circles, scrolls a little, or lets the card peek over a code that does not fit);
+  `BottomFadeScrollView` fades the edge that cuts the card. `view_k2go_qr_section` already holds the card.
+- The hotspot channel has one source: `LocalHotspotManager.State.frequencyMhz` (from the Wi-Fi Direct
+  group; 0 when it is not known), read through `hiddenFromOnly24()`.
+- `LocalHotspotManager.switchTo24Ghz` restarts the running group for its holders; the saved band stays.
+  `hotspot/presentation/HotspotBandSwitch` asks first when a device can be joined.
+- **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1), `ContentShareFragment` and
+  `ContentReceiveStartFragment` (step 1).
+
+**Slice (K2GO-693): language codes and generated app languages (`applang`)**
+A phone language must not show English when the app has its text.
+
+- `applang/domain/LanguageCodes` (pure JVM): the one table of code aliases (app, Kiwix catalog,
+  help tooltips): `no`/`nb`/`nn`, `in`/`id`, `iw`/`he`, `ji`/`yi`. Unit-tested.
+- `applang/data/OldLanguageCodeMigration`: a stored `no` becomes `nb`, a stored `sr` becomes `sr-Cyrl`
+  (some phones complete a bare `sr` as Latin), at start (no flag).
+- `tools/i18n/gen_locale_variants.py`: `values-b+sr+Latn`, `values-b+zh+Hant`, `values-nn`,
+  `values-no` and `values-b+sr+Cyrl` are generated from `values-sr`, `values-zh-rCN` and `values-nb`; `validate_i18n.py`
+  checks the sync on each PR. Doc: `controller/docs/LANGUAGE_ARCHITECTURE.md`.
+- `redesign/KiwixCategories.Names`: the ZIM category names and descriptions in the app language.
+
+**Slice (K2GO-693): boot sign text fit (`org.appdevforall.k2go.bootgate`)**
+A translated word on the OPEN / CLOSED sign of the boot animation stays inside its board.
+
+- `bootgate/domain/SignLabel` (pure JVM): the board of the boot animation (its width, outline,
+  label size and tracking; `SignLabelTest` checks them against `library_animation.json`).
+- `bootgate/presentation/SignLabelSize` measures both words and sets one smaller Lottie `TEXT_SIZE`
+  when the wider word does not fit (`FitToOneLine.size`, down only). **Seam:** `LibraryActivity`.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

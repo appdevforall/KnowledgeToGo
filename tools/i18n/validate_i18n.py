@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Validate the K2Go web i18n locale files the way the browser reads them.
 
-Two tracks are checked:
+One track is checked:
   * index      -> static/site/lang/*.js           (loader: static/site/js/app.js, supportedLangs)
-  * dashboard  -> static/dashboard/public/lang/*.js (loader: static/dashboard/public/js/dashboard.js, SUPPORTED_LANGS)
 
 Each locale file is expected to assign `window.i18n = { "key": "value", ... };`.
 For every track the script verifies, per file:
@@ -13,6 +12,17 @@ For every track the script verifies, per file:
 And per track:
   * the loader's supported-languages list matches the files on disk
     (a listed code with no file, or a file not listed, would misbehave in the browser)
+  * every app UI language (controller/app/src/main/res/xml/locales_config.xml) has a
+    locale file, so a user of an app language sees the box home page in that language
+    (K2GO-688: Portuguese was in the app but not on the site)
+  * every LANG_ALIASES entry in app.js points to a listed code, and a code that
+    browsers never send (no: they send nb or nn) has an alias for each tag
+And for the app (K2GO-693):
+  * each app language folder that a person edits (res/values-*/strings.xml) uses the
+    code that phones ask for: a translation under "no" shows English to every phone in
+    Norwegian (phones ask for nb or nn)
+  * the generated folders (tools/i18n/gen_locale_variants.py: sr-Latn, zh-Hant, nn, no)
+    are in sync with their source, so an edit of the source alone fails here
 
 Exit code is non-zero if any HARD error is found, so it can gate a commit or CI.
 If `node` is on PATH, each file is additionally eval'd with node as an exact
@@ -190,8 +200,8 @@ def check_track(name, lang_dir, loader_path, loader_var, node_ok):
             errors.append("loader lists '%s' but %s/%s.js does not exist "
                           "(script tag would 404)" % (c, lang_dir, c))
         for c in sorted(on_disk - listed_set):
-            warnings.append("%s.js exists but '%s' is not in %s "
-                            "(unreachable by the loader)" % (c, c, loader_var))
+            errors.append("%s.js exists but '%s' is not in %s "
+                          "(unreachable by the loader)" % (c, c, loader_var))
         if not (listed_set - on_disk) and not (on_disk - listed_set):
             print("loader %s: %d codes, matches files on disk" % (loader_var, len(listed_set)))
 
@@ -204,6 +214,122 @@ def check_track(name, lang_dir, loader_path, loader_var, node_ok):
             print("node cross-check: all files eval to a window.i18n object")
 
     return errors, warnings
+
+
+def app_locales(path):
+    """Return the site codes of the app UI languages: the first subtag of each
+    <locale android:name="..."/> in locales_config.xml (zh-CN -> zh, ru-RU -> ru),
+    which is how app.js reads navigator.language. None if the file is absent."""
+    if not os.path.exists(path):
+        return None
+    txt = open(path, encoding='utf-8').read()
+    return sorted({t.split('-')[0].lower()
+                   for t in re.findall(r'android:name="([^"]+)"', txt)})
+
+
+# Site codes that a browser never sends in navigator.language, and the tags that it
+# sends for that language. app.js must map each tag to the code (LANG_ALIASES).
+BROWSER_TAGS = {'no': ('nb', 'nn')}
+
+
+def loader_aliases(path):
+    """Return the LANG_ALIASES object of app.js as a dict, or None."""
+    if not os.path.exists(path):
+        return None
+    txt = open(path, encoding='utf-8').read()
+    m = re.search(r'LANG_ALIASES\s*=\s*\{(.*?)\}', txt, re.S)
+    if not m:
+        return None
+    return dict(re.findall(r"['\"]?(\w+)['\"]?\s*:\s*['\"](\w+)['\"]", m.group(1)))
+
+
+def check_aliases(loader_path, loader_var):
+    """Every alias points to a listed code, and every listed code that a browser
+    never sends has an alias for each tag that the browser sends instead."""
+    errors = []
+    listed = set(loader_langs(loader_path, loader_var) or [])
+    aliases = loader_aliases(loader_path)
+    if aliases is None:
+        aliases = {}
+    for src, dst in sorted(aliases.items()):
+        if dst not in listed:
+            errors.append("LANG_ALIASES maps '%s' to '%s', which is not in %s"
+                          % (src, dst, loader_var))
+        if src in listed:
+            errors.append("LANG_ALIASES maps '%s', but '%s' has its own file "
+                          "(the alias hides it)" % (src, src))
+    for code, tags in sorted(BROWSER_TAGS.items()):
+        if code not in listed:
+            continue
+        for t in tags:
+            if aliases.get(t) != code:
+                errors.append("browsers send '%s' for %s.js, but LANG_ALIASES does not "
+                              "map '%s' to '%s' (the box home page shows English)"
+                              % (t, code, t, code))
+    if not errors:
+        print("browser aliases: %d, all point to a listed code" % len(aliases))
+    return errors
+
+
+def check_app_parity(lang_dir, locales_path, loader_path):
+    """Every app UI language must have a site locale file, directly or through a
+    LANG_ALIASES entry of app.js (the app ships nb; the site file is no.js)."""
+    errors = []
+    codes = app_locales(locales_path)
+    if codes is None:
+        return ["app locales file not found: %s" % locales_path]
+    on_disk = {f[:-3] for f in os.listdir(lang_dir) if f.endswith('.js')} \
+        if os.path.isdir(lang_dir) else set()
+    aliases = loader_aliases(loader_path) or {}
+    for c in codes:
+        if c not in on_disk and aliases.get(c) not in on_disk:
+            errors.append("app language '%s' has no %s/%s.js "
+                          "(the box home page shows English)" % (c, lang_dir, c))
+    if not errors:
+        print("app languages: all %d have a site locale file" % len(codes))
+    return errors
+
+
+# App language codes that phones never ask for, and the codes that they ask for instead.
+# Android matches the language subtag exactly: values-no is never used for nb-NO.
+PHONE_NEVER_ASKS = {'no': 'nb (Bokmal) or nn (Nynorsk)'}
+
+
+def check_app_folder_codes(res_dir):
+    """Each app language folder that a person edits uses a code that phones ask for.
+    A generated folder (it starts with the GENERATED header) is a copy for phones that
+    still ask for an old code, and is checked by check_generated_variants."""
+    errors = []
+    for d in sorted(os.listdir(res_dir)):
+        path = os.path.join(res_dir, d, 'strings.xml')
+        if not d.startswith('values-') or not os.path.isfile(path):
+            continue
+        q = d[len('values-'):]
+        lang = q.split('+')[1] if q.startswith('b+') else q.split('-')[0]
+        if lang not in PHONE_NEVER_ASKS:
+            continue
+        with open(path, encoding='utf-8') as f:
+            head = f.read(400)
+        if '<!-- GENERATED by ' not in head:
+            errors.append("%s: phones never ask for '%s', they ask for %s: move the translation "
+                          "to that folder (a phone in this language shows English)"
+                          % (d, lang, PHONE_NEVER_ASKS[lang]))
+    if not errors:
+        print("app language folders: every edited folder uses a code that phones ask for")
+    return errors
+
+
+def check_generated_variants(repo):
+    """The generated app language folders are in sync with their source."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_locale_variants
+    errors, notes = gen_locale_variants.check(repo)
+    for n in notes:
+        print("  NOTE  " + n)
+    if not errors:
+        print("generated app languages: %d folders in sync with their source"
+              % len(gen_locale_variants.VARIANTS))
+    return errors
 
 
 def node_crosscheck(lang_dir, codes):
@@ -233,8 +359,6 @@ def main():
     tracks = [
         ("index", "static/site/lang",
          "static/site/js/app.js", "supportedLangs"),
-        ("dashboard", "static/dashboard/public/lang",
-         "static/dashboard/public/js/dashboard.js", "SUPPORTED_LANGS"),
     ]
     node_ok = shutil.which('node') is not None
 
@@ -249,6 +373,24 @@ def main():
         all_err += e
         all_warn += w
         print()
+
+    e = check_app_parity(os.path.join(repo, "static/site/lang"),
+                         os.path.join(repo, "controller/app/src/main/res/xml/locales_config.xml"),
+                         os.path.join(repo, "static/site/js/app.js"))
+    for x in e:
+        print("  ERROR " + x)
+    all_err += e
+
+    res_dir = os.path.join(repo, "controller/app/src/main/res")
+    for e in (check_app_folder_codes(res_dir), check_generated_variants(repo)):
+        for x in e:
+            print("  ERROR " + x)
+        all_err += e
+
+    e = check_aliases(os.path.join(repo, "static/site/js/app.js"), "supportedLangs")
+    for x in e:
+        print("  ERROR " + x)
+    all_err += e
 
     print("=" * 70)
     print("SUMMARY: %d error(s), %d warning(s)" % (len(all_err), len(all_warn)))

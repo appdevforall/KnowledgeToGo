@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "inaendeshwa na Internet-in-a-Box",
     "books": "Soma kitabu",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Chunguza Wikipedia",
     "kolibri": "Chukua kozi",
     "maps": "Tumia ramani",

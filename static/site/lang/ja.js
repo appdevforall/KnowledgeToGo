@@ -4,6 +4,8 @@ window.i18n = {
     "powered_by": "Internet-in-a-Box を利用",
     "books": "本を読む",
     "code": "Code on the Go",
+    "code_addons": "Code on the Go Add-ons",
+    "code_assets": "Code on the Go build assets",
     "kiwix": "Wikipedia を探索",
     "kolibri": "コースを受講",
     "maps": "地図をナビゲート",

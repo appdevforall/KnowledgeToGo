@@ -228,10 +228,12 @@ public class LibraryActivity extends AppCompatActivity
         // The Lottie has a text layer (OPEN/CLOSED sign). Use the system typeface (Noto-based,
         // global script fallback) so localized words render in any language; a TextDelegate maps
         // the OPEN/CLOSED source text to the localized @string values.
+        final android.graphics.Typeface signFont =
+                android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
         bootGate.setFontAssetDelegate(new com.airbnb.lottie.FontAssetDelegate() {
             @Override
             public android.graphics.Typeface fetchFont(String fontFamily) {
-                return android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
+                return signFont;
             }
         });
         com.airbnb.lottie.TextDelegate signText = new com.airbnb.lottie.TextDelegate(bootGate);
@@ -239,6 +241,9 @@ public class LibraryActivity extends AppCompatActivity
         signText.setText("CLOSED", getString(R.string.k2go_sign_closed));
         bootGate.setTextDelegate(signText);
         if (!reduceMotion()) {
+            // K2GO-693: a long translated word gets a smaller size, so it stays inside the board.
+            org.appdevforall.k2go.bootgate.presentation.SignLabelSize.apply(bootGate, signFont,
+                    getString(R.string.k2go_sign_open), getString(R.string.k2go_sign_closed));
             bootGate.setAnimation(R.raw.library_animation);
             bootGate.setMinAndMaxFrame("A_ENTRY_LOOP");
             bootGate.setRepeatCount(LottieDrawable.INFINITE);

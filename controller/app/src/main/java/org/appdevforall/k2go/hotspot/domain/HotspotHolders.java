@@ -26,6 +26,8 @@ public final class HotspotHolders {
         return held.remove(holder) && held.isEmpty();
     }
 
+    public synchronized boolean isHeldBy(Holder holder) { return held.contains(holder); }
+
     /** True when [holder] is the only one left, so its release stops the hotspot. */
     public synchronized boolean isOnly(Holder holder) {
         return held.size() == 1 && held.contains(holder);

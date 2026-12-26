@@ -1,6 +1,6 @@
 package org.appdevforall.k2go.applang.data;
 
-import java.util.Locale;
+import org.appdevforall.k2go.applang.domain.LanguageCodes;
 
 /**
  * Kiwix-independent language resolver (ADFA-4798). One place that turns a chosen language
@@ -13,7 +13,7 @@ import java.util.Locale;
  * </ul>
  * The app UI, the Kiwix catalog and the help system historically speak slightly different
  * codes for the same language (e.g. Kiwix {@code "id"} vs help {@code "in"} for Indonesian);
- * those exceptions are owned here, not scattered across consumers. Kiwix is just one
+ * those exceptions are owned by the table in {@link LanguageCodes}, not scattered across consumers. Kiwix is just one
  * consumer — new content sources can add their own {@code forX()} without touching callers.
  * Pure and JVM-testable (except {@link #forKiwix}/{@link #forHelp} on an empty tag, which
  * derive from the system locale via {@link ContentLanguage}).
@@ -42,9 +42,8 @@ public final class LanguageResolver {
     /** Base code the help/dashboard {@code .po} files are keyed by; empty tag &rarr; system default. */
     public static String forHelp(String tag) {
         String b = base(tag);
-        if (b.isEmpty()) b = ContentLanguage.systemDefault();
-        // The help .po files use the legacy Indonesian code "in" (not the modern "id").
-        return "id".equals(b) ? "in" : b;
+        // The help .po files keep some legacy codes ("in", "no"): LanguageCodes owns them.
+        return LanguageCodes.help(b.isEmpty() ? ContentLanguage.systemDefault() : b);
     }
 
     /**
@@ -58,8 +57,7 @@ public final class LanguageResolver {
 
     /** Base subtag, lower-cased: {@code "ru-RU" -> "ru"}, {@code "zh-CN" -> "zh"}, {@code "" -> ""}. */
     private static String base(String tag) {
-        if (isEmpty(tag)) return "";
-        return tag.trim().split("-")[0].toLowerCase(Locale.ROOT);
+        return LanguageCodes.base(tag);
     }
 
     private static boolean isEmpty(String s) {
