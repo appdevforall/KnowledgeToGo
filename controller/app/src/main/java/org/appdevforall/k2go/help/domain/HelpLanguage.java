@@ -8,6 +8,8 @@
  */
 package org.appdevforall.k2go.help.domain;
 
+import org.appdevforall.k2go.applang.domain.LanguageCodes;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -20,9 +22,9 @@ import java.util.regex.Pattern;
  * and needs no translated manual.
  *
  * <p>The most specific name wins: language-script-region, language-script, language-region, then
- * the language alone. Old and alternate language codes map to one name ({@code in} = {@code id},
- * {@code iw} = {@code he}, {@code ji} = {@code yi}; Norwegian {@code nb} and {@code nn} read the
- * {@code no} manual, as the app strings do). Pure JVM.
+ * the language alone. A manual is named by the code that the app ships
+ * ({@link LanguageCodes#appTag}: {@code in} = {@code id}, {@code iw} = {@code he}, {@code ji} =
+ * {@code yi}, {@code no} = {@code nb}), so the app strings and the manual use one table. Pure JVM.
  */
 public final class HelpLanguage {
 
@@ -47,8 +49,8 @@ public final class HelpLanguage {
         if (localeTag == null || available == null || available.isEmpty()) {
             return null;
         }
-        String[] parts = localeTag.trim().replace('_', '-').split("-");
-        String language = alias(parts[0].toLowerCase(Locale.ROOT));
+        String[] parts = LanguageCodes.appTag(localeTag.trim().replace('_', '-')).split("-");
+        String language = parts[0].toLowerCase(Locale.ROOT);
         if (language.isEmpty() || "en".equals(language)) {
             return null;
         }
@@ -75,16 +77,5 @@ public final class HelpLanguage {
             }
         }
         return null;
-    }
-
-    private static String alias(String language) {
-        switch (language) {
-            case "in": return "id";
-            case "iw": return "he";
-            case "ji": return "yi";
-            case "nb":
-            case "nn": return "no";
-            default: return language;
-        }
     }
 }

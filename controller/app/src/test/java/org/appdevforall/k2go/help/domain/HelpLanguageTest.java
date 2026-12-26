@@ -53,8 +53,10 @@ public class HelpLanguageTest {
     @Test public void oldAndAlternateCodesMapToOneManual() {
         assertEquals("id", HelpLanguage.pick("in-ID", Collections.singletonList("id")));
         assertEquals("id", HelpLanguage.pick("id", Collections.singletonList("id")));
-        assertEquals("no", HelpLanguage.pick("nb-NO", Collections.singletonList("no")));
-        assertEquals("no", HelpLanguage.pick("nn", Collections.singletonList("no")));
+        assertEquals("he", HelpLanguage.pick("iw-IL", Collections.singletonList("he")));
+        assertEquals("nb", HelpLanguage.pick("nb-NO", Collections.singletonList("nb")));
+        assertEquals("nb", HelpLanguage.pick("no-NO", Collections.singletonList("nb")));
+        assertEquals("nn", HelpLanguage.pick("nn-NO", Arrays.asList("nb", "nn")));
     }
 
     @Test public void onlyALanguageTagNamesAManual() {

@@ -12,8 +12,9 @@
 # A segment with no translation (or a bad one) stays in English. So a new English export only adds
 # or removes entries; the translations that did not change are kept.
 #
-# A derived language has no PO file: it is made from the PO file of another language (DERIVED).
-# Latin Serbian (sr-Latn) comes from sr.po through the letter map of the app strings (K2GO-693).
+# A derived language has no PO file: it is made from the PO file of another language (DERIVED),
+# with the same rule as the app strings (K2GO-693): Latin Serbian (sr-Latn) from sr.po through the
+# letter map, Norwegian Nynorsk (nn) as a copy of nb.po.
 #
 # Only the files that carry text are translated (the topic pages, the topic scripts in jstopics/,
 # the contents script). The skin (css, js, images) is not copied: the app and the box take it from
@@ -53,7 +54,7 @@ from gen_locale_variants import sr_latin  # noqa: E402
 
 # {derived language: (the language of its PO file, the text conversion)}. A derived language
 # never reads a PO file of its own name.
-DERIVED = {"sr-Latn": ("sr", sr_latin)}
+DERIVED = {"sr-Latn": ("sr", sr_latin), "nn": ("nb", lambda text: text)}
 
 # The files that carry text. Everything else is the skin and is shared with English.
 HTML_EXT = (".html", ".htm")
