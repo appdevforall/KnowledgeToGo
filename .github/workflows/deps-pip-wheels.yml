@@ -1,0 +1,118 @@
+name: "Deps: build pip wheels"
+
+# K2GO-692: PyPI has few wheels for 32-bit ARM, and a phone needs too long to compile them. This makes the
+# missing ones in a Debian 13 container of the same system as the box (QEMU on amd64), proves that a box with
+# no compiler installs each set, and adds them to the one page that pip reads: find-links in /etc/pip.conf.
+# What it builds: tools/pip-wheels/build-list.txt. A published wheel never changes and is never deleted.
+on:
+  schedule:
+    - cron: "40 3 * * 6"   # Saturday: a new version on PyPI can need a new wheel
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload the new wheels to R2 (from main only)"
+        type: boolean
+        default: false
+  pull_request:
+    paths: ["tools/pip-wheels/**", ".github/workflows/deps-pip-wheels.yml"]
+
+concurrency:
+  group: pip-wheels-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # never stop a publish
+
+permissions:
+  contents: read
+
+env:
+  PAGE: https://k2go-download.appdevforall.org/pip/index.html
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tools/pip-wheels -p 'test_*.py'
+      - id: list
+        name: One job for each set and width (armv8l needs the wheels of armv7l)
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json
+          jobs = []
+          for line in open("tools/pip-wheels/build-list.txt"):
+              if line.startswith("#") or not line.strip(): continue
+              name, *systems = line.split()
+              for width, group in (("64", ["arm64"]), ("32", ["armv7l", "armv8l"])):
+                  use = [s for s in group if s in systems]
+                  if use: jobs.append({"set": name, "width": width, "systems": " ".join(use)})
+          print("matrix=" + json.dumps({"include": jobs}))
+          P
+
+  build:
+    needs: plan
+    name: ${{ matrix.set }}, ${{ matrix.systems }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false   # a gap in one set must not hide the gaps of the others
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm,arm64
+      - name: Build what PyPI does not have, then install with no compiler
+        run: OUT="$PWD/out" bash tools/pip-wheels/run.sh ${{ matrix.set }} ${{ matrix.systems }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-${{ matrix.set }}-${{ matrix.width }}
+          path: out/log/
+      - uses: actions/upload-artifact@v6   # only a set that passed its test
+        with:
+          name: wheels-${{ matrix.set }}-${{ matrix.width }}
+          path: out/wheels/
+          if-no-files-found: ignore        # PyPI has all of this set
+
+  publish:
+    needs: [plan, build]
+    # A set that failed does not stop the wheels of the others: the failed job is the alert. The schedule publishes; a manual run publishes when the box is ticked. Only from main.
+    if: ${{ !cancelled() && needs.plan.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publish) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_ACCESS_KEY_ID: ${{ vars.CLOUDFLARE_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2: s3://k2go-apk-repo/pip
+      ENDPOINT: https://${{ vars.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: wheels-*
+          path: sets
+      - name: Add the new wheels, then the page
+        run: |
+          set -euo pipefail
+          mkdir -p new sets; find sets -name '*.whl' -exec cp -n {} new/ \;
+          # The page in the bucket is the record. Only a listing that worked can say that there is none.
+          keys="$(aws s3api list-objects-v2 --bucket k2go-apk-repo --prefix pip/index.html --query 'Contents[].Key' --output text --endpoint-url "$ENDPOINT")"
+          old=-
+          if [ "$keys" != None ]; then old=old.html; aws s3 cp "$R2/index.html" "$old" --endpoint-url "$ENDPOINT"; fi
+          python3 tools/pip-wheels/make-page.py "$old" new index.html > upload.txt
+          echo "$(wc -l < upload.txt) new wheels" | tee -a "$GITHUB_STEP_SUMMARY"; cat upload.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -s upload.txt ] || exit 0
+          while read -r f; do
+            aws s3 cp "new/$f" "$R2/$f" --endpoint-url "$ENDPOINT" --cache-control "public, max-age=31536000, immutable"
+          done < upload.txt
+          aws s3 cp index.html "$R2/index.html" --endpoint-url "$ENDPOINT" --content-type text/html --cache-control no-cache
+      - name: Read each new wheel from the public page
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 "$PAGE" -o live.html; cmp live.html index.html
+          mkdir live; while read -r f; do
+            curl -fsS --retry 5 "${PAGE%/*}/$f" -o "live/$f"; cmp "live/$f" "new/$f"
+          done < upload.txt

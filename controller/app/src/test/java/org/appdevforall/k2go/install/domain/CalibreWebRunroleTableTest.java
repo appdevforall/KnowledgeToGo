@@ -21,10 +21,12 @@ public class CalibreWebRunroleTableTest {
     /** The steps that take time, and the last ones, as Ansible prints them (iiab of 2026-12-22). */
     private static final String[] NEWEST_ROLE = {
             "Install packages: imagemagick ffmpeg",
+            "K2Go: install packages for 32-bit ARM: libffi-dev quickjs",
             "git clone Calibre-Web (master) from https://github.com/iiab/calibre-web to " + SRC
                     + " (~217 MB initially, ~384+ MB later) -- if " + SRC + " doesn't exist",
             "K2Go: add the local-ingest route to Calibre-Web (fails if the registration no longer fits cps/main.py)",
             "Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment " + SRC + "/.venv",
+            "K2Go: hide curl_cffi from yt-dlp on 32-bit ARM",
             "Check whether " + SRC + " has the audio/video feature (scripts/lb-wrapper)",
             "Link lb and yt-dlp from " + SRC + "/.venv/bin into /usr/local/bin",
             "Install or upgrade deno (~100 MB) into " + SRC

@@ -1,0 +1,8 @@
+# roles/nominatim. psycopg[binary] has no 32-bit ARM wheel: psycopg[c] is the same driver, compiled
+aiosqlite
+psycopg[c]
+nominatim-db
+falcon
+uvicorn
+gunicorn
+nominatim-api
