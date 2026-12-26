@@ -11,6 +11,7 @@ package org.appdevforall.k2go.help.domain;
 import org.appdevforall.k2go.applang.domain.LanguageCodes;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
@@ -24,12 +25,20 @@ import java.util.regex.Pattern;
  * <p>The most specific name wins: language-script-region, language-script, language-region, then
  * the language alone. A manual is named by the code that the app ships
  * ({@link LanguageCodes#appTag}: {@code in} = {@code id}, {@code iw} = {@code he}, {@code ji} =
- * {@code yi}, {@code no} = {@code nb}), so the app strings and the manual use one table. Pure JVM.
+ * {@code yi}, {@code no} = {@code nb}), so the app strings and the manual use one table. A Chinese
+ * tag with no script gets the script of its region (TW, HK, MO: {@code zh-Hant}; else Simplified,
+ * whose manual has the app code {@code zh-CN}). Pure JVM.
  */
 public final class HelpLanguage {
 
     /** The form of a manual name: a BCP-47 tag (letters, digits, hyphens; never a path). */
     private static final Pattern MANUAL_NAME = Pattern.compile("[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*");
+
+    /** Regions where Chinese is written in Traditional characters (the likely script, as Android uses). */
+    private static final List<String> TRADITIONAL_CHINESE_REGIONS = Arrays.asList("TW", "HK", "MO");
+
+    /** The name of the Simplified Chinese manual: the app code of its strings (values-zh-rCN). */
+    private static final String SIMPLIFIED_CHINESE = "zh-CN";
 
     private HelpLanguage() {}
 
@@ -64,10 +73,15 @@ public final class HelpLanguage {
                 region = p;
             }
         }
+        if ("zh".equals(language) && script == null) {
+            script = region != null && TRADITIONAL_CHINESE_REGIONS.contains(region.toUpperCase(Locale.ROOT))
+                    ? "Hant" : "Hans";
+        }
         List<String> candidates = new ArrayList<>();
         if (script != null && region != null) candidates.add(language + "-" + script + "-" + region);
         if (script != null) candidates.add(language + "-" + script);
         if (region != null) candidates.add(language + "-" + region);
+        if ("zh".equals(language) && "Hans".equalsIgnoreCase(script)) candidates.add(SIMPLIFIED_CHINESE);
         candidates.add(language);
         for (String c : candidates) {
             for (String name : available) {

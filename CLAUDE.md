@@ -564,7 +564,7 @@ of step 1, or under the main button on a screen with no code. A new message goes
 English is the one source of the manual; each language is one `static/k2go-docs/l10n/<lang>.po`.
 
 - `help/domain/`: `HelpLanguage` (the one pick rule: most specific tag first; manual names are the app codes of
-  `applang/domain/LanguageCodes.appTag`),
+  `applang/domain/LanguageCodes.appTag`; a Chinese tag with no script takes the script of its region),
   `HelpEntry.urlPath` (the one place that maps topic and language to a viewer path),
   `OpenHelpUseCase` (a translation that cannot be prepared opens English), `HelpManualSource` (port).
   Pure JVM, unit-tested.
@@ -574,7 +574,8 @@ English is the one source of the manual; each language is one `static/k2go-docs/
 - `help/presentation/HelpViewerViewModel` + factory. **Seam:** `HelpViewerActivity` (the effective
   locale of the screen, not `AppLocaleController.currentTag()`, which is empty when the app follows
   the system).
-- Build: `tools/docs/help_l10n.py` (stdlib) + Gradle `buildHelpL10n`; text fixes to the export in
+- Build: `tools/docs/help_l10n.py` (stdlib; `generate` writes the committed `zh-Hant.po` with OpenCC) +
+  Gradle `buildHelpL10n`; text fixes to the export in
   `static/k2go-docs/source-fixes.json`. Box: `iiab-android` deploy step + `languages.json`; the one
   box rule for a docs language is `static/site/js/docs-lang.js` (`k2goDocsLanguage(root)`), for every docs root.
 

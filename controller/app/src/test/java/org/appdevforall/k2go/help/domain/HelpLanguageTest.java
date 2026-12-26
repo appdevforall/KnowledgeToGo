@@ -59,6 +59,20 @@ public class HelpLanguageTest {
         assertEquals("nn", HelpLanguage.pick("nn-NO", Arrays.asList("nb", "nn")));
     }
 
+    @Test public void chineseGetsTheManualOfItsScript() {
+        List<String> zh = Arrays.asList("zh-CN", "zh-Hant");
+        assertEquals("zh-Hant", HelpLanguage.pick("zh-Hant-TW", zh));
+        assertEquals("zh-Hant", HelpLanguage.pick("zh-TW", zh));
+        assertEquals("zh-Hant", HelpLanguage.pick("zh-HK", zh));
+        assertEquals("zh-Hant", HelpLanguage.pick("zh-MO", zh));
+        assertEquals("zh-CN", HelpLanguage.pick("zh-Hans-CN", zh));
+        assertEquals("zh-CN", HelpLanguage.pick("zh-CN", zh));
+        assertEquals("zh-CN", HelpLanguage.pick("zh-SG", zh));
+        assertEquals("zh-CN", HelpLanguage.pick("zh", zh));
+        assertEquals("zh-CN", HelpLanguage.pick("zh-Hans-HK", zh));
+        assertNull(HelpLanguage.pick("zh-TW", Collections.singletonList("zh-CN")));
+    }
+
     @Test public void onlyALanguageTagNamesAManual() {
         assertTrue(HelpLanguage.isManualName("es"));
         assertTrue(HelpLanguage.isManualName("pt-BR"));
