@@ -54,6 +54,8 @@ its next dash-node update, with no reinstall.
    in one place. The pre-build contract test runs the fixup script itself; the post-bake check stays.
 5. A fixup does not restart a service. The change has its effect at the next start of the service
    (the next box start). A fixup that must restart a service now needs its own decision.
+   Fixup 05 (K2GO-692) ends a process and changes no file: the dash-node supervisor of an old update
+   script ignores the stop signal. It is not a restart: the server process continues.
 6. A new fixup comes with a dash-node version bump (K2G-2). A box with that version or newer has
    the fixup, or has its `NOT-APPLICABLE` line in `/var/log/dash-rebuild.log`.
 7. Design for the slow device (ENG-10). A fixup takes all its files from the clone that the update

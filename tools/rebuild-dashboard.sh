@@ -113,6 +113,9 @@ poll_smoke() {
 verify_live() { poll_smoke "http://127.0.0.1:4000/api" 30; }
 cleanup() { [ -n "${TESTPID:-}" ] && kill "$TESTPID" 2>/dev/null || true; purge_staging; rmdir "$LOCK" 2>/dev/null || true; rm -f "$PHASE" "$PIDFILE" 2>/dev/null || true; }
 fail() { log "FAIL: $*"; set_status "error"; cleanup; exit 1; }
+# K2GO-692: step 4 ignores INT and TERM, and a service that starts there inherits that. Then `pdsm stop` cannot
+# end the dash-node supervisor, so the box never goes down for a module install.
+restart_dash_node() { ( trap - INT TERM; /usr/local/bin/pdsm restart dash-node ) >>"$LOG" 2>&1; }
 # ADFA-5333: a cancel (SIGTERM/INT during the building phase) self-heals the state — set the status to
 # idle BEFORE cleanup so a killed build can never leave a wedged "running" (the endpoint also writes idle,
 # but this makes it true regardless of whether the endpoint completes). Ignored during promote (trapped off).
@@ -242,7 +245,7 @@ rm -rf "$BACKUP"
 rm -rf "$LIVE/dist" && cp -a "$STAGE/dist" "$LIVE/dist" || fail "dist swap"
 
 log "restart dash-node"
-/usr/local/bin/pdsm restart dash-node >>"$LOG" 2>&1 || log "warn: pdsm restart dash-node returned non-zero"
+restart_dash_node || log "warn: pdsm restart dash-node returned non-zero"
 
 # 5) verify LIVE. On success, finalize (source + package.json + nginx); on failure, roll the dist back.
 log "verifying live :4000"
@@ -280,7 +283,7 @@ else
     log "live check FAILED after swap — rolling back dist"
     if [ -d "$BACKUP" ]; then
         rm -rf "$LIVE/dist" && cp -a "$BACKUP" "$LIVE/dist"
-        /usr/local/bin/pdsm restart dash-node >>"$LOG" 2>&1 || true
+        restart_dash_node || true
         # Confirm the rolled-back build actually recovered — don't just assume it did.
         if verify_live; then
             log "rolled back — verified healthy on the previous build (source + version were never advanced)"
