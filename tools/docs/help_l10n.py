@@ -112,6 +112,14 @@ HEAD_END = re.compile(r"</head\s*>", re.I)
 # widen the page past a phone screen (seen with right-to-left text on the box home page).
 L10N_STYLE = "<style>a{overflow-wrap:anywhere}</style>"
 
+# Languages written right to left, by primary subtag. Their pages get the text direction of the
+# topic, the page header and the contents (not of the Help+Manual layout), and their inline styles
+# are mirrored: the export indents lists and places bullets with left margins.
+RTL_LANGUAGES = {"ar", "fa", "he", "ur", "ps", "yi", "ckb", "dv", "sd", "ug"}
+RTL_BOXES = "#topicbox,#hm_pageheader,#ptopic_breadcrumbs,#navcontainer"
+STYLE_ATTR = re.compile(r'(\bstyle=\\?")([^"\\]*)')
+LEFT_RIGHT = re.compile(r"\b(left|right)\b")
+
 
 def log(msg):
     print("[help-l10n] " + msg, file=sys.stderr)
@@ -136,6 +144,36 @@ def empty_span_classes(content_dir):
             if m:
                 out.add(m.group(1))
     return out
+
+
+def is_rtl(lang):
+    return lang.split("-")[0].lower() in RTL_LANGUAGES
+
+
+def left_aligned_selectors(content_dir):
+    """The selectors of hmprojectstyles.css that set text-align: left."""
+    css = os.path.join(content_dir, "css", "hmprojectstyles.css")
+    if not os.path.isfile(css):
+        return []
+    text = open(css, encoding="utf-8-sig", errors="replace").read()
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return sorted({sel.strip() for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", text)
+                   if re.search(r"text-align\s*:\s*left", body)})
+
+
+def rtl_style(content_dir):
+    rules = RTL_BOXES + "{direction:rtl;text-align:right}"
+    sels = left_aligned_selectors(content_dir)
+    if sels:
+        rules += ",".join(sels) + "{text-align:right}"
+    return "<style>" + rules + "</style>"
+
+
+def mirror_styles(text):
+    """Swap left and right in every style attribute (HTML, or HTML inside a JS string)."""
+    swap = {"left": "right", "right": "left"}
+    return STYLE_ATTR.sub(lambda m: m.group(1) + LEFT_RIGHT.sub(lambda w: swap[w.group(1)], m.group(2)),
+                          text)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -771,15 +809,19 @@ def translate_language(content_dir, l10n_dir, lang):
     def lookup(msgid, default=None):
         return good.get(msgid)
 
+    rtl = is_rtl(lang)
+    style = L10N_STYLE + (rtl_style(content_dir) if rtl else "")
     out = {}
     for rel in text_files(content_dir):
         src, bom = read_text(os.path.join(content_dir, rel))
         if rel.endswith(HTML_EXT):
             new = walk_html(src, empty, lookup=lookup)
             new = HTML_LANG.sub(lambda m: m.group(1) + lang + m.group(3), new, count=1)
-            new = HEAD_END.sub(lambda m: L10N_STYLE + m.group(0), new, count=1)
+            new = HEAD_END.sub(lambda m: style + m.group(0), new, count=1)
         else:
             new = walk_js(src, empty, lookup=lookup)
+        if rtl:
+            new = mirror_styles(new)
         data = new.encode("utf-8")
         out[rel] = (b"\xef\xbb\xbf" + data) if bom else data
     return out
