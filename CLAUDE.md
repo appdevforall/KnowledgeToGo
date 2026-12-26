@@ -560,6 +560,23 @@ of step 1, or under the main button on a screen with no code. A new message goes
 - **Seams:** `ConnectFragment`, `CloneFragment` (Send page 1, Receive step 1), `ContentShareFragment` and
   `ContentReceiveStartFragment` (step 1).
 
+**Slice (K2GO-689): help manual in the app language (`help`)**
+English is the one source of the manual; each language is one `static/k2go-docs/l10n/<lang>.po`.
+
+- `help/domain/`: `HelpLanguage` (the one pick rule: most specific tag first, `in`=`id`, `nb`/`nn`=`no`),
+  `HelpEntry.urlPath` (the one place that maps topic and language to a viewer path),
+  `OpenHelpUseCase` (a translation that cannot be prepared opens English), `HelpManualSource` (port).
+  Pure JVM, unit-tested.
+- `help/data/`: `BundledHelpManuals` (lists `assets/help-l10n/<lang>.tar.xz`, extracts one language to
+  `files/help-l10n/` with the bundled xz and tar, stamp = app install time) and `HelpPathHandler`
+  (`/help/<lang>/<path>`: the translated file, else the English asset of the same path).
+- `help/presentation/HelpViewerViewModel` + factory. **Seam:** `HelpViewerActivity` (the effective
+  locale of the screen, not `AppLocaleController.currentTag()`, which is empty when the app follows
+  the system).
+- Build: `tools/docs/help_l10n.py` (stdlib) + Gradle `buildHelpL10n`; text fixes to the export in
+  `static/k2go-docs/source-fixes.json`. Box: `iiab-android` deploy step + `languages.json`; the one
+  box rule for a docs language is `static/site/js/docs-lang.js` (`k2goDocsLanguage(root)`), for every docs root.
+
 **Slice (K2GO-693): language codes and generated app languages (`applang`)**
 A phone language must not show English when the app has its text.
 

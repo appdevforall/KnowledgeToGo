@@ -4,23 +4,22 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
-/** Pure-JVM tests for the (topic, language) -> bundled page resolver (K2GO-410). */
+/** Pure-JVM tests for the (topic, language) -> viewer path resolver (K2GO-410, K2GO-689). */
 public class HelpEntryTest {
 
-    @Test public void resolvesTopicToItsPage() {
-        assertEquals("index.html", HelpEntry.assetPath(HelpTopic.HOME, "en"));
-        assertEquals("app-install.html", HelpEntry.assetPath(HelpTopic.INSTALL, "en"));
+    @Test public void englishTopicsResolveToTheBundledManual() {
+        assertEquals("assets/help/index.html", HelpEntry.urlPath(HelpTopic.HOME, null));
+        assertEquals("assets/help/app-install.html", HelpEntry.urlPath(HelpTopic.INSTALL, null));
+        assertEquals("assets/help/app-install.html", HelpEntry.urlPath(HelpTopic.INSTALL, ""));
     }
 
-    @Test public void languageIsNotUsedYet() {
-        // Single-language manual today: any tag (including null/empty) resolves to the same page.
-        String en = HelpEntry.assetPath(HelpTopic.INSTALL, "en");
-        assertEquals(en, HelpEntry.assetPath(HelpTopic.INSTALL, "es"));
-        assertEquals(en, HelpEntry.assetPath(HelpTopic.INSTALL, ""));
-        assertEquals(en, HelpEntry.assetPath(HelpTopic.INSTALL, null));
+    @Test public void aTranslatedManualResolvesUnderItsLanguage() {
+        assertEquals("help/es/index.html", HelpEntry.urlPath(HelpTopic.HOME, "es"));
+        assertEquals("help/pt-BR/app-install.html", HelpEntry.urlPath(HelpTopic.INSTALL, "pt-BR"));
     }
 
     @Test public void nullTopicResolvesToHome() {
-        assertEquals("index.html", HelpEntry.assetPath(null, "en"));
+        assertEquals("assets/help/index.html", HelpEntry.urlPath(null, null));
+        assertEquals("help/es/index.html", HelpEntry.urlPath(null, "es"));
     }
 }

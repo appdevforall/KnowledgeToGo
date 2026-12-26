@@ -800,6 +800,19 @@ rm -rf /library/www/html/k2go-docs/*
 if [ -f "${K2GO_OPT_DIR}/static/k2go-docs/content/index.html" ]; then
   cp -a "${K2GO_OPT_DIR}/static/k2go-docs/content/." /library/www/html/k2go-docs/
   ok "K2Go docs content deployed ($(find /library/www/html/k2go-docs -type f | wc -l) files)."
+  # K2GO-689: the translated manuals, one folder per static/k2go-docs/l10n/<lang>.po. Each
+  # /k2go-docs/<lang>/ holds the translated pages and links to the English skin; languages.json
+  # lists them for the box home page. Best effort: without them the English manual still serves.
+  if [ -d "${K2GO_OPT_DIR}/static/k2go-docs/l10n" ]; then
+    if python3 "${K2GO_OPT_DIR}/tools/docs/help_l10n.py" \
+        --content "${K2GO_OPT_DIR}/static/k2go-docs/content" \
+        --l10n "${K2GO_OPT_DIR}/static/k2go-docs/l10n" \
+        build --site-dir /library/www/html/k2go-docs; then
+      ok "K2Go docs translations deployed."
+    else
+      warn "K2Go docs translations failed; the English manual still serves."
+    fi
+  fi
 else
   warn "K2Go docs content missing at static/k2go-docs/content; module stays hidden (404)."
 fi
