@@ -182,14 +182,14 @@ smoke_rootfs() {
     fi
   fi
 
-  # K2GO-657: the developer kit (Code on the Go, add-ons, build assets) serves its content. Each
+  # K2GO-657: the developer kit (Code on the Go, add-ons, build assets, phyphox) serves its content. Each
   # tier promises these parts (iiab-android enables them); a part that the image has on top is checked
   # too. The check prints one OK or FAIL line for each part.
   local kit line; local -a parts=()
   case "$TIER_NAME" in
-    basic)    parts=(code) ;;
-    standard) parts=(code code_addons) ;;
-    full)     parts=(code code_addons code_assets) ;;
+    basic)    parts=(code phyphox) ;;
+    standard) parts=(code code_addons phyphox) ;;
+    full)     parts=(code code_addons code_assets phyphox) ;;
     matomo)   ;;
     *)        s_fail "kit: no list of parts for the tier ${TIER_NAME}" ;;
   esac

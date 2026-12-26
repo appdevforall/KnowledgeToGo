@@ -682,6 +682,13 @@ else
   sed -i -E '/^[[:space:]]*conex_core_(install|enabled)[[:space:]]*:/d' "$LOCAL_VARS_DEST"
   echo "conex_core_install: True"  >> "$LOCAL_VARS_DEST"
   echo "conex_core_enabled: True"  >> "$LOCAL_VARS_DEST"
+
+  # K2GO-668: the phyphox role (the phyphox APK from F-Droid and its page) ships as an overlay with
+  # no 6-generic-apps include, so the main install does not run it; the post-install step below runs
+  # it. Enabled on every tier: about 20 MB (the APK and its source tarball).
+  sed -i -E '/^[[:space:]]*phyphox_(install|enabled)[[:space:]]*:/d' "$LOCAL_VARS_DEST"
+  echo "phyphox_install: True"  >> "$LOCAL_VARS_DEST"
+  echo "phyphox_enabled: True"  >> "$LOCAL_VARS_DEST"
 fi
 
 #-----------------------------
@@ -743,6 +750,17 @@ case "$LOCAL_VARS_URL" in
     fi
     ;;
 esac
+
+#-----------------------------
+# K2GO-668: get the newest phyphox from F-Droid and serve its page (every tier). The phyphox role ships
+# as an overlay with no 6-generic-apps include, so the main install does not run it; run it here via
+# runrole. Needs internet, which the bake has. Only a warning here: the smoke test of the bake fails
+# later when the page or the APK is missing (tools/rootfs-builder/kit_content_check.py).
+#-----------------------------
+if is_role_enabled phyphox; then
+  log "Getting phyphox from F-Droid (runrole phyphox)..."
+  ( cd /opt/iiab/iiab && ./runrole phyphox ) || warn "phyphox runrole failed; box will lack the phyphox page"
+fi
 
 #-----------------------------
 # Optional changes (controlled via env vars)

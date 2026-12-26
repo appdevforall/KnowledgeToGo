@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # kit_content_check.py: K2GO-657. Checks over HTTP that a started box serves the content of the
-# developer kit: Code on the Go (/code/), the add-ons (/code-addons/) and the build assets
-# (/code-assets/). smoke-rootfs.sh runs it on each baked image; a finding fails the bake.
+# developer kit: Code on the Go (/code/), the add-ons (/code-addons/), the build assets
+# (/code-assets/) and phyphox (/phyphox/, K2GO-668). smoke-rootfs.sh runs it on each baked image;
+# a finding fails the bake.
 #
 # It follows the path of the browser: the page, the files that the page loads, the catalog, and
 # every file that the catalog names. It shares no code with the mirror scripts, so an error in a
@@ -11,7 +12,7 @@
 # tier), when etc/iiab/local_vars.yml enables its role, or when nginx has a config for it. So a part
 # that the installer did not enable by mistake is also a finding.
 #
-# Usage: kit_content_check.py --root <rootfs> [--expect code code_addons code_assets]
+# Usage: kit_content_check.py --root <rootfs> [--expect code code_addons code_assets phyphox]
 #                             [--base-url http://127.0.0.1:8085]
 # Prints one line for each finding: "OK <part>: ..." or "FAIL <part>: ...".
 # Exit 0: no FAIL line. Exit 1: one or more FAIL lines. Exit 2: usage error.
@@ -262,11 +263,58 @@ def check_assets(box):
     return f"{len(page.links)} files, {total / 1e6:.0f} MB"
 
 
+APK_TYPE = "application/vnd.android.package-archive"
+
+
+def check_phyphox(box):
+    """phyphox (K2GO-668): the page, its text in each language, and the downloads that version.json
+    names. version.json comes from the updater, so the files must have its size and sha256. The APK
+    must come with the APK type, or the browser does not offer to install it."""
+    path = "/phyphox/"
+    page, scripts = box.open_page(path)
+    if not any("static/content/" in s and "files/version.json" in s for s in scripts):
+        raise Broken("the page does not load static/content/ and files/version.json. The page "
+                     "changed: adapt kit_content_check.py")
+    if not page.options:
+        raise Broken("the page offers no language")
+    bad = []
+    for lang in page.options:
+        ref = f"static/content/{lang}.md"
+        try:
+            if "{{apk}}" not in box.text(box.url(ref, path)):
+                bad.append(f"{path}{ref} has no download link")
+        except Broken as e:
+            bad.append(str(e))
+    several(bad, f"problems in the {len(page.options)} languages of the page")
+    # The documentation page (today a placeholder) and the files that it loads.
+    box.open_page(path + "docs/")
+    url = box.url("files/version.json", path)
+    try:
+        info = json.loads(box.text(url))
+        files = [(kind, info[kind]["file"], info[kind]["size"], info[kind]["sha256"])
+                 for kind in ("apk", "source")]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Broken(f"{box.short(url)} does not name the APK and the source tarball: {e!r}") from e
+    for kind, name, size, sha in files:
+        got = box.read(box.url(f"files/{name}", path), keep=False)
+        if (got.size, got.sha256) != (size, sha):
+            raise Broken(f"{path}files/{name} does not have the size and sha256 of version.json")
+        if kind == "apk":
+            if not is_whole_zip(got):
+                raise Broken(f"{path}files/{name} ({got.size} bytes) is not a complete APK")
+            if got.ctype != APK_TYPE:
+                raise Broken(f"{path}files/{name} is {got.ctype}, not {APK_TYPE}")
+        box.read(box.url(f"files/{name}.asc", path), keep=False)
+    return (f"page and docs page, text in {len(page.options)} languages, version {info.get('version')}, "
+            f"APK {files[0][2] / 1e6:.0f} MB, source {files[1][2] / 1e6:.0f} MB")
+
+
 # (role, name in the log, nginx config file, check)
 PARTS = (
     ("code", "Code on the Go", "code-nginx.conf", check_code),
     ("code_addons", "add-ons", "code-addons-nginx.conf", check_addons),
     ("code_assets", "build assets", "code-assets-nginx.conf", check_assets),
+    ("phyphox", "phyphox", "phyphox-nginx.conf", check_phyphox),
 )
 
 
