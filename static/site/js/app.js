@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         'code': '/code/',
         'code-addons': '/code-addons/',   // K2GO-472: card revealed only when installed (404 -> hidden)
         'code-assets': '/code-assets/',   // K2GO-472
+        'phyphox': '/phyphox/',           // K2GO-668
         'forgejo': '/forgejo/',
         'kiwix': '/kiwix/',
         'kolibri': '/kolibri/',
