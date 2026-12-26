@@ -1,0 +1,11 @@
+- name: Assert that "phyphox_install is sameas true" (boolean not string etc)
+  assert:
+    that: phyphox_install is sameas true
+    fail_msg: "PLEASE SET 'phyphox_install: True' e.g. IN: /etc/iiab/local_vars.yml"
+    quiet: yes
+
+- name: Assert that "phyphox_enabled | type_debug == 'bool'" (boolean not string etc)
+  assert:
+    that: phyphox_enabled | type_debug == 'bool'
+    fail_msg: "PLEASE GIVE VARIABLE 'phyphox_enabled' A PROPER (UNQUOTED) ANSIBLE BOOLEAN VALUE e.g. IN: /etc/iiab/local_vars.yml"
+    quiet: yes

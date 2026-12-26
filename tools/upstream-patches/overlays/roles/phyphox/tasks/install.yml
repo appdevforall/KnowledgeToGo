@@ -1,0 +1,28 @@
+# Get the newest phyphox from F-Droid into {{ phyphox_files_path }}. fetch_phyphox.py asks F-Droid
+# for the newest version, downloads the APK and the source tarball from the first mirror that has
+# them, checks the F-Droid signature of each file with gpgv, and swaps the new folder in. It keeps
+# the served files when they are already the newest version. A non-zero exit fails the role, and
+# the served files stay as they were.
+
+- name: Create the serve directory {{ phyphox_serve_path }}
+  file:
+    path: "{{ phyphox_serve_path }}"    # /library/www/phyphox
+    state: directory
+    mode: "0755"
+
+# A trixie rootfs can come without gpgv: apt there depends on sqv or gpgv.
+- name: Install gpgv (checks the F-Droid signatures)
+  package:
+    name: gpgv
+    state: present
+
+- name: Get the newest phyphox from F-Droid (APK and source tarball, about 20 MB)
+  command: >
+    python3 {{ role_path }}/files/fetch_phyphox.py
+    --api {{ phyphox_fdroid_api }}
+    --key {{ role_path }}/files/fdroid-signing-key.asc
+    --dest {{ phyphox_files_path }}
+    --retry-wait {{ phyphox_retry_wait }}
+    {% for m in phyphox_fdroid_mirrors %}--mirror {{ m }} {% endfor %}
+  register: phyphox_fetch
+  changed_when: "'result: updated' in phyphox_fetch.stdout"

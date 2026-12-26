@@ -1,0 +1,32 @@
+# Static serve for the phyphox page and downloads at http://box{{ phyphox_url }}
+# Installed by roles/phyphox (tasks/enable-or-disable.yml) into nginx conf.d.
+
+location = {{ phyphox_url }} {
+    return 302 {{ phyphox_url }}/;
+}
+
+location ^~ {{ phyphox_url }}/ {
+    alias {{ phyphox_serve_path }}/;    # /library/www/phyphox/
+    index index.html;
+    charset utf-8;
+    charset_types text/plain text/css application/javascript application/json text/markdown;
+    # An update changes the files under the same names: the browser asks again each time.
+    add_header Cache-Control "no-cache";
+
+    # The APK must have the Android package type, so that the browser offers to install it. The
+    # source tarball and the signatures are downloads. nginx's default_type is text/html.
+    types {
+        text/html                                html htm;
+        text/css                                 css;
+        application/javascript                   js;
+        application/json                         json;
+        text/markdown                            md;
+        image/svg+xml                            svg;
+        image/png                                png;
+        image/webp                               webp;
+        application/vnd.android.package-archive  apk;
+        application/pgp-signature                asc;
+        application/gzip                         gz;
+    }
+    default_type application/octet-stream;
+}
