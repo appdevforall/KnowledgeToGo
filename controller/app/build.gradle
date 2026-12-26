@@ -603,6 +603,7 @@ tasks.matching { it.name == "preBuild" }.configureEach { dependsOn "copyHelpAsse
 // assets/help-l10n/ is generated (gitignored). Without Python the app ships the English manual only.
 def helpL10nSource = rootProject.file("../static/k2go-docs/l10n")
 def helpL10nTool = rootProject.file("../tools/docs/help_l10n.py")
+def helpL10nSerbianMap = rootProject.file("../tools/i18n/gen_locale_variants.py")
 def helpL10nAssets = file("src/main/assets/help-l10n")
 if (helpPython == null) {
     logger.warn("K2GO-689: Python not found; the translated help manuals are not built "
@@ -614,6 +615,7 @@ if (helpPython == null) {
         inputs.dir helpL10nSource
         inputs.dir helpManualContent
         inputs.file helpL10nTool
+        inputs.file helpL10nSerbianMap
         outputs.dir helpL10nAssets
         workingDir projectDir
         commandLine helpPython, helpL10nTool.absolutePath, "build", "--tar-dir", helpL10nAssets.absolutePath

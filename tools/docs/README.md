@@ -59,6 +59,10 @@ and run `help_l10n.py check --strict`. `<lang>` is the language tag, not the And
 and `nn` to it). Use the exact words of the app strings of that language for each screen and
 button that the manual names. One language is one commit.
 
+Latin Serbian (`sr-Latn`) has no PO file: the build makes it from `l10n/sr.po` with the
+Cyrillic -> Latin letter map of the app strings (`sr_latin` in `tools/i18n/gen_locale_variants.py`,
+K2GO-693). Fix a Serbian text in `sr.po`; both scripts get the fix.
+
 ## Where it goes from here
 
 - **APK (K2GO-406):** a Gradle step copies `static/k2go-docs/content/` into the app's assets,
