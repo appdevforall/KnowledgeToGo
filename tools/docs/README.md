@@ -65,6 +65,14 @@ Latin Serbian (`sr-Latn`) and Norwegian Nynorsk (`nn`) have no PO file, as in th
 (`sr_latin` in `tools/i18n/gen_locale_variants.py`), and `nn` as a copy of `l10n/nb.po`. Fix the
 text in the source PO file; the derived manual gets the fix.
 
+Traditional Chinese (`zh-Hant`) is generated from `l10n/zh-CN.po` with OpenCC `s2tw`, the
+converter of the app strings. The file `l10n/zh-Hant.po` is committed, so the build needs no
+OpenCC. Do not edit it: fix `l10n/zh-CN.po`, then run `help_l10n.py generate` (it needs OpenCC at
+the version of `tools/i18n/requirements.txt`). `check` fails when `zh-Hant.po` is stale or was
+edited by hand. A Chinese locale with no script takes the script of its region: TW, HK and MO get
+`zh-Hant`, the others get the Simplified manual `zh-CN` (`HelpLanguage` in the app,
+`docs-lang.js` on the box).
+
 ## Where it goes from here
 
 - **APK (K2GO-406):** a Gradle step copies `static/k2go-docs/content/` into the app's assets,
