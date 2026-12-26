@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>phyphox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="static/icons/favicon.svg">
+  <script src="static/js/marked.min.js"></script>
+  <script defer src="static/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <h1 class="site-title">phyphox</h1>
+      <div class="lang-selector">
+        <img src="static/icons/icon_language.svg" alt="" class="i18n-icon-img" aria-hidden="true">
+        <!-- The languages of the page: main.js reads this list, and static/content has one file for each. -->
+        <select id="lang-switch" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="az">Azərbaycanca</option>
+          <option value="bg">Български</option>
+          <option value="bn">বাংলা</option>
+          <option value="cs">Čeština</option>
+          <option value="de">Deutsch</option>
+          <option value="el">Ελληνικά</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fa">فارسی</option>
+          <option value="fr">Français</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="hi">हिन्दी</option>
+          <option value="hu">Magyar</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="lt">Lietuvių</option>
+          <option value="nl">Nederlands</option>
+          <option value="no">Norsk</option>
+          <option value="pl">Polski</option>
+          <option value="pt">Português</option>
+          <option value="ro">Română</option>
+          <option value="ru">Русский</option>
+          <option value="sk">Slovenčina</option>
+          <option value="sr">Српски</option>
+          <option value="sw">Kiswahili</option>
+          <option value="ta">தமிழ்</option>
+          <option value="tr">Türkçe</option>
+          <option value="uk">Українська</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="yo">Yorùbá</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container content">
+      <img src="static/icons/phyphox-page.svg" alt="" class="top-image" aria-hidden="true">
+      <!-- main.js puts the text of static/content/<language>.md here. -->
+      <div id="content"></div>
+    </div>
+  </main>
+</body>
+</html>

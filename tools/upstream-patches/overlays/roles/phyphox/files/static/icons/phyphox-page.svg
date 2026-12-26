@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img">
+  <rect x="0" y="0" width="480" height="240" rx="16" fill="#eef3fb"/>
+  <g transform="translate(176 20)">
+    <rect x="0" y="0" width="128" height="200" rx="18" fill="#1f2937"/>
+    <rect x="8" y="16" width="112" height="168" rx="6" fill="#ffffff"/>
+    <rect x="52" y="6" width="24" height="4" rx="2" fill="#4b5563"/>
+    <line x1="16" y1="100" x2="112" y2="100" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="16" y1="40" x2="16" y2="160" stroke="#cbd5e1" stroke-width="1"/>
+    <path d="M16 100 C 26 50, 36 50, 46 100 S 66 150, 76 100 S 96 60, 112 100" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+    <path d="M16 120 L 32 112 L 48 126 L 64 108 L 80 118 L 96 104 L 112 114" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M150 90 a 30 30 0 0 0 0 60"/>
+    <path d="M132 76 a 50 50 0 0 0 0 88"/>
+    <path d="M330 90 a 30 30 0 0 1 0 60"/>
+    <path d="M348 76 a 50 50 0 0 1 0 88"/>
+  </g>
+</svg>
