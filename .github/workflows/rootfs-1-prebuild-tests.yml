@@ -66,6 +66,8 @@ jobs:
       # K2GO-693: every app language folder uses a code that phones ask for, and the generated
       # folders (sr-Latn, zh-Hant, nn, no) are in sync with their source. With no OpenCC here,
       # the Traditional Chinese folder is checked by the hashes in its header.
+      # K2GO-689: the help manual translations pass help_l10n.py check --strict (placeholders,
+      # and the generated zh-Hant.po in sync with zh-CN.po, by its hashes).
       - name: box home page and app languages
         run: python tools/i18n/validate_i18n.py
 

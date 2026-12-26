@@ -23,6 +23,9 @@ And for the app (K2GO-693):
     Norwegian (phones ask for nb or nn)
   * the generated folders (tools/i18n/gen_locale_variants.py: sr-Latn, zh-Hant, nn, no)
     are in sync with their source, so an edit of the source alone fails here
+And for the help manual (K2GO-689):
+  * tools/docs/help_l10n.py check --strict passes: every translation keeps the placeholders
+    of its English text, and the generated zh-Hant.po is in sync with zh-CN.po
 
 Exit code is non-zero if any HARD error is found, so it can gate a commit or CI.
 If `node` is on PATH, each file is additionally eval'd with node as an exact
@@ -350,6 +353,18 @@ def node_crosscheck(lang_dir, codes):
         return []  # best effort
 
 
+def check_help_manuals(repo):
+    """The translated help manuals pass help_l10n.py check --strict."""
+    tool = os.path.join(repo, "tools", "docs", "help_l10n.py")
+    r = subprocess.run([sys.executable, tool, "check", "--strict"], capture_output=True, text=True,
+                       encoding="utf-8")
+    if r.returncode == 0:
+        print("help manual languages: help_l10n.py check --strict passed")
+        return []
+    lines = [x for x in r.stderr.splitlines() if " 0 with bad placeholders" not in x]
+    return ["help_l10n.py check --strict failed:\n      " + "\n      ".join(lines[-20:])]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', default=os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -382,7 +397,8 @@ def main():
     all_err += e
 
     res_dir = os.path.join(repo, "controller/app/src/main/res")
-    for e in (check_app_folder_codes(res_dir), check_generated_variants(repo)):
+    for e in (check_app_folder_codes(res_dir), check_generated_variants(repo),
+              check_help_manuals(repo)):
         for x in e:
             print("  ERROR " + x)
         all_err += e
