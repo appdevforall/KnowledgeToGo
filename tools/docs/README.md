@@ -73,6 +73,11 @@ edited by hand. A Chinese locale with no script takes the script of its region: 
 `zh-Hant`, the others get the Simplified manual `zh-CN` (`HelpLanguage` in the app,
 `docs-lang.js` on the box).
 
+A right-to-left language (`RTL_LANGUAGES` in `help_l10n.py`: Arabic, Persian and others) gets the
+text direction of the topic, the page header and the contents, not of the Help+Manual layout. The
+build also mirrors the inline styles of its pages (left and right swap), because the export
+indents lists and places bullets with left margins. The other languages are not changed.
+
 ## Where it goes from here
 
 - **APK (K2GO-406):** a Gradle step copies `static/k2go-docs/content/` into the app's assets,
