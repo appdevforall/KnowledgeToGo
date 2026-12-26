@@ -42,6 +42,7 @@ class PipWheels(unittest.TestCase):
         new_box = configparser.ConfigParser()
         new_box.read_string(block)
         self.assertEqual(PAGE, new_box["global"]["find-links"])
+        self.assertEqual("true", new_box["global"]["prefer-binary"])
         self.assertIn("PAGE-" + PAGE + "}", read("tools", "pip-wheels", "run.sh"))
 
     def test_installed_box_gets_the_page_one_time(self):
@@ -50,9 +51,17 @@ class PipWheels(unittest.TestCase):
         conf = configparser.ConfigParser()   # strict: a key that is there two times is an error
         conf.read_string(text)
         self.assertEqual(PAGE, conf["global"]["find-links"])
+        self.assertEqual("true", conf["global"]["prefer-binary"])
         self.assertEqual("https://iiab.switnet.org/simple", conf["global"]["extra-index-url"])
         self.assertEqual("150", conf["global"]["resume-retries"])
         self.assertEqual(("APPLIED", text), self.fixup(text))
+
+    def test_the_box_keeps_its_own_prefer_binary(self):
+        out, text = self.fixup(OLD_BOX + "prefer-binary = false\n")
+        self.assertEqual("CHANGED", out)
+        conf = configparser.ConfigParser()
+        conf.read_string(text)
+        self.assertEqual("false", conf["global"]["prefer-binary"])
 
     def test_a_file_that_does_not_fit_stays_as_it_is(self):
         for text in ("[global]\nfind-links = /mine\n", "retries = 5\n"):

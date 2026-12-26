@@ -35,5 +35,6 @@ and is never deleted. R2 does not serve a page for a folder, so the box reads th
 `/etc/pip.conf` (a new box: `iiab-android`; an installed box: `tools/box-fixups/04-pip-wheels.sh`). When the page
 cannot be read, pip continues with PyPI.
 
-A new version on PyPI is not a problem by itself: the roles use `--prefer-binary`, so pip keeps our wheel while the
-requirements allow its version. When they do not, the next run makes the new one.
+A new version on PyPI is not a problem by itself: `/etc/pip.conf` has `prefer-binary`, so each pip of the box (also
+the one of pipx) keeps our wheel while the requirements allow its version. When they do not, the next run makes the
+new one.
