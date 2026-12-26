@@ -112,7 +112,9 @@ jobs:
       - name: Read each new wheel from the public page
         run: |
           set -euo pipefail
-          curl -fsS --retry 5 "$PAGE" -o live.html; cmp live.html index.html
+          # Cloudflare adds a script to the page: compare only the lines of the wheels.
+          curl -fsS --retry 5 "$PAGE" -o live.html
+          for f in live index; do grep -o '<a href="[^"]*">' $f.html > $f.txt; done; cmp live.txt index.txt
           mkdir live; while read -r f; do
             curl -fsS --retry 5 "${PAGE%/*}/$f" -o "live/$f"; cmp "live/$f" "new/$f"
           done < upload.txt
