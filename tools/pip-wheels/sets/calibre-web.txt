@@ -1,0 +1,6 @@
+# roles/calibre-web: its live requirements, then what scripts/yt-dlp-updater installs
+-r https://raw.githubusercontent.com/iiab/calibre-web/master/requirements.txt
+yt-dlp[default,curl-cffi]>=0.0.dev0
+yt-dlp-ejs
+# huggingface_hub asks for it when the kernel is 64-bit; PyPI has no 32-bit wheel
+hf-xet

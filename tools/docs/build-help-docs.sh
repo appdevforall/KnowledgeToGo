@@ -25,7 +25,8 @@
 # Usage:
 #   tools/docs/build-help-docs.sh                     # uses static/help/K2Go-help.zip
 #   tools/docs/build-help-docs.sh path/to/other.zip   # explicit zip
-# After running, review the diff and commit static/k2go-docs/content/.
+# After running, review the diff and commit static/k2go-docs/content/. Then refresh the translations
+# (K2GO-689): tools/docs/help_l10n.py extract && tools/docs/help_l10n.py update.
 # =============================================================================
 set -euo pipefail
 
@@ -64,6 +65,11 @@ log "Stripping cruft: ${CRUFT_GLOBS[*]}"
 for g in "${CRUFT_GLOBS[@]}"; do
   find "$SRC" -type f -name "$g" -delete
 done
+
+# K2GO-689: text corrections that the export still needs (static/k2go-docs/source-fixes.json).
+# They go in before the commit, so the English manual and every translation get them.
+log "Applying the source fixes ..."
+python3 "$HERE/apply_source_fixes.py" "$SRC" "$REPO/static/k2go-docs/source-fixes.json"
 
 log "Rebuilding $OUT (manual only; infra at the parent dir is untouched) ..."
 rm -rf "$OUT"

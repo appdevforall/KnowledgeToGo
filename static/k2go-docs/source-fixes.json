@@ -1,0 +1,109 @@
+{
+  "about": "Text corrections to the Help+Manual export, applied by tools/docs/apply_source_fixes.py after each unzip (tools/docs/build-help-docs.sh). Tell the docs team about each fix; remove a fix when the export has the correction.",
+  "fixes": [
+    {
+      "why": "The phone page header names the wrong project (Code on the Go) in the K2Go manual",
+      "files": [
+        "*.html",
+        "*.htm"
+      ],
+      "find": "id=\"hm_pageheader\">Code on the Go</h1>",
+      "replace": "id=\"hm_pageheader\">Knowledge to Go</h1>"
+    },
+    {
+      "why": "The contents page header names the wrong project (Code on the Go)",
+      "files": [
+        "hmcontent.html"
+      ],
+      "find": "<h1 class=\"page_header desk_tablet\" >Code on the Go</h1>",
+      "replace": "<h1 class=\"page_header desk_tablet\" >Knowledge to Go</h1>"
+    },
+    {
+      "why": "The page title of the contents, search and index pages names the wrong project",
+      "files": [
+        "hmcontent.html",
+        "hmftsearch.html",
+        "hmkwindex.html"
+      ],
+      "find": "<title>Code on the Go</title>",
+      "replace": "<title>Knowledge to Go</title>"
+    },
+    {
+      "why": "The window title text names the wrong project (Code on the Go)",
+      "files": [
+        "*.html",
+        "*.htm"
+      ],
+      "find": "titleBarText = \"Code on the Go\"",
+      "replace": "titleBarText = \"Knowledge to Go\""
+    },
+    {
+      "why": "A stray bold letter L after the Theme choices (Settings page)",
+      "files": [
+        "settings.html"
+      ],
+      "find": "<strong style=\"font-weight: bold;\">Dark</strong>. <strong style=\"font-weight: bold;\">L</strong></p>",
+      "replace": "<strong style=\"font-weight: bold;\">Dark</strong>.</p>"
+    },
+    {
+      "why": "A stray bold letter L after the Theme choices (Settings topic script)",
+      "files": [
+        "jstopics/settings.js"
+      ],
+      "find": "<strong style=\\\"font-weight: bold;\\\">Dark<\\/strong>. <strong style=\\\"font-weight: bold;\\\">L<\\/strong><\\/p>",
+      "replace": "<strong style=\\\"font-weight: bold;\\\">Dark<\\/strong>.<\\/p>"
+    },
+    {
+      "why": "Typo: \"hep files\" (help files), Settings page",
+      "files": [
+        "settings.html",
+        "jstopics/settings.js"
+      ],
+      "find": "Displays the K2Go hep files.",
+      "replace": "Displays the K2Go help files."
+    },
+    {
+      "why": "A missing verb: \"but both devices on the same local Wi-Fi network\" (Share content page)",
+      "files": [
+        "content-share.html",
+        "jstopics/content-share.js"
+      ],
+      "find": "but both devices on the same local Wi-Fi network",
+      "replace": "but both devices must be on the same local Wi-Fi network"
+    },
+    {
+      "why": "A cut-off sentence fragment \"If there isn't\" at the end of a paragraph (Clone page)",
+      "files": [
+        "clone.html"
+      ],
+      "find": "on the receiving device. If there isn't </p>",
+      "replace": "on the receiving device.</p>"
+    },
+    {
+      "why": "A cut-off sentence fragment \"If there isn't\" at the end of a paragraph (Clone topic script)",
+      "files": [
+        "jstopics/clone.js"
+      ],
+      "find": "on the receiving device. If there isn\\'t <\\/p>",
+      "replace": "on the receiving device.<\\/p>"
+    },
+    {
+      "why": "A cross-reference that does not match the topic title \"Clone K2Go to another device\"",
+      "files": [
+        "app-install.html",
+        "jstopics/app-install.js"
+      ],
+      "find": "(see \u201cClone K2Go to Another Device\u201d below)",
+      "replace": "(see \u201cClone K2Go to another device\u201d below)"
+    },
+    {
+      "why": "The product name is Calibre-Web (FAQ page)",
+      "files": [
+        "faq.html",
+        "jstopics/faq.js"
+      ],
+      "find": "Calibre-web (books are also available in Kiwix)",
+      "replace": "Calibre-Web (books are also available in Kiwix)"
+    }
+  ]
+}

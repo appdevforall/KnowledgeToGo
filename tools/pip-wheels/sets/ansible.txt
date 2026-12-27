@@ -1,0 +1,6 @@
+# scripts/ansible
+ansible-core
+passlib
+PyMySQL
+psycopg
+python-debian

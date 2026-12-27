@@ -25,12 +25,15 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.appdevforall.k2go.R;
-import org.appdevforall.k2go.applang.data.AppLocaleController;
+import org.appdevforall.k2go.help.data.HelpPathHandler;
 import org.appdevforall.k2go.help.domain.HelpEntry;
 import org.appdevforall.k2go.help.domain.HelpTopic;
+import org.appdevforall.k2go.help.presentation.HelpViewerViewModel;
+import org.appdevforall.k2go.help.presentation.HelpViewerViewModelFactory;
 import org.appdevforall.k2go.config.BoxEndpoints;
 import org.appdevforall.k2go.portal.data.PdfViewerCatalog;
 import org.appdevforall.k2go.portal.domain.NavigationPolicy;
@@ -47,7 +50,8 @@ import java.util.List;
 
 /**
  * The in-app manual (K2GO-406). Serves the bundled Help&Manual site from {@code assets/help/}
- * through {@link WebViewAssetLoader}: a same-origin {@code https://appassets.androidplatform.net}
+ * (English) or a translated manual under {@code /help/<lang>/} (K2GO-689) through
+ * {@link WebViewAssetLoader}: a same-origin {@code https://appassets.androidplatform.net}
  * context, so the manual's full-text search works without the {@code file://} XHR block and
  * without the insecure file-URL flags a raw {@code file://} load would need.
  *
@@ -63,7 +67,7 @@ public class HelpViewerActivity extends AppCompatActivity
 
     private static final String TAG = "K2Go-Help";
     private static final String APPASSETS_HOST = "appassets.androidplatform.net";
-    private static final String APPASSETS_BASE = "https://" + APPASSETS_HOST + "/assets/help/";
+    private static final String APPASSETS_ROOT = "https://" + APPASSETS_HOST + "/";
 
     /** Intent extra: the {@link HelpTopic} name to open. Absent -> HOME (the manual landing). */
     public static final String EXTRA_TOPIC = "k2go_help_topic";
@@ -80,6 +84,8 @@ public class HelpViewerActivity extends AppCompatActivity
 
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                // K2GO-689: a translated manual, with the English file as the fallback per path.
+                .addPathHandler("/" + HelpEntry.TRANSLATED_PREFIX, new HelpPathHandler(this))
                 .build();
 
         webView = findViewById(R.id.k2go_help_webview);
@@ -173,12 +179,20 @@ public class HelpViewerActivity extends AppCompatActivity
             downloadFile(Uri.parse(url), contentDisposition, mimetype);
         });
 
-        // K2GO-410: two axes pick the entry page -- the topic (content) from the caller's extra and
-        // the app language (resolved centrally). HelpEntry maps them to a bundled page; the language
-        // axis is a no-op until localized manuals ship. Settings passes no topic -> HOME.
+        // K2GO-410 / K2GO-689: two axes pick the entry page -- the topic (content) from the caller's
+        // extra and the language. The language is the effective locale of this screen (the app
+        // language, or the system language when the app follows the system); the view model picks
+        // the translated manual for it, else English. Settings passes no topic -> HOME.
         HelpTopic topic = HelpTopic.fromName(getIntent().getStringExtra(EXTRA_TOPIC), HelpTopic.HOME);
-        String entryUrl = APPASSETS_BASE + HelpEntry.assetPath(topic, AppLocaleController.currentTag());
-        webView.loadUrl(entryUrl);
+        String localeTag = getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+        HelpViewerViewModel viewModel = new ViewModelProvider(this, new HelpViewerViewModelFactory(this))
+                .get(HelpViewerViewModel.class);
+        viewModel.entryPath().observe(this, path -> {
+            if (webView != null && webView.getUrl() == null) {
+                webView.loadUrl(APPASSETS_ROOT + path);
+            }
+        });
+        viewModel.open(topic, localeTag);
     }
 
     private void downloadFile(Uri uri, String contentDisposition, String mimetype) {

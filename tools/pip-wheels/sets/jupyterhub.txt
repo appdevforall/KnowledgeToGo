@@ -1,0 +1,8 @@
+# roles/jupyterhub
+pip
+wheel
+jupyterhub
+jupyterlab
+jupyterhub_firstuseauthenticator
+jupyterhub-systemdspawner
+ipywidgets

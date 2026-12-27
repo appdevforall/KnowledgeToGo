@@ -32,3 +32,8 @@
 *.gz   binary
 *.meta4 binary
 *.zim  binary
+
+# Help manual translations (K2GO-689): GitHub folds these large text files in a PR diff, so the
+# code changes show first. They stay in the diff one click away.
+static/k2go-docs/l10n/*.po  linguist-generated=true
+static/k2go-docs/l10n/*.pot linguist-generated=true

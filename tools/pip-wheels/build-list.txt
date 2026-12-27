@@ -1,0 +1,12 @@
+# What the workflow "Deps: build pip wheels" makes. One line for each set: sets/<name>.txt, then its systems.
+#   arm64    64-bit ARM: build and test
+#   armv7l   32-bit ARM: build and test. The wheels fit a 32-bit and a 64-bit kernel
+#   armv8l   a 32-bit box on a 64-bit kernel: test only, with the armv7l wheels. An armv8l wheel does
+#            not install on a phone with a 32-bit kernel, so none is made
+# To add a package: add it to a set, or add a set and its line here.
+calibre-web     arm64 armv7l armv8l
+jupyterhub      arm64 armv7l armv8l
+ansible         arm64 armv7l armv8l
+tools           arm64 armv7l armv8l
+nominatim       arm64
+nominatim-32bit armv7l armv8l

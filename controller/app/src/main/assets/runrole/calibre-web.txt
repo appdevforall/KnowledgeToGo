@@ -6,6 +6,7 @@ Stop 'calibre-web' systemd service for safety (RED ERROR CAN BE IGNORED!)
 Stop 'calibre-web' via pdsm (proot)
 Install package: imagemagick
 Install packages: imagemagick ffmpeg
+K2Go: install packages for 32-bit ARM: libffi-dev quickjs
 Does /etc/ImageMagick-6/policy.xml exist?
 Allow ImageMagick to read PDFs, per /etc/ImageMagick-6/policy.xml, to create book cover thumbnails
 Create 2 Calibre-Web folders to store data and config files: /library/calibre-web, /library/calibre-web/config (each set to root:www-data, default to 0755)
@@ -24,6 +25,7 @@ debug
 If Calibre-Web is being enhanced with audio/video "books" too, install/upgrade additional prereqs -- SEE https://github.com/iiab/calibre-web/wiki
 Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment /usr/local/calibre-web-py3/.venv
 Download Calibre-Web dependencies from 'requirements.txt' into python3 virtual environment /usr/local/calibre-web-py3
+K2Go: hide curl_cffi from yt-dlp on 32-bit ARM
 Check whether /usr/local/calibre-web-py3 has the audio/video feature (scripts/lb-wrapper)
 Link lb and yt-dlp from /usr/local/calibre-web-py3/.venv/bin into /usr/local/bin
 Install or upgrade deno (~100 MB) into /usr/local/calibre-web-py3/.venv, so yt-dlp can download from YouTube -- on amd64 and arm64

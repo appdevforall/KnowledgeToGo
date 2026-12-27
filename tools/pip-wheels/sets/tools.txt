@@ -1,0 +1,16 @@
+# packages of the older index (iiab.switnet.org/simple)
+aiohappyeyeballs
+aiohttp
+aiosignal
+attrs
+cffi
+frozenlist
+idna
+ifaddr
+lxml
+multidict
+propcache
+pycparser
+pyyaml
+yarl
+zeroconf

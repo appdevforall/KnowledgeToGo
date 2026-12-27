@@ -78,6 +78,14 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     loadScript(userLang);
 
+    // K2GO-689: open the help manual in the browser language when the box has it translated
+    // (the one rule lives in js/docs-lang.js); else the English manual.
+    const docsLanguage = window.k2goDocsLanguage || (() => Promise.resolve(null));
+    docsLanguage('/k2go-docs').then(href => {
+        const card = document.querySelector('.card-k2go-docs');
+        if (card && href) card.href = href;
+    });
+
     // ==========================================================
     // DISCOVERY + MONITOR (kept): hide anything not installed
     // (404); reveal installed as "connecting" until the server

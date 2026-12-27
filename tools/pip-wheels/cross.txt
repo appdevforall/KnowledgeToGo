@@ -1,0 +1,2 @@
+# Rust packages (maturin) that run.sh compiles on amd64 for armv7l. With emulation hf-xet needs hours
+hf-xet
