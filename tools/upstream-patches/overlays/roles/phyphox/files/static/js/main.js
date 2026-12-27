@@ -68,8 +68,9 @@ function initialLang() {
   } catch (e) {
     // Storage can be off (private mode).
   }
-  // The primary subtag of the browser language, of any length: a 2-letter cut opens Korean for
-  // Konkani (kok). The box uses the same rule for its documentation (js/docs-lang.js, K2GO-689).
+  // The page uses the language codes of the box home page (no for Norwegian), not the app codes
+  // of the docs sites (js/docs-lang.js). Take the primary subtag of the browser language, of any
+  // length: a 2-letter cut opens Korean for Konkani (kok).
   const primary = (navigator.language || "").toLowerCase().split(/[-_]/)[0];
   const alias = { nb: "no", nn: "no", in: "id" };
   const browser = alias[primary] || primary;
