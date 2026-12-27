@@ -25,13 +25,15 @@ A failure at any step leaves the served folder as it was. One updater for every
 path: the role runs it at install and 'runrole --reinstall phyphox', and
 dash-node runs it on a live box with no Ansible.
 
-Exit: 0 up-to-date or updated; 1 failure; 2 usage error.
+Exit: 0 up-to-date or updated; 1 failure and no complete version is served;
+2 usage error; 3 failure, and the served version stays ("result: kept").
 Copyright (c) 2026 AppDevForAll.
 """
 
 import argparse
 import base64
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -49,6 +51,9 @@ USER_AGENT = "k2go-phyphox-fetch/1"
 TIMEOUT = 60                         # seconds with no byte: the read stops (a stall, not a slow line)
 RETRY_PAUSES = (3, 10, 20, 40, 60)   # seconds before each new round of mirrors; the last one repeats
 CHUNK = 1 << 16
+# What a broken connection or server gives: an OSError, or an HTTPException (a malformed answer, or
+# a body shorter than its Content-Length, see http_get).
+NET_ERRORS = (OSError, urllib.error.URLError, http.client.HTTPException)
 VERSION_NAME = re.compile(r"[0-9A-Za-z][0-9A-Za-z._+-]{0,40}")
 
 
@@ -66,10 +71,14 @@ def http_get(url, sink=None):
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         if sink is None:
             return resp.read()
+        want = resp.headers.get("Content-Length")
         total = 0
         while True:
             block = resp.read(CHUNK)
             if not block:
+                # read() returns a short body when the connection drops: count the bytes.
+                if want is not None and want.isdigit() and total != int(want):
+                    raise http.client.IncompleteRead(b"", int(want) - total)
                 return total
             sink.write(block)
             total += len(block)
@@ -81,7 +90,7 @@ def newest_version(api_url):
         data = json.loads(http_get(api_url))
         code = int(data["suggestedVersionCode"])
         names = {int(p["versionCode"]): p["versionName"] for p in data["packages"]}
-    except (OSError, urllib.error.URLError, ValueError, KeyError, TypeError) as e:
+    except (*NET_ERRORS, ValueError, KeyError, TypeError) as e:
         if isinstance(e, urllib.error.HTTPError):
             e.close()
         raise FetchError(f"could not ask F-Droid for the newest version ({api_url}): {e}") from e
@@ -148,7 +157,7 @@ def download(name, mirrors, out_dir, verifier, retry_wait):
                     http_get(url + ".asc", f)
                 with open(target, "wb") as f:
                     size = http_get(url, f)
-            except (OSError, urllib.error.URLError) as e:
+            except NET_ERRORS as e:
                 if isinstance(e, urllib.error.HTTPError):
                     e.close()
                 problems.append(f"{base}: {getattr(e, 'code', '') or e}")
@@ -252,7 +261,13 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         fetch(args)
-    except (FetchError, OSError) as e:
+    except (FetchError, *NET_ERRORS) as e:
+        # The served folder did not change. When it holds a complete version, the box still serves
+        # phyphox: the caller warns and goes on. With no complete version, the caller fails.
+        have = current(Path(args.dest))
+        if have:
+            log(f"result: kept {have.get('version')}: the update failed: {e}")
+            return 3
         log(f"result: failed: {e}")
         return 1
     return 0

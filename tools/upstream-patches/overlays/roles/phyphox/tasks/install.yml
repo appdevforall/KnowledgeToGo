@@ -1,8 +1,8 @@
 # Get the newest phyphox from F-Droid into {{ phyphox_files_path }}. fetch_phyphox.py asks F-Droid
 # for the newest version, downloads the APK and the source tarball from the first mirror that has
 # them, checks the F-Droid signature of each file with gpgv, and swaps the new folder in. It keeps
-# the served files when they are already the newest version. A non-zero exit fails the role, and
-# the served files stay as they were.
+# the served files when they are already the newest version. A failed update leaves the served
+# files as they were: with a complete version there, the role warns and goes on; with none, it fails.
 
 - name: Create the serve directory {{ phyphox_serve_path }}
   file:
@@ -26,3 +26,10 @@
     {% for m in phyphox_fdroid_mirrors %}--mirror {{ m }} {% endfor %}
   register: phyphox_fetch
   changed_when: "'result: updated' in phyphox_fetch.stdout"
+  # 3: the update failed (for example, no internet), but the box still serves a complete version.
+  failed_when: phyphox_fetch.rc not in [0, 3]
+
+- name: Warn that phyphox was not updated (the served version stays)
+  debug:
+    msg: "{{ phyphox_fetch.stdout_lines | last }}"
+  when: phyphox_fetch.rc == 3

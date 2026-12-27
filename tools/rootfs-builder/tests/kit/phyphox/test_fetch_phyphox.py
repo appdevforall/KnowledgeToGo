@@ -33,6 +33,15 @@ class Site(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         self.server.seen.append(self.path)
+        if self.path.startswith("/cut/") and self.path.endswith(".apk"):
+            # A connection that drops after a part of the body: http.client raises IncompleteRead.
+            self.send_response(200)
+            self.send_header("Content-Length", "100000")
+            self.end_headers()
+            self.wfile.write(b"part of the APK")
+            self.wfile.flush()
+            self.close_connection = True
+            return
         super().do_GET()
 
 
@@ -137,7 +146,8 @@ class FetchTest(unittest.TestCase):
         before = self.info()
         self.publish(1040001, "1.4.0", bad=("m1", "m2", "m3"))
         rc, out = self.run_fetch(wait=30)
-        self.assertEqual(rc, 1, out)
+        self.assertEqual(rc, 3, out)
+        self.assertIn("result: kept 1.3.0", out)
         self.assertIn("no mirror gave a file with a good F-Droid signature", out)
         self.assertEqual(self.info(), before)
         self.assertFalse(os.path.exists(self.dest + ".new"))
@@ -162,8 +172,23 @@ class FetchTest(unittest.TestCase):
         before = self.info()
         os.remove(os.path.join(self.site, "api"))
         rc, out = self.run_fetch()
-        self.assertEqual((rc, "could not ask F-Droid" in out), (1, True), out)
+        self.assertEqual((rc, "could not ask F-Droid" in out, "result: kept 1.3.0" in out),
+                         (3, True, True), out)
         self.assertEqual(self.info(), before)
+
+    def test_first_fetch_with_no_answer_fails(self):
+        os.remove(os.path.join(self.site, "api"))
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: failed" in out), (1, True), out)
+        self.assertFalse(os.path.exists(self.dest))
+
+    def test_cut_connection_tries_the_next_mirror(self):
+        self.publish(1030003, "1.3.0", mirrors=("cut", "m1"))
+        rc, out = self.run_fetch(mirrors=("cut", "m1"))
+        self.assertEqual((rc, "result: updated 1.3.0" in out), (0, True), out)
+        self.assertIn("cut", out.split("got ")[0], "the cut mirror must be skipped first")
+        with open(os.path.join(self.dest, "phyphox-1.3.0.apk"), "rb") as f:
+            self.assertTrue(f.read().startswith(b"m1 "))
 
     def test_unexpected_version_name_is_refused(self):
         self.publish(1030003, "../../etc")
