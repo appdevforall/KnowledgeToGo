@@ -215,7 +215,7 @@ public final class KiwixManageController {
         mlp.topMargin = dp(8);
         sheet.addView(more, mlp);
 
-        int h = Math.round(activity.getResources().getDisplayMetrics().heightPixels * SHEET_FRACTION);
+        int h = ListSheetHeight.measure(activity, sheet, SHEET_FRACTION, dp(72));
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
         params.gravity = Gravity.BOTTOM;
         deleteSheet = sheet;

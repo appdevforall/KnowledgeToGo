@@ -151,8 +151,8 @@ public final class FqrController {
     // starts, cleared by its result. Its row is dimmed and every delete button is off until then.
     private String deleting;
     private boolean deleteToolOn = false;   // mirrors the map's trash tool on/off so a 2nd press closes
-    // The delete list is a bottom sheet covering this fraction of the screen; fly-to reserves the
-    // same fraction as bottom padding so a picked region centers in the VISIBLE map above the sheet.
+    // The delete list is a bottom sheet covering this fraction of the screen, more on a short one. Fly-to
+    // reserves its real height so a picked region centers in the VISIBLE map above the sheet.
     private static final float DELETE_SHEET_FRACTION = 0.40f;
     private static final class Region {
         final String name; final double[] b;   // b = ui_bounds [minLon,minLat,maxLon,maxLat] or null
@@ -637,7 +637,7 @@ public final class FqrController {
         ImageView cancel = new ImageView(themed);
         cancel.setImageResource(R.drawable.ic_close_24);
         cancel.setColorFilter(cError);
-        int cpad = dp(14);
+        int cpad = dp(12);
         cancel.setPadding(cpad, cpad, cpad, cpad);
         cancel.setContentDescription(str(R.string.k2go_cancel));
         cancel.setOnClickListener(v -> confirmCancel());
@@ -668,7 +668,6 @@ public final class FqrController {
         // Accessibility: the ring toggles minimize/expand on tap, but a touch listener is invisible to
         // TalkBack, and when minimized the labeled chevron is gone : the ring would be the only control with
         // no way to operate it. Expose the ring as a focusable button with a click action that toggles.
-        ringFrame.setContentDescription(str(R.string.k2go_maps_dl_title));
         ViewCompat.setAccessibilityDelegate(ringFrame, new AccessibilityDelegateCompat() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfoCompat info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
@@ -677,7 +676,7 @@ public final class FqrController {
                         ? AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_EXPAND
                         : AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_COLLAPSE);
                 info.setClickable(true);
-                // The name of the ring hides its child text: read the values from the views, no copy.
+                // The one name of the ring. It hides the child text: read the values from the views, no copy.
                 // All in the name, because a state description needs API 30.
                 java.util.List<CharSequence> parts = new java.util.ArrayList<>();
                 for (TextView t : new TextView[]{overlayStatus, overlayPct, overlayEta}) {
@@ -1053,8 +1052,8 @@ public final class FqrController {
         svlp.topMargin = dp(8);
         sheet.addView(sv, svlp);
 
-        // ~55% of the screen so the map stays visible + pannable above the sheet.
-        int h = Math.round(activity.getResources().getDisplayMetrics().heightPixels * DELETE_SHEET_FRACTION);
+        // The map stays visible + pannable above the sheet.
+        int h = ListSheetHeight.measure(activity, sheet, DELETE_SHEET_FRACTION, dp(72));
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
         params.gravity = Gravity.BOTTOM;
         deleteSheet = sheet;
@@ -1141,10 +1140,11 @@ public final class FqrController {
     }
 
     private void flyTo(Region r) {
-        if (r.b == null) return;
+        if (r.b == null || deleteSheet == null || webView.getHeight() == 0) return;
+        float covered = (float) deleteSheet.getHeight() / webView.getHeight();
         webView.evaluateJavascript(String.format(Locale.US,
                 "window.__k2goFlyTo&&window.__k2goFlyTo(%s,%s,%s,%s,%s);",
-                r.b[0], r.b[1], r.b[2], r.b[3], DELETE_SHEET_FRACTION), null);
+                r.b[0], r.b[1], r.b[2], r.b[3], covered), null);
     }
 
     private void confirmDelete(String name) {
@@ -1335,8 +1335,9 @@ public final class FqrController {
             "}}catch(e){}},true);" +
             // Native calls this to fly the map behind the list sheet to a picked region.
             "window.__k2goFlyTo=function(a,b,c,d,frac){try{var mm=document.querySelector('maps-black').map;" +
-            "var el=mm.getContainer?mm.getContainer():null;var H=el?el.clientHeight:0;" +
-            "var pb=Math.round(H*(frac||0))+40;" +   // reserve the sheet's area at the bottom
+            // Reserve the sheet's area. The map is taller than a landscape screen: count from the visible part.
+            "var el=mm.getContainer?mm.getContainer():null;var B=el?el.getBoundingClientRect().bottom:0;" +
+            "var pb=Math.max(0,Math.round(B-window.innerHeight*(1-(frac||0))))+40;" +
             "mm.fitBounds([[a,b],[c,d]],{padding:{top:40,left:40,right:40,bottom:pb},duration:600});}catch(e){}};" +
             // ADFA-5025: native pushes the existing region names here so fireExtract can reject a
             // duplicate name synchronously (see the Next handler).
