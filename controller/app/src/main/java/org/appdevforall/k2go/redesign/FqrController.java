@@ -549,14 +549,13 @@ public final class FqrController {
         ImageView minBtn = new ImageView(themed);
         minBtn.setImageResource(R.drawable.ic_expand_more);
         minBtn.setColorFilter(cOnSurfaceVariant);
-        int mpad = dp(4);
+        int mpad = dp(12);
         minBtn.setPadding(mpad, mpad, mpad, mpad);
         minBtn.setContentDescription(str(R.string.k2go_hide));
         minBtn.setOnClickListener(v -> toggleMinimize());
-        header.addView(minBtn, new LinearLayout.LayoutParams(dp(32), dp(32)));
+        header.addView(minBtn, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        headerLp.bottomMargin = dp(8);
         card.addView(header, headerLp);
         overlayHeader = header;
 
@@ -633,16 +632,16 @@ public final class FqrController {
         overlayStopIcon.setImageResource(R.drawable.ic_pause_24);
         overlayStopIcon.setColorFilter(cOnPrimary);
         stopBtn.addView(overlayStopIcon, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-        controls.addView(stopBtn, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        controls.addView(stopBtn, new LinearLayout.LayoutParams(dp(48), dp(48)));
         overlayStopBtn = stopBtn;
         ImageView cancel = new ImageView(themed);
         cancel.setImageResource(R.drawable.ic_close_24);
         cancel.setColorFilter(cError);
-        int cpad = dp(12);
+        int cpad = dp(14);
         cancel.setPadding(cpad, cpad, cpad, cpad);
         cancel.setContentDescription(str(R.string.k2go_cancel));
         cancel.setOnClickListener(v -> confirmCancel());
-        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(dp(44), dp(44));
+        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(dp(48), dp(48));
         cancelLp.leftMargin = dp(16);
         controls.addView(cancel, cancelLp);
         LinearLayout.LayoutParams ctrlLp = new LinearLayout.LayoutParams(
@@ -662,6 +661,9 @@ public final class FqrController {
         // minimize and is clamped to the screen.
         attachDrag(ringFrame, true);
         attachDrag(card, false);
+        // Keyboard and switch access: the touch listener consumes touches, so this runs only for a key press.
+        ringFrame.setOnClickListener(v -> toggleMinimize());
+        ringFrame.setFocusable(true);   // not implied by the click listener below API 26
 
         // Accessibility: the ring toggles minimize/expand on tap, but a touch listener is invisible to
         // TalkBack, and when minimized the labeled chevron is gone : the ring would be the only control with
@@ -671,10 +673,25 @@ public final class FqrController {
             @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfoCompat info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK);
+                info.addAction(overlayMinimized
+                        ? AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_EXPAND
+                        : AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_COLLAPSE);
                 info.setClickable(true);
+                // The name of the ring hides its child text: read the values from the views, no copy.
+                // All in the name, because a state description needs API 30.
+                java.util.List<CharSequence> parts = new java.util.ArrayList<>();
+                for (TextView t : new TextView[]{overlayStatus, overlayPct, overlayEta}) {
+                    if (t.length() > 0) parts.add(t.getText());
+                }
+                info.setContentDescription(android.text.TextUtils.join(", ", parts));
             }
             @Override public boolean performAccessibilityAction(View host, int action, Bundle args) {
-                if (action == AccessibilityNodeInfoCompat.ACTION_CLICK) { toggleMinimize(); return true; }
+                if (action == AccessibilityNodeInfoCompat.ACTION_CLICK
+                        || action == (overlayMinimized ? AccessibilityNodeInfoCompat.ACTION_EXPAND
+                                : AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
+                    toggleMinimize();
+                    return true;
+                }
                 return super.performAccessibilityAction(host, action, args);
             }
         });
@@ -1005,11 +1022,11 @@ public final class FqrController {
         ImageView close = new ImageView(themed);
         close.setImageResource(R.drawable.ic_close_24);
         close.setColorFilter(cOnSurfaceVariant);
-        int closePad = dp(6);
+        int closePad = dp(12);
         close.setPadding(closePad, closePad, closePad, closePad);
         close.setContentDescription(activity.getString(R.string.k2go_cancel));
         close.setOnClickListener(v -> closeDeleteSheetAndTool());
-        header.addView(close, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
         sheet.addView(header);
 
         searchField = new EditText(themed);
@@ -1113,13 +1130,13 @@ public final class FqrController {
         ImageView del = new ImageView(themed);
         del.setImageResource(R.drawable.ic_delete_24);
         del.setColorFilter(cError);
-        int delPad = dp(8);
+        int delPad = dp(12);
         del.setPadding(delPad, delPad, delPad, delPad);
         del.setContentDescription(str(R.string.k2go_fqr_delete_confirm_title, r.name));
         del.setOnClickListener(v -> confirmDelete(r.name));
         if (r.name.equals(deleting)) row.setAlpha(0.38f);
         del.setEnabled(deleting == null);     // the box runs one delete at a time
-        row.addView(del, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        row.addView(del, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return row;
     }
 

@@ -169,11 +169,11 @@ public final class KiwixManageController {
         ImageView close = new ImageView(themed);
         close.setImageResource(R.drawable.ic_close_24);
         close.setColorFilter(cOnSurfaceVariant);
-        int closePad = dp(6);
+        int closePad = dp(12);
         close.setPadding(closePad, closePad, closePad, closePad);
         close.setContentDescription(activity.getString(android.R.string.cancel));
         close.setOnClickListener(v -> hideSheet());
-        header.addView(close, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
         sheet.addView(header);
 
         searchField = new EditText(themed);
@@ -283,11 +283,11 @@ public final class KiwixManageController {
         ImageView del = new ImageView(themed);
         del.setImageResource(R.drawable.ic_delete_24);
         del.setColorFilter(cError);
-        int delPad = dp(8);
+        int delPad = dp(12);
         del.setPadding(delPad, delPad, delPad, delPad);
         del.setContentDescription(activity.getString(R.string.k2go_zim_delete_confirm_title, prettyName(name)));
         del.setOnClickListener(v -> confirmDelete(name));
-        row.addView(del, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        row.addView(del, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return row;
     }
 

@@ -78,7 +78,7 @@
             style="@style/Widget.K2Go.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:minHeight="44dp"
+            android:minHeight="48dp"
             android:text="@string/k2go_dl_pause" />
 
         <Button
@@ -86,7 +86,7 @@
             style="@style/Widget.K2Go.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:minHeight="44dp"
+            android:minHeight="48dp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>
