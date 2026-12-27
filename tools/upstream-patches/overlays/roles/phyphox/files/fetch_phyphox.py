@@ -87,7 +87,8 @@ def http_get(url, sink=None):
 
 def newest_version(api_url, retry_wait):
     """(versionCode, versionName) of the version that F-Droid suggests. The API can be down for a
-    short time (HTTP 502, a timeout): ask again, with the pauses and the budget of the downloads."""
+    short time (HTTP 5xx or 429, a timeout, no connection): ask again, with the pauses and the
+    budget of the downloads. Another HTTP error or a bad answer does not heal: fail at once."""
     deadline = time.monotonic() + retry_wait
     pauses = iter(RETRY_PAUSES)
     pause = 0
@@ -98,10 +99,12 @@ def newest_version(api_url, retry_wait):
             names = {int(p["versionCode"]): p["versionName"] for p in data["packages"]}
             break
         except (*NET_ERRORS, ValueError, KeyError, TypeError) as e:
+            heals = isinstance(e, NET_ERRORS)
             if isinstance(e, urllib.error.HTTPError):
                 e.close()
+                heals = e.code >= 500 or e.code == 429
             pause = next(pauses, pause)
-            if time.monotonic() + pause > deadline:
+            if not heals or time.monotonic() + pause > deadline:
                 raise FetchError(f"could not ask F-Droid for the newest version ({api_url}): {e}") from e
             log(f"F-Droid API: {e}; ask again in {pause} s")
             time.sleep(pause)

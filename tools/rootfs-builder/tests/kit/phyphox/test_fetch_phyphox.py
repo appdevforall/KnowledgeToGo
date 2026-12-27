@@ -188,6 +188,12 @@ class FetchTest(unittest.TestCase):
         self.assertEqual(out.count("ask again in"), 2, out)
         self.assertGreater(self.clock, 0, "it must wait before it asks again")
 
+    def test_api_error_that_does_not_heal_fails_at_once(self):
+        os.remove(os.path.join(self.site, "api"))          # the API answers 404
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "ask again" in out), (1, False), out)
+        self.assertEqual(self.clock, 0, "a 404 must not wait")
+
     def test_first_fetch_with_no_answer_fails(self):
         os.remove(os.path.join(self.site, "api"))
         rc, out = self.run_fetch()
