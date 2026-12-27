@@ -33,6 +33,10 @@ class Site(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         self.server.seen.append(self.path)
+        if self.path == "/api" and self.server.api_down > 0:
+            self.server.api_down -= 1          # the API answers 502 this many times, then works
+            self.send_error(502)
+            return
         if self.path.startswith("/cut/") and self.path.endswith(".apk"):
             # A connection that drops after a part of the body: http.client raises IncompleteRead.
             self.send_response(200)
@@ -64,6 +68,7 @@ class FetchTest(unittest.TestCase):
         self.server = http.server.ThreadingHTTPServer(
             ("127.0.0.1", 0), lambda *a: Site(*a, directory=self.site))
         self.server.seen = []
+        self.server.api_down = 0
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
@@ -175,6 +180,13 @@ class FetchTest(unittest.TestCase):
         self.assertEqual((rc, "could not ask F-Droid" in out, "result: kept 1.3.0" in out),
                          (3, True, True), out)
         self.assertEqual(self.info(), before)
+
+    def test_api_down_for_a_short_time_is_asked_again(self):
+        self.server.api_down = 2
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: updated 1.3.0" in out), (0, True), out)
+        self.assertEqual(out.count("ask again in"), 2, out)
+        self.assertGreater(self.clock, 0, "it must wait before it asks again")
 
     def test_first_fetch_with_no_answer_fails(self):
         os.remove(os.path.join(self.site, "api"))

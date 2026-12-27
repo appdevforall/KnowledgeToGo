@@ -13,7 +13,8 @@ NGINX serves at http://box/phyphox/files:
   version.json                     what the page reads: version, names, sizes
 
 Steps:
-  1. Ask the F-Droid API for the newest version (a small JSON document).
+  1. Ask the F-Droid API for the newest version (a small JSON document). Ask
+     again when the API is down for a short time.
   2. When --dest already has that version and its files, keep it: "result: up-to-date".
   3. Else download each file into "<dest>.new", from the first mirror that has
      it. A mirror can be behind the main repository (404) or down: try the next.
@@ -84,16 +85,26 @@ def http_get(url, sink=None):
             total += len(block)
 
 
-def newest_version(api_url):
-    """(versionCode, versionName) of the version that F-Droid suggests."""
-    try:
-        data = json.loads(http_get(api_url))
-        code = int(data["suggestedVersionCode"])
-        names = {int(p["versionCode"]): p["versionName"] for p in data["packages"]}
-    except (*NET_ERRORS, ValueError, KeyError, TypeError) as e:
-        if isinstance(e, urllib.error.HTTPError):
-            e.close()
-        raise FetchError(f"could not ask F-Droid for the newest version ({api_url}): {e}") from e
+def newest_version(api_url, retry_wait):
+    """(versionCode, versionName) of the version that F-Droid suggests. The API can be down for a
+    short time (HTTP 502, a timeout): ask again, with the pauses and the budget of the downloads."""
+    deadline = time.monotonic() + retry_wait
+    pauses = iter(RETRY_PAUSES)
+    pause = 0
+    while True:
+        try:
+            data = json.loads(http_get(api_url))
+            code = int(data["suggestedVersionCode"])
+            names = {int(p["versionCode"]): p["versionName"] for p in data["packages"]}
+            break
+        except (*NET_ERRORS, ValueError, KeyError, TypeError) as e:
+            if isinstance(e, urllib.error.HTTPError):
+                e.close()
+            pause = next(pauses, pause)
+            if time.monotonic() + pause > deadline:
+                raise FetchError(f"could not ask F-Droid for the newest version ({api_url}): {e}") from e
+            log(f"F-Droid API: {e}; ask again in {pause} s")
+            time.sleep(pause)
     if code not in names:
         raise FetchError(f"F-Droid suggests version code {code}, but lists no name for it")
     # The name goes into file names and into the page: allow only a plain version string.
@@ -214,7 +225,7 @@ def swap_in(stage, dest):
 
 def fetch(args):
     dest = Path(args.dest)
-    code, name = newest_version(args.api)
+    code, name = newest_version(args.api, args.retry_wait)
     have = current(dest)
     if have and have.get("versionCode") == code:
         log(f"result: up-to-date {name}")
