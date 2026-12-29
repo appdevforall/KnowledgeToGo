@@ -28,8 +28,9 @@
         <FrameLayout
             android:id="@+id/terminal_drag_handle_area"
             android:layout_width="match_parent"
-            android:layout_height="32dp"
+            android:layout_height="48dp"
             android:background="#111111"
+            android:contentDescription="@string/terminal_channel_name"
             android:clickable="true"
             android:focusable="true">
 
