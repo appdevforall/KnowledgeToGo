@@ -63,7 +63,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -1002,8 +1001,7 @@ public final class FqrController {
     }
 
     private void buildDeleteSheet() {
-        LinearLayout sheet = new LinearLayout(themed);
-        sheet.setOrientation(LinearLayout.VERTICAL);
+        ListSheet sheet = new ListSheet(themed, DELETE_SHEET_FRACTION, dp(72));
         sheet.setBackground(rounded(cSurface, 16f, true));   // rounded top corners, flat bottom
         sheet.setElevation(dp(12));
         sheet.setPadding(dp(16), dp(16), dp(16), dp(12));   // ADFA-5027: 4dp grid
@@ -1043,18 +1041,12 @@ public final class FqrController {
             @Override public void afterTextChanged(android.text.Editable e) { }
         });
 
-        ScrollView sv = new ScrollView(themed);
-        listContainer = new LinearLayout(themed);
-        listContainer.setOrientation(LinearLayout.VERTICAL);
-        sv.addView(listContainer);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        svlp.topMargin = dp(8);
-        sheet.addView(sv, svlp);
+        listContainer = sheet.list;
+        sheet.addList(dp(8));
 
         // The map stays visible + pannable above the sheet.
-        int h = ListSheetHeight.measure(activity, sheet, DELETE_SHEET_FRACTION, dp(72));
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.gravity = Gravity.BOTTOM;
         deleteSheet = sheet;
         activity.addContentView(deleteSheet, params);
@@ -1335,10 +1327,16 @@ public final class FqrController {
             "}}catch(e){}},true);" +
             // Native calls this to fly the map behind the list sheet to a picked region.
             "window.__k2goFlyTo=function(a,b,c,d,frac){try{var mm=document.querySelector('maps-black').map;" +
-            // Reserve the sheet's area. The map is taller than a landscape screen: count from the visible part.
-            "var el=mm.getContainer?mm.getContainer():null;var B=el?el.getBoundingClientRect().bottom:0;" +
-            "var pb=Math.max(0,Math.round(B-window.innerHeight*(1-(frac||0))))+40;" +
-            "mm.fitBounds([[a,b],[c,d]],{padding:{top:40,left:40,right:40,bottom:pb},duration:600});}catch(e){}};" +
+            // Use only the visible strip of the map: a landscape screen cuts it, and the sheet covers its end.
+            // The search box of the page covers its top: use the part below the box, or on its right.
+            // fitBounds does nothing when the padding does not fit, so a short strip gets a smaller margin.
+            "var el=mm.getContainer(),R=el.getBoundingClientRect(),L=40;" +
+            "var T=Math.max(0,R.top),S=Math.min(R.bottom,window.innerHeight*(1-(frac||0)));" +
+            "var g=el.querySelector('.maplibregl-ctrl-geocoder'),G=g&&g.getBoundingClientRect();" +
+            "if(G&&G.bottom>T){var below=S-G.bottom,right=G.right<R.right*0.7;" +
+            "if(below>=(right?80:40))T=G.bottom;else if(right)L=G.right-R.left+8;}" +
+            "if(S-T<40)return;var m=Math.min(40,(S-T)/6);" +
+            "mm.fitBounds([[a,b],[c,d]],{padding:{top:T-R.top+m,left:L,right:40,bottom:R.bottom-S+m},duration:600});}catch(e){}};" +
             // ADFA-5025: native pushes the existing region names here so fireExtract can reject a
             // duplicate name synchronously (see the Next handler).
             "window.__k2goSetRegions=function(arr){try{window.__k2goRegions=arr||[];}catch(e){}};" +
