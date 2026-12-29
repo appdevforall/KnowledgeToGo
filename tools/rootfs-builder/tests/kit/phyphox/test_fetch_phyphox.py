@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+# K2GO-668: unit tests of fetch_phyphox.py, the updater of the phyphox role, against a small F-Droid
+# API and three mirrors on localhost. No internet. The signature check is replaced by a fake: gpgv
+# itself is checked on the box (the role) and by hand against the real F-Droid files.
+import contextlib
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+import http.server
+
+ROLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
+                     "upstream-patches", "overlays", "roles")
+sys.path.insert(0, os.path.join(ROLES, "phyphox", "files"))
+import fetch_phyphox  # noqa: E402
+
+PKG = "de.rwth_aachen.phyphox"
+
+
+def put(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data if isinstance(data, bytes) else data.encode())
+
+
+class Site(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        self.server.seen.append(self.path)
+        if self.path == "/api" and self.server.api_down > 0:
+            self.server.api_down -= 1          # the API answers 502 this many times, then works
+            self.send_error(502)
+            return
+        if self.path.startswith("/cut/") and self.path.endswith(".apk"):
+            # A connection that drops after a part of the body: http.client raises IncompleteRead.
+            self.send_response(200)
+            self.send_header("Content-Length", "100000")
+            self.end_headers()
+            self.wfile.write(b"part of the APK")
+            self.wfile.flush()
+            self.close_connection = True
+            return
+        super().do_GET()
+
+
+class FakeVerifier:
+    """A file is "signed" when its signature file holds GOOD and the file does not start with BAD."""
+
+    def __init__(self, key_path, workdir):
+        pass
+
+    def good(self, path, sig_path):
+        with open(sig_path, "rb") as s, open(path, "rb") as f:
+            return s.read() == b"GOOD" and not f.read(3) == b"BAD"
+
+
+class FetchTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.site, self.dest = os.path.join(self.tmp, "site"), os.path.join(self.tmp, "www", "files")
+        self.server = http.server.ThreadingHTTPServer(
+            ("127.0.0.1", 0), lambda *a: Site(*a, directory=self.site))
+        self.server.seen = []
+        self.server.api_down = 0
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        self.base = f"http://127.0.0.1:{self.server.server_port}"
+        for name, value in (("Verifier", FakeVerifier), ("time", self)):
+            self.addCleanup(setattr, fetch_phyphox, name, getattr(fetch_phyphox, name))
+            setattr(fetch_phyphox, name, value)
+        self.clock = 0
+        self.publish(1030003, "1.3.0")
+
+    # The fake clock of fetch_phyphox (time.monotonic, time.sleep, time.strftime, time.gmtime).
+    def monotonic(self):
+        return self.clock
+
+    def sleep(self, s):
+        self.clock += s
+
+    def strftime(self, fmt, t):
+        return "2026-12-24T00:00:00Z"
+
+    def gmtime(self):
+        return None
+
+    def publish(self, code, name, mirrors=("m1", "m2", "m3"), bad=()):
+        put(os.path.join(self.site, "api"), json.dumps(
+            {"packageName": PKG, "suggestedVersionCode": code,
+             "packages": [{"versionName": name, "versionCode": code}]}))
+        for m in mirrors:
+            for remote in (f"{PKG}_{code}.apk", f"{PKG}_{code}_src.tar.gz"):
+                put(os.path.join(self.site, m, remote), (b"BAD " if m in bad else b"") + f"{m} {remote}".encode())
+                put(os.path.join(self.site, m, remote + ".asc"), b"GOOD")
+
+    def run_fetch(self, mirrors=("m0", "m1", "m2", "m3"), wait=60):
+        out = io.StringIO()
+        args = ["--api", f"{self.base}/api", "--key", "unused", "--dest", self.dest, "--retry-wait", str(wait)]
+        for m in mirrors:
+            args += ["--mirror", f"{self.base}/{m}"]
+        with contextlib.redirect_stdout(out):
+            rc = fetch_phyphox.main(args)
+        return rc, out.getvalue()
+
+    def info(self):
+        with open(os.path.join(self.dest, "version.json"), encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_first_fetch_skips_a_missing_mirror_and_a_bad_file(self):
+        shutil.rmtree(os.path.join(self.site, "m1"))       # m0 never existed, m1 is gone
+        self.publish(1030003, "1.3.0", mirrors=("m2", "m3"), bad=("m2",))
+        rc, out = self.run_fetch()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("result: updated 1.3.0", out)
+        self.assertIn("m2: bad signature", out)
+        info = self.info()
+        self.assertEqual((info["version"], info["versionCode"]), ("1.3.0", 1030003))
+        for kind, name in (("apk", "phyphox-1.3.0.apk"), ("source", "phyphox-1.3.0-src.tar.gz")):
+            self.assertEqual(info[kind]["file"], name)
+            with open(os.path.join(self.dest, name), "rb") as f:
+                self.assertTrue(f.read().startswith(b"m3 "), f"{name} must come from m3")
+            self.assertTrue(os.path.isfile(os.path.join(self.dest, name + ".asc")))
+        self.assertFalse(os.path.exists(self.dest + ".new"))
+
+    def test_same_version_downloads_nothing(self):
+        self.run_fetch()
+        self.server.seen.clear()
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: up-to-date 1.3.0" in out), (0, True), out)
+        self.assertEqual(self.server.seen, ["/api"])
+
+    def test_new_version_replaces_the_old_files(self):
+        self.run_fetch()
+        self.publish(1040001, "1.4.0")
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: updated 1.4.0" in out), (0, True), out)
+        self.assertEqual(sorted(os.listdir(self.dest)), [
+            "phyphox-1.4.0-src.tar.gz", "phyphox-1.4.0-src.tar.gz.asc", "phyphox-1.4.0.apk",
+            "phyphox-1.4.0.apk.asc", "version.json"])
+
+    def test_failure_keeps_the_served_files(self):
+        self.run_fetch()
+        before = self.info()
+        self.publish(1040001, "1.4.0", bad=("m1", "m2", "m3"))
+        rc, out = self.run_fetch(wait=30)
+        self.assertEqual(rc, 3, out)
+        self.assertIn("result: kept 1.3.0", out)
+        self.assertIn("no mirror gave a file with a good F-Droid signature", out)
+        self.assertEqual(self.info(), before)
+        self.assertFalse(os.path.exists(self.dest + ".new"))
+        self.assertGreater(self.clock, 0, "it must wait between the rounds of mirrors")
+
+    def test_slow_mirrors_stop_at_the_budget(self):
+        self.publish(1030003, "1.3.0", bad=("m1", "m2", "m3"))
+        real_get = fetch_phyphox.http_get
+
+        def slow_get(url, sink=None):   # each mirror download takes 100 s of the fake clock
+            if sink is not None:
+                self.clock += 100
+            return real_get(url, sink)
+        self.addCleanup(setattr, fetch_phyphox, "http_get", real_get)
+        fetch_phyphox.http_get = slow_get
+        rc, out = self.run_fetch(wait=150)
+        self.assertEqual((rc, "in 150 s" in out), (1, True), out)
+        self.assertLessEqual(self.clock, 150 + 2 * 100, "no new try may start after the budget")
+
+    def test_api_down_keeps_the_served_files(self):
+        self.run_fetch()
+        before = self.info()
+        os.remove(os.path.join(self.site, "api"))
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "could not ask F-Droid" in out, "result: kept 1.3.0" in out),
+                         (3, True, True), out)
+        self.assertEqual(self.info(), before)
+
+    def test_api_down_for_a_short_time_is_asked_again(self):
+        self.server.api_down = 2
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: updated 1.3.0" in out), (0, True), out)
+        self.assertEqual(out.count("ask again in"), 2, out)
+        self.assertGreater(self.clock, 0, "it must wait before it asks again")
+
+    def test_api_error_that_does_not_heal_fails_at_once(self):
+        os.remove(os.path.join(self.site, "api"))          # the API answers 404
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "ask again" in out), (1, False), out)
+        self.assertEqual(self.clock, 0, "a 404 must not wait")
+
+    def test_first_fetch_with_no_answer_fails(self):
+        os.remove(os.path.join(self.site, "api"))
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: failed" in out), (1, True), out)
+        self.assertFalse(os.path.exists(self.dest))
+
+    def test_cut_connection_tries_the_next_mirror(self):
+        self.publish(1030003, "1.3.0", mirrors=("cut", "m1"))
+        rc, out = self.run_fetch(mirrors=("cut", "m1"))
+        self.assertEqual((rc, "result: updated 1.3.0" in out), (0, True), out)
+        self.assertIn("cut", out.split("got ")[0], "the cut mirror must be skipped first")
+        with open(os.path.join(self.dest, "phyphox-1.3.0.apk"), "rb") as f:
+            self.assertTrue(f.read().startswith(b"m1 "))
+
+    def test_unexpected_version_name_is_refused(self):
+        self.publish(1030003, "../../etc")
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "unexpected version name" in out), (1, True), out)
+        self.assertFalse(os.path.exists(self.dest))
+
+    def test_changed_file_on_disk_is_fetched_again(self):
+        self.run_fetch()
+        put(os.path.join(self.dest, "phyphox-1.3.0.apk"), b"cut")
+        rc, out = self.run_fetch()
+        self.assertEqual((rc, "result: updated 1.3.0" in out), (0, True), out)
+
+    def test_dearmor_reads_the_pinned_key(self):
+        key = os.path.join(ROLES, "phyphox", "files", "fdroid-signing-key.asc")
+        with open(key, encoding="ascii") as f:
+            data = fetch_phyphox.dearmor(f.read())
+        self.assertEqual(data[0] & 0x80, 0x80, "an OpenPGP packet starts with the high bit set")
+        self.assertGreater(len(data), 4000)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,60 @@
+# Entry point. When the IIAB master that the bake installs has the shared lifecycle runner
+# (roles/0-init/tasks/lifecycle.yml), replace the body of this file with:
+#
+#   - name: Run the phyphox lifecycle
+#     include_role:
+#       name: 0-init
+#       tasks_from: lifecycle
+#
+# Until then, this file runs the phase files in the order of that runner. The phase files do not
+# change. 'reinstall' comes from 'runrole --reinstall'; 'uninstall' comes from the runner, so it is
+# not set yet.
+
+- name: Uninstall phyphox
+  include_tasks: uninstall.yml
+  when: uninstall | default(False)
+
+- name: Apply phyphox
+  when: not (uninstall | default(False))
+  block:
+
+    - name: Validate phyphox settings
+      include_tasks: validate.yml
+
+    - name: Record (initial) disk space used
+      shell: df -B1 --output=used / | tail -1
+      register: phyphox_df1
+      when: phyphox_installed is undefined or (reinstall | default(False))
+
+    - name: Install or update phyphox (first install or --reinstall, needs internet)
+      include_tasks: install.yml
+      when: phyphox_installed is undefined or (reinstall | default(False))
+
+    - name: Apply phyphox configuration
+      include_tasks: configure.yml
+
+    - name: Enable or disable phyphox
+      include_tasks: enable-or-disable.yml
+
+    - name: Record phyphox state
+      include_tasks: state.yml
+
+    - name: Record (final) disk space used
+      shell: df -B1 --output=used / | tail -1
+      register: phyphox_df2
+      when: phyphox_df1 is not skipped
+
+    - name: Add 'phyphox_disk_usage' to {{ iiab_ini_file }}
+      ini_file:
+        path: "{{ iiab_ini_file }}"    # /etc/iiab/iiab.ini
+        section: phyphox
+        option: phyphox_disk_usage
+        value: "{{ phyphox_df2.stdout | int - phyphox_df1.stdout | int }}"
+      when: phyphox_df1 is not skipped
+
+  rescue:
+
+    - name: 'SEE ERROR ABOVE (skip_role_on_error: {{ skip_role_on_error }})'
+      fail:
+        msg: ""
+      when: not skip_role_on_error

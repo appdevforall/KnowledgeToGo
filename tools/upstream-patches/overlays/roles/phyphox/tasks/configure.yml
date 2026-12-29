@@ -1,0 +1,46 @@
+# The page: the same files on every apply. The text of each language is a static Markdown file;
+# the page reads the version and the file names from files/version.json, which the updater writes,
+# so an update does not render the page again.
+
+- name: Create the page directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ phyphox_serve_path }}"
+    - "{{ phyphox_serve_path }}/static"
+    - "{{ phyphox_docs_path }}"
+
+- name: Copy the page
+  copy:
+    src: index.html
+    dest: "{{ phyphox_serve_path }}/index.html"
+    mode: "0644"
+
+- name: Copy the page styles, scripts, pictures and texts
+  copy:
+    src: "{{ item }}"
+    dest: "{{ phyphox_serve_path }}/static/"
+    mode: "0644"
+  loop:
+    - static/
+    - content
+
+# The placeholder documentation page. A documentation site that replaces it goes in the same folder.
+- name: Copy the documentation page
+  copy:
+    src: docs/index.html
+    dest: "{{ phyphox_docs_path }}/index.html"
+    mode: "0644"
+
+- name: Check that the downloads are in the box
+  stat:
+    path: "{{ phyphox_files_path }}/version.json"
+  register: phyphox_version_file
+
+# Only when the downloads are missing (for example, a person deleted the folder): the network is
+# used only to get this missing content back.
+- name: Get the missing phyphox downloads from F-Droid
+  include_tasks: install.yml
+  when: not phyphox_version_file.stat.exists

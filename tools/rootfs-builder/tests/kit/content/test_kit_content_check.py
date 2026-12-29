@@ -27,6 +27,11 @@ PNG = b"\x89PNG fake"
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    # The types that the nginx config of the phyphox role gives.
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      ".apk": "application/vnd.android.package-archive", ".md": "text/markdown",
+                      ".asc": "application/pgp-signature"}
+
     def log_message(self, *args):
         pass
 
@@ -234,6 +239,89 @@ class KitTest(unittest.TestCase):
         os.remove(os.path.join(self.root, "etc/iiab/local_vars.yml"))
         rc, out = self.check()
         self.assertEqual((rc, out.startswith("FAIL kit: ")), (1, True), out)
+
+
+class PhyphoxTest(unittest.TestCase):
+    """K2GO-668: the phyphox page and the downloads that its version.json names. It uses the server
+    and the helpers of KitTest, but not its tests."""
+
+    vars, path, check, assert_only_fails = KitTest.vars, KitTest.path, KitTest.check, KitTest.assert_only_fails
+
+    def setUp(self):
+        KitTest.setUp(self)
+        self.vars("phyphox_enabled: True\n")
+
+    def make_kit(self):
+        put(self.path("phyphox/index.html"),
+            '<html><script defer src="static/js/main.js"></script><select><option value="en">English'
+            '</option><option value="ar">Arabic</option></select><div id="content"></div></html>')
+        put(self.path("phyphox/static/js/main.js"),
+            'fetchText(`static/content/${target}.md`); fetchText("files/version.json");')
+        put(self.path("phyphox/static/css/main.css"), "body {}")
+        put(self.path("phyphox/docs/index.html"),
+            '<html><link rel="stylesheet" href="../static/css/main.css"><p>Docs</p></html>')
+        for lang in ("en", "ar"):
+            put(self.path(f"phyphox/static/content/{lang}.md"), '<a href="{{apk}}" download>Get</a>\n')
+        apk = io.BytesIO()
+        with zipfile.ZipFile(apk, "w") as z:
+            z.writestr("AndroidManifest.xml", "x" * 500)
+        self.info = {"version": "1.3.0", "versionCode": 1030003}
+        for kind, name, data in (("apk", "phyphox-1.3.0.apk", apk.getvalue()),
+                                 ("source", "phyphox-1.3.0-src.tar.gz", b"source tarball")):
+            put(self.path(f"phyphox/files/{name}"), data)
+            put(self.path(f"phyphox/files/{name}.asc"), "signature")
+            self.info[kind] = {"file": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        self.write_info()
+
+    def write_info(self):
+        put(self.path("phyphox/files/version.json"), json.dumps(self.info))
+
+    def test_whole_kit_passes(self):
+        rc, out = self.check("phyphox")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("OK phyphox: page and docs page, text in 2 languages, version 1.3.0", out)
+        self.assertEqual(out.count("OK "), 1, out)
+
+    def test_apk_is_missing(self):
+        os.remove(self.path("phyphox/files/phyphox-1.3.0.apk"))
+        self.assert_only_fails("phyphox", "files/phyphox-1.3.0.apk", "404")
+
+    def test_apk_changed_after_the_update(self):
+        put(self.path("phyphox/files/phyphox-1.3.0.apk"), b"PK\x03\x04 other")
+        self.assert_only_fails("phyphox", "phyphox-1.3.0.apk", "sha256")
+
+    def test_apk_without_the_apk_type(self):
+        os.rename(self.path("phyphox/files/phyphox-1.3.0.apk"), self.path("phyphox/files/phyphox-1.3.0.bin"))
+        self.info["apk"]["file"] = "phyphox-1.3.0.bin"
+        os.rename(self.path("phyphox/files/phyphox-1.3.0.apk.asc"), self.path("phyphox/files/phyphox-1.3.0.bin.asc"))
+        self.write_info()
+        self.assert_only_fails("phyphox", "not application/vnd.android.package-archive")
+
+    def test_signature_is_missing(self):
+        os.remove(self.path("phyphox/files/phyphox-1.3.0-src.tar.gz.asc"))
+        self.assert_only_fails("phyphox", "src.tar.gz.asc", "404")
+
+    def test_no_version_file(self):
+        os.remove(self.path("phyphox/files/version.json"))
+        self.assert_only_fails("phyphox", "files/version.json", "404")
+
+    def test_text_without_the_download_link(self):
+        put(self.path("phyphox/static/content/ar.md"), "# Text\n")
+        self.assert_only_fails("phyphox", "ar.md has no download link")
+
+    def test_docs_style_is_missing(self):
+        os.remove(self.path("phyphox/static/css/main.css"))
+        self.assert_only_fails("phyphox", "main.css", "404")
+
+    def test_docs_page_is_missing(self):
+        shutil.rmtree(self.path("phyphox/docs"))
+        self.assert_only_fails("phyphox", "/phyphox/docs/", "404")
+
+    def test_expected_but_not_installed(self):
+        shutil.rmtree(self.path("phyphox"))
+        self.vars("code_enabled: False\n")
+        rc, out = self.check("phyphox")
+        self.assertEqual((rc, "FAIL phyphox: /phyphox/ answers HTTP 404" in out), (1, True), out)
 
 
 if __name__ == "__main__":

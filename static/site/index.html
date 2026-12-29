@@ -63,6 +63,14 @@
         <span class="card-status" aria-hidden="true"><span class="dot"></span><span class="card-status-text status-ready" data-i18n="ready">Ready</span><span class="card-status-text status-connecting" data-i18n="connecting">Connecting</span></span>
     </a>
 
+    <!-- K2GO-668: the phyphox page (roles/phyphox). "phyphox" is a proper name, so the label is the same
+         in every locale. Discovery (app.js) reveals it only when the page answers (404 -> hidden). -->
+    <a href="/phyphox" class="card card-phyphox hidden">
+        <svg class="card-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.8 18.4 14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
+        <span class="card-name" data-i18n="phyphox">phyphox</span>
+        <span class="card-status" aria-hidden="true"><span class="dot"></span><span class="card-status-text status-ready" data-i18n="ready">Ready</span><span class="card-status-text status-connecting" data-i18n="connecting">Connecting</span></span>
+    </a>
+
     <a href="/forgejo/" class="card card-forgejo hidden">
         <svg class="card-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 16l-4-4V8.82C14.16 8.4 15 7.3 15 6c0-1.66-1.34-3-3-3S9 4.34 9 6c0 1.3.84 2.4 2 2.82V12l-4 4H3v5h5v-3.05l4-4.2 4 4.2V21h5v-5h-4z"/></svg>
         <span class="card-name" data-i18n="forgejo">Host code</span>

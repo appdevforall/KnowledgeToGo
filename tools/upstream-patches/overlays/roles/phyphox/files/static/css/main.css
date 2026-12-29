@@ -1,0 +1,160 @@
+/* The phyphox page. Light by default, dark when the device asks for it. */
+
+:root {
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #57606a;
+  --line: #e5e7eb;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --on-accent: #ffffff;
+  --note-bg: #f9fafb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417;
+    --card: #1d2024;
+    --text: #e6e8eb;
+    --muted: #a0a8b3;
+    --line: #30353b;
+    --accent: #6ea0ff;
+    --accent-strong: #8fb5ff;
+    --on-accent: #0b1220;
+    --note-bg: #24282d;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-selector select {
+  min-height: 48px;
+  padding: 0 0.5rem;
+  font-size: 1rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.i18n-icon-img {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .i18n-icon-img { filter: invert(1); }
+}
+
+.site-main {
+  padding: 0.5rem 0 2.5rem;
+}
+
+.content {
+  background: var(--card);
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.content .top-image {
+  display: block;
+  margin: 0 auto 1.5rem;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+}
+
+.content h1 {
+  margin-top: 0;
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+.content h2 {
+  margin-top: 1.75rem;
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.25rem;
+}
+
+.content a {
+  color: var(--accent);
+}
+
+.content blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--accent);
+  background: var(--note-bg);
+  color: var(--muted);
+  border-radius: 0.5rem;
+}
+
+.content ul,
+.content ol {
+  padding-inline-start: 1.5rem;
+}
+
+.content li {
+  margin-bottom: 0.25rem;
+}
+
+.download-button-wrapper {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.content a.download-button {
+  display: inline-block;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.content a.download-button:hover,
+.content a.download-button:focus {
+  background: var(--accent-strong);
+}
+
+.small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}

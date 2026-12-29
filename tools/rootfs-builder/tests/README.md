@@ -22,6 +22,7 @@ directory and fixtures.
       kit/content/       - unit tests of kit_content_check.py, the smoke check of the developer kit (K2GO-657)
       kit/mirror/        - unit tests of the add-ons and build-assets mirrors (K2GO-657)
       kit/upstream/      - what the kit publishers serve today can be mirrored and shown (K2GO-657)
+      kit/phyphox/       - unit tests of fetch_phyphox.py, the updater of the phyphox role (K2GO-668)
 
 Conventions:
 
@@ -51,7 +52,7 @@ Forgejo and Kiwix (at least one book, K2GO-685, and `../kiwix_old_engine_check.p
 `kiwix/old-engine/` checks before the bake, K2GO-659).
 
 Developer kit content (K2GO-657): `../kit_content_check.py` reads over HTTP what the
-image serves at `/code/`, `/code-addons/` and `/code-assets/`: the page, the catalog
+image serves at `/code/`, `/code-addons/`, `/code-assets/` and `/phyphox/`: the page, the catalog
 that the page loads, and each file that the catalog names, with its size and checksum.
 It checks the parts that the tier promises (the list is in `smoke-rootfs.sh`: a tier
 that gets or loses a part needs a change there) and every other part that the image

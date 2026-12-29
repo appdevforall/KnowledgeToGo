@@ -1,0 +1,63 @@
+# ADR: phyphox, served offline from F-Droid
+
+Status: Accepted
+Ticket: K2GO-668
+Date: 2026-12-24
+
+## Context
+
+phyphox (`de.rwth_aachen.phyphox`, made by RWTH Aachen University, GPL-3.0) uses the sensors of a
+phone for experiments. Code on the Go developers can use it to see what the sensors of a phone
+report. The box must hand out the app to phones on its network with no internet, on a page that
+says what phyphox is and how to use it.
+
+Facts (checked 2026-12-23):
+
+- The phyphox releases on GitHub have no APK. Google Play gives no public download URL.
+- F-Droid builds phyphox from its source code and signs each file (the APK, the source tarball)
+  with the F-Droid GnuPG key. The F-Droid build is signed with the F-Droid key, so it cannot update
+  a Play install, and a Play build cannot update it.
+- F-Droid publishes a list of about 20 HTTPS mirrors. A mirror can be behind the main repository:
+  on 2026-12-23 one mirror answered 404 for the newest APK.
+
+## Decision
+
+Add an overlay role `phyphox` (`tools/upstream-patches/overlays/roles/phyphox/`), run by
+`iiab-android` after the main install on every tier, like `code_assets`.
+
+1. **Source: the F-Droid mirrors, no copy of our own.** `files/fetch_phyphox.py` asks the F-Droid
+   API for the newest version, then downloads each file from the first mirror that has it. It
+   checks every file against its F-Droid signature with `gpgv` and the F-Droid key in the role
+   (`files/fdroid-signing-key.asc`, fingerprint 37D2 C987 89D8 3119 4839 4E3E 41E7 044E 1DBA 2E89).
+   A mirror that is down, behind or wrong costs one try; it cannot put a changed file in the box.
+2. **One updater.** The role runs the same script at install and at `runrole --reinstall phyphox`.
+   dash-node will run it on a live box with no Ansible (the Update action, second PR). It downloads
+   only when F-Droid has a newer version, builds the new folder next to the served one and swaps
+   it in, so a failure leaves the served files as they were.
+3. **One source for the version.** The script writes `files/version.json` (version, file names,
+   sizes, sha256). The page reads it, so an update changes no page file. The bake check
+   (`kit_content_check.py`) reads it too.
+4. **GPL source.** The box also serves the F-Droid source tarball of the same version, so a person
+   who gets the APK from the box can get its source from the box.
+5. **Page.** Static Markdown in the 34 languages of the box home page, shown by `marked` (the shape
+   of the Code on the Go page). Our own drawing, not the phyphox logo (a registered trademark).
+   The page names F-Droid as the source and says to uninstall a Play copy first.
+6. **Lifecycle.** The task files follow the phase contract of the IIAB role lifecycle (validate,
+   install, configure, enable-or-disable, state, uninstall). The shared runner is not on the IIAB
+   master that the bake installs yet, so `tasks/main.yml` runs the phases in its order. When the
+   runner is on master, `main.yml` becomes the one include line.
+7. **Documentation page.** `/phyphox/docs/` (`phyphox_docs_path`) is its own folder. Today it is
+   a placeholder page in English that links to the online documentation (phyphox.org/docs). A
+   documentation site replaces this folder later, with no change to the main page.
+
+## Not in this decision
+
+- The content of the documentation page: pending work.
+- The app card and the Update action (second PR of K2GO-668).
+
+## Consequences
+
+- About 20 MB on every tier. The bake needs the F-Droid API and one mirror.
+- A new phyphox version reaches a box at the next bake or update, with no change in this repo.
+- If F-Droid changes its signing key, the signature check fails closed: the box keeps the old
+  version until the key in the role changes.

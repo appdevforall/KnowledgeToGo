@@ -6,6 +6,7 @@ window.i18n = {
     "code": "Code on the Go",
     "code_addons": "Code on the Go Add-ons",
     "code_assets": "Code on the Go build assets",
+    "phyphox": "phyphox",
     "kiwix": "Wikipedia 탐색",
     "kolibri": "강좌 수강",
     "maps": "지도 탐색",

@@ -1,0 +1,45 @@
+# phyphox_install: True
+# phyphox_enabled: True
+
+# Offline distribution of the phyphox app (de.rwth_aachen.phyphox, GPL-3.0, made by RWTH Aachen
+# University) at http://box/phyphox: a page in 34 languages, the newest APK that F-Droid publishes,
+# its F-Droid signature, and the source tarball of that same version. A static set of files served by
+# NGINX: no daemon, no database, no user data.
+#
+# Lifecycle: the task files follow the phase contract of the IIAB role lifecycle (validate, install,
+# configure, enable-or-disable, state, uninstall). Until the shared runner is on the IIAB master that
+# the bake installs, tasks/main.yml runs the phases in the same order itself.
+#
+# Update: files/fetch_phyphox.py is the one updater. install.yml runs it (first install and
+# 'runrole --reinstall phyphox'), and dash-node can run it on a live box with no Ansible. It downloads
+# only when F-Droid has a newer version.
+
+# Where F-Droid says which version is the newest (a small JSON document).
+phyphox_fdroid_api: "https://f-droid.org/api/v1/packages/de.rwth_aachen.phyphox"
+
+# F-Droid repositories that serve the files, tried in this order. A mirror can be behind the main
+# repository or down: the updater then tries the next one. Every file is checked against the F-Droid
+# signature, so a mirror cannot change a file. List: the "mirrors" of the F-Droid repository index.
+phyphox_fdroid_mirrors:
+  - https://f-droid.org/repo
+  - https://mirror.cyberbits.eu/fdroid/repo
+  - https://ftp.agdsn.de/fdroid/repo
+  - https://mirrors.dotsrc.org/fdroid/repo
+  - https://mirror.fcix.net/fdroid/repo
+  - https://fdroid.tetaneutral.net/fdroid/repo
+  - https://ftp.fau.de/fdroid/repo
+
+# Local serve path.
+phyphox_url: /phyphox
+# The documentation page of the box (/phyphox/docs/). Today a placeholder page in English that links
+# to the online documentation; a documentation site replaces this folder later.
+phyphox_docs_path: "{{ phyphox_serve_path }}/docs"
+
+# Served document root. The page lives here; the downloads live in the "files" folder, which the
+# updater replaces as a whole.
+phyphox_serve_path: "{{ content_base }}/www/phyphox"   # /library/www/phyphox
+phyphox_files_path: "{{ phyphox_serve_path }}/files"
+
+# Seconds after which the updater starts no new try for a file. A download that runs at that moment
+# goes on to its end, so a slow mirror can add the time of one download (8 to 12 MB).
+phyphox_retry_wait: 240

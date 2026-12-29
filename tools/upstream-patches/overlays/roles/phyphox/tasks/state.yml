@@ -1,0 +1,31 @@
+# Record the reported settings after a successful apply. The installed marker is the last task.
+
+- name: Add 'phyphox' variable values to {{ iiab_ini_file }}
+  ini_file:
+    path: "{{ iiab_ini_file }}"    # /etc/iiab/iiab.ini
+    section: phyphox
+    option: "{{ item.option }}"
+    value: "{{ item.value | string }}"
+  with_items:
+    - option: name
+      value: phyphox
+    - option: description
+      value: 'phyphox physics lab app (F-Droid build), local APK distribution site.'
+    - option: phyphox_install
+      value: "{{ phyphox_install }}"
+    - option: phyphox_enabled
+      value: "{{ phyphox_enabled }}"
+    - option: phyphox_url
+      value: "{{ phyphox_url }}"
+
+# The upstream runner writes this marker with its 'iiab_state' module. That module is not on the
+# IIAB master that the bake installs yet, so write the same line here.
+- name: "Set 'phyphox_installed: True'"
+  set_fact:
+    phyphox_installed: True
+
+- name: "Add 'phyphox_installed: True' to {{ iiab_state_file }}"
+  lineinfile:
+    path: "{{ iiab_state_file }}"    # /etc/iiab/iiab_state.yml
+    regexp: '^phyphox_installed'
+    line: 'phyphox_installed: True'
