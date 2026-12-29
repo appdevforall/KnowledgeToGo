@@ -1807,4 +1807,12 @@
     <string name="adb_notif_paired_text">Торкніться, щоб повернутися до K2Go</string>
     <string name="adb_toast_pair_failed">Не вдалося виконати сполучення. Перевірте PIN-код і спробуйте ще раз.</string>
     <string name="adb_toast_pair_error">Помилка: %1$s</string>
+    <string name="k2go_apk_update">Оновити APK</string>
+    <string name="k2go_apk_updating">Оновлення APK...</string>
+    <string name="k2go_apk_update_done">APK оновлено</string>
+    <string name="k2go_apk_update_up_to_date">APK вже актуальний</string>
+    <string name="k2go_apk_update_failed">Не вдалося оновити APK</string>
+    <string name="k2go_apk_update_cancelled">Оновлення APK скасовано</string>
+    <string name="k2go_mod_phyphox_sub">Фізичні експерименти з датчиками телефона</string>
+    <string name="k2go_mod_phyphox_desc">Застосунок phyphox перетворює телефон на фізичну лабораторію: він вимірює за допомогою датчиків телефона (прискорення, звук, світло та інше). Найновіша версія з F-Droid та її вихідний код надаються в локальній мережі, щоб пристрій міг встановити phyphox без інтернету.</string>
 </resources>

@@ -1809,4 +1809,12 @@
     <string name="adb_notif_paired_text">انقر للعودة إلى K2Go</string>
     <string name="adb_toast_pair_failed">فشل الاقتران. تحقق من رمز PIN وحاول مرة أخرى.</string>
     <string name="adb_toast_pair_error">خطأ: %1$s</string>
+    <string name="k2go_apk_update">تحديث APK</string>
+    <string name="k2go_apk_updating">جارٍ تحديث APK...</string>
+    <string name="k2go_apk_update_done">تم تحديث APK</string>
+    <string name="k2go_apk_update_up_to_date">APK محدّث بالفعل</string>
+    <string name="k2go_apk_update_failed">تعذّر تحديث APK</string>
+    <string name="k2go_apk_update_cancelled">تم إلغاء تحديث APK</string>
+    <string name="k2go_mod_phyphox_sub">تجارب فيزيائية باستخدام مستشعرات الهاتف</string>
+    <string name="k2go_mod_phyphox_desc">يحوّل تطبيق phyphox الهاتف إلى مختبر فيزياء: فهو يقيس باستخدام مستشعرات الهاتف (التسارع والصوت والضوء وغيرها). يُقدَّم أحدث إصدار من F-Droid مع شفرته المصدرية عبر الشبكة المحلية حتى يتمكن الجهاز من تثبيت phyphox دون اتصال بالإنترنت.</string>
 </resources>

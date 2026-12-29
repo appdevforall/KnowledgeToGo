@@ -1805,4 +1805,12 @@
     <string name="adb_notif_paired_text">Koppintson a K2Go-hoz való visszatéréshez</string>
     <string name="adb_toast_pair_failed">A párosítás nem sikerült. Ellenőrizze a PIN-kódot, és próbálja újra.</string>
     <string name="adb_toast_pair_error">Hiba: %1$s</string>
+    <string name="k2go_apk_update">APK frissítése</string>
+    <string name="k2go_apk_updating">APK frissítése...</string>
+    <string name="k2go_apk_update_done">APK frissítve</string>
+    <string name="k2go_apk_update_up_to_date">Az APK már naprakész</string>
+    <string name="k2go_apk_update_failed">Az APK-t nem sikerült frissíteni</string>
+    <string name="k2go_apk_update_cancelled">APK frissítése megszakítva</string>
+    <string name="k2go_mod_phyphox_sub">Fizikai kísérletek a telefon érzékelőivel</string>
+    <string name="k2go_mod_phyphox_desc">A phyphox alkalmazás fizikai laborrá alakítja a telefont: a telefon érzékelőivel mér (gyorsulás, hang, fény és más). Az F-Droid legújabb verziója és annak forráskódja a helyi hálózaton érhető el, így egy eszköz internet nélkül is telepítheti a phyphox alkalmazást.</string>
 </resources>

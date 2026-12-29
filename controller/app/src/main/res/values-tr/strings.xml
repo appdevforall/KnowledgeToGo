@@ -1805,4 +1805,12 @@
     <string name="adb_notif_paired_text">K2Go\'ya dönmek için dokunun</string>
     <string name="adb_toast_pair_failed">Eşleme başarısız oldu. PIN\'i kontrol edip tekrar deneyin.</string>
     <string name="adb_toast_pair_error">Hata: %1$s</string>
+    <string name="k2go_apk_update">APK\'yı güncelle</string>
+    <string name="k2go_apk_updating">APK güncelleniyor...</string>
+    <string name="k2go_apk_update_done">APK güncellendi</string>
+    <string name="k2go_apk_update_up_to_date">APK zaten güncel</string>
+    <string name="k2go_apk_update_failed">APK güncellenemedi</string>
+    <string name="k2go_apk_update_cancelled">APK güncellemesi iptal edildi</string>
+    <string name="k2go_mod_phyphox_sub">Telefon sensörleriyle fizik deneyleri</string>
+    <string name="k2go_mod_phyphox_desc">phyphox uygulaması bir telefonu fizik laboratuvarına dönüştürür: telefon sensörleriyle ölçüm yapar (ivme, ses, ışık ve daha fazlası). Bir cihazın internet olmadan phyphox kurabilmesi için F-Droid\'deki en yeni sürüm ve kaynak kodu yerel ağda sunulur.</string>
 </resources>

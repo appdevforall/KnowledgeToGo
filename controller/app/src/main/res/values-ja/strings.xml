@@ -1805,4 +1805,12 @@
     <string name="adb_notif_paired_text">タップして K2Go に戻る</string>
     <string name="adb_toast_pair_failed">ペア設定に失敗しました。PIN を確認して、もう一度お試しください。</string>
     <string name="adb_toast_pair_error">エラー: %1$s</string>
+    <string name="k2go_apk_update">APK を更新</string>
+    <string name="k2go_apk_updating">APK を更新しています...</string>
+    <string name="k2go_apk_update_done">APK を更新しました</string>
+    <string name="k2go_apk_update_up_to_date">APK はすでに最新です</string>
+    <string name="k2go_apk_update_failed">APK を更新できませんでした</string>
+    <string name="k2go_apk_update_cancelled">APK の更新をキャンセルしました</string>
+    <string name="k2go_mod_phyphox_sub">スマートフォンのセンサーを使った物理実験</string>
+    <string name="k2go_mod_phyphox_desc">phyphox アプリはスマートフォンを物理実験室に変えます：スマートフォンのセンサーで測定します（加速度、音、光など）。デバイスがインターネットなしで phyphox をインストールできるよう、F-Droid の最新バージョンとそのソースコードがローカルネットワークで提供されます。</string>
 </resources>

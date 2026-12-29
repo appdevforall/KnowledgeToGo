@@ -67,6 +67,7 @@ public final class ModuleWritePlaces {
             case "forgejo":     return Collections.singletonList("library/forgejo");
             case "code_addons": return Collections.singletonList("library/www/code-addons");   // mirror_addons.py
             case "code_assets": return Collections.singletonList("library/www/code-assets");   // mirror_code_assets.py
+            case "phyphox":     return Collections.singletonList("library/www/phyphox");       // fetch_phyphox.py
             default:            return Collections.emptyList();
         }
     }

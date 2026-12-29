@@ -1818,4 +1818,12 @@
     <string name="adb_notif_paired_text">K2Go-তে ফিরতে ট্যাপ করুন</string>
     <string name="adb_toast_pair_failed">পেয়ারিং ব্যর্থ হয়েছে। PIN যাচাই করে আবার চেষ্টা করুন।</string>
     <string name="adb_toast_pair_error">ত্রুটি: %1$s</string>
+    <string name="k2go_apk_update">APK আপডেট করুন</string>
+    <string name="k2go_apk_updating">APK আপডেট হচ্ছে...</string>
+    <string name="k2go_apk_update_done">APK আপডেট করা হয়েছে</string>
+    <string name="k2go_apk_update_up_to_date">APK ইতিমধ্যে আপ টু ডেট</string>
+    <string name="k2go_apk_update_failed">APK আপডেট করা যায়নি</string>
+    <string name="k2go_apk_update_cancelled">APK আপডেট বাতিল করা হয়েছে</string>
+    <string name="k2go_mod_phyphox_sub">ফোনের সেন্সর দিয়ে পদার্থবিজ্ঞানের পরীক্ষা</string>
+    <string name="k2go_mod_phyphox_desc">phyphox অ্যাপ একটি ফোনকে পদার্থবিজ্ঞানের ল্যাবে পরিণত করে: এটি ফোনের সেন্সর দিয়ে পরিমাপ করে (ত্বরণ, শব্দ, আলো এবং আরও অনেক কিছু)। F-Droid-এর সর্বশেষ সংস্করণ এবং এর সোর্স কোড স্থানীয় নেটওয়ার্কে সরবরাহ করা হয় যাতে একটি ডিভাইস ইন্টারনেট ছাড়াই phyphox ইনস্টল করতে পারে।</string>
 </resources>

@@ -1805,4 +1805,12 @@
     <string name="adb_notif_paired_text">برای بازگشت به K2Go ضربه بزنید</string>
     <string name="adb_toast_pair_failed">جفت‌سازی ناموفق بود. PIN را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="adb_toast_pair_error">خطا: %1$s</string>
+    <string name="k2go_apk_update">به‌روزرسانی APK</string>
+    <string name="k2go_apk_updating">در حال به‌روزرسانی APK...</string>
+    <string name="k2go_apk_update_done">APK به‌روزرسانی شد</string>
+    <string name="k2go_apk_update_up_to_date">APK از پیش به‌روز است</string>
+    <string name="k2go_apk_update_failed">به‌روزرسانی APK ممکن نشد</string>
+    <string name="k2go_apk_update_cancelled">به‌روزرسانی APK لغو شد</string>
+    <string name="k2go_mod_phyphox_sub">آزمایش‌های فیزیک با حسگرهای گوشی</string>
+    <string name="k2go_mod_phyphox_desc">برنامه phyphox گوشی را به یک آزمایشگاه فیزیک تبدیل می‌کند: با حسگرهای گوشی اندازه می‌گیرد (شتاب، صدا، نور و موارد دیگر). جدیدترین نسخه از F-Droid و کد منبع آن در شبکه محلی ارائه می‌شود تا یک دستگاه بتواند phyphox را بدون اینترنت نصب کند.</string>
 </resources>

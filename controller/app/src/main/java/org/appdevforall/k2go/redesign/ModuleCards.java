@@ -75,6 +75,9 @@ public final class ModuleCards {
             new Card("code_assets", R.string.k2go_mod_code_assets_title, R.string.k2go_mod_code_assets_title,
                     R.string.k2go_mod_code_assets_sub, R.string.k2go_mod_code_assets_desc,
                     R.drawable.ic_card_assets, false),   // K2GO-443: box glyph (Module management + the action sheet; matches the Home members sheet)
+            new Card("phyphox",    R.string.k2go_mod_phyphox_title,    R.string.k2go_mod_phyphox_title,
+                    R.string.k2go_mod_phyphox_sub,    R.string.k2go_mod_phyphox_desc,
+                    R.drawable.ic_card_phyphox, false),   // K2GO-668: a generic sensor glyph, not the phyphox logo
             new Card("forgejo",    R.string.k2go_mod_forgejo_title,    R.string.k2go_mod_forgejo_title,
                     R.string.k2go_mod_forgejo_sub,    R.string.k2go_mod_forgejo_desc,
                     R.drawable.ic_card_forgejo, false),
@@ -123,6 +126,7 @@ public final class ModuleCards {
         if ("matomo".equals(key)) return R.string.k2go_mod_matomo_size;   // ADFA-4958: curated (~114 MB, incl. MariaDB + tarball)
         if ("code_addons".equals(key)) return R.string.k2go_mod_code_addons_size;   // K2GO-99: curated (~600 MB of .cgp; grows with the add-on set)
         if ("code_assets".equals(key)) return R.string.k2go_mod_code_assets_size;   // K2GO-437: curated (~0.8 GB, release build set)
+        if ("phyphox".equals(key)) return R.string.k2go_mod_phyphox_size;   // K2GO-668: curated (APK + source tarball, about 20 MB)
         return 0;
     }
 

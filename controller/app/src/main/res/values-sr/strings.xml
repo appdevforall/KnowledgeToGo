@@ -1819,4 +1819,12 @@
     <string name="adb_notif_paired_text">Додирните да бисте се вратили у K2Go</string>
     <string name="adb_toast_pair_failed">Упаривање није успело. Проверите PIN и покушајте поново.</string>
     <string name="adb_toast_pair_error">Грешка: %1$s</string>
+    <string name="k2go_apk_update">Ажурирај APK</string>
+    <string name="k2go_apk_updating">Ажурирање APK...</string>
+    <string name="k2go_apk_update_done">APK је ажуриран</string>
+    <string name="k2go_apk_update_up_to_date">APK већ ажуриран</string>
+    <string name="k2go_apk_update_failed">Није могуће ажурирати APK</string>
+    <string name="k2go_apk_update_cancelled">Ажурирање APK је отказано</string>
+    <string name="k2go_mod_phyphox_sub">Експерименти из физике са сензорима телефона</string>
+    <string name="k2go_mod_phyphox_desc">Апликација phyphox претвара телефон у лабораторију за физику: мери помоћу сензора телефона (убрзање, звук, светлост и друго). Најновија верзија са F-Droid и њен изворни код пружају се на локалној мрежи како би уређај могао да инсталира phyphox без интернета.</string>
 </resources>

@@ -1811,4 +1811,12 @@
     <string name="adb_notif_paired_text">Ketuk untuk kembali ke K2Go</string>
     <string name="adb_toast_pair_failed">Penyandingan gagal. Periksa PIN dan coba lagi.</string>
     <string name="adb_toast_pair_error">Kesalahan: %1$s</string>
+    <string name="k2go_apk_update">Perbarui APK</string>
+    <string name="k2go_apk_updating">Memperbarui APK...</string>
+    <string name="k2go_apk_update_done">APK diperbarui</string>
+    <string name="k2go_apk_update_up_to_date">APK sudah terkini</string>
+    <string name="k2go_apk_update_failed">Tidak dapat memperbarui APK</string>
+    <string name="k2go_apk_update_cancelled">Pembaruan APK dibatalkan</string>
+    <string name="k2go_mod_phyphox_sub">Eksperimen fisika dengan sensor ponsel</string>
+    <string name="k2go_mod_phyphox_desc">Aplikasi phyphox mengubah ponsel menjadi laboratorium fisika: aplikasi ini mengukur dengan sensor ponsel (percepatan, suara, cahaya, dan lainnya). Versi terbaru dari F-Droid dan kode sumbernya disajikan di jaringan lokal agar perangkat dapat memasang phyphox tanpa internet.</string>
 </resources>

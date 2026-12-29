@@ -62,6 +62,11 @@ public final class ModuleActions {
                 R.string.k2go_code_assets_update, R.drawable.ic_refresh,
                 (act, v) -> org.appdevforall.k2go.redesign.ContentUpdaterView.mount(
                         act, v, org.appdevforall.k2go.codeassets.presentation.CodeAssetsUpdater.INSTANCE)));
+        // K2GO-668: phyphox "Update APK": the newest F-Droid version on a running box (no full module run).
+        INSTALLED.put("phyphox", new InstalledAction(
+                R.string.k2go_apk_update, R.drawable.ic_refresh,
+                (act, v) -> org.appdevforall.k2go.redesign.ContentUpdaterView.mount(
+                        act, v, org.appdevforall.k2go.phyphox.presentation.PhyphoxUpdater.INSTANCE)));
         // K2GO-422 / K2GO-449: Forgejo "Update repos", gated on live box status (manageable AND repos
         // present). The gate reads ForgejoStatusClient off the main thread. The module detail screen keeps
         // its own richer Forgejo flow (install-repos / blocked / update plus the repos opt-in); this entry

@@ -1824,4 +1824,12 @@
     <string name="adb_notif_paired_text">Palieskite, kad grįžtumėte į K2Go</string>
     <string name="adb_toast_pair_failed">Susieti nepavyko. Patikrinkite PIN kodą ir bandykite dar kartą.</string>
     <string name="adb_toast_pair_error">Klaida: %1$s</string>
+    <string name="k2go_apk_update">Atnaujinti APK</string>
+    <string name="k2go_apk_updating">Atnaujinamas APK...</string>
+    <string name="k2go_apk_update_done">APK atnaujintas</string>
+    <string name="k2go_apk_update_up_to_date">APK jau atnaujintas</string>
+    <string name="k2go_apk_update_failed">Nepavyko atnaujinti APK</string>
+    <string name="k2go_apk_update_cancelled">APK atnaujinimas atšauktas</string>
+    <string name="k2go_mod_phyphox_sub">Fizikos eksperimentai su telefono jutikliais</string>
+    <string name="k2go_mod_phyphox_desc">Programa phyphox paverčia telefoną fizikos laboratorija: ji matuoja telefono jutikliais (pagreitis, garsas, šviesa ir kt.). Naujausia F-Droid versija ir jos pradinis kodas teikiami vietiniame tinkle, kad įrenginys galėtų įdiegti phyphox be interneto.</string>
 </resources>
