@@ -24,6 +24,8 @@ import com.journeyapps.barcodescanner.ScanOptions;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import org.appdevforall.k2go.SystemStateEvaluator;
+import org.appdevforall.k2go.a11y.presentation.Fold;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import androidx.core.content.ContextCompat;
@@ -250,6 +252,8 @@ public class CloneFragment extends Fragment {
         incompatTechText = v.findViewById(R.id.k2go_rcv_incompat_techtext);
         incompatBack = v.findViewById(R.id.k2go_rcv_incompat_back);
         incompatWhy.setOnClickListener(x -> { incompatWhyOpen = !incompatWhyOpen; renderReceive(); });
+        Fold.expose(incompatWhy, () -> incompatWhyOpen);
+        Fold.expose(incompatTech, () -> incompatTechOpen);
         incompatTech.setOnClickListener(x -> { incompatTechOpen = !incompatTechOpen; renderReceive(); });
         incompatBack.setOnClickListener(x -> { incompatHostBits = -1; incompatWhyOpen = false; incompatTechOpen = false; renderReceive(); });
         progressBox = v.findViewById(R.id.k2go_clone_progress);
@@ -1218,6 +1222,7 @@ public class CloneFragment extends Fragment {
                 // after the current cycle, and that path isn't something this screen should depend on.
                 pbar.setProgressCompat(st.percent, true);
                 pStatus.setText(getString(R.string.k2go_clone_copying));
+                ProgressSpeaker.report(pStatus, "clone", null, pStatus.getText(), st.percent, false);
                 pFile.setText(st.file);
                 // K2GO-481: before the first speed report the values are empty; show no half sentence.
                 pStats.setText(st.speed.isEmpty() || st.eta.isEmpty() ? ""
@@ -1226,9 +1231,11 @@ public class CloneFragment extends Fragment {
                 setBarIndeterminate(true);
                 pStatus.setText(ph == SyncTransferState.Phase.CALCULATING ? getString(R.string.k2go_clone_calculating) : getString(R.string.k2go_clone_connecting));
                 pFile.setText(""); pStats.setText("");
+                ProgressSpeaker.report(pStatus, "clone", null, pStatus.getText(), -1, false);
             }
             return;
         }
+        if (!exitInProgress) ProgressSpeaker.forget(rcvSteps, "clone");   // no copy runs
         if (incompatHostBits >= 0) {   // ADFA-4784: not-compatible hard block, replaces the scan area
             rcvSteps.setVisibility(View.GONE); rcvCaption.setVisibility(View.GONE);
             rcvIntro.setVisibility(View.GONE); rcvNotice.setVisibility(View.GONE);
@@ -1284,12 +1291,14 @@ public class CloneFragment extends Fragment {
         if (slow) {
             if (exitDots != null) exitDots.stop();
             rcvExitStatus.setText(getString(R.string.k2go_clone_exit_slow));
+            ProgressSpeaker.report(rcvExit, "clone", null, rcvExitStatus.getText(), -1, false);
             rcvExitRescan.setVisibility(View.VISIBLE);
             rcvExitWait.setVisibility(View.VISIBLE);
         } else {
             rcvExitRescan.setVisibility(View.GONE);
             rcvExitWait.setVisibility(View.GONE);
             if (exitDots != null) exitDots.start(getString(R.string.k2go_clone_starting_service));
+            ProgressSpeaker.report(rcvExit, "clone", null, getString(R.string.k2go_clone_starting_service), -1, false);
         }
     }
 

@@ -36,10 +36,13 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.util.Snackbars;
 
 public final class ContentUpdaterView {
+
+    private static final String JOB = "update:";
 
     private ContentUpdaterView() {}
 
@@ -111,6 +114,9 @@ public final class ContentUpdaterView {
             pauseBtn.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge);
             pauseBtn.setTextColor(ContextCompat.getColor(trigger.getContext(), R.color.k2go_teal));
             pauseBtn.setPadding(hp, vp, hp, vp);
+            pauseBtn.setMinHeight(Math.round(48 * d));
+            pauseBtn.setMinWidth(Math.round(48 * d));
+            pauseBtn.setGravity(Gravity.CENTER);
             barLine.addView(pauseBtn);
         }
 
@@ -120,6 +126,9 @@ public final class ContentUpdaterView {
         cancelBtn.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge);
         cancelBtn.setTextColor(ContextCompat.getColor(trigger.getContext(), R.color.k2go_teal));
         cancelBtn.setPadding(hp, vp, hp, vp);
+        cancelBtn.setMinHeight(Math.round(48 * d));
+        cancelBtn.setMinWidth(Math.round(48 * d));
+        cancelBtn.setGravity(Gravity.CENTER);
         barLine.addView(cancelBtn);
         progress.addView(barLine);
 
@@ -178,6 +187,10 @@ public final class ContentUpdaterView {
             bar.setIndeterminate(checking);
             if (!checking && pct >= 0) bar.setProgressCompat(pct, true);
             if (u.supportsPauseResume()) pauseBtn.setText(paused ? R.string.k2go_dl_resume : R.string.k2go_dl_pause);
+            // The end is a snackbar, which TalkBack reads on its own.
+            ProgressSpeaker.report(trigger, JOB + u.titleRes(), label.getText(),
+                    u.reconnectAttempt() > 0 ? trigger.getContext().getString(R.string.k2go_retrying)
+                            : paused ? trigger.getContext().getString(R.string.k2go_dl_paused_notif) : null, pct, false);
             if (u.reconnectAttempt() > 0) {
                 statusLine.setText(R.string.k2go_retrying);
             } else if (paused) {
@@ -189,6 +202,7 @@ public final class ContentUpdaterView {
             }
         };
 
+        ProgressSpeaker.forget(trigger, JOB + u.titleRes());   // an earlier run can end while this view is closed
         trigger.addOnAttachStateChangeListener(detach);
         // the session posts its updates to the main thread, so the listener runs on main: wire it directly.
         u.setListener(render[0]);
@@ -222,6 +236,7 @@ public final class ContentUpdaterView {
 
     private static void terminal(@NonNull ContentUpdater u, @NonNull View trigger, @NonNull ViewGroup parent,
                                  @NonNull View progress, @NonNull View.OnAttachStateChangeListener detach, int msgRes) {
+        ProgressSpeaker.forget(trigger, JOB + u.titleRes());
         u.setListener(null);
         trigger.removeOnAttachStateChangeListener(detach);
         if (progress.getParent() == parent) parent.removeView(progress);

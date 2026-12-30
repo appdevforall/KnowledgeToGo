@@ -33,6 +33,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.install.presentation.InstallProgressRepository;
 import org.appdevforall.k2go.install.presentation.InstallState;
@@ -513,6 +514,10 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                         kolibriState.speedBytesPerSec(), -1));   // ADFA-4893: Kolibri keeps its indicator
         rows.addAll(started);
         rows.addAll(waiting);
+        View window = getWindow().getDecorView();
+        if (zimShown) ProgressVoice.zim(window);
+        if (booksShown) ProgressVoice.books(window);
+        if (kolibriShown) ProgressVoice.courses(window, kolibriState);
         // K2GO-423: the Forgejo seed row, after the content rows (the seed runs after the role). Shown
         // once it is imminent (module server up) or already has a session, so it does not sit as
         // "Queued" through the whole runrole while the module row already tells that story.
@@ -520,6 +525,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 && (serverObservedUp() || postInstallSeed
                     || org.appdevforall.k2go.forgejo.presentation.ForgejoSeedRepository.get().hasSession())) {
             rows.add(forgejoSeedRow());
+            ProgressVoice.forgejoSeed(window);
         }
         showRows(rows);
 
@@ -689,10 +695,14 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
             case FINISH_FAILURE:
                 cancelRedirect();
                 finishNote.setText(R.string.k2go_setup_finish_note);
+                // A run that never started has no row that can speak its failure.
+                ProgressSpeaker.report(finishNote, "run-end", null, finishNote.getText(), -1, false);
                 show(finishBtn, true); show(finishNote, true); show(runBgBtn, false);
                 show(redirect, false); show(cancel, false);
                 break;
             case RUNNING:
+                ProgressSpeaker.forget(finishNote, "run-end");
+                // fall through
             default:
                 cancelRedirect();
                 show(runBgBtn, ui.runInBackgroundVisible);
@@ -1082,6 +1092,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
         boolean failed = pipeline.mapsStartFailed() || (done && mq.failedModules.contains("maps"));
         boolean started = running || done;
 
+        if (pipeline.mapsStartFailed()) ProgressVoice.moduleStartFailed(getWindow().getDecorView(), "maps");
+        else if (started) ProgressVoice.module(getWindow().getDecorView(), "maps");
+
         LinearLayout row = rowView("maps");
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -1149,6 +1162,9 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
                 && mq.phase == ModuleQueueState.Phase.RUNNING;
         boolean done = !failed && (queueDone || mq.passed(key));
         boolean started = running || done || failed;
+
+        if (pipeline.moduleStartFailed()) ProgressVoice.moduleStartFailed(getWindow().getDecorView(), key);
+        else ProgressVoice.module(getWindow().getDecorView(), key);
 
         LinearLayout row = rowView("mod:" + key);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -1233,7 +1249,7 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
     private void scheduleRedirect() {
         if (redirectScheduled) return;
         redirectScheduled = true;
-        main.postDelayed(goHomeRunnable, REDIRECT_MS);
+        main.postDelayed(goHomeRunnable, REDIRECT_MS + ProgressSpeaker.waitMs(getWindow().getDecorView()));
     }
     private void cancelRedirect() {
         main.removeCallbacks(goHomeRunnable);

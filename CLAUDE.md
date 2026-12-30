@@ -599,6 +599,21 @@ A translated word on the OPEN / CLOSED sign of the boot animation stays inside i
 - `bootgate/presentation/SignLabelSize` measures both words and sets one smaller Lottie `TEXT_SIZE`
   when the wider word does not fit (`FitToOneLine.size`, down only). **Seam:** `LibraryActivity`.
 
+**Slice (K2GO-690): spoken progress and small controls (`org.appdevforall.k2go.a11y`)**
+TalkBack says how a long job goes, and each control has a name, a role and a 48 dp target.
+
+- `a11y/domain/ProgressMilestones` (pure JVM): the one rule of what is spoken: a change of state, then
+  25, 50 and 75 %, never each percent. A job at rest is silent the first time. Unit-tested.
+- `a11y/presentation/ProgressSpeaker`: one hidden polite live region per window. A screen calls
+  `report(view, job, name, state, percent, atRest)` at each redraw. Do not make a text or a bar that
+  changes all the time a live region. An end that the screen did not announce before uses
+  `atRest = false`. It is not `alpha` 0, and the first message waits for the window title.
+  `forget` when a job leaves, `ended` when its last message must still be spoken. Messages wait while
+  the window does not show. A screen that closes by itself waits for `waitMs`.
+- `redesign/ProgressVoice`: the words of the content and module jobs that show on two screens.
+- `CheckRow` (a row that is one check box) and `Fold` (expand and collapse). In a `RecyclerView` call
+  them at each bind: a recycled row can lose them.
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

@@ -27,6 +27,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.contentexchange.data.ShareHandshake;
 import org.appdevforall.k2go.contentexchange.domain.ShareProgress;
 import org.appdevforall.k2go.contentexchange.domain.ShareTransport;
@@ -249,9 +250,11 @@ public class ContentShareFragment extends Fragment {
         if (session.hasError()) {
             showStatus(session.errorMessage() != null
                     ? session.errorMessage() : getString(R.string.k2go_cx_share_error));
+            speakStatus();
             return;
         }
         if (session.isPreparing()) {
+            ProgressSpeaker.forget(progressBar, "share");   // a new share: its end is news
             showStatus(getString(R.string.k2go_cx_share_preparing));
             return;
         }
@@ -262,6 +265,7 @@ public class ContentShareFragment extends Fragment {
             return;
         }
         // READY: the gate exists; the QR needs the hotspot up and its address resolved.
+        ProgressSpeaker.forget(progressBar, "share");
         renderInvite();
     }
 
@@ -272,6 +276,7 @@ public class ContentShareFragment extends Fragment {
         progressBlock.setVisibility(View.VISIBLE);
         int percent = p.percent(session.totalBytes(), session.itemCount());
         progressBar.setProgressCompat(percent, true);
+        ProgressSpeaker.report(progressBar, "share", getString(R.string.k2go_cx_share_title), null, percent, false);
         String overall = getString(R.string.k2go_cx_export_overall_fmt, percent);
         long moved = p.movedBytes();
         progressDetail.setText(moved > 0
@@ -284,6 +289,12 @@ public class ContentShareFragment extends Fragment {
     /** How the share ended, in place of the stale invite (K2GO-577). */
     private void showEnded(ShareProgress p) {
         showStatus(getString(ShareSession.endedMessage(p)));
+        speakStatus();
+    }
+
+    /** An end is news also when no transfer ran. */
+    private void speakStatus() {
+        ProgressSpeaker.report(status, "share", getString(R.string.k2go_cx_share_title), status.getText(), -1, false);
     }
 
     private void renderInvite() {

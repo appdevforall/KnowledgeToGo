@@ -89,6 +89,7 @@ public final class KolibriSeedingFragment extends Fragment {
         if (bar == null || s == null) {
             return;
         }
+        org.appdevforall.k2go.redesign.ProgressVoice.courses(bar, s);
         int pct = s.overallPercent();
         bar.setProgress(Math.max(0, pct));
         percentView.setText(getString(R.string.k2go_zim_downloading_fmt, pct + "%"));
@@ -153,5 +154,11 @@ public final class KolibriSeedingFragment extends Fragment {
                 ByteFormatter.humanBytes(s.transferredBytes()),
                 ByteFormatter.humanBytes(s.totalBytes()),
                 speed, s.terminalCount(), s.size());
+    }
+
+    @Override
+    public void onStop() {
+        org.appdevforall.k2go.redesign.ProgressVoice.screenStops(this, "kolibri");
+        super.onStop();
     }
 }
