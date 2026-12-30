@@ -8,6 +8,7 @@
  */
 package org.appdevforall.k2go.a11y.presentation;
 
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.SystemClock;
@@ -113,8 +114,10 @@ public final class ProgressSpeaker extends AppCompatTextView {
     /** The time until the last waiting message is spoken; a screen that closes by itself waits for it. */
     public static long waitMs(@Nullable View anchor) {
         ProgressSpeaker s = of(anchor, false);
-        if (s == null || s.waiting.isEmpty()) return 0L;
-        return Math.max(0L, s.holdUntil - SystemClock.elapsedRealtime()) + (s.waiting.size() - 1) * HOLD_MS;
+        if (s == null || s.waiting.isEmpty() || !screenReaderRuns(s.getContext())) return 0L;
+        long first = s.getWindowVisibility() == VISIBLE
+                ? Math.max(0L, s.holdUntil - SystemClock.elapsedRealtime()) : FIRST_HOLD_MS;   // on the return
+        return first + (s.waiting.size() - 1) * HOLD_MS;
     }
 
     private void hold(long ms) {
@@ -151,6 +154,14 @@ public final class ProgressSpeaker extends AppCompatTextView {
         super.onDetachedFromWindow();
     }
 
+    /** Password managers and automation apps are accessibility services too, but they speak nothing. */
+    private static boolean screenReaderRuns(@NonNull Context ctx) {
+        AccessibilityManager am = (AccessibilityManager) ctx.getSystemService(Context.ACCESSIBILITY_SERVICE);
+        return am != null && am.isEnabled() && (am.isTouchExplorationEnabled()
+                || !am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_SPOKEN
+                        | AccessibilityServiceInfo.FEEDBACK_BRAILLE).isEmpty());
+    }
+
     /** The speaker of the window of {@code anchor}, or null when there is none and nobody listens. */
     @Nullable
     private static ProgressSpeaker of(@Nullable View anchor, boolean create) {
@@ -159,9 +170,7 @@ public final class ProgressSpeaker extends AppCompatTextView {
         if (!(content instanceof FrameLayout)) return null;   // not in a window yet: the next redraw reports
         View found = content.findViewById(R.id.k2go_progress_speaker);
         if (found instanceof ProgressSpeaker) return (ProgressSpeaker) found;
-        AccessibilityManager am = (AccessibilityManager)
-                anchor.getContext().getSystemService(Context.ACCESSIBILITY_SERVICE);
-        if (!create || am == null || !am.isEnabled()) return null;
+        if (!create || !screenReaderRuns(anchor.getContext())) return null;
         ProgressSpeaker s = new ProgressSpeaker(anchor.getContext());
         ((FrameLayout) content).addView(s, new FrameLayout.LayoutParams(1, 1));
         return s;
