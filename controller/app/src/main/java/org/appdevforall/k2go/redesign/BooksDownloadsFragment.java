@@ -116,6 +116,7 @@ public class BooksDownloadsFragment extends Fragment {
         String[] titles = BooksDownloadService.titles();
         int[] status = BooksDownloadService.status();
         int n = titles.length;
+        ProgressVoice.books(detail);
         if (n == 0) { requireActivity().getSupportFragmentManager().popBackStack(); return; }
 
         int done = 0;
@@ -163,5 +164,11 @@ public class BooksDownloadsFragment extends Fragment {
     public void onDestroyView() {
         BooksDownloadService.clearListener(onUpdate);
         super.onDestroyView();
+    }
+
+    @Override
+    public void onStop() {
+        ProgressVoice.screenStops(this, "books");
+        super.onStop();
     }
 }

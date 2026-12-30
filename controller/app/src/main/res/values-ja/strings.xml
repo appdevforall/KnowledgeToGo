@@ -1466,7 +1466,6 @@
     <string name="k2go_cx_share_stop">停止</string>
     <string name="k2go_cx_share_notif_title">コンテンツを共有中</string>
     <string name="k2go_cx_share_channel_name">コンテンツ共有</string>
-    <string name="k2go_cx_toggle_group">項目を表示または非表示</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi で受信</string>
     <string name="k2go_cx_receive_title">コンテンツを受信</string>
@@ -1805,4 +1804,7 @@
     <string name="adb_notif_paired_text">タップして K2Go に戻る</string>
     <string name="adb_toast_pair_failed">ペア設定に失敗しました。PIN を確認して、もう一度お試しください。</string>
     <string name="adb_toast_pair_error">エラー: %1$s</string>
+    <string name="k2go_card_more_options">%1$sのその他のオプション</string>
+    <string name="k2go_copy_field">%1$sをコピー</string>
+    <string name="terminal_handle_lock_action">ターミナルをロックまたはロック解除</string>
 </resources>

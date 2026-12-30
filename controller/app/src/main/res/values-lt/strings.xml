@@ -1482,7 +1482,6 @@
     <string name="k2go_cx_share_stop">Stabdyti</string>
     <string name="k2go_cx_share_notif_title">Bendrinamas turinys</string>
     <string name="k2go_cx_share_channel_name">Turinio bendrinimas</string>
-    <string name="k2go_cx_toggle_group">Rodyti arba slėpti elementus</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Gauti per Wi-Fi</string>
     <string name="k2go_cx_receive_title">Gauti turinį</string>
@@ -1824,4 +1823,7 @@
     <string name="adb_notif_paired_text">Palieskite, kad grįžtumėte į K2Go</string>
     <string name="adb_toast_pair_failed">Susieti nepavyko. Patikrinkite PIN kodą ir bandykite dar kartą.</string>
     <string name="adb_toast_pair_error">Klaida: %1$s</string>
+    <string name="k2go_card_more_options">Daugiau parinkčių: %1$s</string>
+    <string name="k2go_copy_field">Kopijuoti: %1$s</string>
+    <string name="terminal_handle_lock_action">Užrakinti arba atrakinti terminalą</string>
 </resources>

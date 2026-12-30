@@ -4,7 +4,7 @@
      the text with the same parser as a scan (merge: lands in the host's vertical LinearLayout). -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <TextView android:id="@+id/k2go_code_showpaste" android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView android:id="@+id/k2go_code_showpaste" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
         android:layout_marginTop="12dp" android:padding="8dp" android:gravity="center" android:text="@string/k2go_clone_scan_enter_text"
         android:textColor="@color/k2go_teal"
         android:textAppearance="@style/TextAppearance.K2Go.Label" android:clickable="true" android:focusable="true" android:visibility="gone" />

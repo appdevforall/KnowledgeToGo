@@ -338,6 +338,7 @@ public final class ModuleActionSheet {
         if (chevron) {
             TextView chev = new TextView(ctx);
             chev.setText("›");
+            chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             chev.setTextSize(18);
             chev.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_muted));
             row.addView(chev);

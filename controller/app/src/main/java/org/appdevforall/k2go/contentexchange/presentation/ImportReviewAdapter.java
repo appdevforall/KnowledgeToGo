@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.checkbox.MaterialCheckBox;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.contentexchange.domain.GroupSelection;
 
 import java.util.ArrayList;
@@ -241,14 +242,12 @@ final class ImportReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             root.setLayoutParams(fullWidth(px(ctx, 16), px(ctx, 8)));
 
             checkBox = new MaterialCheckBox(ctx);
-            checkBox.setContentDescription(ctx.getString(R.string.k2go_cx_select_group));
-            // Same 40dp leading slot as the item rows, so the group box sits above the item boxes.
+            // Same 48dp leading slot as the item rows, so the group box sits above the item boxes.
             FrameLayout slot = new FrameLayout(ctx);
             FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
             clp.gravity = Gravity.CENTER;
             slot.addView(checkBox, clp);
-            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 40), -2);
-            slotLp.rightMargin = px(ctx, 4);
+            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 48), -2);
             root.addView(slot, slotLp);
 
             name = text(ctx, com.google.android.material.R.style.TextAppearance_Material3_TitleMedium, R.color.k2go_ink);
@@ -270,6 +269,8 @@ final class ImportReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         void bind(GroupRow row) {
             boundApp = row.app;
             name.setText(row.name);
+            checkBox.setContentDescription(android.text.TextUtils.join(", ", new CharSequence[]{
+                    row.name, checkBox.getContext().getString(R.string.k2go_cx_select_group)}));
             meta.setText(row.meta);
             // A group with nothing selectable (all same-version / no-app) gets a disabled box, not a
             // live control that does nothing when tapped.
@@ -306,8 +307,7 @@ final class ImportReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
             clp.gravity = Gravity.CENTER;
             slot.addView(checkBox, clp);
-            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 40), -2);
-            slotLp.rightMargin = px(ctx, 4);
+            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 48), -2);
             row.addView(slot, slotLp);
 
             LinearLayout texts = new LinearLayout(ctx);
@@ -338,6 +338,8 @@ final class ImportReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         }
 
         void bind(ItemRow row) {
+            // At each bind: RecyclerView can drop the delegate of a row that it recycles.
+            CheckRow.expose(itemView, checkBox);
             boundIndex = row.index;
             title.setText(row.title);
             size.setText(row.size);

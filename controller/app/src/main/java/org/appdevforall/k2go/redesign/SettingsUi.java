@@ -53,6 +53,7 @@ public final class SettingsUi {
         if (onClick != null) {
             TextView chev = new TextView(c);
             chev.setText("›");
+            chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             chev.setTextSize(18);
             chev.setTextColor(ContextCompat.getColor(c, R.color.k2go_muted));
             row.addView(chev);
@@ -89,6 +90,7 @@ public final class SettingsUi {
 
         TextView chev = new TextView(c);
         chev.setText("▾");
+        chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         chev.setTextColor(ContextCompat.getColor(c, R.color.k2go_teal));
         chev.setTextSize(18);
         box.addView(chev);

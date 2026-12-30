@@ -447,5 +447,8 @@ public class UpdateController {
             default:
                 break;
         }
+        // K2GO-690: spoken in the window of the dialog.
+        org.appdevforall.k2go.a11y.presentation.ProgressSpeaker.report(status, "ota", null,
+                status == null ? null : status.getText(), determinate ? s.percent : -1, false);
     }
 }

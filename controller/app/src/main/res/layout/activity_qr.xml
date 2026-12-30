@@ -36,7 +36,7 @@
                     android:layout_toStartOf="@+id/btn_flip_qr"
                     android:text="@string/qr_title_wifi"
                     android:textColor="@color/text_primary"
-                    android:textSize="22sp"
+                    android:textAppearance="@style/TextAppearance.K2Go.Title"
                     android:textStyle="bold" />
 
                 <ImageButton
@@ -60,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:text="http://---"
                 android:textColor="@color/text_secondary"
-                android:textSize="16sp"
+                android:textAppearance="@style/TextAppearance.K2Go.Body"
                 android:layout_marginBottom="16dp" />
 
             <ImageView

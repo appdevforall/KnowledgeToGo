@@ -15,15 +15,13 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.view.AccessibilityDelegateCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
 
 import org.appdevforall.k2go.BuildConfig;
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.Fold;
 import org.appdevforall.k2go.deviceinfo.data.BuildDeviceAbiProvider;
 import org.appdevforall.k2go.deviceinfo.domain.GetDeviceArchUseCase;
 import org.appdevforall.k2go.feedback.data.FeedbackButtonPrefs;
@@ -66,27 +64,7 @@ public class FeedbackFragment extends Fragment {
         MaterialButton more = v.findViewById(R.id.feedback_more);
         showMore(more, moreBox, !button.isShown());
         more.setOnClickListener(x -> toggleMore(more, moreBox, moreBox.getVisibility() != View.VISIBLE));
-        // TalkBack says "expanded" or "collapsed" from these standard actions, in the user's language.
-        ViewCompat.setAccessibilityDelegate(more, new AccessibilityDelegateCompat() {
-            @Override
-            public void onInitializeAccessibilityNodeInfo(@NonNull View host,
-                                                          @NonNull AccessibilityNodeInfoCompat info) {
-                super.onInitializeAccessibilityNodeInfo(host, info);
-                info.addAction(moreBox.getVisibility() == View.VISIBLE
-                        ? AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_COLLAPSE
-                        : AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_EXPAND);
-            }
-
-            @Override
-            public boolean performAccessibilityAction(@NonNull View host, int action, Bundle args) {
-                if (action == AccessibilityNodeInfoCompat.ACTION_EXPAND
-                        || action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE) {
-                    toggleMore(more, moreBox, action == AccessibilityNodeInfoCompat.ACTION_EXPAND);
-                    return true;
-                }
-                return super.performAccessibilityAction(host, action, args);
-            }
-        });
+        Fold.expose(more, () -> moreBox.getVisibility() == View.VISIBLE);
 
         Spinner category = v.findViewById(R.id.feedback_category);
         EditText message = v.findViewById(R.id.feedback_message);
