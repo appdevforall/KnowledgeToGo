@@ -1478,7 +1478,6 @@
     <string name="k2go_cx_share_stop">Заустави</string>
     <string name="k2go_cx_share_notif_title">Дељење садржаја</string>
     <string name="k2go_cx_share_channel_name">Дељење садржаја</string>
-    <string name="k2go_cx_toggle_group">Прикажи или сакриј ставке</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Прими преко Wi-Fi</string>
     <string name="k2go_cx_receive_title">Прими садржај</string>
@@ -1819,4 +1818,7 @@
     <string name="adb_notif_paired_text">Додирните да бисте се вратили у K2Go</string>
     <string name="adb_toast_pair_failed">Упаривање није успело. Проверите PIN и покушајте поново.</string>
     <string name="adb_toast_pair_error">Грешка: %1$s</string>
+    <string name="k2go_card_more_options">Више опција за %1$s</string>
+    <string name="k2go_copy_field">Копирај: %1$s</string>
+    <string name="terminal_handle_lock_action">Закључај или откључај терминал</string>
 </resources>

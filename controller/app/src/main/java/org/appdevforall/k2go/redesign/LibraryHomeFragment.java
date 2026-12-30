@@ -518,7 +518,7 @@ public class LibraryHomeFragment extends Fragment {
             menu.setImageResource(R.drawable.ic_more_vert);
             menu.setColorFilter(ContextCompat.getColor(ctx, R.color.k2go_muted));
             menu.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-            menu.setContentDescription(getString(R.string.k2go_sheet_more));
+            menu.setContentDescription(getString(R.string.k2go_card_more_options, m.title));
             menu.setClickable(true); menu.setFocusable(true);
             menu.setOnClickListener(v -> { dlg.dismiss(); openSheet(m); });
             LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dpx(48), dpx(48));
@@ -526,6 +526,7 @@ public class LibraryHomeFragment extends Fragment {
             rowv.addView(menu, mlp);
             TextView chev = new TextView(ctx);
             chev.setText("›"); chev.setTextSize(18);
+            chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             chev.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_muted));
             LinearLayout.LayoutParams cvlp = new LinearLayout.LayoutParams(-2, -2);
             cvlp.leftMargin = dpx(8);
@@ -818,6 +819,11 @@ public class LibraryHomeFragment extends Fragment {
         return true;
     }
 
+    /** Write a status only when it changes: a screen reader speaks each write of the text it stands on. */
+    private static void show(TextView status, String text) {
+        if (!text.contentEquals(status.getText())) status.setText(text);
+    }
+
     private void setHeader(int h) {
         if (homeStatus == null) return;
         boolean becameReady = (h == H_READY || h == H_READY_EMPTY)
@@ -858,7 +864,7 @@ public class LibraryHomeFragment extends Fragment {
             case H_DAMAGED:     text = getString(R.string.k2go_home_damaged);     dotColor = R.color.k2go_clay;  break;
             default:            text = getString(R.string.k2go_starting_library); dotColor = R.color.k2go_amber; break;
         }
-        homeStatus.setText(text);
+        show(homeStatus, text);
         if (homeStatusDot != null) tint(homeStatusDot, dotColor);
 
         // ADFA-5061: the trailing slot. Two states offer an action and get a button; one is the
@@ -905,7 +911,7 @@ public class LibraryHomeFragment extends Fragment {
         // K2GO-445: the group tile shows a member count, not a run-state (no dot).
         if (CODE_DEV.equals(c.endpoint)) {
             c.dot.setVisibility(View.GONE);
-            c.status.setText(getString(R.string.k2go_code_dev_count, codeDevMembers.size()));
+            show(c.status, getString(R.string.k2go_code_dev_count, codeDevMembers.size()));
             c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
             return;
         }
@@ -918,11 +924,11 @@ public class LibraryHomeFragment extends Fragment {
             default:    dotColor = R.color.k2go_muted; textColor = R.color.k2go_muted; label = getString(R.string.k2go_card_not_installed); break;
         }
         tint(c.dot, dotColor);
-        c.status.setText(label);
+        show(c.status, label);
         c.status.setTextColor(ContextCompat.getColor(requireContext(), textColor));
         if (st != GREEN && isScheduled(c)) {   // ADFA-4958
             tint(c.dot, R.color.k2go_teal);
-            c.status.setText(getString(R.string.k2go_state_scheduled));
+            show(c.status, getString(R.string.k2go_state_scheduled));
             c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_teal));
         }
         // ADFA-5061: content in flight for this card wins over whatever the probe said, and
@@ -946,7 +952,7 @@ public class LibraryHomeFragment extends Fragment {
         // entirely ("this screen is not final yet").
         if (contentInFlight(c)) {
             tint(c.dot, R.color.k2go_leaf);
-            c.status.setText(getString(R.string.k2go_card_adding));
+            show(c.status, getString(R.string.k2go_card_adding));
             c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_leaf));
         }
         // ADFA-5061: stopped, not connecting. When the box is not answering, every card sat in
@@ -971,7 +977,7 @@ public class LibraryHomeFragment extends Fragment {
                 && PlatformEvidence.last(c.endpoint) != PlatformPresence.Evidence.ABSENT
                 && !org.appdevforall.k2go.system.data.SystemFactsReader.serverAnswering()) {
             tint(c.dot, R.color.k2go_amber);
-            c.status.setText(getString(R.string.k2go_card_stopped));
+            show(c.status, getString(R.string.k2go_card_stopped));
             c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_amber_text));
         }
     }

@@ -26,23 +26,23 @@
             android:text="@string/k2go_clone_subtitle" android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="@color/k2go_muted" />
 
         <!-- ADFA-4785: intent fork replaces the persistent Send/Receive toggle. -->
-        <TextView android:id="@+id/k2go_clone_back" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        <TextView android:id="@+id/k2go_clone_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical"
             android:layout_marginTop="4dp" android:padding="4dp" android:text="@string/k2go_back_link" android:textColor="@color/k2go_teal"
             android:textAppearance="?attr/textAppearanceBodyLarge" android:clickable="true" android:focusable="true" android:visibility="gone" />
 
         <LinearLayout android:id="@+id/k2go_clone_tabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
             android:layout_marginTop="16dp" android:background="@drawable/k2go_card_bg" android:padding="4dp">
-            <TextView android:id="@+id/k2go_clone_send" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="8dp"
+            <TextView android:id="@+id/k2go_clone_send" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp"
                 android:gravity="center" android:text="@string/k2go_send" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" />
-            <TextView android:id="@+id/k2go_clone_receive" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="8dp"
+            <TextView android:id="@+id/k2go_clone_receive" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp"
                 android:gravity="center" android:text="@string/k2go_receive" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" />
         </LinearLayout>
 
         <LinearLayout android:id="@+id/k2go_clone_net" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
             android:layout_marginTop="10dp" android:background="@drawable/k2go_card_bg" android:padding="4dp" android:visibility="gone">
-            <TextView android:id="@+id/k2go_clone_hotspot" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="8dp"
+            <TextView android:id="@+id/k2go_clone_hotspot" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp"
                 android:gravity="center" android:text="@string/k2go_hotspot" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" />
-            <TextView android:id="@+id/k2go_clone_wifi" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="8dp"
+            <TextView android:id="@+id/k2go_clone_wifi" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp"
                 android:gravity="center" android:text="@string/k2go_wifi" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" />
         </LinearLayout>
         <!-- K2GO-576: Wi-Fi and USB cable status rows -->
@@ -248,11 +248,11 @@
                 android:orientation="vertical" android:gravity="center" android:layout_marginTop="16dp" android:visibility="gone">
                 <TextView android:id="@+id/k2go_rcv_exit_status" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:gravity="center" android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="@color/k2go_teal" />
-                <TextView android:id="@+id/k2go_rcv_exit_rescan" android:layout_width="match_parent" android:layout_height="wrap_content"
+                <TextView android:id="@+id/k2go_rcv_exit_rescan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
                     android:layout_marginTop="12dp" android:padding="8dp" android:gravity="center" android:text="@string/k2go_clone_exit_rescan" android:drawableEnd="@drawable/ic_chevron_right" app:drawableTint="@color/k2go_muted" android:drawablePadding="6dp"
                     android:textColor="@color/k2go_teal" android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:clickable="true" android:focusable="true" android:visibility="gone" />
-                <TextView android:id="@+id/k2go_rcv_exit_wait" android:layout_width="match_parent" android:layout_height="wrap_content"
+                <TextView android:id="@+id/k2go_rcv_exit_wait" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
                     android:padding="8dp" android:gravity="center" android:text="@string/k2go_clone_exit_keep_waiting"
                     android:textColor="@color/k2go_muted" android:textAppearance="?attr/textAppearanceBodySmall"
                     android:clickable="true" android:focusable="true" android:visibility="gone" />
@@ -335,7 +335,7 @@
                             android:text="@string/k2go_clone_what_to_do" android:textStyle="bold" android:textColor="@color/k2go_warn_ink" android:textAppearance="?attr/textAppearanceBodyMedium" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"
                             android:text="@string/k2go_clone_get_version_note" android:textColor="@color/k2go_warn_ink" android:textAppearance="?attr/textAppearanceBodySmall" />
-                        <TextView android:id="@+id/k2go_rcv_incompat_why" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        <TextView android:id="@+id/k2go_rcv_incompat_why" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical"
                             android:layout_marginTop="10dp" android:text="@string/k2go_clone_why_incompat" android:textStyle="bold" android:textColor="#8A5A00"
                             android:textAppearance="?attr/textAppearanceBodyMedium" android:clickable="true" android:focusable="true" />
                         <TextView android:id="@+id/k2go_rcv_incompat_whytext" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -345,14 +345,14 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView android:id="@+id/k2go_rcv_incompat_tech" android:layout_width="match_parent" android:layout_height="wrap_content"
+                <TextView android:id="@+id/k2go_rcv_incompat_tech" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
                     android:layout_marginTop="12dp" android:padding="8dp" android:gravity="center" android:text="@string/k2go_clone_technical_details"
                     android:textColor="@color/k2go_muted" android:textAppearance="?attr/textAppearanceBodySmall" android:clickable="true" android:focusable="true" />
                 <TextView android:id="@+id/k2go_rcv_incompat_techtext" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:padding="12dp" android:background="@drawable/k2go_card_bg" android:fontFamily="monospace" android:visibility="gone"
                     android:textColor="@color/k2go_muted" android:textAppearance="?attr/textAppearanceBodySmall" />
 
-                <TextView android:id="@+id/k2go_rcv_incompat_back" android:layout_width="match_parent" android:layout_height="wrap_content"
+                <TextView android:id="@+id/k2go_rcv_incompat_back" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
                     android:layout_marginTop="12dp" android:padding="8dp" android:gravity="center" android:text="@string/k2go_clone_scan_different"
                     android:textColor="@color/k2go_teal" android:textAppearance="?attr/textAppearanceBodyMedium" android:clickable="true" android:focusable="true" />
             </LinearLayout>

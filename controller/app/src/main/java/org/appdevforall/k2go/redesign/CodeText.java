@@ -27,6 +27,7 @@ import androidx.core.util.Consumer;
 import com.journeyapps.barcodescanner.ScanOptions;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.Fold;
 import org.appdevforall.k2go.util.Snackbars;
 
 public final class CodeText {
@@ -108,6 +109,7 @@ public final class CodeText {
                 expanded = !expanded;
                 apply();
             });
+            Fold.expose(toggle, () -> expanded);
             root.findViewById(R.id.k2go_code_use).setOnClickListener(v -> {
                 String text = field.getText().toString().trim();
                 if (text.isEmpty()) {

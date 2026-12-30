@@ -31,7 +31,6 @@
             android:layout_height="48dp"
             android:background="#111111"
             android:contentDescription="@string/terminal_channel_name"
-            android:clickable="true"
             android:focusable="true">
 
             <LinearLayout

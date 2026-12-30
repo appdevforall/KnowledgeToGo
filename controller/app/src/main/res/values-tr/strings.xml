@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Durdur</string>
     <string name="k2go_cx_share_notif_title">İçerik paylaşılıyor</string>
     <string name="k2go_cx_share_channel_name">İçerik paylaşımı</string>
-    <string name="k2go_cx_toggle_group">Öğeleri göster veya gizle</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi ile al</string>
     <string name="k2go_cx_receive_title">İçeriği al</string>
@@ -1805,4 +1804,7 @@
     <string name="adb_notif_paired_text">K2Go\'ya dönmek için dokunun</string>
     <string name="adb_toast_pair_failed">Eşleme başarısız oldu. PIN\'i kontrol edip tekrar deneyin.</string>
     <string name="adb_toast_pair_error">Hata: %1$s</string>
+    <string name="k2go_card_more_options">%1$s için diğer seçenekler</string>
+    <string name="k2go_copy_field">%1$s: kopyala</string>
+    <string name="terminal_handle_lock_action">Terminali kilitle veya kilidini aç</string>
 </resources>

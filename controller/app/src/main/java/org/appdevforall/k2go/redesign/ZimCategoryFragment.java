@@ -33,6 +33,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import org.appdevforall.k2go.InstallationPlanner;
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
 import org.appdevforall.k2go.zimsearch.domain.ZimFile;
@@ -374,6 +375,7 @@ public class ZimCategoryFragment extends Fragment {
         cb.setClickable(false);
         cb.setFocusable(false);
         top.addView(cb);
+        CheckRow.expose(content, cb);
 
         TextView name = new TextView(requireContext());
         name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);

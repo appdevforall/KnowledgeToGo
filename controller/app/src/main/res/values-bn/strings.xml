@@ -1478,7 +1478,6 @@
     <string name="k2go_cx_share_stop">বন্ধ করুন</string>
     <string name="k2go_cx_share_notif_title">কন্টেন্ট শেয়ার করা হচ্ছে</string>
     <string name="k2go_cx_share_channel_name">কন্টেন্ট শেয়ারিং</string>
-    <string name="k2go_cx_toggle_group">আইটেম দেখান বা লুকান</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi এর মাধ্যমে গ্রহণ করুন</string>
     <string name="k2go_cx_receive_title">কনটেন্ট গ্রহণ করুন</string>
@@ -1818,4 +1817,7 @@
     <string name="adb_notif_paired_text">K2Go-তে ফিরতে ট্যাপ করুন</string>
     <string name="adb_toast_pair_failed">পেয়ারিং ব্যর্থ হয়েছে। PIN যাচাই করে আবার চেষ্টা করুন।</string>
     <string name="adb_toast_pair_error">ত্রুটি: %1$s</string>
+    <string name="k2go_card_more_options">%1$s-এর জন্য আরও বিকল্প</string>
+    <string name="k2go_copy_field">%1$s কপি করুন</string>
+    <string name="terminal_handle_lock_action">টার্মিনাল লক বা আনলক করুন</string>
 </resources>

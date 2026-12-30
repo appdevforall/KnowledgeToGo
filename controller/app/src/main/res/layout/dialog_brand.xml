@@ -50,7 +50,7 @@
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
                         android:textColor="@color/dash_text_primary"
-                        android:textSize="18sp"
+                        android:textAppearance="@style/TextAppearance.K2Go.Title"
                         android:textStyle="bold"
                         android:visibility="gone" />
                 </LinearLayout>
@@ -62,7 +62,7 @@
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="4dp"
                     android:textColor="@color/dash_text_secondary"
-                    android:textSize="14sp"
+                    android:textAppearance="@style/TextAppearance.K2Go.Label"
                     android:visibility="gone" />
 
                 <FrameLayout

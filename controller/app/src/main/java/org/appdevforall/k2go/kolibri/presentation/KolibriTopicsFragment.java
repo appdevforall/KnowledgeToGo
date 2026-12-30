@@ -33,6 +33,7 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.kolibri.domain.Channel;
 import org.appdevforall.k2go.kolibri.domain.PickedSubtrees;
 import org.appdevforall.k2go.kolibri.domain.TopicNode;
@@ -377,6 +378,7 @@ public final class KolibriTopicsFragment extends Fragment {
         cb.setClickable(false);
         cb.setFocusable(false);
         top.addView(cb);
+        CheckRow.expose(content, cb);
 
         final TextView name = new TextView(requireContext());
         name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
@@ -402,10 +404,11 @@ public final class KolibriTopicsFragment extends Fragment {
             ImageView chevron = new ImageView(requireContext());
             chevron.setImageResource(R.drawable.ic_chevron_right);
             chevron.setColorFilter(ContextCompat.getColor(requireContext(), R.color.k2go_teal));
-            chevron.setContentDescription(getString(R.string.k2go_kolibri_open_topic));
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(px(40), px(40));
+            chevron.setContentDescription(android.text.TextUtils.join(", ",
+                    new CharSequence[]{node.title(), getString(R.string.k2go_kolibri_open_topic)}));
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(px(48), px(48));
             clp.leftMargin = px(4);
-            chevron.setPadding(px(8), px(8), px(8), px(8));
+            chevron.setPadding(px(12), px(12), px(12), px(12));
             chevron.setOnClickListener(x -> treeVm.enter(node));
             top.addView(chevron, clp);
         }

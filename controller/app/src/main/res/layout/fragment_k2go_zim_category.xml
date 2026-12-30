@@ -31,6 +31,9 @@
                     android:id="@+id/k2go_zc_back"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
                     android:padding="4dp"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="@color/k2go_teal" />
@@ -96,6 +99,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
+                    android:minHeight="48dp"
                     android:padding="12dp"
                     android:background="@drawable/k2go_card_bg"
                     android:inputType="text"

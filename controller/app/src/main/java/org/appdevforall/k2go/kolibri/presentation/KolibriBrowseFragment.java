@@ -35,6 +35,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.applang.data.ContentLanguage;
 import org.appdevforall.k2go.kolibri.domain.Channel;
 import org.appdevforall.k2go.redesign.K2GoFilterChip;
@@ -325,6 +326,7 @@ public final class KolibriBrowseFragment extends Fragment {
         cb.setClickable(false);
         cb.setFocusable(false);
         top.addView(cb);
+        CheckRow.expose(content, cb);
 
         final TextView name = new TextView(requireContext());
         name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
@@ -357,9 +359,10 @@ public final class KolibriBrowseFragment extends Fragment {
         ImageView chevron = new ImageView(requireContext());
         chevron.setImageResource(R.drawable.ic_chevron_right);
         chevron.setColorFilter(ContextCompat.getColor(requireContext(), R.color.k2go_teal));
-        chevron.setContentDescription(getString(R.string.k2go_kolibri_choose_topics));
-        chevron.setPadding(px(8), px(8), px(8), px(8));
-        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(px(40), px(40));
+        chevron.setContentDescription(android.text.TextUtils.join(", ",
+                new CharSequence[]{c.name(), getString(R.string.k2go_kolibri_choose_topics)}));
+        chevron.setPadding(px(12), px(12), px(12), px(12));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(px(48), px(48));
         clp.leftMargin = px(4);
         chevron.setOnClickListener(x -> openTopics(c));
         top.addView(chevron, clp);
