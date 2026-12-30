@@ -923,13 +923,8 @@ public class LibraryHomeFragment extends Fragment {
             case RED:   dotColor = R.color.k2go_clay; textColor = R.color.k2go_clay; label = getString(R.string.k2go_card_unavailable); break;
             default:    dotColor = R.color.k2go_muted; textColor = R.color.k2go_muted; label = getString(R.string.k2go_card_not_installed); break;
         }
-        tint(c.dot, dotColor);
-        show(c.status, label);
-        c.status.setTextColor(ContextCompat.getColor(requireContext(), textColor));
         if (st != GREEN && isScheduled(c)) {   // ADFA-4958
-            tint(c.dot, R.color.k2go_teal);
-            show(c.status, getString(R.string.k2go_state_scheduled));
-            c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_teal));
+            dotColor = R.color.k2go_teal; textColor = R.color.k2go_teal; label = getString(R.string.k2go_state_scheduled);
         }
         // ADFA-5061: content in flight for this card wins over whatever the probe said, and
         // it applies whether the probe answered or not.
@@ -951,9 +946,7 @@ public class LibraryHomeFragment extends Fragment {
         // was only chosen here by copying the header, where amber means something else
         // entirely ("this screen is not final yet").
         if (contentInFlight(c)) {
-            tint(c.dot, R.color.k2go_leaf);
-            show(c.status, getString(R.string.k2go_card_adding));
-            c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_leaf));
+            dotColor = R.color.k2go_leaf; textColor = R.color.k2go_leaf; label = getString(R.string.k2go_card_adding);
         }
         // ADFA-5061: stopped, not connecting. When the box is not answering, every card sat in
         // amber saying "Connecting" — a claim about an attempt that is not happening, and the
@@ -976,10 +969,12 @@ public class LibraryHomeFragment extends Fragment {
         if (systemInstalled
                 && PlatformEvidence.last(c.endpoint) != PlatformPresence.Evidence.ABSENT
                 && !org.appdevforall.k2go.system.data.SystemFactsReader.serverAnswering()) {
-            tint(c.dot, R.color.k2go_amber);
-            show(c.status, getString(R.string.k2go_card_stopped));
-            c.status.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_amber_text));
+            dotColor = R.color.k2go_amber; textColor = R.color.k2go_amber_text; label = getString(R.string.k2go_card_stopped);
         }
+        // One write, after the overrides: see show().
+        tint(c.dot, dotColor);
+        show(c.status, label);
+        c.status.setTextColor(ContextCompat.getColor(requireContext(), textColor));
     }
 
     /**
