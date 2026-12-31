@@ -88,6 +88,19 @@ public class PortalActivity extends AppCompatActivity
     // HTML5 <video> fullscreen for the content WebView (Kolibri, Kiwix, ...): the player-provided view,
     // its callback, and the orientation to restore when leaving fullscreen.
     private View customView;
+    // Android 16 (targetSdk 36) no longer calls onBackPressed(): Back reaches the app only through
+    // this callback. It is on only while Back has a step inside the viewer, so the first page exits.
+    private final androidx.activity.OnBackPressedCallback backInViewer =
+            new androidx.activity.OnBackPressedCallback(false) {
+                @Override
+                public void handleOnBackPressed() {
+                    if (customView != null) {   // in video fullscreen: exit it first, do not leave the viewer
+                        hideVideoFullscreen();
+                    } else if (webView != null && webView.canGoBack()) {
+                        webView.goBack();
+                    }
+                }
+            };
     private android.webkit.WebChromeClient.CustomViewCallback customViewCallback;
     private int savedOrientation;
 
@@ -125,6 +138,7 @@ public class PortalActivity extends AppCompatActivity
 
         // 1. Basic WebView configuration
         webView = findViewById(R.id.myWebView);
+        getOnBackPressedDispatcher().addCallback(this, backInViewer);
         // ADFA-5051 follow-up: start each cold launch with a clean WebView cache so a stale copy of the
         // box's served JS (e.g. the /maps/ page that drives the FQR controls) can't break in-page
         // features — offline users can't just know to tap Reload. The box is on the local hotspot, so
@@ -224,6 +238,12 @@ public class PortalActivity extends AppCompatActivity
         });
 
         webView.setWebViewClient(new ResilientWebViewClient() {
+            @Override
+            public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+                super.doUpdateVisitedHistory(view, url, isReload);
+                updateBackInViewer();
+            }
+
             @Override
             protected void onRendererGone(boolean crashed) {
                 // K2GO-419: the content WebView (Kiwix/Kolibri/maps/Forgejo) is the highest-exposure
@@ -363,6 +383,7 @@ public class PortalActivity extends AppCompatActivity
                 wic.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
                 getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+                updateBackInViewer();
             }
 
             @Override
@@ -598,17 +619,12 @@ public class PortalActivity extends AppCompatActivity
         getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setRequestedOrientation(savedOrientation);
         if (customViewCallback != null) { customViewCallback.onCustomViewHidden(); customViewCallback = null; }
+        updateBackInViewer();
     }
 
-    @Override
-    public void onBackPressed() {
-        if (customView != null) {   // in video fullscreen: exit it first, do not leave the viewer
-            hideVideoFullscreen();
-        } else if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+    /** Back stays in the viewer while a video is fullscreen or the page has history. */
+    private void updateBackInViewer() {
+        backInViewer.setEnabled(customView != null || (webView != null && webView.canGoBack()));
     }
 
     @Override
