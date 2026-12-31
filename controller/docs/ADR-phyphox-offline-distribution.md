@@ -72,7 +72,7 @@ Status: Accepted.
 2. **Card.** Settings > Module management shows a phyphox card. Install runs the role with
    `runrole`, as for every module. The icon is a generic Material glyph, not the phyphox logo.
 3. **Update APK.** On a box where phyphox is installed, the card has the action "Update APK". It
-   starts the dash-node job `phyphox` (dash-node 1.7.3), which runs `fetch_phyphox.py` of the role
+   starts the dash-node job `phyphox` (dash-node 1.7.4), which runs `fetch_phyphox.py` of the role
    with the box running: no box stop and no full role run. The job shows progress (each file is
    an equal part) and supports pause, resume, cancel and retry. Pause and cancel stop the script;
    the served version comes back from `files.old` when the script stopped during the swap.
@@ -81,8 +81,8 @@ Status: Accepted.
 
 Known limits:
 
-- On a dash-node older than 1.7.3, "Update APK" fails with "Could not update the APK", as the
-  code-assets update does on an old dash-node. The card install does not need dash-node.
+- On a dash-node older than 1.7.4, "Update phyphox" updates dash-node first, then phyphox, from
+  one tap (`DashNodeRequirement`, the K2GO-682 rule). The card install does not need dash-node.
 - A box baked before the phyphox role cannot install it from the card (the role is not in the
   box), the same as the other roles that the repo adds to IIAB (code_addons, code_assets).
 

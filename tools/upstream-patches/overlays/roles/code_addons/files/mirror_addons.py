@@ -39,9 +39,10 @@ the garden publishes (see the appdevforall/addons garden, tools/addons):
     and downloads nothing.
 
 This is the shared mechanism for the add-ons offline gallery (K2GO-99). The
-Ansible role calls it at bake time (no --reuse-from, a full mirror); dash-node
-re-runs it in-server with --reuse-from for the online update. See
-controller/docs/ADR-addons-offline-gallery.md.
+Ansible role calls it with --serve (a full mirror into "<serve>.new", then the
+swap); dash-node runs the plan, aria2, --finalize-only and --swap steps for the
+online update. See controller/docs/ADR-addons-offline-gallery.md and
+controller/docs/ADR-K2GO-682-script-owns-the-swap.md.
 """
 
 import argparse
@@ -601,13 +602,75 @@ def finalize(serve_base, out):
     return not problems
 
 
+# K2GO-682: the stage folder and the swap belong to the script, so the role run and the live job
+# replace the served folder in the same way. The new tree is built in "<serve>.new"; the swap moves the
+# served tree to "<serve>.old", moves the stage in, and removes the old tree. A failure at any step
+# leaves the old files served.
+def stage_of(serve):
+    return Path(f"{Path(serve)}.new")
+
+
+def restore_served(serve):
+    """A process that stopped between the two renames of a swap left no served tree, only
+    "<serve>.old": put it back."""
+    serve, old = Path(serve), Path(f"{serve}.old")
+    if not serve.exists() and old.is_dir():
+        old.rename(serve)
+
+
+def swap(serve):
+    """Put the staged tree "<serve>.new" in place of the served tree "<serve>"."""
+    serve = Path(serve)
+    stage, old = stage_of(serve), Path(f"{serve}.old")
+    restore_served(serve)
+    if not stage.is_dir():
+        raise MirrorError(f"nothing staged in {stage}")
+    for leftover in [stage / ".aria2-input", *stage.rglob("*.aria2")]:
+        leftover.unlink(missing_ok=True)
+    shutil.rmtree(old, ignore_errors=True)
+    if serve.exists():
+        serve.rename(old)
+    try:
+        stage.rename(serve)
+    except OSError:
+        if not serve.exists() and old.is_dir():
+            old.rename(serve)
+        raise
+    shutil.rmtree(old, ignore_errors=True)
+    print(f"swapped {stage} -> {serve}")
+
+
+def mirror_and_swap(source_base, serve_base, serve, limit_large=0, verbose=True, retry_wait=0):
+    """K2GO-682: the role run. Mirror into "<serve>.new" with the served tree as the reuse source,
+    then swap. Up to date: nothing is staged and the served tree stays. A failure keeps the served
+    tree. A stage left by an earlier run is removed first: it is not a complete tree, and this run
+    reuses from the served tree only."""
+    stage = stage_of(serve)
+    restore_served(serve)
+    shutil.rmtree(stage, ignore_errors=True)
+    ok = mirror(source_base, serve_base, stage, reuse_from=serve, limit_large=limit_large,
+                verbose=verbose, retry_wait=retry_wait)
+    if not ok:
+        return False
+    if not stage.exists():          # up to date: mirror() staged nothing
+        return True
+    swap(serve)
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Mirror the add-ons gallery offline.")
     ap.add_argument("--source-base", default="https://addons.appdevforall.org",
                     help="site to mirror from")
     ap.add_argument("--serve-base", default="/code-addons",
                     help="local serve path the catalog is rewritten to")
-    ap.add_argument("--out", required=True, help="output mirror directory")
+    ap.add_argument("--out", default=None, help="output mirror directory")
+    # K2GO-682: --serve names the served tree. Alone it is the role run (mirror into "<serve>.new",
+    # then swap); with --swap it only swaps (the job runner, after --finalize-only).
+    ap.add_argument("--serve", default=None,
+                    help="the served tree: mirror into '<serve>.new' and swap it in (the role run)")
+    ap.add_argument("--swap", action="store_true",
+                    help="with --serve: put '<serve>.new' in place of the served tree (no download)")
     ap.add_argument("--reuse-from", default=None,
                     help="the currently served tree; reuse unchanged files from it "
                          "instead of re-downloading (K2GO-441)")
@@ -628,9 +691,22 @@ def main(argv=None):
                          "(the bake role passes more)")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
+    if args.swap and not args.serve:
+        ap.error("--swap needs --serve")
+    if not args.out and (args.print_aria2_input or args.finalize_only or not args.serve):
+        ap.error("--out is required")
 
     try:
-        if args.print_aria2_input:
+        if args.reuse_from:
+            restore_served(args.reuse_from)   # repair a stopped swap before the plan reads the tree
+        if args.swap:
+            swap(args.serve)
+            ok = True
+        elif args.serve and not (args.print_aria2_input or args.finalize_only):
+            ok = mirror_and_swap(args.source_base, args.serve_base, args.serve,
+                                 limit_large=args.limit_large, verbose=not args.quiet,
+                                 retry_wait=args.retry_wait)
+        elif args.print_aria2_input:
             ok = aria2_input(args.source_base, args.serve_base, args.out,
                              reuse_from=args.reuse_from, retry_wait=args.retry_wait)
         elif args.finalize_only:
@@ -639,7 +715,7 @@ def main(argv=None):
             ok = mirror(args.source_base, args.serve_base, args.out,
                         reuse_from=args.reuse_from, limit_large=args.limit_large,
                         verbose=not args.quiet, retry_wait=args.retry_wait)
-    except MirrorError as e:
+    except (MirrorError, OSError) as e:
         print(f"mirror_addons: {e}", file=sys.stderr)
         return 1
     return 0 if ok else 1

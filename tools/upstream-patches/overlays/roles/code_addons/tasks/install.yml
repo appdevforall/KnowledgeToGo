@@ -11,17 +11,15 @@
 # SLOW. A non-zero exit (a failed download, a checksum mismatch, or a page with no
 # catalog to show) fails the role.
 
-- name: Create the serve directory {{ code_addons_serve_path }}
-  file:
-    path: "{{ code_addons_serve_path }}"    # /library/www/code-addons
-    state: directory
-
-- name: Mirror the add-ons gallery from {{ code_addons_source_base }} (downloads .cgp, SLOW)
+# K2GO-682: the mirror builds the new tree in "{{ code_addons_serve_path }}.new", with the served tree
+# as the reuse source, and swaps it in only after a clean run. A failed run leaves the old files
+# served. The live update (dash-node) uses the same stage and the same swap.
+- name: Mirror the add-ons gallery from {{ code_addons_source_base }} into a stage, then swap it in (SLOW)
   command: >
     python3 {{ role_path }}/files/mirror_addons.py
     --source-base {{ code_addons_source_base }}
     --serve-base {{ code_addons_url }}
-    --out {{ code_addons_serve_path }}
+    --serve {{ code_addons_serve_path }}
     --retry-wait {{ code_addons_retry_wait }}
 
 

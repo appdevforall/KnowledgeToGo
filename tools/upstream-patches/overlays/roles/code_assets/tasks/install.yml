@@ -10,17 +10,15 @@
 # release set (hundreds of MB), so it is SLOW. A non-zero exit (a failed download
 # or a checksum mismatch) fails the role.
 
-- name: Create the serve directory {{ code_assets_serve_path }}
-  file:
-    path: "{{ code_assets_serve_path }}"    # /library/www/code-assets
-    state: directory
-
-- name: Mirror the build assets from {{ code_assets_source_base }} (downloads the release set, SLOW)
+# K2GO-682: the mirror builds the new tree in "{{ code_assets_serve_path }}.new", with the served tree
+# as the reuse source, and swaps it in only after a clean run. A failed run leaves the old files
+# served. The live update (dash-node) uses the same stage and the same swap.
+- name: Mirror the build assets from {{ code_assets_source_base }} into a stage, then swap it in (SLOW)
   command: >
     python3 {{ role_path }}/files/mirror_code_assets.py
     --source-base {{ code_assets_source_base }}
     --serve-base {{ code_assets_url }}
-    --out {{ code_assets_serve_path }}
+    --serve {{ code_assets_serve_path }}
     --retry-wait {{ code_assets_retry_wait }}
 
 

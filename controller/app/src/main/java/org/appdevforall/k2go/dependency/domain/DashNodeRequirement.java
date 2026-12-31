@@ -30,6 +30,8 @@ public final class DashNodeRequirement {
 
     /** K2GO-682: "Update build assets" on a running box. */
     public static final String CODE_ASSETS_UPDATE = "code_assets_update";
+    /** K2GO-668: "Update phyphox" on a running box. */
+    public static final String PHYPHOX_UPDATE = "phyphox_update";
 
     /** {major, minor, patch} minimum dash-node for {@code moduleKey}, or null when it has no hard minimum. */
     @Nullable
@@ -44,6 +46,8 @@ public final class DashNodeRequirement {
         // partial copy.
         if (CODE_ADDONS_UPDATE.equals(moduleKey)) return new int[]{1, 6, 10};
         if (CODE_ASSETS_UPDATE.equals(moduleKey)) return new int[]{1, 6, 10};
+        // K2GO-668: 1.7.4 has the dash-node job `phyphox`, which runs the fetch script of the role.
+        if (PHYPHOX_UPDATE.equals(moduleKey)) return new int[]{1, 7, 4};
         // K2GO-437: code_assets install (runrole) and browsing (WebView) do NOT use the dash-node
         // refresh endpoints; only the "Update build assets" action does, and it degrades gracefully
         // (a 404 -> "could not update") on an older dash-node. So installing/viewing is NOT gated on

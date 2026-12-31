@@ -53,6 +53,9 @@ public final class PhyphoxUpdater implements ContentUpdater {
     @Override public boolean supportsSpeedEta() { return true; }
 
     @Override public int titleRes() { return R.string.k2go_apk_updating; }
+    @Override public String dashNodeRequirement() {
+        return org.appdevforall.k2go.dependency.domain.DashNodeRequirement.PHYPHOX_UPDATE;
+    }
     @Override public int doneRes() { return R.string.k2go_apk_update_done; }
     @Override public int upToDateRes() { return R.string.k2go_apk_update_up_to_date; }
     @Override public int failedRes() { return R.string.k2go_apk_update_failed; }

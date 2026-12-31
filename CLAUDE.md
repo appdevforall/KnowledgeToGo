@@ -631,6 +631,10 @@ Get more marks the ZIM files that the box already has. The box is the one source
 - Content Manager: the group "Incomplete downloads" (`ListManagedContentUseCase`). A delete goes
   through `IncompleteAwareDeleteSource`: it drops the app order of that file
   (`ZimProvisioner.dropOrdersFor`), then deletes through dash-node, never through conex-core.
+- Kolibri (K2GO-679): `domain/ChannelPresence` (on the device, partly, absent, not known; the complete
+  and partial rule stays in `kolibri/domain/InstalledChannel`) and `presentation/InstalledChannels` (the
+  same one-read contract, through `InstalledChannelsSource`, the reader of the Confirm screen).
+  **Seam:** `KolibriBrowseFragment` (a whole channel is checked, disabled and leaves the selection).
 - **Seams:** `ZimLandingFragment`, `ZimCategoryFragment` (older versions as checked, disabled
   sub-rows), `ZimSearchList`, `ContentManagerFragment`.
 
@@ -647,6 +651,9 @@ below the minimum of an update updates dash-node first, then the content, from o
 - `DashboardRebuildService.lastPercent()` / `lastEtaSeconds()`: the one source of the progress numbers.
 - **Seams:** `ContentUpdater.dashNodeRequirement()` (add-ons, build assets) and `ContentUpdaterView`
   (the card under the Update button, then step 1 and step 2).
+- Stage and swap (K2GO-682 PR 2, ADR-K2GO-682-script-owns-the-swap): `mirror_addons.py` and
+  `mirror_code_assets.py` own the stage `<served>.new` and the swap (`--swap`, `restore_served`). The
+  role run (`--serve`) and the dash-node runners use the same swap. `ModuleWritePlaces` watches the stage.
 **Slice (K2GO-668): phyphox card and "Update APK" (`org.appdevforall.k2go.phyphox`)**
 The phyphox role serves the newest F-Droid APK and its source. The app installs it from Settings >
 Module management (`runrole`) and updates the APK on a running box.
