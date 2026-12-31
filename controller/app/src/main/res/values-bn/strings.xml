@@ -1835,4 +1835,8 @@
     <string name="k2go_live_update_step_fmt">ধাপ %1$d, মোট %2$d</string>
     <string name="k2go_live_update_dash_failed">ড্যাশবোর্ড আপডেট হয়নি, তাই কনটেন্ট আপডেট হয়নি।</string>
     <string name="k2go_live_update_still_below_fmt">ড্যাশবোর্ড এখনও %1$s সংস্করণের চেয়ে পুরনো, তাই কনটেন্ট আপডেট হয়নি।</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">এই আপডেট প্রায় %1$s ডাউনলোড করে।</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%2$s-এর মধ্যে %1$s</string>
 </resources>

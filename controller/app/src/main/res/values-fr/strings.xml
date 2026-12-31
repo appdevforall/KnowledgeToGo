@@ -1910,4 +1910,8 @@
     <string name="k2go_live_update_step_fmt">Étape %1$d sur %2$d</string>
     <string name="k2go_live_update_dash_failed">Le tableau de bord n’a pas été mis à jour, donc le contenu n’a pas été mis à jour.</string>
     <string name="k2go_live_update_still_below_fmt">Le tableau de bord est encore plus ancien que la version %1$s, donc le contenu n’a pas été mis à jour.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Cette mise à jour télécharge environ %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s sur %2$s</string>
 </resources>

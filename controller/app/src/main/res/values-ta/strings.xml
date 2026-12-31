@@ -1842,4 +1842,8 @@
     <string name="k2go_live_update_step_fmt">%2$d இல் படி %1$d</string>
     <string name="k2go_live_update_dash_failed">டாஷ்போர்டு புதுப்பிக்கப்படவில்லை, எனவே உள்ளடக்கம் புதுப்பிக்கப்படவில்லை.</string>
     <string name="k2go_live_update_still_below_fmt">டாஷ்போர்டு இன்னும் பதிப்பு %1$s ஐ விடப் பழையது, எனவே உள்ளடக்கம் புதுப்பிக்கப்படவில்லை.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">இந்தப் புதுப்பிப்பு சுமார் %1$s பதிவிறக்குகிறது.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%2$s இல் %1$s</string>
 </resources>

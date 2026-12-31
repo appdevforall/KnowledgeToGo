@@ -71,6 +71,7 @@ public final class ContentDownloadSession {
     private long speed = 0;
     private long eta = -1;                    // K2GO-503: whole-job seconds remaining (-1 unknown)
     private volatile String lastDetail = "";  // K2GO-503: last box 'detail' (for the up-to-date result)
+    private volatile long bytesDone = 0, bytesTotal = 0;   // K2GO-682: from the box poll; 0 = not known
 
     public ContentDownloadSession(String type) { this.type = type; }
 
@@ -92,6 +93,12 @@ public final class ContentDownloadSession {
     public long eta() { return eta; }
     /** K2GO-503: the last 'detail' the box reported (the current item or the terminal note). */
     public String currentDetail() { return lastDetail; }
+    /** K2GO-682: bytes done and the total of the running download; 0 when the box gives none. */
+    public long bytesDone() { return bytesDone; }
+    public long bytesTotal() { return bytesTotal; }
+    /** K2GO-682: the REST type of this session ("code-addons") and the id of its box job, for the log. */
+    public String type() { return type; }
+    public String jobId() { RestContentClient c = client; return c != null ? c.jobId() : null; }
     /** K2GO-503: true when the finished job reported the content was already current ('up to date'). */
     public boolean lastWasUpToDate() { return "up to date".equalsIgnoreCase(lastDetail); }
     public String[] labels() { return labels; }
@@ -148,7 +155,7 @@ public final class ContentDownloadSession {
         this.sizes = sizes != null && sizes.length == count ? sizes : new long[count];
         this.bodies = bodies != null && bodies.length == count ? bodies : new JSONObject[count];
         status = new int[count];
-        index = 0; percent = 0; speed = 0; eta = -1; lastDetail = "";
+        index = 0; percent = 0; speed = 0; eta = -1; lastDetail = ""; bytesDone = 0; bytesTotal = 0;
         paused = false; reconnectAttempt = 0; reconnectTotal = 0;
         running = true;
         lastProgressAt = SystemClock.elapsedRealtime();
@@ -193,7 +200,7 @@ public final class ContentDownloadSession {
     public void purge() {
         status = new int[0];
         keys = new String[0]; labels = new String[0]; sizes = new long[0]; bodies = new JSONObject[0];
-        index = 0; percent = 0; speed = 0; eta = -1; lastDetail = "";
+        index = 0; percent = 0; speed = 0; eta = -1; lastDetail = ""; bytesDone = 0; bytesTotal = 0;
         running = false; paused = false; reconnectAttempt = 0; reconnectTotal = 0;
         lastProgressAt = 0L;
     }
@@ -226,6 +233,7 @@ public final class ContentDownloadSession {
                 publish();
                 if (host != null) host.notify(label(i));
             }
+            @Override public void onBytes(long done, long total) { bytesDone = done; bytesTotal = total; }
             @Override public void onIndexing() {
                 status[i] = PROCESSING; lastProgressAt = SystemClock.elapsedRealtime(); publish();
             }

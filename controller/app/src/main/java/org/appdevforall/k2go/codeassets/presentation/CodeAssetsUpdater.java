@@ -48,6 +48,10 @@ public final class CodeAssetsUpdater implements ContentUpdater {
     @Override public boolean lastWasUpToDate() { return CodeAssetsDownloadService.lastWasUpToDate(); }
     @Override public String currentDetail() { return CodeAssetsDownloadService.currentDetail(); }
 
+    @Override public String restType() { return CodeAssetsDownloadService.type(); }
+    @Override public long bytesDone() { return CodeAssetsDownloadService.bytesDone(); }
+    @Override public long bytesTotal() { return CodeAssetsDownloadService.bytesTotal(); }
+    @Override public String jobId() { return CodeAssetsDownloadService.jobId(); }
     @Override public boolean supportsPauseResume() { return true; }
     @Override public boolean supportsSpeedEta() { return true; }
 

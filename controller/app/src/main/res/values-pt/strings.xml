@@ -1902,4 +1902,8 @@
     <string name="k2go_live_update_step_fmt">Etapa %1$d de %2$d</string>
     <string name="k2go_live_update_dash_failed">O painel não foi atualizado, então o conteúdo não foi atualizado.</string>
     <string name="k2go_live_update_still_below_fmt">O painel ainda é anterior à versão %1$s, então o conteúdo não foi atualizado.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Esta atualização baixa cerca de %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s de %2$s</string>
 </resources>

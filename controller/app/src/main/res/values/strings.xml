@@ -2180,4 +2180,8 @@
     <string name="k2go_live_update_dash_failed">The dashboard did not update, so the content did not update.</string>
     <!-- K2GO-682: message when the dashboard update ended but the dashboard is still too old. %1$s = the dashboard version that the update needs. -->
     <string name="k2go_live_update_still_below_fmt">The dashboard is still older than version %1$s, so the content did not update.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">This update downloads about %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s of %2$s</string>
 </resources>

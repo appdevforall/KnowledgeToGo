@@ -1899,4 +1899,8 @@
     <string name="k2go_live_update_step_fmt">%2$d में से चरण %1$d</string>
     <string name="k2go_live_update_dash_failed">डैशबोर्ड अपडेट नहीं हुआ, इसलिए सामग्री अपडेट नहीं हुई।</string>
     <string name="k2go_live_update_still_below_fmt">डैशबोर्ड अब भी संस्करण %1$s से पुराना है, इसलिए सामग्री अपडेट नहीं हुई।</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">यह अपडेट लगभग %1$s डाउनलोड करता है।</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%2$s में से %1$s</string>
 </resources>

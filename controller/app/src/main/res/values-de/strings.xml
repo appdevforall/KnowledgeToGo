@@ -1822,4 +1822,8 @@
     <string name="k2go_live_update_step_fmt">Schritt %1$d von %2$d</string>
     <string name="k2go_live_update_dash_failed">Das Dashboard wurde nicht aktualisiert, daher wurde der Inhalt nicht aktualisiert.</string>
     <string name="k2go_live_update_still_below_fmt">Das Dashboard ist noch älter als Version %1$s, daher wurde der Inhalt nicht aktualisiert.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Dieses Update lädt etwa %1$s herunter.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s von %2$s</string>
 </resources>
