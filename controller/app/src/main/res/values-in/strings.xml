@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Penuh</string>
     <string name="k2go_edition_basic_desc">Aplikasi pembaca Wikipedia + aplikasi Peta</string>
     <string name="k2go_edition_standard_desc">Dasar plus aplikasi Kursus</string>
-    <string name="k2go_edition_full_desc">Standard plus aplikasi Buku (semua aplikasi termasuk)</string>
+    <string name="k2go_edition_full_desc">Standar plus aplikasi Buku (semua aplikasi termasuk)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot memerlukan Android 8 atau lebih baru</string>
     <string name="k2go_connect_try_wifi">Coba opsi Wi-Fi sebagai gantinya.</string>
     <string name="k2go_connect_starting_hotspot">Memulai hotspot…</string>
