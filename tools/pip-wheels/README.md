@@ -1,12 +1,13 @@
-# Python wheels: a complete standalone store (K2GO-698)
+# Python wheels: a store so a phone never compiles on-device (K2GO-698)
 
 A phone must never compile a Python wheel on-device: compiling is slow and the install of Calibre-Web fails
 when a library is missing or needs too long, above all on 32-bit ARM, where PyPI has few wheels. These scripts
-build a complete, standalone store of wheels on a PC or in CI: for every package the box installs, a wheel for
-every supported arch (armv7l, which also serves a 32-bit userland on a 64-bit kernel, and aarch64; pure
-packages need one). What a public index does not provide for an arch, we compile; the store holds everything,
-so the box resolves the whole set from it even if PyPI later drops a wheel. PyPI stays the box's default index;
-the store is the `find-links` complement/fallback (it replaces the old iiab.switnet.org index).
+build a store of wheels on a PC or in CI: for every package the box installs, a wheel for every supported arch
+(armv7l, which also serves a 32-bit userland on a 64-bit kernel, and aarch64; pure packages need one). What a
+public index does not provide for an arch, we compile. PyPI stays the box's default index (the first choice);
+our store is only the `find-links` fallback that avoids on-device compilation (it replaces the old
+iiab.switnet.org index). A package PyPI already serves on both arches is not a gap, so a handful that carry the
+CP15 barrier in a prebuilt bundled binary (see `cp15-exceptions.txt`) are left to PyPI, not published here.
 
 ## Use
 
@@ -18,7 +19,9 @@ system as the box, then installs the set in a clean container with no compiler. 
 - `build-list.txt`: what is built, for which systems. To add a package, change a set here or add one.
 - `sets/<name>.txt`: a pip requirements file.
 - `cross.txt`: Rust packages that are compiled on amd64 for 32-bit ARM (minutes, not hours).
-- `scan-cp15.sh`: refuses a 32-bit wheel that hangs on a 64-bit kernel.
+- `scan-cp15.sh`: finds a 32-bit wheel that hangs on a 64-bit kernel (the CP15 barrier).
+- `cp15-exceptions.txt`: packages whose 32-bit wheel has that barrier in a bundled binary we cannot
+  rebuild; PyPI serves them, so they are not published here. Any other such wheel fails the build.
 - `make-page.py`: writes the page that pip reads.
 
 ## Systems

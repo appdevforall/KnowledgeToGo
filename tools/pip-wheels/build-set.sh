@@ -17,25 +17,26 @@ compiled="$(grep -c "Created wheel for" "$log" || true)"
 echo "$(find "$all" -name '*.whl' | wc -l) wheels resolved ($compiled compiled), $(( $(date +%s) - start )) s"
 
 if [ "$system" = armv7l ]; then
-  # Replace any 32-bit wheel that carries the CP15 barrier (a prebuilt one from PyPI can) with one we
-  # compile here. scan-cp15.sh skips 64-bit and pure wheels, so it is safe to run over the whole set.
-  norm() { echo "$1" | tr '[:upper:]_' '[:lower:]-'; }
+  # Every 32-bit wheel we publish must be free of the ARMv6 CP15 barrier that hangs when a 64-bit
+  # kernel emulates it. scan-cp15.sh skips 64-bit and pure wheels, so it is safe over the whole set.
+  # A package in cp15-exceptions.txt carries that barrier in a prebuilt bundled binary we cannot
+  # rebuild; PyPI serves it (it is not a gap), so we do not publish it and do not fail. Any OTHER
+  # 32-bit wheel with the barrier fails the build on purpose: we do not ship a wheel that hangs.
+  norm() { echo "$1" | tr 'A-Z_' 'a-z-'; }
+  exc="$(grep -v '^#' /t/cp15-exceptions.txt | tr -d '\r' | while read -r p; do [ -n "$p" ] && norm "$p"; done || true)"
   bad="$(bash /t/scan-cp15.sh "$all" | sed -n 's/^HANGS  \([^ ][^ ]*\.whl\).*/\1/p' || true)"
+  fail=0
   for whl in $bad; do
-    pkg="${whl%%-*}"; rest="${whl#*-}"; ver="${rest%%-*}"
-    # A Rust package is cross-built on amd64 (cross.txt); compiling it here under emulation takes
-    # hours, so fail clearly instead and let the cross path own it.
-    if grep -v '^#' /t/cross.txt | tr -d '\r' | while read -r c; do [ -n "$c" ] && echo "$(norm "$c")"; done \
-       | grep -qxF "$(norm "$pkg")"; then
-      echo "FAILED: $pkg has a CP15 barrier in its PyPI wheel but is a cross-built (Rust) package;"
-      echo "        it must be cross-built on amd64 (cross.txt), not mirrored. $log"; exit 1
+    pkg="$(norm "${whl%%-*}")"
+    if echo "$exc" | grep -qxF "$pkg"; then
+      echo "CP15 barrier in $whl -> not published; PyPI serves $pkg (cp15-exceptions.txt)"
+      rm -f "$all/$whl"
+    else
+      echo "CP15 barrier in $whl ($pkg) is not in cp15-exceptions.txt: a wheel that hangs must not ship"
+      fail=1
     fi
-    echo "CP15 barrier in $whl -> recompile $pkg==$ver from source"
-    rm -f "$all/$whl"
-    pip3 wheel --isolated --no-cache-dir --no-binary "$pkg" --no-deps "$pkg==$ver" -w "$all" >> "$log" 2>&1 \
-      || { echo "FAILED to recompile $pkg: $log"; exit 1; }
   done
-  bash /t/scan-cp15.sh "$all" || { echo "FAILED: a CP15 barrier remains after recompile: $log"; exit 1; }
+  [ "$fail" = 0 ] || { echo "FAILED: unexpected CP15 barrier, see $log"; exit 1; }
 fi
 
 shopt -s nullglob

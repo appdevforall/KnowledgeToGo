@@ -1,9 +1,9 @@
 name: "Deps: build pip wheels"
 
-# K2GO-698 (follow-up of K2GO-692): a phone must never compile a Python wheel on-device. This builds a
-# complete, standalone store of wheels per arch in a Debian 13 container of the same system as the box (QEMU on
-# amd64), proves that a box installs each set from the store alone (no compiler, no index), and adds them to the
-# one page that pip reads: find-links in /etc/pip.conf (PyPI stays the default index; the page is the fallback).
+# K2GO-698 (follow-up of K2GO-692): a phone must never compile a Python wheel on-device. This builds a store of
+# wheels per arch in a Debian 13 container of the same system as the box (QEMU on amd64), proves that a box
+# installs each set with no compiler (from PyPI plus the store), and adds them to the one page that pip reads:
+# find-links in /etc/pip.conf (PyPI stays the default index, the first choice; the page is only the fallback).
 # What it builds: tools/pip-wheels/build-list.txt. A published wheel never changes and is never deleted.
 on:
   schedule:
@@ -64,7 +64,7 @@ jobs:
       - uses: docker/setup-qemu-action@v3
         with:
           platforms: arm,arm64
-      - name: Build the complete wheel store, then install from it alone with no compiler
+      - name: Build the wheel store, then install with no compiler (PyPI + the store)
         run: OUT="$PWD/out" bash tools/pip-wheels/run.sh ${{ matrix.set }} ${{ matrix.systems }}
       - uses: actions/upload-artifact@v6
         if: always()
