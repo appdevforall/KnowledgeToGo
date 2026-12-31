@@ -250,6 +250,8 @@ class PhyphoxTest(unittest.TestCase):
     def setUp(self):
         KitTest.setUp(self)
         self.vars("phyphox_enabled: True\n")
+        # A pin with no package: the tests do not depend on the sha256 in the repo pin.
+        self.pin_docs(sha256="")
 
     def make_kit(self):
         put(self.path("phyphox/index.html"),
@@ -282,10 +284,10 @@ class PhyphoxTest(unittest.TestCase):
         self.assertIn("OK phyphox: page and placeholder docs page, text in 2 languages, version 1.3.0", out)
         self.assertEqual(out.count("OK "), 1, out)
 
-    def pin_docs(self, commit="a" * 40):
-        """A docs pin with a package, for this test only."""
+    def pin_docs(self, commit="a" * 40, sha256="b" * 64):
+        """A docs pin for this test only (an empty sha256: no package)."""
         pin = self.path("docs-pin.json")
-        put(pin, json.dumps({"docs": {"commit": commit, "file": "p.tar.gz", "sha256": "b" * 64}}))
+        put(pin, json.dumps({"docs": {"commit": commit, "file": "p.tar.gz", "sha256": sha256}}))
         old = kit_content_check.PHYPHOX_DOCS_PIN
         kit_content_check.PHYPHOX_DOCS_PIN = pin
         self.addCleanup(setattr, kit_content_check, "PHYPHOX_DOCS_PIN", old)
