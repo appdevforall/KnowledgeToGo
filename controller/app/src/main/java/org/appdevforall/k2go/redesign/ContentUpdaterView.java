@@ -84,7 +84,7 @@ public final class ContentUpdaterView {
         final DashboardFirstWait wait = DashboardFirstWait.of(act);
         // An end that no screen showed: a failure is said now, one time (the next tap goes on). DEFERRED and
         // STARTED need no text: this tap starts the update, or shows the one that runs.
-        if (showFailedEnd(trigger, u, wait.takeOutcome(u))) return;
+        if (showFailedEnd(act, trigger, u, wait.takeOutcome(u), null)) return;
         if (wait.waitsFor(u)) { showDashboardStep(act, trigger, u, wait); return; }   // the screen opened again
         if (!org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(act)) {
             Snackbars.make(trigger, act.getString(R.string.k2go_dash_needs_internet)).show();
@@ -315,6 +315,7 @@ public final class ContentUpdaterView {
         }));
 
         final Runnable[] render = new Runnable[1];
+        final CharSequence[] lastDashLog = {null};   // the service clears its log at the end: keep it for a failure
         final View.OnAttachStateChangeListener detach = new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(@NonNull View v) {}
             @Override public void onViewDetachedFromWindow(@NonNull View v) { if (render[0] != null) wait.clearListener(render[0]); }
@@ -329,7 +330,7 @@ public final class ContentUpdaterView {
                                         : c.getString(R.string.k2go_update_checking));
                 ProgressSpeaker.report(trigger, DASH_JOB, label.getText(), null, pct, false);
                 final String text = DashboardRebuildService.lastLog();
-                if (!text.isEmpty()) dashLog.setContent(tail(text));
+                if (!text.isEmpty()) { lastDashLog[0] = tail(text); dashLog.setContent(lastDashLog[0]); }
                 if (cancelSentAt[0] >= 0 && wait.runningSignals() > cancelSentAt[0]) {
                     cancelSentAt[0] = -1;
                     cancel.setEnabled(true);
@@ -348,7 +349,7 @@ public final class ContentUpdaterView {
             } else if (o == DashboardFirstWait.Outcome.DEFERRED) {
                 mount(act, trigger, u);   // the box is ready: the usual checks again, then step 2
             } else {
-                showFailedEnd(trigger, u, o);
+                showFailedEnd(act, trigger, u, o, lastDashLog[0]);
             }
         };
         ProgressSpeaker.forget(trigger, DASH_JOB);
@@ -357,20 +358,25 @@ public final class ContentUpdaterView {
         render[0].run();
     }
 
-    /** The text of a wait that ended with no content update. True when it showed one. */
-    private static boolean showFailedEnd(@NonNull View trigger, @NonNull ContentUpdater u,
-                                         @Nullable DashboardFirstWait.Outcome o) {
+    /**
+     * The end of a wait that ended with no content update, in place: the failure card with the log of the
+     * dash-node update (when this screen saw it) and Retry, which runs the usual checks again. True when it
+     * showed one.
+     */
+    private static boolean showFailedEnd(@NonNull Activity act, @NonNull View trigger, @NonNull ContentUpdater u,
+                                         @Nullable DashboardFirstWait.Outcome o, @Nullable CharSequence log) {
         final Context c = trigger.getContext();
+        final String msg;
         if (o == DashboardFirstWait.Outcome.STILL_BELOW) {
-            Snackbars.make(trigger, c.getString(R.string.k2go_live_update_still_below_fmt,
-                    DashNodeRequirement.minLabel(u.dashNodeRequirement()))).show();
-            return true;
+            msg = c.getString(R.string.k2go_live_update_still_below_fmt,
+                    DashNodeRequirement.minLabel(u.dashNodeRequirement()));
+        } else if (o == DashboardFirstWait.Outcome.NOT_UPDATED) {
+            msg = c.getString(R.string.k2go_live_update_dash_failed);
+        } else {
+            return false;
         }
-        if (o == DashboardFirstWait.Outcome.NOT_UPDATED) {
-            Snackbars.make(trigger, c.getString(R.string.k2go_live_update_dash_failed)).show();
-            return true;
-        }
-        return false;
+        failureCard(trigger, -1, msg, log, () -> mount(act, trigger, u));
+        return true;
     }
 
     private static TextView stepLine(@NonNull Context c, int step) {
@@ -605,28 +611,44 @@ public final class ContentUpdaterView {
         trigger.removeOnAttachStateChangeListener(detach);
         final int at = parent.indexOfChild(progress);
         if (progress.getParent() == parent) parent.removeView(progress);
+        final JobLog.Rest rest = jobLog.rest();   // before finishSession: the job id goes with the session
         u.finishSession();
         trigger.setEnabled(true);
         if (!trigger.isAttachedToWindow()) return;
+        final LiveLogPanel log = failureCard(trigger, at, trigger.getContext().getString(u.failedRes()),
+                jobLog.text(), () -> run(trigger, u, false, false));
+        rest.read(log);   // the last lines (the error) came after the last read
+    }
+
+    /**
+     * K2GO-682: the failure card in place, at {@code at} (or under the trigger): the text, the log and
+     * Retry. A new run, or Retry, removes it. Returns its log panel.
+     */
+    private static LiveLogPanel failureCard(@NonNull View trigger, int at, @NonNull CharSequence message,
+                                            @Nullable CharSequence logText, @NonNull Runnable onRetry) {
+        final ViewGroup parent = (ViewGroup) trigger.getParent();
         final Context c = trigger.getContext();
+        final LiveLogPanel log = logPanel(c);
+        if (parent == null || !trigger.isAttachedToWindow()) return log;
+        final View old = parent.findViewWithTag(FAILED_CARD);
+        if (old != null) parent.removeView(old);
         final LinearLayout card = noticeCard(c, FAILED_CARD);
-        final TextView msg = K2GoText.body(c, c.getString(u.failedRes()), R.color.k2go_warn_ink);
+        final TextView msg = K2GoText.body(c, message, R.color.k2go_warn_ink);
         msg.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // TalkBack reads the end
         card.addView(msg);
-        final LiveLogPanel log = logPanel(c);
-        final CharSequence text = jobLog.text();
-        if (text.length() > 0) log.setContent(text);
+        if (logText != null && logText.length() > 0) log.setContent(logText);
         card.addView(log);
         final LinearLayout buttons = buttonRow(c);
         final MaterialButton retry = new MaterialButton(c);
         retry.setText(R.string.k2go_home_retry);
         buttons.addView(retry);
         card.addView(buttons);
-        parent.addView(card, at >= 0 ? at : parent.indexOfChild(trigger) + 1);
+        parent.addView(card, at >= 0 && at <= parent.getChildCount() ? at : parent.indexOfChild(trigger) + 1);
         retry.setOnClickListener(v -> {
             if (card.getParent() == parent) parent.removeView(card);
-            run(trigger, u, false, false);
+            onRetry.run();
         });
+        return log;
     }
 
     private static LiveLogPanel logPanel(@NonNull Context c) {
@@ -682,6 +704,30 @@ public final class ContentUpdaterView {
                 main.postDelayed(this, LOG_POLL_MS);
             }
         };
+
+        /** One more read after the end, from the last cursor, into a new panel (the failure card). */
+        Rest rest() {
+            final String type = u.restType(), id = jobId != null ? jobId : u.jobId();
+            final int from = id != null && id.equals(jobId) ? since : 0;
+            return new Rest(type, id, from, id != null && id.equals(jobId) ? text.toString() : "");
+        }
+
+        static final class Rest {
+            private final String type, id, before;
+            private final int from;
+            Rest(String type, String id, int from, String before) {
+                this.type = type; this.id = id; this.from = from; this.before = before;
+            }
+            void read(@NonNull LiveLogPanel target) {
+                if (type == null || id == null) return;
+                final Handler main = new Handler(Looper.getMainLooper());
+                AppExecutors.get().io().execute(() -> {
+                    final LiveUpdateBox.LogSlice slice = LiveUpdateBox.log(type, id, from);
+                    if (slice == null || slice.text.isEmpty()) return;
+                    main.post(() -> target.setContent(tail(before + slice.text)));
+                });
+            }
+        }
 
         void start() { if (!running) { running = true; main.post(tick); } }
         void stop() { running = false; main.removeCallbacks(tick); }
