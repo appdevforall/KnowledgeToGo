@@ -34,8 +34,70 @@ Ez a példány az F-Droidtól származik, amely a forráskódból készíti el �
 
 - [A verzió forráskódja]({{source}}) ({{source_size}})
 
+## Gyakran ismételt kérdések
+
+<details>
+<summary>Mi a phyphox?</summary>
+
+A phyphox az RWTH Aachen Egyetem alkalmazása, amely fizikai laborrá alakítja a telefont. Kiolvassa a telefon érzékelőit, és élő grafikonokon és értékekként mutatja az adatokat. Szabad, nyílt forráskódú szoftver (GPL-3.0).
+
+</details>
+
+<details>
+<summary>Mely eszközök használhatják az ebben a dobozban lévő phyphoxot?</summary>
+
+Androidos telefonok és táblagépek. Ez a doboz csak az androidos alkalmazást kínálja. iPhone vagy iPad készülékre a phyphoxot az App Store-ból töltsd le (internet kell hozzá).
+
+</details>
+
+<details>
+<summary>A telefon nem telepíti a fájlt. Mit tehetek?</summary>
+
+- Amikor a telefon kéri, engedélyezd az alkalmazásokat abból a böngészőből vagy Fájlok alkalmazásból, amely megnyitotta a fájlt (Beállítások, "Ismeretlen alkalmazások telepítése").
+- Ha már van a telefonon phyphox a Google Playről, előbb távolítsd el. Ennek a példánynak más az aláírása, ezért nem cserélheti le azt. Eltávolítás előtt exportáld a mentett kísérleteidet.
+- Ellenőrizd, hogy a letöltés befejeződött-e, majd nyisd meg újra a fájlt.
+
+</details>
+
+<details>
+<summary>Kell internet a phyphox használatához?</summary>
+
+Nem. A kísérletek internet nélkül futnak a telefonon. A távoli hozzáféréshez csak egy közös hálózat kell a telefon és a másik eszköz között, internet nem.
+
+</details>
+
+<details>
+<summary>Miért nem tudok használni egy kísérletet a telefonomon?</summary>
+
+Minden kísérlethez kell egy érzékelő, és a telefonokban különböző érzékelők vannak. Sok telefonban például nincs légnyomás-érzékelő. Ha a telefonodban nincs érzékelő egy kísérlethez, azt a kísérletet ezen a telefonon nem használhatod. Egy másik telefonban lehet ilyen érzékelő.
+
+</details>
+
+<details>
+<summary>Menthetem és exportálhatom a méréseimet?</summary>
+
+Igen. Nyisd meg a kísérlet menüjét, és válaszd az **adatok exportálását**. Kiválaszthatod a fájlformátumot (például CSV vagy Excel), majd mentheted vagy megoszthatod a fájlt.
+
+</details>
+
+<details>
+<summary>Láthatom a mérést egy másik eszközön?</summary>
+
+Igen. Nyisd meg a kísérlet menüjét, és kapcsold be a **távoli hozzáférést**. A phyphox megmutat egy címet. Írd be ezt a címet egy ugyanazon a hálózaton lévő számítógép, táblagép vagy telefon böngészőjébe. Ez az eszköz ezután mutatja a grafikonokat, és el tudja indítani és le tudja állítani a mérést.
+
+</details>
+
+<details>
+<summary>Ingyenes a phyphox, és hol a forráskódja?</summary>
+
+Igen, a phyphox ingyenes. Nyílt forráskódú szoftver GPL-3.0 licenc alatt. Ennek a verziónak a forráskódja ezen az oldalon van: [A verzió forráskódja]({{source}}).
+
+</details>
+
+[További kérdések és válaszok online](https://phyphox.org/faq/)
+
 ## További információ
 
-- [Dokumentáció ebben a dobozban](docs/)
-- Dokumentáció fejlesztőknek (internet kell hozzá): [phyphox.org/docs](https://phyphox.org/docs/)
-- A phyphox weboldala (internet kell hozzá): [phyphox.org](https://phyphox.org/)
+- [Mellékelt dokumentáció](docs/)
+  - [Online változat](https://phyphox.org/docs/)
+- [A phyphox weboldala](https://phyphox.org/)

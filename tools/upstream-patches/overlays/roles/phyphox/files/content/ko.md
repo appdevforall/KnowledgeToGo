@@ -34,8 +34,70 @@ phyphox는 RWTH 아헨 공과대학교에서 만듭니다. 자유 오픈소스 �
 
 - [이 버전의 소스 코드]({{source}}) ({{source_size}})
 
+## 자주 묻는 질문
+
+<details>
+<summary>phyphox는 무엇인가요?</summary>
+
+phyphox는 RWTH Aachen(아헨 공과대학교)에서 만든 앱으로, 휴대폰을 물리 실험실로 바꿔 줍니다. 휴대폰의 센서를 읽고 데이터를 실시간 그래프와 값으로 보여 줍니다. 자유 오픈소스 소프트웨어(GPL-3.0)입니다.
+
+</details>
+
+<details>
+<summary>이 박스의 phyphox는 어떤 기기에서 쓸 수 있나요?</summary>
+
+Android 휴대폰과 태블릿입니다. 이 박스는 Android 앱만 제공합니다. iPhone이나 iPad에서는 App Store에서 phyphox를 받으세요(인터넷 필요).
+
+</details>
+
+<details>
+<summary>휴대폰에 파일이 설치되지 않습니다. 어떻게 해야 하나요?</summary>
+
+- 휴대폰이 물으면 파일을 연 브라우저 또는 파일 앱에서 앱 설치를 허용하세요(설정, "출처를 알 수 없는 앱 설치").
+- 휴대폰에 Google Play에서 받은 phyphox가 이미 있다면 먼저 삭제하세요. 이 사본은 서명이 달라서 기존 앱을 대체할 수 없습니다. 삭제하기 전에 저장한 실험을 내보내세요.
+- 다운로드가 끝났는지 확인한 다음 파일을 다시 여세요.
+
+</details>
+
+<details>
+<summary>phyphox를 쓰려면 인터넷이 필요한가요?</summary>
+
+아니요. 실험은 인터넷 없이 휴대폰에서 실행됩니다. 원격 접속에는 휴대폰과 다른 기기가 함께 쓰는 네트워크만 있으면 되고, 인터넷은 필요 없습니다.
+
+</details>
+
+<details>
+<summary>내 휴대폰에서 쓸 수 없는 실험이 있는 이유는 무엇인가요?</summary>
+
+실험마다 필요한 센서가 있고, 휴대폰마다 센서가 다릅니다. 예를 들어 많은 휴대폰에는 기압 센서가 없습니다. 휴대폰에 어떤 실험에 필요한 센서가 없으면 그 휴대폰에서는 그 실험을 쓸 수 없습니다. 다른 휴대폰에는 그 센서가 있을 수 있습니다.
+
+</details>
+
+<details>
+<summary>측정 결과를 저장하고 내보낼 수 있나요?</summary>
+
+네. 실험의 메뉴를 열고 **데이터 내보내기**를 고릅니다. CSV나 Excel 같은 파일 형식을 고른 다음 파일을 저장하거나 공유할 수 있습니다.
+
+</details>
+
+<details>
+<summary>다른 기기에서 측정을 볼 수 있나요?</summary>
+
+네. 실험의 메뉴를 열고 **원격 접속**을 켭니다. phyphox가 주소를 보여 줍니다. 같은 네트워크에 있는 컴퓨터, 태블릿, 휴대폰의 브라우저에 이 주소를 입력합니다. 그러면 그 기기에 그래프가 표시되고, 그 기기에서 측정을 시작하고 멈출 수 있습니다.
+
+</details>
+
+<details>
+<summary>phyphox는 무료인가요? 소스 코드는 어디에 있나요?</summary>
+
+네, phyphox는 무료입니다. GPL-3.0 라이선스의 오픈소스 소프트웨어입니다. 이 버전의 소스 코드는 이 페이지에 있습니다: [이 버전의 소스 코드]({{source}}).
+
+</details>
+
+[온라인에서 더 많은 질문과 답변](https://phyphox.org/faq/)
+
 ## 더 알아보기
 
-- [이 박스의 문서](docs/)
-- 개발자용 문서(인터넷 필요): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox 웹사이트(인터넷 필요): [phyphox.org](https://phyphox.org/)
+- [포함된 문서](docs/)
+  - [온라인 버전](https://phyphox.org/docs/)
+- [phyphox 웹사이트](https://phyphox.org/)

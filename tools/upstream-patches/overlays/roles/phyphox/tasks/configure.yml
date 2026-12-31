@@ -27,12 +27,8 @@
     - static/
     - content
 
-# The placeholder documentation page. A documentation site that replaces it goes in the same folder.
-- name: Copy the documentation page
-  copy:
-    src: docs/index.html
-    dest: "{{ phyphox_docs_path }}/index.html"
-    mode: "0644"
+- name: Install the documentation
+  include_tasks: docs.yml
 
 - name: Check that the downloads are in the box
   stat:

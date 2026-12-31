@@ -34,8 +34,70 @@ Questa copia viene da F-Droid, che compila phyphox dal codice sorgente e lo firm
 
 - [Codice sorgente di questa versione]({{source}}) ({{source_size}})
 
+## Domande frequenti
+
+<details>
+<summary>Che cos'è phyphox?</summary>
+
+phyphox è un'app della RWTH Aachen University che trasforma un telefono in un laboratorio di fisica. Legge i sensori del telefono e mostra i dati come grafici e valori in tempo reale. È software libero e open source (GPL-3.0).
+
+</details>
+
+<details>
+<summary>Quali dispositivi possono usare il phyphox di questo box?</summary>
+
+Telefoni e tablet Android. Questo box offre solo l'app per Android. Per un iPhone o un iPad, scarica phyphox dall'App Store (serve internet).
+
+</details>
+
+<details>
+<summary>Il telefono non installa il file. Cosa posso fare?</summary>
+
+- Quando il telefono lo chiede, consenti le app dal browser o dall'app File che ha aperto il file (Impostazioni, "Installa app sconosciute").
+- Se sul telefono c'è già phyphox da Google Play, disinstallalo prima. Questa copia ha una firma diversa e non può sostituirlo. Esporta gli esperimenti salvati prima di disinstallare.
+- Controlla che il download sia completo, poi apri di nuovo il file.
+
+</details>
+
+<details>
+<summary>Mi serve internet per usare phyphox?</summary>
+
+No. Gli esperimenti funzionano sul telefono senza internet. L'accesso remoto richiede solo una rete comune al telefono e all'altro dispositivo, non internet.
+
+</details>
+
+<details>
+<summary>Perché non posso usare un esperimento sul mio telefono?</summary>
+
+Ogni esperimento richiede un sensore, e i telefoni hanno sensori diversi. Per esempio, molti telefoni non hanno un sensore di pressione dell'aria. Se il tuo telefono non ha il sensore per un esperimento, non puoi usare quell'esperimento su questo telefono. Un altro telefono può avere il sensore.
+
+</details>
+
+<details>
+<summary>Posso salvare ed esportare le mie misure?</summary>
+
+Sì. Apri il menu dell'esperimento e scegli di **esportare i dati**. Puoi scegliere un formato di file, per esempio CSV o Excel, e poi salvare o condividere il file.
+
+</details>
+
+<details>
+<summary>Posso vedere la misura su un altro dispositivo?</summary>
+
+Sì. Apri il menu dell'esperimento e attiva l'**accesso remoto**. phyphox mostra un indirizzo. Scrivi questo indirizzo nel browser di un computer, di un tablet o di un telefono sulla stessa rete. Quel dispositivo mostra poi i grafici e può avviare e fermare la misura.
+
+</details>
+
+<details>
+<summary>phyphox è gratuito, e dov'è il suo codice sorgente?</summary>
+
+Sì, phyphox è gratuito. È software open source con licenza GPL-3.0. Il codice sorgente di questa versione è su questa pagina: [Codice sorgente di questa versione]({{source}}).
+
+</details>
+
+[Altre domande e risposte online](https://phyphox.org/faq/)
+
 ## Per saperne di più
 
-- [Documentazione in questo box](docs/)
-- Documentazione per sviluppatori (serve internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Sito web di phyphox (serve internet): [phyphox.org](https://phyphox.org/)
+- [Documentazione inclusa](docs/)
+  - [Versione online](https://phyphox.org/docs/)
+- [Sito web di phyphox](https://phyphox.org/)

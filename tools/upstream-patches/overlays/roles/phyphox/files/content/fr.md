@@ -34,8 +34,70 @@ Cette copie provient de F-Droid, qui compile phyphox à partir de son code sourc
 
 - [Code source de cette version]({{source}}) ({{source_size}})
 
+## Questions fréquentes
+
+<details>
+<summary>Qu'est-ce que phyphox ?</summary>
+
+phyphox est une application de l'université RWTH Aachen qui transforme un téléphone en laboratoire de physique. Elle lit les capteurs du téléphone et affiche les données sous forme de graphiques et de valeurs en direct. C'est un logiciel libre et open source (GPL-3.0).
+
+</details>
+
+<details>
+<summary>Quels appareils peuvent utiliser le phyphox de cette box ?</summary>
+
+Les téléphones et tablettes Android. Cette box fournit seulement l'application Android. Pour un iPhone ou un iPad, installez phyphox depuis l'App Store (internet requis).
+
+</details>
+
+<details>
+<summary>Le téléphone n'installe pas le fichier. Que faire ?</summary>
+
+- Quand le téléphone le demande, autorisez les applications du navigateur ou de l'application Fichiers qui a ouvert le fichier (Paramètres, "Installer des applis inconnues").
+- Si phyphox de Google Play est déjà sur le téléphone, désinstallez-le d'abord. Cette copie a une autre signature et ne peut pas le remplacer. Exportez les expériences enregistrées avant de désinstaller.
+- Vérifiez que le téléchargement est terminé, puis ouvrez à nouveau le fichier.
+
+</details>
+
+<details>
+<summary>Faut-il internet pour utiliser phyphox ?</summary>
+
+Non. Les expériences fonctionnent sur le téléphone sans internet. L'accès à distance a seulement besoin d'un réseau commun au téléphone et à l'autre appareil, pas d'internet.
+
+</details>
+
+<details>
+<summary>Pourquoi ne puis-je pas utiliser une expérience sur mon téléphone ?</summary>
+
+Chaque expérience a besoin d'un capteur, et les téléphones n'ont pas tous les mêmes capteurs. Par exemple, beaucoup de téléphones n'ont pas de capteur de pression de l'air. Si votre téléphone n'a pas le capteur d'une expérience, vous ne pouvez pas utiliser cette expérience sur ce téléphone. Un autre téléphone peut avoir ce capteur.
+
+</details>
+
+<details>
+<summary>Puis-je enregistrer et exporter mes mesures ?</summary>
+
+Oui. Ouvrez le menu de l'expérience et choisissez d'**exporter les données**. Vous pouvez choisir un format de fichier, par exemple CSV ou Excel, puis enregistrer ou partager le fichier.
+
+</details>
+
+<details>
+<summary>Puis-je voir la mesure sur un autre appareil ?</summary>
+
+Oui. Ouvrez le menu de l'expérience et activez l'**accès à distance**. phyphox affiche une adresse. Saisissez cette adresse dans le navigateur d'un ordinateur, d'une tablette ou d'un téléphone du même réseau. Cet appareil affiche alors les graphiques et peut lancer et arrêter la mesure.
+
+</details>
+
+<details>
+<summary>phyphox est-il gratuit, et où est son code source ?</summary>
+
+Oui, phyphox est gratuit. C'est un logiciel open source sous licence GPL-3.0. Le code source de cette version se trouve sur cette page : [Code source de cette version]({{source}}).
+
+</details>
+
+[Plus de questions et réponses en ligne](https://phyphox.org/faq/)
+
 ## En savoir plus
 
-- [Documentation dans cette box](docs/)
-- Documentation pour les développeurs (internet requis) : [phyphox.org/docs](https://phyphox.org/docs/)
-- Site web de phyphox (internet requis) : [phyphox.org](https://phyphox.org/)
+- [Documentation incluse](docs/)
+  - [Version en ligne](https://phyphox.org/docs/)
+- [Site web de phyphox](https://phyphox.org/)

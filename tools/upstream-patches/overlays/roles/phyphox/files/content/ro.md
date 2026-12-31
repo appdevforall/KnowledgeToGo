@@ -34,8 +34,70 @@ Această copie vine de la F-Droid, care compilează phyphox din codul sursă și
 
 - [Codul sursă al acestei versiuni]({{source}}) ({{source_size}})
 
+## Întrebări frecvente
+
+<details>
+<summary>Ce este phyphox?</summary>
+
+phyphox este o aplicație a Universității RWTH Aachen care transformă un telefon într-un laborator de fizică. Citește senzorii telefonului și arată datele ca grafice și valori în timp real. Este software liber și open source (GPL-3.0).
+
+</details>
+
+<details>
+<summary>Ce dispozitive pot folosi phyphox din această cutie?</summary>
+
+Telefoane și tablete Android. Această cutie oferă doar aplicația pentru Android. Pentru iPhone sau iPad, descarcă phyphox din App Store (necesită internet).
+
+</details>
+
+<details>
+<summary>Telefonul nu instalează fișierul. Ce pot face?</summary>
+
+- Când telefonul cere, permite aplicațiile din browser sau din aplicația Fișiere care a deschis fișierul (Setări, "Instalarea aplicațiilor necunoscute").
+- Dacă ai deja phyphox din Google Play pe telefon, dezinstalează-l mai întâi. Această copie are altă semnătură, deci nu îl poate înlocui. Exportă experimentele salvate înainte de dezinstalare.
+- Verifică dacă descărcarea s-a terminat, apoi deschide din nou fișierul.
+
+</details>
+
+<details>
+<summary>Am nevoie de internet ca să folosesc phyphox?</summary>
+
+Nu. Experimentele rulează pe telefon fără internet. Accesul la distanță are nevoie doar de o rețea comună pentru telefon și celălalt dispozitiv, nu de internet.
+
+</details>
+
+<details>
+<summary>De ce nu pot folosi un experiment pe telefonul meu?</summary>
+
+Fiecare experiment are nevoie de un senzor, iar telefoanele au senzori diferiți. De exemplu, multe telefoane nu au senzor de presiune a aerului. Când telefonul tău nu are senzorul pentru un experiment, nu poți folosi acel experiment pe acest telefon. Alt telefon poate avea senzorul.
+
+</details>
+
+<details>
+<summary>Pot salva și exporta măsurătorile mele?</summary>
+
+Da. Deschide meniul experimentului și alege **exportul datelor**. Poți alege un format de fișier, de exemplu CSV sau Excel, apoi poți salva sau partaja fișierul.
+
+</details>
+
+<details>
+<summary>Pot vedea măsurarea pe alt dispozitiv?</summary>
+
+Da. Deschide meniul experimentului și activează **accesul la distanță**. phyphox arată o adresă. Scrie această adresă într-un browser de pe un calculator, o tabletă sau un telefon din aceeași rețea. Apoi dispozitivul acela arată graficele și poate porni și opri măsurarea.
+
+</details>
+
+<details>
+<summary>Este phyphox gratuit și unde este codul său sursă?</summary>
+
+Da, phyphox este gratuit. Este software open source sub licența GPL-3.0. Codul sursă al acestei versiuni se află pe această pagină: [Codul sursă al acestei versiuni]({{source}}).
+
+</details>
+
+[Mai multe întrebări și răspunsuri online](https://phyphox.org/faq/)
+
 ## Află mai multe
 
-- [Documentație în această cutie](docs/)
-- Documentație pentru dezvoltatori (necesită internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Site-ul phyphox (necesită internet): [phyphox.org](https://phyphox.org/)
+- [Documentație inclusă](docs/)
+  - [Versiunea online](https://phyphox.org/docs/)
+- [Site-ul phyphox](https://phyphox.org/)
