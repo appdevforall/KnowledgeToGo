@@ -1,6 +1,7 @@
 #!/bin/bash
-# test-set.sh <set> <system>: runs in a clean Debian 13 with no compiler (run.sh). The set must install
-# with wheels only, and each compiled module that we made must load.
+# test-set.sh <set> <system>: runs in a clean Debian 13 with no compiler (run.sh). The set must
+# install from OUR store alone (--no-index, so no PyPI), with wheels only (no compiler) -- this proves
+# the store is complete and self-sufficient. Each compiled module that we built must also load.
 set -euo pipefail
 name="$1"; system="$2"; log="/out/log/test-$1-$2.log"
 apt-get update -qq
@@ -14,7 +15,7 @@ if [ "$system" = armv8l ]; then
 fi
 echo "Python sees: $(/v/bin/python -c 'import platform, struct; print(platform.machine(), struct.calcsize("P") * 8, "bits")')"
 start=$(date +%s); rc=0
-/v/bin/pip install --isolated --no-cache-dir --prefer-binary --only-binary :all: --find-links /out/wheels ${PAGE:+--find-links "$PAGE"} \
+/v/bin/pip install --isolated --no-cache-dir --only-binary :all: --no-index --find-links /out/wheels \
   -r "/t/sets/$name.txt" > "$log" 2>&1 || rc=$?
 if [ "$rc" != 0 ]; then grep -E "^ERROR" "$log" | head -5; echo "FAILED: $log"; exit "$rc"; fi
 /v/bin/pip check

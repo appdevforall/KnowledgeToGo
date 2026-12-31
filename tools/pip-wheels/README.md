@@ -1,7 +1,12 @@
-# Python wheels that PyPI does not have
+# Python wheels: a complete standalone store (K2GO-698)
 
-PyPI has few wheels for 32-bit ARM. pip then compiles the package on the phone: the install of Calibre-Web
-fails when a library is missing, or needs too long. These scripts make the missing wheels on a PC or in CI.
+A phone must never compile a Python wheel on-device: compiling is slow and the install of Calibre-Web fails
+when a library is missing or needs too long, above all on 32-bit ARM, where PyPI has few wheels. These scripts
+build a complete, standalone store of wheels on a PC or in CI: for every package the box installs, a wheel for
+every supported arch (armv7l, which also serves a 32-bit userland on a 64-bit kernel, and aarch64; pure
+packages need one). What a public index does not provide for an arch, we compile; the store holds everything,
+so the box resolves the whole set from it even if PyPI later drops a wheel. PyPI stays the box's default index;
+the store is the `find-links` complement/fallback (it replaces the old iiab.switnet.org index).
 
 ## Use
 
@@ -32,8 +37,9 @@ machine `aarch64`: a package can then ask for more (hf-xet), so it has its own t
 The workflow "Deps: build pip wheels" runs each week and by hand (`publish`, from main). It adds the new wheels to
 `https://k2go-download.appdevforall.org/pip/` and then writes the page `index.html`. A published wheel never changes
 and is never deleted. R2 does not serve a page for a folder, so the box reads this one page with `find-links` in
-`/etc/pip.conf` (a new box: `iiab-android`; an installed box: `tools/box-fixups/04-pip-wheels.sh`). When the page
-cannot be read, pip continues with PyPI.
+`/etc/pip.conf` (a new box: `iiab-android`; an installed box: `tools/box-fixups/04-pip-wheels.sh`). That config
+keeps PyPI as the default index and adds this page as `find-links`; it no longer uses iiab.switnet.org. When the
+page cannot be read, pip continues with PyPI.
 
 A new version on PyPI is not a problem by itself: `/etc/pip.conf` has `prefer-binary`, so each pip of the box (also
 the one of pipx) keeps our wheel while the requirements allow its version. When they do not, the next run makes the
