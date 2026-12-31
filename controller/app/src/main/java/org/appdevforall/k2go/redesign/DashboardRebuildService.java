@@ -98,11 +98,12 @@ public final class DashboardRebuildService extends Service {
     private static volatile boolean RUNNING = false;
     public static boolean isRunning() { return RUNNING; }
 
-    /** K2GO-682: the percent of the running update, or -1 while it is not known. */
-    public static int lastPercent() { return lastPercent; }
+    /** K2GO-682: the percent of the running update, or -1 while it is not known. Between two runs it is -1,
+     *  so a screen that shows a run before its service starts never reads the numbers of the last run. */
+    public static int lastPercent() { return RUNNING ? lastPercent : -1; }
 
-    /** K2GO-682: the seconds left of the running update, or -1 while it is not known. */
-    public static long lastEtaSeconds() { return lastEtaSeconds; }
+    /** K2GO-682: the seconds left of the running update, or -1 while it is not known (also between runs). */
+    public static long lastEtaSeconds() { return RUNNING ? lastEtaSeconds : -1L; }
 
     private final Handler poller = new Handler(Looper.getMainLooper());
     private boolean started = false;    // one rebuild per service instance; ignore re-delivered starts
@@ -169,8 +170,8 @@ public final class DashboardRebuildService extends Service {
         if (ACTION_CANCEL.equals(action)) { requestCancel(); return START_NOT_STICKY; }
         if (started) return START_NOT_STICKY;
         started = true;
+        lastPercent = -1; lastEtaSeconds = -1L;   // K2GO-682: a new run starts with no numbers (before RUNNING)
         RUNNING = true;
-        lastPercent = -1; lastEtaSeconds = -1L;   // K2GO-682: a new run starts with no numbers
         // K2GO-557: a fresh run (start or re-own) clears any stale unacked failure from a previous attempt.
         UpdateStatusCache.setPendingFailure(this, false);
         startedAtMs = android.os.SystemClock.elapsedRealtime();   // ADFA-5343 (Phase 3B): arm the stall backstop

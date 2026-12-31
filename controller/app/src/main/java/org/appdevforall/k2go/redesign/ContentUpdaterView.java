@@ -31,6 +31,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 
@@ -53,6 +54,8 @@ public final class ContentUpdaterView {
 
     private static final String JOB = "update:";
     private static final String DASH_JOB = "update:dashboard-first";
+    /** Tag of the card and of the step 1 block: one of each under a trigger, also after a second tap. */
+    private static final String DASH_CARD = "k2go-682-card";
 
     private ContentUpdaterView() {}
 
@@ -67,7 +70,9 @@ public final class ContentUpdaterView {
      */
     public static void mount(@NonNull Activity act, @NonNull View trigger, @NonNull ContentUpdater u) {
         final DashboardFirstWait wait = DashboardFirstWait.of(act);
-        wait.takeOutcome(u);   // an end that no screen showed is old now
+        // An end that no screen showed: a failure is said now, one time (the next tap goes on). DEFERRED and
+        // STARTED need no text: this tap starts the update, or shows the one that runs.
+        if (showFailedEnd(trigger, u, wait.takeOutcome(u))) return;
         if (wait.waitsFor(u)) { showDashboardStep(act, trigger, u, wait); return; }   // the screen opened again
         if (!org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(act)) {
             Snackbars.make(trigger, act.getString(R.string.k2go_dash_needs_internet)).show();
@@ -115,7 +120,7 @@ public final class ContentUpdaterView {
                                           @NonNull ContentUpdater u, @NonNull int[] min,
                                           @NonNull DashboardFirstWait wait) {
         final ViewGroup parent = (ViewGroup) trigger.getParent();
-        if (parent == null) return;
+        if (parent == null || parent.findViewWithTag(DASH_CARD) != null || parent.findViewWithTag(DASH_JOB) != null) return;
         final Context c = trigger.getContext();
         final float d = c.getResources().getDisplayMetrics().density;
         final String label = DashNodeRequirement.minLabel(u.dashNodeRequirement());
@@ -130,6 +135,7 @@ public final class ContentUpdaterView {
         final int side = Math.round(20 * d);
         lp.leftMargin = side; lp.rightMargin = side; lp.topMargin = Math.round(8 * d);
         card.setLayoutParams(lp);
+        card.setTag(DASH_CARD);
 
         final TextView msg = K2GoText.body(c, c.getString(R.string.k2go_live_update_needs_dash_fmt, label),
                 R.color.k2go_warn_ink);
@@ -179,13 +185,15 @@ public final class ContentUpdaterView {
     private static void showDashboardStep(@NonNull Activity act, @NonNull View trigger, @NonNull ContentUpdater u,
                                           @NonNull DashboardFirstWait wait) {
         final ViewGroup parent = (ViewGroup) trigger.getParent();
-        if (parent == null || !trigger.isAttachedToWindow()) return;
+        // A block that shows already draws this wait (a second Continue, or a tap while it runs).
+        if (parent == null || !trigger.isAttachedToWindow() || parent.findViewWithTag(DASH_JOB) != null) return;
         final Context c = trigger.getContext();
         final float d = c.getResources().getDisplayMetrics().density;
         final int side = Math.round(20 * d);
 
         final LinearLayout block = new LinearLayout(c);
         block.setOrientation(LinearLayout.VERTICAL);
+        block.setTag(DASH_JOB);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         plp.leftMargin = side; plp.rightMargin = side; plp.topMargin = Math.round(8 * d);
@@ -213,8 +221,11 @@ public final class ContentUpdaterView {
 
         parent.addView(block, parent.indexOfChild(trigger) + 1);
         trigger.setEnabled(false);
-        // The same confirm and signal as the Cancel of the dashboard card; the wait ends on its signal.
+        // The same confirm and signal as the Cancel of the dashboard card; the wait ends on its signal. When
+        // the box refuses the cancel, the service sends RUNNING again and Cancel comes back, as on that card.
+        final int[] cancelSentAt = {-1};
         cancel.setOnClickListener(v -> DashboardCancelDialog.show(c, () -> {
+            cancelSentAt[0] = wait.runningSignals();
             cancel.setEnabled(false);
             ContextCompat.startForegroundService(c.getApplicationContext(),
                     new android.content.Intent(c.getApplicationContext(), DashboardRebuildService.class)
@@ -235,6 +246,10 @@ public final class ContentUpdaterView {
                 status.setText(pct >= 0 ? EtaText.percentAndEta(c, pct, DashboardRebuildService.lastEtaSeconds())
                                         : c.getString(R.string.k2go_update_checking));
                 ProgressSpeaker.report(trigger, DASH_JOB, label.getText(), null, pct, false);
+                if (cancelSentAt[0] >= 0 && wait.runningSignals() > cancelSentAt[0]) {
+                    cancelSentAt[0] = -1;
+                    cancel.setEnabled(true);
+                }
                 return;
             }
             // The wait ended: this block goes, and the end shows.
@@ -248,17 +263,30 @@ public final class ContentUpdaterView {
                 run(trigger, u, true, true);   // DashboardFirstWait started it
             } else if (o == DashboardFirstWait.Outcome.DEFERRED) {
                 mount(act, trigger, u);   // the box is ready: the usual checks again, then step 2
-            } else if (o == DashboardFirstWait.Outcome.STILL_BELOW) {
-                Snackbars.make(trigger, c.getString(R.string.k2go_live_update_still_below_fmt,
-                        DashNodeRequirement.minLabel(u.dashNodeRequirement()))).show();
-            } else if (o == DashboardFirstWait.Outcome.NOT_UPDATED) {
-                Snackbars.make(trigger, c.getString(R.string.k2go_live_update_dash_failed)).show();
+            } else {
+                showFailedEnd(trigger, u, o);
             }
         };
         ProgressSpeaker.forget(trigger, DASH_JOB);
         trigger.addOnAttachStateChangeListener(detach);
         wait.setListener(render[0]);
         render[0].run();
+    }
+
+    /** The text of a wait that ended with no content update. True when it showed one. */
+    private static boolean showFailedEnd(@NonNull View trigger, @NonNull ContentUpdater u,
+                                         @Nullable DashboardFirstWait.Outcome o) {
+        final Context c = trigger.getContext();
+        if (o == DashboardFirstWait.Outcome.STILL_BELOW) {
+            Snackbars.make(trigger, c.getString(R.string.k2go_live_update_still_below_fmt,
+                    DashNodeRequirement.minLabel(u.dashNodeRequirement()))).show();
+            return true;
+        }
+        if (o == DashboardFirstWait.Outcome.NOT_UPDATED) {
+            Snackbars.make(trigger, c.getString(R.string.k2go_live_update_dash_failed)).show();
+            return true;
+        }
+        return false;
     }
 
     private static TextView stepLine(@NonNull Context c, int step) {

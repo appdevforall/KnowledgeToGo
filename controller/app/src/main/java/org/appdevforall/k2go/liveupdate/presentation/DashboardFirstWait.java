@@ -67,6 +67,9 @@ public final class DashboardFirstWait {
     @Nullable private Outcome outcome;
     @Nullable private ContentUpdater outcomeFor;
     @Nullable private Runnable listener;
+    /** How many RUNNING signals came during this wait. The service sends one again when the box refuses a
+     *  cancel; a view compares it with the count at its cancel tap. In memory, cleared with the wait. */
+    private int runningSignals;
 
     private DashboardFirstWait(Context app) {
         this.app = app;
@@ -77,7 +80,8 @@ public final class DashboardFirstWait {
                 if (waiting == null) return;
                 if (DashboardRebuildService.ACTION_PROGRESS.equals(i.getAction())) { notifyListener(); return; }
                 final String state = i.getStringExtra(DashboardRebuildService.EXTRA_STATE);
-                if (state == null || DashboardRebuildService.STATE_RUNNING.equals(state)) return;
+                if (state == null) return;
+                if (DashboardRebuildService.STATE_RUNNING.equals(state)) { runningSignals++; notifyListener(); return; }
                 final boolean finished = DashboardRebuildService.STATE_DONE.equals(state);
                 final ContentUpdater u = waiting;
                 AppExecutors.get().io().execute(() -> {
@@ -97,6 +101,7 @@ public final class DashboardFirstWait {
      *  already: one at a time, so a second request never replaces the first. */
     public boolean waitFor(@NonNull ContentUpdater u, @Nullable int[] minimum) {
         if (waiting != null && waiting != u) return false;
+        if (waiting != u) runningSignals = 0;
         waiting = u;
         min = minimum;
         // The user agreed now. When the network costs money now, that agreement names both updates.
@@ -108,6 +113,9 @@ public final class DashboardFirstWait {
     }
 
     public boolean waitsFor(@NonNull ContentUpdater u) { return waiting == u; }
+
+    /** The RUNNING signals of this wait so far. */
+    public int runningSignals() { return runningSignals; }
 
     /** True when some content update waits. */
     public boolean waits() { return waiting != null; }
