@@ -91,7 +91,9 @@ public final class ContentRepositoryImpl implements ContentRepository {
                 String name = o == null ? "" : o.optString("name", "");
                 if (!name.isEmpty()) {
                     // kind = the phase of the download that holds the file ("" when no download holds it).
-                    out.add(new ContentItem(ContentItem.APP_INCOMPLETE, o.optString("phase", ""), name,
+                    // A null phase must stay "": org.json optString gives the text "null" for it.
+                    String phase = o.isNull("phase") ? "" : o.optString("phase", "");
+                    out.add(new ContentItem(ContentItem.APP_INCOMPLETE, phase, name,
                             o.optLong("bytes", 0L), name));
                 }
             }

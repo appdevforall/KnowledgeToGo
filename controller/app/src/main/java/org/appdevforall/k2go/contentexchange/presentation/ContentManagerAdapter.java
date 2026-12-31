@@ -329,15 +329,18 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
             // section titles. No manual bold: the K2Go title style carries its own weight, and the band
             // (fill plus teal outline) carries the grouping signal, so the header sits one coherent step
             // above the item titles.
+            // K2GO-678: the meta goes under the name, so a long group name ("Incomplete downloads", in
+            // any language and font size) gets the full width and breaks only between words.
+            LinearLayout texts = new LinearLayout(ctx);
+            texts.setOrientation(LinearLayout.VERTICAL);
             name = text(ctx, com.google.android.material.R.attr.textAppearanceTitleLarge, R.color.k2go_ink);
-            root.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+            texts.addView(name);
 
             // Group meta (item count + size): supporting Label scale. BodyMedium is not remapped and
             // would render in the stock font; LabelLarge resolves to TextAppearance.K2Go.Label (Atkinson).
             meta = text(ctx, com.google.android.material.R.attr.textAppearanceLabelLarge, R.color.k2go_muted);
-            LinearLayout.LayoutParams metaLp = new LinearLayout.LayoutParams(-2, -2);
-            metaLp.leftMargin = px(ctx, 8);
-            root.addView(meta, metaLp);
+            texts.addView(meta);
+            root.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
 
             // Accordion affordance: a chevron showing whether the group is collapsed; the whole header
             // toggles it (see the root click below). Muted so the title stays the dominant element.
@@ -455,8 +458,14 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
     /** K2GO-678: an incomplete download says if a download still holds it; a delete stops that download. */
     static String sizeText(android.content.Context ctx, ContentItem item) {
         String bytes = ByteFormatter.humanBytes(item.bytes());
-        if (item.isComplete() || item.kind().isEmpty() || "error".equals(item.kind())) return bytes;
-        return ctx.getString("paused".equals(item.kind())
-                ? R.string.k2go_cx_incomplete_paused : R.string.k2go_cx_incomplete_downloading, bytes);
+        if (item.isComplete()) return bytes;
+        switch (item.kind()) {   // the dash-node job phases; any other (error, none) is a stopped file
+            case "queued": case "downloading": case "indexing": case "processing":
+                return ctx.getString(R.string.k2go_cx_incomplete_downloading, bytes);
+            case "paused":
+                return ctx.getString(R.string.k2go_cx_incomplete_paused, bytes);
+            default:
+                return bytes;
+        }
     }
 }
