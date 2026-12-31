@@ -37,10 +37,14 @@ import androidx.lifecycle.ViewModelProvider;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.applang.data.ContentLanguage;
+import org.appdevforall.k2go.installed.domain.ChannelPresence;
+import org.appdevforall.k2go.installed.presentation.InstalledChannels;
 import org.appdevforall.k2go.kolibri.domain.Channel;
+import org.appdevforall.k2go.kolibri.domain.InstalledLibrary;
 import org.appdevforall.k2go.redesign.K2GoFilterChip;
 import org.appdevforall.k2go.redesign.SetupLibraryActivity;
 import org.appdevforall.k2go.redesign.ZimLanguageDialog;
+import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.util.ByteFormatter;
 
 import java.util.List;
@@ -88,6 +92,9 @@ public final class KolibriBrowseFragment extends Fragment {
     private Button review;
 
     private long freeMb = 0L;
+    // K2GO-679: the answer of this screen's own read of the box; null while it is not here.
+    private InstalledLibrary installed;
+    private int wantSeq;
     private long totalMb = 0L;
     /** The chip row's axis: {@code ""} is All. Only All exists until the groups are authored. */
     private String groupFilter = "";
@@ -154,6 +161,13 @@ public final class KolibriBrowseFragment extends Fragment {
 
         vm.state().observe(getViewLifecycleOwner(), this::render);
 
+        InstalledChannels.get().state().observe(getViewLifecycleOwner(), snap -> {
+            if (snap == null || snap.seq < wantSeq) return;
+            installed = snap.library;
+            dropInstalledPicks();
+            render(vm.state().getValue());
+        });
+
         // The catalog opens in the language the wizard already settled on — the same
         // preference the install path reads — not on "all languages". Coming back from
         // confirm keeps whatever is loaded, unless the language changed while away.
@@ -164,6 +178,27 @@ public final class KolibriBrowseFragment extends Fragment {
         }
         updateLangControl();
         updateSortControls();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // K2GO-679: each show reads the box again (no poll), and the rows wait for that answer,
+        // so a channel added or deleted since the last show never shows its old state first.
+        wantSeq = InstalledChannels.get().refresh(requireContext(), SetupLibraryActivity.replacingSystem(this));
+        if (installed != null) {
+            installed = null;
+            render(vm.state().getValue());
+        }
+    }
+
+    /** K2GO-679: a pick of a channel that is all on the device leaves the selection. */
+    private void dropInstalledPicks() {
+        for (Channel c : vm.selection()) {
+            if (!ChannelPresence.of(c.id(), installed).canPick()) {
+                vm.toggle(c);
+            }
+        }
     }
 
     /** The wizard's content language, shared with the ZIM catalog. Never null. */
@@ -224,6 +259,8 @@ public final class KolibriBrowseFragment extends Fragment {
             showStatus(R.string.k2go_zim_loading);
         } else if (s.hasError()) {
             showStatus(R.string.k2go_kolibri_unavailable);
+        } else if (installed == null) {
+            showStatus(R.string.k2go_zim_loading);
         } else if (s.isEmptyResult() && vm.query().hasKeyword()) {
             showStatus(R.string.k2go_kolibri_no_match);
         } else if (s.isEmptyResult()) {
@@ -234,7 +271,11 @@ public final class KolibriBrowseFragment extends Fragment {
             status.setText(getString(R.string.k2go_kolibri_none_in_lang, langDisplay(lang())));
             status.setOnClickListener(x -> pickLanguage());
         } else {
-            status.setVisibility(View.GONE);
+            if (installed.isKnown()) {
+                status.setVisibility(View.GONE);
+            } else {
+                showStatus(R.string.k2go_installed_unknown);
+            }
             List<Channel> rows = s.channels();
             for (int i = 0; i < rows.size(); i++) {
                 if (i > 0) {
@@ -306,7 +347,9 @@ public final class KolibriBrowseFragment extends Fragment {
         // measured by its picked subtrees — a 60 GB channel narrowed to 2 GB fits.
         final long rowBytes = vm.bytesFor(c);
         final boolean fits = freeMb <= 0L || mb(rowBytes) <= freeMb;
-        final boolean selected = vm.isPicked(c.id()) && fits;
+        final ChannelPresence presence = ChannelPresence.of(c.id(), installed);
+        final boolean onDevice = !presence.canPick();
+        final boolean selected = vm.isPicked(c.id()) && fits && !onDevice;
 
         final LinearLayout content = new LinearLayout(requireContext());
         content.setOrientation(LinearLayout.VERTICAL);
@@ -321,8 +364,8 @@ public final class KolibriBrowseFragment extends Fragment {
         top.setMinimumHeight(px(36));
 
         final CheckBox cb = new CheckBox(requireContext());
-        cb.setChecked(selected);
-        cb.setEnabled(fits);
+        cb.setChecked(selected || onDevice);
+        cb.setEnabled(fits && !onDevice);
         cb.setClickable(false);
         cb.setFocusable(false);
         top.addView(cb);
@@ -365,8 +408,23 @@ public final class KolibriBrowseFragment extends Fragment {
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(px(48), px(48));
         clp.leftMargin = px(4);
         chevron.setOnClickListener(x -> openTopics(c));
-        top.addView(chevron, clp);
+        // A channel that is all on the device has no topic left to pick.
+        if (!onDevice) {
+            top.addView(chevron, clp);
+        }
         content.addView(top);
+
+        // K2GO-679: the same words and colours as the Confirm screen.
+        if (onDevice || presence == ChannelPresence.PARTLY) {
+            TextView here = K2GoText.caption(requireContext(),
+                    getString(onDevice ? R.string.k2go_installed_on_device : R.string.k2go_kolibri_partly_here),
+                    onDevice ? R.color.k2go_leaf : R.color.k2go_teal);
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            hlp.topMargin = px(2);
+            hlp.leftMargin = px(36);
+            content.addView(here, hlp);
+        }
 
         if (narrowed) {
             TextView note = new TextView(requireContext());
@@ -380,6 +438,10 @@ public final class KolibriBrowseFragment extends Fragment {
             tlp.topMargin = px(2);
             tlp.leftMargin = px(36);
             content.addView(note, tlp);
+        }
+
+        if (onDevice) {
+            return content;
         }
 
         if (!fits) {
