@@ -395,7 +395,8 @@ def check_tree(serve_base, out, skip=()):
     return problems
 
 
-def _stage(source_base, serve_base, out, reuse_from, heavy_sink, limit_large, log, retry):
+def _stage(source_base, serve_base, out, reuse_from, heavy_sink, limit_large, log, retry,
+           size_only=False):
     """Stage the gallery into `out` and return a result dict (the single staging core).
 
     Fetches the small files (index, catalog, icons, pages, shell), Cloudflare-cleans the
@@ -404,10 +405,12 @@ def _stage(source_base, serve_base, out, reuse_from, heavy_sink, limit_large, lo
     its (url, rel, sha256, size) is appended to `heavy_sink` so a caller can hand it to aria2 (K2GO-443).
     All human output goes through `log(msg, err=False)` so a caller can route it off stdout. Returns
     {up_to_date, downloaded, reused, failed, headed}, where headed is the set of paths that were only
-    HEAD-checked; on the same-build short-circuit only up_to_date is meaningful."""
+    HEAD-checked; on the same-build short-circuit only up_to_date is meaningful.
+    K2GO-682: with `size_only`, stop after the plan, write nothing, and return {up_to_date, bytes}, where
+    bytes is the size of the verified binaries that a plan would give to aria2."""
     source_base = source_base.rstrip("/")
     serve_base = serve_base.rstrip("/")
-    out = Path(out)
+    out = Path(out) if out is not None else None
     reuse_from = Path(reuse_from) if reuse_from else None
 
     index_bytes, _ = fetch(f"{source_base}/{INDEX}", retry)
@@ -448,6 +451,11 @@ def _stage(source_base, serve_base, out, reuse_from, heavy_sink, limit_large, lo
     if (reuse_from is not None and catalog_same and index_unchanged
             and all((reuse_from / rel).is_file() for rel in paths)):
         return {"up_to_date": True, "downloaded": 0, "reused": 0, "failed": 0, "headed": set()}
+    if size_only:
+        return {"up_to_date": False, "bytes": sum(
+            size.get(rel) or 0 for rel in paths
+            if rel in sha and not (reuse_ok.get(rel) and reuse_from is not None
+                                   and (reuse_from / rel).is_file()))}
 
     out.mkdir(parents=True, exist_ok=True)
     log(f"plan: {len(paths)} files, {len(sha)} verified binaries, "
@@ -591,6 +599,15 @@ def aria2_input(source_base, serve_base, out, reuse_from=None, retry_wait=0):
     return res["failed"] == 0
 
 
+def size_only(source_base, serve_base, reuse_from=None, retry_wait=0):
+    """K2GO-682: print only the status marker of --print-aria2-input, with the size of the downloads,
+    and write nothing. The app asks for it before an update on mobile data."""
+    res = _stage(source_base, serve_base, None, reuse_from, None, 0,
+                 lambda msg, err=False: print(msg, file=sys.stderr), Retry(retry_wait), size_only=True)
+    print("#status=uptodate" if res["up_to_date"] else f"#status=stage bytes={res['bytes']}")
+    return True
+
+
 def finalize(serve_base, out):
     """K2GO-443: check the staged tree after aria2 downloaded the heavy binaries. The small files and
     the catalog base-rewrite were already staged by --print-aria2-input, and aria2 verified each heavy
@@ -683,6 +700,8 @@ def main(argv=None):
     ap.add_argument("--print-aria2-input", action="store_true",
                     help="stage the small files and print an aria2 input-file for the heavy binaries "
                          "(for the job runner); stdout is a status marker plus the input")
+    ap.add_argument("--size-only", action="store_true",
+                    help="K2GO-682: print the status marker with the download size; stage nothing")
     ap.add_argument("--finalize-only", action="store_true",
                     help="verify the aria2-downloaded binaries are present in --out (used after the "
                          "job-engine download); no download")
@@ -693,15 +712,18 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.swap and not args.serve:
         ap.error("--swap needs --serve")
-    if not args.out and (args.print_aria2_input or args.finalize_only or not args.serve):
+    if not args.out and not args.size_only and (args.print_aria2_input or args.finalize_only or not args.serve):
         ap.error("--out is required")
 
     try:
-        if args.reuse_from:
+        if args.reuse_from and not args.size_only:
             restore_served(args.reuse_from)   # repair a stopped swap before the plan reads the tree
         if args.swap:
             swap(args.serve)
             ok = True
+        elif args.size_only:
+            ok = size_only(args.source_base, args.serve_base, reuse_from=args.reuse_from,
+                           retry_wait=args.retry_wait)
         elif args.serve and not (args.print_aria2_input or args.finalize_only):
             ok = mirror_and_swap(args.source_base, args.serve_base, args.serve,
                                  limit_large=args.limit_large, verbose=not args.quiet,
