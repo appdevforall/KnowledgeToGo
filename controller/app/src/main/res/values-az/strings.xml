@@ -1834,4 +1834,6 @@
     <string name="k2go_cx_incomplete_not_sent">Tamamlanmamış endirmə paylaşıla və ya ixrac edilə bilməz. Digər elementlər davam edir.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, endirilir</string>
     <string name="k2go_cx_incomplete_paused">%1$s, fasilədə</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, endirilir (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, fasilədə (%2$s)</string>
 </resources>

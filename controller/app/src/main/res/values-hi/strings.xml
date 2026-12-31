@@ -1891,4 +1891,6 @@
     <string name="k2go_cx_incomplete_not_sent">अधूरा डाउनलोड साझा या निर्यात नहीं किया जा सकता। बाकी आइटम जारी रहते हैं।</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, डाउनलोड हो रहा है</string>
     <string name="k2go_cx_incomplete_paused">%1$s, रुका हुआ</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, डाउनलोड हो रहा है (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, रुका हुआ (%2$s)</string>
 </resources>

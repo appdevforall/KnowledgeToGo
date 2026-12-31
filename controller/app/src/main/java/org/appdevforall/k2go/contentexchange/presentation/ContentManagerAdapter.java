@@ -464,11 +464,19 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
     static String sizeText(android.content.Context ctx, ContentItem item) {
         String bytes = ByteFormatter.humanBytes(item.bytes());
         if (item.isComplete()) return bytes;
+        // aria2 reserves the full size at the start, so the size alone does not say how much is done
+        int p = item.percent();
+        String done = p >= 0 && p <= 100
+                ? java.text.NumberFormat.getPercentInstance(ctx.getResources().getConfiguration().getLocales().get(0))
+                        .format(p / 100.0)
+                : null;
         switch (item.kind()) {   // the dash-node job phases; any other (error, none) is a stopped file
             case "queued": case "downloading": case "indexing": case "processing":
-                return ctx.getString(R.string.k2go_cx_incomplete_downloading, bytes);
+                return done == null ? ctx.getString(R.string.k2go_cx_incomplete_downloading, bytes)
+                        : ctx.getString(R.string.k2go_cx_incomplete_downloading_pct, bytes, done);
             case "paused":
-                return ctx.getString(R.string.k2go_cx_incomplete_paused, bytes);
+                return done == null ? ctx.getString(R.string.k2go_cx_incomplete_paused, bytes)
+                        : ctx.getString(R.string.k2go_cx_incomplete_paused_pct, bytes, done);
             default:
                 return bytes;
         }

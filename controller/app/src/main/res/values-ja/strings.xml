@@ -1814,4 +1814,6 @@
     <string name="k2go_cx_incomplete_not_sent">未完了のダウンロードは共有もエクスポートもできません。ほかの項目は続行します。</string>
     <string name="k2go_cx_incomplete_downloading">%1$s、ダウンロード中</string>
     <string name="k2go_cx_incomplete_paused">%1$s、一時停止中</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s、ダウンロード中（%2$s）</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s、一時停止中（%2$s）</string>
 </resources>

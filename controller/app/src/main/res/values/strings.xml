@@ -2164,4 +2164,8 @@
     <string name="k2go_cx_incomplete_downloading">%1$s, downloading</string>
     <!-- K2GO-678. Content Manager, size of an incomplete download whose download is paused. %1$s is the size on disk, for example "1.2 GB". -->
     <string name="k2go_cx_incomplete_paused">%1$s, paused</string>
+    <!-- K2GO-678. Content Manager, like k2go_cx_incomplete_downloading, when the box knows how much is done. %1$s is the size on disk, for example "1.2 GB". %2$s is the part that is done, already formatted for the language, for example "13%". -->
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, downloading (%2$s)</string>
+    <!-- K2GO-678. Content Manager, like k2go_cx_incomplete_paused, when the box knows how much is done. %1$s is the size on disk, for example "1.2 GB". %2$s is the part that is done, already formatted for the language, for example "13%". -->
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, paused (%2$s)</string>
 </resources>

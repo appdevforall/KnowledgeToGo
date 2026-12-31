@@ -1815,4 +1815,6 @@
     <string name="k2go_cx_incomplete_not_sent">Un download incompleto non può essere condiviso né esportato. Gli altri elementi continuano.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, download in corso</string>
     <string name="k2go_cx_incomplete_paused">%1$s, in pausa</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, download in corso (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, in pausa (%2$s)</string>
 </resources>

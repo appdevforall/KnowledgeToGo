@@ -1821,4 +1821,6 @@
     <string name="k2go_cx_incomplete_not_sent">Μια μη ολοκληρωμένη λήψη δεν μπορεί να κοινοποιηθεί ή να εξαχθεί. Τα άλλα στοιχεία συνεχίζουν.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, γίνεται λήψη</string>
     <string name="k2go_cx_incomplete_paused">%1$s, σε παύση</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, γίνεται λήψη (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, σε παύση (%2$s)</string>
 </resources>

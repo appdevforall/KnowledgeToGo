@@ -1813,4 +1813,6 @@
     <string name="k2go_cx_incomplete_not_sent">Không thể chia sẻ hoặc xuất bản tải xuống chưa hoàn tất. Các mục khác vẫn tiếp tục.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, đang tải xuống</string>
     <string name="k2go_cx_incomplete_paused">%1$s, đã tạm dừng</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, đang tải xuống (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, đã tạm dừng (%2$s)</string>
 </resources>

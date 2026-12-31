@@ -1823,4 +1823,6 @@
     <string name="k2go_cx_incomplete_not_sent">Nedokončené stahování nelze sdílet ani exportovat. Ostatní položky pokračují.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, stahuje se</string>
     <string name="k2go_cx_incomplete_paused">%1$s, pozastaveno</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, stahuje se (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, pozastaveno (%2$s)</string>
 </resources>

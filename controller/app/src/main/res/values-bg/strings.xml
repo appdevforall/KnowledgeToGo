@@ -1821,4 +1821,6 @@
     <string name="k2go_cx_incomplete_not_sent">Незавършено изтегляне не може да се сподели или експортира. Другите елементи продължават.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, изтегля се</string>
     <string name="k2go_cx_incomplete_paused">%1$s, на пауза</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, изтегля се (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, на пауза (%2$s)</string>
 </resources>

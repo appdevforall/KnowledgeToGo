@@ -1814,4 +1814,6 @@
     <string name="k2go_cx_incomplete_not_sent">Tamamlanmamış bir indirme paylaşılamaz veya dışa aktarılamaz. Diğer öğeler devam eder.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, indiriliyor</string>
     <string name="k2go_cx_incomplete_paused">%1$s, duraklatıldı</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, indiriliyor (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, duraklatıldı (%2$s)</string>
 </resources>

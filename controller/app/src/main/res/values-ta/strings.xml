@@ -1834,4 +1834,6 @@
     <string name="k2go_cx_incomplete_not_sent">முழுமையடையாத பதிவிறக்கத்தைப் பகிரவோ ஏற்றுமதி செய்யவோ முடியாது. மற்ற உருப்படிகள் தொடர்கின்றன.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, பதிவிறக்கப்படுகிறது</string>
     <string name="k2go_cx_incomplete_paused">%1$s, இடைநிறுத்தப்பட்டது</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, பதிவிறக்கப்படுகிறது (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, இடைநிறுத்தப்பட்டது (%2$s)</string>
 </resources>

@@ -1833,4 +1833,6 @@
     <string name="k2go_cx_incomplete_not_sent">Nebaigto atsisiuntimo negalima bendrinti ar eksportuoti. Kiti elementai tęsiami.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, siunčiama</string>
     <string name="k2go_cx_incomplete_paused">%1$s, pristabdyta</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, siunčiama (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, pristabdyta (%2$s)</string>
 </resources>

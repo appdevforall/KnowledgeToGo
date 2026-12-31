@@ -1824,4 +1824,6 @@
     <string name="k2go_cx_incomplete_not_sent">En ufullstendig nedlasting kan ikke deles eller eksporteres. De andre elementene fortsetter.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, lastes ned</string>
     <string name="k2go_cx_incomplete_paused">%1$s, satt på pause</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, lastes ned (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, satt på pause (%2$s)</string>
 </resources>

@@ -1827,4 +1827,6 @@
     <string name="k2go_cx_incomplete_not_sent">અધૂરું ડાઉનલોડ શેર કે નિકાસ કરી શકાતું નથી. અન્ય આઇટમ ચાલુ રહે છે.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, ડાઉનલોડ થઈ રહ્યું છે</string>
     <string name="k2go_cx_incomplete_paused">%1$s, થોભાવેલું</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ડાઉનલોડ થઈ રહ્યું છે (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, થોભાવેલું (%2$s)</string>
 </resources>

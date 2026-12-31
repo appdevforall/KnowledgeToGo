@@ -1814,4 +1814,6 @@
     <string name="k2go_cx_incomplete_not_sent">완료되지 않은 다운로드는 공유하거나 내보낼 수 없습니다. 다른 항목은 계속 진행됩니다.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, 다운로드 중</string>
     <string name="k2go_cx_incomplete_paused">%1$s, 일시중지됨</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, 다운로드 중 (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, 일시중지됨 (%2$s)</string>
 </resources>

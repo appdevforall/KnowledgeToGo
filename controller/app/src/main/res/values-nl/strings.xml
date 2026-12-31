@@ -1814,4 +1814,6 @@
     <string name="k2go_cx_incomplete_not_sent">Een onvolledige download kan niet worden gedeeld of geëxporteerd. De andere items gaan door.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, wordt gedownload</string>
     <string name="k2go_cx_incomplete_paused">%1$s, gepauzeerd</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, wordt gedownload (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, gepauzeerd (%2$s)</string>
 </resources>

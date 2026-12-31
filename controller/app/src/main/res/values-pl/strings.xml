@@ -1826,4 +1826,6 @@
     <string name="k2go_cx_incomplete_not_sent">Nieukończonego pobrania nie można udostępnić ani wyeksportować. Pozostałe elementy są kontynuowane.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, pobieranie</string>
     <string name="k2go_cx_incomplete_paused">%1$s, wstrzymano</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, pobieranie (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, wstrzymano (%2$s)</string>
 </resources>

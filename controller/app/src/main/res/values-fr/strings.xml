@@ -1902,4 +1902,6 @@
     <string name="k2go_cx_incomplete_not_sent">Un téléchargement incomplet ne peut pas être partagé ni exporté. Les autres éléments continuent.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, en cours de téléchargement</string>
     <string name="k2go_cx_incomplete_paused">%1$s, en pause</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, en cours de téléchargement (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, en pause (%2$s)</string>
 </resources>

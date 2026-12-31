@@ -94,7 +94,7 @@ public final class ContentRepositoryImpl implements ContentRepository {
                     // A null phase must stay "": org.json optString gives the text "null" for it.
                     String phase = o.isNull("phase") ? "" : o.optString("phase", "");
                     out.add(new ContentItem(ContentItem.APP_INCOMPLETE, phase, name,
-                            o.optLong("bytes", 0L), name));
+                            o.optLong("bytes", 0L), name, o.optInt("percent", -1)));
                 }
             }
         } catch (Exception e) {

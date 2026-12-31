@@ -1827,4 +1827,6 @@
     <string name="k2go_cx_incomplete_not_sent">অসম্পূর্ণ ডাউনলোড শেয়ার বা এক্সপোর্ট করা যায় না। অন্য আইটেমগুলো চলতে থাকে।</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, ডাউনলোড হচ্ছে</string>
     <string name="k2go_cx_incomplete_paused">%1$s, বিরতিতে</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ডাউনলোড হচ্ছে (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, বিরতিতে (%2$s)</string>
 </resources>

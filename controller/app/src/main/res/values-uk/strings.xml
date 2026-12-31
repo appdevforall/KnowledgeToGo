@@ -1816,4 +1816,6 @@
     <string name="k2go_cx_incomplete_not_sent">Незавершене завантаження не можна поширити чи експортувати. Інші елементи продовжуються.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, завантажується</string>
     <string name="k2go_cx_incomplete_paused">%1$s, призупинено</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, завантажується (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, призупинено (%2$s)</string>
 </resources>

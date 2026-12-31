@@ -1833,4 +1833,6 @@
     <string name="k2go_cx_incomplete_not_sent">Ìgbàsílẹ̀ tí kò parí kò ṣeé pín tàbí kó jáde. Àwọn nǹkan yòókù ń bá a lọ.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, ó ń gbàsílẹ̀</string>
     <string name="k2go_cx_incomplete_paused">%1$s, ó ti dúró díẹ̀</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ó ń gbàsílẹ̀ (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, ó ti dúró díẹ̀ (%2$s)</string>
 </resources>

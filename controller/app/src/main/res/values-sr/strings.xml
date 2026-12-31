@@ -1828,4 +1828,6 @@
     <string name="k2go_cx_incomplete_not_sent">Недовршено преузимање не може да се дели нити извезе. Остале ставке се настављају.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, преузима се</string>
     <string name="k2go_cx_incomplete_paused">%1$s, паузирано</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, преузима се (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, паузирано (%2$s)</string>
 </resources>

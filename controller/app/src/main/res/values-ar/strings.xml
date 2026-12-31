@@ -1818,4 +1818,6 @@
     <string name="k2go_cx_incomplete_not_sent">لا يمكن مشاركة تنزيل غير مكتمل أو تصديره. تستمر العناصر الأخرى.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s، قيد التنزيل</string>
     <string name="k2go_cx_incomplete_paused">%1$s، متوقف مؤقتًا</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s، قيد التنزيل (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s، متوقف مؤقتًا (%2$s)</string>
 </resources>

@@ -1814,4 +1814,6 @@
     <string name="k2go_cx_incomplete_not_sent">Befejezetlen letöltés nem osztható meg és nem exportálható. A többi elem folytatódik.</string>
     <string name="k2go_cx_incomplete_downloading">%1$s, letöltés folyamatban</string>
     <string name="k2go_cx_incomplete_paused">%1$s, szüneteltetve</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, letöltés folyamatban (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, szüneteltetve (%2$s)</string>
 </resources>
