@@ -1811,6 +1811,7 @@
     <string name="k2go_apk_update_up_to_date">APK가 이미 최신 상태입니다</string>
     <string name="k2go_apk_update_failed">APK를 업데이트할 수 없음</string>
     <string name="k2go_apk_update_cancelled">APK 업데이트가 취소됨</string>
+    <string name="k2go_phyphox_update">phyphox 업데이트</string>
     <string name="k2go_mod_phyphox_sub">휴대폰 센서를 이용한 물리 실험</string>
     <string name="k2go_mod_phyphox_desc">phyphox 앱은 휴대폰을 물리 실험실로 바꿉니다. 휴대폰 센서로 측정합니다(가속도, 소리, 빛 등). 기기가 인터넷 없이 phyphox를 설치할 수 있도록 F-Droid의 최신 버전과 소스 코드가 로컬 네트워크에서 제공됩니다.</string>
 </resources>

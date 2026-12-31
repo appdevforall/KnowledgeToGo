@@ -1830,6 +1830,7 @@
     <string name="k2go_apk_update_up_to_date">APK ti jẹ́ tuntun tẹ́lẹ̀</string>
     <string name="k2go_apk_update_failed">A kò lè ṣe ìmúdójúìwọn APK</string>
     <string name="k2go_apk_update_cancelled">A fagilé ìmúdójúìwọn APK</string>
+    <string name="k2go_phyphox_update">Ṣe ìmúdójúìwọn phyphox</string>
     <string name="k2go_mod_phyphox_sub">Àwọn àdánwò físíksì pẹ̀lú àwọn sensọ̀ fóònù</string>
     <string name="k2go_mod_phyphox_desc">Ìṣàfilọ́lẹ̀ phyphox sọ fóònù di yàrá àdánwò físíksì: ó ń wọn nǹkan pẹ̀lú àwọn sensọ̀ fóònù (ìyára, ohùn, ìmọ́lẹ̀ àti àwọn mìíràn). A pèsè ẹ̀dà tuntun jùlọ láti F-Droid àti kóòdù orísun rẹ̀ lórí nẹ́tíwọ́kì àdúgbò kí ẹrọ kan lè fi phyphox sórí ẹrọ láìsí Íńtánẹ́ẹ̀tì.</string>
 </resources>

@@ -2162,6 +2162,8 @@
     <string name="k2go_apk_update_failed">Could not update the APK</string>
     <!-- Message when the user stopped the APK update. -->
     <string name="k2go_apk_update_cancelled">APK update cancelled</string>
+    <!-- Module management, the action row of an installed phyphox: gets the newest phyphox on the box. -->
+    <string name="k2go_phyphox_update">Update phyphox</string>
     <!-- Module management, the short line under the phyphox name. -->
     <string name="k2go_mod_phyphox_sub">Physics experiments with the phone sensors</string>
     <!-- Module management, the description of the phyphox module. phyphox and F-Droid are names: do not translate them. -->

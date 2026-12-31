@@ -1811,6 +1811,7 @@
     <string name="k2go_apk_update_up_to_date">APK zaten güncel</string>
     <string name="k2go_apk_update_failed">APK güncellenemedi</string>
     <string name="k2go_apk_update_cancelled">APK güncellemesi iptal edildi</string>
+    <string name="k2go_phyphox_update">phyphox\'u güncelle</string>
     <string name="k2go_mod_phyphox_sub">Telefon sensörleriyle fizik deneyleri</string>
     <string name="k2go_mod_phyphox_desc">phyphox uygulaması bir telefonu fizik laboratuvarına dönüştürür: telefon sensörleriyle ölçüm yapar (ivme, ses, ışık ve daha fazlası). Bir cihazın internet olmadan phyphox kurabilmesi için F-Droid\'deki en yeni sürüm ve kaynak kodu yerel ağda sunulur.</string>
 </resources>

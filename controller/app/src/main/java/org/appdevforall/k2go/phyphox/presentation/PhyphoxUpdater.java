@@ -3,7 +3,7 @@
  * Name        : PhyphoxUpdater.java
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
- * Description : K2GO-668. The phyphox adapter for the shared ContentUpdaterView ("Update APK" in
+ * Description : K2GO-668. The phyphox adapter for the shared ContentUpdaterView ("Update phyphox" in
  *               Settings > Module management): a thin delegate over PhyphoxDownloadService plus the
  *               strings. The updater UX (internet check, mobile-data consent, progress, pause, resume,
  *               cancel, retry) lives in ContentUpdaterView.

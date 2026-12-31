@@ -3,7 +3,7 @@
  * Name        : PhyphoxDownloadService.java
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
- * Description : K2GO-668. Foreground shell for the phyphox "Update APK" job on the durable job engine
+ * Description : K2GO-668. Foreground shell for the phyphox "Update phyphox" job on the durable job engine
  *               (a single-item session, type "phyphox"). The generic service behavior lives in
  *               ContentDownloadServiceBase; this subclass gives only the module bits. The work runs
  *               on the box: fetch_phyphox.py of the phyphox role gets the newest F-Droid version.

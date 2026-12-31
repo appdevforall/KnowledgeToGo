@@ -1830,6 +1830,7 @@
     <string name="k2go_apk_update_up_to_date">APK jau atnaujintas</string>
     <string name="k2go_apk_update_failed">Nepavyko atnaujinti APK</string>
     <string name="k2go_apk_update_cancelled">APK atnaujinimas atšauktas</string>
+    <string name="k2go_phyphox_update">Atnaujinti phyphox</string>
     <string name="k2go_mod_phyphox_sub">Fizikos eksperimentai su telefono jutikliais</string>
     <string name="k2go_mod_phyphox_desc">Programa phyphox paverčia telefoną fizikos laboratorija: ji matuoja telefono jutikliais (pagreitis, garsas, šviesa ir kt.). Naujausia F-Droid versija ir jos pradinis kodas teikiami vietiniame tinkle, kad įrenginys galėtų įdiegti phyphox be interneto.</string>
 </resources>

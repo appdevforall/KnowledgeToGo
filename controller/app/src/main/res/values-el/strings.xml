@@ -1818,6 +1818,7 @@
     <string name="k2go_apk_update_up_to_date">Το APK είναι ήδη ενημερωμένο</string>
     <string name="k2go_apk_update_failed">Δεν ήταν δυνατή η ενημέρωση του APK</string>
     <string name="k2go_apk_update_cancelled">Η ενημέρωση του APK ακυρώθηκε</string>
+    <string name="k2go_phyphox_update">Ενημέρωση phyphox</string>
     <string name="k2go_mod_phyphox_sub">Πειράματα φυσικής με τους αισθητήρες του τηλεφώνου</string>
     <string name="k2go_mod_phyphox_desc">Η εφαρμογή phyphox μετατρέπει ένα τηλέφωνο σε εργαστήριο φυσικής: μετρά με τους αισθητήρες του τηλεφώνου (επιτάχυνση, ήχος, φως και άλλα). Η νεότερη έκδοση από το F-Droid και ο πηγαίος κώδικάς της παρέχονται στο τοπικό δίκτυο ώστε μια συσκευή να μπορεί να εγκαταστήσει το phyphox χωρίς διαδίκτυο.</string>
 </resources>

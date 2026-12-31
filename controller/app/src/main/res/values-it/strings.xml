@@ -1812,6 +1812,7 @@
     <string name="k2go_apk_update_up_to_date">APK già aggiornato</string>
     <string name="k2go_apk_update_failed">Impossibile aggiornare l\'APK</string>
     <string name="k2go_apk_update_cancelled">Aggiornamento dell\'APK annullato</string>
+    <string name="k2go_phyphox_update">Aggiorna phyphox</string>
     <string name="k2go_mod_phyphox_sub">Esperimenti di fisica con i sensori del telefono</string>
     <string name="k2go_mod_phyphox_desc">L\'app phyphox trasforma un telefono in un laboratorio di fisica: misura con i sensori del telefono (accelerazione, suono, luce e altro). La versione più recente da F-Droid e il suo codice sorgente sono forniti sulla rete locale affinché un dispositivo possa installare phyphox senza internet.</string>
 </resources>

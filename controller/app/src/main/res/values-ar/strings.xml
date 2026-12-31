@@ -1815,6 +1815,7 @@
     <string name="k2go_apk_update_up_to_date">APK محدّث بالفعل</string>
     <string name="k2go_apk_update_failed">تعذّر تحديث APK</string>
     <string name="k2go_apk_update_cancelled">تم إلغاء تحديث APK</string>
+    <string name="k2go_phyphox_update">تحديث phyphox</string>
     <string name="k2go_mod_phyphox_sub">تجارب فيزيائية باستخدام مستشعرات الهاتف</string>
     <string name="k2go_mod_phyphox_desc">يحوّل تطبيق phyphox الهاتف إلى مختبر فيزياء: فهو يقيس باستخدام مستشعرات الهاتف (التسارع والصوت والضوء وغيرها). يُقدَّم أحدث إصدار من F-Droid مع شفرته المصدرية عبر الشبكة المحلية حتى يتمكن الجهاز من تثبيت phyphox دون اتصال بالإنترنت.</string>
 </resources>

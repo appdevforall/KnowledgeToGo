@@ -1810,6 +1810,7 @@
     <string name="k2go_apk_update_up_to_date">APK đã là mới nhất</string>
     <string name="k2go_apk_update_failed">Không thể cập nhật APK</string>
     <string name="k2go_apk_update_cancelled">Đã hủy cập nhật APK</string>
+    <string name="k2go_phyphox_update">Cập nhật phyphox</string>
     <string name="k2go_mod_phyphox_sub">Thí nghiệm vật lý với cảm biến của điện thoại</string>
     <string name="k2go_mod_phyphox_desc">Ứng dụng phyphox biến điện thoại thành phòng thí nghiệm vật lý: ứng dụng đo bằng các cảm biến của điện thoại (gia tốc, âm thanh, ánh sáng và hơn nữa). Phiên bản mới nhất từ F-Droid và mã nguồn của nó được cung cấp trên mạng cục bộ để một thiết bị có thể cài đặt phyphox mà không cần internet.</string>
 </resources>

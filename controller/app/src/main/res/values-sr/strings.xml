@@ -1825,6 +1825,7 @@
     <string name="k2go_apk_update_up_to_date">APK већ ажуриран</string>
     <string name="k2go_apk_update_failed">Није могуће ажурирати APK</string>
     <string name="k2go_apk_update_cancelled">Ажурирање APK је отказано</string>
+    <string name="k2go_phyphox_update">Ажурирај phyphox</string>
     <string name="k2go_mod_phyphox_sub">Експерименти из физике са сензорима телефона</string>
     <string name="k2go_mod_phyphox_desc">Апликација phyphox претвара телефон у лабораторију за физику: мери помоћу сензора телефона (убрзање, звук, светлост и друго). Најновија верзија са F-Droid и њен изворни код пружају се на локалној мрежи како би уређај могао да инсталира phyphox без интернета.</string>
 </resources>
