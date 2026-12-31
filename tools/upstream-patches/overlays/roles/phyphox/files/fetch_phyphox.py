@@ -56,6 +56,7 @@ PACKAGE = "de.rwth_aachen.phyphox"
 USER_AGENT = "k2go-phyphox-fetch/1"
 TIMEOUT = 60                         # seconds with no byte: the read stops (a stall, not a slow line)
 RETRY_PAUSES = (3, 10, 20, 40, 60)   # seconds before each new round of mirrors; the last one repeats
+PLAN_TIMEOUT = 10                    # K2GO-682: seconds for one HEAD of the size plan (the size is only a hint)
 PROGRESS_EVERY = 0.5                 # seconds between two progress lines of one file
 CHUNK = 1 << 16
 # What a broken connection or server gives: an OSError, or an HTTPException (a malformed answer, or
@@ -215,14 +216,16 @@ def download(name, mirrors, out_dir, verifier, retry_wait, step=(1, 1)):
 
 def plan_bytes(mirrors, names):
     """K2GO-682: the size of the files to download, from a HEAD of each file on the first mirror that
-    gives every size. 0 when no mirror gives them (the size is then not known)."""
+    gives every size. 0 when no mirror gives them (the size is then not known). The size is only a
+    hint: a short time limit, and a mirror that does not answer in time ends the plan, so a silent
+    mirror does not delay the update or the size read."""
     for base in mirrors:
         total = 0
         try:
             for name in names:
                 req = urllib.request.Request(f"{base.rstrip('/')}/{name}", method="HEAD",
                                              headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                with urllib.request.urlopen(req, timeout=PLAN_TIMEOUT) as resp:
                     size = resp.headers.get("Content-Length")
                 if size is None or not size.isdigit():
                     raise ValueError(f"{name}: no size")
@@ -231,6 +234,8 @@ def plan_bytes(mirrors, names):
         except (*NET_ERRORS, ValueError) as e:
             if isinstance(e, urllib.error.HTTPError):
                 e.close()
+            elif isinstance(e, TimeoutError) or "timed out" in str(e):
+                return 0    # a silent mirror: do not wait for the next one too
     return 0
 
 
