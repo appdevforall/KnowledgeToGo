@@ -94,10 +94,10 @@
 
 </details>
 
-Περισσότερες ερωτήσεις και απαντήσεις (χρειάζεται internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Περισσότερες ερωτήσεις και απαντήσεις στο διαδίκτυο](https://phyphox.org/faq/)
 
 ## Μάθε περισσότερα
 
 - [Συμπεριλαμβανόμενη τεκμηρίωση](docs/)
-- Τεκμηρίωση για προγραμματιστές (χρειάζεται internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Ιστότοπος του phyphox (χρειάζεται internet): [phyphox.org](https://phyphox.org/)
+  - [Διαδικτυακή έκδοση](https://phyphox.org/docs/)
+- [Ιστότοπος του phyphox](https://phyphox.org/)

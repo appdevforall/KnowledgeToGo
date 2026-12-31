@@ -94,10 +94,10 @@ phyphox — застосунок університету RWTH Aachen, який 
 
 </details>
 
-Інші запитання й відповіді (потрібен інтернет): [phyphox.org/faq](https://phyphox.org/faq/)
+[Інші запитання й відповіді онлайн](https://phyphox.org/faq/)
 
 ## Докладніше
 
 - [Додана документація](docs/)
-- Документація для розробників (потрібен інтернет): [phyphox.org/docs](https://phyphox.org/docs/)
-- Сайт phyphox (потрібен інтернет): [phyphox.org](https://phyphox.org/)
+  - [Онлайн-версія](https://phyphox.org/docs/)
+- [Сайт phyphox](https://phyphox.org/)

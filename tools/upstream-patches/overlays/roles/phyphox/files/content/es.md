@@ -94,10 +94,10 @@ Sí, phyphox es gratuito. Es software de código abierto con licencia GPL-3.0. E
 
 </details>
 
-Más preguntas y respuestas (necesita internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Más preguntas y respuestas en línea](https://phyphox.org/faq/)
 
 ## Más información
 
 - [Documentación incluida](docs/)
-- Documentación para desarrolladores (necesita internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Sitio web de phyphox (necesita internet): [phyphox.org](https://phyphox.org/)
+  - [Versión en línea](https://phyphox.org/docs/)
+- [Sitio web de phyphox](https://phyphox.org/)

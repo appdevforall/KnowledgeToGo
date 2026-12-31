@@ -94,10 +94,10 @@ Android தொலைபேசிகள் மற்றும் டேப்ல�
 
 </details>
 
-மேலும் கேள்விகளும் பதில்களும் (இணையம் தேவை): [phyphox.org/faq](https://phyphox.org/faq/)
+[இணையத்தில் மேலும் கேள்விகளும் பதில்களும்](https://phyphox.org/faq/)
 
 ## மேலும் அறிக
 
 - [சேர்க்கப்பட்ட ஆவணங்கள்](docs/)
-- டெவலப்பர்களுக்கான ஆவணங்கள் (இணையம் தேவை): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox இணையதளம் (இணையம் தேவை): [phyphox.org](https://phyphox.org/)
+  - [இணையப் பதிப்பு](https://phyphox.org/docs/)
+- [phyphox இணையதளம்](https://phyphox.org/)

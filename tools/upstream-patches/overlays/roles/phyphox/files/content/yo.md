@@ -94,10 +94,10 @@ Bẹ́ẹ̀ni, phyphox jẹ́ ọ̀fẹ́. Ó jẹ́ sọ́fítíwía tí kóòd
 
 </details>
 
-Àwọn ìbéèrè àti ìdáhùn míì (ó nílò íntánẹ́ẹ̀tì): [phyphox.org/faq](https://phyphox.org/faq/)
+[Àwọn ìbéèrè àti ìdáhùn míì lórí ayélujára](https://phyphox.org/faq/)
 
 ## Kọ́ sí i
 
 - [Ìwé àlàyé tí a fi kún un](docs/)
-- Ìwé àlàyé fún àwọn olùgbéejáde (ó nílò íntánẹ́ẹ̀tì): [phyphox.org/docs](https://phyphox.org/docs/)
-- Ojú òpó wẹ́ẹ̀bù phyphox (ó nílò íntánẹ́ẹ̀tì): [phyphox.org](https://phyphox.org/)
+  - [Ẹ̀dà orí ayélujára](https://phyphox.org/docs/)
+- [Ojú òpó wẹ́ẹ̀bù phyphox](https://phyphox.org/)

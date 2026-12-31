@@ -94,10 +94,10 @@ Android ফোন ও ট্যাবলেটে। এই বক্স শু�
 
 </details>
 
-আরও প্রশ্ন ও উত্তর (ইন্টারনেট লাগবে): [phyphox.org/faq](https://phyphox.org/faq/)
+[অনলাইনে আরও প্রশ্ন ও উত্তর](https://phyphox.org/faq/)
 
 ## আরও জানুন
 
 - [অন্তর্ভুক্ত ডকুমেন্টেশন](docs/)
-- ডেভেলপারদের জন্য ডকুমেন্টেশন (ইন্টারনেট লাগবে): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox ওয়েবসাইট (ইন্টারনেট লাগবে): [phyphox.org](https://phyphox.org/)
+  - [অনলাইন সংস্করণ](https://phyphox.org/docs/)
+- [phyphox ওয়েবসাইট](https://phyphox.org/)

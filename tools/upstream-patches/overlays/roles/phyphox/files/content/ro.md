@@ -94,10 +94,10 @@ Da, phyphox este gratuit. Este software open source sub licența GPL-3.0. Codul 
 
 </details>
 
-Mai multe întrebări și răspunsuri (necesită internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Mai multe întrebări și răspunsuri online](https://phyphox.org/faq/)
 
 ## Află mai multe
 
 - [Documentație inclusă](docs/)
-- Documentație pentru dezvoltatori (necesită internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Site-ul phyphox (necesită internet): [phyphox.org](https://phyphox.org/)
+  - [Versiunea online](https://phyphox.org/docs/)
+- [Site-ul phyphox](https://phyphox.org/)

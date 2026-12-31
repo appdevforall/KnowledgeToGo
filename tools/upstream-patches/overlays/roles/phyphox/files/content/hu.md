@@ -94,10 +94,10 @@ Igen, a phyphox ingyenes. Nyílt forráskódú szoftver GPL-3.0 licenc alatt. En
 
 </details>
 
-További kérdések és válaszok (internet kell hozzá): [phyphox.org/faq](https://phyphox.org/faq/)
+[További kérdések és válaszok online](https://phyphox.org/faq/)
 
 ## További információ
 
 - [Mellékelt dokumentáció](docs/)
-- Dokumentáció fejlesztőknek (internet kell hozzá): [phyphox.org/docs](https://phyphox.org/docs/)
-- A phyphox weboldala (internet kell hozzá): [phyphox.org](https://phyphox.org/)
+  - [Online változat](https://phyphox.org/docs/)
+- [A phyphox weboldala](https://phyphox.org/)

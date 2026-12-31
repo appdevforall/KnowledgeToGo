@@ -94,10 +94,10 @@ Android のスマートフォンとタブレットです。このボックスが
 
 </details>
 
-その他の質問と回答（インターネットが必要）: [phyphox.org/faq](https://phyphox.org/faq/)
+[その他の質問と回答（オンライン）](https://phyphox.org/faq/)
 
 ## 詳しく知る
 
 - [付属のドキュメント](docs/)
-- 開発者向けドキュメント（インターネットが必要）: [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox のウェブサイト（インターネットが必要）: [phyphox.org](https://phyphox.org/)
+  - [オンライン版](https://phyphox.org/docs/)
+- [phyphox のウェブサイト](https://phyphox.org/)

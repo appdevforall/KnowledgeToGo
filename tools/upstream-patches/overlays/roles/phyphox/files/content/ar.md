@@ -94,10 +94,10 @@ phyphox تطبيق من جامعة RWTH Aachen يحوّل الهاتف إلى م
 
 </details>
 
-مزيد من الأسئلة والأجوبة (تحتاج إلى إنترنت): [phyphox.org/faq](https://phyphox.org/faq/)
+[مزيد من الأسئلة والأجوبة على الإنترنت](https://phyphox.org/faq/)
 
 ## لمعرفة المزيد
 
 - [الوثائق المضمّنة](docs/)
-- وثائق للمطورين (تحتاج إلى إنترنت): [phyphox.org/docs](https://phyphox.org/docs/)
-- موقع phyphox (يحتاج إلى إنترنت): [phyphox.org](https://phyphox.org/)
+  - [النسخة على الإنترنت](https://phyphox.org/docs/)
+- [موقع phyphox](https://phyphox.org/)

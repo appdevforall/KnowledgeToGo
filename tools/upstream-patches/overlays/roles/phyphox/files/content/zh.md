@@ -94,10 +94,10 @@ Android 手机和平板。本盒只提供 Android 版应用。iPhone 或 iPad �
 
 </details>
 
-更多问题与解答（需要联网）：[phyphox.org/faq](https://phyphox.org/faq/)
+[在线查看更多问题与解答](https://phyphox.org/faq/)
 
 ## 了解更多
 
 - [附带的文档](docs/)
-- 开发者文档（需要联网）：[phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox 网站（需要联网）：[phyphox.org](https://phyphox.org/)
+  - [在线版本](https://phyphox.org/docs/)
+- [phyphox 网站](https://phyphox.org/)

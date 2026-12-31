@@ -94,10 +94,10 @@ Taip, phyphox yra nemokama. Tai atvirojo kodo programinė įranga, platinama pag
 
 </details>
 
-Daugiau klausimų ir atsakymų (reikia interneto): [phyphox.org/faq](https://phyphox.org/faq/)
+[Daugiau klausimų ir atsakymų internete](https://phyphox.org/faq/)
 
 ## Sužinokite daugiau
 
 - [Pridėta dokumentacija](docs/)
-- Dokumentacija kūrėjams (reikia interneto): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox svetainė (reikia interneto): [phyphox.org](https://phyphox.org/)
+  - [Internetinė versija](https://phyphox.org/docs/)
+- [phyphox svetainė](https://phyphox.org/)

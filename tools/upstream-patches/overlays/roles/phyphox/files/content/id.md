@@ -94,10 +94,10 @@ Ya, phyphox gratis. Ini perangkat lunak sumber terbuka dengan lisensi GPL-3.0. K
 
 </details>
 
-Pertanyaan dan jawaban lain (perlu internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Pertanyaan dan jawaban lain secara daring](https://phyphox.org/faq/)
 
 ## Pelajari lebih lanjut
 
 - [Dokumentasi yang disertakan](docs/)
-- Dokumentasi untuk pengembang (perlu internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Situs web phyphox (perlu internet): [phyphox.org](https://phyphox.org/)
+  - [Versi daring](https://phyphox.org/docs/)
+- [Situs web phyphox](https://phyphox.org/)

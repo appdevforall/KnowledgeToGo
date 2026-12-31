@@ -94,10 +94,10 @@ Có, phyphox miễn phí. Đây là phần mềm mã nguồn mở theo giấy ph
 
 </details>
 
-Thêm câu hỏi và câu trả lời (cần internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Thêm câu hỏi và câu trả lời trực tuyến](https://phyphox.org/faq/)
 
 ## Tìm hiểu thêm
 
 - [Tài liệu đi kèm](docs/)
-- Tài liệu cho nhà phát triển (cần internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Trang web phyphox (cần internet): [phyphox.org](https://phyphox.org/)
+  - [Phiên bản trực tuyến](https://phyphox.org/docs/)
+- [Trang web phyphox](https://phyphox.org/)

@@ -94,10 +94,10 @@ Každý pokus potrebuje senzor a telefóny majú rôzne senzory. Mnohé telefón
 
 </details>
 
-Ďalšie otázky a odpovede (potrebuje internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Ďalšie otázky a odpovede online](https://phyphox.org/faq/)
 
 ## Viac informácií
 
 - [Priložená dokumentácia](docs/)
-- Dokumentácia pre vývojárov (potrebuje internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Web phyphox (potrebuje internet): [phyphox.org](https://phyphox.org/)
+  - [Online verzia](https://phyphox.org/docs/)
+- [Web phyphox](https://phyphox.org/)

@@ -94,10 +94,10 @@ Ja, phyphox is gratis. Het is opensourcesoftware onder de GPL-3.0-licentie. De b
 
 </details>
 
-Meer vragen en antwoorden (internet nodig): [phyphox.org/faq](https://phyphox.org/faq/)
+[Meer vragen en antwoorden online](https://phyphox.org/faq/)
 
 ## Meer weten
 
 - [Meegeleverde documentatie](docs/)
-- Documentatie voor ontwikkelaars (internet nodig): [phyphox.org/docs](https://phyphox.org/docs/)
-- Website van phyphox (internet nodig): [phyphox.org](https://phyphox.org/)
+  - [Online versie](https://phyphox.org/docs/)
+- [Website van phyphox](https://phyphox.org/)

@@ -94,10 +94,10 @@ Android ફોન અને ટેબ્લેટ પર. આ બોક્સ �
 
 </details>
 
-વધુ પ્રશ્નો અને જવાબો (ઇન્ટરનેટ જોઈએ): [phyphox.org/faq](https://phyphox.org/faq/)
+[ઓનલાઇન વધુ પ્રશ્નો અને જવાબો](https://phyphox.org/faq/)
 
 ## વધુ જાણો
 
 - [સમાવિષ્ટ દસ્તાવેજીકરણ](docs/)
-- ડેવલપર્સ માટે દસ્તાવેજીકરણ (ઇન્ટરનેટ જોઈએ): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox વેબસાઇટ (ઇન્ટરનેટ જોઈએ): [phyphox.org](https://phyphox.org/)
+  - [ઓનલાઇન આવૃત્તિ](https://phyphox.org/docs/)
+- [phyphox વેબસાઇટ](https://phyphox.org/)

@@ -94,10 +94,10 @@ Ndiyo, phyphox ni bure. Ni programu yenye msimbo wazi chini ya leseni ya GPL-3.0
 
 </details>
 
-Maswali na majibu zaidi (inahitaji intaneti): [phyphox.org/faq](https://phyphox.org/faq/)
+[Maswali na majibu zaidi mtandaoni](https://phyphox.org/faq/)
 
 ## Jifunze zaidi
 
 - [Nyaraka zilizojumuishwa](docs/)
-- Nyaraka kwa wasanidi (inahitaji intaneti): [phyphox.org/docs](https://phyphox.org/docs/)
-- Tovuti ya phyphox (inahitaji intaneti): [phyphox.org](https://phyphox.org/)
+  - [Toleo la mtandaoni](https://phyphox.org/docs/)
+- [Tovuti ya phyphox](https://phyphox.org/)

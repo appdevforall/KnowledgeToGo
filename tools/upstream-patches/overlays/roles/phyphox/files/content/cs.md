@@ -94,10 +94,10 @@ Ano, phyphox je zdarma. Je to software s otevřeným kódem pod licencí GPL-3.0
 
 </details>
 
-Další otázky a odpovědi (potřebuje internet): [phyphox.org/faq](https://phyphox.org/faq/)
+[Další otázky a odpovědi online](https://phyphox.org/faq/)
 
 ## Více informací
 
 - [Přiložená dokumentace](docs/)
-- Dokumentace pro vývojáře (potřebuje internet): [phyphox.org/docs](https://phyphox.org/docs/)
-- Web phyphox (potřebuje internet): [phyphox.org](https://phyphox.org/)
+  - [Online verze](https://phyphox.org/docs/)
+- [Web phyphox](https://phyphox.org/)

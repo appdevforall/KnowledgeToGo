@@ -94,10 +94,10 @@ Android फ़ोन और टैबलेट पर। यह बॉक्स 
 
 </details>
 
-और प्रश्न और उत्तर (इंटरनेट चाहिए): [phyphox.org/faq](https://phyphox.org/faq/)
+[ऑनलाइन और प्रश्न और उत्तर](https://phyphox.org/faq/)
 
 ## और जानें
 
 - [शामिल दस्तावेज़](docs/)
-- डेवलपर के लिए दस्तावेज़ (इंटरनेट चाहिए): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox वेबसाइट (इंटरनेट चाहिए): [phyphox.org](https://phyphox.org/)
+  - [ऑनलाइन संस्करण](https://phyphox.org/docs/)
+- [phyphox वेबसाइट](https://phyphox.org/)

@@ -94,10 +94,10 @@ Bəli, phyphox pulsuzdur. Bu, GPL-3.0 lisenziyası ilə yayılan açıq mənbəl
 
 </details>
 
-Daha çox sual və cavab (internet lazımdır): [phyphox.org/faq](https://phyphox.org/faq/)
+[Onlayn daha çox sual və cavab](https://phyphox.org/faq/)
 
 ## Ətraflı məlumat
 
 - [Daxil edilmiş sənədlər](docs/)
-- Tərtibatçılar üçün sənədlər (internet lazımdır): [phyphox.org/docs](https://phyphox.org/docs/)
-- phyphox veb saytı (internet lazımdır): [phyphox.org](https://phyphox.org/)
+  - [Onlayn versiya](https://phyphox.org/docs/)
+- [phyphox veb saytı](https://phyphox.org/)

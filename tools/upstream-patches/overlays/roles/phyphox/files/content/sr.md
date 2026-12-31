@@ -94,10 +94,10 @@ Android телефони и таблети. Ова кутија нуди сам�
 
 </details>
 
-Још питања и одговора (потребан интернет): [phyphox.org/faq](https://phyphox.org/faq/)
+[Још питања и одговора на мрежи](https://phyphox.org/faq/)
 
 ## Сазнајте више
 
 - [Приложена документација](docs/)
-- Документација за програмере (потребан интернет): [phyphox.org/docs](https://phyphox.org/docs/)
-- Веб-сајт phyphox-а (потребан интернет): [phyphox.org](https://phyphox.org/)
+  - [Онлајн верзија](https://phyphox.org/docs/)
+- [Веб-сајт phyphox-а](https://phyphox.org/)

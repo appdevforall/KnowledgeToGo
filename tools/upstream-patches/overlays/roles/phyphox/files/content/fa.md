@@ -94,10 +94,10 @@ phyphox برنامه‌ای از دانشگاه RWTH Aachen است که گوشی
 
 </details>
 
-پرسش‌ها و پاسخ‌های بیشتر (نیاز به اینترنت): [phyphox.org/faq](https://phyphox.org/faq/)
+[پرسش‌ها و پاسخ‌های بیشتر به‌صورت آنلاین](https://phyphox.org/faq/)
 
 ## اطلاعات بیشتر
 
 - [مستندات همراه](docs/)
-- مستندات برای توسعه‌دهندگان (نیاز به اینترنت): [phyphox.org/docs](https://phyphox.org/docs/)
-- وب‌سایت phyphox (نیاز به اینترنت): [phyphox.org](https://phyphox.org/)
+  - [نسخهٔ آنلاین](https://phyphox.org/docs/)
+- [وب‌سایت phyphox](https://phyphox.org/)

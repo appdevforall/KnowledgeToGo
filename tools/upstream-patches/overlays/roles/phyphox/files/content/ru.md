@@ -94,10 +94,10 @@ phyphox — приложение университета RWTH Aachen, кото�
 
 </details>
 
-Другие вопросы и ответы (нужен интернет): [phyphox.org/faq](https://phyphox.org/faq/)
+[Другие вопросы и ответы онлайн](https://phyphox.org/faq/)
 
 ## Подробнее
 
 - [Прилагаемая документация](docs/)
-- Документация для разработчиков (нужен интернет): [phyphox.org/docs](https://phyphox.org/docs/)
-- Сайт phyphox (нужен интернет): [phyphox.org](https://phyphox.org/)
+  - [Онлайн-версия](https://phyphox.org/docs/)
+- [Сайт phyphox](https://phyphox.org/)
