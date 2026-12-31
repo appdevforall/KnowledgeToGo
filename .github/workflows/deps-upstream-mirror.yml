@@ -7,6 +7,10 @@
 #   "Bins: weekly canary" (any branch, also a failed run), the sources that the run downloaded.
 #   The canary of the newest upstream copies the sources of a future pin before the pin moves.
 #   Manual with run_id: the sources of that Bins run.
+# - the phyphox docs package for the phyphox role (K2GO-668): bucket k2go-rootfs,
+#   upstream/phyphox-docs/<file>. Manual with phyphox_docs: builds the commit that
+#   tools/upstream-patches/overlays/roles/phyphox/files/docs.json pins and copies it once (a file
+#   that is there is never replaced). With a sha256 in the pin, the build must give those bytes.
 
 name: "Deps: mirror upstream to R2"
 
@@ -17,6 +21,10 @@ on:
         description: "Empty = kiwix-tools. A Bins run ID = copy the termux sources of that run."
         type: string
         default: ""
+      phyphox_docs:
+        description: "Build the pinned phyphox docs package and copy it to R2 (no kiwix-tools)."
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["Bins: 1. build static (PRoot)", "Bins: weekly canary"]
     types: [completed]
@@ -41,7 +49,7 @@ jobs:
   # One job per arch so the slow downloads run in parallel, not one after another.
   kiwix-tools:
     name: Mirror kiwix-tools (${{ matrix.arch }})
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_id == '')
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_id == '' && !inputs.phyphox_docs)
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -155,3 +163,51 @@ jobs:
           cat mirror.log
           tail -n 1 mirror.log >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
+
+  phyphox-docs:
+    name: Build the phyphox docs package
+    if: github.event_name == 'workflow_dispatch' && inputs.phyphox_docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build the package at the pinned commit
+        run: python3 tools/phyphox-docs/build_docs.py --out out
+
+      - name: Ensure AWS CLI is available
+        run: aws --version || { sudo apt-get update && sudo apt-get install -y awscli; }
+
+      - name: Check the bytes against the pin, then copy the package to R2 once
+        env:
+          AWS_ACCESS_KEY_ID: ${{ vars.CLOUDFLARE_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          set -euo pipefail
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          PIN=tools/upstream-patches/overlays/roles/phyphox/files/docs.json
+          file="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docs"]["file"])' "$PIN")"
+          want="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docs"]["sha256"])' "$PIN")"
+          got="$(sha256sum "out/${file}" | awk '{print $1}')"
+          echo "${file}: this build gives sha256 ${got}" >> "$GITHUB_STEP_SUMMARY"
+          key="${R2_KEY_PREFIX:-}upstream/phyphox-docs/${file}"
+          # The copy on R2 is the one that boxes download: with a pin, check that copy. A new build
+          # can differ when a package that requirements.txt does not pin moved.
+          if aws s3api head-object --bucket "$BUCKET_NAME" --key "$key" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
+            r2="$(aws s3 cp "s3://${BUCKET_NAME}/${key}" - --endpoint-url "$ENDPOINT" | sha256sum | awk '{print $1}')"
+            echo "Already on R2: ${key}, sha256 ${r2} (not replaced)." >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$want" ] && [ "$want" != "$r2" ]; then
+              echo "::error::the copy on R2 is ${r2}, the pin says ${want}"; exit 1
+            fi
+          else
+            if [ -n "$want" ] && [ "$want" != "$got" ]; then
+              echo "::error::the build gives ${got}, the pin says ${want}"; exit 1
+            fi
+            aws s3 cp "out/${file}" "s3://${BUCKET_NAME}/${key}" --endpoint-url "$ENDPOINT"
+            echo "Copied: ${key}" >> "$GITHUB_STEP_SUMMARY"
+          fi
