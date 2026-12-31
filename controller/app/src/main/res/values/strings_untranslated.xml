@@ -10,16 +10,4 @@
   strings.xml.
 -->
 <resources>
-    <!-- K2GO-682: a card under the Update button of a module (add-ons, build assets). %1$s = the dashboard version that the update needs, for example 1.6.10. -->
-    <string name="k2go_live_update_needs_dash_fmt" translatable="false">This update needs dashboard version %1$s or newer. The app updates the dashboard first.</string>
-    <!-- K2GO-682: dialog when the user chose Keep offline. %1$s = the dashboard version that the update needs. -->
-    <string name="k2go_live_update_offline_msg_fmt" translatable="false">This update needs dashboard version %1$s or newer. The dashboard update and this update need the internet. You chose Keep offline. You can allow the internet for both updates only.</string>
-    <!-- K2GO-682: dialog on mobile data or on a Wi-Fi network with a data limit, before the dashboard update and the content update. -->
-    <string name="k2go_live_update_metered_msg" translatable="false">The app must update the dashboard first, then this content. Both updates use this connection. It can add cost or use up your data plan. Do you want to continue?</string>
-    <!-- K2GO-682: the step line over the progress bar. %1$d = this step, %2$d = all steps. Example: Step 1 of 2. -->
-    <string name="k2go_live_update_step_fmt" translatable="false">Step %1$d of %2$d</string>
-    <!-- K2GO-682: message when the dashboard update failed or was cancelled; the content update did not start. -->
-    <string name="k2go_live_update_dash_failed" translatable="false">The dashboard did not update, so the content did not update.</string>
-    <!-- K2GO-682: message when the dashboard update ended but the dashboard is still too old. %1$s = the dashboard version that the update needs. -->
-    <string name="k2go_live_update_still_below_fmt" translatable="false">The dashboard is still older than version %1$s, so the content did not update.</string>
 </resources>

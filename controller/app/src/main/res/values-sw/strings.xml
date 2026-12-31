@@ -1827,4 +1827,10 @@
     <string name="k2go_card_more_options">Chaguo zaidi za %1$s</string>
     <string name="k2go_copy_field">Nakili %1$s</string>
     <string name="terminal_handle_lock_action">Funga au fungua Terminal</string>
+    <string name="k2go_live_update_needs_dash_fmt">Sasisho hili linahitaji dashibodi toleo %1$s au jipya zaidi. Programu husasisha dashibodi kwanza.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Sasisho hili linahitaji dashibodi toleo %1$s au jipya zaidi. Usasishaji wa dashibodi na sasisho hili vinahitaji intaneti. Ulichagua Weka nje ya mtandao. Unaweza kuruhusu intaneti kwa masasisho haya mawili tu.</string>
+    <string name="k2go_live_update_metered_msg">Programu lazima isasishe dashibodi kwanza, kisha maudhui haya. Masasisho yote mawili yanatumia muunganisho huu. Yanaweza kuongeza gharama au kumaliza kifurushi chako cha data. Unataka kuendelea?</string>
+    <string name="k2go_live_update_step_fmt">Hatua %1$d kati ya %2$d</string>
+    <string name="k2go_live_update_dash_failed">Dashibodi haikusasishwa, kwa hivyo maudhui hayakusasishwa.</string>
+    <string name="k2go_live_update_still_below_fmt">Dashibodi bado ni ya zamani kuliko toleo %1$s, kwa hivyo maudhui hayakusasishwa.</string>
 </resources>

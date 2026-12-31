@@ -1895,4 +1895,10 @@
     <string name="k2go_card_more_options">Plus d\'options pour %1$s</string>
     <string name="k2go_copy_field">Copier %1$s</string>
     <string name="terminal_handle_lock_action">Verrouiller ou déverrouiller le terminal</string>
+    <string name="k2go_live_update_needs_dash_fmt">Cette mise à jour nécessite le tableau de bord en version %1$s ou plus récente. L’application met d’abord à jour le tableau de bord.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Cette mise à jour nécessite le tableau de bord en version %1$s ou plus récente. La mise à jour du tableau de bord et cette mise à jour ont besoin d’internet. Vous avez choisi Rester hors ligne. Vous pouvez autoriser internet pour ces deux mises à jour seulement.</string>
+    <string name="k2go_live_update_metered_msg">L’application doit d’abord mettre à jour le tableau de bord, puis ce contenu. Les deux mises à jour utilisent cette connexion. Elles peuvent coûter de l’argent ou épuiser votre forfait de données. Voulez-vous continuer ?</string>
+    <string name="k2go_live_update_step_fmt">Étape %1$d sur %2$d</string>
+    <string name="k2go_live_update_dash_failed">Le tableau de bord n’a pas été mis à jour, donc le contenu n’a pas été mis à jour.</string>
+    <string name="k2go_live_update_still_below_fmt">Le tableau de bord est encore plus ancien que la version %1$s, donc le contenu n’a pas été mis à jour.</string>
 </resources>

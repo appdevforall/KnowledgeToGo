@@ -1807,4 +1807,10 @@
     <string name="k2go_card_more_options">Meer opties voor %1$s</string>
     <string name="k2go_copy_field">%1$s kopiëren</string>
     <string name="terminal_handle_lock_action">Terminal vergrendelen of ontgrendelen</string>
+    <string name="k2go_live_update_needs_dash_fmt">Deze update heeft dashboardversie %1$s of nieuwer nodig. De app werkt eerst het dashboard bij.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Deze update heeft dashboardversie %1$s of nieuwer nodig. De dashboardupdate en deze update hebben internet nodig. Je koos Offline houden. Je kunt internet alleen voor deze twee updates toestaan.</string>
+    <string name="k2go_live_update_metered_msg">De app moet eerst het dashboard bijwerken en daarna deze inhoud. Beide updates gebruiken deze verbinding. Dit kan geld kosten of je databundel opmaken. Wil je doorgaan?</string>
+    <string name="k2go_live_update_step_fmt">Stap %1$d van %2$d</string>
+    <string name="k2go_live_update_dash_failed">Het dashboard is niet bijgewerkt, dus de inhoud is niet bijgewerkt.</string>
+    <string name="k2go_live_update_still_below_fmt">Het dashboard is nog ouder dan versie %1$s, dus de inhoud is niet bijgewerkt.</string>
 </resources>
