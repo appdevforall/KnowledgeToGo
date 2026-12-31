@@ -37,6 +37,7 @@ import androidx.fragment.app.Fragment;
 import com.airbnb.lottie.LottieAnimationView;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.backup.data.SiblingFinder;
 import org.appdevforall.k2go.backup.domain.ArchivePair;
 import org.appdevforall.k2go.deepop.DeepOpProgressRepository;
@@ -389,6 +390,7 @@ public class BackupJobFragment extends Fragment {
             if (!running) beginRunning();
             setStatusAnimated(st.step);
             showProgress(st.percent, st.etaSeconds);
+            ProgressSpeaker.report(status, "deep-op", null, st.step, st.percent, false);
             lastCancelKind = st.cancelKind;   // K2GO-384: track the current pass's cancel semantics
             updateCancelVisibility();
         } else if (st.isTerminal() && st.seq > lastSeq) {
@@ -398,7 +400,11 @@ public class BackupJobFragment extends Fragment {
             // bifurcation, not a "something went wrong" screen. The service owns that distinction now (the
             // phase), so it holds across a config change. FAILED (a real error, or the acknowledged
             // destructive cancel's "damaged" message) and SUCCESS both show a terminal.
-            if (st.phase == DeepOpState.Phase.CANCELLED) { popToIntro(false); return; }
+            if (st.phase == DeepOpState.Phase.CANCELLED) {
+                ProgressSpeaker.forget(getView(), "deep-op");
+                popToIntro(false);
+                return;
+            }
             showTerminal(st.phase == DeepOpState.Phase.SUCCESS, st.message);
         }
     }
@@ -421,6 +427,7 @@ public class BackupJobFragment extends Fragment {
         if (anim != null) anim.pauseAnimation();
         title.setText(getString(ok ? R.string.k2go_br_done_title : R.string.k2go_br_failed_title));
         status.setText(message);
+        ProgressSpeaker.report(status, "deep-op", title.getText(), message, -1, false);
         status.setTextColor(ContextCompat.getColor(requireContext(), ok ? R.color.k2go_leaf : R.color.k2go_amber_text));
         // The card asks the user to keep the app open because the op is still running; once it has
         // finished it is telling them to wait for something that already happened.

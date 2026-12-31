@@ -1,7 +1,7 @@
 package org.appdevforall.k2go.feedback.domain;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 
 import org.junit.Test;
 
@@ -28,7 +28,7 @@ public class FeedbackButtonRuleTest {
     }
 
     @Test
-    public void theButtonShowsByDefault() {
-        assertTrue(FeedbackButtonSettings.SHOWN_BY_DEFAULT);
+    public void theButtonIsHiddenByDefault() {
+        assertFalse(FeedbackButtonSettings.SHOWN_BY_DEFAULT);
     }
 }

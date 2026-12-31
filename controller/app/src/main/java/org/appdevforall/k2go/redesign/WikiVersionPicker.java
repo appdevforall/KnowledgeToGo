@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Set;
 import org.appdevforall.k2go.InstallationPlanner;
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.util.M3Text;
 import org.json.JSONObject;
 
@@ -190,6 +191,7 @@ public class WikiVersionPicker {
         cb.setClickable(false);
         cb.setFocusable(false);
         row.addView(cb);
+        CheckRow.expose(row, cb);
 
         TextView name = new TextView(ctx);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);

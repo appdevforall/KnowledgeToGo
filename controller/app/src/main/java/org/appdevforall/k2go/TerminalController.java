@@ -235,6 +235,20 @@ public class TerminalController {
         // =========================================================
         View terminalDragHandle = activity.findViewById(R.id.terminal_drag_handle_area);
         if (terminalDragHandle != null) {
+            // A screen reader cannot swipe the sheet down: offer the system "dismiss" action.
+            androidx.core.view.ViewCompat.replaceAccessibilityAction(terminalDragHandle,
+                    androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+                            .AccessibilityActionCompat.ACTION_DISMISS,
+                    null, (v, args) -> {
+                        bottomSheetBehavior.setState(
+                                com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN);
+                        return true;
+                    });
+            // The long press is the only thing the handle does, so it says what for.
+            androidx.core.view.ViewCompat.replaceAccessibilityAction(terminalDragHandle,
+                    androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+                            .AccessibilityActionCompat.ACTION_LONG_CLICK,
+                    activity.getString(R.string.terminal_handle_lock_action), null);
             terminalDragHandle.setOnLongClickListener(v -> {
                 // Vibrate to provide tactile feedback
                 host.vibrateDevice();

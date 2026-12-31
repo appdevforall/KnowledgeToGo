@@ -11,8 +11,8 @@ package org.appdevforall.k2go.feedback.domain;
 
 public interface FeedbackButtonSettings {
 
-    /** The button shows until the user turns it off. */
-    boolean SHOWN_BY_DEFAULT = true;
+    /** The button is hidden until the user turns it on (K2GO-697). */
+    boolean SHOWN_BY_DEFAULT = false;
 
     boolean isShown();
 

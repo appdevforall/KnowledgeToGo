@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Teljes</string>
     <string name="k2go_edition_basic_desc">Wikipedia olvasóapp + Térképek app</string>
     <string name="k2go_edition_standard_desc">Alap plusz Kurzusok app</string>
-    <string name="k2go_edition_full_desc">Standard plusz a Könyvek app (minden app benne)</string>
+    <string name="k2go_edition_full_desc">Normál plusz a Könyvek app (minden app benne)</string>
     <string name="k2go_connect_hotspot_unsupported">A hotspothoz Android 8 vagy újabb kell</string>
     <string name="k2go_connect_try_wifi">Próbáld inkább a Wi-Fi lehetőséget.</string>
     <string name="k2go_connect_starting_hotspot">Hotspot indítása…</string>
@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Leállítás</string>
     <string name="k2go_cx_share_notif_title">Tartalom megosztása</string>
     <string name="k2go_cx_share_channel_name">Tartalommegosztás</string>
-    <string name="k2go_cx_toggle_group">Elemek megjelenítése vagy elrejtése</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Fogadás Wi-Fin keresztül</string>
     <string name="k2go_cx_receive_title">Tartalom fogadása</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">Koppintson a K2Go-hoz való visszatéréshez</string>
     <string name="adb_toast_pair_failed">A párosítás nem sikerült. Ellenőrizze a PIN-kódot, és próbálja újra.</string>
     <string name="adb_toast_pair_error">Hiba: %1$s</string>
+    <string name="k2go_card_more_options">További lehetőségek ehhez: %1$s</string>
+    <string name="k2go_copy_field">%1$s másolása</string>
+    <string name="terminal_handle_lock_action">Terminál zárolása vagy feloldása</string>
+    <string name="k2go_installed_on_device">Ezen az eszközön</string>
+    <string name="k2go_installed_newer_on_device">Ezen az eszközön újabb verzió van</string>
+    <string name="k2go_installed_unknown">Nem sikerült ellenőrizni, mi van ezen a telefonon.</string>
+    <string name="k2go_cx_app_incomplete">Befejezetlen letöltések</string>
+    <string name="k2go_cx_incomplete_not_sent">Befejezetlen letöltés nem osztható meg és nem exportálható. A többi elem folytatódik.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, letöltés folyamatban</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, szüneteltetve</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, letöltés folyamatban (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, szüneteltetve (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Ehhez a frissítéshez a vezérlőpult %1$s vagy újabb verziója kell. Az alkalmazás először frissíti a vezérlőpultot.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Ehhez a frissítéshez a vezérlőpult %1$s vagy újabb verziója kell. A vezérlőpult frissítéséhez és ehhez a frissítéshez internet kell. A Marad offline lehetőséget választottad. Az internetet csak erre a két frissítésre engedélyezheted.</string>
+    <string name="k2go_live_update_metered_msg">Az alkalmazásnak először a vezérlőpultot, majd ezt a tartalmat kell frissítenie. Mindkét frissítés ezt a kapcsolatot használja. Költséggel járhat, vagy felhasználhatja az adatcsomagodat. Folytatod?</string>
+    <string name="k2go_live_update_step_fmt">%1$d. lépés (%2$d közül)</string>
+    <string name="k2go_live_update_dash_failed">A vezérlőpult nem frissült, ezért a tartalom sem frissült.</string>
+    <string name="k2go_live_update_still_below_fmt">A vezérlőpult még régebbi, mint a(z) %1$s verzió, ezért a tartalom nem frissült.</string>
     <string name="k2go_apk_update">APK frissítése</string>
     <string name="k2go_apk_updating">APK frissítése...</string>
     <string name="k2go_apk_update_done">APK frissítve</string>

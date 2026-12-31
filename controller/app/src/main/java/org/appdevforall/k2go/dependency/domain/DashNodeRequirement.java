@@ -25,6 +25,12 @@ public final class DashNodeRequirement {
     /** K2GO-658: random passwords need the verified randomize answer (dash-node 1.6.9, K2GO-649). */
     public static final String RANDOM_PASSWORDS = "random_passwords";
 
+    /** K2GO-682: "Update add-ons" on a running box. The key is the action, not the module install. */
+    public static final String CODE_ADDONS_UPDATE = "code_addons_update";
+
+    /** K2GO-682: "Update build assets" on a running box. */
+    public static final String CODE_ASSETS_UPDATE = "code_assets_update";
+
     /** {major, minor, patch} minimum dash-node for {@code moduleKey}, or null when it has no hard minimum. */
     @Nullable
     public static int[] minFor(@Nullable String moduleKey) {
@@ -32,6 +38,12 @@ public final class DashNodeRequirement {
         if ("forgejo".equals(moduleKey)) return new int[]{1, 6, 5};
         if ("code_addons".equals(moduleKey)) return new int[]{1, 3, 8};   // K2GO-99: needs /addons/refresh
         if (RANDOM_PASSWORDS.equals(moduleKey)) return new int[]{1, 6, 9};
+        // K2GO-682: the update runs the mirror script of the box clone, and a dash-node update brings the
+        // clone up to date. 1.6.10 (K2GO-657) mirrors the catalog that the page loads (below it the
+        // add-ons gallery stays empty) and makes both kit mirrors fail on a bad result instead of a silent
+        // partial copy.
+        if (CODE_ADDONS_UPDATE.equals(moduleKey)) return new int[]{1, 6, 10};
+        if (CODE_ASSETS_UPDATE.equals(moduleKey)) return new int[]{1, 6, 10};
         // K2GO-437: code_assets install (runrole) and browsing (WebView) do NOT use the dash-node
         // refresh endpoints; only the "Update build assets" action does, and it degrades gracefully
         // (a 404 -> "could not update") on an older dash-node. So installing/viewing is NOT gated on

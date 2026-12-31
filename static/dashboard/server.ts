@@ -5,6 +5,7 @@ import helmet from 'helmet';
 // ADFA-4838: durable REST job engine. Importing the runner modules registers them with
 // the shared JobManager; the router (routes.ts) exposes them over the REST API.
 import { jobs } from './sockets/jobs';
+import { moveLegacyPartials } from './sockets/kiwix.partials';
 import './sockets/kiwix.exec';
 import './sockets/maps.exec';
 import './sockets/maps-base.exec';
@@ -24,6 +25,14 @@ import { applyLogLessOnce, LOG_LESS_MARKER, LOG_LESS_TARGETS, LOG_PURGE_MARKER, 
 // K2GO-559: one-time privacy defaults, before the API answers. Only the live service runs it: the
 // rebuild's staged smoke instance sets PORT and must not change the box (tools/rebuild-dashboard.sh).
 if (process.env.PORT === undefined) {
+    // K2GO-678: stopped ZIM downloads of the old layout leave the library before the job engine
+    // resumes them (reconcileOnBoot), so a resume continues them in the partial folder.
+    try {
+        const moved = moveLegacyPartials();
+        if (moved.length) console.log(`[kiwix] stopped downloads moved to the partial folder: ${moved.join(', ')}`);
+    } catch (e) {
+        console.error('[kiwix] partial folder move failed', e);
+    }
     try {
         const r = applyPrivacyDefaultsOnce(PRIVACY_SWITCHES, PRIVACY_DEFAULTS_MARKER);
         if (r.ran) console.log(`[privacy] defaults applied once; turned off (pending: restarted at the next app open): ${r.changed.join(', ') || 'none'}`);

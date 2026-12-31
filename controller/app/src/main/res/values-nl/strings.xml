@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Volledig</string>
     <string name="k2go_edition_basic_desc">Wikipedia-lezer-app + Kaarten-app</string>
     <string name="k2go_edition_standard_desc">Basis plus Cursussen-app</string>
-    <string name="k2go_edition_full_desc">Standard plus de Boeken-app (alle apps inbegrepen)</string>
+    <string name="k2go_edition_full_desc">Standaard plus de Boeken-app (alle apps inbegrepen)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot vereist Android 8 of nieuwer</string>
     <string name="k2go_connect_try_wifi">Probeer in plaats daarvan de Wi-Fi-optie.</string>
     <string name="k2go_connect_starting_hotspot">Hotspot starten…</string>
@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Stoppen</string>
     <string name="k2go_cx_share_notif_title">Inhoud delen</string>
     <string name="k2go_cx_share_channel_name">Inhoud delen</string>
-    <string name="k2go_cx_toggle_group">Items tonen of verbergen</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Ontvangen via Wi-Fi</string>
     <string name="k2go_cx_receive_title">Inhoud ontvangen</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">Tik om terug te gaan naar K2Go</string>
     <string name="adb_toast_pair_failed">Koppelen mislukt. Controleer de pincode en probeer het opnieuw.</string>
     <string name="adb_toast_pair_error">Fout: %1$s</string>
+    <string name="k2go_card_more_options">Meer opties voor %1$s</string>
+    <string name="k2go_copy_field">%1$s kopiëren</string>
+    <string name="terminal_handle_lock_action">Terminal vergrendelen of ontgrendelen</string>
+    <string name="k2go_installed_on_device">Op dit apparaat</string>
+    <string name="k2go_installed_newer_on_device">Er staat een nieuwere versie op dit apparaat</string>
+    <string name="k2go_installed_unknown">Kan niet controleren wat er op deze telefoon staat.</string>
+    <string name="k2go_cx_app_incomplete">Onvolledige downloads</string>
+    <string name="k2go_cx_incomplete_not_sent">Een onvolledige download kan niet worden gedeeld of geëxporteerd. De andere items gaan door.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, wordt gedownload</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, gepauzeerd</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, wordt gedownload (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, gepauzeerd (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Deze update heeft dashboardversie %1$s of nieuwer nodig. De app werkt eerst het dashboard bij.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Deze update heeft dashboardversie %1$s of nieuwer nodig. De dashboardupdate en deze update hebben internet nodig. Je koos Offline houden. Je kunt internet alleen voor deze twee updates toestaan.</string>
+    <string name="k2go_live_update_metered_msg">De app moet eerst het dashboard bijwerken en daarna deze inhoud. Beide updates gebruiken deze verbinding. Dit kan geld kosten of je databundel opmaken. Wil je doorgaan?</string>
+    <string name="k2go_live_update_step_fmt">Stap %1$d van %2$d</string>
+    <string name="k2go_live_update_dash_failed">Het dashboard is niet bijgewerkt, dus de inhoud is niet bijgewerkt.</string>
+    <string name="k2go_live_update_still_below_fmt">Het dashboard is nog ouder dan versie %1$s, dus de inhoud is niet bijgewerkt.</string>
     <string name="k2go_apk_update">APK bijwerken</string>
     <string name="k2go_apk_updating">APK bijwerken...</string>
     <string name="k2go_apk_update_done">APK bijgewerkt</string>

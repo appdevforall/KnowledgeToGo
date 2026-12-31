@@ -171,12 +171,15 @@ apt3_enable_sources() {
 }
 
 enable_custom_iiab_pip() {
+  # PyPI stays the default index; our R2 page is a find-links complement/fallback that replaces the
+  # old iiab.switnet.org index. prefer-binary makes pip take our wheel when PyPI has no binary (or
+  # drops one), so a phone never compiles on-device. R2 holds a wheel for every arch of every
+  # package the box needs (K2GO-692 follow-up). An installed box gets the same via box-fixup 04.
   log "Add extra wheels pip repo."
   cat << EOF > /etc/pip.conf
 [global]
 prefer-binary=true
 find-links=https://k2go-download.appdevforall.org/pip/index.html
-extra-index-url=https://iiab.switnet.org/simple
 EOF
 }
 

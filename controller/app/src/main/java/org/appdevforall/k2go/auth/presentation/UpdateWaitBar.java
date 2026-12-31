@@ -50,12 +50,19 @@ public final class UpdateWaitBar {
         list.addView(box, lp);
 
         final SecurePasswordsRequests requests = SecurePasswordsRequests.of(ctx);
-        requests.waiting().observe(owner, w -> box.setVisibility(
-                w != null && (service == null || w.contains(service)) ? View.VISIBLE : View.GONE));
+        requests.waiting().observe(owner, w -> {
+            final boolean waits = w != null && (service == null || w.contains(service));
+            box.setVisibility(waits ? View.VISIBLE : View.GONE);
+            if (!waits) org.appdevforall.k2go.a11y.presentation.ProgressSpeaker.forget(box, "dashboard");
+        });
         requests.progress().observe(owner, p -> {
             final boolean known = p != null && p.percent >= 0;
             bar.setIndeterminate(!known);
             if (known) bar.setProgressCompat(p.percent, true);
+            if (box.getVisibility() == View.VISIBLE) {
+                org.appdevforall.k2go.a11y.presentation.ProgressSpeaker.report(box, "dashboard",
+                        ctx.getString(R.string.k2go_dash_rebuilding), null, known ? p.percent : -1, false);
+            }
             caption.setText(known ? EtaText.percentAndEta(ctx, p.percent, p.etaSeconds) : "");
         });
     }

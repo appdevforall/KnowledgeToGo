@@ -1552,7 +1552,6 @@
     <string name="k2go_cx_share_stop">Arrêter</string>
     <string name="k2go_cx_share_notif_title">Partage du contenu</string>
     <string name="k2go_cx_share_channel_name">Partage de contenu</string>
-    <string name="k2go_cx_toggle_group">Afficher ou masquer les éléments</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Recevoir via Wi-Fi</string>
     <string name="k2go_cx_receive_title">Recevoir du contenu</string>
@@ -1893,6 +1892,24 @@
     <string name="adb_notif_paired_text">Appuyez pour revenir à K2Go</string>
     <string name="adb_toast_pair_failed">Échec de l\'association. Vérifiez le code PIN et réessayez.</string>
     <string name="adb_toast_pair_error">Erreur : %1$s</string>
+    <string name="k2go_card_more_options">Plus d\'options pour %1$s</string>
+    <string name="k2go_copy_field">Copier %1$s</string>
+    <string name="terminal_handle_lock_action">Verrouiller ou déverrouiller le terminal</string>
+    <string name="k2go_installed_on_device">Sur cet appareil</string>
+    <string name="k2go_installed_newer_on_device">Une version plus récente est sur cet appareil</string>
+    <string name="k2go_installed_unknown">Impossible de vérifier ce qui se trouve sur ce téléphone.</string>
+    <string name="k2go_cx_app_incomplete">Téléchargements incomplets</string>
+    <string name="k2go_cx_incomplete_not_sent">Un téléchargement incomplet ne peut pas être partagé ni exporté. Les autres éléments continuent.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, en cours de téléchargement</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, en pause</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, en cours de téléchargement (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, en pause (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Cette mise à jour nécessite le tableau de bord en version %1$s ou plus récente. L’application met d’abord à jour le tableau de bord.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Cette mise à jour nécessite le tableau de bord en version %1$s ou plus récente. La mise à jour du tableau de bord et cette mise à jour ont besoin d’internet. Vous avez choisi Rester hors ligne. Vous pouvez autoriser internet pour ces deux mises à jour seulement.</string>
+    <string name="k2go_live_update_metered_msg">L’application doit d’abord mettre à jour le tableau de bord, puis ce contenu. Les deux mises à jour utilisent cette connexion. Elles peuvent coûter de l’argent ou épuiser votre forfait de données. Voulez-vous continuer ?</string>
+    <string name="k2go_live_update_step_fmt">Étape %1$d sur %2$d</string>
+    <string name="k2go_live_update_dash_failed">Le tableau de bord n’a pas été mis à jour, donc le contenu n’a pas été mis à jour.</string>
+    <string name="k2go_live_update_still_below_fmt">Le tableau de bord est encore plus ancien que la version %1$s, donc le contenu n’a pas été mis à jour.</string>
     <string name="k2go_apk_update">Mettre à jour l\'APK</string>
     <string name="k2go_apk_updating">Mise à jour de l\'APK...</string>
     <string name="k2go_apk_update_done">APK mis à jour</string>

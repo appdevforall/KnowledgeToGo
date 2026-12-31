@@ -758,7 +758,7 @@
     <string name="k2go_edition_full">풀</string>
     <string name="k2go_edition_basic_desc">Wikipedia 리더 앱 + 지도 앱</string>
     <string name="k2go_edition_standard_desc">베이직에 강좌 앱 추가</string>
-    <string name="k2go_edition_full_desc">Standard에 Books 앱 추가(모든 앱 포함)</string>
+    <string name="k2go_edition_full_desc">스탠다드에 도서 앱 추가(모든 앱 포함)</string>
     <string name="k2go_connect_hotspot_unsupported">핫스팟에는 Android 8 이상이 필요합니다</string>
     <string name="k2go_connect_try_wifi">대신 Wi-Fi 옵션을 사용해 보세요.</string>
     <string name="k2go_connect_starting_hotspot">핫스팟을 시작하는 중…</string>
@@ -1466,7 +1466,6 @@
     <string name="k2go_cx_share_stop">중지</string>
     <string name="k2go_cx_share_notif_title">콘텐츠 공유 중</string>
     <string name="k2go_cx_share_channel_name">콘텐츠 공유</string>
-    <string name="k2go_cx_toggle_group">항목 표시 또는 숨기기</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi로 받기</string>
     <string name="k2go_cx_receive_title">콘텐츠 받기</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">탭하여 K2Go로 돌아가기</string>
     <string name="adb_toast_pair_failed">페어링에 실패했습니다. PIN을 확인하고 다시 시도하세요.</string>
     <string name="adb_toast_pair_error">오류: %1$s</string>
+    <string name="k2go_card_more_options">%1$s 추가 옵션</string>
+    <string name="k2go_copy_field">%1$s 복사</string>
+    <string name="terminal_handle_lock_action">터미널 잠금 또는 잠금 해제</string>
+    <string name="k2go_installed_on_device">이 기기에 있음</string>
+    <string name="k2go_installed_newer_on_device">이 기기에 최신 버전이 있음</string>
+    <string name="k2go_installed_unknown">이 휴대전화에 무엇이 있는지 확인할 수 없습니다.</string>
+    <string name="k2go_cx_app_incomplete">완료되지 않은 다운로드</string>
+    <string name="k2go_cx_incomplete_not_sent">완료되지 않은 다운로드는 공유하거나 내보낼 수 없습니다. 다른 항목은 계속 진행됩니다.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, 다운로드 중</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, 일시중지됨</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, 다운로드 중 (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, 일시중지됨 (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">이 업데이트에는 대시보드 버전 %1$s 이상이 필요합니다. 앱이 먼저 대시보드를 업데이트합니다.</string>
+    <string name="k2go_live_update_offline_msg_fmt">이 업데이트에는 대시보드 버전 %1$s 이상이 필요합니다. 대시보드 업데이트와 이 업데이트에는 인터넷이 필요합니다. 오프라인 유지를 선택하셨습니다. 이 두 업데이트에 한해 인터넷을 허용할 수 있습니다.</string>
+    <string name="k2go_live_update_metered_msg">앱이 먼저 대시보드를 업데이트한 다음 이 콘텐츠를 업데이트해야 합니다. 두 업데이트 모두 이 연결을 사용합니다. 비용이 발생하거나 데이터 요금제를 모두 사용할 수 있습니다. 계속하시겠습니까?</string>
+    <string name="k2go_live_update_step_fmt">%2$d단계 중 %1$d단계</string>
+    <string name="k2go_live_update_dash_failed">대시보드가 업데이트되지 않아 콘텐츠도 업데이트되지 않았습니다.</string>
+    <string name="k2go_live_update_still_below_fmt">대시보드가 아직 버전 %1$s보다 오래되어 콘텐츠가 업데이트되지 않았습니다.</string>
     <string name="k2go_apk_update">APK 업데이트</string>
     <string name="k2go_apk_updating">APK 업데이트 중...</string>
     <string name="k2go_apk_update_done">APK가 업데이트됨</string>

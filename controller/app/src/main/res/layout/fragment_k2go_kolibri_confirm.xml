@@ -31,9 +31,9 @@
 
                 <ImageView
                     android:id="@+id/k2go_kconf_back"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:padding="8dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:padding="12dp"
                     android:src="@drawable/ic_arrow_left"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/k2go_back" />

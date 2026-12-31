@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Πλήρης</string>
     <string name="k2go_edition_basic_desc">Εφαρμογή ανάγνωσης Wikipedia + εφαρμογή Χαρτών</string>
     <string name="k2go_edition_standard_desc">Βασική συν εφαρμογή Μαθημάτων</string>
-    <string name="k2go_edition_full_desc">Standard συν την εφαρμογή Βιβλία (όλες οι εφαρμογές περιλαμβάνονται)</string>
+    <string name="k2go_edition_full_desc">Τυπική συν την εφαρμογή Βιβλία (όλες οι εφαρμογές περιλαμβάνονται)</string>
     <string name="k2go_connect_hotspot_unsupported">Το σημείο πρόσβασης απαιτεί Android 8 ή νεότερο</string>
     <string name="k2go_connect_try_wifi">Δοκιμάστε καλύτερα την επιλογή Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Έναρξη σημείου πρόσβασης…</string>
@@ -1472,7 +1472,6 @@
     <string name="k2go_cx_share_stop">Διακοπή</string>
     <string name="k2go_cx_share_notif_title">Κοινή χρήση περιεχομένου</string>
     <string name="k2go_cx_share_channel_name">Κοινή χρήση περιεχομένου</string>
-    <string name="k2go_cx_toggle_group">Εμφάνιση ή απόκρυψη στοιχείων</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Λήψη μέσω Wi-Fi</string>
     <string name="k2go_cx_receive_title">Λήψη περιεχομένου</string>
@@ -1812,6 +1811,24 @@
     <string name="adb_notif_paired_text">Πατήστε για επιστροφή στο K2Go</string>
     <string name="adb_toast_pair_failed">Η σύζευξη απέτυχε. Ελέγξτε το PIN και δοκιμάστε ξανά.</string>
     <string name="adb_toast_pair_error">Σφάλμα: %1$s</string>
+    <string name="k2go_card_more_options">Περισσότερες επιλογές για %1$s</string>
+    <string name="k2go_copy_field">Αντιγραφή: %1$s</string>
+    <string name="terminal_handle_lock_action">Κλείδωμα ή ξεκλείδωμα του τερματικού</string>
+    <string name="k2go_installed_on_device">Σε αυτή τη συσκευή</string>
+    <string name="k2go_installed_newer_on_device">Υπάρχει νεότερη έκδοση σε αυτή τη συσκευή</string>
+    <string name="k2go_installed_unknown">Δεν ήταν δυνατός ο έλεγχος του περιεχομένου αυτού του τηλεφώνου.</string>
+    <string name="k2go_cx_app_incomplete">Μη ολοκληρωμένες λήψεις</string>
+    <string name="k2go_cx_incomplete_not_sent">Μια μη ολοκληρωμένη λήψη δεν μπορεί να κοινοποιηθεί ή να εξαχθεί. Τα άλλα στοιχεία συνεχίζουν.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, γίνεται λήψη</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, σε παύση</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, γίνεται λήψη (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, σε παύση (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Αυτή η ενημέρωση χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου. Η εφαρμογή ενημερώνει πρώτα τον πίνακα ελέγχου.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Αυτή η ενημέρωση χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου. Η ενημέρωση του πίνακα ελέγχου και αυτή η ενημέρωση χρειάζονται internet. Επιλέξατε Διατήρηση εκτός σύνδεσης. Μπορείτε να επιτρέψετε το internet μόνο για αυτές τις δύο ενημερώσεις.</string>
+    <string name="k2go_live_update_metered_msg">Η εφαρμογή πρέπει πρώτα να ενημερώσει τον πίνακα ελέγχου και μετά αυτό το περιεχόμενο. Και οι δύο ενημερώσεις χρησιμοποιούν αυτήν τη σύνδεση. Μπορεί να έχει κόστος ή να εξαντλήσει το πακέτο δεδομένων σας. Θέλετε να συνεχίσετε;</string>
+    <string name="k2go_live_update_step_fmt">Βήμα %1$d από %2$d</string>
+    <string name="k2go_live_update_dash_failed">Ο πίνακας ελέγχου δεν ενημερώθηκε, οπότε το περιεχόμενο δεν ενημερώθηκε.</string>
+    <string name="k2go_live_update_still_below_fmt">Ο πίνακας ελέγχου είναι ακόμη παλαιότερος από την έκδοση %1$s, οπότε το περιεχόμενο δεν ενημερώθηκε.</string>
     <string name="k2go_apk_update">Ενημέρωση APK</string>
     <string name="k2go_apk_updating">Ενημέρωση APK...</string>
     <string name="k2go_apk_update_done">Το APK ενημερώθηκε</string>

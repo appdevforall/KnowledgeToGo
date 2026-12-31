@@ -19,18 +19,33 @@ package org.appdevforall.k2go.contentexchange.domain;
  */
 public final class ContentItem {
 
+    /** K2GO-678: the group of incomplete downloads (a half file takes space; it is not content). */
+    public static final String APP_INCOMPLETE = "incomplete";
+
     private final String app;
     private final String kind;
     private final String title;
     private final long bytes;
     private final String localRef;
+    private final int percent;
 
     public ContentItem(String app, String kind, String title, long bytes, String localRef) {
+        this(app, kind, title, bytes, localRef, -1);
+    }
+
+    /** K2GO-678: {@code percent} is the done part of an incomplete download, -1 when not known. */
+    public ContentItem(String app, String kind, String title, long bytes, String localRef, int percent) {
         this.app = app;
         this.kind = kind;
         this.title = title;
         this.bytes = bytes;
         this.localRef = localRef;
+        this.percent = percent;
+    }
+
+    /** False for an incomplete download: it can be deleted, but never shared or exported. */
+    public boolean isComplete() {
+        return !APP_INCOMPLETE.equals(app);
     }
 
     /** Adapter key: kiwix, kolibri, calibre, ... . The grouping axis. */
@@ -45,6 +60,11 @@ public final class ContentItem {
 
     public String title() {
         return title;
+    }
+
+    /** The done part of an incomplete download, 0 to 100; -1 when not known or not a download. */
+    public int percent() {
+        return percent;
     }
 
     /** Available size in bytes; a value {@code <= 0} means "unknown". */

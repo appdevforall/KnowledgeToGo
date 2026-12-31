@@ -408,7 +408,7 @@ front, a dark moving drawing covers the screen against burn-in. It never locks t
 **Slice (K2GO-486): feedback button choice (`org.appdevforall.k2go.feedback`)**
 The user can hide the round feedback button in Settings > Send feedback. One source for the choice.
 
-- `domain/`: `FeedbackButtonSettings` (port; the button shows by default) and `FeedbackButtonRule`
+- `domain/`: `FeedbackButtonSettings` (port; the button is hidden by default, K2GO-697) and `FeedbackButtonRule`
   (add, remove or keep the button on a screen). Pure JVM, unit-tested.
 - `data/FeedbackButtonPrefs`: SharedPreferences "feedback_button" (`shown`).
 - **Seams:** `FeedbackFab.installOn` keeps the placement of the screen and calls `refresh`, the one
@@ -599,6 +599,54 @@ A translated word on the OPEN / CLOSED sign of the boot animation stays inside i
 - `bootgate/presentation/SignLabelSize` measures both words and sets one smaller Lottie `TEXT_SIZE`
   when the wider word does not fit (`FitToOneLine.size`, down only). **Seam:** `LibraryActivity`.
 
+**Slice (K2GO-690): spoken progress and small controls (`org.appdevforall.k2go.a11y`)**
+TalkBack says how a long job goes, and each control has a name, a role and a 48 dp target.
+
+- `a11y/domain/ProgressMilestones` (pure JVM): the one rule of what is spoken: a change of state, then
+  25, 50 and 75 %, never each percent. A job at rest is silent the first time. Unit-tested.
+- `a11y/presentation/ProgressSpeaker`: one hidden polite live region per window. A screen calls
+  `report(view, job, name, state, percent, atRest)` at each redraw. Do not make a text or a bar that
+  changes all the time a live region. An end that the screen did not announce before uses
+  `atRest = false`. It is not `alpha` 0, and the first message waits for the window title.
+  `forget` when a job leaves, `ended` when its last message must still be spoken. Messages wait while
+  the window does not show. A screen that closes by itself waits for `waitMs`.
+- `redesign/ProgressVoice`: the words of the content and module jobs that show on two screens.
+- `CheckRow` (a row that is one check box) and `Fold` (expand and collapse). In a `RecyclerView` call
+  them at each bind: a recycled row can lose them.
+
+**Slice (K2GO-678): what is on the device, in Get more (`org.appdevforall.k2go.installed`)**
+Get more marks the ZIM files that the box already has. The box is the one source: the app keeps no copy.
+
+- `domain/`: `InstalledSet` (the files on the box; a failed read is "not known", never empty),
+  `ZimPresence` (a file name = its line + its version date; on the device, a newer version on the
+  device, or can be picked), `InstalledContentSource` (port). Pure JVM, unit-tested.
+- `data/KiwixInstalledSource`: one read of dash-node `/kiwix/library` per screen show. No poll.
+- `presentation/`: `InstalledZims` (the one writer is `refresh`; a screen draws its rows only when
+  the answer of its own read is here, so a row never flips), `InstalledZimPicks` (a pick that is on
+  the box now leaves the selection), `ZimPresenceText` (the same row text on all screens).
+- dash-node 1.7.2: a ZIM download writes into `/library/zims/partial/` and moves into `content/`
+  only when aria2 ends OK, so no reader (Kiwix, conex-core, the app) sees a half file
+  (`sockets/kiwix.partials.ts`). `/kiwix/partials` lists them; `/kiwix/partials/delete` cancels the
+  job and removes the file.
+- Content Manager: the group "Incomplete downloads" (`ListManagedContentUseCase`). A delete goes
+  through `IncompleteAwareDeleteSource`: it drops the app order of that file
+  (`ZimProvisioner.dropOrdersFor`), then deletes through dash-node, never through conex-core.
+- **Seams:** `ZimLandingFragment`, `ZimCategoryFragment` (older versions as checked, disabled
+  sub-rows), `ZimSearchList`, `ContentManagerFragment`.
+
+**Slice (K2GO-682): dash-node first for a content update (`dependency`, `liveupdate`)**
+A content update runs a script from the box clone, and a dash-node update refreshes that clone. A box
+below the minimum of an update updates dash-node first, then the content, from one tap.
+
+- `dependency/domain/DashNodeFirst` (pure JVM): the one rule "start now or update dash-node first", and
+  what to do after that update. `DashNodeRequirement` holds the minimum per update key. Random passwords
+  (`SecurePasswordsUseCase`) use the same rule. Unit-tested.
+- `liveupdate/presentation/DashboardFirstWait`: app-scoped owner of the one content update that waits.
+  It takes the end signal of `DashboardRebuildService`, reads the version again and starts the content
+  update itself. In memory only: after a process death the next tap reads the version again.
+- `DashboardRebuildService.lastPercent()` / `lastEtaSeconds()`: the one source of the progress numbers.
+- **Seams:** `ContentUpdater.dashNodeRequirement()` (add-ons, build assets) and `ContentUpdaterView`
+  (the card under the Update button, then step 1 and step 2).
 **Slice (K2GO-668): phyphox card and "Update APK" (`org.appdevforall.k2go.phyphox`)**
 The phyphox role serves the newest F-Droid APK and its source. The app installs it from Settings >
 Module management (`runrole`) and updates the APK on a running box.
