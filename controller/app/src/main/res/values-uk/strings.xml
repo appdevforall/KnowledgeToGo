@@ -1809,4 +1809,10 @@
     <string name="k2go_card_more_options">Більше опцій: %1$s</string>
     <string name="k2go_copy_field">Копіювати: %1$s</string>
     <string name="terminal_handle_lock_action">Заблокувати або розблокувати термінал</string>
+    <string name="k2go_live_update_needs_dash_fmt">Для цього оновлення потрібна панель версії %1$s або новішої. Спочатку застосунок оновить панель.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Для цього оновлення потрібна панель версії %1$s або новішої. Для оновлення панелі та цього оновлення потрібен інтернет. Ви вибрали «Залишити офлайн». Можна дозволити інтернет лише для цих двох оновлень.</string>
+    <string name="k2go_live_update_metered_msg">Спочатку застосунок має оновити панель, потім цей вміст. Обидва оновлення використовують це з’єднання. Це може коштувати грошей або витратити ваш пакет даних. Продовжити?</string>
+    <string name="k2go_live_update_step_fmt">Крок %1$d з %2$d</string>
+    <string name="k2go_live_update_dash_failed">Панель не оновилася, тому вміст не оновлено.</string>
+    <string name="k2go_live_update_still_below_fmt">Панель усе ще старіша за версію %1$s, тому вміст не оновлено.</string>
 </resources>

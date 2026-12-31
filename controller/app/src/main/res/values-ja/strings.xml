@@ -1807,4 +1807,10 @@
     <string name="k2go_card_more_options">%1$sのその他のオプション</string>
     <string name="k2go_copy_field">%1$sをコピー</string>
     <string name="terminal_handle_lock_action">ターミナルをロックまたはロック解除</string>
+    <string name="k2go_live_update_needs_dash_fmt">この更新にはダッシュボードのバージョン %1$s 以降が必要です。アプリは先にダッシュボードを更新します。</string>
+    <string name="k2go_live_update_offline_msg_fmt">この更新にはダッシュボードのバージョン %1$s 以降が必要です。ダッシュボードの更新とこの更新にはインターネットが必要です。「オフラインのまま」を選択しています。この2つの更新に限りインターネットを許可できます。</string>
+    <string name="k2go_live_update_metered_msg">アプリは先にダッシュボードを更新し、次にこのコンテンツを更新する必要があります。どちらの更新もこの接続を使用します。料金がかかったり、データ容量を使い切ったりする場合があります。続行しますか？</string>
+    <string name="k2go_live_update_step_fmt">ステップ %1$d/%2$d</string>
+    <string name="k2go_live_update_dash_failed">ダッシュボードが更新されなかったため、コンテンツは更新されませんでした。</string>
+    <string name="k2go_live_update_still_below_fmt">ダッシュボードがまだバージョン %1$s より古いため、コンテンツは更新されませんでした。</string>
 </resources>

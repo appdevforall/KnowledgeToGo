@@ -34,4 +34,13 @@ public class DashNodeRequirementTest {
         assertArrayEquals(new int[]{1, 6, 9}, DashNodeRequirement.minFor(DashNodeRequirement.RANDOM_PASSWORDS));
         assertEquals("1.6.9", DashNodeRequirement.minLabel("random_passwords"));
     }
+
+    @Test
+    public void contentUpdatesRequireTheMirrorFix() {
+        assertEquals("1.6.10", DashNodeRequirement.minLabel(DashNodeRequirement.CODE_ADDONS_UPDATE));
+        assertEquals("1.6.10", DashNodeRequirement.minLabel(DashNodeRequirement.CODE_ASSETS_UPDATE));
+        // The install minimum of the module is a separate key and does not change.
+        assertEquals("1.3.8", DashNodeRequirement.minLabel("code_addons"));
+        assertNull(DashNodeRequirement.minFor("code_assets"));
+    }
 }

@@ -10,7 +10,7 @@
 package org.appdevforall.k2go.auth.domain;
 
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
-import org.appdevforall.k2go.dependency.domain.DashNodeVersion;
+import org.appdevforall.k2go.dependency.domain.DashNodeFirst;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,8 +27,7 @@ public final class SecurePasswordsUseCase {
      *  gives RANDOMIZE: the box answers for itself, and the outcome tells the truth. An update on a
      *  guess could stop the box. */
     public static Step next(String installed, int[] min) {
-        if (!DashNodeVersion.isReadable(installed)) return Step.RANDOMIZE;
-        return DashNodeVersion.atLeast(installed, min) ? Step.RANDOMIZE : Step.UPDATE_FIRST;
+        return DashNodeFirst.next(installed, min) == DashNodeFirst.Step.START ? Step.RANDOMIZE : Step.UPDATE_FIRST;
     }
 
     /** The services whose factory password can still work although nobody tried to change it: the box

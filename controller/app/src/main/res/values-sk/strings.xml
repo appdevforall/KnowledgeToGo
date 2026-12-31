@@ -1816,4 +1816,10 @@
     <string name="k2go_card_more_options">Ďalšie možnosti pre %1$s</string>
     <string name="k2go_copy_field">Kopírovať %1$s</string>
     <string name="terminal_handle_lock_action">Uzamknúť alebo odomknúť terminál</string>
+    <string name="k2go_live_update_needs_dash_fmt">Táto aktualizácia vyžaduje panel vo verzii %1$s alebo novšej. Aplikácia najprv aktualizuje panel.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Táto aktualizácia vyžaduje panel vo verzii %1$s alebo novšej. Aktualizácia panelu aj táto aktualizácia potrebujú internet. Vybrali ste Ponechať offline. Internet môžete povoliť len pre tieto dve aktualizácie.</string>
+    <string name="k2go_live_update_metered_msg">Aplikácia musí najprv aktualizovať panel a potom tento obsah. Obe aktualizácie využijú toto pripojenie. Môže to stáť peniaze alebo minúť váš dátový balík. Chcete pokračovať?</string>
+    <string name="k2go_live_update_step_fmt">Krok %1$d z %2$d</string>
+    <string name="k2go_live_update_dash_failed">Panel sa neaktualizoval, takže sa obsah neaktualizoval.</string>
+    <string name="k2go_live_update_still_below_fmt">Panel je stále starší ako verzia %1$s, takže sa obsah neaktualizoval.</string>
 </resources>

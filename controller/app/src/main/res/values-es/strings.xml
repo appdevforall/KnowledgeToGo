@@ -1884,4 +1884,10 @@
     <string name="k2go_card_more_options">Más opciones de %1$s</string>
     <string name="k2go_copy_field">Copiar %1$s</string>
     <string name="terminal_handle_lock_action">Bloquear o desbloquear la terminal</string>
+    <string name="k2go_live_update_needs_dash_fmt">Esta actualización necesita el panel en la versión %1$s o posterior. La aplicación actualiza primero el panel.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Esta actualización necesita el panel en la versión %1$s o posterior. La actualización del panel y esta actualización necesitan internet. Elegiste Mantener sin conexión. Puedes permitir internet solo para estas dos actualizaciones.</string>
+    <string name="k2go_live_update_metered_msg">La aplicación debe actualizar primero el panel y después este contenido. Las dos actualizaciones usan esta conexión. Puede costar dinero o agotar tu plan de datos. ¿Quieres continuar?</string>
+    <string name="k2go_live_update_step_fmt">Paso %1$d de %2$d</string>
+    <string name="k2go_live_update_dash_failed">El panel no se actualizó, así que el contenido no se actualizó.</string>
+    <string name="k2go_live_update_still_below_fmt">El panel sigue siendo anterior a la versión %1$s, así que el contenido no se actualizó.</string>
 </resources>

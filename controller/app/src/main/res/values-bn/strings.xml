@@ -1820,4 +1820,10 @@
     <string name="k2go_card_more_options">%1$s-এর জন্য আরও বিকল্প</string>
     <string name="k2go_copy_field">%1$s কপি করুন</string>
     <string name="terminal_handle_lock_action">টার্মিনাল লক বা আনলক করুন</string>
+    <string name="k2go_live_update_needs_dash_fmt">এই আপডেটের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার। অ্যাপ আগে ড্যাশবোর্ড আপডেট করে।</string>
+    <string name="k2go_live_update_offline_msg_fmt">এই আপডেটের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার। ড্যাশবোর্ড আপডেট এবং এই আপডেট দুটোর জন্যই ইন্টারনেট লাগে। আপনি “অফলাইন রাখুন” বেছে নিয়েছেন। শুধু এই দুটি আপডেটের জন্য ইন্টারনেটের অনুমতি দিতে পারেন।</string>
+    <string name="k2go_live_update_metered_msg">অ্যাপকে আগে ড্যাশবোর্ড, তারপর এই কনটেন্ট আপডেট করতে হবে। দুটি আপডেটই এই সংযোগ ব্যবহার করে। এতে খরচ হতে পারে বা আপনার ডেটা প্ল্যান শেষ হতে পারে। আপনি কি চালিয়ে যেতে চান?</string>
+    <string name="k2go_live_update_step_fmt">ধাপ %1$d, মোট %2$d</string>
+    <string name="k2go_live_update_dash_failed">ড্যাশবোর্ড আপডেট হয়নি, তাই কনটেন্ট আপডেট হয়নি।</string>
+    <string name="k2go_live_update_still_below_fmt">ড্যাশবোর্ড এখনও %1$s সংস্করণের চেয়ে পুরনো, তাই কনটেন্ট আপডেট হয়নি।</string>
 </resources>

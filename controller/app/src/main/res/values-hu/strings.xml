@@ -1807,4 +1807,10 @@
     <string name="k2go_card_more_options">További lehetőségek ehhez: %1$s</string>
     <string name="k2go_copy_field">%1$s másolása</string>
     <string name="terminal_handle_lock_action">Terminál zárolása vagy feloldása</string>
+    <string name="k2go_live_update_needs_dash_fmt">Ehhez a frissítéshez a vezérlőpult %1$s vagy újabb verziója kell. Az alkalmazás először frissíti a vezérlőpultot.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Ehhez a frissítéshez a vezérlőpult %1$s vagy újabb verziója kell. A vezérlőpult frissítéséhez és ehhez a frissítéshez internet kell. A Marad offline lehetőséget választottad. Az internetet csak erre a két frissítésre engedélyezheted.</string>
+    <string name="k2go_live_update_metered_msg">Az alkalmazásnak először a vezérlőpultot, majd ezt a tartalmat kell frissítenie. Mindkét frissítés ezt a kapcsolatot használja. Költséggel járhat, vagy felhasználhatja az adatcsomagodat. Folytatod?</string>
+    <string name="k2go_live_update_step_fmt">%1$d. lépés (%2$d közül)</string>
+    <string name="k2go_live_update_dash_failed">A vezérlőpult nem frissült, ezért a tartalom sem frissült.</string>
+    <string name="k2go_live_update_still_below_fmt">A vezérlőpult még régebbi, mint a(z) %1$s verzió, ezért a tartalom nem frissült.</string>
 </resources>

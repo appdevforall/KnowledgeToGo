@@ -1827,4 +1827,10 @@
     <string name="k2go_card_more_options">%1$s üçün daha çox seçim</string>
     <string name="k2go_copy_field">%1$s: kopyala</string>
     <string name="terminal_handle_lock_action">Terminalı kilidləyin və ya kilidini açın</string>
+    <string name="k2go_live_update_needs_dash_fmt">Bu yeniləmə idarə panelinin %1$s və ya daha yeni versiyasını tələb edir. Tətbiq əvvəlcə idarə panelini yeniləyir.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Bu yeniləmə idarə panelinin %1$s və ya daha yeni versiyasını tələb edir. İdarə panelinin yenilənməsi və bu yeniləmə üçün internet lazımdır. Siz “Oflayn saxla” seçmisiniz. İnternetə yalnız bu iki yeniləmə üçün icazə verə bilərsiniz.</string>
+    <string name="k2go_live_update_metered_msg">Tətbiq əvvəlcə idarə panelini, sonra bu məzmunu yeniləməlidir. Hər iki yeniləmə bu bağlantıdan istifadə edir. Bu, əlavə xərc yarada və ya data planınızı bitirə bilər. Davam etmək istəyirsiniz?</string>
+    <string name="k2go_live_update_step_fmt">Addım %1$d / %2$d</string>
+    <string name="k2go_live_update_dash_failed">İdarə paneli yenilənmədi, ona görə də məzmun yenilənmədi.</string>
+    <string name="k2go_live_update_still_below_fmt">İdarə paneli hələ də %1$s versiyasından köhnədir, ona görə də məzmun yenilənmədi.</string>
 </resources>

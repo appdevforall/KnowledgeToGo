@@ -1806,4 +1806,10 @@
     <string name="k2go_card_more_options">Thêm tùy chọn cho %1$s</string>
     <string name="k2go_copy_field">Sao chép %1$s</string>
     <string name="terminal_handle_lock_action">Khóa hoặc mở khóa Terminal</string>
+    <string name="k2go_live_update_needs_dash_fmt">Bản cập nhật này cần bảng điều khiển phiên bản %1$s trở lên. Ứng dụng cập nhật bảng điều khiển trước.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Bản cập nhật này cần bảng điều khiển phiên bản %1$s trở lên. Bản cập nhật bảng điều khiển và bản cập nhật này cần internet. Bạn đã chọn Giữ ngoại tuyến. Bạn có thể cho phép internet chỉ cho hai bản cập nhật này.</string>
+    <string name="k2go_live_update_metered_msg">Ứng dụng phải cập nhật bảng điều khiển trước, rồi đến nội dung này. Cả hai bản cập nhật đều dùng kết nối này. Có thể tốn phí hoặc dùng hết gói dữ liệu của bạn. Bạn có muốn tiếp tục không?</string>
+    <string name="k2go_live_update_step_fmt">Bước %1$d / %2$d</string>
+    <string name="k2go_live_update_dash_failed">Bảng điều khiển chưa được cập nhật, nên nội dung chưa được cập nhật.</string>
+    <string name="k2go_live_update_still_below_fmt">Bảng điều khiển vẫn cũ hơn phiên bản %1$s, nên nội dung chưa được cập nhật.</string>
 </resources>

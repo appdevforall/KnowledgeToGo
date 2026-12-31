@@ -1820,4 +1820,10 @@
     <string name="k2go_card_more_options">%1$s માટે વધુ વિકલ્પો</string>
     <string name="k2go_copy_field">%1$s કૉપિ કરો</string>
     <string name="terminal_handle_lock_action">Terminal લૉક અથવા અનલૉક કરો</string>
+    <string name="k2go_live_update_needs_dash_fmt">આ અપડેટ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ. એપ પહેલાં ડેશબોર્ડ અપડેટ કરે છે.</string>
+    <string name="k2go_live_update_offline_msg_fmt">આ અપડેટ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ. ડેશબોર્ડ અપડેટ અને આ અપડેટ બંને માટે ઇન્ટરનેટ જોઈએ. તમે “ઑફલાઇન રાખો” પસંદ કર્યું છે. તમે માત્ર આ બે અપડેટ માટે ઇન્ટરનેટની મંજૂરી આપી શકો છો.</string>
+    <string name="k2go_live_update_metered_msg">એપે પહેલાં ડેશબોર્ડ અને પછી આ સામગ્રી અપડેટ કરવી પડશે. બંને અપડેટ આ કનેક્શનનો ઉપયોગ કરે છે. તેનાથી ખર્ચ વધી શકે અથવા તમારો ડેટા પ્લાન ખતમ થઈ શકે. શું તમે ચાલુ રાખવા માંગો છો?</string>
+    <string name="k2go_live_update_step_fmt">%2$d માંથી પગલું %1$d</string>
+    <string name="k2go_live_update_dash_failed">ડેશબોર્ડ અપડેટ થયું નથી, તેથી સામગ્રી અપડેટ થઈ નથી.</string>
+    <string name="k2go_live_update_still_below_fmt">ડેશબોર્ડ હજુ પણ સંસ્કરણ %1$s કરતાં જૂનું છે, તેથી સામગ્રી અપડેટ થઈ નથી.</string>
 </resources>
