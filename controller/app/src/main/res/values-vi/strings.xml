@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Đầy đủ</string>
     <string name="k2go_edition_basic_desc">Ứng dụng đọc Wikipedia + ứng dụng Bản đồ</string>
     <string name="k2go_edition_standard_desc">Cơ bản cộng ứng dụng Khóa học</string>
-    <string name="k2go_edition_full_desc">Standard cộng ứng dụng Sách (gồm tất cả ứng dụng)</string>
+    <string name="k2go_edition_full_desc">Tiêu chuẩn cộng ứng dụng Sách (gồm tất cả ứng dụng)</string>
     <string name="k2go_connect_hotspot_unsupported">Điểm phát sóng cần Android 8 trở lên</string>
     <string name="k2go_connect_try_wifi">Hãy thử tùy chọn Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Đang khởi động điểm phát sóng…</string>

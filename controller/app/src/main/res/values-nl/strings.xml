@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Volledig</string>
     <string name="k2go_edition_basic_desc">Wikipedia-lezer-app + Kaarten-app</string>
     <string name="k2go_edition_standard_desc">Basis plus Cursussen-app</string>
-    <string name="k2go_edition_full_desc">Standard plus de Boeken-app (alle apps inbegrepen)</string>
+    <string name="k2go_edition_full_desc">Standaard plus de Boeken-app (alle apps inbegrepen)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot vereist Android 8 of nieuwer</string>
     <string name="k2go_connect_try_wifi">Probeer in plaats daarvan de Wi-Fi-optie.</string>
     <string name="k2go_connect_starting_hotspot">Hotspot starten…</string>

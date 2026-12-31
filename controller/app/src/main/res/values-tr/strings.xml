@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Tam</string>
     <string name="k2go_edition_basic_desc">Wikipedia okuyucu uygulaması + Haritalar uygulaması</string>
     <string name="k2go_edition_standard_desc">Temel artı Kurslar uygulaması</string>
-    <string name="k2go_edition_full_desc">Standard artı Kitaplar uygulaması (tüm uygulamalar dahil)</string>
+    <string name="k2go_edition_full_desc">Standart artı Kitaplar uygulaması (tüm uygulamalar dahil)</string>
     <string name="k2go_connect_hotspot_unsupported">Etkin nokta için Android 8 veya üzeri gerekir</string>
     <string name="k2go_connect_try_wifi">Bunun yerine Wi-Fi seçeneğini deneyin.</string>
     <string name="k2go_connect_starting_hotspot">Etkin nokta başlatılıyor…</string>

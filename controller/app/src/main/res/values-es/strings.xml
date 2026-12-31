@@ -833,7 +833,7 @@
     <string name="k2go_edition_full">Completa</string>
     <string name="k2go_edition_basic_desc">App lectora de Wikipedia + app de Mapas</string>
     <string name="k2go_edition_standard_desc">Básica más app de Cursos</string>
-    <string name="k2go_edition_full_desc">Standard más la app de Libros (todas las apps incluidas)</string>
+    <string name="k2go_edition_full_desc">Estándar más la app de Libros (todas las apps incluidas)</string>
     <string name="k2go_connect_hotspot_unsupported">El punto de acceso necesita Android 8 o posterior</string>
     <string name="k2go_connect_try_wifi">Prueba la opción de Wi-Fi en su lugar.</string>
     <string name="k2go_connect_starting_hotspot">Iniciando punto de acceso…</string>

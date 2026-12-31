@@ -759,7 +759,7 @@
     <string name="k2go_edition_full">Pełna</string>
     <string name="k2go_edition_basic_desc">Aplikacja czytnika Wikipedii + aplikacja Mapy</string>
     <string name="k2go_edition_standard_desc">Podstawowa plus aplikacja Kursy</string>
-    <string name="k2go_edition_full_desc">Standard plus aplikacja Książki (wszystkie aplikacje w zestawie)</string>
+    <string name="k2go_edition_full_desc">Standardowa plus aplikacja Książki (wszystkie aplikacje w zestawie)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot wymaga Androida 8 lub nowszego</string>
     <string name="k2go_connect_try_wifi">Spróbuj zamiast tego opcji Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Uruchamianie hotspotu…</string>

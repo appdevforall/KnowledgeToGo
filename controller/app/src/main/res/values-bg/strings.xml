@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Пълно</string>
     <string name="k2go_edition_basic_desc">Приложение за четене на Wikipedia + приложение Карти</string>
     <string name="k2go_edition_standard_desc">Основно плюс приложение Курсове</string>
-    <string name="k2go_edition_full_desc">Standard плюс приложението Книги (всички приложения включени)</string>
+    <string name="k2go_edition_full_desc">Стандартно плюс приложението Книги (всички приложения включени)</string>
     <string name="k2go_connect_hotspot_unsupported">Точката за достъп изисква Android 8 или по-нов</string>
     <string name="k2go_connect_try_wifi">Опитайте с опцията Wi-Fi вместо това.</string>
     <string name="k2go_connect_starting_hotspot">Стартиране на точката за достъп…</string>

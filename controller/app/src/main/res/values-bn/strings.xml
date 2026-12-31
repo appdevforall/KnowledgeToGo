@@ -770,7 +770,7 @@
     <string name="k2go_edition_full">সম্পূর্ণ</string>
     <string name="k2go_edition_basic_desc">Wikipedia রিডার অ্যাপ + মানচিত্র অ্যাপ</string>
     <string name="k2go_edition_standard_desc">বেসিকের সাথে কোর্স অ্যাপ</string>
-    <string name="k2go_edition_full_desc">Standard-এর সাথে Books অ্যাপ (সব অ্যাপ অন্তর্ভুক্ত)</string>
+    <string name="k2go_edition_full_desc">স্ট্যান্ডার্ডের সাথে বই অ্যাপ (সব অ্যাপ অন্তর্ভুক্ত)</string>
     <string name="k2go_connect_hotspot_unsupported">হটস্পটের জন্য Android 8 বা নতুন সংস্করণ দরকার</string>
     <string name="k2go_connect_try_wifi">পরিবর্তে Wi-Fi বিকল্প ব্যবহার করে দেখুন।</string>
     <string name="k2go_connect_starting_hotspot">হটস্পট শুরু হচ্ছে…</string>

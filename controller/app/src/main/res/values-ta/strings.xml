@@ -777,7 +777,7 @@
     <string name="k2go_edition_full">முழு</string>
     <string name="k2go_edition_basic_desc">Wikipedia வாசிப்பான் செயலி + வரைபட செயலி</string>
     <string name="k2go_edition_standard_desc">அடிப்படையுடன் பாடநெறி செயலி</string>
-    <string name="k2go_edition_full_desc">Standard உடன் Books ஆப் (அனைத்து ஆப்களும் அடங்கும்)</string>
+    <string name="k2go_edition_full_desc">நிலையான பதிப்புடன் புத்தகங்கள் செயலி (அனைத்து செயலிகளும் அடங்கும்)</string>
     <string name="k2go_connect_hotspot_unsupported">ஹாட்ஸ்பாட்டுக்கு Android 8 அல்லது புதியது தேவை</string>
     <string name="k2go_connect_try_wifi">அதற்குப் பதிலாக Wi-Fi விருப்பத்தை முயற்சிக்கவும்.</string>
     <string name="k2go_connect_starting_hotspot">ஹாட்ஸ்பாட் தொடங்கப்படுகிறது…</string>

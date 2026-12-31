@@ -770,7 +770,7 @@
     <string name="k2go_edition_full">ફુલ</string>
     <string name="k2go_edition_basic_desc">Wikipedia રીડર ઍપ + Maps ઍપ</string>
     <string name="k2go_edition_standard_desc">બેઝિક ઉપરાંત Courses ઍપ</string>
-    <string name="k2go_edition_full_desc">Standard સાથે Books ઍપ (બધી ઍપ્સ સામેલ)</string>
+    <string name="k2go_edition_full_desc">સ્ટાન્ડર્ડ ઉપરાંત પુસ્તકો ઍપ (બધી ઍપ્સ સામેલ)</string>
     <string name="k2go_connect_hotspot_unsupported">હૉટસ્પૉટ માટે Android 8 કે નવું જોઈએ</string>
     <string name="k2go_connect_try_wifi">તેના બદલે Wi-Fi વિકલ્પ અજમાવો.</string>
     <string name="k2go_connect_starting_hotspot">હૉટસ્પૉટ શરૂ થઈ રહ્યું છે…</string>

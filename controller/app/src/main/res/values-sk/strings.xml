@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Úplná</string>
     <string name="k2go_edition_basic_desc">Čítačka Wikipedie + aplikácia Mapy</string>
     <string name="k2go_edition_standard_desc">Základná plus aplikácia Kurzy</string>
-    <string name="k2go_edition_full_desc">Standard plus aplikácia Knihy (všetky aplikácie v cene)</string>
+    <string name="k2go_edition_full_desc">Štandardná plus aplikácia Knihy (všetky aplikácie v cene)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot vyžaduje Android 8 alebo novší</string>
     <string name="k2go_connect_try_wifi">Skúste namiesto toho možnosť Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Spúšťa sa hotspot…</string>

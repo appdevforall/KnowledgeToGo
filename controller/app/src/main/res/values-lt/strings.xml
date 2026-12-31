@@ -766,7 +766,7 @@
     <string name="k2go_edition_full">Pilnas</string>
     <string name="k2go_edition_basic_desc">Wikipedia skaityklės programa + Žemėlapių programa</string>
     <string name="k2go_edition_standard_desc">Bazinis plius Kursų programa</string>
-    <string name="k2go_edition_full_desc">Standard ir programa „Knygos“ (visos programos įtrauktos)</string>
+    <string name="k2go_edition_full_desc">Standartinis ir programa „Knygos“ (visos programos įtrauktos)</string>
     <string name="k2go_connect_hotspot_unsupported">Prieigos taškui reikia Android 8 ar naujesnės</string>
     <string name="k2go_connect_try_wifi">Vietoj to išbandykite Wi-Fi parinktį.</string>
     <string name="k2go_connect_starting_hotspot">Paleidžiamas prieigos taškas…</string>

@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Teljes</string>
     <string name="k2go_edition_basic_desc">Wikipedia olvasóapp + Térképek app</string>
     <string name="k2go_edition_standard_desc">Alap plusz Kurzusok app</string>
-    <string name="k2go_edition_full_desc">Standard plusz a Könyvek app (minden app benne)</string>
+    <string name="k2go_edition_full_desc">Normál plusz a Könyvek app (minden app benne)</string>
     <string name="k2go_connect_hotspot_unsupported">A hotspothoz Android 8 vagy újabb kell</string>
     <string name="k2go_connect_try_wifi">Próbáld inkább a Wi-Fi lehetőséget.</string>
     <string name="k2go_connect_starting_hotspot">Hotspot indítása…</string>

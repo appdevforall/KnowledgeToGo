@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">کامل</string>
     <string name="k2go_edition_basic_desc">برنامه خواننده Wikipedia + برنامه نقشه‌ها</string>
     <string name="k2go_edition_standard_desc">نسخه پایه به‌همراه برنامه دوره‌ها</string>
-    <string name="k2go_edition_full_desc">Standard به‌علاوهٔ برنامهٔ کتاب‌ها (همهٔ برنامه‌ها گنجانده شده)</string>
+    <string name="k2go_edition_full_desc">استاندارد به‌علاوهٔ برنامهٔ کتاب‌ها (همهٔ برنامه‌ها گنجانده شده)</string>
     <string name="k2go_connect_hotspot_unsupported">هات‌اسپات به Android 8 یا جدیدتر نیاز دارد</string>
     <string name="k2go_connect_try_wifi">به‌جای آن گزینه Wi-Fi را امتحان کنید.</string>
     <string name="k2go_connect_starting_hotspot">در حال شروع هات‌اسپات…</string>
