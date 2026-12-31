@@ -32,7 +32,8 @@ export function readSize(args: string[]): Promise<UpdateSize> {
         const timer = setTimeout(() => p.kill('SIGKILL'), SIZE_TIMEOUT_MS);
         p.stdout?.on('data', (d: Buffer) => { out += d.toString(); });
         p.on('error', (e) => { clearTimeout(timer); reject(e); });
-        p.on('exit', (code, signal) => {
+        // 'close', not 'exit': the marker is the last output, and 'exit' can come before it is read.
+        p.on('close', (code, signal) => {
             clearTimeout(timer);
             if (code !== 0) { reject(new Error(signal ? `size read stopped (${signal})` : `size read failed (exit ${code})`)); return; }
             const { upToDate, bytes } = parsePlan(out);
