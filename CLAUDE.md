@@ -654,6 +654,17 @@ below the minimum of an update updates dash-node first, then the content, from o
 - Stage and swap (K2GO-682 PR 2, ADR-K2GO-682-script-owns-the-swap): `mirror_addons.py` and
   `mirror_code_assets.py` own the stage `<served>.new` and the swap (`--swap`, `restore_served`). The
   role run (`--serve`) and the dash-node runners use the same swap. `ModuleWritePlaces` watches the stage.
+**Slice (K2GO-668): phyphox card and "Update APK" (`org.appdevforall.k2go.phyphox`)**
+The phyphox role serves the newest F-Droid APK and its source. The app installs it from Settings >
+Module management (`runrole`) and updates the APK on a running box.
+
+- `presentation/`: `PhyphoxDownloadService` (dash-node job `phyphox`, one item) and `PhyphoxUpdater`
+  (the `ContentUpdater` for `ContentUpdaterView`), the same pattern as code-assets.
+- Box: `files/fdroid.json` of the role is the one source of the F-Droid API and the mirrors; the
+  dash-node runner (`sockets/phyphox.exec.ts`) runs the role's `fetch_phyphox.py`. ADR
+  `controller/docs/ADR-phyphox-offline-distribution.md`, Amendment 1.
+- **Seams:** `ModuleRegistry`, `ModuleCards`, `ModuleActions.INSTALLED`, `ModuleWritePlaces`, and the
+  Home group "Code on the Go Kit" (`LibraryHomeFragment`, id `code-dev`).
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above

@@ -1831,4 +1831,13 @@
     <string name="k2go_live_update_step_fmt">Krok %1$d z %2$d</string>
     <string name="k2go_live_update_dash_failed">Panel sa neaktualizoval, takže sa obsah neaktualizoval.</string>
     <string name="k2go_live_update_still_below_fmt">Panel je stále starší ako verzia %1$s, takže sa obsah neaktualizoval.</string>
+    <string name="k2go_apk_update">Aktualizovať APK</string>
+    <string name="k2go_apk_updating">Aktualizácia APK...</string>
+    <string name="k2go_apk_update_done">APK aktualizovaný</string>
+    <string name="k2go_apk_update_up_to_date">APK už aktuálny</string>
+    <string name="k2go_apk_update_failed">APK sa nepodarilo aktualizovať</string>
+    <string name="k2go_apk_update_cancelled">Aktualizácia APK zrušená</string>
+    <string name="k2go_phyphox_update">Aktualizovať phyphox</string>
+    <string name="k2go_mod_phyphox_sub">Fyzikálne experimenty so senzormi telefónu</string>
+    <string name="k2go_mod_phyphox_desc">Aplikácia phyphox premení telefón na fyzikálne laboratórium: meria pomocou senzorov telefónu (zrýchlenie, zvuk, svetlo a ďalšie). Najnovšia verzia z F-Droid a jej zdrojový kód sú poskytované v miestnej sieti, aby zariadenie mohlo nainštalovať phyphox bez internetu.</string>
 </resources>

@@ -1822,4 +1822,13 @@
     <string name="k2go_live_update_step_fmt">第 %1$d 步，共 %2$d 步</string>
     <string name="k2go_live_update_dash_failed">仪表板未更新，因此内容未更新。</string>
     <string name="k2go_live_update_still_below_fmt">仪表板仍旧低于版本 %1$s，因此内容未更新。</string>
+    <string name="k2go_apk_update">更新 APK</string>
+    <string name="k2go_apk_updating">正在更新 APK...</string>
+    <string name="k2go_apk_update_done">APK 已更新</string>
+    <string name="k2go_apk_update_up_to_date">APK 已是最新</string>
+    <string name="k2go_apk_update_failed">无法更新 APK</string>
+    <string name="k2go_apk_update_cancelled">已取消 APK 更新</string>
+    <string name="k2go_phyphox_update">更新 phyphox</string>
+    <string name="k2go_mod_phyphox_sub">用手机传感器做物理实验</string>
+    <string name="k2go_mod_phyphox_desc">phyphox 应用把手机变成物理实验室：它用手机传感器进行测量（加速度、声音、光等）。F-Droid 的最新版本及其源代码通过本地网络提供，让设备无需联网即可安装 phyphox。</string>
 </resources>

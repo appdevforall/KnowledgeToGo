@@ -894,8 +894,8 @@
     <!-- ADFA-4795: redesign dynamic text (cards, editions, connect states, badges, toggles, formats) sweep 3 -->
     <string name="k2go_card_books">Read a book</string>
     <string name="k2go_card_code" translatable="false">Code on the Go</string>
-    <string name="k2go_card_code_dev" translatable="false">Code on the Go Dev</string>
-    <string name="k2go_code_dev_sheet_title" translatable="false">Code on the Go Development</string>
+    <string name="k2go_card_code_dev" translatable="false">Code on the Go Kit</string>
+    <string name="k2go_code_dev_sheet_title" translatable="false">Code on the Go Kit</string>
     <string name="k2go_code_dev_count">%1$d tools</string>
     <string name="k2go_card_wikipedia">Explore Wikipedia</string>
     <string name="k2go_card_courses">Take courses</string>
@@ -2180,4 +2180,27 @@
     <string name="k2go_live_update_dash_failed">The dashboard did not update, so the content did not update.</string>
     <!-- K2GO-682: message when the dashboard update ended but the dashboard is still too old. %1$s = the dashboard version that the update needs. -->
     <string name="k2go_live_update_still_below_fmt">The dashboard is still older than version %1$s, so the content did not update.</string>
+    <!-- K2GO-668: phyphox in Module management and in the Code on the Go Kit group of Home. -->
+    <string name="dash_phyphox" translatable="false">phyphox</string>
+    <string name="k2go_mod_phyphox_title" translatable="false">phyphox</string>
+    <string name="k2go_card_phyphox" translatable="false">phyphox</string>
+    <string name="k2go_mod_phyphox_size" translatable="false">~20 MB</string>
+    <!-- Module management, the action row of an installed phyphox: gets the newest phyphox APK on the box. -->
+    <string name="k2go_apk_update">Update APK</string>
+    <!-- Title of the progress card and the notification while the box gets the newest APK. -->
+    <string name="k2go_apk_updating">Updating the APK...</string>
+    <!-- Message when the box has the newest APK after the update. -->
+    <string name="k2go_apk_update_done">APK updated</string>
+    <!-- Message when the box already had the newest APK (nothing was downloaded). -->
+    <string name="k2go_apk_update_up_to_date">APK already up to date</string>
+    <!-- Message when the update failed. The box keeps the APK that it had. -->
+    <string name="k2go_apk_update_failed">Could not update the APK</string>
+    <!-- Message when the user stopped the APK update. -->
+    <string name="k2go_apk_update_cancelled">APK update cancelled</string>
+    <!-- Module management, the action row of an installed phyphox: gets the newest phyphox on the box. -->
+    <string name="k2go_phyphox_update">Update phyphox</string>
+    <!-- Module management, the short line under the phyphox name. -->
+    <string name="k2go_mod_phyphox_sub">Physics experiments with the phone sensors</string>
+    <!-- Module management, the description of the phyphox module. phyphox and F-Droid are names: do not translate them. -->
+    <string name="k2go_mod_phyphox_desc">The phyphox app turns a phone into a physics lab: it measures with the phone sensors (acceleration, sound, light and more). The newest version from F-Droid and its source code are served on the local network so a device can install phyphox with no internet.</string>
 </resources>

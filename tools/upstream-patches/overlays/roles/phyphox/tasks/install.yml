@@ -19,11 +19,10 @@
 - name: Get the newest phyphox from F-Droid (APK and source tarball, about 20 MB)
   command: >
     python3 {{ role_path }}/files/fetch_phyphox.py
-    --api {{ phyphox_fdroid_api }}
+    --config {{ role_path }}/files/fdroid.json
     --key {{ role_path }}/files/fdroid-signing-key.asc
     --dest {{ phyphox_files_path }}
     --retry-wait {{ phyphox_retry_wait }}
-    {% for m in phyphox_fdroid_mirrors %}--mirror {{ m }} {% endfor %}
   register: phyphox_fetch
   changed_when: "'result: updated' in phyphox_fetch.stdout"
   # 3: the update failed (for example, no internet), but the box still serves a complete version.

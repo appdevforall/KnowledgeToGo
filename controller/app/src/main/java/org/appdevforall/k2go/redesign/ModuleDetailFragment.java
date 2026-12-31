@@ -153,6 +153,7 @@ public class ModuleDetailFragment extends Fragment {
                 }
                 if (isInstalled) {
                     addStatus(statusRow, K2GoStatusBadge.create(requireContext(), getString(R.string.k2go_mod_phase_done), R.color.k2go_leaf));
+                    if ("phyphox".equals(c.key())) org.appdevforall.k2go.phyphox.presentation.PhyphoxVersionChip.bind(this, chips);   // K2GO-668
                     // K2GO-422: an installed Forgejo can still be missing its example repos, or can update them.
                     if (isForgejo) {
                         org.appdevforall.k2go.forgejo.presentation.ForgejoReposSection.bind(this,

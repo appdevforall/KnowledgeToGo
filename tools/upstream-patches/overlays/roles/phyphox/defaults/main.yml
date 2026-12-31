@@ -14,20 +14,13 @@
 # 'runrole --reinstall phyphox'), and dash-node can run it on a live box with no Ansible. It downloads
 # only when F-Droid has a newer version.
 
-# Where F-Droid says which version is the newest (a small JSON document).
-phyphox_fdroid_api: "https://f-droid.org/api/v1/packages/de.rwth_aachen.phyphox"
-
-# F-Droid repositories that serve the files, tried in this order. A mirror can be behind the main
-# repository or down: the updater then tries the next one. Every file is checked against the F-Droid
-# signature, so a mirror cannot change a file. List: the "mirrors" of the F-Droid repository index.
-phyphox_fdroid_mirrors:
-  - https://f-droid.org/repo
-  - https://mirror.cyberbits.eu/fdroid/repo
-  - https://ftp.agdsn.de/fdroid/repo
-  - https://mirrors.dotsrc.org/fdroid/repo
-  - https://mirror.fcix.net/fdroid/repo
-  - https://fdroid.tetaneutral.net/fdroid/repo
-  - https://ftp.fau.de/fdroid/repo
+# files/fdroid.json is the one source of the F-Droid sources. The role and dash-node give it to the
+# updater; dash-node cannot read this YAML file.
+#   "api":     where F-Droid says which version is the newest (a small JSON document).
+#   "mirrors": F-Droid repositories that serve the files, tried in this order. A mirror can be behind
+#              the main repository or down: the updater then tries the next one. Every file is checked
+#              against the F-Droid signature, so a mirror cannot change a file. List: the "mirrors" of
+#              the F-Droid repository index.
 
 # Local serve path.
 phyphox_url: /phyphox

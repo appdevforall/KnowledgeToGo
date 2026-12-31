@@ -1834,4 +1834,13 @@
     <string name="k2go_live_update_step_fmt">Krok %1$d z %2$d</string>
     <string name="k2go_live_update_dash_failed">Panel nie został zaktualizowany, więc zawartość nie została zaktualizowana.</string>
     <string name="k2go_live_update_still_below_fmt">Panel jest nadal starszy niż wersja %1$s, więc zawartość nie została zaktualizowana.</string>
+    <string name="k2go_apk_update">Zaktualizuj APK</string>
+    <string name="k2go_apk_updating">Aktualizowanie APK...</string>
+    <string name="k2go_apk_update_done">Zaktualizowano APK</string>
+    <string name="k2go_apk_update_up_to_date">APK już aktualny</string>
+    <string name="k2go_apk_update_failed">Nie można zaktualizować APK</string>
+    <string name="k2go_apk_update_cancelled">Anulowano aktualizację APK</string>
+    <string name="k2go_phyphox_update">Zaktualizuj phyphox</string>
+    <string name="k2go_mod_phyphox_sub">Eksperymenty fizyczne z czujnikami telefonu</string>
+    <string name="k2go_mod_phyphox_desc">Aplikacja phyphox zamienia telefon w laboratorium fizyczne: mierzy za pomocą czujników telefonu (przyspieszenie, dźwięk, światło i inne). Najnowsza wersja z F-Droid i jej kod źródłowy są udostępniane w sieci lokalnej, aby urządzenie mogło zainstalować phyphox bez internetu.</string>
 </resources>

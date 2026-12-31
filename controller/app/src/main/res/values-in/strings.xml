@@ -1828,4 +1828,13 @@
     <string name="k2go_live_update_step_fmt">Langkah %1$d dari %2$d</string>
     <string name="k2go_live_update_dash_failed">Dasbor tidak diperbarui, jadi konten tidak diperbarui.</string>
     <string name="k2go_live_update_still_below_fmt">Dasbor masih lebih lama dari versi %1$s, jadi konten tidak diperbarui.</string>
+    <string name="k2go_apk_update">Perbarui APK</string>
+    <string name="k2go_apk_updating">Memperbarui APK...</string>
+    <string name="k2go_apk_update_done">APK diperbarui</string>
+    <string name="k2go_apk_update_up_to_date">APK sudah terkini</string>
+    <string name="k2go_apk_update_failed">Tidak dapat memperbarui APK</string>
+    <string name="k2go_apk_update_cancelled">Pembaruan APK dibatalkan</string>
+    <string name="k2go_phyphox_update">Perbarui phyphox</string>
+    <string name="k2go_mod_phyphox_sub">Eksperimen fisika dengan sensor ponsel</string>
+    <string name="k2go_mod_phyphox_desc">Aplikasi phyphox mengubah ponsel menjadi laboratorium fisika: aplikasi ini mengukur dengan sensor ponsel (percepatan, suara, cahaya, dan lainnya). Versi terbaru dari F-Droid dan kode sumbernya disajikan di jaringan lokal agar perangkat dapat memasang phyphox tanpa internet.</string>
 </resources>
