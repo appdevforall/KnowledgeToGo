@@ -87,7 +87,7 @@ export interface PartialZim {
     /** The id of the job that downloads it, or null when no job holds it (a lost download). */
     jobId: string | null;
     phase: string | null;
-    /** Percent of that job, or -1 when not known. */
+    /** Percent of this file, or -1 when not known (also in a job of several files). */
     percent: number;
 }
 
@@ -111,7 +111,8 @@ export function listPartials(jobs: JobView[], partial = PARTIAL_DIR): PartialZim
                 bytes,
                 jobId: job ? job.id : null,
                 phase: job ? job.phase : null,
-                percent: job && job.percent >= 0 ? job.percent : -1,
+                // The job percent counts all its files: it is the percent of this file only in a job of one file.
+                percent: job && job.ids.length === 1 && job.percent >= 0 ? job.percent : -1,
             };
         })
         .sort((a, b) => a.name.localeCompare(b.name));

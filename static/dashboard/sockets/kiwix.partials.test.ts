@@ -99,6 +99,19 @@ test('listPartials: each half file with its job, a lost one with no job', () => 
     assert.ok(rows[1].bytes >= 4096, 'the space on disk');
 });
 
+test('listPartials: a job of several files gives no percent for one file', () => {
+    const { partial } = dirs();
+    put(partial, 'second.zim', 2048);
+    put(partial, 'second.zim.aria2');
+    // The first file is done and in the library; the job percent (50) counts both files.
+    const rows = listPartials([
+        { id: 'kiwix-2', phase: 'paused', percent: 50, ids: ['wikipedia/first.zim', 'wikipedia/second.zim'] },
+    ], partial);
+    assert.deepEqual(rows.map((r) => [r.name, r.jobId, r.phase, r.percent]), [
+        ['second.zim', 'kiwix-2', 'paused', -1],
+    ]);
+});
+
 test('listPartials: no partial folder = empty list', () => {
     assert.deepEqual(listPartials([], '/no/such/dir'), []);
 });
