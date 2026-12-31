@@ -434,7 +434,7 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
             ContentItem item = row.item;
             boundId = item.selectionId();
             title.setText(item.title().isEmpty() ? item.localRef() : item.title());
-            size.setText(ByteFormatter.humanBytes(item.bytes()));
+            size.setText(sizeText(size.getContext(), item));
             checkBox.setChecked(selection.isSelected(boundId));
         }
     }
@@ -451,5 +451,12 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
         void bind(EmptyRow row) {
             tv.setText(row.text);
         }
+    }
+    /** K2GO-678: an incomplete download says if a download still holds it; a delete stops that download. */
+    static String sizeText(android.content.Context ctx, ContentItem item) {
+        String bytes = ByteFormatter.humanBytes(item.bytes());
+        if (item.isComplete() || item.kind().isEmpty() || "error".equals(item.kind())) return bytes;
+        return ctx.getString("paused".equals(item.kind())
+                ? R.string.k2go_cx_incomplete_paused : R.string.k2go_cx_incomplete_downloading, bytes);
     }
 }

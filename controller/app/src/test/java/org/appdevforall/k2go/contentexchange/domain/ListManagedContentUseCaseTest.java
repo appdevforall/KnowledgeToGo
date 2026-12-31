@@ -156,4 +156,18 @@ public class ListManagedContentUseCaseTest {
             return StorageStatus.unavailable();
         }
     }
+    // K2GO-678: half files from dash-node come as their own group, always after the apps.
+    @Test
+    public void incompleteDownloadsAreTheLastGroupAndCanNotBeShared() {
+        List<ContentItem> items = Arrays.asList(
+                item(ContentItem.APP_INCOMPLETE, "a_2026-01.zim", 7L, "a_2026-01.zim"),
+                item("zzz", "Other", 1L, "z"),
+                item("kiwix", "Wikipedia", 100L, "a"));
+        ManagedContent mc = ListManagedContentUseCase.group(Arrays.asList("kiwix", "zzz"), items);
+
+        assertEquals(ContentItem.APP_INCOMPLETE, mc.groups().get(mc.groups().size() - 1).app());
+        assertEquals(7L, groupOf(mc, ContentItem.APP_INCOMPLETE).totalBytes());
+        assertFalse(groupOf(mc, ContentItem.APP_INCOMPLETE).items().get(0).isComplete());
+        assertTrue(groupOf(mc, "kiwix").items().get(0).isComplete());
+    }
 }

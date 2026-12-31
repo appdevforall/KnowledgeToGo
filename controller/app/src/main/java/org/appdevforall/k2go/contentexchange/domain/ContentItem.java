@@ -19,6 +19,9 @@ package org.appdevforall.k2go.contentexchange.domain;
  */
 public final class ContentItem {
 
+    /** K2GO-678: the group of incomplete downloads (a half file takes space; it is not content). */
+    public static final String APP_INCOMPLETE = "incomplete";
+
     private final String app;
     private final String kind;
     private final String title;
@@ -31,6 +34,11 @@ public final class ContentItem {
         this.title = title;
         this.bytes = bytes;
         this.localRef = localRef;
+    }
+
+    /** False for an incomplete download: it can be deleted, but never shared or exported. */
+    public boolean isComplete() {
+        return !APP_INCOMPLETE.equals(app);
     }
 
     /** Adapter key: kiwix, kolibri, calibre, ... . The grouping axis. */

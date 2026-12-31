@@ -72,6 +72,31 @@ public final class ContentRepositoryImpl implements ContentRepository {
                 out.add(new ContentItem(app, kind, title, bytes, localRef));
             }
         }
+        out.addAll(incompleteDownloads());
+        return out;
+    }
+
+    /**
+     * K2GO-678: the incomplete ZIM downloads, from dash-node (the owner of the downloads and of the
+     * partial folder; conex-core lists only complete content). Each one takes space, so the user can
+     * free it here. A box that does not answer this read keeps the rest of the list.
+     */
+    private static List<ContentItem> incompleteDownloads() {
+        List<ContentItem> out = new ArrayList<>();
+        try {
+            JSONArray rows = org.appdevforall.k2go.redesign.KiwixClient.partialsNow();
+            for (int i = 0; i < rows.length(); i++) {
+                JSONObject o = rows.optJSONObject(i);
+                String name = o == null ? "" : o.optString("name", "");
+                if (!name.isEmpty()) {
+                    // kind = the phase of the download that holds the file ("" when no download holds it).
+                    out.add(new ContentItem(ContentItem.APP_INCOMPLETE, o.optString("phase", ""), name,
+                            o.optLong("bytes", 0L), name));
+                }
+            }
+        } catch (Exception e) {
+            android.util.Log.w("ContentRepository", "incomplete downloads not read: " + e.getMessage());
+        }
         return out;
     }
 
