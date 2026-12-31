@@ -9,12 +9,12 @@
 //   aria2 downloads the plan into the stage (percent, speed, pause, resume, retry; it checks each file).
 //   --finalize-only: check the stage (and build the page of the build assets).
 //   --swap --serve SERVE: put the stage in place of the served tree. A failure leaves the old tree served.
-//   --size-only (sizeOf): the same status marker, read-only, so the app can show the size first.
+//   --size-only (sizeOf, registered as the size reader of the type): the same status marker, read-only.
 // The script is read from the self-updating clone when present (K2GO-440), else the bake-time copy.
 import { jobs, RunnerContext, CanceledError, PausedError, JobType } from './jobs';
 import { downloadWithAria2, stopError } from './aria2-download';
 import { parsePlan } from './addons-plan';
-import { spawn } from 'child_process';
+import { readSize, registerSizeReader, UpdateSize } from './update-size';
 import fs from 'fs';
 
 export interface MirrorModule {
@@ -143,28 +143,15 @@ export function mirrorRunner(m: MirrorModule): (ctx: RunnerContext) => Promise<v
     };
 }
 
-/** The time limit of a size read. The add-ons read fetches the catalog and the page; the build-assets
- *  read sends one HEAD per changed file. A source that does not answer ends the read. */
-const SIZE_TIMEOUT_MS = 60_000;
-
 /** K2GO-682: the size of the next update, from --size-only. Read-only: it writes nothing and repairs
  *  nothing, so it is safe next to a running job. Rejects when the script fails or times out. */
-export function sizeOf(m: MirrorModule): Promise<{ upToDate: boolean; bytes: number }> {
-    return new Promise((resolve, reject) => {
-        const script = scriptOf(m);
-        if (!fs.existsSync(script)) { reject(new Error(`mirror script not found: ${script}`)); return; }
-        let out = '';
-        const p = spawn('python3', [script, '--size-only', '--reuse-from', m.serve, ...m.extraArgs, '--retry-wait', '0']);
-        const timer = setTimeout(() => p.kill('SIGKILL'), SIZE_TIMEOUT_MS);
-        p.stdout?.on('data', (d: Buffer) => { out += d.toString(); });
-        p.on('error', (e) => { clearTimeout(timer); reject(e); });
-        p.on('exit', (code, signal) => {
-            clearTimeout(timer);
-            if (code !== 0) { reject(new Error(signal ? `size read stopped (${signal})` : `size read failed (exit ${code})`)); return; }
-            const { upToDate, bytes } = parsePlan(out);
-            resolve({ upToDate, bytes });
-        });
-    });
+export function sizeOf(m: MirrorModule): Promise<UpdateSize> {
+    const script = scriptOf(m);
+    if (!fs.existsSync(script)) return Promise.reject(new Error(`mirror script not found: ${script}`));
+    return readSize([script, '--size-only', '--reuse-from', m.serve, ...m.extraArgs, '--retry-wait', '0']);
 }
 
-for (const m of MIRROR_MODULES) jobs.registerRunner(m.type, mirrorRunner(m));
+for (const m of MIRROR_MODULES) {
+    jobs.registerRunner(m.type, mirrorRunner(m));
+    registerSizeReader(m.type, () => sizeOf(m));
+}

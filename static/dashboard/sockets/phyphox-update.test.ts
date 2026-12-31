@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { roleFiles, parseProgress, percentOf, outcome } from './phyphox-update';
+import { roleFiles, parseProgress, percentOf, outcome, parsePlanBytes, ByteTally } from './phyphox-update';
 
 test('a progress line gives its four numbers; another line gives null', () => {
     assert.deepEqual(parseProgress('progress: 1 2 4096 8192'), { step: 1, steps: 2, done: 4096, total: 8192 });
@@ -43,4 +43,27 @@ test('the role files come from the first folder that has all of them', () => {
     assert.equal(roleFiles([clone, baked]), baked);
     assert.equal(roleFiles([path.join(tmp, 'none')]), null);
     fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('K2GO-682: the plan line gives the size of both files', () => {
+    assert.equal(parsePlanBytes('plan: bytes 45000000'), 45000000);
+    assert.equal(parsePlanBytes('plan: bytes 0'), 0);
+    assert.equal(parsePlanBytes('progress: 1 2 10 20'), null);
+});
+
+test('K2GO-682: the bytes count both files against the plan total', () => {
+    const t = new ByteTally();
+    t.setPlan(300);
+    assert.deepEqual(t.add(1, 50, 100), { done: 50, total: 300 });
+    assert.deepEqual(t.add(1, 100, 100), { done: 100, total: 300 });
+    assert.deepEqual(t.add(2, 0, 200), { done: 100, total: 300 });
+    assert.deepEqual(t.add(2, 200, 200), { done: 300, total: 300 });
+});
+
+test('K2GO-682: a new try of a file adds nothing twice; with no plan the total grows with each file', () => {
+    const t = new ByteTally();
+    assert.deepEqual(t.add(1, 60, 100), { done: 60, total: 100 });
+    assert.deepEqual(t.add(1, 10, 100), { done: 10, total: 100 });   // the next mirror starts again
+    assert.deepEqual(t.add(1, 100, 100), { done: 100, total: 100 });
+    assert.deepEqual(t.add(2, 20, 50), { done: 120, total: 150 });
 });

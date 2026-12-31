@@ -49,3 +49,39 @@ export function outcome(code: number | null, lastResult: string): { ok: boolean;
     const why = lastResult.replace(/^result:\s*/, '') || `the updater ended with exit ${code}`;
     return { ok: false, detail: why };
 }
+
+/** K2GO-682: "plan: bytes <n>", the size of both files, before the first download (0 = not known). */
+const PLAN = /^plan:\s+bytes\s+(\d+)$/;
+
+export function parsePlanBytes(line: string): number | null {
+    const m = PLAN.exec(line.trim());
+    return m ? parseInt(m[1], 10) : null;
+}
+
+/**
+ * K2GO-682: the bytes of the whole update from the progress lines of each file: the files that are done
+ * plus the current file, of the plan total (or of the sizes seen so far, when the plan size is not
+ * known). A new try of the same file starts again from 0 and adds nothing twice.
+ */
+export class ByteTally {
+    private plan = 0;
+    private base = 0;
+    private step = 0;
+    private last = 0;
+    private lastTotal = 0;
+
+    setPlan(bytes: number): void { this.plan = Math.max(0, bytes); }
+
+    add(step: number, done: number, total: number): { done: number; total: number } {
+        if (step !== this.step) {
+            if (this.step > 0) this.base += Math.max(this.last, this.lastTotal);
+            this.step = step;
+            this.last = 0;
+            this.lastTotal = 0;
+        }
+        this.last = done;
+        this.lastTotal = Math.max(total, 0);
+        const all = this.base + done;
+        return { done: all, total: Math.max(this.plan, this.base + Math.max(this.lastTotal, done)) };
+    }
+}

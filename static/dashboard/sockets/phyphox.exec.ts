@@ -8,7 +8,8 @@
 // start (about 20 MB). The page reads version.json, so no page render is necessary.
 import { jobs, RunnerContext, CanceledError } from './jobs';
 import { stopError } from './aria2-download';
-import { ROLE_FILES, roleFiles, parseProgress, percentOf, outcome } from './phyphox-update';
+import { ROLE_FILES, roleFiles, parseProgress, percentOf, outcome, parsePlanBytes, ByteTally } from './phyphox-update';
+import { readSize, registerSizeReader } from './update-size';
 import fs from 'fs';
 import path from 'path';
 
@@ -30,6 +31,7 @@ const phyphoxRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
 
     let lastResult = '';
     let mark = { step: 0, bytes: 0, at: Date.now() };
+    const tally = new ByteTally();   // K2GO-682: the bytes of both files, for the "done of total" line
     const code = await new Promise<number | null>((resolve, reject) => {
         const p = ctx.spawn('python3', [
             path.join(dir, 'fetch_phyphox.py'),
@@ -52,8 +54,19 @@ const phyphoxRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
                     const secs = (now - mark.at) / 1000;
                     const speed = secs > 0 ? Math.round((done - mark.bytes) / secs) : 0;
                     mark = { step, bytes: done, at: now };
-                    ctx.update({ phase: 'downloading', percent: percentOf(step, steps, done, total), speed, eta: -1 });
+                    const all = tally.add(step, done, total);
+                    if (all.total > 0) {
+                        // With the total known, the percent and the time left follow the bytes.
+                        const pct = Math.min(99, Math.round((all.done / all.total) * 100));
+                        const eta = speed > 0 ? Math.round((all.total - all.done) / speed) : -1;
+                        ctx.update({ phase: 'downloading', percent: pct, speed, eta });
+                        ctx.reportBytes?.(all.done, all.total);
+                    } else {
+                        ctx.update({ phase: 'downloading', percent: percentOf(step, steps, done, total), speed, eta: -1 });
+                    }
                 } else if (line) {
+                    const plan = parsePlanBytes(line);
+                    if (plan !== null) tally.setPlan(plan);
                     if (line.startsWith('result:')) lastResult = line;
                     ctx.log(line);
                 }
@@ -81,5 +94,15 @@ const phyphoxRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
 };
 
 jobs.registerRunner('phyphox', phyphoxRunner);
+
+// K2GO-682: the size of the next update (newest F-Droid version against the served one, and a HEAD of
+// both files), read-only, for the app on mobile data.
+registerSizeReader('phyphox', () => {
+    const dir = roleFiles();
+    if (!dir) return Promise.reject(new Error(`phyphox role files not found in ${ROLE_FILES.join(' or ')}`));
+    return readSize([path.join(dir, 'fetch_phyphox.py'), '--size-only',
+        '--config', path.join(dir, 'fdroid.json'), '--key', path.join(dir, 'fdroid-signing-key.asc'),
+        '--dest', DEST, '--retry-wait', '0']);
+});
 
 export { phyphoxRunner };

@@ -81,4 +81,8 @@ Status: Proposed
   progress. A failure stays in place: the text, Retry and the log.
 - Not done: one set of exit codes. Both scripts already use 0 (done), 1 (failed) and 2 (bad
   arguments), and the app shows one failure text, so a second code adds nothing now.
-- phyphox moves to the same runner after its app PR merges.
+- phyphox (K2GO-668) keeps its own runner and script (the F-Droid check, two signed files, its own
+  swap), and gets the same three things: `fetch_phyphox.py --size-only` (the newest F-Droid version
+  against the served one, and a HEAD of both files), a `plan: bytes N` line before its downloads for
+  the bytes line, and the job log. The size readers of all three types are in
+  `sockets/update-size.ts`, the one place that the size route reads.

@@ -35,7 +35,7 @@ import { PRIVACY_SWITCHES, findSwitch, readState, applyOutbound } from './socket
 import { getFirehoseState } from './sockets/log-rotate';
 import { resolveRebuildState } from './sockets/rebuild-status';
 import { conexProxy } from './sockets/conex-proxy';
-import { mirrorModule, sizeOf } from './sockets/mirror-job';
+import { sizeReader } from './sockets/update-size';
 
 // ADFA-4879: FQR helpers reached from the app (in-app region download/delete instead of the
 // copy-paste-into-a-terminal flow). tile-extract.py is installed on the box by the upstream maps
@@ -1336,14 +1336,15 @@ apiRouter.post('/:type/download', (req: Request, res: Response): void => {
     res.status(202).json(toApi(jobs.create(type, items)));
 });
 
-// K2GO-682: the size of the next update of a module that a mirror script owns, before any download, so
-// the app can show it on mobile data. -> { upToDate, bytes } (bytes 0 = not known). Read-only. 404 for a
-// type with no mirror script; 502 when the source cannot be read.
+// K2GO-682: the size of the next live update of a module, before any download, so the app can show it on
+// mobile data. -> { upToDate, bytes } (bytes 0 = not known). Read-only. 404 for a type with no size
+// reader (sockets/update-size.ts); 502 when the source cannot be read.
 apiRouter.get('/:type/size', (req: Request, res: Response): void => {
-    const m = mirrorModule(String(req.params.type));
-    if (!m) { res.status(404).json({ error: 'unknown type' }); return; }
-    sizeOf(m).then((r) => res.json(r)).catch((e: any) => {
-        console.error(`[size] ${m.type}: ${e?.message || e}`);
+    const type = String(req.params.type);
+    const read = sizeReader(type);
+    if (!read) { res.status(404).json({ error: 'unknown type' }); return; }
+    read().then((r) => res.json(r)).catch((e: any) => {
+        console.error(`[size] ${type}: ${e?.message || e}`);
         res.status(502).json({ error: 'size not known' });
     });
 });
