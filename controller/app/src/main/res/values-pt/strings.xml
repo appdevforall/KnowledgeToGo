@@ -836,7 +836,7 @@
     <string name="k2go_edition_full">Completa</string>
     <string name="k2go_edition_basic_desc">App de leitura da Wikipedia + app de Mapas</string>
     <string name="k2go_edition_standard_desc">Básica mais a app de Cursos</string>
-    <string name="k2go_edition_full_desc">Standard mais a aplicação Livros (todas as aplicações incluídas)</string>
+    <string name="k2go_edition_full_desc">Padrão mais a aplicação Livros (todas as aplicações incluídas)</string>
     <string name="k2go_connect_hotspot_unsupported">O hotspot precisa do Android 8 ou mais recente</string>
     <string name="k2go_connect_try_wifi">Experimente antes a opção Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">A iniciar o hotspot…</string>

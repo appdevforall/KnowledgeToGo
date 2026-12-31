@@ -4,7 +4,8 @@
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
  * Description : Feedback. The choice to show the feedback button, in its own SharedPreferences
- *               file. Settings > Send feedback writes it; with nothing stored the button shows.
+ *               file. Settings > Send feedback writes it; with nothing stored the button is
+ *               hidden.
  * ============================================================================
  */
 package org.appdevforall.k2go.feedback.data;
