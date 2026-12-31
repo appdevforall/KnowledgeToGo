@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">K2Go\'ya dönmek için dokunun</string>
     <string name="adb_toast_pair_failed">Eşleme başarısız oldu. PIN\'i kontrol edip tekrar deneyin.</string>
     <string name="adb_toast_pair_error">Hata: %1$s</string>
+    <string name="k2go_installed_on_device">Bu cihazda</string>
+    <string name="k2go_installed_newer_on_device">Bu cihazda daha yeni bir sürüm var</string>
+    <string name="k2go_installed_unknown">Bu telefonda ne olduğu denetlenemedi.</string>
+    <string name="k2go_cx_app_incomplete">Tamamlanmamış indirmeler</string>
+    <string name="k2go_cx_incomplete_not_sent">Tamamlanmamış bir indirme paylaşılamaz veya dışa aktarılamaz. Diğer öğeler devam eder.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, indiriliyor</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, duraklatıldı</string>
 </resources>

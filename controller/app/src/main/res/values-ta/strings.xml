@@ -1825,4 +1825,11 @@
     <string name="adb_notif_paired_text">K2Go-க்குத் திரும்ப தட்டவும்</string>
     <string name="adb_toast_pair_failed">இணைத்தல் தோல்வியடைந்தது. PIN-ஐச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="adb_toast_pair_error">பிழை: %1$s</string>
+    <string name="k2go_installed_on_device">இந்தச் சாதனத்தில் உள்ளது</string>
+    <string name="k2go_installed_newer_on_device">இந்தச் சாதனத்தில் புதிய பதிப்பு உள்ளது</string>
+    <string name="k2go_installed_unknown">இந்தத் தொலைபேசியில் என்ன உள்ளது என்பதைச் சரிபார்க்க முடியவில்லை.</string>
+    <string name="k2go_cx_app_incomplete">முழுமையடையாத பதிவிறக்கங்கள்</string>
+    <string name="k2go_cx_incomplete_not_sent">முழுமையடையாத பதிவிறக்கத்தைப் பகிரவோ ஏற்றுமதி செய்யவோ முடியாது. மற்ற உருப்படிகள் தொடர்கின்றன.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, பதிவிறக்கப்படுகிறது</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, இடைநிறுத்தப்பட்டது</string>
 </resources>

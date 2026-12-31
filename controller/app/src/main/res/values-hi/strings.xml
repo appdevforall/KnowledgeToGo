@@ -1882,4 +1882,11 @@
     <string name="adb_notif_paired_text">K2Go पर लौटने के लिए टैप करें</string>
     <string name="adb_toast_pair_failed">पेयरिंग विफल रही। PIN जाँचें और फिर से कोशिश करें।</string>
     <string name="adb_toast_pair_error">त्रुटि: %1$s</string>
+    <string name="k2go_installed_on_device">इस डिवाइस पर</string>
+    <string name="k2go_installed_newer_on_device">इस डिवाइस पर नया संस्करण है</string>
+    <string name="k2go_installed_unknown">यह जाँचा नहीं जा सका कि इस फ़ोन पर क्या है।</string>
+    <string name="k2go_cx_app_incomplete">अधूरे डाउनलोड</string>
+    <string name="k2go_cx_incomplete_not_sent">अधूरा डाउनलोड साझा या निर्यात नहीं किया जा सकता। बाकी आइटम जारी रहते हैं।</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, डाउनलोड हो रहा है</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, रुका हुआ</string>
 </resources>

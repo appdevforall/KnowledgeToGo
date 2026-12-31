@@ -1825,4 +1825,11 @@
     <string name="adb_notif_paired_text">Gusa ili urudi kwenye K2Go</string>
     <string name="adb_toast_pair_failed">Kuoanisha kumeshindwa. Kagua PIN na ujaribu tena.</string>
     <string name="adb_toast_pair_error">Hitilafu: %1$s</string>
+    <string name="k2go_installed_on_device">Kwenye kifaa hiki</string>
+    <string name="k2go_installed_newer_on_device">Toleo jipya zaidi liko kwenye kifaa hiki</string>
+    <string name="k2go_installed_unknown">Haikuwezekana kukagua kilichopo kwenye simu hii.</string>
+    <string name="k2go_cx_app_incomplete">Vipakuliwa visivyokamilika</string>
+    <string name="k2go_cx_incomplete_not_sent">Kipakuliwa kisichokamilika hakiwezi kushirikiwa wala kuhamishwa. Vipengee vingine vinaendelea.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, inapakuliwa</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, imesitishwa</string>
 </resources>

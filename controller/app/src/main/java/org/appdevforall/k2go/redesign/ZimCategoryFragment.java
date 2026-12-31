@@ -33,6 +33,11 @@ import androidx.lifecycle.ViewModelProvider;
 
 import org.appdevforall.k2go.InstallationPlanner;
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.installed.domain.InstalledSet;
+import org.appdevforall.k2go.installed.domain.ZimPresence;
+import org.appdevforall.k2go.installed.presentation.InstalledZimPicks;
+import org.appdevforall.k2go.installed.presentation.InstalledZims;
+import org.appdevforall.k2go.installed.presentation.ZimPresenceText;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
 import org.appdevforall.k2go.zimsearch.domain.ZimFile;
@@ -51,6 +56,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 
+
 public class ZimCategoryFragment extends Fragment {
 
     private static final String ARG_PROJECT = "project";
@@ -64,10 +70,10 @@ public class ZimCategoryFragment extends Fragment {
     }
 
     private static final class Entry {
-        final String key, creator, flavour; final long bytes; boolean checked;
+        final String key, creator, flavour, file; final long bytes; boolean checked;
         boolean touched;   // K2GO-546: the user changed the check on this screen (a draft, not the cart)
-        Entry(String key, String creator, String flavour, long bytes) {
-            this.key = key; this.creator = creator; this.flavour = flavour; this.bytes = bytes;
+        Entry(String key, String creator, String flavour, long bytes, String file) {
+            this.key = key; this.creator = creator; this.flavour = flavour; this.bytes = bytes; this.file = file;
         }
     }
 
@@ -82,6 +88,10 @@ public class ZimCategoryFragment extends Fragment {
     private int nameDir = 1;           // +1 A→Z, -1 Z→A
     private ZimSearchViewModel search;   // K2GO-546: the one ZIM search, shared with the landing screen
     private long freeMb = 0, totalMb = 0;
+    // K2GO-678: the box read of this visit. Null until its answer is here: the rows wait for it, so a
+    // file on the device never shows unchecked first.
+    private InstalledSet installed;
+    private int wantSeq = Integer.MAX_VALUE;
 
     private LinearLayout list;
     private View sortRow;
@@ -144,6 +154,13 @@ public class ZimCategoryFragment extends Fragment {
         freeMb = (fb == null ? 0L : fb) / (1024L * 1024L);
         totalMb = (tb == null ? 0L : tb) / (1024L * 1024L);
 
+        InstalledZims.get().state().observe(getViewLifecycleOwner(), snap -> {
+            if (snap == null || snap.seq < wantSeq) return;
+            installed = snap.set;
+            dropInstalledPicks();
+            if (catalog != null) render();
+        });
+
         KiwixCatalog.getOrFetch(requireContext(), new KiwixCatalog.Listener() {
             @Override public void onReady(JSONObject c) {
                 if (!isAdded()) return;
@@ -154,6 +171,27 @@ public class ZimCategoryFragment extends Fragment {
             @Override public void onError(String m) { if (isAdded()) freeLabel.setText(getString(R.string.k2go_zim_unavailable)); }
         });
         return root;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // K2GO-678: each show reads the box again (no poll); a download or a delete since the last show appears.
+        // The rows of the last show wait too, so a file deleted meanwhile never shows its old state first.
+        wantSeq = InstalledZims.get().refresh(requireContext(), SetupLibraryActivity.replacingSystem(this));
+        if (installed != null) {
+            installed = null;
+            if (catalog != null) render();
+        }
+    }
+
+    /** K2GO-678: a pick of a file that is on the device (or older than one there) leaves the checks and the cart. */
+    private void dropInstalledPicks() {
+        if (installed == null || !installed.isKnown()) return;
+        for (Entry e : entries) {
+            if (!ZimPresence.of(e.file, installed).canPick()) e.checked = false;
+        }
+        InstalledZimPicks.dropFrom(cart(), catalog, installed);
     }
 
     /** (Re)build the entry list for the current project + language, then render. */
@@ -170,7 +208,8 @@ public class ZimCategoryFragment extends Fragment {
                 String k = it.next();
                 JSONObject v = data.optJSONObject(k);
                 if (v == null) continue;
-                Entry e = new Entry(k, v.optString("creator"), v.optString("flavour"), v.optLong("size", 0));
+                Entry e = new Entry(k, v.optString("creator"), v.optString("flavour"), v.optLong("size", 0),
+                        v.optString("file"));
                 e.checked = cart.containsKey(prefix + k);
                 // A search pick of this language becomes an own check after a language change.
                 Boolean picked = pending.take(prefix + k);
@@ -178,6 +217,7 @@ public class ZimCategoryFragment extends Fragment {
                 entries.add(e);
             }
         }
+        dropInstalledPicks();
         render();
     }
 
@@ -229,9 +269,19 @@ public class ZimCategoryFragment extends Fragment {
         chip(sortGroup, "group".equals(view));
 
         list.removeAllViews();
+        if (installed == null) {
+            // K2GO-678: wait for the box read of this visit (0.02 to 0.4 s measured) before any row.
+            android.widget.ProgressBar wait = new android.widget.ProgressBar(requireContext());
+            wait.setIndeterminate(true);
+            wait.setPadding(0, px(16), 0, px(16));
+            list.addView(wait);
+            updateTotals();
+            return;
+        }
+        if (!installed.isKnown()) list.addView(unknownNote());
         if ("group".equals(view) && isWiki()) renderGrouped();
         else renderList();
-        if (list.getChildCount() == 0) {
+        if (list.getChildCount() == (installed.isKnown() ? 0 : 1)) {
             TextView none = new TextView(requireContext());
             none.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium);
             none.setText(getString(R.string.k2go_zc_none));
@@ -248,7 +298,69 @@ public class ZimCategoryFragment extends Fragment {
             Collections.sort(shown, (a, b) -> nameDir * label(a.creator, a.flavour).compareToIgnoreCase(label(b.creator, b.flavour)));
         else
             Collections.sort(shown, (a, b) -> sizeDir * Long.compare(a.bytes, b.bytes));
-        for (Entry e : shown) list.addView(row(e, label(e.creator, e.flavour), 0));
+        for (Entry e : shown) addRows(e, label(e.creator, e.flavour), 0);
+    }
+
+    /** K2GO-678: the catalog row, then one row for each other version of it that is on the device. */
+    private void addRows(Entry e, String labelText, int indent) {
+        ZimPresence p = ZimPresence.of(e.file, installed);
+        list.addView(row(e, labelText, indent, p));
+        for (InstalledSet.Item v : p.otherVersions()) list.addView(versionRow(v, indent + px(28)));
+    }
+
+    /** A version of a catalog file that is on the device: checked, not a control, not counted. */
+    private View versionRow(InstalledSet.Item item, int indent) {
+        LinearLayout wrap = new LinearLayout(requireContext());
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        wlp.leftMargin = indent;
+        wrap.setLayoutParams(wlp);
+        LinearLayout top = new LinearLayout(requireContext());
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(px(12), px(4), px(12), px(4));
+        top.setMinimumHeight(px(48));
+        CheckBox cb = new CheckBox(requireContext());
+        cb.setChecked(true);
+        cb.setEnabled(false);
+        cb.setClickable(false);
+        cb.setFocusable(false);
+        cb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        top.addView(cb);
+        LinearLayout texts = new LinearLayout(requireContext());
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView name = new TextView(requireContext());
+        name.setTextAppearance(R.style.TextAppearance_K2Go_Body);
+        name.setText(ZimPresenceText.month(requireContext(), ZimPresence.versionOf(item.name)));
+        name.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_ink));
+        texts.addView(name);
+        TextView state = new TextView(requireContext());
+        state.setTextAppearance(R.style.TextAppearance_K2Go_Label);
+        state.setText(getString(R.string.k2go_installed_on_device));
+        state.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
+        texts.addView(state);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = px(8);
+        top.addView(texts, tlp);
+        TextView size = new TextView(requireContext());
+        size.setTextAppearance(R.style.TextAppearance_K2Go_Label);
+        size.setText(ByteFormatter.humanBytes(item.bytes));
+        size.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
+        top.addView(size);
+        top.setFocusable(true);   // TalkBack reads the month, "On this device" and the size as one item
+        wrap.addView(top);
+        wrap.addView(hairline());
+        return wrap;
+    }
+
+    private View unknownNote() {
+        TextView t = new TextView(requireContext());
+        t.setTextAppearance(R.style.TextAppearance_K2Go_Caption);
+        t.setText(getString(R.string.k2go_installed_unknown));
+        t.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_amber_text));
+        t.setPadding(0, px(8), 0, px(8));
+        return t;
     }
 
     private void renderGrouped() {
@@ -269,13 +381,13 @@ public class ZimCategoryFragment extends Fragment {
             if (present.isEmpty()) continue;
             addHeader(WikiVariants.coverageName(requireContext(), cov), WikiVariants.coverageDesc(requireContext(), cov));
             for (Entry e : present)
-                list.addView(row(e, WikiVariants.detailName(requireContext(), WikiVariants.detailOf(e.flavour)), px(12)));
+                addRows(e, WikiVariants.detailName(requireContext(), WikiVariants.detailOf(e.flavour)), px(12));
         }
         List<Entry> t = new ArrayList<>(topics);
         if (!t.isEmpty()) {
             Collections.sort(t, (a, b) -> Long.compare(b.bytes, a.bytes));
             addHeader(getString(R.string.k2go_zc_group_topics), null);
-            for (Entry e : t) list.addView(row(e, label(e.creator, e.flavour), px(12)));
+            for (Entry e : t) addRows(e, label(e.creator, e.flavour), px(12));
         }
     }
 
@@ -306,6 +418,9 @@ public class ZimCategoryFragment extends Fragment {
         }
         @Override public void showMore() { search.showMore(); }
         @Override public long freeBytes() { return freeMb * 1024L * 1024L; }
+        @Override public ZimPresence presence(ZimFile f) {
+            return installed == null ? null : ZimPresence.of(f.file, installed);
+        }
     };
 
     /** The row of this screen for a search result, or null when the result is of another category or language. */
@@ -347,9 +462,10 @@ public class ZimCategoryFragment extends Fragment {
 
     // ADFA-5033: flat list row (spec §10) — a simple line with a hairline between rows, NOT a card.
     // The only rounded/filled shape is the SELECTED row's highlight; unselected rows are plain.
-    private View row(Entry e, String labelText, int indent) {
+    private View row(Entry e, String labelText, int indent, ZimPresence presence) {
         boolean fits = freeMb <= 0 || (e.bytes / (1024L * 1024L)) <= freeMb;
-        boolean selected = e.checked && fits;
+        boolean blocked = !presence.canPick();   // K2GO-678: on the device, or a newer version is
+        boolean selected = e.checked && fits && !blocked;
 
         LinearLayout wrap = new LinearLayout(requireContext());
         wrap.setOrientation(LinearLayout.VERTICAL);
@@ -369,8 +485,8 @@ public class ZimCategoryFragment extends Fragment {
         top.setMinimumHeight(px(36));
 
         CheckBox cb = new CheckBox(requireContext());
-        cb.setChecked(selected);
-        cb.setEnabled(fits);
+        cb.setChecked(selected || presence.state() == ZimPresence.State.ON_DEVICE);
+        cb.setEnabled(fits && !blocked);
         cb.setClickable(false);
         cb.setFocusable(false);
         top.addView(cb);
@@ -392,7 +508,25 @@ public class ZimCategoryFragment extends Fragment {
         top.addView(size);
         content.addView(top);
 
-        if (!fits) {
+        String stateLine = ZimPresenceText.stateLine(requireContext(), presence);
+        if (!presence.otherVersions().isEmpty() || stateLine != null) {
+            // The month of the catalog file tells it apart from the versions on the device.
+            String month = ZimPresenceText.month(requireContext(), ZimPresence.versionOf(e.file));
+            for (String line : stateLine == null ? new String[]{month} : new String[]{month, stateLine}) {
+                TextView sub = new TextView(requireContext());
+                sub.setTextAppearance(R.style.TextAppearance_K2Go_Label);
+                sub.setText(line);
+                sub.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
+                LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                subLp.leftMargin = px(40);
+                content.addView(sub, subLp);
+            }
+        }
+
+        if (blocked) {
+            content.setFocusable(true);   // TalkBack reads the name, the month and the state as one item
+        } else if (!fits) {
             TextView warn = new TextView(requireContext());
             warn.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
             warn.setText(getString(R.string.k2go_zc_nospace, ByteFormatter.humanBytes(e.bytes), gb(freeMb)));

@@ -1814,4 +1814,11 @@
     <string name="adb_notif_paired_text">Klepnutím sa vrátite do K2Go</string>
     <string name="adb_toast_pair_failed">Párovanie zlyhalo. Skontrolujte PIN a skúste to znova.</string>
     <string name="adb_toast_pair_error">Chyba: %1$s</string>
+    <string name="k2go_installed_on_device">V tomto zariadení</string>
+    <string name="k2go_installed_newer_on_device">V tomto zariadení je novšia verzia</string>
+    <string name="k2go_installed_unknown">Nepodarilo sa overiť, čo je v tomto telefóne.</string>
+    <string name="k2go_cx_app_incomplete">Nedokončené sťahovania</string>
+    <string name="k2go_cx_incomplete_not_sent">Nedokončené sťahovanie nemožno zdieľať ani exportovať. Ostatné položky pokračujú.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, sťahuje sa</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pozastavené</string>
 </resources>

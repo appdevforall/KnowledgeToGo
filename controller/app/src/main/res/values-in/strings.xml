@@ -1811,4 +1811,11 @@
     <string name="adb_notif_paired_text">Ketuk untuk kembali ke K2Go</string>
     <string name="adb_toast_pair_failed">Penyandingan gagal. Periksa PIN dan coba lagi.</string>
     <string name="adb_toast_pair_error">Kesalahan: %1$s</string>
+    <string name="k2go_installed_on_device">Di perangkat ini</string>
+    <string name="k2go_installed_newer_on_device">Versi yang lebih baru ada di perangkat ini</string>
+    <string name="k2go_installed_unknown">Tidak dapat memeriksa isi ponsel ini.</string>
+    <string name="k2go_cx_app_incomplete">Unduhan yang belum selesai</string>
+    <string name="k2go_cx_incomplete_not_sent">Unduhan yang belum selesai tidak dapat dibagikan atau diekspor. Item lainnya tetap berjalan.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, sedang diunduh</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, dijeda</string>
 </resources>

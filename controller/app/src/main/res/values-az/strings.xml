@@ -1825,4 +1825,11 @@
     <string name="adb_notif_paired_text">K2Go-ya qayıtmaq üçün toxunun</string>
     <string name="adb_toast_pair_failed">Cütləşmə alınmadı. PIN-i yoxlayın və yenidən cəhd edin.</string>
     <string name="adb_toast_pair_error">Xəta: %1$s</string>
+    <string name="k2go_installed_on_device">Bu cihazda</string>
+    <string name="k2go_installed_newer_on_device">Bu cihazda daha yeni versiya var</string>
+    <string name="k2go_installed_unknown">Bu telefonda nə olduğunu yoxlamaq mümkün olmadı.</string>
+    <string name="k2go_cx_app_incomplete">Tamamlanmamış endirmələr</string>
+    <string name="k2go_cx_incomplete_not_sent">Tamamlanmamış endirmə paylaşıla və ya ixrac edilə bilməz. Digər elementlər davam edir.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, endirilir</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, fasilədə</string>
 </resources>

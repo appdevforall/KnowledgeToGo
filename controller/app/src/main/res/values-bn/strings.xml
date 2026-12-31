@@ -1818,4 +1818,11 @@
     <string name="adb_notif_paired_text">K2Go-তে ফিরতে ট্যাপ করুন</string>
     <string name="adb_toast_pair_failed">পেয়ারিং ব্যর্থ হয়েছে। PIN যাচাই করে আবার চেষ্টা করুন।</string>
     <string name="adb_toast_pair_error">ত্রুটি: %1$s</string>
+    <string name="k2go_installed_on_device">এই ডিভাইসে আছে</string>
+    <string name="k2go_installed_newer_on_device">এই ডিভাইসে একটি নতুন সংস্করণ আছে</string>
+    <string name="k2go_installed_unknown">এই ফোনে কী আছে তা যাচাই করা যায়নি।</string>
+    <string name="k2go_cx_app_incomplete">অসম্পূর্ণ ডাউনলোড</string>
+    <string name="k2go_cx_incomplete_not_sent">অসম্পূর্ণ ডাউনলোড শেয়ার বা এক্সপোর্ট করা যায় না। অন্য আইটেমগুলো চলতে থাকে।</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ডাউনলোড হচ্ছে</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, বিরতিতে</string>
 </resources>

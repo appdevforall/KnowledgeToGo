@@ -1824,4 +1824,11 @@
     <string name="adb_notif_paired_text">Palieskite, kad grįžtumėte į K2Go</string>
     <string name="adb_toast_pair_failed">Susieti nepavyko. Patikrinkite PIN kodą ir bandykite dar kartą.</string>
     <string name="adb_toast_pair_error">Klaida: %1$s</string>
+    <string name="k2go_installed_on_device">Šiame įrenginyje</string>
+    <string name="k2go_installed_newer_on_device">Šiame įrenginyje yra naujesnė versija</string>
+    <string name="k2go_installed_unknown">Nepavyko patikrinti, kas yra šiame telefone.</string>
+    <string name="k2go_cx_app_incomplete">Nebaigti atsisiuntimai</string>
+    <string name="k2go_cx_incomplete_not_sent">Nebaigto atsisiuntimo negalima bendrinti ar eksportuoti. Kiti elementai tęsiami.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, siunčiama</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pristabdyta</string>
 </resources>

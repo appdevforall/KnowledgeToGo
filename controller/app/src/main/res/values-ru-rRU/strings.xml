@@ -1883,4 +1883,11 @@
     <string name="adb_notif_paired_text">Нажмите, чтобы вернуться в K2Go</string>
     <string name="adb_toast_pair_failed">Не удалось выполнить сопряжение. Проверьте PIN-код и повторите попытку.</string>
     <string name="adb_toast_pair_error">Ошибка: %1$s</string>
+    <string name="k2go_installed_on_device">На этом устройстве</string>
+    <string name="k2go_installed_newer_on_device">На этом устройстве есть более новая версия</string>
+    <string name="k2go_installed_unknown">Не удалось проверить, что есть на этом телефоне.</string>
+    <string name="k2go_cx_app_incomplete">Незавершённые загрузки</string>
+    <string name="k2go_cx_incomplete_not_sent">Незавершённую загрузку нельзя отправить или экспортировать. Остальные элементы продолжаются.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, загружается</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, приостановлено</string>
 </resources>

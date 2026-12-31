@@ -1812,4 +1812,11 @@
     <string name="adb_notif_paired_text">Докоснете, за да се върнете в K2Go</string>
     <string name="adb_toast_pair_failed">Сдвояването не бе успешно. Проверете ПИН кода и опитайте отново.</string>
     <string name="adb_toast_pair_error">Грешка: %1$s</string>
+    <string name="k2go_installed_on_device">На това устройство</string>
+    <string name="k2go_installed_newer_on_device">На това устройство има по-нова версия</string>
+    <string name="k2go_installed_unknown">Не може да се провери какво има на този телефон.</string>
+    <string name="k2go_cx_app_incomplete">Незавършени изтегляния</string>
+    <string name="k2go_cx_incomplete_not_sent">Незавършено изтегляне не може да се сподели или експортира. Другите елементи продължават.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, изтегля се</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, на пауза</string>
 </resources>

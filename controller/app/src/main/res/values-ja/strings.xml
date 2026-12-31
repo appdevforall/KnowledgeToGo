@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">タップして K2Go に戻る</string>
     <string name="adb_toast_pair_failed">ペア設定に失敗しました。PIN を確認して、もう一度お試しください。</string>
     <string name="adb_toast_pair_error">エラー: %1$s</string>
+    <string name="k2go_installed_on_device">このデバイスにあります</string>
+    <string name="k2go_installed_newer_on_device">このデバイスに新しいバージョンがあります</string>
+    <string name="k2go_installed_unknown">このスマートフォンの内容を確認できませんでした。</string>
+    <string name="k2go_cx_app_incomplete">未完了のダウンロード</string>
+    <string name="k2go_cx_incomplete_not_sent">未完了のダウンロードは共有もエクスポートもできません。ほかの項目は続行します。</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s、ダウンロード中</string>
+    <string name="k2go_cx_incomplete_paused">%1$s、一時停止中</string>
 </resources>

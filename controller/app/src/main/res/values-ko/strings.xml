@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">탭하여 K2Go로 돌아가기</string>
     <string name="adb_toast_pair_failed">페어링에 실패했습니다. PIN을 확인하고 다시 시도하세요.</string>
     <string name="adb_toast_pair_error">오류: %1$s</string>
+    <string name="k2go_installed_on_device">이 기기에 있음</string>
+    <string name="k2go_installed_newer_on_device">이 기기에 최신 버전이 있음</string>
+    <string name="k2go_installed_unknown">이 휴대전화에 무엇이 있는지 확인할 수 없습니다.</string>
+    <string name="k2go_cx_app_incomplete">완료되지 않은 다운로드</string>
+    <string name="k2go_cx_incomplete_not_sent">완료되지 않은 다운로드는 공유하거나 내보낼 수 없습니다. 다른 항목은 계속 진행됩니다.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, 다운로드 중</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, 일시중지됨</string>
 </resources>

@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">برای بازگشت به K2Go ضربه بزنید</string>
     <string name="adb_toast_pair_failed">جفت‌سازی ناموفق بود. PIN را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="adb_toast_pair_error">خطا: %1$s</string>
+    <string name="k2go_installed_on_device">روی این دستگاه</string>
+    <string name="k2go_installed_newer_on_device">نسخهٔ جدیدتری روی این دستگاه است</string>
+    <string name="k2go_installed_unknown">بررسی محتوای این تلفن ممکن نشد.</string>
+    <string name="k2go_cx_app_incomplete">بارگیری‌های ناتمام</string>
+    <string name="k2go_cx_incomplete_not_sent">بارگیری ناتمام را نمی‌توان هم‌رسانی یا صادر کرد. موارد دیگر ادامه می‌یابند.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s، در حال بارگیری</string>
+    <string name="k2go_cx_incomplete_paused">%1$s، مکث‌شده</string>
 </resources>

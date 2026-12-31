@@ -1815,4 +1815,11 @@
     <string name="adb_notif_paired_text">Trykk for å gå tilbake til K2Go</string>
     <string name="adb_toast_pair_failed">Paringen mislyktes. Sjekk PIN-koden og prøv igjen.</string>
     <string name="adb_toast_pair_error">Feil: %1$s</string>
+    <string name="k2go_installed_on_device">På denne enheten</string>
+    <string name="k2go_installed_newer_on_device">En nyere versjon er på denne enheten</string>
+    <string name="k2go_installed_unknown">Kunne ikke sjekke hva som er på denne telefonen.</string>
+    <string name="k2go_cx_app_incomplete">Ufullstendige nedlastinger</string>
+    <string name="k2go_cx_incomplete_not_sent">En ufullstendig nedlasting kan ikke deles eller eksporteres. De andre elementene fortsetter.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, lastes ned</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, satt på pause</string>
 </resources>

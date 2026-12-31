@@ -1807,4 +1807,11 @@
     <string name="adb_notif_paired_text">Торкніться, щоб повернутися до K2Go</string>
     <string name="adb_toast_pair_failed">Не вдалося виконати сполучення. Перевірте PIN-код і спробуйте ще раз.</string>
     <string name="adb_toast_pair_error">Помилка: %1$s</string>
+    <string name="k2go_installed_on_device">На цьому пристрої</string>
+    <string name="k2go_installed_newer_on_device">На цьому пристрої є новіша версія</string>
+    <string name="k2go_installed_unknown">Не вдалося перевірити, що є на цьому телефоні.</string>
+    <string name="k2go_cx_app_incomplete">Незавершені завантаження</string>
+    <string name="k2go_cx_incomplete_not_sent">Незавершене завантаження не можна поширити чи експортувати. Інші елементи продовжуються.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, завантажується</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, призупинено</string>
 </resources>

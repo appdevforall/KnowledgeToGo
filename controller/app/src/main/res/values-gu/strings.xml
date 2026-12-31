@@ -1818,4 +1818,11 @@
     <string name="adb_notif_paired_text">K2Go પર પાછા જવા માટે ટૅપ કરો</string>
     <string name="adb_toast_pair_failed">જોડાણ નિષ્ફળ થયું. PIN તપાસો અને ફરી પ્રયાસ કરો.</string>
     <string name="adb_toast_pair_error">ભૂલ: %1$s</string>
+    <string name="k2go_installed_on_device">આ ઉપકરણ પર</string>
+    <string name="k2go_installed_newer_on_device">આ ઉપકરણ પર નવું સંસ્કરણ છે</string>
+    <string name="k2go_installed_unknown">આ ફોન પર શું છે તે તપાસી શકાયું નહીં.</string>
+    <string name="k2go_cx_app_incomplete">અધૂરા ડાઉનલોડ</string>
+    <string name="k2go_cx_incomplete_not_sent">અધૂરું ડાઉનલોડ શેર કે નિકાસ કરી શકાતું નથી. અન્ય આઇટમ ચાલુ રહે છે.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ડાઉનલોડ થઈ રહ્યું છે</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, થોભાવેલું</string>
 </resources>

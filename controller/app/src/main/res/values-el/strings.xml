@@ -1812,4 +1812,11 @@
     <string name="adb_notif_paired_text">Πατήστε για επιστροφή στο K2Go</string>
     <string name="adb_toast_pair_failed">Η σύζευξη απέτυχε. Ελέγξτε το PIN και δοκιμάστε ξανά.</string>
     <string name="adb_toast_pair_error">Σφάλμα: %1$s</string>
+    <string name="k2go_installed_on_device">Σε αυτή τη συσκευή</string>
+    <string name="k2go_installed_newer_on_device">Υπάρχει νεότερη έκδοση σε αυτή τη συσκευή</string>
+    <string name="k2go_installed_unknown">Δεν ήταν δυνατός ο έλεγχος του περιεχομένου αυτού του τηλεφώνου.</string>
+    <string name="k2go_cx_app_incomplete">Μη ολοκληρωμένες λήψεις</string>
+    <string name="k2go_cx_incomplete_not_sent">Μια μη ολοκληρωμένη λήψη δεν μπορεί να κοινοποιηθεί ή να εξαχθεί. Τα άλλα στοιχεία συνεχίζουν.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, γίνεται λήψη</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, σε παύση</string>
 </resources>

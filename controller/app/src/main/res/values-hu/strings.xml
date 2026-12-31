@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">Koppintson a K2Go-hoz való visszatéréshez</string>
     <string name="adb_toast_pair_failed">A párosítás nem sikerült. Ellenőrizze a PIN-kódot, és próbálja újra.</string>
     <string name="adb_toast_pair_error">Hiba: %1$s</string>
+    <string name="k2go_installed_on_device">Ezen az eszközön</string>
+    <string name="k2go_installed_newer_on_device">Ezen az eszközön újabb verzió van</string>
+    <string name="k2go_installed_unknown">Nem sikerült ellenőrizni, mi van ezen a telefonon.</string>
+    <string name="k2go_cx_app_incomplete">Befejezetlen letöltések</string>
+    <string name="k2go_cx_incomplete_not_sent">Befejezetlen letöltés nem osztható meg és nem exportálható. A többi elem folytatódik.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, letöltés folyamatban</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, szüneteltetve</string>
 </resources>

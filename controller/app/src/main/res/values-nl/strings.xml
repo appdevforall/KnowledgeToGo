@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">Tik om terug te gaan naar K2Go</string>
     <string name="adb_toast_pair_failed">Koppelen mislukt. Controleer de pincode en probeer het opnieuw.</string>
     <string name="adb_toast_pair_error">Fout: %1$s</string>
+    <string name="k2go_installed_on_device">Op dit apparaat</string>
+    <string name="k2go_installed_newer_on_device">Er staat een nieuwere versie op dit apparaat</string>
+    <string name="k2go_installed_unknown">Kan niet controleren wat er op deze telefoon staat.</string>
+    <string name="k2go_cx_app_incomplete">Onvolledige downloads</string>
+    <string name="k2go_cx_incomplete_not_sent">Een onvolledige download kan niet worden gedeeld of geëxporteerd. De andere items gaan door.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, wordt gedownload</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, gepauzeerd</string>
 </resources>

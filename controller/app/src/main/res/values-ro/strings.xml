@@ -1806,4 +1806,11 @@
     <string name="adb_notif_paired_text">Atingeți pentru a reveni la K2Go</string>
     <string name="adb_toast_pair_failed">Asocierea nu a reușit. Verificați codul PIN și încercați din nou.</string>
     <string name="adb_toast_pair_error">Eroare: %1$s</string>
+    <string name="k2go_installed_on_device">Pe acest dispozitiv</string>
+    <string name="k2go_installed_newer_on_device">Pe acest dispozitiv este o versiune mai nouă</string>
+    <string name="k2go_installed_unknown">Nu s-a putut verifica ce este pe acest telefon.</string>
+    <string name="k2go_cx_app_incomplete">Descărcări incomplete</string>
+    <string name="k2go_cx_incomplete_not_sent">O descărcare incompletă nu poate fi partajată sau exportată. Celelalte elemente continuă.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, se descarcă</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, întrerupt</string>
 </resources>

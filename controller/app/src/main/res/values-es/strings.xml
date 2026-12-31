@@ -1882,4 +1882,11 @@
     <string name="adb_notif_paired_text">Toque para volver a K2Go</string>
     <string name="adb_toast_pair_failed">La vinculación falló. Revise el PIN e inténtelo de nuevo.</string>
     <string name="adb_toast_pair_error">Error: %1$s</string>
+    <string name="k2go_installed_on_device">En este dispositivo</string>
+    <string name="k2go_installed_newer_on_device">Hay una versión más nueva en este dispositivo</string>
+    <string name="k2go_installed_unknown">No se pudo comprobar qué hay en este teléfono.</string>
+    <string name="k2go_cx_app_incomplete">Descargas incompletas</string>
+    <string name="k2go_cx_incomplete_not_sent">Una descarga incompleta no se puede compartir ni exportar. Los demás elementos continúan.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, descargando</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, en pausa</string>
 </resources>

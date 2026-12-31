@@ -1819,4 +1819,11 @@
     <string name="adb_notif_paired_text">Додирните да бисте се вратили у K2Go</string>
     <string name="adb_toast_pair_failed">Упаривање није успело. Проверите PIN и покушајте поново.</string>
     <string name="adb_toast_pair_error">Грешка: %1$s</string>
+    <string name="k2go_installed_on_device">На овом уређају</string>
+    <string name="k2go_installed_newer_on_device">На овом уређају је новија верзија</string>
+    <string name="k2go_installed_unknown">Није могуће проверити шта има на овом телефону.</string>
+    <string name="k2go_cx_app_incomplete">Недовршена преузимања</string>
+    <string name="k2go_cx_incomplete_not_sent">Недовршено преузимање не може да се дели нити извезе. Остале ставке се настављају.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, преузима се</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, паузирано</string>
 </resources>

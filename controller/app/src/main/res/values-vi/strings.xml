@@ -1804,4 +1804,11 @@
     <string name="adb_notif_paired_text">Nhấn để quay lại K2Go</string>
     <string name="adb_toast_pair_failed">Ghép nối không thành công. Hãy kiểm tra mã PIN và thử lại.</string>
     <string name="adb_toast_pair_error">Lỗi: %1$s</string>
+    <string name="k2go_installed_on_device">Có trên thiết bị này</string>
+    <string name="k2go_installed_newer_on_device">Thiết bị này có phiên bản mới hơn</string>
+    <string name="k2go_installed_unknown">Không thể kiểm tra nội dung trên điện thoại này.</string>
+    <string name="k2go_cx_app_incomplete">Bản tải xuống chưa hoàn tất</string>
+    <string name="k2go_cx_incomplete_not_sent">Không thể chia sẻ hoặc xuất bản tải xuống chưa hoàn tất. Các mục khác vẫn tiếp tục.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, đang tải xuống</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, đã tạm dừng</string>
 </resources>

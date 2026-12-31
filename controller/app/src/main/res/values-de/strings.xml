@@ -1805,4 +1805,11 @@
     <string name="adb_notif_paired_text">Tippe, um zu K2Go zurückzukehren</string>
     <string name="adb_toast_pair_failed">Kopplung fehlgeschlagen. Prüfe die PIN und versuche es erneut.</string>
     <string name="adb_toast_pair_error">Fehler: %1$s</string>
+    <string name="k2go_installed_on_device">Auf diesem Gerät</string>
+    <string name="k2go_installed_newer_on_device">Auf diesem Gerät ist eine neuere Version</string>
+    <string name="k2go_installed_unknown">Es konnte nicht geprüft werden, was auf diesem Telefon ist.</string>
+    <string name="k2go_cx_app_incomplete">Unvollständige Downloads</string>
+    <string name="k2go_cx_incomplete_not_sent">Ein unvollständiger Download kann nicht geteilt oder exportiert werden. Die anderen Elemente werden fortgesetzt.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, wird heruntergeladen</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pausiert</string>
 </resources>
