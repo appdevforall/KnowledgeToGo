@@ -297,8 +297,9 @@ apiRouter.post('/kiwix/partials/delete', (req: Request, res: Response): void => 
     if (holders.some((j) => jobFiles(j.target).length > 1)) {
         res.status(409).json({ error: 'the file is part of a download of several files' }); return;
     }
-    for (const j of holders) jobs.cancel(j.id);
+    // Read the size first: the cancel of a paused job removes the file at once (registerDiscard).
     const freedBytes = listPartials([]).find((p) => p.name === name)?.bytes ?? 0;
+    for (const j of holders) jobs.cancel(j.id);
     try {
         discardPartial(name);
     } catch (e: any) {

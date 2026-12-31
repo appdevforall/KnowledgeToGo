@@ -21,9 +21,15 @@ import org.json.JSONObject;
 public final class IncompleteAwareDeleteSource implements ContentDeleteSource {
 
     private final ContentDeleteSource complete;
+    private final java.util.function.Consumer<String> dropOrder;
 
-    public IncompleteAwareDeleteSource(ContentDeleteSource complete) {
+    /**
+     * @param dropOrder drops the app's own order of a file before the box delete, so the app never
+     *                  downloads again what the user deleted (it runs whatever state the job has)
+     */
+    public IncompleteAwareDeleteSource(ContentDeleteSource complete, java.util.function.Consumer<String> dropOrder) {
         this.complete = complete;
+        this.dropOrder = dropOrder;
     }
 
     @Override
@@ -31,6 +37,7 @@ public final class IncompleteAwareDeleteSource implements ContentDeleteSource {
         if (!ContentItem.APP_INCOMPLETE.equals(ref.app())) {
             return complete.delete(ref);
         }
+        dropOrder.accept(ref.localRef());
         JSONObject response;
         try {
             response = KiwixClient.deletePartialNow(ref.localRef());
