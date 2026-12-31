@@ -408,7 +408,7 @@ front, a dark moving drawing covers the screen against burn-in. It never locks t
 **Slice (K2GO-486): feedback button choice (`org.appdevforall.k2go.feedback`)**
 The user can hide the round feedback button in Settings > Send feedback. One source for the choice.
 
-- `domain/`: `FeedbackButtonSettings` (port; the button shows by default) and `FeedbackButtonRule`
+- `domain/`: `FeedbackButtonSettings` (port; the button is hidden by default, K2GO-697) and `FeedbackButtonRule`
   (add, remove or keep the button on a screen). Pure JVM, unit-tested.
 - `data/FeedbackButtonPrefs`: SharedPreferences "feedback_button" (`shown`).
 - **Seams:** `FeedbackFab.installOn` keeps the placement of the screen and calls `refresh`, the one

@@ -12,4 +12,7 @@
          sw = shortest screen side, so it also bounds landscape/tablets. Quiet zone + ECC (L)
          are baked into the bitmap and scale with it. -->
     <dimen name="k2go_qr_size">252dp</dimen>
+    <!-- K2GO-697: the gap between the wizard help button edge and its disc
+         (k2go_help_button_bg). WizardHelpButton.keepClear ends a title at the disc. -->
+    <dimen name="k2go_help_disc_inset">4dp</dimen>
 </resources>

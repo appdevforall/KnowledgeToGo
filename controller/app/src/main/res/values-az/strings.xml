@@ -777,7 +777,7 @@
     <string name="k2go_edition_full">Tam</string>
     <string name="k2go_edition_basic_desc">Wikipedia oxuyucu tətbiqi + Xəritələr tətbiqi</string>
     <string name="k2go_edition_standard_desc">Əsas üstəgəl Kurslar tətbiqi</string>
-    <string name="k2go_edition_full_desc">Standard plus Kitablar tətbiqi (bütün tətbiqlər daxildir)</string>
+    <string name="k2go_edition_full_desc">Standart plus Kitablar tətbiqi (bütün tətbiqlər daxildir)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot üçün Android 8 və ya daha yeni lazımdır</string>
     <string name="k2go_connect_try_wifi">Əvəzində Wi-Fi seçimini sınayın.</string>
     <string name="k2go_connect_starting_hotspot">Hotspot başladılır…</string>

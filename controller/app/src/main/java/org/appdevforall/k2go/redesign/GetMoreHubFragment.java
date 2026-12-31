@@ -100,6 +100,7 @@ public class GetMoreHubFragment extends Fragment {
             // Same hub, worn as the wizard's content step: retitle it and offer Continue.
             TextView title = root.findViewById(R.id.k2go_gm_title);
             if (title != null) title.setText(R.string.k2go_setup_library_title);
+            WizardHelpButton.keepClear(title);   // K2GO-697: the wizard shows the help icon
             View cont = root.findViewById(R.id.k2go_gm_continue);
             cont.setVisibility(View.VISIBLE);
             org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(cont);   // K2GO-588

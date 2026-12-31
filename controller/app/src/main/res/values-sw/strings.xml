@@ -777,7 +777,7 @@
     <string name="k2go_edition_full">Kamili</string>
     <string name="k2go_edition_basic_desc">Programu ya kisomaji cha Wikipedia + programu ya Ramani</string>
     <string name="k2go_edition_standard_desc">Msingi pamoja na programu ya Kozi</string>
-    <string name="k2go_edition_full_desc">Standard pamoja na programu ya Vitabu (programu zote zimejumuishwa)</string>
+    <string name="k2go_edition_full_desc">Kawaida pamoja na programu ya Vitabu (programu zote zimejumuishwa)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot inahitaji Android 8 au mpya zaidi</string>
     <string name="k2go_connect_try_wifi">Jaribu chaguo la Wi-Fi badala yake.</string>
     <string name="k2go_connect_starting_hotspot">Inaanzisha hotspot…</string>

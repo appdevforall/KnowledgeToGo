@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Повна</string>
     <string name="k2go_edition_basic_desc">Застосунок для читання Wikipedia + застосунок Карти</string>
     <string name="k2go_edition_standard_desc">Базова плюс застосунок Курси</string>
-    <string name="k2go_edition_full_desc">Standard плюс застосунок «Книги» (усі застосунки включені)</string>
+    <string name="k2go_edition_full_desc">Стандартна плюс застосунок «Книги» (усі застосунки включені)</string>
     <string name="k2go_connect_hotspot_unsupported">Для точки доступу потрібен Android 8 або новіший</string>
     <string name="k2go_connect_try_wifi">Спробуйте натомість варіант Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Запуск точки доступу…</string>
