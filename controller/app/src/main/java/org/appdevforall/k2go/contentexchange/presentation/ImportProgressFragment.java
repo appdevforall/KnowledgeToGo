@@ -26,6 +26,7 @@ import com.airbnb.lottie.LottieAnimationView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.contentexchange.domain.ExportJob;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.util.Motion;
@@ -219,6 +220,7 @@ public class ImportProgressFragment extends Fragment {
     private void renderSettled(boolean running, String error) {
         if (running) {
             message.setVisibility(View.GONE);
+            speak(null);
             renderRedirect(false);
             return;
         }
@@ -237,7 +239,14 @@ public class ImportProgressFragment extends Fragment {
         message.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(),
                 success ? R.color.k2go_leaf : R.color.k2go_ink));
         message.setVisibility(View.VISIBLE);
+        speak(text);   // before the countdown, which waits for it
         renderRedirect(success && !redirectCancelled);
+    }
+
+    /** @param result the words of the end, or null while the import runs */
+    private void speak(@Nullable String result) {
+        ProgressSpeaker.report(overallBar, "import", title.getText(), result,
+                result == null ? session.overallPercent() : -1, false);
     }
 
     /** On full success, count down to the Library; Cancel (or any non-success state) hides it. */
@@ -268,7 +277,7 @@ public class ImportProgressFragment extends Fragment {
         redirect.setText(getString(R.string.k2go_clone_exit_redirecting, redirectSecs));
         redirect.setVisibility(View.VISIBLE);
         redirectSecs--;
-        v.postDelayed(redirectTick, 1000L);
+        v.postDelayed(redirectTick, 1000L + ProgressSpeaker.waitMs(v));   // the result is spoken first
     }
 
     private void stopRedirect() {
@@ -319,6 +328,13 @@ public class ImportProgressFragment extends Fragment {
         long m = seconds / 60;
         long s = seconds % 60;
         return String.format(Locale.US, "%d:%02d", m, s);
+    }
+
+    @Override
+    public void onStop() {
+        // Not when only the app goes to the back: then the end is news on the return.
+        if (isRemoving()) ProgressSpeaker.forget(getView(), "import");
+        super.onStop();
     }
 
     @Override

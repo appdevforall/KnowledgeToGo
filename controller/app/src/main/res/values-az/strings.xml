@@ -1485,7 +1485,6 @@
     <string name="k2go_cx_share_stop">Dayandır</string>
     <string name="k2go_cx_share_notif_title">Məzmun paylaşılır</string>
     <string name="k2go_cx_share_channel_name">Məzmun paylaşımı</string>
-    <string name="k2go_cx_toggle_group">Elementləri göstər və ya gizlət</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi ilə qəbul et</string>
     <string name="k2go_cx_receive_title">Məzmunu qəbul et</string>
@@ -1825,6 +1824,9 @@
     <string name="adb_notif_paired_text">K2Go-ya qayıtmaq üçün toxunun</string>
     <string name="adb_toast_pair_failed">Cütləşmə alınmadı. PIN-i yoxlayın və yenidən cəhd edin.</string>
     <string name="adb_toast_pair_error">Xəta: %1$s</string>
+    <string name="k2go_card_more_options">%1$s üçün daha çox seçim</string>
+    <string name="k2go_copy_field">%1$s: kopyala</string>
+    <string name="terminal_handle_lock_action">Terminalı kilidləyin və ya kilidini açın</string>
     <string name="k2go_installed_on_device">Bu cihazda</string>
     <string name="k2go_installed_newer_on_device">Bu cihazda daha yeni versiya var</string>
     <string name="k2go_installed_unknown">Bu telefonda nə olduğunu yoxlamaq mümkün olmadı.</string>

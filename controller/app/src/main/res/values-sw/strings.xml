@@ -1485,7 +1485,6 @@
     <string name="k2go_cx_share_stop">Simamisha</string>
     <string name="k2go_cx_share_notif_title">Inashiriki maudhui</string>
     <string name="k2go_cx_share_channel_name">Ushirikishaji wa maudhui</string>
-    <string name="k2go_cx_toggle_group">Onyesha au ficha vipengele</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Pokea kupitia Wi-Fi</string>
     <string name="k2go_cx_receive_title">Pokea maudhui</string>
@@ -1825,6 +1824,9 @@
     <string name="adb_notif_paired_text">Gusa ili urudi kwenye K2Go</string>
     <string name="adb_toast_pair_failed">Kuoanisha kumeshindwa. Kagua PIN na ujaribu tena.</string>
     <string name="adb_toast_pair_error">Hitilafu: %1$s</string>
+    <string name="k2go_card_more_options">Chaguo zaidi za %1$s</string>
+    <string name="k2go_copy_field">Nakili %1$s</string>
+    <string name="terminal_handle_lock_action">Funga au fungua Terminal</string>
     <string name="k2go_installed_on_device">Kwenye kifaa hiki</string>
     <string name="k2go_installed_newer_on_device">Toleo jipya zaidi liko kwenye kifaa hiki</string>
     <string name="k2go_installed_unknown">Haikuwezekana kukagua kilichopo kwenye simu hii.</string>

@@ -463,6 +463,7 @@ public class ModuleHubFragment extends Fragment {
         if (!isInstalled && !unknown && !failed && !c.hasSelector) {   // ADFA-4958: tick to schedule several at once (maps uses its own selector). ADFA-4898: a failed module shows Retry, not the checkbox.
             com.google.android.material.checkbox.MaterialCheckBox cb =
                     new com.google.android.material.checkbox.MaterialCheckBox(requireContext());
+            cb.setContentDescription(getString(c.titleRes));
             cb.setChecked(ModuleWishlist.contains(requireContext(), c.key()));
             cb.setOnCheckedChangeListener((b, chk) -> {
                 if (chk) ModuleWishlist.add(requireContext(), c.key());

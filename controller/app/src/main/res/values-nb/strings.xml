@@ -1475,7 +1475,6 @@
     <string name="k2go_cx_share_stop">Stopp</string>
     <string name="k2go_cx_share_notif_title">Deler innhold</string>
     <string name="k2go_cx_share_channel_name">Innholdsdeling</string>
-    <string name="k2go_cx_toggle_group">Vis eller skjul elementer</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Motta via Wi-Fi</string>
     <string name="k2go_cx_receive_title">Motta innhold</string>
@@ -1815,6 +1814,9 @@
     <string name="adb_notif_paired_text">Trykk for å gå tilbake til K2Go</string>
     <string name="adb_toast_pair_failed">Paringen mislyktes. Sjekk PIN-koden og prøv igjen.</string>
     <string name="adb_toast_pair_error">Feil: %1$s</string>
+    <string name="k2go_card_more_options">Flere alternativer for %1$s</string>
+    <string name="k2go_copy_field">Kopier %1$s</string>
+    <string name="terminal_handle_lock_action">Lås eller lås opp terminalen</string>
     <string name="k2go_installed_on_device">På denne enheten</string>
     <string name="k2go_installed_newer_on_device">En nyere versjon er på denne enheten</string>
     <string name="k2go_installed_unknown">Kunne ikke sjekke hva som er på denne telefonen.</string>

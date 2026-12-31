@@ -17,7 +17,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -30,6 +29,7 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.redesign.KiwixCategories;
 import org.appdevforall.k2go.redesign.ZimItemLabel;
@@ -213,7 +213,6 @@ public final class ZimSearchList {
         cb.setEnabled(enabled);
         cb.setClickable(false);
         cb.setFocusable(false);
-        cb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         top.addView(cb);
 
         LinearLayout texts = new LinearLayout(ctx);
@@ -246,16 +245,7 @@ public final class ZimSearchList {
             content.addView(warn);
         }
         if (enabled) content.setOnClickListener(v -> actions.toggle(f));
-        // The row is the control: TalkBack reads it as one check box with its state.
-        content.setAccessibilityDelegate(new View.AccessibilityDelegate() {
-            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-                super.onInitializeAccessibilityNodeInfo(host, info);
-                info.setClassName(CheckBox.class.getName());
-                info.setCheckable(true);
-                info.setChecked(selected);
-                info.setEnabled(enabled);
-            }
-        });
+        CheckRow.expose(content, cb);
         return withHairline(ctx, content);
     }
 

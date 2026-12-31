@@ -1542,7 +1542,6 @@
     <string name="k2go_cx_share_stop">रोकें</string>
     <string name="k2go_cx_share_notif_title">सामग्री साझा की जा रही है</string>
     <string name="k2go_cx_share_channel_name">सामग्री शेयरिंग</string>
-    <string name="k2go_cx_toggle_group">आइटम दिखाएँ या छिपाएँ</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi से प्राप्त करें</string>
     <string name="k2go_cx_receive_title">कंटेंट प्राप्त करें</string>
@@ -1882,6 +1881,9 @@
     <string name="adb_notif_paired_text">K2Go पर लौटने के लिए टैप करें</string>
     <string name="adb_toast_pair_failed">पेयरिंग विफल रही। PIN जाँचें और फिर से कोशिश करें।</string>
     <string name="adb_toast_pair_error">त्रुटि: %1$s</string>
+    <string name="k2go_card_more_options">%1$s के लिए और विकल्प</string>
+    <string name="k2go_copy_field">%1$s कॉपी करें</string>
+    <string name="terminal_handle_lock_action">टर्मिनल लॉक या अनलॉक करें</string>
     <string name="k2go_installed_on_device">इस डिवाइस पर</string>
     <string name="k2go_installed_newer_on_device">इस डिवाइस पर नया संस्करण है</string>
     <string name="k2go_installed_unknown">यह जाँचा नहीं जा सका कि इस फ़ोन पर क्या है।</string>

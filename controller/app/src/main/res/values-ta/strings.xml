@@ -1485,7 +1485,6 @@
     <string name="k2go_cx_share_stop">நிறுத்து</string>
     <string name="k2go_cx_share_notif_title">உள்ளடக்கம் பகிரப்படுகிறது</string>
     <string name="k2go_cx_share_channel_name">உள்ளடக்கப் பகிர்வு</string>
-    <string name="k2go_cx_toggle_group">உருப்படிகளைக் காட்டு அல்லது மறை</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi மூலம் பெறுக</string>
     <string name="k2go_cx_receive_title">உள்ளடக்கத்தைப் பெறுக</string>
@@ -1825,6 +1824,9 @@
     <string name="adb_notif_paired_text">K2Go-க்குத் திரும்ப தட்டவும்</string>
     <string name="adb_toast_pair_failed">இணைத்தல் தோல்வியடைந்தது. PIN-ஐச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="adb_toast_pair_error">பிழை: %1$s</string>
+    <string name="k2go_card_more_options">%1$s: மேலும் விருப்பங்கள்</string>
+    <string name="k2go_copy_field">%1$s: நகலெடு</string>
+    <string name="terminal_handle_lock_action">Terminal-ஐப் பூட்டவும் அல்லது திறக்கவும்</string>
     <string name="k2go_installed_on_device">இந்தச் சாதனத்தில் உள்ளது</string>
     <string name="k2go_installed_newer_on_device">இந்தச் சாதனத்தில் புதிய பதிப்பு உள்ளது</string>
     <string name="k2go_installed_unknown">இந்தத் தொலைபேசியில் என்ன உள்ளது என்பதைச் சரிபார்க்க முடியவில்லை.</string>

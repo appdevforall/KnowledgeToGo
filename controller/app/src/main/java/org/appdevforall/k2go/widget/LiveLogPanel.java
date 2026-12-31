@@ -30,6 +30,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.Fold;
 
 /**
  * Usable from XML ({@code <org.appdevforall.k2go.widget.LiveLogPanel .../>}) or code. Feed it with
@@ -87,7 +88,9 @@ public class LiveLogPanel extends LinearLayout {
         header.setBackgroundResource(bg.resourceId);
         int hpad = Math.round(10 * d);
         header.setPadding(hpad, hpad, hpad, hpad);
+        header.setMinimumHeight(Math.round(48 * d));
         header.setOnClickListener(v -> toggle());
+        Fold.expose(header, () -> expanded);
 
         label = new TextView(c);
         label.setText(R.string.k2go_maps_log_show);

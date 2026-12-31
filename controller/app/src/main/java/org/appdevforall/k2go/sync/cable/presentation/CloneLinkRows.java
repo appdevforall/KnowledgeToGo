@@ -289,6 +289,7 @@ public final class CloneLinkRows {
                     : LinkRule.send(hotspotMode, hotspotPhase(hotspot), clients, band, peerWifi, cableLinked(), wifiPeer);
             wifiTitle.setText(hotspotMode ? R.string.k2go_clone_link_wifi : R.string.k2go_wifi);
             paint(wifiIcon, wifiDetail, wifiBadge, row, band, clients, 0);
+            speak("clone-wifi", wifiTitle.getText(), row, wifiDetail);
             return;
         }
         Probe p = probe;
@@ -302,6 +303,7 @@ public final class CloneLinkRows {
         boolean hotspotTitle = p.viaHotspot && (paired || p.answers);
         wifiTitle.setText(hotspotTitle ? R.string.k2go_clone_link_wifi : R.string.k2go_wifi);
         paint(wifiIcon, wifiDetail, wifiBadge, row, p.band, 0, wifiRate);
+        speak("clone-wifi", wifiTitle.getText(), row, wifiDetail);
     }
 
     private void showCable() {
@@ -310,6 +312,16 @@ public final class CloneLinkRows {
         LinkRule.Row row = LinkRule.cable(s.link, s.bytesPerSec > 0, s.done,
                 cablePresent, senderSide && cableStopped);
         paint(usbIcon, usbDetail, usbBadge, row, WifiLink.Band.NONE, 0, s.bytesPerSec);
+        speak("clone-usb", root.getContext().getString(R.string.k2go_clone_link_usb), row, usbDetail);
+    }
+
+    /** K2GO-690: a path that changes speaks its text, with no rate: that number changes all the time. */
+    private void speak(String job, CharSequence title, LinkRule.Row row, TextView detail) {
+        if (!root.isShown()) return;   // the watchers go on while the rows are hidden
+        if (row.text == LinkRule.Text.CARRYING) return;   // it comes and goes with the rate
+        CharSequence words = row.text == LinkRule.Text.PEER_ON_WIFI
+                ? root.getContext().getString(textRes(row.text)) : detail.getText();
+        org.appdevforall.k2go.a11y.presentation.ProgressSpeaker.report(root, job, title, words, -1, true);
     }
 
     private static LinkRule.Hotspot hotspotPhase(LocalHotspotManager.State hs) {

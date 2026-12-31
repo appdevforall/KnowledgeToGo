@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Dừng</string>
     <string name="k2go_cx_share_notif_title">Đang chia sẻ nội dung</string>
     <string name="k2go_cx_share_channel_name">Chia sẻ nội dung</string>
-    <string name="k2go_cx_toggle_group">Hiện hoặc ẩn các mục</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Nhận qua Wi-Fi</string>
     <string name="k2go_cx_receive_title">Nhận nội dung</string>
@@ -1804,6 +1803,9 @@
     <string name="adb_notif_paired_text">Nhấn để quay lại K2Go</string>
     <string name="adb_toast_pair_failed">Ghép nối không thành công. Hãy kiểm tra mã PIN và thử lại.</string>
     <string name="adb_toast_pair_error">Lỗi: %1$s</string>
+    <string name="k2go_card_more_options">Thêm tùy chọn cho %1$s</string>
+    <string name="k2go_copy_field">Sao chép %1$s</string>
+    <string name="terminal_handle_lock_action">Khóa hoặc mở khóa Terminal</string>
     <string name="k2go_installed_on_device">Có trên thiết bị này</string>
     <string name="k2go_installed_newer_on_device">Thiết bị này có phiên bản mới hơn</string>
     <string name="k2go_installed_unknown">Không thể kiểm tra nội dung trên điện thoại này.</string>

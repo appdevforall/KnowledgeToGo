@@ -38,6 +38,7 @@ import org.appdevforall.k2go.installed.domain.ZimPresence;
 import org.appdevforall.k2go.installed.presentation.InstalledZimPicks;
 import org.appdevforall.k2go.installed.presentation.InstalledZims;
 import org.appdevforall.k2go.installed.presentation.ZimPresenceText;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.zimsearch.data.KiwixCatalogSource;
 import org.appdevforall.k2go.zimsearch.domain.ZimFile;
@@ -499,6 +500,7 @@ public class ZimCategoryFragment extends Fragment {
         cb.setClickable(false);
         cb.setFocusable(false);
         top.addView(cb);
+        CheckRow.expose(content, cb);
 
         TextView name = new TextView(requireContext());
         name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);

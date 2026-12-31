@@ -1663,7 +1663,6 @@
     <string name="k2go_cx_share_stop">Stop</string>
     <string name="k2go_cx_share_notif_title">Sharing content</string>
     <string name="k2go_cx_share_channel_name">Content sharing</string>
-    <string name="k2go_cx_toggle_group">Show or hide items</string>
     <!-- K2GO-376 wireless Share (receiver) strings (migrated from strings_untranslated.xml). -->
     <string name="k2go_cx_receive_from_network">Receive over Wi-Fi</string>
     <string name="k2go_cx_receive_title">Receive content</string>
@@ -2145,6 +2144,12 @@
     <string name="adb_toast_pair_failed">Pairing failed. Please check the PIN and try again.</string>
     <!-- ADB pairing, message when the pairing stopped on an error. %1$s is the technical reason (English system text). -->
     <string name="adb_toast_pair_error">Error: %1$s</string>
+    <!-- TalkBack name of the "More options" button of a card or a row. %1$s: the title of the card, for example "Read a book". -->
+    <string name="k2go_card_more_options">More options for %1$s</string>
+    <!-- TalkBack name of the Copy button of a value. %1$s: the label of the value, for example "Password"; never the value. -->
+    <string name="k2go_copy_field">Copy %1$s</string>
+    <!-- What a long press on the top handle of the terminal does: TalkBack reads it as "double tap and hold to ...". -->
+    <string name="terminal_handle_lock_action">Lock or unlock the terminal</string>
     <!-- K2GO-678. Get more, ZIM row: this file (or this version) is already on the phone. The row cannot be picked. -->
     <string name="k2go_installed_on_device">On this device</string>
     <!-- K2GO-678. Get more, ZIM row: the phone has a newer version of this file, so this older one cannot be picked. -->

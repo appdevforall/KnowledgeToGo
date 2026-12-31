@@ -29,6 +29,7 @@ import com.airbnb.lottie.LottieAnimationView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.contentexchange.domain.ExportJob;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.util.Motion;
@@ -144,8 +145,11 @@ public class ExportProgressFragment extends Fragment {
         overallDetail.setText(preparing ? "" : overallDetail());
 
         renderCurrentItem(running, preparing);
-        renderCategories(running, preparing);
         renderSettled(running, preparing, error);
+        ProgressSpeaker.report(overallBar, "export", getString(R.string.k2go_cx_export_title),
+                preparing ? getString(R.string.k2go_cx_export_preparing) : running ? null : message.getText(),
+                running && !preparing ? session.overallPercent() : -1, false);
+        renderCategories(running, preparing);
 
         cancel.setVisibility(running ? View.VISIBLE : View.GONE);
         boolean settled = !running;
@@ -327,6 +331,13 @@ public class ExportProgressFragment extends Fragment {
         long m = seconds / 60;
         long s = seconds % 60;
         return String.format(Locale.US, "%d:%02d", m, s);
+    }
+
+    @Override
+    public void onStop() {
+        // Not when only the app goes to the back: then the end is news on the return.
+        if (isRemoving()) ProgressSpeaker.forget(getView(), "export");
+        super.onStop();
     }
 
     @Override

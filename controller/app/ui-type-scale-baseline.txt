@@ -52,9 +52,6 @@ app/src/main/java/org/appdevforall/k2go/redesign/DashboardDetailFragment.java|ra
 app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|color-code|this.cOnSurface       = attr(com.google.android.material.R.attr.colorOnSurface, Color.WHITE);
 app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(legend, com.google.android.material.R.style.TextAppearance_Material3_BodySmall, cOnSurfaceVariant);
 app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(name, com.google.android.material.R.style.TextAppearance_Material3_BodyLarge, cOnSurface);
-app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(overlayMin, com.google.android.material.R.style.TextAppearance_Material3_LabelLarge, cPrimary);
-app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(overlayPct, com.google.android.material.R.style.TextAppearance_Material3_BodyMedium, cOnSurfaceVariant);
-app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(overlayTitle, com.google.android.material.R.style.TextAppearance_Material3_TitleMedium, cOnSurface);
 app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(sub, com.google.android.material.R.style.TextAppearance_Material3_BodyMedium, cOnSurface);
 app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(t, com.google.android.material.R.style.TextAppearance_Material3_BodyMedium, cOnSurface);
 app/src/main/java/org/appdevforall/k2go/redesign/FqrController.java|raw-material3|M3Text.apply(title, com.google.android.material.R.style.TextAppearance_Material3_TitleMedium, cOnSurface);
@@ -76,7 +73,6 @@ app/src/main/java/org/appdevforall/k2go/redesign/KiwixManageController.java|raw-
 app/src/main/java/org/appdevforall/k2go/redesign/LibraryHomeFragment.java|raw-material3|count.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
 app/src/main/java/org/appdevforall/k2go/redesign/LibraryHomeFragment.java|raw-material3|name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
 app/src/main/java/org/appdevforall/k2go/redesign/LibraryHomeFragment.java|raw-material3|status.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
-app/src/main/java/org/appdevforall/k2go/redesign/LibraryHomeFragment.java|raw-material3|t.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge);
 app/src/main/java/org/appdevforall/k2go/redesign/LibraryHomeFragment.java|raw-material3|title.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge);
 app/src/main/java/org/appdevforall/k2go/redesign/LibraryHomeFragment.java|textsize-code|chev.setText("›"); chev.setTextSize(18);
 app/src/main/java/org/appdevforall/k2go/redesign/MapsChooseFragment.java|raw-material3|hint.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
@@ -123,7 +119,6 @@ app/src/main/java/org/appdevforall/k2go/redesign/ZimLandingFragment.java|raw-mat
 app/src/main/java/org/appdevforall/k2go/redesign/ZimLandingFragment.java|raw-material3|n.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium);
 app/src/main/java/org/appdevforall/k2go/redesign/ZimLandingFragment.java|raw-material3|t.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
 app/src/main/java/org/appdevforall/k2go/redesign/ZimLandingFragment.java|raw-material3|t.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium);
-app/src/main/java/org/appdevforall/k2go/sync/transport/QrCodec.java|color-code|bmp.setPixel(x, y, bitMatrix.get(x, y) ? Color.BLACK : Color.WHITE);
 app/src/main/java/org/appdevforall/k2go/ui/K2GoHeaderView.java|textsize-code|back.setTextSize(26);                   // icon-glyph size (the guard's documented fixed-size exception)
 app/src/main/java/org/appdevforall/k2go/ui/dialog/BrandDialog.java|color-code|dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 app/src/main/java/org/appdevforall/k2go/ui/dialog/BrandDialog.java|raw-material3|err.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
@@ -131,30 +126,15 @@ app/src/main/java/org/appdevforall/k2go/widget/LiveLogPanel.java|raw-material3|l
 app/src/main/res/layout-land/dialog_install_planner_settings.xml|textsize-xml|android:textSize="12sp"
 app/src/main/res/layout-land/dialog_install_planner_settings.xml|textsize-xml|android:textSize="13sp"
 app/src/main/res/layout/activity_crash_report.xml|textsize-xml|android:textSize="12sp"
-app/src/main/res/layout/activity_crash_report.xml|textsize-xml|android:textSize="14sp" />
-app/src/main/res/layout/activity_crash_report.xml|textsize-xml|android:textSize="20sp"
 app/src/main/res/layout/activity_k2go_lang_picker.xml|textsize-xml|android:text="‹" android:textColor="@color/k2go_teal" android:textSize="24sp" android:textStyle="bold"
 app/src/main/res/layout/activity_k2go_setup_progress.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/activity_k2go_wizard.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceTitleMedium" android:textStyle="bold" />
 app/src/main/res/layout/activity_k2go_wizard.xml|textsize-xml|android:text="▾" android:textColor="@color/k2go_teal" android:textSize="18sp" />
 app/src/main/res/layout/activity_library.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
-app/src/main/res/layout/activity_qr.xml|textsize-xml|android:textSize="16sp"
-app/src/main/res/layout/activity_qr.xml|textsize-xml|android:textSize="22sp"
-app/src/main/res/layout/activity_setup.xml|textsize-xml|android:textColor="@color/chrome_on_surface" android:textSize="12sp"/>
-app/src/main/res/layout/activity_setup.xml|textsize-xml|android:textSize="14sp"
-app/src/main/res/layout/activity_setup.xml|textsize-xml|android:textSize="18sp"
 app/src/main/res/layout/activity_splash.xml|textsize-xml|android:textSize="13sp"
 app/src/main/res/layout/activity_splash.xml|textsize-xml|android:textSize="20sp"
-app/src/main/res/layout/dialog_brand.xml|textsize-xml|android:textSize="14sp"
-app/src/main/res/layout/dialog_brand.xml|textsize-xml|android:textSize="18sp"
 app/src/main/res/layout/dialog_install_planner_settings.xml|textsize-xml|android:textSize="12sp"
 app/src/main/res/layout/dialog_install_planner_settings.xml|textsize-xml|android:textSize="13sp"
-app/src/main/res/layout/dialog_ota_progress.xml|textsize-xml|android:textSize="12sp"
-app/src/main/res/layout/dialog_ota_progress.xml|textsize-xml|android:textSize="15sp"
-app/src/main/res/layout/fragment_about.xml|textsize-xml|android:layout_marginTop="4dp" android:textSize="14sp"/>
-app/src/main/res/layout/fragment_about.xml|textsize-xml|android:textSize="13sp"/>
-app/src/main/res/layout/fragment_about.xml|textsize-xml|android:textSize="15sp" android:textStyle="bold"/>
-app/src/main/res/layout/fragment_about.xml|textsize-xml|android:textSize="20sp" android:textStyle="bold"/>
 app/src/main/res/layout/fragment_k2go_backup_job.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_backup_job.xml|textsize-xml|android:textSize="11sp"
 app/src/main/res/layout/fragment_k2go_books_confirm.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -196,7 +176,6 @@ app/src/main/res/layout/fragment_k2go_content_delete.xml|attr-medium-xml|android
 app/src/main/res/layout/fragment_k2go_content_export.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_content_import.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_content_receive.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
-app/src/main/res/layout/fragment_k2go_content_share.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_forgejo_seeding.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_import_review.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_kolibri_browse.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -218,12 +197,6 @@ app/src/main/res/layout/fragment_k2go_zim_confirm.xml|attr-medium-xml|android:te
 app/src/main/res/layout/fragment_k2go_zim_confirm.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium" />
 app/src/main/res/layout/fragment_k2go_zim_landing.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
 app/src/main/res/layout/fragment_k2go_zim_preparing.xml|attr-medium-xml|android:textAppearance="?attr/textAppearanceBodyMedium"
-app/src/main/res/layout/fragment_setup_section.xml|color-xml|android:textColor="#FFFFFF"
-app/src/main/res/layout/fragment_setup_section.xml|textsize-xml|android:textSize="14sp" />
-app/src/main/res/layout/fragment_setup_section.xml|textsize-xml|android:textSize="16sp"
-app/src/main/res/layout/fragment_setup_section.xml|textsize-xml|android:textSize="18sp"
-app/src/main/res/layout/fragment_setup_section.xml|textsize-xml|android:textSize="18sp"/>
-app/src/main/res/layout/fragment_setup_section.xml|textsize-xml|android:textSize="28sp"
 app/src/main/res/layout/item_log_line.xml|textsize-xml|android:textSize="10sp" />
 app/src/main/res/layout/overlay_tutorial_share.xml|textsize-xml|android:textSize="14sp"
 app/src/main/res/layout/overlay_tutorial_share.xml|textsize-xml|android:textSize="14sp" />

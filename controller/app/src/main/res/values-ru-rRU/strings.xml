@@ -1541,7 +1541,6 @@
     <string name="k2go_cx_share_stop">Остановить</string>
     <string name="k2go_cx_share_notif_title">Отправка контента</string>
     <string name="k2go_cx_share_channel_name">Обмен контентом</string>
-    <string name="k2go_cx_toggle_group">Показать или скрыть элементы</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Получить по Wi-Fi</string>
     <string name="k2go_cx_receive_title">Получение контента</string>
@@ -1883,6 +1882,9 @@
     <string name="adb_notif_paired_text">Нажмите, чтобы вернуться в K2Go</string>
     <string name="adb_toast_pair_failed">Не удалось выполнить сопряжение. Проверьте PIN-код и повторите попытку.</string>
     <string name="adb_toast_pair_error">Ошибка: %1$s</string>
+    <string name="k2go_card_more_options">Ещё варианты: %1$s</string>
+    <string name="k2go_copy_field">Копировать: %1$s</string>
+    <string name="terminal_handle_lock_action">Заблокировать или разблокировать терминал</string>
     <string name="k2go_installed_on_device">На этом устройстве</string>
     <string name="k2go_installed_newer_on_device">На этом устройстве есть более новая версия</string>
     <string name="k2go_installed_unknown">Не удалось проверить, что есть на этом телефоне.</string>

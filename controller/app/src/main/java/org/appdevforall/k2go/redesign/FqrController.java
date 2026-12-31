@@ -76,6 +76,7 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
 import org.appdevforall.k2go.util.M3Text;
@@ -461,6 +462,7 @@ public final class FqrController {
                 }
                 setStopEnabled(true);   // re-enable after a Pause/Resume tap
                 updateOverlay(percent, speed, etaSeconds);
+                speakRegion(overlayPeakPct);
             }
             @Override public void onPaused(int percent) {
                 // K2GO-317: paused keeps the partial + resume journal (SIGTERM checkpoint), so resume
@@ -479,12 +481,15 @@ public final class FqrController {
                     if (overlayPct != null) overlayPct.setText(str(R.string.k2go_fqr_percent, shown));
                 }
                 setRingState(cAmber, false);   // amber + dimmed: a paused job must not look live
+                speakRegion(overlayPeakPct);
             }
             @Override public void onDone() {
                 stopPctBlink();                // K2GO-317: every exit path stops the blink (done, like pause/fail/hide)
                 setRingState(cLeaf, true);     // done: a full leaf ring reads as success
                 updateOverlay(100, 0, -1);
                 if (overlayStatus != null) overlayStatus.setText(R.string.k2go_fqr_region_added); // may be gone if minimized
+                speakRegion(-1);
+                ProgressSpeaker.ended(overlay, "map-region");
                 webView.postDelayed(() -> { hideOverlay(); webView.reload(); }, 1200);
             }
             @Override public void onError(String message) {
@@ -747,6 +752,13 @@ public final class FqrController {
         if (overlayEta != null) overlayEta.setText("");   // no time-to-finish on a stopped job
         stopPctBlink();   // K2GO-317: a failed panel must not keep the percent blinking
         setRingState(cError, false);   // red + dimmed: the job is not running
+        speakRegion(overlayPeakPct);
+    }
+
+    /** K2GO-690: the words of the panel, spoken by the one rule for progress. */
+    private void speakRegion(int percent) {
+        if (overlayStatus == null) return;
+        ProgressSpeaker.report(overlay, "map-region", dlName, overlayStatus.getText(), percent, false);
     }
 
     private void retryDownload() {
@@ -759,6 +771,7 @@ public final class FqrController {
     /** Restore the running look (live teal ring, Pause icon, "Downloading" word) out of the failed state. */
     private void clearFailed() {
         overlayFailed = false;
+        ProgressSpeaker.forget(overlay, "map-region");   // a second failure is news too
         setStopIcon(false);
         if (overlayStatus != null) overlayStatus.setText(R.string.k2go_maps_dl_title);
         setRingState(cPrimary, true);
@@ -980,6 +993,7 @@ public final class FqrController {
     private void hideOverlay() {
         if (overlay == null) return;
         stopPctBlink();            // K2GO-317: cancel the blink before overlayPct is cleared
+        ProgressSpeaker.forget(overlay, "map-region");
         overlayPeakPct = -1;       // the high-water mark is per download; a new overlay starts fresh
         ViewGroup parent = (ViewGroup) overlay.getParent();
         if (parent != null) parent.removeView(overlay);

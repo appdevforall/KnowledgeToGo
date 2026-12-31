@@ -1552,7 +1552,6 @@
     <string name="k2go_cx_share_stop">Arrêter</string>
     <string name="k2go_cx_share_notif_title">Partage du contenu</string>
     <string name="k2go_cx_share_channel_name">Partage de contenu</string>
-    <string name="k2go_cx_toggle_group">Afficher ou masquer les éléments</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Recevoir via Wi-Fi</string>
     <string name="k2go_cx_receive_title">Recevoir du contenu</string>
@@ -1893,6 +1892,9 @@
     <string name="adb_notif_paired_text">Appuyez pour revenir à K2Go</string>
     <string name="adb_toast_pair_failed">Échec de l\'association. Vérifiez le code PIN et réessayez.</string>
     <string name="adb_toast_pair_error">Erreur : %1$s</string>
+    <string name="k2go_card_more_options">Plus d\'options pour %1$s</string>
+    <string name="k2go_copy_field">Copier %1$s</string>
+    <string name="terminal_handle_lock_action">Verrouiller ou déverrouiller le terminal</string>
     <string name="k2go_installed_on_device">Sur cet appareil</string>
     <string name="k2go_installed_newer_on_device">Une version plus récente est sur cet appareil</string>
     <string name="k2go_installed_unknown">Impossible de vérifier ce qui se trouve sur ce téléphone.</string>
