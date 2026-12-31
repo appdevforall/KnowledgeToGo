@@ -62,7 +62,8 @@ const phyphoxRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
         p.stdout?.on('data', onData);
         p.stderr?.on('data', onData);
         p.on('error', reject);
-        p.on('exit', (exitCode) => resolve(exitCode));
+        // 'close', not 'exit': the result comes from the last line, and 'exit' can come before it.
+        p.on('close', (exitCode) => resolve(exitCode));
     });
 
     const se = stopError(ctx);
