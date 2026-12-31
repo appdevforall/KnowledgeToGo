@@ -279,8 +279,33 @@ class PhyphoxTest(unittest.TestCase):
     def test_whole_kit_passes(self):
         rc, out = self.check("phyphox")
         self.assertEqual(rc, 0, out)
-        self.assertIn("OK phyphox: page and docs page, text in 2 languages, version 1.3.0", out)
+        self.assertIn("OK phyphox: page and placeholder docs page, text in 2 languages, version 1.3.0", out)
         self.assertEqual(out.count("OK "), 1, out)
+
+    def pin_docs(self, commit="a" * 40):
+        """A docs pin with a package, for this test only."""
+        pin = self.path("docs-pin.json")
+        put(pin, json.dumps({"docs": {"commit": commit, "file": "p.tar.gz", "sha256": "b" * 64}}))
+        old = kit_content_check.PHYPHOX_DOCS_PIN
+        kit_content_check.PHYPHOX_DOCS_PIN = pin
+        self.addCleanup(setattr, kit_content_check, "PHYPHOX_DOCS_PIN", old)
+
+    def test_pinned_docs_package_passes(self):
+        self.pin_docs()
+        put(self.path("phyphox/docs/BUILD.json"), json.dumps({"commit": "a" * 40}, indent=2))
+        rc, out = self.check("phyphox")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("OK phyphox: page and docs package aaaaaaaaaaaa,", out)
+
+    def test_pinned_docs_package_is_missing(self):
+        # The role kept the placeholder because the download failed.
+        self.pin_docs()
+        self.assert_only_fails("phyphox", "docs/ is not the pinned docs package", "404")
+
+    def test_docs_package_of_another_commit(self):
+        self.pin_docs()
+        put(self.path("phyphox/docs/BUILD.json"), json.dumps({"commit": "c" * 40}))
+        self.assert_only_fails("phyphox", "serves docs commit " + "c" * 40)
 
     def test_apk_is_missing(self):
         os.remove(self.path("phyphox/files/phyphox-1.3.0.apk"))

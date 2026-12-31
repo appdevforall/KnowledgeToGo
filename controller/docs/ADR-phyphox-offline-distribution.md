@@ -52,7 +52,7 @@ Add an overlay role `phyphox` (`tools/upstream-patches/overlays/roles/phyphox/`)
 
 ## Not in this decision
 
-- The content of the documentation page: pending work.
+- The content of the documentation page: Amendment 2.
 - The app card and the Update action: Amendment 1.
 
 ## Consequences
@@ -85,3 +85,29 @@ Known limits:
   code-assets update does on an old dash-node. The card install does not need dash-node.
 - A box baked before the phyphox role cannot install it from the card (the role is not in the
   box), the same as the other roles that the repo adds to IIAB (code_addons, code_assets).
+
+## Amendment 2: questions and the offline technical documentation (K2GO-668, third PR)
+
+Status: Accepted.
+
+1. **Questions.** The page has a "Questions" part under the download: eight folding questions
+   (`<details>`) in each page language, and a link to phyphox.org/faq for more. The text is our
+   own; it is part of `content/<lang>.md`.
+2. **Documentation.** `/phyphox/docs/` serves the phyphox technical documentation (the experiment
+   file format and the remote-interface API), as upstream publishes it: the upstream MkDocs site,
+   in English, with no page changed or added. It loads nothing from another host.
+3. **One pin.** `files/docs.json` names the upstream commit, the package file and its sha256.
+   `tools/phyphox-docs/build_docs.py` builds that commit with its own pinned requirements and
+   `mkdocs build --strict`, and packs the site, the license texts and a build record
+   (`BUILD.json`) with fixed names, order and times: the same pin gives the same bytes. The job
+   "Deps: mirror upstream to R2" (input `phyphox_docs`) builds the package, checks it against the
+   pin, and copies it to R2 once.
+4. **Role.** `tasks/docs.yml` (configure phase) downloads the package only when the box does not
+   serve the pinned commit, checks the sha256, and swaps the folder. With no package (an empty
+   sha256 in the pin) or a failed download, the box keeps what it serves, else the placeholder
+   page. A new pin reaches a box at the next bake or role run.
+
+Known limits:
+
+- The build runs on Linux. A Python with zlib-ng (for example the Windows build) fails one
+  upstream fixture check.

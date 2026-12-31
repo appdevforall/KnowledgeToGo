@@ -24,9 +24,12 @@
 
 # Local serve path.
 phyphox_url: /phyphox
-# The documentation page of the box (/phyphox/docs/). Today a placeholder page in English that links
-# to the online documentation; a documentation site replaces this folder later.
+# The documentation page of the box (/phyphox/docs/): the offline copy of the phyphox technical
+# documentation that files/docs.json pins (tasks/docs.yml), else a placeholder page that links to
+# the online documentation.
 phyphox_docs_path: "{{ phyphox_serve_path }}/docs"
+# Where the pinned documentation package is published (the "Deps: mirror upstream to R2" job).
+phyphox_docs_base: "https://pub-d64c885cef6c42db8c7925144d73d0ee.r2.dev/upstream/phyphox-docs"
 
 # Served document root. The page lives here; the downloads live in the "files" folder, which the
 # updater replaces as a whole.
