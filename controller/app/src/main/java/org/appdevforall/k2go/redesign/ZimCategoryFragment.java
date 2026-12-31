@@ -327,10 +327,8 @@ public class ZimCategoryFragment extends Fragment {
         CheckBox cb = new CheckBox(requireContext());
         cb.setChecked(true);
         cb.setEnabled(false);
-        cb.setClickable(false);
-        cb.setFocusable(false);
-        cb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         top.addView(cb);
+        CheckRow.expose(top, cb);   // one stop: the month, "On this device" and the size, checked, disabled
         LinearLayout texts = new LinearLayout(requireContext());
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView name = new TextView(requireContext());
@@ -351,7 +349,6 @@ public class ZimCategoryFragment extends Fragment {
         size.setText(ByteFormatter.humanBytes(item.bytes));
         size.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
         top.addView(size);
-        top.setFocusable(true);   // TalkBack reads the month, "On this device" and the size as one item
         wrap.addView(top);
         wrap.addView(hairline());
         return wrap;
