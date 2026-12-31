@@ -46,7 +46,7 @@ public final class WizardHelpButton {
 
         ImageButton b = new ImageButton(activity);
         b.setId(R.id.k2go_help_button);
-        b.setImageResource(R.drawable.ic_help_mark_24);
+        b.setImageResource(R.drawable.ic_help_outline_24);
         b.setImageTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(activity, R.color.k2go_teal)));
         b.setContentDescription(activity.getString(R.string.k2go_settings_help));
