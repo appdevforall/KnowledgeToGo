@@ -294,12 +294,13 @@ apiRouter.post('/kiwix/partials/delete', (req: Request, res: Response): void => 
         res.status(409).json({ error: 'the file is part of a download of several files' }); return;
     }
     for (const j of holders) jobs.cancel(j.id);
+    const freedBytes = listPartials([]).find((p) => p.name === name)?.bytes ?? 0;
     try {
         discardPartial(name);
     } catch (e: any) {
         res.status(500).json({ error: e?.message || 'delete failed' }); return;
     }
-    res.json({ ok: true, canceledJobs: holders.map((j) => j.id) });
+    res.json({ ok: true, freedBytes, canceledJobs: holders.map((j) => j.id) });
 });
 
 // --- System: dash-node version + self-rebuild (ADFA-5011) -------------------------------------
