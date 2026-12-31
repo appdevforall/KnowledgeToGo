@@ -34,7 +34,7 @@ Deze kopie komt van F-Droid, dat phyphox bouwt uit de broncode en ondertekent.
 
 - [Broncode van deze versie]({{source}}) ({{source_size}})
 
-## Vragen
+## Veelgestelde vragen
 
 <details>
 <summary>Wat is phyphox?</summary>
@@ -98,6 +98,6 @@ Meer vragen en antwoorden (internet nodig): [phyphox.org/faq](https://phyphox.or
 
 ## Meer weten
 
-- [Documentatie in deze box](docs/)
+- [Meegeleverde documentatie](docs/)
 - Documentatie voor ontwikkelaars (internet nodig): [phyphox.org/docs](https://phyphox.org/docs/)
 - Website van phyphox (internet nodig): [phyphox.org](https://phyphox.org/)

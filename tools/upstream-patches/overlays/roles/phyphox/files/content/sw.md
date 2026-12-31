@@ -34,7 +34,7 @@ Nakala hii inatoka F-Droid, ambayo hujenga phyphox kutoka msimbo wake wa chanzo 
 
 - [Msimbo wa chanzo wa toleo hili]({{source}}) ({{source_size}})
 
-## Maswali
+## Maswali yanayoulizwa mara kwa mara
 
 <details>
 <summary>phyphox ni nini?</summary>
@@ -98,6 +98,6 @@ Maswali na majibu zaidi (inahitaji intaneti): [phyphox.org/faq](https://phyphox.
 
 ## Jifunze zaidi
 
-- [Nyaraka katika kisanduku hiki](docs/)
+- [Nyaraka zilizojumuishwa](docs/)
 - Nyaraka kwa wasanidi (inahitaji intaneti): [phyphox.org/docs](https://phyphox.org/docs/)
 - Tovuti ya phyphox (inahitaji intaneti): [phyphox.org](https://phyphox.org/)

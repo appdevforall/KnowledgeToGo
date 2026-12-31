@@ -34,7 +34,7 @@ Bản này đến từ F-Droid, nơi biên dịch phyphox từ mã nguồn và k
 
 - [Mã nguồn của phiên bản này]({{source}}) ({{source_size}})
 
-## Câu hỏi
+## Câu hỏi thường gặp
 
 <details>
 <summary>phyphox là gì?</summary>
@@ -98,6 +98,6 @@ Thêm câu hỏi và câu trả lời (cần internet): [phyphox.org/faq](https:
 
 ## Tìm hiểu thêm
 
-- [Tài liệu trong hộp này](docs/)
+- [Tài liệu đi kèm](docs/)
 - Tài liệu cho nhà phát triển (cần internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Trang web phyphox (cần internet): [phyphox.org](https://phyphox.org/)

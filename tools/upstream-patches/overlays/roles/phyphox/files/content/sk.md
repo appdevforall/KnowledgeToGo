@@ -34,7 +34,7 @@ Táto kópia pochádza z F-Droid, ktorý phyphox zostavuje zo zdrojového kódu 
 
 - [Zdrojový kód tejto verzie]({{source}}) ({{source_size}})
 
-## Otázky
+## Často kladené otázky
 
 <details>
 <summary>Čo je phyphox?</summary>
@@ -98,6 +98,6 @@ Každý pokus potrebuje senzor a telefóny majú rôzne senzory. Mnohé telefón
 
 ## Viac informácií
 
-- [Dokumentácia v tomto boxe](docs/)
+- [Priložená dokumentácia](docs/)
 - Dokumentácia pre vývojárov (potrebuje internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Web phyphox (potrebuje internet): [phyphox.org](https://phyphox.org/)

@@ -98,6 +98,6 @@ Android 手机和平板。本盒只提供 Android 版应用。iPhone 或 iPad �
 
 ## 了解更多
 
-- [本盒中的文档](docs/)
+- [附带的文档](docs/)
 - 开发者文档（需要联网）：[phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox 网站（需要联网）：[phyphox.org](https://phyphox.org/)

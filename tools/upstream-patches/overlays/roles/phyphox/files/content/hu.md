@@ -34,7 +34,7 @@ Ez a példány az F-Droidtól származik, amely a forráskódból készíti el �
 
 - [A verzió forráskódja]({{source}}) ({{source_size}})
 
-## Kérdések
+## Gyakran ismételt kérdések
 
 <details>
 <summary>Mi a phyphox?</summary>
@@ -98,6 +98,6 @@ További kérdések és válaszok (internet kell hozzá): [phyphox.org/faq](http
 
 ## További információ
 
-- [Dokumentáció ebben a dobozban](docs/)
+- [Mellékelt dokumentáció](docs/)
 - Dokumentáció fejlesztőknek (internet kell hozzá): [phyphox.org/docs](https://phyphox.org/docs/)
 - A phyphox weboldala (internet kell hozzá): [phyphox.org](https://phyphox.org/)

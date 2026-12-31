@@ -90,7 +90,7 @@ Known limits:
 
 Status: Accepted.
 
-1. **Questions.** The page has a "Questions" part under the download: eight folding questions
+1. **Frequently asked questions.** The page has a "Frequently asked questions" part under the download: eight folding questions
    (`<details>`) in each page language, and a link to phyphox.org/faq for more. The text is our
    own; it is part of `content/<lang>.md`.
 2. **Documentation.** `/phyphox/docs/` serves the phyphox technical documentation (the experiment

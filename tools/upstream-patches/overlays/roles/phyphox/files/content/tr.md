@@ -34,7 +34,7 @@ Bu kopya, phyphox'u kaynak kodundan derleyip imzalayan F-Droid'den gelir.
 
 - [Bu sürümün kaynak kodu]({{source}}) ({{source_size}})
 
-## Sorular
+## Sıkça sorulan sorular
 
 <details>
 <summary>phyphox nedir?</summary>
@@ -98,6 +98,6 @@ Daha fazla soru ve cevap (internet gerekir): [phyphox.org/faq](https://phyphox.o
 
 ## Daha fazla bilgi
 
-- [Bu kutudaki belgeler](docs/)
+- [Dahil edilen belgeler](docs/)
 - Geliştiriciler için belgeler (internet gerekir): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox web sitesi (internet gerekir): [phyphox.org](https://phyphox.org/)

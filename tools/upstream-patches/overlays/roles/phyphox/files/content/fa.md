@@ -34,7 +34,7 @@ phyphox را دانشگاه RWTH آخن می‌سازد. این نرم‌افز�
 
 - [کد منبع این نسخه]({{source}}) ({{source_size}})
 
-## پرسش‌ها
+## پرسش‌های متداول
 
 <details>
 <summary>phyphox چیست؟</summary>
@@ -98,6 +98,6 @@ phyphox برنامه‌ای از دانشگاه RWTH Aachen است که گوشی
 
 ## اطلاعات بیشتر
 
-- [مستندات در این جعبه](docs/)
+- [مستندات همراه](docs/)
 - مستندات برای توسعه‌دهندگان (نیاز به اینترنت): [phyphox.org/docs](https://phyphox.org/docs/)
 - وب‌سایت phyphox (نیاز به اینترنت): [phyphox.org](https://phyphox.org/)

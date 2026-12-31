@@ -34,7 +34,7 @@ Salinan ini berasal dari F-Droid, yang membangun phyphox dari kode sumbernya dan
 
 - [Kode sumber versi ini]({{source}}) ({{source_size}})
 
-## Pertanyaan
+## Pertanyaan yang sering diajukan
 
 <details>
 <summary>Apa itu phyphox?</summary>
@@ -98,6 +98,6 @@ Pertanyaan dan jawaban lain (perlu internet): [phyphox.org/faq](https://phyphox.
 
 ## Pelajari lebih lanjut
 
-- [Dokumentasi di kotak ini](docs/)
+- [Dokumentasi yang disertakan](docs/)
 - Dokumentasi untuk pengembang (perlu internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Situs web phyphox (perlu internet): [phyphox.org](https://phyphox.org/)

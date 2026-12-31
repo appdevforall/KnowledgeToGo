@@ -98,6 +98,6 @@ Android 휴대폰과 태블릿입니다. 이 박스는 Android 앱만 제공합�
 
 ## 더 알아보기
 
-- [이 박스의 문서](docs/)
+- [포함된 문서](docs/)
 - 개발자용 문서(인터넷 필요): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox 웹사이트(인터넷 필요): [phyphox.org](https://phyphox.org/)

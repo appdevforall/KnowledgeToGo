@@ -34,7 +34,7 @@ phyphox kuria RWTH Acheno universitetas. Tai laisva atvirojo kodo programinė į
 
 - [Šios versijos pradinis kodas]({{source}}) ({{source_size}})
 
-## Klausimai
+## Dažnai užduodami klausimai
 
 <details>
 <summary>Kas yra phyphox?</summary>
@@ -98,6 +98,6 @@ Daugiau klausimų ir atsakymų (reikia interneto): [phyphox.org/faq](https://phy
 
 ## Sužinokite daugiau
 
-- [Dokumentacija šioje dėžutėje](docs/)
+- [Pridėta dokumentacija](docs/)
 - Dokumentacija kūrėjams (reikia interneto): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox svetainė (reikia interneto): [phyphox.org](https://phyphox.org/)

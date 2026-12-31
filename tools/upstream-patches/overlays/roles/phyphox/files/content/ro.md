@@ -34,7 +34,7 @@ Această copie vine de la F-Droid, care compilează phyphox din codul sursă și
 
 - [Codul sursă al acestei versiuni]({{source}}) ({{source_size}})
 
-## Întrebări
+## Întrebări frecvente
 
 <details>
 <summary>Ce este phyphox?</summary>
@@ -98,6 +98,6 @@ Mai multe întrebări și răspunsuri (necesită internet): [phyphox.org/faq](ht
 
 ## Află mai multe
 
-- [Documentație în această cutie](docs/)
+- [Documentație inclusă](docs/)
 - Documentație pentru dezvoltatori (necesită internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Site-ul phyphox (necesită internet): [phyphox.org](https://phyphox.org/)

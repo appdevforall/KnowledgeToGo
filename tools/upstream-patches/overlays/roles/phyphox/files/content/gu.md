@@ -34,7 +34,7 @@ phyphox ને RWTH આખેન યુનિવર્સિટી બનાવ�
 
 - [આ સંસ્કરણનો સોર્સ કોડ]({{source}}) ({{source_size}})
 
-## પ્રશ્નો
+## વારંવાર પૂછાતા પ્રશ્નો
 
 <details>
 <summary>phyphox શું છે?</summary>
@@ -98,6 +98,6 @@ Android ફોન અને ટેબ્લેટ પર. આ બોક્સ �
 
 ## વધુ જાણો
 
-- [આ બોક્સમાં દસ્તાવેજીકરણ](docs/)
+- [સમાવિષ્ટ દસ્તાવેજીકરણ](docs/)
 - ડેવલપર્સ માટે દસ્તાવેજીકરણ (ઇન્ટરનેટ જોઈએ): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox વેબસાઇટ (ઇન્ટરનેટ જોઈએ): [phyphox.org](https://phyphox.org/)

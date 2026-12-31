@@ -34,7 +34,7 @@ phyphox তৈরি করে RWTH আখেন বিশ্ববিদ্য�
 
 - [এই সংস্করণের সোর্স কোড]({{source}}) ({{source_size}})
 
-## প্রশ্ন
+## সচরাচর জিজ্ঞাসিত প্রশ্ন
 
 <details>
 <summary>phyphox কী?</summary>
@@ -98,6 +98,6 @@ Android ফোন ও ট্যাবলেটে। এই বক্স শু�
 
 ## আরও জানুন
 
-- [এই বক্সে ডকুমেন্টেশন](docs/)
+- [অন্তর্ভুক্ত ডকুমেন্টেশন](docs/)
 - ডেভেলপারদের জন্য ডকুমেন্টেশন (ইন্টারনেট লাগবে): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox ওয়েবসাইট (ইন্টারনেট লাগবে): [phyphox.org](https://phyphox.org/)

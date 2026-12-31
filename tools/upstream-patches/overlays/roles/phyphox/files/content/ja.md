@@ -98,6 +98,6 @@ Android のスマートフォンとタブレットです。このボックスが
 
 ## 詳しく知る
 
-- [このボックスのドキュメント](docs/)
+- [付属のドキュメント](docs/)
 - 開発者向けドキュメント（インターネットが必要）: [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox のウェブサイト（インターネットが必要）: [phyphox.org](https://phyphox.org/)

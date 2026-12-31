@@ -34,7 +34,7 @@ Cette copie provient de F-Droid, qui compile phyphox à partir de son code sourc
 
 - [Code source de cette version]({{source}}) ({{source_size}})
 
-## Questions
+## Questions fréquentes
 
 <details>
 <summary>Qu'est-ce que phyphox ?</summary>
@@ -98,6 +98,6 @@ Plus de questions et réponses (internet requis) : [phyphox.org/faq](https://phy
 
 ## En savoir plus
 
-- [Documentation dans cette box](docs/)
+- [Documentation incluse](docs/)
 - Documentation pour les développeurs (internet requis) : [phyphox.org/docs](https://phyphox.org/docs/)
 - Site web de phyphox (internet requis) : [phyphox.org](https://phyphox.org/)

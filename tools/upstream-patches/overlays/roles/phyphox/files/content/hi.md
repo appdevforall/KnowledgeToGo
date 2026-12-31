@@ -34,7 +34,7 @@ phyphox को RWTH आखेन विश्वविद्यालय बन�
 
 - [इस संस्करण का सोर्स कोड]({{source}}) ({{source_size}})
 
-## प्रश्न
+## अक्सर पूछे जाने वाले प्रश्न
 
 <details>
 <summary>phyphox क्या है?</summary>
@@ -98,6 +98,6 @@ Android फ़ोन और टैबलेट पर। यह बॉक्स 
 
 ## और जानें
 
-- [इस बॉक्स में दस्तावेज़](docs/)
+- [शामिल दस्तावेज़](docs/)
 - डेवलपर के लिए दस्तावेज़ (इंटरनेट चाहिए): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox वेबसाइट (इंटरनेट चाहिए): [phyphox.org](https://phyphox.org/)

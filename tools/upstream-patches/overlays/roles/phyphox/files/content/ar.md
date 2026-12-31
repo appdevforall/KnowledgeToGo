@@ -34,7 +34,7 @@
 
 - [الشيفرة المصدرية لهذا الإصدار]({{source}}) ({{source_size}})
 
-## أسئلة شائعة
+## الأسئلة الشائعة
 
 <details>
 <summary>ما هو phyphox؟</summary>
@@ -98,6 +98,6 @@ phyphox تطبيق من جامعة RWTH Aachen يحوّل الهاتف إلى م
 
 ## لمعرفة المزيد
 
-- [الوثائق في هذا الصندوق](docs/)
+- [الوثائق المضمّنة](docs/)
 - وثائق للمطورين (تحتاج إلى إنترنت): [phyphox.org/docs](https://phyphox.org/docs/)
 - موقع phyphox (يحتاج إلى إنترنت): [phyphox.org](https://phyphox.org/)

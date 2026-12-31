@@ -34,7 +34,7 @@ Esta cópia vem do F-Droid, que compila o phyphox a partir do código-fonte e o 
 
 - [Código-fonte desta versão]({{source}}) ({{source_size}})
 
-## Perguntas
+## Perguntas frequentes
 
 <details>
 <summary>O que é o phyphox?</summary>
@@ -98,6 +98,6 @@ Mais perguntas e respostas (precisa de internet): [phyphox.org/faq](https://phyp
 
 ## Saiba mais
 
-- [Documentação nesta caixa](docs/)
+- [Documentação incluída](docs/)
 - Documentação para desenvolvedores (precisa de internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Site do phyphox (precisa de internet): [phyphox.org](https://phyphox.org/)

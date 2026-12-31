@@ -34,7 +34,7 @@
 
 - [Πηγαίος κώδικας αυτής της έκδοσης]({{source}}) ({{source_size}})
 
-## Ερωτήσεις
+## Συχνές ερωτήσεις
 
 <details>
 <summary>Τι είναι το phyphox;</summary>
@@ -98,6 +98,6 @@
 
 ## Μάθε περισσότερα
 
-- [Τεκμηρίωση σε αυτό το κουτί](docs/)
+- [Συμπεριλαμβανόμενη τεκμηρίωση](docs/)
 - Τεκμηρίωση για προγραμματιστές (χρειάζεται internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Ιστότοπος του phyphox (χρειάζεται internet): [phyphox.org](https://phyphox.org/)

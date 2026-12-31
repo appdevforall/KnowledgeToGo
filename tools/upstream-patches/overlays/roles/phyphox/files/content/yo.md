@@ -34,7 +34,7 @@ Yunifásítì RWTH Aachen ló ń ṣe phyphox. Ó jẹ́ sọ́fítíwía ọ̀f
 
 - [Kóòdù orísun ẹ̀dà yìí]({{source}}) ({{source_size}})
 
-## Àwọn ìbéèrè
+## Àwọn ìbéèrè tí a sábà máa ń béèrè
 
 <details>
 <summary>Kí ni phyphox?</summary>
@@ -98,6 +98,6 @@ Bẹ́ẹ̀ni, phyphox jẹ́ ọ̀fẹ́. Ó jẹ́ sọ́fítíwía tí kóòd
 
 ## Kọ́ sí i
 
-- [Ìwé àlàyé nínú àpótí yìí](docs/)
+- [Ìwé àlàyé tí a fi kún un](docs/)
 - Ìwé àlàyé fún àwọn olùgbéejáde (ó nílò íntánẹ́ẹ̀tì): [phyphox.org/docs](https://phyphox.org/docs/)
 - Ojú òpó wẹ́ẹ̀bù phyphox (ó nílò íntánẹ́ẹ̀tì): [phyphox.org](https://phyphox.org/)

@@ -34,7 +34,7 @@ Bu nüsxə phyphox-u mənbə kodundan quran və imzalayan F-Droid-dən gəlir.
 
 - [Bu versiyanın mənbə kodu]({{source}}) ({{source_size}})
 
-## Suallar
+## Tez-tez verilən suallar
 
 <details>
 <summary>phyphox nədir?</summary>
@@ -98,6 +98,6 @@ Daha çox sual və cavab (internet lazımdır): [phyphox.org/faq](https://phypho
 
 ## Ətraflı məlumat
 
-- [Bu qutudakı sənədlər](docs/)
+- [Daxil edilmiş sənədlər](docs/)
 - Tərtibatçılar üçün sənədlər (internet lazımdır): [phyphox.org/docs](https://phyphox.org/docs/)
 - phyphox veb saytı (internet lazımdır): [phyphox.org](https://phyphox.org/)

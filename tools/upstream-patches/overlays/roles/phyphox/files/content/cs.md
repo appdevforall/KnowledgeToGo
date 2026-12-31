@@ -34,7 +34,7 @@ Tato kopie pochází z F-Droid, který phyphox sestavuje ze zdrojového kódu a 
 
 - [Zdrojový kód této verze]({{source}}) ({{source_size}})
 
-## Otázky
+## Často kladené otázky
 
 <details>
 <summary>Co je phyphox?</summary>
@@ -98,6 +98,6 @@ Další otázky a odpovědi (potřebuje internet): [phyphox.org/faq](https://phy
 
 ## Více informací
 
-- [Dokumentace v tomto boxu](docs/)
+- [Přiložená dokumentace](docs/)
 - Dokumentace pro vývojáře (potřebuje internet): [phyphox.org/docs](https://phyphox.org/docs/)
 - Web phyphox (potřebuje internet): [phyphox.org](https://phyphox.org/)
