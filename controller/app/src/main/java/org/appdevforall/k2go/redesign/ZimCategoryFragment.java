@@ -254,7 +254,12 @@ public class ZimCategoryFragment extends Fragment {
         sortRow.setVisibility(searching ? View.GONE : View.VISIBLE);
         count.setVisibility(searching ? View.GONE : View.VISIBLE);   // the result list draws its own count
         if (searching) {
-            ZimSearchList.render(requireContext(), list, st, searchActions);
+            if (installed == null) {
+                list.removeAllViews();
+                list.addView(waitSpinner());   // K2GO-678: result rows also wait for this visit's box read
+            } else {
+                ZimSearchList.render(requireContext(), list, st, searchActions);
+            }
             updateTotals();
             return;
         }
@@ -271,10 +276,7 @@ public class ZimCategoryFragment extends Fragment {
         list.removeAllViews();
         if (installed == null) {
             // K2GO-678: wait for the box read of this visit (0.02 to 0.4 s measured) before any row.
-            android.widget.ProgressBar wait = new android.widget.ProgressBar(requireContext());
-            wait.setIndeterminate(true);
-            wait.setPadding(0, px(16), 0, px(16));
-            list.addView(wait);
+            list.addView(waitSpinner());
             updateTotals();
             return;
         }
@@ -352,6 +354,13 @@ public class ZimCategoryFragment extends Fragment {
         wrap.addView(top);
         wrap.addView(hairline());
         return wrap;
+    }
+
+    private View waitSpinner() {
+        android.widget.ProgressBar wait = new android.widget.ProgressBar(requireContext());
+        wait.setIndeterminate(true);
+        wait.setPadding(0, px(16), 0, px(16));
+        return wait;
     }
 
     private View unknownNote() {
