@@ -631,6 +631,10 @@ Get more marks the ZIM files that the box already has. The box is the one source
 - Content Manager: the group "Incomplete downloads" (`ListManagedContentUseCase`). A delete goes
   through `IncompleteAwareDeleteSource`: it drops the app order of that file
   (`ZimProvisioner.dropOrdersFor`), then deletes through dash-node, never through conex-core.
+- Kolibri (K2GO-679): `domain/ChannelPresence` (on the device, partly, absent, not known; the complete
+  and partial rule stays in `kolibri/domain/InstalledChannel`) and `presentation/InstalledChannels` (the
+  same one-read contract, through `InstalledChannelsSource`, the reader of the Confirm screen).
+  **Seam:** `KolibriBrowseFragment` (a whole channel is checked, disabled and leaves the selection).
 - **Seams:** `ZimLandingFragment`, `ZimCategoryFragment` (older versions as checked, disabled
   sub-rows), `ZimSearchList`, `ContentManagerFragment`.
 
