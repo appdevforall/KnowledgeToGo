@@ -1,6 +1,7 @@
 // sockets/addons-plan.ts - K2GO-657
 //
-// Reads the plan of mirror_addons.py. A file of its own, with no import of the job engine (sqlite), so
+// Reads the plan of mirror_addons.py and, since K2GO-682, of mirror_code_assets.py (the same first
+// line). A file of its own, with no import of the job engine (sqlite), so
 // its test runs in `npm test`.
 /** The plan that `--print-aria2-input` prints: the status marker line, then the aria2 input (it may be
  *  empty). `bytes` is the size of the downloads, for the overall percent and time left from the first

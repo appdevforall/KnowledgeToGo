@@ -61,6 +61,13 @@ public class ModuleWritePlacesTest {
         assertTrue(ModuleWritePlaces.of("code_addons").contains("library/www/code-addons"));
     }
 
+    /** K2GO-682: the code mirrors write the new tree into the ".new" stage before the swap. */
+    @Test
+    public void theCodeMirrorsAreWatchedInTheirStage() {
+        assertTrue(ModuleWritePlaces.of("code_addons").contains("library/www/code-addons.new"));
+        assertTrue(ModuleWritePlaces.of("code_assets").contains("library/www/code-assets.new"));
+    }
+
     /** The services write to /var/log all the time: that growth would hide a real hang. */
     @Test
     public void noPlaceThatTheServicesWriteTo() {
