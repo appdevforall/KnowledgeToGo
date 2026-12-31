@@ -34,6 +34,68 @@ Nakala hii inatoka F-Droid, ambayo hujenga phyphox kutoka msimbo wake wa chanzo 
 
 - [Msimbo wa chanzo wa toleo hili]({{source}}) ({{source_size}})
 
+## Maswali
+
+<details>
+<summary>phyphox ni nini?</summary>
+
+phyphox ni programu ya Chuo Kikuu cha RWTH Aachen inayogeuza simu kuwa maabara ya fizikia. Husoma vihisi vya simu na kuonyesha data kama grafu na thamani za moja kwa moja. Ni programu huria yenye msimbo wazi (GPL-3.0).
+
+</details>
+
+<details>
+<summary>Ni vifaa gani vinavyoweza kutumia phyphox kutoka kisanduku hiki?</summary>
+
+Simu na kompyuta kibao za Android. Kisanduku hiki kinatoa programu ya Android pekee. Kwa iPhone au iPad, pata phyphox kutoka App Store (inahitaji intaneti).
+
+</details>
+
+<details>
+<summary>Simu haisakinishi faili. Nifanye nini?</summary>
+
+- Simu ikiuliza, ruhusu programu kutoka kwenye kivinjari au programu ya Faili iliyofungua faili (Mipangilio, "Sakinisha programu zisizojulikana").
+- Kama tayari kuna phyphox kutoka Google Play kwenye simu, iondoe kwanza. Nakala hii ina sahihi tofauti, kwa hiyo haiwezi kuichukua nafasi. Hamisha majaribio uliyohifadhi kabla ya kuiondoa.
+- Hakikisha kwamba upakuaji umekamilika, kisha fungua faili tena.
+
+</details>
+
+<details>
+<summary>Je, ninahitaji intaneti kutumia phyphox?</summary>
+
+Hapana. Majaribio hufanya kazi kwenye simu bila intaneti. Ufikiaji wa mbali unahitaji tu mtandao ambao simu na kifaa kingine vinashiriki, si intaneti.
+
+</details>
+
+<details>
+<summary>Kwa nini siwezi kutumia jaribio fulani kwenye simu yangu?</summary>
+
+Kila jaribio linahitaji kihisi, na simu zina vihisi tofauti. Kwa mfano, simu nyingi hazina kihisi cha shinikizo la hewa. Simu yako isipokuwa na kihisi cha jaribio fulani, huwezi kutumia jaribio hilo kwenye simu hii. Simu nyingine inaweza kuwa na kihisi hicho.
+
+</details>
+
+<details>
+<summary>Je, ninaweza kuhifadhi na kuhamisha vipimo vyangu?</summary>
+
+Ndiyo. Fungua menyu ya jaribio na uchague **kuhamisha data**. Unaweza kuchagua aina ya faili, kwa mfano CSV au Excel, kisha uhifadhi au ushiriki faili.
+
+</details>
+
+<details>
+<summary>Je, ninaweza kuona kipimo kwenye kifaa kingine?</summary>
+
+Ndiyo. Fungua menyu ya jaribio na uwashe **ufikiaji wa mbali**. phyphox inaonyesha anwani. Andika anwani hii kwenye kivinjari cha kompyuta, kompyuta kibao au simu iliyo kwenye mtandao uleule. Kisha kifaa hicho kinaonyesha grafu na kinaweza kuanzisha na kusimamisha kipimo.
+
+</details>
+
+<details>
+<summary>Je, phyphox ni bure, na msimbo wake wa chanzo uko wapi?</summary>
+
+Ndiyo, phyphox ni bure. Ni programu yenye msimbo wazi chini ya leseni ya GPL-3.0. Msimbo wa chanzo wa toleo hili uko kwenye ukurasa huu: [Msimbo wa chanzo wa toleo hili]({{source}}).
+
+</details>
+
+Maswali na majibu zaidi (inahitaji intaneti): [phyphox.org/faq](https://phyphox.org/faq/)
+
 ## Jifunze zaidi
 
 - [Nyaraka katika kisanduku hiki](docs/)
