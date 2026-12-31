@@ -58,12 +58,13 @@ public final class KiwixClient {
     }
 
     /** K2GO-678: the incomplete ZIM downloads of the box (rows: { name, bytes, jobId, phase, percent }).
-     *  An empty list from a box older than dash-node 1.7.2, which has no partial folder. */
+     *  Null from a box older than dash-node 1.7.2: it has no partial folder, and its half files are
+     *  in the content folder, where they look complete. */
     public static JSONArray partialsNow() throws Exception {
         try {
             return new JSONArray(httpGet(BASE + "/partials"));
         } catch (Exception e) {
-            if (String.valueOf(e.getMessage()).startsWith("HTTP 404")) return new JSONArray();
+            if (String.valueOf(e.getMessage()).startsWith("HTTP 404")) return null;
             throw e;
         }
     }

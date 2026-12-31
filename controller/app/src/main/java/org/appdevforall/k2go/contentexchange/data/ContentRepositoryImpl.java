@@ -85,6 +85,7 @@ public final class ContentRepositoryImpl implements ContentRepository {
         List<ContentItem> out = new ArrayList<>();
         try {
             JSONArray rows = org.appdevforall.k2go.redesign.KiwixClient.partialsNow();
+            if (rows == null) return out;   // a box older than dash-node 1.7.2 has no partial folder
             for (int i = 0; i < rows.length(); i++) {
                 JSONObject o = rows.optJSONObject(i);
                 String name = o == null ? "" : o.optString("name", "");

@@ -24,6 +24,8 @@ public final class KiwixInstalledSource implements InstalledContentSource {
     @Override
     public InstalledSet read() {
         try {
+            // A box older than dash-node 1.7.2 lists a half file as a complete one: its answer is "not known".
+            if (KiwixClient.partialsNow() == null) return InstalledSet.unknown();
             JSONArray rows = KiwixClient.libraryNow();
             List<InstalledSet.Item> items = new ArrayList<>();
             for (int i = 0; i < rows.length(); i++) {

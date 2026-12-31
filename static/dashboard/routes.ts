@@ -214,8 +214,12 @@ apiRouter.get('/maps/regions', (_req: Request, res: Response): void => {
 apiRouter.get('/kiwix/library', (_req: Request, res: Response): void => {
     try {
         if (!fs.existsSync(ZIMS_DIR)) { res.json([]); return; }
-        const rows = fs.readdirSync(ZIMS_DIR)
-            .filter((f) => f.endsWith('.zim'))
+        const names = fs.readdirSync(ZIMS_DIR);
+        const inProgress = new Set(names.filter((f) => f.endsWith('.zim.aria2')).map((f) => f.slice(0, -6)));
+        const rows = names
+            // K2GO-678: a .zim with its .aria2 beside it is a half file (a Clone from a box older than
+            // 1.7.2 can bring one); the app reads this list as "complete on the device".
+            .filter((f) => f.endsWith('.zim') && !inProgress.has(f))
             .map((name) => {
                 let bytes = 0, mtime = 0;
                 try { const st = fs.statSync(path.join(ZIMS_DIR, name)); bytes = st.size; mtime = st.mtimeMs; }
