@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Πλήρης</string>
     <string name="k2go_edition_basic_desc">Εφαρμογή ανάγνωσης Wikipedia + εφαρμογή Χαρτών</string>
     <string name="k2go_edition_standard_desc">Βασική συν εφαρμογή Μαθημάτων</string>
-    <string name="k2go_edition_full_desc">Standard συν την εφαρμογή Βιβλία (όλες οι εφαρμογές περιλαμβάνονται)</string>
+    <string name="k2go_edition_full_desc">Τυπική συν την εφαρμογή Βιβλία (όλες οι εφαρμογές περιλαμβάνονται)</string>
     <string name="k2go_connect_hotspot_unsupported">Το σημείο πρόσβασης απαιτεί Android 8 ή νεότερο</string>
     <string name="k2go_connect_try_wifi">Δοκιμάστε καλύτερα την επιλογή Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Έναρξη σημείου πρόσβασης…</string>

@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">كامل</string>
     <string name="k2go_edition_basic_desc">تطبيق قارئ Wikipedia + تطبيق الخرائط</string>
     <string name="k2go_edition_standard_desc">الأساسي بالإضافة إلى تطبيق الدورات</string>
-    <string name="k2go_edition_full_desc">Standard بالإضافة إلى تطبيق الكتب (جميع التطبيقات مضمّنة)</string>
+    <string name="k2go_edition_full_desc">قياسي بالإضافة إلى تطبيق الكتب (جميع التطبيقات مضمّنة)</string>
     <string name="k2go_connect_hotspot_unsupported">تتطلّب نقطة الاتصال Android 8 أو أحدث</string>
     <string name="k2go_connect_try_wifi">جرّب خيار Wi-Fi بدلًا من ذلك.</string>
     <string name="k2go_connect_starting_hotspot">جارٍ بدء نقطة الاتصال…</string>

@@ -758,7 +758,7 @@
     <string name="k2go_edition_full">完整版</string>
     <string name="k2go_edition_basic_desc">Wikipedia 阅读器应用 + 地图应用</string>
     <string name="k2go_edition_standard_desc">基础版加课程应用</string>
-    <string name="k2go_edition_full_desc">Standard 加上图书应用（包含所有应用）</string>
+    <string name="k2go_edition_full_desc">标准版加上图书应用（包含所有应用）</string>
     <string name="k2go_connect_hotspot_unsupported">热点需要 Android 8 或更高版本</string>
     <string name="k2go_connect_try_wifi">请改用 Wi-Fi 选项。</string>
     <string name="k2go_connect_starting_hotspot">正在启动热点…</string>

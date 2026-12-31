@@ -777,7 +777,7 @@
     <string name="k2go_edition_full">Pípé</string>
     <string name="k2go_edition_basic_desc">Áàpù olùkàwé Wikipedia + áàpù Máàpù</string>
     <string name="k2go_edition_standard_desc">Ìpìlẹ̀ pẹ̀lú áàpù Àwọn Ẹ̀kọ́</string>
-    <string name="k2go_edition_full_desc">Standard àti ìṣàmúlò Àwọn Ìwé (gbogbo àwọn ìṣàmúlò wà nínú rẹ̀)</string>
+    <string name="k2go_edition_full_desc">Ọ̀pá-ìwọ̀n àti ìṣàmúlò Àwọn Ìwé (gbogbo àwọn ìṣàmúlò wà nínú rẹ̀)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot nílò Android 8 tàbí tuntun jù</string>
     <string name="k2go_connect_try_wifi">Gbìyànjú àṣàyàn Wi-Fi dípò rẹ̀.</string>
     <string name="k2go_connect_starting_hotspot">Ń bẹ̀rẹ̀ hotspot…</string>

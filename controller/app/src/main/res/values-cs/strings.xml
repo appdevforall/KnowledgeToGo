@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Plná</string>
     <string name="k2go_edition_basic_desc">Aplikace čtečky Wikipedia + aplikace Mapy</string>
     <string name="k2go_edition_standard_desc">Základní plus aplikace Kurzy</string>
-    <string name="k2go_edition_full_desc">Standard plus aplikace Knihy (všechny aplikace v ceně)</string>
+    <string name="k2go_edition_full_desc">Standardní plus aplikace Knihy (všechny aplikace v ceně)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot vyžaduje Android 8 nebo novější</string>
     <string name="k2go_connect_try_wifi">Zkuste místo toho možnost Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Spouštění hotspotu…</string>

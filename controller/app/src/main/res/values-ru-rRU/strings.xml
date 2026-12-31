@@ -833,7 +833,7 @@
     <string name="k2go_edition_full">Полная</string>
     <string name="k2go_edition_basic_desc">Приложение-читалка Wikipedia + приложение «Карты»</string>
     <string name="k2go_edition_standard_desc">Базовая плюс приложение «Курсы»</string>
-    <string name="k2go_edition_full_desc">Standard плюс приложение «Книги» (все приложения включены)</string>
+    <string name="k2go_edition_full_desc">Стандартная плюс приложение «Книги» (все приложения включены)</string>
     <string name="k2go_connect_hotspot_unsupported">Для точки доступа нужен Android 8 или новее</string>
     <string name="k2go_connect_try_wifi">Попробуйте вместо этого вариант с Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Запуск точки доступа…</string>

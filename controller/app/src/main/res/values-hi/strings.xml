@@ -834,7 +834,7 @@
     <string name="k2go_edition_full">फ़ुल</string>
     <string name="k2go_edition_basic_desc">Wikipedia रीडर ऐप + मैप्स ऐप</string>
     <string name="k2go_edition_standard_desc">बेसिक के साथ कोर्स ऐप</string>
-    <string name="k2go_edition_full_desc">Standard के साथ Books ऐप (सभी ऐप्स शामिल)</string>
+    <string name="k2go_edition_full_desc">स्टैंडर्ड के साथ किताबें ऐप (सभी ऐप्स शामिल)</string>
     <string name="k2go_connect_hotspot_unsupported">हॉटस्पॉट के लिए Android 8 या नया चाहिए</string>
     <string name="k2go_connect_try_wifi">इसके बजाय Wi-Fi विकल्प आज़माएँ।</string>
     <string name="k2go_connect_starting_hotspot">हॉटस्पॉट शुरू हो रहा है…</string>

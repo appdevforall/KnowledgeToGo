@@ -770,7 +770,7 @@
     <string name="k2go_edition_full">Пуно</string>
     <string name="k2go_edition_basic_desc">Апликација за читање Wikipedia + апликација Мапе</string>
     <string name="k2go_edition_standard_desc">Основно плус апликација Курсеви</string>
-    <string name="k2go_edition_full_desc">Standard plus апликација Књиге (све апликације укључене)</string>
+    <string name="k2go_edition_full_desc">Стандардно плус апликација Књиге (све апликације укључене)</string>
     <string name="k2go_connect_hotspot_unsupported">Хотспот захтева Android 8 или новији</string>
     <string name="k2go_connect_try_wifi">Пробајте уместо тога Wi-Fi опцију.</string>
     <string name="k2go_connect_starting_hotspot">Покретање хотспота…</string>

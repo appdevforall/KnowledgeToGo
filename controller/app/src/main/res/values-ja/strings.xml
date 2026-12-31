@@ -758,7 +758,7 @@
     <string name="k2go_edition_full">フル</string>
     <string name="k2go_edition_basic_desc">Wikipedia リーダーアプリ + 地図アプリ</string>
     <string name="k2go_edition_standard_desc">ベーシックにコースアプリを追加</string>
-    <string name="k2go_edition_full_desc">Standard に加えて Books アプリ（すべてのアプリを含む）</string>
+    <string name="k2go_edition_full_desc">スタンダードに書籍アプリを追加（すべてのアプリを含む）</string>
     <string name="k2go_connect_hotspot_unsupported">ホットスポットには Android 8 以降が必要です</string>
     <string name="k2go_connect_try_wifi">代わりに Wi-Fi オプションをお試しください。</string>
     <string name="k2go_connect_starting_hotspot">ホットスポットを開始中…</string>
