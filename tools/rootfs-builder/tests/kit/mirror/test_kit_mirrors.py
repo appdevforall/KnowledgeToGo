@@ -20,6 +20,11 @@ import mirror_addons  # noqa: E402
 import mirror_code_assets  # noqa: E402
 
 
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
 def put(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
@@ -66,12 +71,77 @@ class MirrorTest(unittest.TestCase):
     def sleep(self, seconds):
         self.slept.append(seconds)
 
+    def run_bare(self, mod, *args):
+        """main() with no --out (the --serve and --swap modes)."""
+        stdout, stderr = io.StringIO(), io.StringIO()
+        self.server.seen.clear()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            rc = mod.main(list(args))
+        return rc, stdout.getvalue(), stderr.getvalue()
+
     def run_main(self, mod, *args, out=None):
         stdout, stderr = io.StringIO(), io.StringIO()
         self.server.seen.clear()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             rc = mod.main(["--source-base", self.base, "--out", out or self.out, *args])
         return rc, stdout.getvalue(), stderr.getvalue()
+
+
+class SwapTest(unittest.TestCase):
+    """K2GO-682: the swap of both mirrors (the same code in each script)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.serve = os.path.join(self.tmp, "code")
+
+    def check(self, fn):
+        for mod in (mirror_addons, mirror_code_assets):
+            with self.subTest(mod=mod.__name__):
+                shutil.rmtree(self.tmp)
+                os.makedirs(self.tmp)
+                fn(mod)
+
+    def test_swap_puts_the_stage_in_place(self):
+        def run(mod):
+            put(f"{self.serve}/a", "old")
+            put(f"{self.serve}.new/a", "new")
+            put(f"{self.serve}.new/.aria2-input", "x")
+            put(f"{self.serve}.new/sub/b.aria2", "x")
+            with contextlib.redirect_stdout(io.StringIO()):
+                mod.swap(self.serve)
+            self.assertEqual(read(f"{self.serve}/a"), "new")
+            self.assertEqual(sorted(os.listdir(self.tmp)), ["code"])
+            self.assertEqual(os.listdir(f"{self.serve}/sub"), [])
+        self.check(run)
+
+    def test_no_stage_keeps_the_served_tree(self):
+        def run(mod):
+            put(f"{self.serve}/a", "old")
+            with self.assertRaises(mod.MirrorError):
+                mod.swap(self.serve)
+            self.assertEqual(read(f"{self.serve}/a"), "old")
+        self.check(run)
+
+    def test_a_swap_that_stopped_between_the_renames_is_repaired(self):
+        def run(mod):
+            put(f"{self.serve}.old/a", "old")       # the served tree is gone, only .old is left
+            put(f"{self.serve}.new/a", "new")
+            with contextlib.redirect_stdout(io.StringIO()):
+                mod.swap(self.serve)
+            self.assertEqual(read(f"{self.serve}/a"), "new")
+            self.assertFalse(os.path.exists(f"{self.serve}.old"))
+            put(f"{self.serve}.old/a", "older")
+            shutil.rmtree(self.serve)
+            mod.restore_served(self.serve)
+            self.assertEqual(read(f"{self.serve}/a"), "older")
+        self.check(run)
+
+    def test_swap_needs_serve(self):
+        for mod in (mirror_addons, mirror_code_assets):
+            with self.subTest(mod=mod.__name__), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    mod.main(["--swap"])
 
 
 class AddonsTest(MirrorTest):
@@ -216,6 +286,28 @@ class AddonsTest(MirrorTest):
             shutil.copy(f"{self.site}/{rel}", f"{self.out}/{rel}")
         self.assertEqual(self.mirror("--finalize-only")[0], 0)
 
+    def test_role_run_stages_then_swaps(self):
+        serve = os.path.join(self.tmp, "code-addons")
+        put(f"{serve}.new/stale", "from an earlier failed run")
+        rc, out, err = self.run_bare(mirror_addons, "--source-base", self.base, "--serve", serve)
+        self.assertEqual(rc, 0, err)
+        self.assertTrue(os.path.isfile(f"{serve}/dl/two.cgt"))
+        self.assertFalse(os.path.exists(f"{serve}/stale"))
+        self.assertEqual(sorted(os.listdir(self.tmp)), ["code-addons", "site"])
+        rc, out, _ = self.run_bare(mirror_addons, "--source-base", self.base, "--serve", serve)
+        self.assertEqual((rc, "result: up-to-date" in out), (0, True))
+        self.assertEqual(sorted(os.listdir(self.tmp)), ["code-addons", "site"])
+
+    def test_failed_role_run_keeps_the_served_tree(self):
+        serve = os.path.join(self.tmp, "code-addons")
+        self.run_bare(mirror_addons, "--source-base", self.base, "--serve", serve)
+        self.publish("v2/catalog.json", [self.one, self.addon("three", "cgp", False)])
+        os.remove(f"{self.site}/dl/three.cgp")
+        rc, _, _ = self.run_bare(mirror_addons, "--source-base", self.base, "--serve", serve)
+        self.assertEqual(rc, 1)
+        self.assertTrue(os.path.isfile(f"{serve}/dl/two.cgt"))
+        self.assertFalse(os.path.exists(f"{serve}/dl/three.cgp"))
+
     def test_finalize_refuses_a_page_with_no_catalog_in_the_tree(self):
         self.mirror()
         os.rename(f"{self.out}/v2", f"{self.out}/v1")
@@ -270,6 +362,44 @@ class AssetsTest(MirrorTest):
         put(f"{self.site}/release/b.br.md5", hashlib.md5(b"new b").hexdigest())
         rc, out, _ = self.mirror("--print-aria2-input", "--reuse-from", self.out, out=os.path.join(self.tmp, "new"))
         self.assertEqual((rc, out.count("checksum=md5="), "release/a.br" in out), (0, 1, False), out)
+        self.assertEqual(out.splitlines()[0], f"#status=stage bytes={len(b'new b')}")
+
+    def test_plan_with_no_head_has_no_size(self):
+        self.mirror()
+        put(f"{self.site}/release/b.br", "new b")
+        put(f"{self.site}/release/b.br.md5", hashlib.md5(b"new b").hexdigest())
+        Site.do_HEAD = lambda handler: handler.send_error(405)
+        self.addCleanup(delattr, Site, "do_HEAD")
+        rc, out, err = self.mirror("--print-aria2-input", "--reuse-from", self.out, out=os.path.join(self.tmp, "new"))
+        self.assertEqual((rc, out.splitlines()[0]), (0, "#status=stage bytes=0"), err)
+
+    def test_plan_repairs_a_stopped_swap(self):
+        self.mirror()
+        os.rename(self.out, f"{self.out}.old")    # stopped between the two renames of a swap
+        new = os.path.join(self.tmp, "new")
+        rc, out, _ = self.mirror("--print-aria2-input", "--reuse-from", self.out, out=new)
+        self.assertEqual((rc, out, os.path.isdir(self.out)), (0, "#status=uptodate\n", True))
+
+    def test_plan_of_an_unchanged_tree_is_up_to_date(self):
+        self.mirror()
+        new = os.path.join(self.tmp, "new")
+        rc, out, _ = self.mirror("--print-aria2-input", "--reuse-from", self.out, out=new)
+        self.assertEqual((rc, out, os.path.exists(new)), (0, "#status=uptodate\n", False))
+
+    def test_role_run_stages_then_swaps(self):
+        serve = os.path.join(self.tmp, "code-assets")
+        args = ("--source-base", self.base, "--manifest", self.manifest, "--serve", serve)
+        rc, _, err = self.run_bare(mirror_code_assets, *args)
+        self.assertEqual(rc, 0, err)
+        self.assertTrue(os.path.isfile(f"{serve}/release/b.br.md5"))
+        self.assertEqual(sorted(os.listdir(self.tmp)), ["code-assets", "manifest.json", "site"])
+        rc, out, _ = self.run_bare(mirror_code_assets, *args)
+        self.assertEqual((rc, "result: up-to-date" in out), (0, True))
+        os.remove(f"{self.site}/release/b.br")
+        put(f"{self.site}/release/b.br.md5", hashlib.md5(b"gone").hexdigest())
+        rc, _, _ = self.run_bare(mirror_code_assets, *args)
+        self.assertEqual(rc, 1)
+        self.assertEqual(read(f"{serve}/release/b.br"), "b")
 
 
 if __name__ == "__main__":

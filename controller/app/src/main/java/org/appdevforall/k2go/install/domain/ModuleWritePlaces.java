@@ -65,8 +65,10 @@ public final class ModuleWritePlaces {
                                                      "library/www/maps");              // the front end and its tiles
             case "matomo":      return Collections.singletonList("library/www/matomo");
             case "forgejo":     return Collections.singletonList("library/forgejo");
-            case "code_addons": return Collections.singletonList("library/www/code-addons");   // mirror_addons.py
-            case "code_assets": return Collections.singletonList("library/www/code-assets");   // mirror_code_assets.py
+            // K2GO-682: mirror_addons.py builds the new tree in the ".new" stage, then swaps it in.
+            case "code_addons": return Arrays.asList("library/www/code-addons.new", "library/www/code-addons");
+            // K2GO-682: mirror_code_assets.py builds the new tree in the ".new" stage, then swaps it in.
+            case "code_assets": return Arrays.asList("library/www/code-assets.new", "library/www/code-assets");
             default:            return Collections.emptyList();
         }
     }

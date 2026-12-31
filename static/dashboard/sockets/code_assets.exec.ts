@@ -6,20 +6,20 @@
 // keeps the content-specific work: --print-aria2-input stages the UNCHANGED files from the live
 // tree and prints an aria2 input-file (url + out + checksum=md5) for only the files that changed
 // (so a routine update re-downloads nothing when nothing changed); --finalize-only builds the
-// browse page (aria2 already verified each file by its checksum). The runner swaps the staged
-// tree in atomically, restoring the previous tree if the swap fails.
+// browse page (aria2 already verified each file by its checksum); --swap puts the staged tree in
+// place of the served tree, and a failure leaves the old tree served.
 //
 // Option A (ADR-updater-progress-resilience): aria2 download in the runner, plan + verify + page
-// in the mirror, swap in the runner. The mirror is read from the self-updating clone when present
+// in the mirror. K2GO-682: the swap is in the mirror too (--swap), the same code as the role run
+// (ADR-K2GO-682-script-owns-the-swap). The mirror is read from the self-updating clone when present
 // (K2GO-440), else the bake-time copy.
 import { jobs, RunnerContext, CanceledError, PausedError } from './jobs';
 import { downloadWithAria2, stopError } from './aria2-download';
-import { execFileSync } from 'child_process';
+import { parsePlan } from './addons-plan';
 import fs from 'fs';
 
 const SERVE = '/library/www/code-assets';
-const STAGE = `${SERVE}.new`;
-const OLD = `${SERVE}.old`;
+const STAGE = `${SERVE}.new`;   // the mirror's stage (stage_of in mirror_code_assets.py)
 // K2GO-440: prefer the mirror from the self-updating clone so a mirror fix ships via the dash-node
 // rebuild with no rebake; fall back to the bake-time copy in the ansible roles dir.
 const MIRROR_CLONE = '/opt/iiab-android/tools/upstream-patches/overlays/roles/code_assets/files/mirror_code_assets.py';
@@ -31,11 +31,6 @@ function mirrorPath(): string {
 
 function rmrf(p: string): void {
     try { fs.rmSync(p, { recursive: true, force: true }); } catch { /* best effort */ }
-}
-
-/** Remove aria2 control/metadata so the served tree is only the assets + .md5 + index.html. */
-function cleanAria2Files(dir: string): void {
-    try { execFileSync('find', [dir, '-name', '*.aria2', '-delete']); } catch { /* best effort */ }
 }
 
 /** Run the mirror and resolve with its stdout; rejects (paused/canceled/error) like a download step. */
@@ -59,13 +54,14 @@ const codeAssetsRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
     if (!fs.existsSync(MIRROR)) throw new Error(`mirror script not found: ${MIRROR}`);
 
     // --- Plan (incremental) -------------------------------------------------
-    // The mirror stages the UNCHANGED files into STAGE from the live tree and prints an aria2
-    // input-file for only the changed files (empty = nothing changed). STAGE is NOT pre-cleared, so
-    // a resume keeps its partials; the plan is deterministic and safe to re-run.
+    // The mirror stages the UNCHANGED files into STAGE from the live tree and prints a status marker
+    // plus an aria2 input-file for only the changed files (K2GO-682: the same marker as the add-ons
+    // mirror, with the download size). STAGE is NOT pre-cleared, so a resume keeps its partials; the
+    // plan is deterministic and safe to re-run.
     ctx.update({ phase: 'downloading', percent: -1, speed: 0, eta: -1, detail: 'build assets' });
-    let input: string;
+    let planned: string;
     try {
-        input = await runMirror(ctx, MIRROR, ['--print-aria2-input', '--reuse-from', SERVE, '--out', STAGE], true);
+        planned = await runMirror(ctx, MIRROR, ['--print-aria2-input', '--reuse-from', SERVE, '--out', STAGE], true);
     } catch (e) {
         const se = stopError(ctx);
         if (se instanceof PausedError) throw se;
@@ -74,7 +70,8 @@ const codeAssetsRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
     }
     ctx.throwIfCanceled();
 
-    if (input.trim() === '') {
+    const { upToDate, bytes, body } = parsePlan(planned);
+    if (upToDate) {
         // Every file unchanged: keep the live tree, nothing to download or swap.
         rmrf(STAGE);
         ctx.update({ phase: 'done', percent: 100, speed: 0, eta: -1, detail: 'up to date' });
@@ -82,16 +79,18 @@ const codeAssetsRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
     }
 
     // --- Download the changed files (aria2, resilient) ---------------------
-    const inputFile = `${STAGE}/.aria2-input`;
-    fs.mkdirSync(STAGE, { recursive: true });
-    fs.writeFileSync(inputFile, input);
-    try {
-        await downloadWithAria2(ctx, { destDir: STAGE, inputFile, phase: 'downloading' });
-    } catch (e) {
-        const se = stopError(ctx);
-        if (se instanceof PausedError) throw se;                     // keep STAGE: resume continues
-        if (se instanceof CanceledError) { rmrf(STAGE); throw se; }  // cancel discards the partial
-        throw e;                                                     // real error: keep STAGE for a retry/resume
+    if (body !== '') {
+        const inputFile = `${STAGE}/.aria2-input`;
+        fs.mkdirSync(STAGE, { recursive: true });
+        fs.writeFileSync(inputFile, body + '\n');
+        try {
+            await downloadWithAria2(ctx, { destDir: STAGE, inputFile, phase: 'downloading', totalBytesHint: bytes });
+        } catch (e) {
+            const se = stopError(ctx);
+            if (se instanceof PausedError) throw se;                     // keep STAGE: resume continues
+            if (se instanceof CanceledError) { rmrf(STAGE); throw se; }  // cancel discards the partial
+            throw e;                                                     // real error: keep STAGE for a retry/resume
+        }
     }
     ctx.throwIfCanceled();
 
@@ -106,22 +105,15 @@ const codeAssetsRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
     }
     ctx.throwIfCanceled();
 
-    // --- Swap (atomic rename; restore the previous tree if the move fails) --
+    // --- Swap (K2GO-682: the mirror owns the stage and the swap, the same code as the role run) --
     ctx.update({ phase: 'processing', percent: 100, speed: 0, eta: -1, detail: 'installing' });
-    try { fs.rmSync(inputFile, { force: true }); } catch { /* leave nothing non-served behind */ }
-    cleanAria2Files(STAGE);
-    rmrf(OLD);
-    if (fs.existsSync(SERVE)) fs.renameSync(SERVE, OLD);
     try {
-        fs.renameSync(STAGE, SERVE);
+        await runMirror(ctx, MIRROR, ['--swap', '--serve', SERVE], false);
     } catch (e) {
-        // A failed swap must never leave the box with no served assets: put the previous tree back.
-        if (!fs.existsSync(SERVE) && fs.existsSync(OLD)) {
-            try { fs.renameSync(OLD, SERVE); } catch { /* best effort */ }
-        }
+        const se = stopError(ctx);
+        if (se) throw se;
         throw e;
     }
-    rmrf(OLD);
 
     ctx.update({ phase: 'done', percent: 100, speed: 0, eta: -1 });
 };
