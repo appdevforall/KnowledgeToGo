@@ -9,6 +9,7 @@ import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { jobs, Job, JobType } from './sockets/jobs';
+import { ZIMS_DIR, ZIM_NAME_RE, listPartials, discardPartial, jobFiles } from './sockets/kiwix.partials';
 import { searchCatalog, listLibrary, removeBook, listLanguages, getCalibreSession, verifyCalibreCredentials } from './sockets/books.query';
 import {
     parseBox, parseEstimateFrom, listFqrRegions, REGION_NAME_RE, estimateArgs, installedHasModernCli, EXIT_CONFLICT,
@@ -40,12 +41,10 @@ import { conexProxy } from './sockets/conex-proxy';
 // role; the CLI and its contract live in sockets/maps.socket.ts.
 
 // ADFA-5004: Kiwix ZIM management (list + delete), reached from the app so users can free space
-// without the retired web dashboard. ZIMS_DIR/KIWIX_INDEXER mirror sockets/kiwix.exec.ts — keep in
-// sync. ZIM_NAME_RE only ever matches a plain "<file>.zim" (no path separators), so a delete can
+// without the retired web dashboard. KIWIX_INDEXER mirrors sockets/kiwix.exec.ts — keep in sync;
+// the folders and the name rule come from sockets/kiwix.partials.ts (K2GO-678). ZIM_NAME_RE only ever matches a plain "<file>.zim" (no path separators), so a delete can
 // never escape ZIMS_DIR.
-const ZIMS_DIR = '/library/zims/content/';
 const KIWIX_INDEXER = '/usr/bin/iiab-make-kiwix-lib';
-const ZIM_NAME_RE = /^[A-Za-z0-9._-]{1,150}\.zim$/;
 
 const VALID_TYPES: JobType[] = ['kiwix', 'maps', 'books', 'kolibri', 'basemaps', 'code-assets', 'code-addons', 'forgejo', 'forgejo-bin'];
 function isType(t: string): t is JobType {
@@ -266,6 +265,41 @@ apiRouter.post('/kiwix/delete', (req: Request, res: Response): void => {
     idx.stderr?.on('data', () => { /* drain */ });
     idx.on('error', (e) => { if (!res.headersSent) res.status(500).json({ error: String(e) }); });
     idx.on('exit', () => { if (!res.headersSent) res.json({ ok: true, reindexed: true }); });
+});
+
+// K2GO-678: the incomplete ZIM downloads (the partial folder), so Content Manager can show the
+// space they take and free it. A file there is never complete: see sockets/kiwix.partials.ts.
+apiRouter.get('/kiwix/partials', (_req: Request, res: Response): void => {
+    try {
+        const views = jobs.list('kiwix')
+            .filter((j) => j.phase !== 'done' && j.phase !== 'canceled')
+            .map((j) => ({ id: j.id, phase: j.phase, percent: j.percent, ids: jobFiles(j.target) }));
+        res.json(listPartials(views));
+    } catch (e: any) {
+        res.status(500).json({ error: e?.message || 'partials read failed' });
+    }
+});
+
+// K2GO-678: delete one incomplete download. Its job stops first (a running aria2 is killed, a paused
+// job is canceled), so nothing writes the file again. One job that downloads other files too is
+// refused: the user stops that download first, and no other file is lost.
+apiRouter.post('/kiwix/partials/delete', (req: Request, res: Response): void => {
+    const name = String((req.body as { name?: unknown })?.name ?? '').trim();
+    if (!ZIM_NAME_RE.test(name) || name !== path.basename(name)) {
+        res.status(400).json({ error: 'invalid zim name' }); return;
+    }
+    const holders = jobs.list('kiwix').filter((j) =>
+        j.phase !== 'done' && j.phase !== 'canceled' && jobFiles(j.target).includes(name));
+    if (holders.some((j) => jobFiles(j.target).length > 1)) {
+        res.status(409).json({ error: 'the file is part of a download of several files' }); return;
+    }
+    for (const j of holders) jobs.cancel(j.id);
+    try {
+        discardPartial(name);
+    } catch (e: any) {
+        res.status(500).json({ error: e?.message || 'delete failed' }); return;
+    }
+    res.json({ ok: true, canceledJobs: holders.map((j) => j.id) });
 });
 
 // --- System: dash-node version + self-rebuild (ADFA-5011) -------------------------------------
