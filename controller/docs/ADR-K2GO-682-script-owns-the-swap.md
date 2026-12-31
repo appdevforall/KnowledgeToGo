@@ -1,6 +1,6 @@
 # ADR: The mirror script owns the stage and the swap (K2GO-682)
 
-Status: Proposed
+Status: Accepted (the maintainer, 2026-12-31)
 
 Extends: `ADR-updater-self-update-no-rebake.md` (K2GO-440) and
 `ADR-updater-progress-resilience.md` (K2GO-443).
