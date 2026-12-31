@@ -1485,7 +1485,6 @@
     <string name="k2go_cx_share_stop">Dúró</string>
     <string name="k2go_cx_share_notif_title">ń pín àkóónú</string>
     <string name="k2go_cx_share_channel_name">Pínpín àkóónú</string>
-    <string name="k2go_cx_toggle_group">Fi han tabi fi awọn nkan pamọ</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Gbà nípasẹ̀ Wi-Fi</string>
     <string name="k2go_cx_receive_title">Gbà àkóónú</string>
@@ -1824,4 +1823,7 @@
     <string name="adb_notif_paired_text">Tẹ̀ láti padà sí K2Go</string>
     <string name="adb_toast_pair_failed">Ìsopọ̀ kùnà. Ṣàyẹ̀wò PIN kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</string>
     <string name="adb_toast_pair_error">Àṣìṣe: %1$s</string>
+    <string name="k2go_card_more_options">Àṣàyàn síi fún %1$s</string>
+    <string name="k2go_copy_field">Ṣe àdàkọ %1$s</string>
+    <string name="terminal_handle_lock_action">Ti Terminal tàbí ṣí i</string>
 </resources>

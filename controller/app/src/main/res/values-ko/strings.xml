@@ -1466,7 +1466,6 @@
     <string name="k2go_cx_share_stop">중지</string>
     <string name="k2go_cx_share_notif_title">콘텐츠 공유 중</string>
     <string name="k2go_cx_share_channel_name">콘텐츠 공유</string>
-    <string name="k2go_cx_toggle_group">항목 표시 또는 숨기기</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi로 받기</string>
     <string name="k2go_cx_receive_title">콘텐츠 받기</string>
@@ -1805,4 +1804,7 @@
     <string name="adb_notif_paired_text">탭하여 K2Go로 돌아가기</string>
     <string name="adb_toast_pair_failed">페어링에 실패했습니다. PIN을 확인하고 다시 시도하세요.</string>
     <string name="adb_toast_pair_error">오류: %1$s</string>
+    <string name="k2go_card_more_options">%1$s 추가 옵션</string>
+    <string name="k2go_copy_field">%1$s 복사</string>
+    <string name="terminal_handle_lock_action">터미널 잠금 또는 잠금 해제</string>
 </resources>

@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Leállítás</string>
     <string name="k2go_cx_share_notif_title">Tartalom megosztása</string>
     <string name="k2go_cx_share_channel_name">Tartalommegosztás</string>
-    <string name="k2go_cx_toggle_group">Elemek megjelenítése vagy elrejtése</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Fogadás Wi-Fin keresztül</string>
     <string name="k2go_cx_receive_title">Tartalom fogadása</string>
@@ -1805,4 +1804,7 @@
     <string name="adb_notif_paired_text">Koppintson a K2Go-hoz való visszatéréshez</string>
     <string name="adb_toast_pair_failed">A párosítás nem sikerült. Ellenőrizze a PIN-kódot, és próbálja újra.</string>
     <string name="adb_toast_pair_error">Hiba: %1$s</string>
+    <string name="k2go_card_more_options">További lehetőségek ehhez: %1$s</string>
+    <string name="k2go_copy_field">%1$s másolása</string>
+    <string name="terminal_handle_lock_action">Terminál zárolása vagy feloldása</string>
 </resources>

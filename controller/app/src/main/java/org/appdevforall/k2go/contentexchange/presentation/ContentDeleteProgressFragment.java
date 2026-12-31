@@ -26,6 +26,7 @@ import com.airbnb.lottie.LottieAnimationView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.contentexchange.domain.DeleteJob;
 import org.appdevforall.k2go.util.ByteFormatter;
 import org.appdevforall.k2go.util.Motion;
@@ -120,6 +121,8 @@ public class ContentDeleteProgressFragment extends Fragment {
 
         renderCurrentItem(running);
         renderSettled(running, error);
+        ProgressSpeaker.report(overallBar, "delete", getString(R.string.k2go_cx_delete_title),
+                running ? null : message.getText(), running ? session.overallPercent() : -1, false);
 
         cancel.setVisibility(running ? View.VISIBLE : View.GONE);
         boolean settled = !running;
@@ -170,6 +173,13 @@ public class ContentDeleteProgressFragment extends Fragment {
         }
         message.setText(text);
         message.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void onStop() {
+        // Not when only the app goes to the back: then the end is news on the return.
+        if (isRemoving()) ProgressSpeaker.forget(getView(), "delete");
+        super.onStop();
     }
 
     @Override

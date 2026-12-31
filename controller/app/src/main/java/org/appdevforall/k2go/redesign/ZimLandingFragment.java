@@ -413,6 +413,7 @@ public class ZimLandingFragment extends Fragment {
     private TextView chevron() {
         TextView ch = new TextView(requireContext());
         ch.setText("›");
+        ch.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         ch.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium);
         ch.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_muted));
         ch.setPadding(px(10), 0, 0, 0);

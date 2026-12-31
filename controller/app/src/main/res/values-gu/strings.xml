@@ -1478,7 +1478,6 @@
     <string name="k2go_cx_share_stop">બંધ કરો</string>
     <string name="k2go_cx_share_notif_title">સામગ્રી શેર કરી રહ્યા છે</string>
     <string name="k2go_cx_share_channel_name">સામગ્રી શેરिંગ</string>
-    <string name="k2go_cx_toggle_group">આઇટમ્સ બતાવો અથવા છુપાવો</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi દ્વારા મેળવો</string>
     <string name="k2go_cx_receive_title">કન્ટેન્ટ મેળવો</string>
@@ -1818,4 +1817,7 @@
     <string name="adb_notif_paired_text">K2Go પર પાછા જવા માટે ટૅપ કરો</string>
     <string name="adb_toast_pair_failed">જોડાણ નિષ્ફળ થયું. PIN તપાસો અને ફરી પ્રયાસ કરો.</string>
     <string name="adb_toast_pair_error">ભૂલ: %1$s</string>
+    <string name="k2go_card_more_options">%1$s માટે વધુ વિકલ્પો</string>
+    <string name="k2go_copy_field">%1$s કૉપિ કરો</string>
+    <string name="terminal_handle_lock_action">Terminal લૉક અથવા અનલૉક કરો</string>
 </resources>

@@ -35,6 +35,7 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.content.RestContentClient;
 import org.appdevforall.k2go.util.Snackbars;
@@ -48,6 +49,7 @@ public final class ForgejoRepoRefresh {
     // The box runner reads the repo set itself and ignores the job items, so a single sentinel satisfies
     // POST /forgejo/download (which requires a non-empty items/ids) and keys the start-or-attach / guard.
     private static final String SENTINEL = "repos";
+    private static final String SPOKEN_JOB = "forgejo-refresh";
 
     /**
      * Gate (internet, then metered consent) then run the refresh with progress injected right after
@@ -115,6 +117,9 @@ public final class ForgejoRepoRefresh {
         cancel.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_teal));
         int hp = Math.round(12 * d), vp = Math.round(6 * d);
         cancel.setPadding(hp, vp, hp, vp);
+        cancel.setMinHeight(Math.round(48 * d));
+        cancel.setMinWidth(Math.round(48 * d));
+        cancel.setGravity(Gravity.CENTER);
         barLine.addView(cancel);
         progress.addView(barLine);
 
@@ -144,10 +149,12 @@ public final class ForgejoRepoRefresh {
             liveLine.setText(pct[0] >= 0 ? pct[0] + "%  " + repo[0] : repo[0]);
         };
 
+        ProgressSpeaker.forget(trigger, SPOKEN_JOB);   // an earlier run can end while this view is closed
         client.start(sentinelBody(), new RestContentClient.Listener() {
             @Override public void onProgress(int percent, String speed) {
                 if (!liveLine.isAttachedToWindow()) return;
                 bar.setIndeterminate(percent < 0);
+                ProgressSpeaker.report(bar, SPOKEN_JOB, label.getText(), null, percent, false);
                 if (percent >= 0) { bar.setProgressCompat(percent, true); pct[0] = percent; render.run(); }
             }
             @Override public void onIndexing() {
@@ -205,6 +212,7 @@ public final class ForgejoRepoRefresh {
                                  @NonNull View progress, int msgRes) {
         if (settled[0]) return;
         settled[0] = true;
+        ProgressSpeaker.forget(trigger, SPOKEN_JOB);
         if (progress.getParent() == parent) parent.removeView(progress);
         trigger.setEnabled(true);
         if (trigger.isAttachedToWindow()) {

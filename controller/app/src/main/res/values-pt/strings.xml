@@ -1544,7 +1544,6 @@
     <string name="k2go_cx_share_stop">Parar</string>
     <string name="k2go_cx_share_notif_title">A partilhar conteúdo</string>
     <string name="k2go_cx_share_channel_name">Partilha de conteúdo</string>
-    <string name="k2go_cx_toggle_group">Mostrar ou ocultar itens</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Receber por Wi-Fi</string>
     <string name="k2go_cx_receive_title">Receber conteúdo</string>
@@ -1885,4 +1884,7 @@
     <string name="adb_notif_paired_text">Toque para voltar ao K2Go</string>
     <string name="adb_toast_pair_failed">Falha no pareamento. Verifique o PIN e tente novamente.</string>
     <string name="adb_toast_pair_error">Erro: %1$s</string>
+    <string name="k2go_card_more_options">Mais opções de %1$s</string>
+    <string name="k2go_copy_field">Copiar %1$s</string>
+    <string name="terminal_handle_lock_action">Bloquear ou desbloquear o terminal</string>
 </resources>

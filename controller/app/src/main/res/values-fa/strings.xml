@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">توقف</string>
     <string name="k2go_cx_share_notif_title">در حال اشتراک‌گذاری محتوا</string>
     <string name="k2go_cx_share_channel_name">اشتراک‌گذاری محتوا</string>
-    <string name="k2go_cx_toggle_group">نمایش یا پنهان کردن موارد</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">دریافت از طریق Wi-Fi</string>
     <string name="k2go_cx_receive_title">دریافت محتوا</string>
@@ -1805,4 +1804,7 @@
     <string name="adb_notif_paired_text">برای بازگشت به K2Go ضربه بزنید</string>
     <string name="adb_toast_pair_failed">جفت‌سازی ناموفق بود. PIN را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="adb_toast_pair_error">خطا: %1$s</string>
+    <string name="k2go_card_more_options">گزینه‌های بیشتر برای %1$s</string>
+    <string name="k2go_copy_field">کپی %1$s</string>
+    <string name="terminal_handle_lock_action">قفل کردن یا باز کردن قفل Terminal</string>
 </resources>

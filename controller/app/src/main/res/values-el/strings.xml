@@ -1472,7 +1472,6 @@
     <string name="k2go_cx_share_stop">Διακοπή</string>
     <string name="k2go_cx_share_notif_title">Κοινή χρήση περιεχομένου</string>
     <string name="k2go_cx_share_channel_name">Κοινή χρήση περιεχομένου</string>
-    <string name="k2go_cx_toggle_group">Εμφάνιση ή απόκρυψη στοιχείων</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Λήψη μέσω Wi-Fi</string>
     <string name="k2go_cx_receive_title">Λήψη περιεχομένου</string>
@@ -1812,4 +1811,7 @@
     <string name="adb_notif_paired_text">Πατήστε για επιστροφή στο K2Go</string>
     <string name="adb_toast_pair_failed">Η σύζευξη απέτυχε. Ελέγξτε το PIN και δοκιμάστε ξανά.</string>
     <string name="adb_toast_pair_error">Σφάλμα: %1$s</string>
+    <string name="k2go_card_more_options">Περισσότερες επιλογές για %1$s</string>
+    <string name="k2go_copy_field">Αντιγραφή: %1$s</string>
+    <string name="terminal_handle_lock_action">Κλείδωμα ή ξεκλείδωμα του τερματικού</string>
 </resources>

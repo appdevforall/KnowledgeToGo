@@ -39,6 +39,7 @@ import org.appdevforall.k2go.install.presentation.ModuleQueueState;
 public final class ModuleProgressPanel {
 
     private final Context ctx;
+    private final View root;
     private final String module;
     private final View installRow;
     private final LinearProgressIndicator installBar;
@@ -52,6 +53,7 @@ public final class ModuleProgressPanel {
      */
     public ModuleProgressPanel(@NonNull View root, @NonNull String module, @StringRes int downloadTitleRes) {
         this.ctx = root.getContext();
+        this.root = root;
         this.module = module;
         installRow = root.findViewById(R.id.k2go_mp_install_row);
         installBar = root.findViewById(R.id.k2go_mp_install_bar);
@@ -63,10 +65,14 @@ public final class ModuleProgressPanel {
     /** Observe both sources for the life of {@code owner}. */
     public void observe(@NonNull LifecycleOwner owner) {
         ModuleQueueRepository.get().state().observe(owner, this::renderInstall);
+        ModuleQueueRepository.get().stalled().observe(owner, stalled -> {
+            if (Boolean.TRUE.equals(stalled)) ProgressVoice.module(root, module);   // it also turns false just before the end
+        });
         downloadCard.observe(owner);
     }
 
     private void renderInstall(ModuleQueueState mq) {
+        ProgressVoice.module(root, module);
         boolean show = mq != null && mq.isInstalling(module) && mq.percent >= 0;
         installRow.setVisibility(show ? View.VISIBLE : View.GONE);
         if (!show) return;
