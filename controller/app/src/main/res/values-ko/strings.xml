@@ -1807,4 +1807,10 @@
     <string name="k2go_card_more_options">%1$s 추가 옵션</string>
     <string name="k2go_copy_field">%1$s 복사</string>
     <string name="terminal_handle_lock_action">터미널 잠금 또는 잠금 해제</string>
+    <string name="k2go_live_update_needs_dash_fmt">이 업데이트에는 대시보드 버전 %1$s 이상이 필요합니다. 앱이 먼저 대시보드를 업데이트합니다.</string>
+    <string name="k2go_live_update_offline_msg_fmt">이 업데이트에는 대시보드 버전 %1$s 이상이 필요합니다. 대시보드 업데이트와 이 업데이트에는 인터넷이 필요합니다. 오프라인 유지를 선택하셨습니다. 이 두 업데이트에 한해 인터넷을 허용할 수 있습니다.</string>
+    <string name="k2go_live_update_metered_msg">앱이 먼저 대시보드를 업데이트한 다음 이 콘텐츠를 업데이트해야 합니다. 두 업데이트 모두 이 연결을 사용합니다. 비용이 발생하거나 데이터 요금제를 모두 사용할 수 있습니다. 계속하시겠습니까?</string>
+    <string name="k2go_live_update_step_fmt">%2$d단계 중 %1$d단계</string>
+    <string name="k2go_live_update_dash_failed">대시보드가 업데이트되지 않아 콘텐츠도 업데이트되지 않았습니다.</string>
+    <string name="k2go_live_update_still_below_fmt">대시보드가 아직 버전 %1$s보다 오래되어 콘텐츠가 업데이트되지 않았습니다.</string>
 </resources>

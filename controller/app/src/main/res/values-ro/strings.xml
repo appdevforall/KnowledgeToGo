@@ -1808,4 +1808,10 @@
     <string name="k2go_card_more_options">Mai multe opțiuni pentru %1$s</string>
     <string name="k2go_copy_field">Copiază %1$s</string>
     <string name="terminal_handle_lock_action">Blochează sau deblochează terminalul</string>
+    <string name="k2go_live_update_needs_dash_fmt">Această actualizare necesită panoul în versiunea %1$s sau mai nouă. Aplicația actualizează mai întâi panoul.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Această actualizare necesită panoul în versiunea %1$s sau mai nouă. Actualizarea panoului și această actualizare au nevoie de internet. Ai ales Păstrează offline. Poți permite internetul doar pentru aceste două actualizări.</string>
+    <string name="k2go_live_update_metered_msg">Aplicația trebuie să actualizeze mai întâi panoul, apoi acest conținut. Ambele actualizări folosesc această conexiune. Poate costa bani sau poate consuma planul tău de date. Vrei să continui?</string>
+    <string name="k2go_live_update_step_fmt">Pasul %1$d din %2$d</string>
+    <string name="k2go_live_update_dash_failed">Panoul nu s-a actualizat, așa că nici conținutul nu s-a actualizat.</string>
+    <string name="k2go_live_update_still_below_fmt">Panoul este încă mai vechi decât versiunea %1$s, așa că conținutul nu s-a actualizat.</string>
 </resources>
