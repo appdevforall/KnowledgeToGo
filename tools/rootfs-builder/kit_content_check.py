@@ -34,6 +34,9 @@ TIMEOUT = 60
 CHUNK = 1 << 20
 TAIL = 1 << 17              # more than the end record of a zip with the longest comment
 LIST_MAX = 8                # at most this many findings of one kind are listed
+# The pin of the phyphox documentation package (K2GO-668): with a sha256, the box must serve it.
+PHYPHOX_DOCS_PIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                "upstream-patches", "overlays", "roles", "phyphox", "files", "docs.json")
 
 # The JSON file that a page script loads: fetch("v2/catalog.json").
 PAGE_DATA = re.compile(r"""\bfetch\(\s*["'`]([^"'`$]+\.json)["'`]""")
@@ -286,8 +289,21 @@ def check_phyphox(box):
         except Broken as e:
             bad.append(str(e))
     several(bad, f"problems in the {len(page.options)} languages of the page")
-    # The documentation page (today a placeholder) and the files that it loads.
+    # The documentation page and the files that it loads. With a package in the pin, the box must
+    # serve that package: the role keeps the placeholder when the download fails.
     box.open_page(path + "docs/")
+    with open(PHYPHOX_DOCS_PIN, encoding="utf-8") as f:
+        pin = json.load(f)["docs"]
+    docs = "placeholder docs page"
+    if pin.get("sha256"):
+        url = box.url("docs/BUILD.json", path)
+        try:
+            served = json.loads(box.text(url)).get("commit")
+        except (Broken, ValueError, AttributeError) as e:
+            raise Broken(f"{path}docs/ is not the pinned docs package ({e})") from e
+        if served != pin["commit"]:
+            raise Broken(f"{path}docs/ serves docs commit {served}, the pin is {pin['commit']}")
+        docs = "docs package " + pin["commit"][:12]
     url = box.url("files/version.json", path)
     try:
         info = json.loads(box.text(url))
@@ -305,7 +321,7 @@ def check_phyphox(box):
             if got.ctype != APK_TYPE:
                 raise Broken(f"{path}files/{name} is {got.ctype}, not {APK_TYPE}")
         box.read(box.url(f"files/{name}.asc", path), keep=False)
-    return (f"page and docs page, text in {len(page.options)} languages, version {info.get('version')}, "
+    return (f"page and {docs}, text in {len(page.options)} languages, version {info.get('version')}, "
             f"APK {files[0][2] / 1e6:.0f} MB, source {files[1][2] / 1e6:.0f} MB")
 
 

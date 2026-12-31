@@ -154,6 +154,30 @@ body {
   background: var(--accent-strong);
 }
 
+/* The questions: one folding block each. */
+.content details {
+  margin: 0.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+}
+
+.content details summary {
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.content details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.content details > :not(summary) {
+  margin-inline: 1rem;
+}
+
 .small {
   font-size: 0.9rem;
   color: var(--muted);

@@ -672,6 +672,9 @@ Module management (`runrole`) and updates the APK on a running box.
   `controller/docs/ADR-phyphox-offline-distribution.md`, Amendment 1.
 - **Seams:** `ModuleRegistry`, `ModuleCards`, `ModuleActions.INSTALLED`, `ModuleWritePlaces`, and the
   Home group "Code on the Go Kit" (`LibraryHomeFragment`, id `code-dev`).
+- Docs (Amendment 2): `files/docs.json` pins the upstream docs commit and the package sha256;
+  `tools/phyphox-docs/build_docs.py` builds it (job "Deps: mirror upstream to R2", input
+  `phyphox_docs`); the role's `tasks/docs.yml` serves it at `/phyphox/docs/`, else the placeholder.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
