@@ -86,8 +86,13 @@ public final class ListManagedContentUseCase {
         return new ManagedContent(groups, grandTotal);
     }
 
-    /** Preferred apps first in their fixed order, then the rest alphabetically. */
+    /** Preferred apps first in their fixed order, then the rest alphabetically; incomplete downloads last. */
     static int compareApps(String a, String b) {
+        boolean ia = ContentItem.APP_INCOMPLETE.equals(a);
+        boolean ib = ContentItem.APP_INCOMPLETE.equals(b);
+        if (ia || ib) {
+            return ia == ib ? 0 : (ia ? 1 : -1);
+        }
         int ra = PREFERRED_ORDER.indexOf(a);
         int rb = PREFERRED_ORDER.indexOf(b);
         if (ra >= 0 || rb >= 0) {

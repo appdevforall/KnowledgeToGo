@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Stopp</string>
     <string name="k2go_cx_share_notif_title">Inhalt wird geteilt</string>
     <string name="k2go_cx_share_channel_name">Inhaltsfreigabe</string>
-    <string name="k2go_cx_toggle_group">Elemente ein- oder ausblenden</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Über WLAN empfangen</string>
     <string name="k2go_cx_receive_title">Inhalte empfangen</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">Tippe, um zu K2Go zurückzukehren</string>
     <string name="adb_toast_pair_failed">Kopplung fehlgeschlagen. Prüfe die PIN und versuche es erneut.</string>
     <string name="adb_toast_pair_error">Fehler: %1$s</string>
+    <string name="k2go_card_more_options">Weitere Optionen für %1$s</string>
+    <string name="k2go_copy_field">%1$s kopieren</string>
+    <string name="terminal_handle_lock_action">Terminal sperren oder entsperren</string>
+    <string name="k2go_installed_on_device">Auf diesem Gerät</string>
+    <string name="k2go_installed_newer_on_device">Auf diesem Gerät ist eine neuere Version</string>
+    <string name="k2go_installed_unknown">Es konnte nicht geprüft werden, was auf diesem Telefon ist.</string>
+    <string name="k2go_cx_app_incomplete">Unvollständige Downloads</string>
+    <string name="k2go_cx_incomplete_not_sent">Ein unvollständiger Download kann nicht geteilt oder exportiert werden. Die anderen Elemente werden fortgesetzt.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, wird heruntergeladen</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pausiert</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, wird heruntergeladen (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, pausiert (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Diese Aktualisierung benötigt die Dashboard-Version %1$s oder neuer. Die App aktualisiert zuerst das Dashboard.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Diese Aktualisierung benötigt die Dashboard-Version %1$s oder neuer. Die Dashboard-Aktualisierung und diese Aktualisierung brauchen das Internet. Du hast „Offline behalten“ gewählt. Du kannst das Internet nur für diese zwei Aktualisierungen erlauben.</string>
+    <string name="k2go_live_update_metered_msg">Die App muss zuerst das Dashboard aktualisieren, dann diesen Inhalt. Beide Aktualisierungen nutzen diese Verbindung. Das kann Kosten verursachen oder dein Datenvolumen aufbrauchen. Möchtest du fortfahren?</string>
+    <string name="k2go_live_update_step_fmt">Schritt %1$d von %2$d</string>
+    <string name="k2go_live_update_dash_failed">Das Dashboard wurde nicht aktualisiert, daher wurde der Inhalt nicht aktualisiert.</string>
+    <string name="k2go_live_update_still_below_fmt">Das Dashboard ist noch älter als Version %1$s, daher wurde der Inhalt nicht aktualisiert.</string>
     <string name="k2go_apk_update">APK aktualisieren</string>
     <string name="k2go_apk_updating">APK wird aktualisiert...</string>
     <string name="k2go_apk_update_done">APK aktualisiert</string>

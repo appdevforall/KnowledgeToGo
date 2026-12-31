@@ -63,7 +63,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -77,6 +76,7 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate;
 import org.appdevforall.k2go.ui.dialog.BrandDialog;
 import org.appdevforall.k2go.util.M3Text;
@@ -151,8 +151,8 @@ public final class FqrController {
     // starts, cleared by its result. Its row is dimmed and every delete button is off until then.
     private String deleting;
     private boolean deleteToolOn = false;   // mirrors the map's trash tool on/off so a 2nd press closes
-    // The delete list is a bottom sheet covering this fraction of the screen; fly-to reserves the
-    // same fraction as bottom padding so a picked region centers in the VISIBLE map above the sheet.
+    // The delete list is a bottom sheet covering this fraction of the screen, more on a short one. Fly-to
+    // reserves its real height so a picked region centers in the VISIBLE map above the sheet.
     private static final float DELETE_SHEET_FRACTION = 0.40f;
     private static final class Region {
         final String name; final double[] b;   // b = ui_bounds [minLon,minLat,maxLon,maxLat] or null
@@ -462,6 +462,7 @@ public final class FqrController {
                 }
                 setStopEnabled(true);   // re-enable after a Pause/Resume tap
                 updateOverlay(percent, speed, etaSeconds);
+                speakRegion(overlayPeakPct);
             }
             @Override public void onPaused(int percent) {
                 // K2GO-317: paused keeps the partial + resume journal (SIGTERM checkpoint), so resume
@@ -480,12 +481,15 @@ public final class FqrController {
                     if (overlayPct != null) overlayPct.setText(str(R.string.k2go_fqr_percent, shown));
                 }
                 setRingState(cAmber, false);   // amber + dimmed: a paused job must not look live
+                speakRegion(overlayPeakPct);
             }
             @Override public void onDone() {
                 stopPctBlink();                // K2GO-317: every exit path stops the blink (done, like pause/fail/hide)
                 setRingState(cLeaf, true);     // done: a full leaf ring reads as success
                 updateOverlay(100, 0, -1);
                 if (overlayStatus != null) overlayStatus.setText(R.string.k2go_fqr_region_added); // may be gone if minimized
+                speakRegion(-1);
+                ProgressSpeaker.ended(overlay, "map-region");
                 webView.postDelayed(() -> { hideOverlay(); webView.reload(); }, 1200);
             }
             @Override public void onError(String message) {
@@ -549,14 +553,13 @@ public final class FqrController {
         ImageView minBtn = new ImageView(themed);
         minBtn.setImageResource(R.drawable.ic_expand_more);
         minBtn.setColorFilter(cOnSurfaceVariant);
-        int mpad = dp(4);
+        int mpad = dp(12);
         minBtn.setPadding(mpad, mpad, mpad, mpad);
         minBtn.setContentDescription(str(R.string.k2go_hide));
         minBtn.setOnClickListener(v -> toggleMinimize());
-        header.addView(minBtn, new LinearLayout.LayoutParams(dp(32), dp(32)));
+        header.addView(minBtn, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        headerLp.bottomMargin = dp(8);
         card.addView(header, headerLp);
         overlayHeader = header;
 
@@ -633,7 +636,7 @@ public final class FqrController {
         overlayStopIcon.setImageResource(R.drawable.ic_pause_24);
         overlayStopIcon.setColorFilter(cOnPrimary);
         stopBtn.addView(overlayStopIcon, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-        controls.addView(stopBtn, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        controls.addView(stopBtn, new LinearLayout.LayoutParams(dp(48), dp(48)));
         overlayStopBtn = stopBtn;
         ImageView cancel = new ImageView(themed);
         cancel.setImageResource(R.drawable.ic_close_24);
@@ -642,7 +645,7 @@ public final class FqrController {
         cancel.setPadding(cpad, cpad, cpad, cpad);
         cancel.setContentDescription(str(R.string.k2go_cancel));
         cancel.setOnClickListener(v -> confirmCancel());
-        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(dp(44), dp(44));
+        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(dp(48), dp(48));
         cancelLp.leftMargin = dp(16);
         controls.addView(cancel, cancelLp);
         LinearLayout.LayoutParams ctrlLp = new LinearLayout.LayoutParams(
@@ -662,19 +665,36 @@ public final class FqrController {
         // minimize and is clamped to the screen.
         attachDrag(ringFrame, true);
         attachDrag(card, false);
+        // Keyboard and switch access: the touch listener consumes touches, so this runs only for a key press.
+        ringFrame.setOnClickListener(v -> toggleMinimize());
+        ringFrame.setFocusable(true);   // not implied by the click listener below API 26
 
         // Accessibility: the ring toggles minimize/expand on tap, but a touch listener is invisible to
         // TalkBack, and when minimized the labeled chevron is gone : the ring would be the only control with
         // no way to operate it. Expose the ring as a focusable button with a click action that toggles.
-        ringFrame.setContentDescription(str(R.string.k2go_maps_dl_title));
         ViewCompat.setAccessibilityDelegate(ringFrame, new AccessibilityDelegateCompat() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfoCompat info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK);
+                info.addAction(overlayMinimized
+                        ? AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_EXPAND
+                        : AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_COLLAPSE);
                 info.setClickable(true);
+                // The one name of the ring. It hides the child text: read the values from the views, no copy.
+                // All in the name, because a state description needs API 30.
+                java.util.List<CharSequence> parts = new java.util.ArrayList<>();
+                for (TextView t : new TextView[]{overlayStatus, overlayPct, overlayEta}) {
+                    if (t.length() > 0) parts.add(t.getText());
+                }
+                info.setContentDescription(android.text.TextUtils.join(", ", parts));
             }
             @Override public boolean performAccessibilityAction(View host, int action, Bundle args) {
-                if (action == AccessibilityNodeInfoCompat.ACTION_CLICK) { toggleMinimize(); return true; }
+                if (action == AccessibilityNodeInfoCompat.ACTION_CLICK
+                        || action == (overlayMinimized ? AccessibilityNodeInfoCompat.ACTION_EXPAND
+                                : AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
+                    toggleMinimize();
+                    return true;
+                }
                 return super.performAccessibilityAction(host, action, args);
             }
         });
@@ -732,6 +752,13 @@ public final class FqrController {
         if (overlayEta != null) overlayEta.setText("");   // no time-to-finish on a stopped job
         stopPctBlink();   // K2GO-317: a failed panel must not keep the percent blinking
         setRingState(cError, false);   // red + dimmed: the job is not running
+        speakRegion(overlayPeakPct);
+    }
+
+    /** K2GO-690: the words of the panel, spoken by the one rule for progress. */
+    private void speakRegion(int percent) {
+        if (overlayStatus == null) return;
+        ProgressSpeaker.report(overlay, "map-region", dlName, overlayStatus.getText(), percent, false);
     }
 
     private void retryDownload() {
@@ -744,6 +771,7 @@ public final class FqrController {
     /** Restore the running look (live teal ring, Pause icon, "Downloading" word) out of the failed state. */
     private void clearFailed() {
         overlayFailed = false;
+        ProgressSpeaker.forget(overlay, "map-region");   // a second failure is news too
         setStopIcon(false);
         if (overlayStatus != null) overlayStatus.setText(R.string.k2go_maps_dl_title);
         setRingState(cPrimary, true);
@@ -965,6 +993,7 @@ public final class FqrController {
     private void hideOverlay() {
         if (overlay == null) return;
         stopPctBlink();            // K2GO-317: cancel the blink before overlayPct is cleared
+        ProgressSpeaker.forget(overlay, "map-region");
         overlayPeakPct = -1;       // the high-water mark is per download; a new overlay starts fresh
         ViewGroup parent = (ViewGroup) overlay.getParent();
         if (parent != null) parent.removeView(overlay);
@@ -986,8 +1015,7 @@ public final class FqrController {
     }
 
     private void buildDeleteSheet() {
-        LinearLayout sheet = new LinearLayout(themed);
-        sheet.setOrientation(LinearLayout.VERTICAL);
+        ListSheet sheet = new ListSheet(themed, DELETE_SHEET_FRACTION, dp(72));
         sheet.setBackground(rounded(cSurface, 16f, true));   // rounded top corners, flat bottom
         sheet.setElevation(dp(12));
         sheet.setPadding(dp(16), dp(16), dp(16), dp(12));   // ADFA-5027: 4dp grid
@@ -1005,11 +1033,11 @@ public final class FqrController {
         ImageView close = new ImageView(themed);
         close.setImageResource(R.drawable.ic_close_24);
         close.setColorFilter(cOnSurfaceVariant);
-        int closePad = dp(6);
+        int closePad = dp(12);
         close.setPadding(closePad, closePad, closePad, closePad);
         close.setContentDescription(activity.getString(R.string.k2go_cancel));
         close.setOnClickListener(v -> closeDeleteSheetAndTool());
-        header.addView(close, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
         sheet.addView(header);
 
         searchField = new EditText(themed);
@@ -1027,18 +1055,12 @@ public final class FqrController {
             @Override public void afterTextChanged(android.text.Editable e) { }
         });
 
-        ScrollView sv = new ScrollView(themed);
-        listContainer = new LinearLayout(themed);
-        listContainer.setOrientation(LinearLayout.VERTICAL);
-        sv.addView(listContainer);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        svlp.topMargin = dp(8);
-        sheet.addView(sv, svlp);
+        listContainer = sheet.list;
+        sheet.addList(dp(8));
 
-        // ~55% of the screen so the map stays visible + pannable above the sheet.
-        int h = Math.round(activity.getResources().getDisplayMetrics().heightPixels * DELETE_SHEET_FRACTION);
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
+        // The map stays visible + pannable above the sheet.
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.gravity = Gravity.BOTTOM;
         deleteSheet = sheet;
         activity.addContentView(deleteSheet, params);
@@ -1113,21 +1135,22 @@ public final class FqrController {
         ImageView del = new ImageView(themed);
         del.setImageResource(R.drawable.ic_delete_24);
         del.setColorFilter(cError);
-        int delPad = dp(8);
+        int delPad = dp(12);
         del.setPadding(delPad, delPad, delPad, delPad);
         del.setContentDescription(str(R.string.k2go_fqr_delete_confirm_title, r.name));
         del.setOnClickListener(v -> confirmDelete(r.name));
         if (r.name.equals(deleting)) row.setAlpha(0.38f);
         del.setEnabled(deleting == null);     // the box runs one delete at a time
-        row.addView(del, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        row.addView(del, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return row;
     }
 
     private void flyTo(Region r) {
-        if (r.b == null) return;
+        if (r.b == null || deleteSheet == null || webView.getHeight() == 0) return;
+        float covered = (float) deleteSheet.getHeight() / webView.getHeight();
         webView.evaluateJavascript(String.format(Locale.US,
                 "window.__k2goFlyTo&&window.__k2goFlyTo(%s,%s,%s,%s,%s);",
-                r.b[0], r.b[1], r.b[2], r.b[3], DELETE_SHEET_FRACTION), null);
+                r.b[0], r.b[1], r.b[2], r.b[3], covered), null);
     }
 
     private void confirmDelete(String name) {
@@ -1318,9 +1341,16 @@ public final class FqrController {
             "}}catch(e){}},true);" +
             // Native calls this to fly the map behind the list sheet to a picked region.
             "window.__k2goFlyTo=function(a,b,c,d,frac){try{var mm=document.querySelector('maps-black').map;" +
-            "var el=mm.getContainer?mm.getContainer():null;var H=el?el.clientHeight:0;" +
-            "var pb=Math.round(H*(frac||0))+40;" +   // reserve the sheet's area at the bottom
-            "mm.fitBounds([[a,b],[c,d]],{padding:{top:40,left:40,right:40,bottom:pb},duration:600});}catch(e){}};" +
+            // Use only the visible strip of the map: a landscape screen cuts it, and the sheet covers its end.
+            // The search box of the page covers its top: use the part below the box, or on its right.
+            // fitBounds does nothing when the padding does not fit, so a short strip gets a smaller margin.
+            "var el=mm.getContainer(),R=el.getBoundingClientRect(),L=40;" +
+            "var T=Math.max(0,R.top),S=Math.min(R.bottom,window.innerHeight*(1-(frac||0)));" +
+            "var g=el.querySelector('.maplibregl-ctrl-geocoder'),G=g&&g.getBoundingClientRect();" +
+            "if(G&&G.bottom>T){var below=S-G.bottom,right=G.right<R.right*0.7;" +
+            "if(below>=(right?80:40))T=G.bottom;else if(right)L=G.right-R.left+8;}" +
+            "if(S-T<40)return;var m=Math.min(40,(S-T)/6);" +
+            "mm.fitBounds([[a,b],[c,d]],{padding:{top:T-R.top+m,left:L,right:40,bottom:R.bottom-S+m},duration:600});}catch(e){}};" +
             // ADFA-5025: native pushes the existing region names here so fireExtract can reject a
             // duplicate name synchronously (see the Next handler).
             "window.__k2goSetRegions=function(arr){try{window.__k2goRegions=arr||[];}catch(e){}};" +

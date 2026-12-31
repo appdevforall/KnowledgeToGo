@@ -43,7 +43,7 @@ final class DownloadCard {
     private final String module;
     private final View card;
     private final LinearProgressIndicator bar;
-    private final TextView pct, rate, note;
+    private final TextView title, pct, rate, note;
     private final Button pause, allow;
 
     /**
@@ -55,7 +55,8 @@ final class DownloadCard {
         this.ctx = root.getContext();
         this.module = module;
         card = root.findViewById(R.id.k2go_dl_card);
-        ((TextView) root.findViewById(R.id.k2go_dl_title)).setText(titleRes);
+        title = root.findViewById(R.id.k2go_dl_title);
+        title.setText(titleRes);
         bar = root.findViewById(R.id.k2go_dl_bar);
         pct = root.findViewById(R.id.k2go_dl_pct);
         rate = root.findViewById(R.id.k2go_dl_rate);
@@ -81,6 +82,7 @@ final class DownloadCard {
     }
 
     private void render(ModuleDownloadProgress p) {
+        ProgressVoice.moduleDownload(card, module, title.getText(), p);
         boolean shown = p != null && p.isRunning() && p.isFor(module);
         card.setVisibility(shown ? View.VISIBLE : View.GONE);
         if (!shown) return;

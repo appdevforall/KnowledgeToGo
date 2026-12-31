@@ -17,7 +17,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -30,6 +29,7 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
 import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.redesign.KiwixCategories;
 import org.appdevforall.k2go.redesign.ZimItemLabel;
@@ -55,6 +55,8 @@ public final class ZimSearchList {
         void showMore();
         /** Free bytes on the phone, or 0 when not known (then every file can be picked). */
         long freeBytes();
+        /** K2GO-678: is the file on the device. Null = not asked; the row then shows no state. */
+        default org.appdevforall.k2go.installed.domain.ZimPresence presence(ZimFile file) { return null; }
     }
 
     public static void render(Context ctx, LinearLayout list, ZimSearchUiState s, Actions actions) {
@@ -189,14 +191,18 @@ public final class ZimSearchList {
     private static View fileRow(Context ctx, ZimFile f, KiwixCategories.Names names, Actions actions) {
         long free = actions.freeBytes();
         boolean fits = free <= 0 || f.bytes <= free;
-        boolean selected = actions.isSelected(f);
-        boolean enabled = fits || selected;   // a picked file that no longer fits can still be removed
+        org.appdevforall.k2go.installed.domain.ZimPresence presence = actions.presence(f);
+        boolean blocked = presence != null && !presence.canPick();   // K2GO-678: on the device already
+        boolean onDevice = presence != null
+                && presence.state() == org.appdevforall.k2go.installed.domain.ZimPresence.State.ON_DEVICE;
+        boolean selected = blocked ? onDevice : actions.isSelected(f);
+        boolean enabled = !blocked && (fits || selected);   // a picked file that no longer fits can still be removed
 
         LinearLayout content = new LinearLayout(ctx);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(ctx, 12), dp(ctx, 8), dp(ctx, 12), dp(ctx, 8));
         content.setMinimumHeight(dp(ctx, 56));
-        if (selected) content.setBackground(highlight(ctx));
+        if (selected && !blocked) content.setBackground(highlight(ctx));
 
         LinearLayout top = new LinearLayout(ctx);
         top.setOrientation(LinearLayout.HORIZONTAL);
@@ -207,17 +213,20 @@ public final class ZimSearchList {
         cb.setEnabled(enabled);
         cb.setClickable(false);
         cb.setFocusable(false);
-        cb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         top.addView(cb);
 
         LinearLayout texts = new LinearLayout(ctx);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView name = text(ctx, ZimItemLabel.of(names, f.category, f.creator, f.flavour),
                 R.style.TextAppearance_K2Go_Body, R.color.k2go_ink);
-        if (selected) name.setTypeface(name.getTypeface(), Typeface.BOLD);
+        if (selected && !blocked) name.setTypeface(name.getTypeface(), Typeface.BOLD);
         texts.addView(name);
         texts.addView(text(ctx, ZimLanguageName.of(ctx, f.lang),
                 R.style.TextAppearance_K2Go_Label, R.color.k2go_muted));
+        String state = org.appdevforall.k2go.installed.presentation.ZimPresenceText.stateLine(ctx, presence);
+        if (state != null) {
+            texts.addView(text(ctx, state, R.style.TextAppearance_K2Go_Label, R.color.k2go_muted));
+        }
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         tlp.leftMargin = dp(ctx, 8);
         top.addView(texts, tlp);
@@ -228,7 +237,7 @@ public final class ZimSearchList {
         top.addView(size);
         content.addView(top);
 
-        if (!fits) {
+        if (!fits && !blocked) {
             TextView warn = text(ctx, ctx.getString(R.string.k2go_zc_nospace,
                     ByteFormatter.humanBytes(f.bytes), ByteFormatter.humanBytes(free)),
                     R.style.TextAppearance_K2Go_Caption, R.color.k2go_amber_text);
@@ -236,16 +245,7 @@ public final class ZimSearchList {
             content.addView(warn);
         }
         if (enabled) content.setOnClickListener(v -> actions.toggle(f));
-        // The row is the control: TalkBack reads it as one check box with its state.
-        content.setAccessibilityDelegate(new View.AccessibilityDelegate() {
-            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-                super.onInitializeAccessibilityNodeInfo(host, info);
-                info.setClassName(CheckBox.class.getName());
-                info.setCheckable(true);
-                info.setChecked(selected);
-                info.setEnabled(enabled);
-            }
-        });
+        CheckRow.expose(content, cb);
         return withHairline(ctx, content);
     }
 

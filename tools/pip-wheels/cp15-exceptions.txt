@@ -1,0 +1,18 @@
+# Packages whose 32-bit (armv7l) wheel carries the ARMv6 CP15 memory barrier that hangs when a
+# 64-bit kernel emulates it (a 32-bit userland on a 64-bit kernel, the "armv8l" case; K2GO-692).
+#
+# These are NOT gaps: PyPI has a wheel for them on both aarch64 and armv7l, so PyPI serves them
+# (PyPI is the box's default index; our page is only a fallback to avoid on-device compilation).
+# We do not rebuild them barrier-free because the barrier lives in a prebuilt native binary that
+# the package bundles, not in code we compile (recompiling does not remove it). So we do NOT
+# publish these to our page; the box takes them from PyPI.
+#
+# Known limitation: on a 32-bit-userland-on-64-bit-kernel phone, PyPI's wheel keeps the CP15 hang
+# risk. This pre-dates this work and is tracked separately; the real fix is to rebuild the bundled
+# binary barrier-free, or to drop the feature that pulls the package. One package per line, the
+# PyPI project name.
+#
+# A 32-bit wheel with the CP15 barrier that is NOT listed here fails the build on purpose: do not
+# ship a hanging wheel. Add a package here only after confirming PyPI serves it and it cannot be
+# rebuilt barrier-free.
+curl-cffi

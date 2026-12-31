@@ -80,6 +80,7 @@ public class ForgejoSeedingFragment extends Fragment {
 
     private void render() {
         ForgejoSeedRepository repo = ForgejoSeedRepository.get();
+        org.appdevforall.k2go.redesign.ProgressVoice.forgejoSeed(status);
 
         if (repo.isFailed()) {
             status.setText(R.string.k2go_forgejo_seed_state_failed);
@@ -113,5 +114,11 @@ public class ForgejoSeedingFragment extends Fragment {
     public void onDestroyView() {
         main.removeCallbacks(tick);
         super.onDestroyView();
+    }
+
+    @Override
+    public void onStop() {
+        org.appdevforall.k2go.redesign.ProgressVoice.screenStops(this, "forgejo-seed");
+        super.onStop();
     }
 }

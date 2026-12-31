@@ -836,7 +836,7 @@
     <string name="k2go_edition_full">Completa</string>
     <string name="k2go_edition_basic_desc">App de leitura da Wikipedia + app de Mapas</string>
     <string name="k2go_edition_standard_desc">Básica mais a app de Cursos</string>
-    <string name="k2go_edition_full_desc">Standard mais a aplicação Livros (todas as aplicações incluídas)</string>
+    <string name="k2go_edition_full_desc">Padrão mais a aplicação Livros (todas as aplicações incluídas)</string>
     <string name="k2go_connect_hotspot_unsupported">O hotspot precisa do Android 8 ou mais recente</string>
     <string name="k2go_connect_try_wifi">Experimente antes a opção Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">A iniciar o hotspot…</string>
@@ -1544,7 +1544,6 @@
     <string name="k2go_cx_share_stop">Parar</string>
     <string name="k2go_cx_share_notif_title">A partilhar conteúdo</string>
     <string name="k2go_cx_share_channel_name">Partilha de conteúdo</string>
-    <string name="k2go_cx_toggle_group">Mostrar ou ocultar itens</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Receber por Wi-Fi</string>
     <string name="k2go_cx_receive_title">Receber conteúdo</string>
@@ -1885,6 +1884,24 @@
     <string name="adb_notif_paired_text">Toque para voltar ao K2Go</string>
     <string name="adb_toast_pair_failed">Falha no pareamento. Verifique o PIN e tente novamente.</string>
     <string name="adb_toast_pair_error">Erro: %1$s</string>
+    <string name="k2go_card_more_options">Mais opções de %1$s</string>
+    <string name="k2go_copy_field">Copiar %1$s</string>
+    <string name="terminal_handle_lock_action">Bloquear ou desbloquear o terminal</string>
+    <string name="k2go_installed_on_device">Neste dispositivo</string>
+    <string name="k2go_installed_newer_on_device">Há uma versão mais recente neste dispositivo</string>
+    <string name="k2go_installed_unknown">Não foi possível verificar o que há neste telefone.</string>
+    <string name="k2go_cx_app_incomplete">Downloads incompletos</string>
+    <string name="k2go_cx_incomplete_not_sent">Um download incompleto não pode ser partilhado nem exportado. Os outros itens continuam.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, a transferir</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, em pausa</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, a transferir (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, em pausa (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Esta atualização precisa do painel na versão %1$s ou mais recente. O aplicativo atualiza primeiro o painel.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Esta atualização precisa do painel na versão %1$s ou mais recente. A atualização do painel e esta atualização precisam de internet. Você escolheu Manter offline. Você pode permitir a internet só para estas duas atualizações.</string>
+    <string name="k2go_live_update_metered_msg">O aplicativo precisa atualizar primeiro o painel e depois este conteúdo. As duas atualizações usam esta conexão. Pode gerar custo ou esgotar seu plano de dados. Deseja continuar?</string>
+    <string name="k2go_live_update_step_fmt">Etapa %1$d de %2$d</string>
+    <string name="k2go_live_update_dash_failed">O painel não foi atualizado, então o conteúdo não foi atualizado.</string>
+    <string name="k2go_live_update_still_below_fmt">O painel ainda é anterior à versão %1$s, então o conteúdo não foi atualizado.</string>
     <string name="k2go_apk_update">Atualizar APK</string>
     <string name="k2go_apk_updating">Atualizando o APK...</string>
     <string name="k2go_apk_update_done">APK atualizado</string>

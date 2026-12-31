@@ -18,6 +18,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.checkbox.MaterialCheckBox;
 
 import org.appdevforall.k2go.R;
+import org.appdevforall.k2go.a11y.presentation.CheckRow;
+import org.appdevforall.k2go.a11y.presentation.Fold;
 import org.appdevforall.k2go.contentexchange.domain.ContentItem;
 import org.appdevforall.k2go.contentexchange.domain.GroupSelection;
 import org.appdevforall.k2go.util.ByteFormatter;
@@ -314,14 +316,12 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
             root.setLayoutParams(fullWidth(px(ctx, 16), px(ctx, 8)));
 
             checkBox = new MaterialCheckBox(ctx);
-            checkBox.setContentDescription(ctx.getString(R.string.k2go_cx_select_group));
-            // Same 40dp leading slot as the item rows, so the group box sits above the item boxes.
+            // Same 48dp leading slot as the item rows, so the group box sits above the item boxes.
             FrameLayout slot = new FrameLayout(ctx);
             FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
             clp.gravity = Gravity.CENTER;
             slot.addView(checkBox, clp);
-            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 40), -2);
-            slotLp.rightMargin = px(ctx, 4);
+            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 48), -2);
             root.addView(slot, slotLp);
 
             // Category header (Title 2). textAppearanceTitleLarge resolves to TextAppearance.K2Go.Title
@@ -329,20 +329,23 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
             // section titles. No manual bold: the K2Go title style carries its own weight, and the band
             // (fill plus teal outline) carries the grouping signal, so the header sits one coherent step
             // above the item titles.
+            // K2GO-678: the meta goes under the name, so a long group name ("Incomplete downloads", in
+            // any language and font size) gets the full width and breaks only between words.
+            LinearLayout texts = new LinearLayout(ctx);
+            texts.setOrientation(LinearLayout.VERTICAL);
             name = text(ctx, com.google.android.material.R.attr.textAppearanceTitleLarge, R.color.k2go_ink);
-            root.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+            texts.addView(name);
 
             // Group meta (item count + size): supporting Label scale. BodyMedium is not remapped and
             // would render in the stock font; LabelLarge resolves to TextAppearance.K2Go.Label (Atkinson).
             meta = text(ctx, com.google.android.material.R.attr.textAppearanceLabelLarge, R.color.k2go_muted);
-            LinearLayout.LayoutParams metaLp = new LinearLayout.LayoutParams(-2, -2);
-            metaLp.leftMargin = px(ctx, 8);
-            root.addView(meta, metaLp);
+            texts.addView(meta);
+            root.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
 
             // Accordion affordance: a chevron showing whether the group is collapsed; the whole header
             // toggles it (see the root click below). Muted so the title stays the dominant element.
             chevron = new ImageView(ctx);
-            chevron.setContentDescription(ctx.getString(R.string.k2go_cx_toggle_group));
+            chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);   // the row is the control
             chevron.setColorFilter(ContextCompat.getColor(ctx, R.color.k2go_muted));
             LinearLayout.LayoutParams chLp = new LinearLayout.LayoutParams(px(ctx, 24), px(ctx, 24));
             chLp.leftMargin = px(ctx, 8);
@@ -365,7 +368,11 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
 
         void bind(GroupRow row) {
             boundApp = row.app;
+            // At each bind: RecyclerView can drop the delegate of a row that it recycles.
+            Fold.expose(itemView, () -> !adapter.isCollapsed(boundApp));
             name.setText(row.name);
+            checkBox.setContentDescription(android.text.TextUtils.join(", ", new CharSequence[]{
+                    row.name, checkBox.getContext().getString(R.string.k2go_cx_select_group)}));
             meta.setText(row.meta);
             // An empty group gets a disabled box, not a live control that does nothing when tapped.
             checkBox.setEnabled(row.selectable);
@@ -404,8 +411,7 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
             FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
             clp.gravity = Gravity.CENTER;
             slot.addView(checkBox, clp);
-            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 40), -2);
-            slotLp.rightMargin = px(ctx, 4);
+            LinearLayout.LayoutParams slotLp = new LinearLayout.LayoutParams(px(ctx, 48), -2);
             row.addView(slot, slotLp);
 
             // Item title, one step below the group header. textAppearanceTitleMedium is NOT remapped to
@@ -431,10 +437,12 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
         }
 
         void bind(ItemRow row) {
+            // At each bind: RecyclerView can drop the delegate of a row that it recycles.
+            CheckRow.expose(itemView, checkBox);
             ContentItem item = row.item;
             boundId = item.selectionId();
             title.setText(item.title().isEmpty() ? item.localRef() : item.title());
-            size.setText(ByteFormatter.humanBytes(item.bytes()));
+            size.setText(sizeText(size.getContext(), item));
             checkBox.setChecked(selection.isSelected(boundId));
         }
     }
@@ -450,6 +458,27 @@ public final class ContentManagerAdapter extends RecyclerView.Adapter<RecyclerVi
 
         void bind(EmptyRow row) {
             tv.setText(row.text);
+        }
+    }
+    /** K2GO-678: an incomplete download says if a download still holds it; a delete stops that download. */
+    static String sizeText(android.content.Context ctx, ContentItem item) {
+        String bytes = ByteFormatter.humanBytes(item.bytes());
+        if (item.isComplete()) return bytes;
+        // aria2 reserves the full size at the start, so the size alone does not say how much is done
+        int p = item.percent();
+        String done = p >= 0 && p <= 100
+                ? java.text.NumberFormat.getPercentInstance(ctx.getResources().getConfiguration().getLocales().get(0))
+                        .format(p / 100.0)
+                : null;
+        switch (item.kind()) {   // the dash-node job phases; any other (error, none) is a stopped file
+            case "queued": case "downloading": case "indexing": case "processing":
+                return done == null ? ctx.getString(R.string.k2go_cx_incomplete_downloading, bytes)
+                        : ctx.getString(R.string.k2go_cx_incomplete_downloading_pct, bytes, done);
+            case "paused":
+                return done == null ? ctx.getString(R.string.k2go_cx_incomplete_paused, bytes)
+                        : ctx.getString(R.string.k2go_cx_incomplete_paused_pct, bytes, done);
+            default:
+                return bytes;
         }
     }
 }

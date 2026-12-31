@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center_vertical"
-                android:minHeight="40dp"
+                android:minHeight="48dp"
                 android:orientation="horizontal">
 
                 <View
@@ -76,7 +76,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:minHeight="40dp"
+                    android:minHeight="48dp"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
                     android:textColor="@color/k2go_teal"

@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:text="@string/ota_status_downloading"
         android:textColor="@color/dash_text_primary"
-        android:textSize="15sp"
+        android:textAppearance="@style/TextAppearance.K2Go.Body"
         android:layout_marginBottom="12dp" />
 
     <ProgressBar
@@ -36,7 +36,7 @@
         android:gravity="end"
         android:text=""
         android:textColor="@color/dash_text_secondary"
-        android:textSize="12sp"
+        android:textAppearance="@style/TextAppearance.K2Go.Caption"
         android:layout_marginTop="6dp"
         android:visibility="gone" />
 

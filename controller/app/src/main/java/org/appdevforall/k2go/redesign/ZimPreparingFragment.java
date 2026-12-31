@@ -102,6 +102,7 @@ public class ZimPreparingFragment extends Fragment {
         // purge clears them together now, but a snapshot read mid-purge could still see a mismatch —
         // clamping here means the loop below can never index past any array (ADFA-4893, defense in depth).
         int n = Math.min(labels.length, Math.min(bytes.length, status.length));
+        ProgressVoice.zim(bar);
         if (n == 0) { dlControls.render(); return; }
 
         // Byte figures for the "X of Y · N of M" detail line; the bar percent comes from the single
@@ -193,5 +194,11 @@ public class ZimPreparingFragment extends Fragment {
     public void onDestroyView() {
         ZimDownloadService.clearListener(onUpdate);
         super.onDestroyView();
+    }
+
+    @Override
+    public void onStop() {
+        ProgressVoice.screenStops(this, "zim");
+        super.onStop();
     }
 }

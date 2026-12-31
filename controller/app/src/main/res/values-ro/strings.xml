@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Oprește</string>
     <string name="k2go_cx_share_notif_title">Se partajează conținutul</string>
     <string name="k2go_cx_share_channel_name">Partajarea conținutului</string>
-    <string name="k2go_cx_toggle_group">Afișați sau ascundeți elementele</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Primește prin Wi-Fi</string>
     <string name="k2go_cx_receive_title">Primește conținut</string>
@@ -1806,6 +1805,24 @@
     <string name="adb_notif_paired_text">Atingeți pentru a reveni la K2Go</string>
     <string name="adb_toast_pair_failed">Asocierea nu a reușit. Verificați codul PIN și încercați din nou.</string>
     <string name="adb_toast_pair_error">Eroare: %1$s</string>
+    <string name="k2go_card_more_options">Mai multe opțiuni pentru %1$s</string>
+    <string name="k2go_copy_field">Copiază %1$s</string>
+    <string name="terminal_handle_lock_action">Blochează sau deblochează terminalul</string>
+    <string name="k2go_installed_on_device">Pe acest dispozitiv</string>
+    <string name="k2go_installed_newer_on_device">Pe acest dispozitiv este o versiune mai nouă</string>
+    <string name="k2go_installed_unknown">Nu s-a putut verifica ce este pe acest telefon.</string>
+    <string name="k2go_cx_app_incomplete">Descărcări incomplete</string>
+    <string name="k2go_cx_incomplete_not_sent">O descărcare incompletă nu poate fi partajată sau exportată. Celelalte elemente continuă.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, se descarcă</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, întrerupt</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, se descarcă (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, întrerupt (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Această actualizare necesită panoul în versiunea %1$s sau mai nouă. Aplicația actualizează mai întâi panoul.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Această actualizare necesită panoul în versiunea %1$s sau mai nouă. Actualizarea panoului și această actualizare au nevoie de internet. Ai ales Păstrează offline. Poți permite internetul doar pentru aceste două actualizări.</string>
+    <string name="k2go_live_update_metered_msg">Aplicația trebuie să actualizeze mai întâi panoul, apoi acest conținut. Ambele actualizări folosesc această conexiune. Poate costa bani sau poate consuma planul tău de date. Vrei să continui?</string>
+    <string name="k2go_live_update_step_fmt">Pasul %1$d din %2$d</string>
+    <string name="k2go_live_update_dash_failed">Panoul nu s-a actualizat, așa că nici conținutul nu s-a actualizat.</string>
+    <string name="k2go_live_update_still_below_fmt">Panoul este încă mai vechi decât versiunea %1$s, așa că conținutul nu s-a actualizat.</string>
     <string name="k2go_apk_update">Actualizează APK</string>
     <string name="k2go_apk_updating">Se actualizează APK...</string>
     <string name="k2go_apk_update_done">APK actualizat</string>

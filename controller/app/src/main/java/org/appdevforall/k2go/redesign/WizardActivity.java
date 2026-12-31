@@ -100,6 +100,7 @@ public class WizardActivity extends AppCompatActivity {
         // is no system and none on the way. The permissions check was doing all the work.
         else if (allPermsGranted()) step = 3;
         title = findViewById(R.id.wiz_title);
+        WizardHelpButton.keepClear(title);   // K2GO-697: the help icon never covers the title
         subtitle = findViewById(R.id.wiz_subtitle);
         primary = findViewById(R.id.wiz_primary);
         welcome = findViewById(R.id.wiz_welcome);

@@ -340,6 +340,7 @@ public class SettingsSubFragment extends Fragment {
         toggleRow.addView(tcol);
         final MaterialSwitch sw = new MaterialSwitch(ctx);
         sw.setMinimumHeight(0);
+        sw.setContentDescription(getString(R.string.setup_dns));
         toggleRow.addView(sw, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout.LayoutParams trlp = new LinearLayout.LayoutParams(-1, -2);
         trlp.topMargin = SettingsUi.dp(ctx, 8);
@@ -530,6 +531,7 @@ public class SettingsSubFragment extends Fragment {
                 new LinearLayout.LayoutParams(0, -2, 1f));
         final MaterialSwitch sw = new MaterialSwitch(ctx);
         sw.setMinimumHeight(0);
+        sw.setContentDescription(getString(R.string.k2go_auth_reminder_switch));
         sw.setChecked(!store.isOff());
         final boolean[] reverting = {false};
         sw.setOnCheckedChangeListener((b, on) -> {
@@ -588,6 +590,7 @@ public class SettingsSubFragment extends Fragment {
 
         TextView chev = new TextView(ctx);
         chev.setText("›");
+        chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         chev.setTextSize(18);
         chev.setTextColor(ContextCompat.getColor(ctx, R.color.k2go_muted));
         row.addView(chev);
@@ -689,6 +692,7 @@ public class SettingsSubFragment extends Fragment {
                 new LinearLayout.LayoutParams(0, -2, 1f));
         final MaterialSwitch sw = new MaterialSwitch(ctx);
         sw.setMinimumHeight(0);
+        sw.setContentDescription(getString(R.string.k2go_hotspot_custom_toggle));
         toggleRow.addView(sw, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout.LayoutParams trlp = new LinearLayout.LayoutParams(-1, -2);
         trlp.topMargin = SettingsUi.dp(ctx, 16);

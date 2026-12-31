@@ -34,7 +34,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -152,8 +151,7 @@ public final class KiwixManageController {
     }
 
     private void buildSheet() {
-        LinearLayout sheet = new LinearLayout(themed);
-        sheet.setOrientation(LinearLayout.VERTICAL);
+        ListSheet sheet = new ListSheet(themed, SHEET_FRACTION, dp(72));
         sheet.setBackground(rounded(cSurface, 16f, true));   // rounded top, flat bottom
         sheet.setElevation(dp(12));
         sheet.setPadding(dp(16), dp(16), dp(16), dp(12));   // ADFA-5027: 4dp grid
@@ -169,11 +167,11 @@ public final class KiwixManageController {
         ImageView close = new ImageView(themed);
         close.setImageResource(R.drawable.ic_close_24);
         close.setColorFilter(cOnSurfaceVariant);
-        int closePad = dp(6);
+        int closePad = dp(12);
         close.setPadding(closePad, closePad, closePad, closePad);
         close.setContentDescription(activity.getString(android.R.string.cancel));
         close.setOnClickListener(v -> hideSheet());
-        header.addView(close, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
         sheet.addView(header);
 
         searchField = new EditText(themed);
@@ -191,14 +189,8 @@ public final class KiwixManageController {
             @Override public void afterTextChanged(android.text.Editable e) { }
         });
 
-        ScrollView sv = new ScrollView(themed);
-        listContainer = new LinearLayout(themed);
-        listContainer.setOrientation(LinearLayout.VERTICAL);
-        sv.addView(listContainer);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        svlp.topMargin = dp(8);
-        sheet.addView(sv, svlp);
+        listContainer = sheet.list;
+        sheet.addList(dp(8));
 
         // Pinned footer: jump to the Wikipedia & ZIM content screen (adding lives there, not here).
         MaterialButton more = new MaterialButton(themed);
@@ -215,8 +207,8 @@ public final class KiwixManageController {
         mlp.topMargin = dp(8);
         sheet.addView(more, mlp);
 
-        int h = Math.round(activity.getResources().getDisplayMetrics().heightPixels * SHEET_FRACTION);
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.gravity = Gravity.BOTTOM;
         deleteSheet = sheet;
         activity.addContentView(deleteSheet, params);
@@ -283,11 +275,11 @@ public final class KiwixManageController {
         ImageView del = new ImageView(themed);
         del.setImageResource(R.drawable.ic_delete_24);
         del.setColorFilter(cError);
-        int delPad = dp(8);
+        int delPad = dp(12);
         del.setPadding(delPad, delPad, delPad, delPad);
         del.setContentDescription(activity.getString(R.string.k2go_zim_delete_confirm_title, prettyName(name)));
         del.setOnClickListener(v -> confirmDelete(name));
-        row.addView(del, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        row.addView(del, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return row;
     }
 

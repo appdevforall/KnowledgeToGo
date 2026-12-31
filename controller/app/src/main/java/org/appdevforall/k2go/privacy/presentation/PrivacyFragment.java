@@ -148,6 +148,7 @@ public class PrivacyFragment extends Fragment {
 
         MaterialSwitch toggle = new MaterialSwitch(ctx);
         toggle.setMinimumHeight(0);
+        toggle.setContentDescription(serviceName(sw.service()));
         toggle.setChecked(sw.outbound());
         toggle.setEnabled(!locked && !keptOffline);
         if (keptOffline) {

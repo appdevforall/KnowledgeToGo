@@ -758,7 +758,7 @@
     <string name="k2go_edition_full">フル</string>
     <string name="k2go_edition_basic_desc">Wikipedia リーダーアプリ + 地図アプリ</string>
     <string name="k2go_edition_standard_desc">ベーシックにコースアプリを追加</string>
-    <string name="k2go_edition_full_desc">Standard に加えて Books アプリ（すべてのアプリを含む）</string>
+    <string name="k2go_edition_full_desc">スタンダードに書籍アプリを追加（すべてのアプリを含む）</string>
     <string name="k2go_connect_hotspot_unsupported">ホットスポットには Android 8 以降が必要です</string>
     <string name="k2go_connect_try_wifi">代わりに Wi-Fi オプションをお試しください。</string>
     <string name="k2go_connect_starting_hotspot">ホットスポットを開始中…</string>
@@ -1466,7 +1466,6 @@
     <string name="k2go_cx_share_stop">停止</string>
     <string name="k2go_cx_share_notif_title">コンテンツを共有中</string>
     <string name="k2go_cx_share_channel_name">コンテンツ共有</string>
-    <string name="k2go_cx_toggle_group">項目を表示または非表示</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi で受信</string>
     <string name="k2go_cx_receive_title">コンテンツを受信</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">タップして K2Go に戻る</string>
     <string name="adb_toast_pair_failed">ペア設定に失敗しました。PIN を確認して、もう一度お試しください。</string>
     <string name="adb_toast_pair_error">エラー: %1$s</string>
+    <string name="k2go_card_more_options">%1$sのその他のオプション</string>
+    <string name="k2go_copy_field">%1$sをコピー</string>
+    <string name="terminal_handle_lock_action">ターミナルをロックまたはロック解除</string>
+    <string name="k2go_installed_on_device">このデバイスにあります</string>
+    <string name="k2go_installed_newer_on_device">このデバイスに新しいバージョンがあります</string>
+    <string name="k2go_installed_unknown">このスマートフォンの内容を確認できませんでした。</string>
+    <string name="k2go_cx_app_incomplete">未完了のダウンロード</string>
+    <string name="k2go_cx_incomplete_not_sent">未完了のダウンロードは共有もエクスポートもできません。ほかの項目は続行します。</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s、ダウンロード中</string>
+    <string name="k2go_cx_incomplete_paused">%1$s、一時停止中</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s、ダウンロード中（%2$s）</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s、一時停止中（%2$s）</string>
+    <string name="k2go_live_update_needs_dash_fmt">この更新にはダッシュボードのバージョン %1$s 以降が必要です。アプリは先にダッシュボードを更新します。</string>
+    <string name="k2go_live_update_offline_msg_fmt">この更新にはダッシュボードのバージョン %1$s 以降が必要です。ダッシュボードの更新とこの更新にはインターネットが必要です。「オフラインのまま」を選択しています。この2つの更新に限りインターネットを許可できます。</string>
+    <string name="k2go_live_update_metered_msg">アプリは先にダッシュボードを更新し、次にこのコンテンツを更新する必要があります。どちらの更新もこの接続を使用します。料金がかかったり、データ容量を使い切ったりする場合があります。続行しますか？</string>
+    <string name="k2go_live_update_step_fmt">ステップ %1$d/%2$d</string>
+    <string name="k2go_live_update_dash_failed">ダッシュボードが更新されなかったため、コンテンツは更新されませんでした。</string>
+    <string name="k2go_live_update_still_below_fmt">ダッシュボードがまだバージョン %1$s より古いため、コンテンツは更新されませんでした。</string>
     <string name="k2go_apk_update">APK を更新</string>
     <string name="k2go_apk_updating">APK を更新しています...</string>
     <string name="k2go_apk_update_done">APK を更新しました</string>

@@ -758,7 +758,7 @@
     <string name="k2go_edition_full">完整版</string>
     <string name="k2go_edition_basic_desc">Wikipedia 阅读器应用 + 地图应用</string>
     <string name="k2go_edition_standard_desc">基础版加课程应用</string>
-    <string name="k2go_edition_full_desc">Standard 加上图书应用（包含所有应用）</string>
+    <string name="k2go_edition_full_desc">标准版加上图书应用（包含所有应用）</string>
     <string name="k2go_connect_hotspot_unsupported">热点需要 Android 8 或更高版本</string>
     <string name="k2go_connect_try_wifi">请改用 Wi-Fi 选项。</string>
     <string name="k2go_connect_starting_hotspot">正在启动热点…</string>
@@ -1466,7 +1466,6 @@
     <string name="k2go_cx_share_stop">停止</string>
     <string name="k2go_cx_share_notif_title">正在共享内容</string>
     <string name="k2go_cx_share_channel_name">内容共享</string>
-    <string name="k2go_cx_toggle_group">显示或隐藏项目</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">通过 Wi-Fi 接收</string>
     <string name="k2go_cx_receive_title">接收内容</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">点按即可返回 K2Go</string>
     <string name="adb_toast_pair_failed">配对失败。请检查 PIN 码后重试。</string>
     <string name="adb_toast_pair_error">错误：%1$s</string>
+    <string name="k2go_card_more_options">%1$s的更多选项</string>
+    <string name="k2go_copy_field">复制%1$s</string>
+    <string name="terminal_handle_lock_action">锁定或解锁终端</string>
+    <string name="k2go_installed_on_device">在此设备上</string>
+    <string name="k2go_installed_newer_on_device">此设备上有更新的版本</string>
+    <string name="k2go_installed_unknown">无法检查此手机上有哪些内容。</string>
+    <string name="k2go_cx_app_incomplete">未完成的下载</string>
+    <string name="k2go_cx_incomplete_not_sent">未完成的下载无法共享或导出。其他项目继续。</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s，正在下载</string>
+    <string name="k2go_cx_incomplete_paused">%1$s，已暂停</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s，正在下载（%2$s）</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s，已暂停（%2$s）</string>
+    <string name="k2go_live_update_needs_dash_fmt">此更新需要仪表板版本 %1$s 或更高。应用会先更新仪表板。</string>
+    <string name="k2go_live_update_offline_msg_fmt">此更新需要仪表板版本 %1$s 或更高。仪表板更新和此更新都需要联网。你选择了“保持离线”。你可以仅为这两项更新允许联网。</string>
+    <string name="k2go_live_update_metered_msg">应用必须先更新仪表板，然后更新此内容。两项更新都会使用此网络连接，可能产生费用或用完你的流量套餐。要继续吗？</string>
+    <string name="k2go_live_update_step_fmt">第 %1$d 步，共 %2$d 步</string>
+    <string name="k2go_live_update_dash_failed">仪表板未更新，因此内容未更新。</string>
+    <string name="k2go_live_update_still_below_fmt">仪表板仍旧低于版本 %1$s，因此内容未更新。</string>
     <string name="k2go_apk_update">更新 APK</string>
     <string name="k2go_apk_updating">正在更新 APK...</string>
     <string name="k2go_apk_update_done">APK 已更新</string>

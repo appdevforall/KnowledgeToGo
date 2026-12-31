@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">Повна</string>
     <string name="k2go_edition_basic_desc">Застосунок для читання Wikipedia + застосунок Карти</string>
     <string name="k2go_edition_standard_desc">Базова плюс застосунок Курси</string>
-    <string name="k2go_edition_full_desc">Standard плюс застосунок «Книги» (усі застосунки включені)</string>
+    <string name="k2go_edition_full_desc">Стандартна плюс застосунок «Книги» (усі застосунки включені)</string>
     <string name="k2go_connect_hotspot_unsupported">Для точки доступу потрібен Android 8 або новіший</string>
     <string name="k2go_connect_try_wifi">Спробуйте натомість варіант Wi-Fi.</string>
     <string name="k2go_connect_starting_hotspot">Запуск точки доступу…</string>
@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">Зупинити</string>
     <string name="k2go_cx_share_notif_title">Надсилання вмісту</string>
     <string name="k2go_cx_share_channel_name">Обмін вмістом</string>
-    <string name="k2go_cx_toggle_group">Показати або сховати елементи</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Отримати через Wi-Fi</string>
     <string name="k2go_cx_receive_title">Отримання контенту</string>
@@ -1807,6 +1806,24 @@
     <string name="adb_notif_paired_text">Торкніться, щоб повернутися до K2Go</string>
     <string name="adb_toast_pair_failed">Не вдалося виконати сполучення. Перевірте PIN-код і спробуйте ще раз.</string>
     <string name="adb_toast_pair_error">Помилка: %1$s</string>
+    <string name="k2go_card_more_options">Більше опцій: %1$s</string>
+    <string name="k2go_copy_field">Копіювати: %1$s</string>
+    <string name="terminal_handle_lock_action">Заблокувати або розблокувати термінал</string>
+    <string name="k2go_installed_on_device">На цьому пристрої</string>
+    <string name="k2go_installed_newer_on_device">На цьому пристрої є новіша версія</string>
+    <string name="k2go_installed_unknown">Не вдалося перевірити, що є на цьому телефоні.</string>
+    <string name="k2go_cx_app_incomplete">Незавершені завантаження</string>
+    <string name="k2go_cx_incomplete_not_sent">Незавершене завантаження не можна поширити чи експортувати. Інші елементи продовжуються.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, завантажується</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, призупинено</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, завантажується (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, призупинено (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Для цього оновлення потрібна панель версії %1$s або новішої. Спочатку застосунок оновить панель.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Для цього оновлення потрібна панель версії %1$s або новішої. Для оновлення панелі та цього оновлення потрібен інтернет. Ви вибрали «Залишити офлайн». Можна дозволити інтернет лише для цих двох оновлень.</string>
+    <string name="k2go_live_update_metered_msg">Спочатку застосунок має оновити панель, потім цей вміст. Обидва оновлення використовують це з’єднання. Це може коштувати грошей або витратити ваш пакет даних. Продовжити?</string>
+    <string name="k2go_live_update_step_fmt">Крок %1$d з %2$d</string>
+    <string name="k2go_live_update_dash_failed">Панель не оновилася, тому вміст не оновлено.</string>
+    <string name="k2go_live_update_still_below_fmt">Панель усе ще старіша за версію %1$s, тому вміст не оновлено.</string>
     <string name="k2go_apk_update">Оновити APK</string>
     <string name="k2go_apk_updating">Оновлення APK...</string>
     <string name="k2go_apk_update_done">APK оновлено</string>

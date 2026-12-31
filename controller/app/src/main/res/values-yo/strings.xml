@@ -777,7 +777,7 @@
     <string name="k2go_edition_full">Pípé</string>
     <string name="k2go_edition_basic_desc">Áàpù olùkàwé Wikipedia + áàpù Máàpù</string>
     <string name="k2go_edition_standard_desc">Ìpìlẹ̀ pẹ̀lú áàpù Àwọn Ẹ̀kọ́</string>
-    <string name="k2go_edition_full_desc">Standard àti ìṣàmúlò Àwọn Ìwé (gbogbo àwọn ìṣàmúlò wà nínú rẹ̀)</string>
+    <string name="k2go_edition_full_desc">Ọ̀pá-ìwọ̀n àti ìṣàmúlò Àwọn Ìwé (gbogbo àwọn ìṣàmúlò wà nínú rẹ̀)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot nílò Android 8 tàbí tuntun jù</string>
     <string name="k2go_connect_try_wifi">Gbìyànjú àṣàyàn Wi-Fi dípò rẹ̀.</string>
     <string name="k2go_connect_starting_hotspot">Ń bẹ̀rẹ̀ hotspot…</string>
@@ -1485,7 +1485,6 @@
     <string name="k2go_cx_share_stop">Dúró</string>
     <string name="k2go_cx_share_notif_title">ń pín àkóónú</string>
     <string name="k2go_cx_share_channel_name">Pínpín àkóónú</string>
-    <string name="k2go_cx_toggle_group">Fi han tabi fi awọn nkan pamọ</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Gbà nípasẹ̀ Wi-Fi</string>
     <string name="k2go_cx_receive_title">Gbà àkóónú</string>
@@ -1824,6 +1823,24 @@
     <string name="adb_notif_paired_text">Tẹ̀ láti padà sí K2Go</string>
     <string name="adb_toast_pair_failed">Ìsopọ̀ kùnà. Ṣàyẹ̀wò PIN kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</string>
     <string name="adb_toast_pair_error">Àṣìṣe: %1$s</string>
+    <string name="k2go_card_more_options">Àṣàyàn síi fún %1$s</string>
+    <string name="k2go_copy_field">Ṣe àdàkọ %1$s</string>
+    <string name="terminal_handle_lock_action">Ti Terminal tàbí ṣí i</string>
+    <string name="k2go_installed_on_device">Lórí ẹ̀rọ yìí</string>
+    <string name="k2go_installed_newer_on_device">Ẹ̀dà tuntun wà lórí ẹ̀rọ yìí</string>
+    <string name="k2go_installed_unknown">Kò ṣeé ṣe láti ṣàyẹ̀wò ohun tó wà lórí fóònù yìí.</string>
+    <string name="k2go_cx_app_incomplete">Àwọn ìgbàsílẹ̀ tí kò parí</string>
+    <string name="k2go_cx_incomplete_not_sent">Ìgbàsílẹ̀ tí kò parí kò ṣeé pín tàbí kó jáde. Àwọn nǹkan yòókù ń bá a lọ.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ó ń gbàsílẹ̀</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, ó ti dúró díẹ̀</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ó ń gbàsílẹ̀ (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, ó ti dúró díẹ̀ (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Àtúnṣe yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ. Ohun èlò náà máa kọ́kọ́ ṣe àtúnṣe dashboard.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Àtúnṣe yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ. Àtúnṣe dashboard àti àtúnṣe yìí nílò íńtánẹ́ẹ̀tì. O yan Pa á mọ́ àìsí-íńtánẹ́ẹ̀tì. O lè fún íńtánẹ́ẹ̀tì láàyè fún àwọn àtúnṣe méjèèjì yìí nìkan.</string>
+    <string name="k2go_live_update_metered_msg">Ohun èlò náà gbọ́dọ̀ kọ́kọ́ ṣe àtúnṣe dashboard, lẹ́yìn náà àkóónú yìí. Àwọn àtúnṣe méjèèjì ń lo ìsopọ̀ yìí. Ó lè mú ìnáwó wá tàbí kó run data rẹ. Ṣé o fẹ́ tẹ̀síwájú?</string>
+    <string name="k2go_live_update_step_fmt">Ìgbésẹ̀ %1$d nínú %2$d</string>
+    <string name="k2go_live_update_dash_failed">Dashboard kò ṣe àtúnṣe, nítorí náà àkóónú kò ṣe àtúnṣe.</string>
+    <string name="k2go_live_update_still_below_fmt">Dashboard ṣì jẹ́ àtijọ́ ju ẹ̀yà %1$s lọ, nítorí náà àkóónú kò ṣe àtúnṣe.</string>
     <string name="k2go_apk_update">Ṣe ìmúdójúìwọn APK</string>
     <string name="k2go_apk_updating">Ń ṣe ìmúdójúìwọn APK...</string>
     <string name="k2go_apk_update_done">A ṣe ìmúdójúìwọn APK</string>

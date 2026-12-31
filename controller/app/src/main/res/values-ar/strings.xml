@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">كامل</string>
     <string name="k2go_edition_basic_desc">تطبيق قارئ Wikipedia + تطبيق الخرائط</string>
     <string name="k2go_edition_standard_desc">الأساسي بالإضافة إلى تطبيق الدورات</string>
-    <string name="k2go_edition_full_desc">Standard بالإضافة إلى تطبيق الكتب (جميع التطبيقات مضمّنة)</string>
+    <string name="k2go_edition_full_desc">قياسي بالإضافة إلى تطبيق الكتب (جميع التطبيقات مضمّنة)</string>
     <string name="k2go_connect_hotspot_unsupported">تتطلّب نقطة الاتصال Android 8 أو أحدث</string>
     <string name="k2go_connect_try_wifi">جرّب خيار Wi-Fi بدلًا من ذلك.</string>
     <string name="k2go_connect_starting_hotspot">جارٍ بدء نقطة الاتصال…</string>
@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">إيقاف</string>
     <string name="k2go_cx_share_notif_title">جارٍ مشاركة المحتوى</string>
     <string name="k2go_cx_share_channel_name">مشاركة المحتوى</string>
-    <string name="k2go_cx_toggle_group">إظهار أو إخفاء العناصر</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">الاستلام عبر Wi-Fi</string>
     <string name="k2go_cx_receive_title">استلام المحتوى</string>
@@ -1809,6 +1808,24 @@
     <string name="adb_notif_paired_text">انقر للعودة إلى K2Go</string>
     <string name="adb_toast_pair_failed">فشل الاقتران. تحقق من رمز PIN وحاول مرة أخرى.</string>
     <string name="adb_toast_pair_error">خطأ: %1$s</string>
+    <string name="k2go_card_more_options">المزيد من الخيارات لـ %1$s</string>
+    <string name="k2go_copy_field">نسخ %1$s</string>
+    <string name="terminal_handle_lock_action">قفل الطرفية أو فتح قفلها</string>
+    <string name="k2go_installed_on_device">على هذا الجهاز</string>
+    <string name="k2go_installed_newer_on_device">يوجد إصدار أحدث على هذا الجهاز</string>
+    <string name="k2go_installed_unknown">تعذّر التحقق مما يوجد على هذا الهاتف.</string>
+    <string name="k2go_cx_app_incomplete">تنزيلات غير مكتملة</string>
+    <string name="k2go_cx_incomplete_not_sent">لا يمكن مشاركة تنزيل غير مكتمل أو تصديره. تستمر العناصر الأخرى.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s، قيد التنزيل</string>
+    <string name="k2go_cx_incomplete_paused">%1$s، متوقف مؤقتًا</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s، قيد التنزيل (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s، متوقف مؤقتًا (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">هذا التحديث يحتاج إلى الإصدار %1$s أو أحدث من لوحة التحكم. يقوم التطبيق بتحديث لوحة التحكم أولاً.</string>
+    <string name="k2go_live_update_offline_msg_fmt">هذا التحديث يحتاج إلى الإصدار %1$s أو أحدث من لوحة التحكم. تحديث لوحة التحكم وهذا التحديث يحتاجان إلى الإنترنت. اخترت «الإبقاء دون اتصال». يمكنك السماح بالإنترنت لهذين التحديثين فقط.</string>
+    <string name="k2go_live_update_metered_msg">يجب على التطبيق تحديث لوحة التحكم أولاً، ثم هذا المحتوى. يستخدم التحديثان هذا الاتصال، وقد يزيد ذلك التكلفة أو يستهلك باقة بياناتك. هل تريد المتابعة؟</string>
+    <string name="k2go_live_update_step_fmt">الخطوة %1$d من %2$d</string>
+    <string name="k2go_live_update_dash_failed">لم يتم تحديث لوحة التحكم، لذلك لم يتم تحديث المحتوى.</string>
+    <string name="k2go_live_update_still_below_fmt">لوحة التحكم ما زالت أقدم من الإصدار %1$s، لذلك لم يتم تحديث المحتوى.</string>
     <string name="k2go_apk_update">تحديث APK</string>
     <string name="k2go_apk_updating">جارٍ تحديث APK...</string>
     <string name="k2go_apk_update_done">تم تحديث APK</string>

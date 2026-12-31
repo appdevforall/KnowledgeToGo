@@ -757,7 +757,7 @@
     <string name="k2go_edition_full">کامل</string>
     <string name="k2go_edition_basic_desc">برنامه خواننده Wikipedia + برنامه نقشه‌ها</string>
     <string name="k2go_edition_standard_desc">نسخه پایه به‌همراه برنامه دوره‌ها</string>
-    <string name="k2go_edition_full_desc">Standard به‌علاوهٔ برنامهٔ کتاب‌ها (همهٔ برنامه‌ها گنجانده شده)</string>
+    <string name="k2go_edition_full_desc">استاندارد به‌علاوهٔ برنامهٔ کتاب‌ها (همهٔ برنامه‌ها گنجانده شده)</string>
     <string name="k2go_connect_hotspot_unsupported">هات‌اسپات به Android 8 یا جدیدتر نیاز دارد</string>
     <string name="k2go_connect_try_wifi">به‌جای آن گزینه Wi-Fi را امتحان کنید.</string>
     <string name="k2go_connect_starting_hotspot">در حال شروع هات‌اسپات…</string>
@@ -1465,7 +1465,6 @@
     <string name="k2go_cx_share_stop">توقف</string>
     <string name="k2go_cx_share_notif_title">در حال اشتراک‌گذاری محتوا</string>
     <string name="k2go_cx_share_channel_name">اشتراک‌گذاری محتوا</string>
-    <string name="k2go_cx_toggle_group">نمایش یا پنهان کردن موارد</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">دریافت از طریق Wi-Fi</string>
     <string name="k2go_cx_receive_title">دریافت محتوا</string>
@@ -1805,6 +1804,24 @@
     <string name="adb_notif_paired_text">برای بازگشت به K2Go ضربه بزنید</string>
     <string name="adb_toast_pair_failed">جفت‌سازی ناموفق بود. PIN را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="adb_toast_pair_error">خطا: %1$s</string>
+    <string name="k2go_card_more_options">گزینه‌های بیشتر برای %1$s</string>
+    <string name="k2go_copy_field">کپی %1$s</string>
+    <string name="terminal_handle_lock_action">قفل کردن یا باز کردن قفل Terminal</string>
+    <string name="k2go_installed_on_device">روی این دستگاه</string>
+    <string name="k2go_installed_newer_on_device">نسخهٔ جدیدتری روی این دستگاه است</string>
+    <string name="k2go_installed_unknown">بررسی محتوای این تلفن ممکن نشد.</string>
+    <string name="k2go_cx_app_incomplete">بارگیری‌های ناتمام</string>
+    <string name="k2go_cx_incomplete_not_sent">بارگیری ناتمام را نمی‌توان هم‌رسانی یا صادر کرد. موارد دیگر ادامه می‌یابند.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s، در حال بارگیری</string>
+    <string name="k2go_cx_incomplete_paused">%1$s، مکث‌شده</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s، در حال بارگیری (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s، مکث‌شده (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">این به‌روزرسانی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد. برنامه ابتدا داشبورد را به‌روزرسانی می‌کند.</string>
+    <string name="k2go_live_update_offline_msg_fmt">این به‌روزرسانی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد. به‌روزرسانی داشبورد و این به‌روزرسانی به اینترنت نیاز دارند. شما «آفلاین بماند» را انتخاب کرده‌اید. می‌توانید اینترنت را فقط برای همین دو به‌روزرسانی مجاز کنید.</string>
+    <string name="k2go_live_update_metered_msg">برنامه باید ابتدا داشبورد و سپس این محتوا را به‌روزرسانی کند. هر دو به‌روزرسانی از این اتصال استفاده می‌کنند. ممکن است هزینه داشته باشد یا بستهٔ داده شما را تمام کند. می‌خواهید ادامه دهید؟</string>
+    <string name="k2go_live_update_step_fmt">مرحلهٔ %1$d از %2$d</string>
+    <string name="k2go_live_update_dash_failed">داشبورد به‌روزرسانی نشد، بنابراین محتوا به‌روزرسانی نشد.</string>
+    <string name="k2go_live_update_still_below_fmt">داشبورد هنوز قدیمی‌تر از نسخهٔ %1$s است، بنابراین محتوا به‌روزرسانی نشد.</string>
     <string name="k2go_apk_update">به‌روزرسانی APK</string>
     <string name="k2go_apk_updating">در حال به‌روزرسانی APK...</string>
     <string name="k2go_apk_update_done">APK به‌روزرسانی شد</string>

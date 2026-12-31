@@ -770,7 +770,7 @@
     <string name="k2go_edition_full">ફુલ</string>
     <string name="k2go_edition_basic_desc">Wikipedia રીડર ઍપ + Maps ઍપ</string>
     <string name="k2go_edition_standard_desc">બેઝિક ઉપરાંત Courses ઍપ</string>
-    <string name="k2go_edition_full_desc">Standard સાથે Books ઍપ (બધી ઍપ્સ સામેલ)</string>
+    <string name="k2go_edition_full_desc">સ્ટાન્ડર્ડ ઉપરાંત પુસ્તકો ઍપ (બધી ઍપ્સ સામેલ)</string>
     <string name="k2go_connect_hotspot_unsupported">હૉટસ્પૉટ માટે Android 8 કે નવું જોઈએ</string>
     <string name="k2go_connect_try_wifi">તેના બદલે Wi-Fi વિકલ્પ અજમાવો.</string>
     <string name="k2go_connect_starting_hotspot">હૉટસ્પૉટ શરૂ થઈ રહ્યું છે…</string>
@@ -1478,7 +1478,6 @@
     <string name="k2go_cx_share_stop">બંધ કરો</string>
     <string name="k2go_cx_share_notif_title">સામગ્રી શેર કરી રહ્યા છે</string>
     <string name="k2go_cx_share_channel_name">સામગ્રી શેરिંગ</string>
-    <string name="k2go_cx_toggle_group">આઇટમ્સ બતાવો અથવા છુપાવો</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Wi-Fi દ્વારા મેળવો</string>
     <string name="k2go_cx_receive_title">કન્ટેન્ટ મેળવો</string>
@@ -1818,6 +1817,24 @@
     <string name="adb_notif_paired_text">K2Go પર પાછા જવા માટે ટૅપ કરો</string>
     <string name="adb_toast_pair_failed">જોડાણ નિષ્ફળ થયું. PIN તપાસો અને ફરી પ્રયાસ કરો.</string>
     <string name="adb_toast_pair_error">ભૂલ: %1$s</string>
+    <string name="k2go_card_more_options">%1$s માટે વધુ વિકલ્પો</string>
+    <string name="k2go_copy_field">%1$s કૉપિ કરો</string>
+    <string name="terminal_handle_lock_action">Terminal લૉક અથવા અનલૉક કરો</string>
+    <string name="k2go_installed_on_device">આ ઉપકરણ પર</string>
+    <string name="k2go_installed_newer_on_device">આ ઉપકરણ પર નવું સંસ્કરણ છે</string>
+    <string name="k2go_installed_unknown">આ ફોન પર શું છે તે તપાસી શકાયું નહીં.</string>
+    <string name="k2go_cx_app_incomplete">અધૂરા ડાઉનલોડ</string>
+    <string name="k2go_cx_incomplete_not_sent">અધૂરું ડાઉનલોડ શેર કે નિકાસ કરી શકાતું નથી. અન્ય આઇટમ ચાલુ રહે છે.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ડાઉનલોડ થઈ રહ્યું છે</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, થોભાવેલું</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ડાઉનલોડ થઈ રહ્યું છે (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, થોભાવેલું (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">આ અપડેટ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ. એપ પહેલાં ડેશબોર્ડ અપડેટ કરે છે.</string>
+    <string name="k2go_live_update_offline_msg_fmt">આ અપડેટ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ. ડેશબોર્ડ અપડેટ અને આ અપડેટ બંને માટે ઇન્ટરનેટ જોઈએ. તમે “ઑફલાઇન રાખો” પસંદ કર્યું છે. તમે માત્ર આ બે અપડેટ માટે ઇન્ટરનેટની મંજૂરી આપી શકો છો.</string>
+    <string name="k2go_live_update_metered_msg">એપે પહેલાં ડેશબોર્ડ અને પછી આ સામગ્રી અપડેટ કરવી પડશે. બંને અપડેટ આ કનેક્શનનો ઉપયોગ કરે છે. તેનાથી ખર્ચ વધી શકે અથવા તમારો ડેટા પ્લાન ખતમ થઈ શકે. શું તમે ચાલુ રાખવા માંગો છો?</string>
+    <string name="k2go_live_update_step_fmt">%2$d માંથી પગલું %1$d</string>
+    <string name="k2go_live_update_dash_failed">ડેશબોર્ડ અપડેટ થયું નથી, તેથી સામગ્રી અપડેટ થઈ નથી.</string>
+    <string name="k2go_live_update_still_below_fmt">ડેશબોર્ડ હજુ પણ સંસ્કરણ %1$s કરતાં જૂનું છે, તેથી સામગ્રી અપડેટ થઈ નથી.</string>
     <string name="k2go_apk_update">APK અપડેટ કરો</string>
     <string name="k2go_apk_updating">APK અપડેટ થઈ રહ્યું છે...</string>
     <string name="k2go_apk_update_done">APK અપડેટ થયું</string>

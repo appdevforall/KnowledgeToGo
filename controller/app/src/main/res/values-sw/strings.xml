@@ -777,7 +777,7 @@
     <string name="k2go_edition_full">Kamili</string>
     <string name="k2go_edition_basic_desc">Programu ya kisomaji cha Wikipedia + programu ya Ramani</string>
     <string name="k2go_edition_standard_desc">Msingi pamoja na programu ya Kozi</string>
-    <string name="k2go_edition_full_desc">Standard pamoja na programu ya Vitabu (programu zote zimejumuishwa)</string>
+    <string name="k2go_edition_full_desc">Kawaida pamoja na programu ya Vitabu (programu zote zimejumuishwa)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot inahitaji Android 8 au mpya zaidi</string>
     <string name="k2go_connect_try_wifi">Jaribu chaguo la Wi-Fi badala yake.</string>
     <string name="k2go_connect_starting_hotspot">Inaanzisha hotspot…</string>
@@ -1485,7 +1485,6 @@
     <string name="k2go_cx_share_stop">Simamisha</string>
     <string name="k2go_cx_share_notif_title">Inashiriki maudhui</string>
     <string name="k2go_cx_share_channel_name">Ushirikishaji wa maudhui</string>
-    <string name="k2go_cx_toggle_group">Onyesha au ficha vipengele</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Pokea kupitia Wi-Fi</string>
     <string name="k2go_cx_receive_title">Pokea maudhui</string>
@@ -1825,6 +1824,24 @@
     <string name="adb_notif_paired_text">Gusa ili urudi kwenye K2Go</string>
     <string name="adb_toast_pair_failed">Kuoanisha kumeshindwa. Kagua PIN na ujaribu tena.</string>
     <string name="adb_toast_pair_error">Hitilafu: %1$s</string>
+    <string name="k2go_card_more_options">Chaguo zaidi za %1$s</string>
+    <string name="k2go_copy_field">Nakili %1$s</string>
+    <string name="terminal_handle_lock_action">Funga au fungua Terminal</string>
+    <string name="k2go_installed_on_device">Kwenye kifaa hiki</string>
+    <string name="k2go_installed_newer_on_device">Toleo jipya zaidi liko kwenye kifaa hiki</string>
+    <string name="k2go_installed_unknown">Haikuwezekana kukagua kilichopo kwenye simu hii.</string>
+    <string name="k2go_cx_app_incomplete">Vipakuliwa visivyokamilika</string>
+    <string name="k2go_cx_incomplete_not_sent">Kipakuliwa kisichokamilika hakiwezi kushirikiwa wala kuhamishwa. Vipengee vingine vinaendelea.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, inapakuliwa</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, imesitishwa</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, inapakuliwa (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, imesitishwa (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Sasisho hili linahitaji dashibodi toleo %1$s au jipya zaidi. Programu husasisha dashibodi kwanza.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Sasisho hili linahitaji dashibodi toleo %1$s au jipya zaidi. Usasishaji wa dashibodi na sasisho hili vinahitaji intaneti. Ulichagua Weka nje ya mtandao. Unaweza kuruhusu intaneti kwa masasisho haya mawili tu.</string>
+    <string name="k2go_live_update_metered_msg">Programu lazima isasishe dashibodi kwanza, kisha maudhui haya. Masasisho yote mawili yanatumia muunganisho huu. Yanaweza kuongeza gharama au kumaliza kifurushi chako cha data. Unataka kuendelea?</string>
+    <string name="k2go_live_update_step_fmt">Hatua %1$d kati ya %2$d</string>
+    <string name="k2go_live_update_dash_failed">Dashibodi haikusasishwa, kwa hivyo maudhui hayakusasishwa.</string>
+    <string name="k2go_live_update_still_below_fmt">Dashibodi bado ni ya zamani kuliko toleo %1$s, kwa hivyo maudhui hayakusasishwa.</string>
     <string name="k2go_apk_update">Sasisha APK</string>
     <string name="k2go_apk_updating">Inasasisha APK...</string>
     <string name="k2go_apk_update_done">APK imesasishwa</string>

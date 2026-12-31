@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-# K2GO-692: pip of the box reads our page of wheels. A new box gets the line from iiab-android and an installed
-# box from the REAL box fixup (tools/box-fixups/04-pip-wheels.sh). Both must name the page that is published.
+# K2GO-692 / K2GO-698: pip of the box reads our page of wheels. A new box gets the line from iiab-android and an
+# installed box from the REAL box fixup (tools/box-fixups/04-pip-wheels.sh). Both must name the page that is
+# published, keep PyPI as the default index, and NOT use the old iiab.switnet.org index (the fixup removes it).
 import configparser
 import os
 import re
@@ -45,16 +46,24 @@ class PipWheels(unittest.TestCase):
         self.assertEqual("true", new_box["global"]["prefer-binary"])
         self.assertIn("PAGE-" + PAGE + "}", read("tools", "pip-wheels", "run.sh"))
 
-    def test_installed_box_gets_the_page_one_time(self):
+    def test_installed_box_gets_the_page_and_loses_switnet(self):
         out, text = self.fixup(OLD_BOX)
         self.assertEqual("CHANGED", out)
         conf = configparser.ConfigParser()   # strict: a key that is there two times is an error
         conf.read_string(text)
         self.assertEqual(PAGE, conf["global"]["find-links"])
         self.assertEqual("true", conf["global"]["prefer-binary"])
-        self.assertEqual("https://iiab.switnet.org/simple", conf["global"]["extra-index-url"])
+        self.assertNotIn("extra-index-url", conf["global"])   # the old switnet index is retired
         self.assertEqual("150", conf["global"]["resume-retries"])
         self.assertEqual(("APPLIED", text), self.fixup(text))
+
+    def test_box_with_its_own_find_links_only_loses_switnet(self):
+        out, text = self.fixup("[global]\nfind-links = /mine\nextra-index-url=https://iiab.switnet.org/simple\n")
+        self.assertTrue(out.startswith("CHANGED"), out)
+        conf = configparser.ConfigParser()
+        conf.read_string(text)
+        self.assertEqual("/mine", conf["global"]["find-links"])   # the box keeps its own find-links
+        self.assertNotIn("extra-index-url", conf["global"])       # switnet still removed
 
     def test_the_box_keeps_its_own_prefer_binary(self):
         out, text = self.fixup(OLD_BOX + "prefer-binary = false\n")

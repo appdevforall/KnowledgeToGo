@@ -72,6 +72,34 @@ public final class ContentRepositoryImpl implements ContentRepository {
                 out.add(new ContentItem(app, kind, title, bytes, localRef));
             }
         }
+        out.addAll(incompleteDownloads());
+        return out;
+    }
+
+    /**
+     * K2GO-678: the incomplete ZIM downloads, from dash-node (the owner of the downloads and of the
+     * partial folder; conex-core lists only complete content). Each one takes space, so the user can
+     * free it here. A box that does not answer this read keeps the rest of the list.
+     */
+    private static List<ContentItem> incompleteDownloads() {
+        List<ContentItem> out = new ArrayList<>();
+        try {
+            JSONArray rows = org.appdevforall.k2go.redesign.KiwixClient.partialsNow();
+            if (rows == null) return out;   // a box older than dash-node 1.7.2 has no partial folder
+            for (int i = 0; i < rows.length(); i++) {
+                JSONObject o = rows.optJSONObject(i);
+                String name = o == null ? "" : o.optString("name", "");
+                if (!name.isEmpty()) {
+                    // kind = the phase of the download that holds the file ("" when no download holds it).
+                    // A null phase must stay "": org.json optString gives the text "null" for it.
+                    String phase = o.isNull("phase") ? "" : o.optString("phase", "");
+                    out.add(new ContentItem(ContentItem.APP_INCOMPLETE, phase, name,
+                            o.optLong("bytes", 0L), name, o.optInt("percent", -1)));
+                }
+            }
+        } catch (Exception e) {
+            android.util.Log.w("ContentRepository", "incomplete downloads not read: " + e.getMessage());
+        }
         return out;
     }
 

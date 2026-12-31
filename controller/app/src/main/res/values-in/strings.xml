@@ -764,7 +764,7 @@
     <string name="k2go_edition_full">Penuh</string>
     <string name="k2go_edition_basic_desc">Aplikasi pembaca Wikipedia + aplikasi Peta</string>
     <string name="k2go_edition_standard_desc">Dasar plus aplikasi Kursus</string>
-    <string name="k2go_edition_full_desc">Standard plus aplikasi Buku (semua aplikasi termasuk)</string>
+    <string name="k2go_edition_full_desc">Standar plus aplikasi Buku (semua aplikasi termasuk)</string>
     <string name="k2go_connect_hotspot_unsupported">Hotspot memerlukan Android 8 atau lebih baru</string>
     <string name="k2go_connect_try_wifi">Coba opsi Wi-Fi sebagai gantinya.</string>
     <string name="k2go_connect_starting_hotspot">Memulai hotspot…</string>
@@ -1472,7 +1472,6 @@
     <string name="k2go_cx_share_stop">Hentikan</string>
     <string name="k2go_cx_share_notif_title">Membagikan konten</string>
     <string name="k2go_cx_share_channel_name">Berbagi konten</string>
-    <string name="k2go_cx_toggle_group">Tampilkan atau sembunyikan item</string>
     <!-- K2GO-376 Share receiver strings: machine-translated, pending human review -->
     <string name="k2go_cx_receive_from_network">Terima lewat Wi-Fi</string>
     <string name="k2go_cx_receive_title">Terima konten</string>
@@ -1811,6 +1810,24 @@
     <string name="adb_notif_paired_text">Ketuk untuk kembali ke K2Go</string>
     <string name="adb_toast_pair_failed">Penyandingan gagal. Periksa PIN dan coba lagi.</string>
     <string name="adb_toast_pair_error">Kesalahan: %1$s</string>
+    <string name="k2go_card_more_options">Opsi lainnya untuk %1$s</string>
+    <string name="k2go_copy_field">Salin %1$s</string>
+    <string name="terminal_handle_lock_action">Kunci atau buka kunci terminal</string>
+    <string name="k2go_installed_on_device">Di perangkat ini</string>
+    <string name="k2go_installed_newer_on_device">Versi yang lebih baru ada di perangkat ini</string>
+    <string name="k2go_installed_unknown">Tidak dapat memeriksa isi ponsel ini.</string>
+    <string name="k2go_cx_app_incomplete">Unduhan yang belum selesai</string>
+    <string name="k2go_cx_incomplete_not_sent">Unduhan yang belum selesai tidak dapat dibagikan atau diekspor. Item lainnya tetap berjalan.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, sedang diunduh</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, dijeda</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, sedang diunduh (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, dijeda (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Pembaruan ini memerlukan dasbor versi %1$s atau lebih baru. Aplikasi memperbarui dasbor lebih dulu.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Pembaruan ini memerlukan dasbor versi %1$s atau lebih baru. Pembaruan dasbor dan pembaruan ini membutuhkan internet. Anda memilih Tetap luring. Anda dapat mengizinkan internet hanya untuk dua pembaruan ini.</string>
+    <string name="k2go_live_update_metered_msg">Aplikasi harus memperbarui dasbor lebih dulu, lalu konten ini. Kedua pembaruan memakai koneksi ini. Ini dapat menambah biaya atau menghabiskan paket data Anda. Lanjutkan?</string>
+    <string name="k2go_live_update_step_fmt">Langkah %1$d dari %2$d</string>
+    <string name="k2go_live_update_dash_failed">Dasbor tidak diperbarui, jadi konten tidak diperbarui.</string>
+    <string name="k2go_live_update_still_below_fmt">Dasbor masih lebih lama dari versi %1$s, jadi konten tidak diperbarui.</string>
     <string name="k2go_apk_update">Perbarui APK</string>
     <string name="k2go_apk_updating">Memperbarui APK...</string>
     <string name="k2go_apk_update_done">APK diperbarui</string>

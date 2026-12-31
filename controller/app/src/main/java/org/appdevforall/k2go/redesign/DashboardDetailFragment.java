@@ -382,6 +382,9 @@ public class DashboardDetailFragment extends Fragment {
         cancel.setTextColor(ContextCompat.getColor(requireContext(), R.color.k2go_teal));
         int hp = Math.round(12 * d), vp = Math.round(6 * d);
         cancel.setPadding(hp, vp, hp, vp);
+        cancel.setMinHeight(Math.round(48 * d));
+        cancel.setMinWidth(Math.round(48 * d));
+        cancel.setGravity(android.view.Gravity.CENTER);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.leftMargin = Math.round(8 * d);
@@ -427,6 +430,8 @@ public class DashboardDetailFragment extends Fragment {
      *  mid-update. On exit, the caller re-resolves the pill/emphasis via {@link #fetchUpdateStatus}. */
     private void setUpdating(boolean on) {
         updating = on;
+        // On both edges: the run before this one can end while this screen is closed.
+        org.appdevforall.k2go.a11y.presentation.ProgressSpeaker.forget(getView(), "dashboard");
         if (updatingRow != null) updatingRow.setVisibility(on ? View.VISIBLE : View.GONE);
         if (updatingCancel != null) updatingCancel.setEnabled(on);   // re-enable when a new update shows
         if (rebuild != null) { rebuild.setEnabled(!on); org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.markNeedsInternet(rebuild, on ? 0.5f : 1f); }
@@ -448,6 +453,8 @@ public class DashboardDetailFragment extends Fragment {
      *  the shared, already-localized EtaText). */
     private void onProgress(int percent, long etaSeconds) {
         if (!updating || progressBar == null) return;
+        org.appdevforall.k2go.a11y.presentation.ProgressSpeaker.report(progressBar, "dashboard",
+                getString(R.string.k2go_dash_rebuilding), null, percent, false);
         if (percent < 0) {
             if (!progressBar.isIndeterminate()) progressBar.setIndeterminate(true);
             if (updatingPercent != null) updatingPercent.setText("");   // no marker yet; the label stands alone
