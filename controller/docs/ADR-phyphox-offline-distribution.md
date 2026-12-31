@@ -53,7 +53,7 @@ Add an overlay role `phyphox` (`tools/upstream-patches/overlays/roles/phyphox/`)
 ## Not in this decision
 
 - The content of the documentation page: pending work.
-- The app card and the Update action (second PR of K2GO-668).
+- The app card and the Update action: Amendment 1.
 
 ## Consequences
 
@@ -61,3 +61,27 @@ Add an overlay role `phyphox` (`tools/upstream-patches/overlays/roles/phyphox/`)
 - A new phyphox version reaches a box at the next bake or update, with no change in this repo.
 - If F-Droid changes its signing key, the signature check fails closed: the box keeps the old
   version until the key in the role changes.
+
+## Amendment 1: the app card and "Update APK" (K2GO-668, second PR)
+
+Status: Accepted.
+
+1. **One source for F-Droid.** `files/fdroid.json` holds the API URL and the mirror list.
+   `fetch_phyphox.py --config` reads it in the role and in the update job. The role variables
+   `phyphox_fdroid_api` and `phyphox_fdroid_mirrors` are removed.
+2. **Card.** Settings > Module management shows a phyphox card. Install runs the role with
+   `runrole`, as for every module. The icon is a generic Material glyph, not the phyphox logo.
+3. **Update APK.** On a box where phyphox is installed, the card has the action "Update APK". It
+   starts the dash-node job `phyphox` (dash-node 1.7.4), which runs `fetch_phyphox.py` of the role
+   with the box running: no box stop and no full role run. The job shows progress (each file is
+   an equal part) and supports pause, resume, cancel and retry. Pause and cancel stop the script;
+   the served version comes back from `files.old` when the script stopped during the swap.
+4. **Home.** The group tile "Code on the Go Dev" becomes "Code on the Go Kit". phyphox is its
+   fourth member. The group id `code-dev` does not change.
+
+Known limits:
+
+- On a dash-node older than 1.7.4, "Update phyphox" updates dash-node first, then phyphox, from
+  one tap (`DashNodeRequirement`, the K2GO-682 rule). The card install does not need dash-node.
+- A box baked before the phyphox role cannot install it from the card (the role is not in the
+  box), the same as the other roles that the repo adds to IIAB (code_addons, code_assets).

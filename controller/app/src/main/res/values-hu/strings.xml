@@ -1822,6 +1822,15 @@
     <string name="k2go_live_update_step_fmt">%1$d. lépés (%2$d közül)</string>
     <string name="k2go_live_update_dash_failed">A vezérlőpult nem frissült, ezért a tartalom sem frissült.</string>
     <string name="k2go_live_update_still_below_fmt">A vezérlőpult még régebbi, mint a(z) %1$s verzió, ezért a tartalom nem frissült.</string>
+    <string name="k2go_apk_update">APK frissítése</string>
+    <string name="k2go_apk_updating">APK frissítése...</string>
+    <string name="k2go_apk_update_done">APK frissítve</string>
+    <string name="k2go_apk_update_up_to_date">Az APK már naprakész</string>
+    <string name="k2go_apk_update_failed">Az APK-t nem sikerült frissíteni</string>
+    <string name="k2go_apk_update_cancelled">APK frissítése megszakítva</string>
+    <string name="k2go_phyphox_update">phyphox frissítése</string>
+    <string name="k2go_mod_phyphox_sub">Fizikai kísérletek a telefon érzékelőivel</string>
+    <string name="k2go_mod_phyphox_desc">A phyphox alkalmazás fizikai laborrá alakítja a telefont: a telefon érzékelőivel mér (gyorsulás, hang, fény és más). Az F-Droid legújabb verziója és annak forráskódja a helyi hálózaton érhető el, így egy eszköz internet nélkül is telepítheti a phyphox alkalmazást.</string>
     <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
     <string name="k2go_update_size_fmt">Ez a frissítés körülbelül %1$s adatot tölt le.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->

@@ -77,7 +77,7 @@ public class LibraryHomeFragment extends Fragment {
     private boolean cardsAllowKiwix;
 
     private final List<Card> cards = new ArrayList<>();
-    // K2GO-445: the three Code on the Go modules collapse into one "Code on the Go Dev" group tile.
+    // K2GO-445: the Code on the Go modules collapse into one "Code on the Go Kit" group tile (K2GO-668).
     // The members are not grid cards; the tile opens a members sheet that routes each one through the
     // same onCardClick/openSheet a normal card uses, so nothing here duplicates that flow.
     private static final String CODE_DEV = "code-dev";
@@ -192,14 +192,14 @@ public class LibraryHomeFragment extends Fragment {
         cards.clear();
         codeDevMembers.clear();
         cards.add(new Card("books",   getString(R.string.k2go_card_books),       false, R.drawable.ic_card_book));
-        // K2GO-445: one group tile stands in for the three Code on the Go modules, in their place.
+        // K2GO-445: one group tile stands in for the Code on the Go Kit modules, in their place.
         cards.add(new Card(CODE_DEV,  getString(R.string.k2go_card_code_dev), false, R.drawable.ic_card_code));
         cards.add(new Card("forgejo", getString(R.string.k2go_card_forgejo), false, R.drawable.ic_card_forgejo));
         cards.add(new Card("kiwix",   getString(R.string.k2go_card_wikipedia), true,  R.drawable.ic_card_wikipedia));
         cards.add(new Card("kolibri", getString(R.string.k2go_card_courses),      false, R.drawable.ic_card_courses));
         cards.add(new Card("maps",    getString(R.string.k2go_card_maps),     false, R.drawable.ic_card_maps));
 
-        // K2GO-445: the group's members (the IDE, its add-ons, its build assets), same filtering as the
+        // K2GO-445: the group's members (the IDE, its add-ons, its build assets, phyphox), same filtering as the
         // grid. If all are filtered out, drop the empty group tile too.
         // K2GO-443: each member's glyph comes from ModuleCards (the ONE source also used by Module
         // management, the module detail and the action-sheet header), so an icon change there flows to
@@ -207,6 +207,7 @@ public class LibraryHomeFragment extends Fragment {
         codeDevMembers.add(new Card("code",        getString(R.string.k2go_card_code),        false, moduleIcon("code")));
         codeDevMembers.add(new Card("code-addons", getString(R.string.k2go_card_code_addons), false, moduleIcon("code-addons")));
         codeDevMembers.add(new Card("code-assets", getString(R.string.k2go_card_code_assets), false, moduleIcon("code-assets")));
+        codeDevMembers.add(new Card("phyphox",     getString(R.string.k2go_card_phyphox),     false, moduleIcon("phyphox")));   // K2GO-668
         final org.appdevforall.k2go.arch.domain.LibraryHost library = org.appdevforall.k2go.arch.data.AbiSource.moduleHost(requireContext());
         cardsAllowKiwix = org.appdevforall.k2go.arch.domain.LibraryArch.supportsModule(true, library);
         filterHidden(codeDevMembers, library);
@@ -450,7 +451,7 @@ public class LibraryHomeFragment extends Fragment {
     }
 
     /**
-     * K2GO-445: the members sheet for the "Code on the Go Dev" group. Lists the member modules (name +
+     * K2GO-445: the members sheet for the "Code on the Go Kit" group. Lists the member modules (name +
      * status); a row routes through the SAME onCardClick a grid card uses (open if ready, else the
      * per-module action sheet with Install/Schedule/About/Hide), so nothing here duplicates that flow.
      */

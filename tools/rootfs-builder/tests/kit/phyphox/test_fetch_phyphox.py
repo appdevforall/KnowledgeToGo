@@ -130,6 +130,36 @@ class FetchTest(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(self.dest, name + ".asc")))
         self.assertFalse(os.path.exists(self.dest + ".new"))
 
+    def test_config_file_gives_the_api_and_the_mirrors(self):
+        conf = os.path.join(self.tmp, "fdroid.json")
+        put(conf, json.dumps({"api": f"{self.base}/api", "mirrors": [f"{self.base}/m0", f"{self.base}/m3"]}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = fetch_phyphox.main(["--config", conf, "--key", "unused", "--dest", self.dest])
+        self.assertEqual(rc, 0, out.getvalue())
+        with open(os.path.join(self.dest, "phyphox-1.3.0.apk"), "rb") as f:
+            self.assertTrue(f.read().startswith(b"m3 "), "the APK must come from the config mirror m3")
+
+    def test_role_config_file_is_valid(self):
+        with open(os.path.join(ROLES, "phyphox", "files", "fdroid.json"), encoding="utf-8") as f:
+            conf = json.load(f)
+        self.assertTrue(conf["api"].startswith("https://f-droid.org/api/v1/packages/" + PKG))
+        self.assertTrue(conf["mirrors"] and all(m.startswith("https://") for m in conf["mirrors"]))
+
+    def test_no_sources_is_a_usage_error(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+            fetch_phyphox.main(["--key", "unused", "--dest", self.dest])
+        self.assertEqual(stop.exception.code, 2)
+
+    def test_progress_lines_end_with_the_size_of_each_file(self):
+        rc, out = self.run_fetch()
+        self.assertEqual(rc, 0, out)
+        lines = [ln.split()[1:] for ln in out.splitlines() if ln.startswith("progress: ")]
+        sizes = {1: len(f"m1 {PKG}_1030003.apk"), 2: len(f"m1 {PKG}_1030003_src.tar.gz")}
+        for step, size in sizes.items():
+            last = [ln for ln in lines if ln[:2] == [str(step), "2"]][-1]
+            self.assertEqual(last[2:], [str(size), str(size)], out)
+
     def test_same_version_downloads_nothing(self):
         self.run_fetch()
         self.server.seen.clear()
@@ -162,10 +192,10 @@ class FetchTest(unittest.TestCase):
         self.publish(1030003, "1.3.0", bad=("m1", "m2", "m3"))
         real_get = fetch_phyphox.http_get
 
-        def slow_get(url, sink=None):   # each mirror download takes 100 s of the fake clock
+        def slow_get(url, sink=None, progress=None):   # each mirror download takes 100 s of the fake clock
             if sink is not None:
                 self.clock += 100
-            return real_get(url, sink)
+            return real_get(url, sink, progress)
         self.addCleanup(setattr, fetch_phyphox, "http_get", real_get)
         fetch_phyphox.http_get = slow_get
         rc, out = self.run_fetch(wait=150)

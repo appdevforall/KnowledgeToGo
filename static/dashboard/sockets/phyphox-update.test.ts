@@ -1,0 +1,46 @@
+/// <reference types="node" />
+// K2GO-668: the pure parts of the phyphox "Update APK" runner.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { roleFiles, parseProgress, percentOf, outcome } from './phyphox-update';
+
+test('a progress line gives its four numbers; another line gives null', () => {
+    assert.deepEqual(parseProgress('progress: 1 2 4096 8192'), { step: 1, steps: 2, done: 4096, total: 8192 });
+    assert.deepEqual(parseProgress('progress: 2 2 10 -1'), { step: 2, steps: 2, done: 10, total: -1 });
+    assert.equal(parseProgress('got x.apk (10 bytes) from https://m; F-Droid signature good'), null);
+});
+
+test('each file is an equal part of the percent', () => {
+    assert.equal(percentOf(1, 2, 0, 100), 0);
+    assert.equal(percentOf(1, 2, 50, 100), 25);
+    assert.equal(percentOf(1, 2, 100, 100), 50);
+    assert.equal(percentOf(2, 2, 100, 100), 100);
+    assert.equal(percentOf(2, 2, 10, -1), 50);       // no size: the file counts from its start
+    assert.equal(percentOf(0, 2, 10, 100), -1);
+});
+
+test('exit 0 is done: up to date or updated', () => {
+    assert.deepEqual(outcome(0, 'result: up-to-date 1.3.0'), { ok: true, detail: 'up to date' });
+    assert.deepEqual(outcome(0, 'result: updated 1.3.1'), { ok: true, detail: 'updated' });
+});
+
+test('exit 3 and exit 1 are failures with the reason of the updater', () => {
+    assert.deepEqual(outcome(3, 'result: kept 1.3.0: the update failed: no route'),
+        { ok: false, detail: 'kept 1.3.0: the update failed: no route' });
+    assert.deepEqual(outcome(1, 'result: failed: no mirror'), { ok: false, detail: 'failed: no mirror' });
+    assert.deepEqual(outcome(2, ''), { ok: false, detail: 'the updater ended with exit 2' });
+});
+
+test('the role files come from the first folder that has all of them', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'phyphox-'));
+    const clone = path.join(tmp, 'clone'), baked = path.join(tmp, 'baked');
+    fs.mkdirSync(clone); fs.mkdirSync(baked);
+    for (const f of ['fetch_phyphox.py', 'fdroid.json', 'fdroid-signing-key.asc']) fs.writeFileSync(path.join(baked, f), '');
+    fs.writeFileSync(path.join(clone, 'fetch_phyphox.py'), '');      // a clone with no fdroid.json
+    assert.equal(roleFiles([clone, baked]), baked);
+    assert.equal(roleFiles([path.join(tmp, 'none')]), null);
+    fs.rmSync(tmp, { recursive: true, force: true });
+});

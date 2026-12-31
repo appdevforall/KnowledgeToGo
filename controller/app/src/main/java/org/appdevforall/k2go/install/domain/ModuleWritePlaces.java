@@ -69,6 +69,7 @@ public final class ModuleWritePlaces {
             case "code_addons": return Arrays.asList("library/www/code-addons.new", "library/www/code-addons");
             // K2GO-682: mirror_code_assets.py builds the new tree in the ".new" stage, then swaps it in.
             case "code_assets": return Arrays.asList("library/www/code-assets.new", "library/www/code-assets");
+            case "phyphox":     return Collections.singletonList("library/www/phyphox");       // fetch_phyphox.py
             default:            return Collections.emptyList();
         }
     }

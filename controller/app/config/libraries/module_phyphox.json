@@ -1,0 +1,10 @@
+{
+  "uniqueId": "module:phyphox",
+  "name": "phyphox",
+  "licenses": [
+    "GPL-3.0"
+  ],
+  "description": "Copyright (C) RWTH Aachen University. The box serves the F-Droid build of the phyphox app and its source code.",
+  "website": "https://phyphox.org",
+  "tag": "library"
+}

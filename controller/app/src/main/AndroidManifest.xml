@@ -245,6 +245,15 @@
         </service>
 
         <service
+            android:name=".phyphox.presentation.PhyphoxDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Updates the phyphox APK on the co-located server through its REST engine." />
+        </service>
+
+        <service
             android:name=".addons.presentation.AddonsDownloadService"
             android:exported="false"
             android:foregroundServiceType="specialUse">

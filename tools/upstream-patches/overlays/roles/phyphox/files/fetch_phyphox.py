@@ -24,7 +24,12 @@ Steps:
 
 A failure at any step leaves the served folder as it was. One updater for every
 path: the role runs it at install and 'runrole --reinstall phyphox', and
-dash-node runs it on a live box with no Ansible.
+dash-node runs it on a live box with no Ansible (job "phyphox").
+
+--config names files/fdroid.json, the one source of the F-Droid API URL and the
+mirrors; --api and --mirror replace its values (tests). While a file downloads,
+a line "progress: <step> <steps> <bytes> <total>" says how far it is (total -1
+when the server sends no size).
 
 Exit: 0 up-to-date or updated; 1 failure and no complete version is served;
 2 usage error; 3 failure, and the served version stays ("result: kept").
@@ -51,6 +56,7 @@ PACKAGE = "de.rwth_aachen.phyphox"
 USER_AGENT = "k2go-phyphox-fetch/1"
 TIMEOUT = 60                         # seconds with no byte: the read stops (a stall, not a slow line)
 RETRY_PAUSES = (3, 10, 20, 40, 60)   # seconds before each new round of mirrors; the last one repeats
+PROGRESS_EVERY = 0.5                 # seconds between two progress lines of one file
 CHUNK = 1 << 16
 # What a broken connection or server gives: an OSError, or an HTTPException (a malformed answer, or
 # a body shorter than its Content-Length, see http_get).
@@ -66,23 +72,27 @@ def log(msg):
     print(msg, flush=True)
 
 
-def http_get(url, sink=None):
-    """GET url. With sink, stream the body into it and return the byte count; else return the body."""
+def http_get(url, sink=None, progress=None):
+    """GET url. With sink, stream the body into it and return the byte count; else return the body.
+    progress(bytes, total) gets the count after each block (total -1 when the size is not known)."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         if sink is None:
             return resp.read()
         want = resp.headers.get("Content-Length")
+        size = int(want) if want is not None and want.isdigit() else -1
         total = 0
         while True:
             block = resp.read(CHUNK)
             if not block:
                 # read() returns a short body when the connection drops: count the bytes.
-                if want is not None and want.isdigit() and total != int(want):
-                    raise http.client.IncompleteRead(b"", int(want) - total)
+                if size >= 0 and total != size:
+                    raise http.client.IncompleteRead(b"", size - total)
                 return total
             sink.write(block)
             total += len(block)
+            if progress:
+                progress(total, size)
 
 
 def newest_version(api_url, retry_wait):
@@ -149,9 +159,23 @@ class Verifier:
         return run.returncode == 0
 
 
-def download(name, mirrors, out_dir, verifier, retry_wait):
+def progress_line(step, steps):
+    """A progress(bytes, total) function that logs at most one line each PROGRESS_EVERY seconds,
+    and always the last block."""
+    last = [0.0]
+
+    def report(done, total):
+        now = time.monotonic()
+        if now - last[0] >= PROGRESS_EVERY or done == total:
+            last[0] = now
+            log(f"progress: {step} {steps} {done} {total}")
+    return report
+
+
+def download(name, mirrors, out_dir, verifier, retry_wait, step=(1, 1)):
     """Download <name> and <name>.asc from the first mirror that gives a file with a good signature.
-    Return the path of the file. Rounds over all mirrors, with pauses, until retry_wait is used."""
+    Return the path of the file. Rounds over all mirrors, with pauses, until retry_wait is used.
+    step = (this file, all files) for the progress lines."""
     target, sig = out_dir / name, out_dir / (name + ".asc")
     deadline = time.monotonic() + retry_wait
     pauses = iter(RETRY_PAUSES)
@@ -170,7 +194,7 @@ def download(name, mirrors, out_dir, verifier, retry_wait):
                 with open(sig, "wb") as f:
                     http_get(url + ".asc", f)
                 with open(target, "wb") as f:
-                    size = http_get(url, f)
+                    size = http_get(url, f, progress_line(*step))
             except NET_ERRORS as e:
                 if isinstance(e, urllib.error.HTTPError):
                     e.close()
@@ -242,10 +266,11 @@ def fetch(args):
         with tempfile.TemporaryDirectory() as work:
             verifier = Verifier(args.key, work)
             files = {}
-            for kind, remote, local in (
-                    ("apk", f"{PACKAGE}_{code}.apk", f"phyphox-{name}.apk"),
-                    ("source", f"{PACKAGE}_{code}_src.tar.gz", f"phyphox-{name}-src.tar.gz")):
-                got = download(remote, args.mirror, stage, verifier, args.retry_wait)
+            wanted = (("apk", f"{PACKAGE}_{code}.apk", f"phyphox-{name}.apk"),
+                      ("source", f"{PACKAGE}_{code}_src.tar.gz", f"phyphox-{name}-src.tar.gz"))
+            for step, (kind, remote, local) in enumerate(wanted, 1):
+                got = download(remote, args.mirror, stage, verifier, args.retry_wait,
+                               (step, len(wanted)))
                 got.rename(stage / local)
                 (stage / (remote + ".asc")).rename(stage / (local + ".asc"))
                 files[kind] = {"file": local, "size": (stage / local).stat().st_size,
@@ -265,14 +290,25 @@ def fetch(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Get the newest phyphox from F-Droid.")
-    ap.add_argument("--api", required=True, help="F-Droid API URL of the package")
-    ap.add_argument("--mirror", action="append", required=True,
-                    help="F-Droid repository URL; give several, in the order to try")
+    ap.add_argument("--config", help="fdroid.json: the F-Droid API URL and the mirrors")
+    ap.add_argument("--api", help="F-Droid API URL of the package (replaces the config value)")
+    ap.add_argument("--mirror", action="append",
+                    help="F-Droid repository URL; give several, in the order to try (replaces the "
+                         "config list)")
     ap.add_argument("--key", required=True, help="armored F-Droid public key")
     ap.add_argument("--dest", required=True, help="the served downloads folder")
     ap.add_argument("--retry-wait", type=int, default=240,
                     help="seconds to keep trying the mirrors for one file")
     args = ap.parse_args(argv)
+    if args.config:
+        try:
+            config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+            args.api = args.api or config["api"]
+            args.mirror = args.mirror or list(config["mirrors"])
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            ap.error(f"cannot read the F-Droid sources from {args.config}: {e}")
+    if not args.api or not args.mirror:
+        ap.error("give --config, or --api and --mirror")
     try:
         fetch(args)
     except (FetchError, *NET_ERRORS) as e:

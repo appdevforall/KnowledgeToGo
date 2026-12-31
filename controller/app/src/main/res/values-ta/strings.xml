@@ -1842,6 +1842,15 @@
     <string name="k2go_live_update_step_fmt">%2$d இல் படி %1$d</string>
     <string name="k2go_live_update_dash_failed">டாஷ்போர்டு புதுப்பிக்கப்படவில்லை, எனவே உள்ளடக்கம் புதுப்பிக்கப்படவில்லை.</string>
     <string name="k2go_live_update_still_below_fmt">டாஷ்போர்டு இன்னும் பதிப்பு %1$s ஐ விடப் பழையது, எனவே உள்ளடக்கம் புதுப்பிக்கப்படவில்லை.</string>
+    <string name="k2go_apk_update">APK-ஐப் புதுப்பிக்கவும்</string>
+    <string name="k2go_apk_updating">APK புதுப்பிக்கப்படுகிறது...</string>
+    <string name="k2go_apk_update_done">APK புதுப்பிக்கப்பட்டது</string>
+    <string name="k2go_apk_update_up_to_date">APK ஏற்கனவே புதுப்பிக்கப்பட்டுள்ளது</string>
+    <string name="k2go_apk_update_failed">APK-ஐப் புதுப்பிக்க முடியவில்லை</string>
+    <string name="k2go_apk_update_cancelled">APK புதுப்பிப்பு ரத்து செய்யப்பட்டது</string>
+    <string name="k2go_phyphox_update">phyphox-ஐப் புதுப்பிக்கவும்</string>
+    <string name="k2go_mod_phyphox_sub">தொலைபேசி சென்சார்களுடன் இயற்பியல் சோதனைகள்</string>
+    <string name="k2go_mod_phyphox_desc">phyphox செயலி ஒரு தொலைபேசியை இயற்பியல் ஆய்வகமாக மாற்றுகிறது: அது தொலைபேசி சென்சார்களால் அளவிடுகிறது (முடுக்கம், ஒலி, ஒளி மற்றும் பல). ஒரு சாதனம் இணையம் இல்லாமல் phyphox-ஐ நிறுவ முடியும் வகையில், F-Droid-இன் புதிய பதிப்பும் அதன் மூலக் குறியீடும் உள்ளூர் நெட்வொர்க்கில் வழங்கப்படுகின்றன.</string>
     <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
     <string name="k2go_update_size_fmt">இந்தப் புதுப்பிப்பு சுமார் %1$s பதிவிறக்குகிறது.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->

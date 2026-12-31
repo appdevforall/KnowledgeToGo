@@ -43,4 +43,11 @@ public class DashNodeRequirementTest {
         assertEquals("1.3.8", DashNodeRequirement.minLabel("code_addons"));
         assertNull(DashNodeRequirement.minFor("code_assets"));
     }
+
+    @Test
+    public void phyphoxUpdateRequiresThePhyphoxJob() {
+        assertEquals("1.7.4", DashNodeRequirement.minLabel(DashNodeRequirement.PHYPHOX_UPDATE));
+        // The card install runs the role with runrole and does not use dash-node.
+        assertNull(DashNodeRequirement.minFor("phyphox"));
+    }
 }

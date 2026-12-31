@@ -1822,6 +1822,15 @@
     <string name="k2go_live_update_step_fmt">Schritt %1$d von %2$d</string>
     <string name="k2go_live_update_dash_failed">Das Dashboard wurde nicht aktualisiert, daher wurde der Inhalt nicht aktualisiert.</string>
     <string name="k2go_live_update_still_below_fmt">Das Dashboard ist noch älter als Version %1$s, daher wurde der Inhalt nicht aktualisiert.</string>
+    <string name="k2go_apk_update">APK aktualisieren</string>
+    <string name="k2go_apk_updating">APK wird aktualisiert...</string>
+    <string name="k2go_apk_update_done">APK aktualisiert</string>
+    <string name="k2go_apk_update_up_to_date">APK bereits aktuell</string>
+    <string name="k2go_apk_update_failed">APK konnte nicht aktualisiert werden</string>
+    <string name="k2go_apk_update_cancelled">Aktualisierung der APK abgebrochen</string>
+    <string name="k2go_phyphox_update">phyphox aktualisieren</string>
+    <string name="k2go_mod_phyphox_sub">Physikexperimente mit den Sensoren des Telefons</string>
+    <string name="k2go_mod_phyphox_desc">Die App phyphox macht ein Telefon zum Physiklabor: Sie misst mit den Sensoren des Telefons (Beschleunigung, Schall, Licht und mehr). Die neueste Version von F-Droid und ihr Quellcode werden im lokalen Netzwerk bereitgestellt, damit ein Gerät phyphox ohne Internet installieren kann.</string>
     <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
     <string name="k2go_update_size_fmt">Dieses Update lädt etwa %1$s herunter.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->

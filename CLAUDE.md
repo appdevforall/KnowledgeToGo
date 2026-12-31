@@ -660,6 +660,18 @@ below the minimum of an update updates dash-node first, then the content, from o
   (`sockets/mirror-job.ts`). **Seam:** `ContentUpdaterView` (size card, "done of total", log panel,
   failure card with Retry).
 
+**Slice (K2GO-668): phyphox card and "Update APK" (`org.appdevforall.k2go.phyphox`)**
+The phyphox role serves the newest F-Droid APK and its source. The app installs it from Settings >
+Module management (`runrole`) and updates the APK on a running box.
+
+- `presentation/`: `PhyphoxDownloadService` (dash-node job `phyphox`, one item) and `PhyphoxUpdater`
+  (the `ContentUpdater` for `ContentUpdaterView`), the same pattern as code-assets.
+- Box: `files/fdroid.json` of the role is the one source of the F-Droid API and the mirrors; the
+  dash-node runner (`sockets/phyphox.exec.ts`) runs the role's `fetch_phyphox.py`. ADR
+  `controller/docs/ADR-phyphox-offline-distribution.md`, Amendment 1.
+- **Seams:** `ModuleRegistry`, `ModuleCards`, `ModuleActions.INSTALLED`, `ModuleWritePlaces`, and the
+  Home group "Code on the Go Kit" (`LibraryHomeFragment`, id `code-dev`).
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,
