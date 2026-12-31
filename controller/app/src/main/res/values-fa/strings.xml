@@ -1816,4 +1816,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s، مکث‌شده</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s، در حال بارگیری (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s، مکث‌شده (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">این به‌روزرسانی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد. برنامه ابتدا داشبورد را به‌روزرسانی می‌کند.</string>
+    <string name="k2go_live_update_offline_msg_fmt">این به‌روزرسانی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد. به‌روزرسانی داشبورد و این به‌روزرسانی به اینترنت نیاز دارند. شما «آفلاین بماند» را انتخاب کرده‌اید. می‌توانید اینترنت را فقط برای همین دو به‌روزرسانی مجاز کنید.</string>
+    <string name="k2go_live_update_metered_msg">برنامه باید ابتدا داشبورد و سپس این محتوا را به‌روزرسانی کند. هر دو به‌روزرسانی از این اتصال استفاده می‌کنند. ممکن است هزینه داشته باشد یا بستهٔ داده شما را تمام کند. می‌خواهید ادامه دهید؟</string>
+    <string name="k2go_live_update_step_fmt">مرحلهٔ %1$d از %2$d</string>
+    <string name="k2go_live_update_dash_failed">داشبورد به‌روزرسانی نشد، بنابراین محتوا به‌روزرسانی نشد.</string>
+    <string name="k2go_live_update_still_below_fmt">داشبورد هنوز قدیمی‌تر از نسخهٔ %1$s است، بنابراین محتوا به‌روزرسانی نشد.</string>
 </resources>

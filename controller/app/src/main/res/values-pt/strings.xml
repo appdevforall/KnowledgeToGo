@@ -1896,4 +1896,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, em pausa</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, a transferir (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, em pausa (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Esta atualização precisa do painel na versão %1$s ou mais recente. O aplicativo atualiza primeiro o painel.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Esta atualização precisa do painel na versão %1$s ou mais recente. A atualização do painel e esta atualização precisam de internet. Você escolheu Manter offline. Você pode permitir a internet só para estas duas atualizações.</string>
+    <string name="k2go_live_update_metered_msg">O aplicativo precisa atualizar primeiro o painel e depois este conteúdo. As duas atualizações usam esta conexão. Pode gerar custo ou esgotar seu plano de dados. Deseja continuar?</string>
+    <string name="k2go_live_update_step_fmt">Etapa %1$d de %2$d</string>
+    <string name="k2go_live_update_dash_failed">O painel não foi atualizado, então o conteúdo não foi atualizado.</string>
+    <string name="k2go_live_update_still_below_fmt">O painel ainda é anterior à versão %1$s, então o conteúdo não foi atualizado.</string>
 </resources>

@@ -1828,4 +1828,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, wstrzymano</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, pobieranie (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, wstrzymano (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Ta aktualizacja wymaga panelu w wersji %1$s lub nowszej. Aplikacja najpierw aktualizuje panel.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Ta aktualizacja wymaga panelu w wersji %1$s lub nowszej. Aktualizacja panelu i ta aktualizacja potrzebują internetu. Wybrano Zachowaj offline. Możesz zezwolić na internet tylko dla tych dwóch aktualizacji.</string>
+    <string name="k2go_live_update_metered_msg">Aplikacja musi najpierw zaktualizować panel, a potem tę zawartość. Obie aktualizacje korzystają z tego połączenia. Może to kosztować lub zużyć Twój pakiet danych. Czy chcesz kontynuować?</string>
+    <string name="k2go_live_update_step_fmt">Krok %1$d z %2$d</string>
+    <string name="k2go_live_update_dash_failed">Panel nie został zaktualizowany, więc zawartość nie została zaktualizowana.</string>
+    <string name="k2go_live_update_still_below_fmt">Panel jest nadal starszy niż wersja %1$s, więc zawartość nie została zaktualizowana.</string>
 </resources>

@@ -1835,4 +1835,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, ó ti dúró díẹ̀</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, ó ń gbàsílẹ̀ (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, ó ti dúró díẹ̀ (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Àtúnṣe yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ. Ohun èlò náà máa kọ́kọ́ ṣe àtúnṣe dashboard.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Àtúnṣe yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ. Àtúnṣe dashboard àti àtúnṣe yìí nílò íńtánẹ́ẹ̀tì. O yan Pa á mọ́ àìsí-íńtánẹ́ẹ̀tì. O lè fún íńtánẹ́ẹ̀tì láàyè fún àwọn àtúnṣe méjèèjì yìí nìkan.</string>
+    <string name="k2go_live_update_metered_msg">Ohun èlò náà gbọ́dọ̀ kọ́kọ́ ṣe àtúnṣe dashboard, lẹ́yìn náà àkóónú yìí. Àwọn àtúnṣe méjèèjì ń lo ìsopọ̀ yìí. Ó lè mú ìnáwó wá tàbí kó run data rẹ. Ṣé o fẹ́ tẹ̀síwájú?</string>
+    <string name="k2go_live_update_step_fmt">Ìgbésẹ̀ %1$d nínú %2$d</string>
+    <string name="k2go_live_update_dash_failed">Dashboard kò ṣe àtúnṣe, nítorí náà àkóónú kò ṣe àtúnṣe.</string>
+    <string name="k2go_live_update_still_below_fmt">Dashboard ṣì jẹ́ àtijọ́ ju ẹ̀yà %1$s lọ, nítorí náà àkóónú kò ṣe àtúnṣe.</string>
 </resources>

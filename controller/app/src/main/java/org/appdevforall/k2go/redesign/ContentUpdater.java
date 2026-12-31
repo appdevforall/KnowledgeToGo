@@ -56,4 +56,9 @@ public interface ContentUpdater {
     int upToDateRes();    // "<module> already up to date"
     int failedRes();      // "Could not update <module>"
     int cancelledRes();   // "<module> update cancelled"
+
+    // ---- dependency ------------------------------------------------------------------------------
+    /** K2GO-682: the DashNodeRequirement key of the minimum dash-node that this update needs, or null when
+     *  it needs none. Below it, the app updates dash-node first (DashNodeFirst). */
+    default String dashNodeRequirement() { return null; }
 }

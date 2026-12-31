@@ -1,6 +1,6 @@
 #!/bin/bash
-# run.sh <set> <arm64|armv7l|armv8l>...: make the wheels of one set that PyPI does not have, in Docker,
-# and prove that a box without a compiler installs the set. Needs Docker with ARM emulation, or an ARM host.
+# run.sh <set> <arm64|armv7l|armv8l>...: build the complete wheel store for one set, in Docker, and prove
+# that a box installs the set from the store alone, with no compiler. Needs Docker with ARM emulation, or an ARM host.
 # Result: out/wheels/*.whl (OUT changes the folder). PAGE is the published page: what it has is not built again.
 set -euo pipefail
 export MSYS_NO_PATHCONV=1   # Git Bash on Windows must not change the paths of the containers

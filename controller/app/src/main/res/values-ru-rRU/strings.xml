@@ -1894,4 +1894,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, приостановлено</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, загружается (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, приостановлено (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Для этого обновления нужна панель версии %1$s или новее. Сначала приложение обновит панель.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Для этого обновления нужна панель версии %1$s или новее. Для обновления панели и этого обновления нужен интернет. Вы выбрали «Оставить офлайн». Можно разрешить интернет только для этих двух обновлений.</string>
+    <string name="k2go_live_update_metered_msg">Сначала приложение должно обновить панель, затем этот контент. Оба обновления используют это соединение. Это может стоить денег или израсходовать ваш пакет данных. Продолжить?</string>
+    <string name="k2go_live_update_step_fmt">Шаг %1$d из %2$d</string>
+    <string name="k2go_live_update_dash_failed">Панель не обновилась, поэтому контент не обновлён.</string>
+    <string name="k2go_live_update_still_below_fmt">Панель всё ещё старше версии %1$s, поэтому контент не обновлён.</string>
 </resources>

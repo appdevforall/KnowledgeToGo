@@ -1,8 +1,9 @@
 name: "Deps: build pip wheels"
 
-# K2GO-692: PyPI has few wheels for 32-bit ARM, and a phone needs too long to compile them. This makes the
-# missing ones in a Debian 13 container of the same system as the box (QEMU on amd64), proves that a box with
-# no compiler installs each set, and adds them to the one page that pip reads: find-links in /etc/pip.conf.
+# K2GO-698 (follow-up of K2GO-692): a phone must never compile a Python wheel on-device. This builds a store of
+# wheels per arch in a Debian 13 container of the same system as the box (QEMU on amd64), proves that a box
+# installs each set with no compiler (from PyPI plus the store), and adds them to the one page that pip reads:
+# find-links in /etc/pip.conf (PyPI stays the default index, the first choice; the page is only the fallback).
 # What it builds: tools/pip-wheels/build-list.txt. A published wheel never changes and is never deleted.
 on:
   schedule:
@@ -63,7 +64,7 @@ jobs:
       - uses: docker/setup-qemu-action@v3
         with:
           platforms: arm,arm64
-      - name: Build what PyPI does not have, then install with no compiler
+      - name: Build the wheel store, then install with no compiler (PyPI + the store)
         run: OUT="$PWD/out" bash tools/pip-wheels/run.sh ${{ matrix.set }} ${{ matrix.systems }}
       - uses: actions/upload-artifact@v6
         if: always()
@@ -74,7 +75,7 @@ jobs:
         with:
           name: wheels-${{ matrix.set }}-${{ matrix.width }}
           path: out/wheels/
-          if-no-files-found: ignore        # PyPI has all of this set
+          if-no-files-found: ignore        # empty only when the build failed before it published
 
   publish:
     needs: [plan, build]

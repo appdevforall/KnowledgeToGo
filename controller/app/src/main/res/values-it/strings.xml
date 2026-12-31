@@ -1817,4 +1817,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, in pausa</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, download in corso (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, in pausa (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Questo aggiornamento richiede la dashboard versione %1$s o successiva. L’app aggiorna prima la dashboard.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Questo aggiornamento richiede la dashboard versione %1$s o successiva. L’aggiornamento della dashboard e questo aggiornamento richiedono internet. Hai scelto Mantieni offline. Puoi consentire internet solo per questi due aggiornamenti.</string>
+    <string name="k2go_live_update_metered_msg">L’app deve aggiornare prima la dashboard, poi questo contenuto. Entrambi gli aggiornamenti usano questa connessione. Può comportare costi o esaurire il tuo piano dati. Vuoi continuare?</string>
+    <string name="k2go_live_update_step_fmt">Passaggio %1$d di %2$d</string>
+    <string name="k2go_live_update_dash_failed">La dashboard non è stata aggiornata, quindi il contenuto non è stato aggiornato.</string>
+    <string name="k2go_live_update_still_below_fmt">La dashboard è ancora precedente alla versione %1$s, quindi il contenuto non è stato aggiornato.</string>
 </resources>

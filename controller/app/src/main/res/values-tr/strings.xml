@@ -1816,4 +1816,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, duraklatıldı</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, indiriliyor (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, duraklatıldı (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Bu güncelleme için kontrol panelinin %1$s veya daha yeni sürümü gerekir. Uygulama önce kontrol panelini günceller.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Bu güncelleme için kontrol panelinin %1$s veya daha yeni sürümü gerekir. Kontrol paneli güncellemesi ve bu güncelleme için internet gerekir. Çevrimdışı tut seçeneğini seçtiniz. İnternete yalnızca bu iki güncelleme için izin verebilirsiniz.</string>
+    <string name="k2go_live_update_metered_msg">Uygulamanın önce kontrol panelini, sonra bu içeriği güncellemesi gerekir. İki güncelleme de bu bağlantıyı kullanır. Ücret doğurabilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>
+    <string name="k2go_live_update_step_fmt">Adım %1$d / %2$d</string>
+    <string name="k2go_live_update_dash_failed">Kontrol paneli güncellenmedi, bu yüzden içerik güncellenmedi.</string>
+    <string name="k2go_live_update_still_below_fmt">Kontrol paneli hâlâ %1$s sürümünden eski, bu yüzden içerik güncellenmedi.</string>
 </resources>

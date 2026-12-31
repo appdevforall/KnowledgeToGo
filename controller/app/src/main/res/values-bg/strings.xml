@@ -1823,4 +1823,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, на пауза</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, изтегля се (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, на пауза (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Това обновяване изисква версия %1$s или по-нова на таблото. Приложението първо обновява таблото.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Това обновяване изисква версия %1$s или по-нова на таблото. Обновяването на таблото и това обновяване се нуждаят от интернет. Избрали сте „Само офлайн“. Можете да разрешите интернет само за тези две обновявания.</string>
+    <string name="k2go_live_update_metered_msg">Приложението трябва първо да обнови таблото, после това съдържание. И двете обновявания използват тази връзка. Може да добави разходи или да изчерпи мобилните ви данни. Искате ли да продължите?</string>
+    <string name="k2go_live_update_step_fmt">Стъпка %1$d от %2$d</string>
+    <string name="k2go_live_update_dash_failed">Таблото не беше обновено, затова съдържанието не беше обновено.</string>
+    <string name="k2go_live_update_still_below_fmt">Таблото все още е по-старо от версия %1$s, затова съдържанието не беше обновено.</string>
 </resources>

@@ -634,6 +634,20 @@ Get more marks the ZIM files that the box already has. The box is the one source
 - **Seams:** `ZimLandingFragment`, `ZimCategoryFragment` (older versions as checked, disabled
   sub-rows), `ZimSearchList`, `ContentManagerFragment`.
 
+**Slice (K2GO-682): dash-node first for a content update (`dependency`, `liveupdate`)**
+A content update runs a script from the box clone, and a dash-node update refreshes that clone. A box
+below the minimum of an update updates dash-node first, then the content, from one tap.
+
+- `dependency/domain/DashNodeFirst` (pure JVM): the one rule "start now or update dash-node first", and
+  what to do after that update. `DashNodeRequirement` holds the minimum per update key. Random passwords
+  (`SecurePasswordsUseCase`) use the same rule. Unit-tested.
+- `liveupdate/presentation/DashboardFirstWait`: app-scoped owner of the one content update that waits.
+  It takes the end signal of `DashboardRebuildService`, reads the version again and starts the content
+  update itself. In memory only: after a process death the next tap reads the version again.
+- `DashboardRebuildService.lastPercent()` / `lastEtaSeconds()`: the one source of the progress numbers.
+- **Seams:** `ContentUpdater.dashNodeRequirement()` (add-ons, build assets) and `ContentUpdaterView`
+  (the card under the Update button, then step 1 and step 2).
+
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
 that still name them are pre-redesign records). The current god-tier classes,

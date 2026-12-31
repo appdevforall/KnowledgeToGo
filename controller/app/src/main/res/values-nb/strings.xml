@@ -1826,4 +1826,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, satt på pause</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, lastes ned (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, satt på pause (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Denne oppdateringen krever dashbordversjon %1$s eller nyere. Appen oppdaterer dashbordet først.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Denne oppdateringen krever dashbordversjon %1$s eller nyere. Dashbordoppdateringen og denne oppdateringen trenger internett. Du valgte Hold offline. Du kan tillate internett bare for disse to oppdateringene.</string>
+    <string name="k2go_live_update_metered_msg">Appen må oppdatere dashbordet først, deretter dette innholdet. Begge oppdateringene bruker denne tilkoblingen. Det kan koste penger eller bruke opp dataabonnementet ditt. Vil du fortsette?</string>
+    <string name="k2go_live_update_step_fmt">Trinn %1$d av %2$d</string>
+    <string name="k2go_live_update_dash_failed">Dashbordet ble ikke oppdatert, så innholdet ble ikke oppdatert.</string>
+    <string name="k2go_live_update_still_below_fmt">Dashbordet er fortsatt eldre enn versjon %1$s, så innholdet ble ikke oppdatert.</string>
 </resources>

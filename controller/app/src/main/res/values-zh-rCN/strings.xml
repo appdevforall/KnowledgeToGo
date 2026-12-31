@@ -1816,4 +1816,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s，已暂停</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s，正在下载（%2$s）</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s，已暂停（%2$s）</string>
+    <string name="k2go_live_update_needs_dash_fmt">此更新需要仪表板版本 %1$s 或更高。应用会先更新仪表板。</string>
+    <string name="k2go_live_update_offline_msg_fmt">此更新需要仪表板版本 %1$s 或更高。仪表板更新和此更新都需要联网。你选择了“保持离线”。你可以仅为这两项更新允许联网。</string>
+    <string name="k2go_live_update_metered_msg">应用必须先更新仪表板，然后更新此内容。两项更新都会使用此网络连接，可能产生费用或用完你的流量套餐。要继续吗？</string>
+    <string name="k2go_live_update_step_fmt">第 %1$d 步，共 %2$d 步</string>
+    <string name="k2go_live_update_dash_failed">仪表板未更新，因此内容未更新。</string>
+    <string name="k2go_live_update_still_below_fmt">仪表板仍旧低于版本 %1$s，因此内容未更新。</string>
 </resources>

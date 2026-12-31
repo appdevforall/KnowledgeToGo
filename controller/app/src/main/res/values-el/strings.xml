@@ -1823,4 +1823,10 @@
     <string name="k2go_cx_incomplete_paused">%1$s, σε παύση</string>
     <string name="k2go_cx_incomplete_downloading_pct">%1$s, γίνεται λήψη (%2$s)</string>
     <string name="k2go_cx_incomplete_paused_pct">%1$s, σε παύση (%2$s)</string>
+    <string name="k2go_live_update_needs_dash_fmt">Αυτή η ενημέρωση χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου. Η εφαρμογή ενημερώνει πρώτα τον πίνακα ελέγχου.</string>
+    <string name="k2go_live_update_offline_msg_fmt">Αυτή η ενημέρωση χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου. Η ενημέρωση του πίνακα ελέγχου και αυτή η ενημέρωση χρειάζονται internet. Επιλέξατε Διατήρηση εκτός σύνδεσης. Μπορείτε να επιτρέψετε το internet μόνο για αυτές τις δύο ενημερώσεις.</string>
+    <string name="k2go_live_update_metered_msg">Η εφαρμογή πρέπει πρώτα να ενημερώσει τον πίνακα ελέγχου και μετά αυτό το περιεχόμενο. Και οι δύο ενημερώσεις χρησιμοποιούν αυτήν τη σύνδεση. Μπορεί να έχει κόστος ή να εξαντλήσει το πακέτο δεδομένων σας. Θέλετε να συνεχίσετε;</string>
+    <string name="k2go_live_update_step_fmt">Βήμα %1$d από %2$d</string>
+    <string name="k2go_live_update_dash_failed">Ο πίνακας ελέγχου δεν ενημερώθηκε, οπότε το περιεχόμενο δεν ενημερώθηκε.</string>
+    <string name="k2go_live_update_still_below_fmt">Ο πίνακας ελέγχου είναι ακόμη παλαιότερος από την έκδοση %1$s, οπότε το περιεχόμενο δεν ενημερώθηκε.</string>
 </resources>
