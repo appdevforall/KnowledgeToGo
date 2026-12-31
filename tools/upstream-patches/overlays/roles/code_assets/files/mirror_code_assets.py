@@ -19,14 +19,20 @@ published ".md5" against the ".md5" already served. A file whose published md5
 equals the served md5 is copied from the served tree; any other file is
 downloaded and verified against its published md5. When every file reuses and
 the generated page is unchanged, a short-circuit reports up-to-date and builds
-no staging, so the wrapper keeps the live tree.
+no staging, so the served tree stays.
+
+Stage and swap (K2GO-682). The role calls it with --serve: a full mirror into
+"<serve>.new", then the swap. dash-node runs the plan (--print-aria2-input),
+aria2, --finalize-only and --swap for the online update. Both paths replace the
+served tree in the same way, and a failure leaves the old files served.
 
 Source. The source base is the --source-base argument (the role passes
 code_assets_source_base). The assets live on Cloudflare R2, served from the public
 custom domain dev-assets.appdevforall.org (K2GO-474); only the base moved off the old
 appdevforall.org/dev-assets host, the manifest paths and the .md5 layout are unchanged.
 
-See controller/docs/ADR-code-assets-offline-build-env.md.
+See controller/docs/ADR-code-assets-offline-build-env.md and
+controller/docs/ADR-K2GO-682-script-owns-the-swap.md.
 """
 
 import argparse
@@ -101,14 +107,18 @@ class Retry:
         return True
 
 
-def fetch(url, retry):
-    """The body. A 4xx answer is final; any other failure is tried again."""
+def fetch(url, retry, method="GET"):
+    """The body (GET), or the Content-Length as an int, -1 when not given (HEAD). A 4xx answer is
+    final; any other failure is tried again."""
     attempt = 0
     while True:
         started = time.monotonic()
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method=method)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                if method == "HEAD":
+                    length = r.headers.get("Content-Length")
+                    return int(length) if length and length.isdigit() else -1
                 return r.read()
         except urllib.error.HTTPError as e:
             if 400 <= e.code < 500 and e.code not in (408, 429):
@@ -403,9 +413,12 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
     integrity during the transfer. Files whose published .md5 still matches the served one are UNCHANGED:
     they are staged straight into `out` from the served tree (no download), exactly like the mirror's
     --reuse-from. Each asset's .md5 sidecar (the published md5) is written into `out`, so finalize()
-    only builds the page. Prints NOTHING when every file is unchanged: the runner treats empty input as
-    'up to date' and keeps the live tree. Reuse is compared by the published vs served .md5, no re-hash.
-    A file with no published md5 cannot be checked, so it is an error, as in mirror() (K2GO-657)."""
+    only builds the page. Reuse is compared by the published vs served .md5, no re-hash. A file with no
+    published md5 cannot be checked, so it is an error, as in mirror() (K2GO-657).
+    K2GO-682: line 1 is the same status marker as in mirror_addons.py: '#status=uptodate' when every
+    file is unchanged (stage nothing, keep the served tree), else '#status=stage bytes=N', where N is the
+    size of the downloads from a HEAD of each changed file (0 when the source gives no size). The lines
+    after are the aria2 input."""
     source_base = source_base.rstrip("/")
     out = Path(out)
     reuse_from = Path(reuse_from) if reuse_from else None
@@ -422,7 +435,8 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
             and (reuse_from / p).is_file()
         )
     if all(reuse_ok[a["path"]] for a in assets):
-        return True   # every file unchanged: print nothing, stage nothing (up to date)
+        print("#status=uptodate")   # every file unchanged: stage nothing
+        return True
     unchecked = [p for p, md5 in published.items() if md5 is None]
     for p in unchecked:
         print(f"  NO MD5 {p}: source published no checksum", file=sys.stderr)
@@ -430,6 +444,7 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
         return False
 
     lines = []
+    total = 0
     for a in assets:
         p = a["path"]
         dest = out / p
@@ -443,11 +458,18 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
             # aria2 does not reliably place a file from an out= that contains a subdir (on device it
             # wrote to the -d root, which would also collide the v7/v8 same-named files). Use an absolute
             # per-entry dir= plus a basename out=, so each file lands in its serve-relative subdir.
+            try:
+                size = fetch(f"{source_base}/{p}", retry, method="HEAD")
+            except SourceDown:
+                raise
+            except MirrorError:
+                size = -1     # a source that refuses HEAD: the size is not known, the GET still works
+            total = total + size if size >= 0 and total >= 0 else -1
             lines.append(f"{source_base}/{p}")
             lines.append(f"  dir={out}/{Path(p).parent}")
             lines.append(f"  out={Path(p).name}")
             lines.append(f"  checksum=md5={want}")
-    sys.stdout.write("\n".join(lines) + "\n")
+    sys.stdout.write("\n".join([f"#status=stage bytes={max(total, 0)}"] + lines) + "\n")
     return True
 
 
@@ -471,6 +493,63 @@ def finalize(serve_base, out, manifest_path=MANIFEST_DEFAULT, verbose=True):
     return failed == 0
 
 
+# K2GO-682: the stage folder and the swap belong to the script, so the role run and the live job
+# replace the served folder in the same way. The new tree is built in "<serve>.new"; the swap moves the
+# served tree to "<serve>.old", moves the stage in, and removes the old tree. A failure at any step
+# leaves the old files served.
+def stage_of(serve):
+    return Path(f"{Path(serve)}.new")
+
+
+def restore_served(serve):
+    """A process that stopped between the two renames of a swap left no served tree, only
+    "<serve>.old": put it back."""
+    serve, old = Path(serve), Path(f"{serve}.old")
+    if not serve.exists() and old.is_dir():
+        old.rename(serve)
+
+
+def swap(serve):
+    """Put the staged tree "<serve>.new" in place of the served tree "<serve>"."""
+    serve = Path(serve)
+    stage, old = stage_of(serve), Path(f"{serve}.old")
+    restore_served(serve)
+    if not stage.is_dir():
+        raise MirrorError(f"nothing staged in {stage}")
+    for leftover in [stage / ".aria2-input", *stage.rglob("*.aria2")]:
+        leftover.unlink(missing_ok=True)
+    shutil.rmtree(old, ignore_errors=True)
+    if serve.exists():
+        serve.rename(old)
+    try:
+        stage.rename(serve)
+    except OSError:
+        if not serve.exists() and old.is_dir():
+            old.rename(serve)
+        raise
+    shutil.rmtree(old, ignore_errors=True)
+    print(f"swapped {stage} -> {serve}")
+
+
+def mirror_and_swap(source_base, serve_base, serve, manifest_path=MANIFEST_DEFAULT, verbose=True,
+                    retry_wait=0):
+    """K2GO-682: the role run. Mirror into "<serve>.new" with the served tree as the reuse source,
+    then swap. Up to date: nothing is staged and the served tree stays. A failure keeps the served
+    tree. A stage left by an earlier run is removed first: it is not a complete tree, and this run
+    reuses from the served tree only."""
+    stage = stage_of(serve)
+    restore_served(serve)
+    shutil.rmtree(stage, ignore_errors=True)
+    ok = mirror(source_base, serve_base, stage, manifest_path=manifest_path, reuse_from=serve,
+                verbose=verbose, retry_wait=retry_wait)
+    if not ok:
+        return False
+    if not stage.exists():          # up to date: mirror() staged nothing
+        return True
+    swap(serve)
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Mirror the Code on the Go build assets.")
     ap.add_argument("--source-base", default="https://dev-assets.appdevforall.org",
@@ -480,6 +559,12 @@ def main(argv=None):
     ap.add_argument("--manifest", default=str(MANIFEST_DEFAULT),
                     help="asset manifest (paths, titles, descriptions)")
     ap.add_argument("--out", default=None, help="output mirror directory")
+    # K2GO-682: --serve names the served tree. Alone it is the role run (mirror into "<serve>.new",
+    # then swap); with --swap it only swaps (the job runner, after --finalize-only).
+    ap.add_argument("--serve", default=None,
+                    help="the served tree: mirror into '<serve>.new' and swap it in (the role run)")
+    ap.add_argument("--swap", action="store_true",
+                    help="with --serve: put '<serve>.new' in place of the served tree (no download)")
     ap.add_argument("--reuse-from", default=None,
                     help="the currently served tree; reuse unchanged files from it "
                          "instead of re-downloading (compared by the published .md5)")
@@ -502,13 +587,25 @@ def main(argv=None):
 
     try:
         return run(ap, args)
-    except (MirrorError, ValueError) as e:
+    except (MirrorError, ValueError, OSError) as e:
         print(f"mirror_code_assets: {e}", file=sys.stderr)
         return 1
 
 
 def run(ap, args):
     """One run with the parsed arguments. Returns the exit code."""
+    if args.reuse_from:
+        restore_served(args.reuse_from)   # repair a stopped swap before the plan reads the tree
+    if args.swap:
+        if not args.serve:
+            ap.error("--swap needs --serve")
+        swap(args.serve)
+        return 0
+    if args.serve and not (args.print_aria2_input or args.finalize_only or args.plan_only):
+        ok = mirror_and_swap(args.source_base, args.serve_base, args.serve,
+                             manifest_path=args.manifest, verbose=not args.quiet,
+                             retry_wait=args.retry_wait)
+        return 0 if ok else 1
     if args.print_aria2_input:
         if not args.out:
             ap.error("--out is required for --print-aria2-input")

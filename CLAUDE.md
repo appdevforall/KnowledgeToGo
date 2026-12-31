@@ -651,6 +651,9 @@ below the minimum of an update updates dash-node first, then the content, from o
 - `DashboardRebuildService.lastPercent()` / `lastEtaSeconds()`: the one source of the progress numbers.
 - **Seams:** `ContentUpdater.dashNodeRequirement()` (add-ons, build assets) and `ContentUpdaterView`
   (the card under the Update button, then step 1 and step 2).
+- Stage and swap (K2GO-682 PR 2, ADR-K2GO-682-script-owns-the-swap): `mirror_addons.py` and
+  `mirror_code_assets.py` own the stage `<served>.new` and the swap (`--swap`, `restore_served`). The
+  role run (`--serve`) and the dash-node runners use the same swap. `ModuleWritePlaces` watches the stage.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above
