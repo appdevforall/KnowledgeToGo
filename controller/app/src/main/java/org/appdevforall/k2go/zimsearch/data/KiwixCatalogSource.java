@@ -59,7 +59,7 @@ public final class KiwixCatalogSource implements ZimCatalogSource {
                     JSONObject v = entries.optJSONObject(key);
                     if (v == null) continue;
                     out.add(new ZimFile(category, lang, key, v.optString("creator"), v.optString("flavour"),
-                            v.optLong("size", 0L)));
+                            v.optLong("size", 0L), v.optString("file")));
                 }
             }
         }

@@ -1827,6 +1827,15 @@
     <string name="k2go_card_more_options">%1$s üçün daha çox seçim</string>
     <string name="k2go_copy_field">%1$s: kopyala</string>
     <string name="terminal_handle_lock_action">Terminalı kilidləyin və ya kilidini açın</string>
+    <string name="k2go_installed_on_device">Bu cihazda</string>
+    <string name="k2go_installed_newer_on_device">Bu cihazda daha yeni versiya var</string>
+    <string name="k2go_installed_unknown">Bu telefonda nə olduğunu yoxlamaq mümkün olmadı.</string>
+    <string name="k2go_cx_app_incomplete">Tamamlanmamış endirmələr</string>
+    <string name="k2go_cx_incomplete_not_sent">Tamamlanmamış endirmə paylaşıla və ya ixrac edilə bilməz. Digər elementlər davam edir.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, endirilir</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, fasilədə</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, endirilir (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, fasilədə (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Bu yeniləmə idarə panelinin %1$s və ya daha yeni versiyasını tələb edir. Tətbiq əvvəlcə idarə panelini yeniləyir.</string>
     <string name="k2go_live_update_offline_msg_fmt">Bu yeniləmə idarə panelinin %1$s və ya daha yeni versiyasını tələb edir. İdarə panelinin yenilənməsi və bu yeniləmə üçün internet lazımdır. Siz “Oflayn saxla” seçmisiniz. İnternetə yalnız bu iki yeniləmə üçün icazə verə bilərsiniz.</string>
     <string name="k2go_live_update_metered_msg">Tətbiq əvvəlcə idarə panelini, sonra bu məzmunu yeniləməlidir. Hər iki yeniləmə bu bağlantıdan istifadə edir. Bu, əlavə xərc yarada və ya data planınızı bitirə bilər. Davam etmək istəyirsiniz?</string>

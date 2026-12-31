@@ -1814,6 +1814,15 @@
     <string name="k2go_card_more_options">Περισσότερες επιλογές για %1$s</string>
     <string name="k2go_copy_field">Αντιγραφή: %1$s</string>
     <string name="terminal_handle_lock_action">Κλείδωμα ή ξεκλείδωμα του τερματικού</string>
+    <string name="k2go_installed_on_device">Σε αυτή τη συσκευή</string>
+    <string name="k2go_installed_newer_on_device">Υπάρχει νεότερη έκδοση σε αυτή τη συσκευή</string>
+    <string name="k2go_installed_unknown">Δεν ήταν δυνατός ο έλεγχος του περιεχομένου αυτού του τηλεφώνου.</string>
+    <string name="k2go_cx_app_incomplete">Μη ολοκληρωμένες λήψεις</string>
+    <string name="k2go_cx_incomplete_not_sent">Μια μη ολοκληρωμένη λήψη δεν μπορεί να κοινοποιηθεί ή να εξαχθεί. Τα άλλα στοιχεία συνεχίζουν.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, γίνεται λήψη</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, σε παύση</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, γίνεται λήψη (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, σε παύση (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Αυτή η ενημέρωση χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου. Η εφαρμογή ενημερώνει πρώτα τον πίνακα ελέγχου.</string>
     <string name="k2go_live_update_offline_msg_fmt">Αυτή η ενημέρωση χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου. Η ενημέρωση του πίνακα ελέγχου και αυτή η ενημέρωση χρειάζονται internet. Επιλέξατε Διατήρηση εκτός σύνδεσης. Μπορείτε να επιτρέψετε το internet μόνο για αυτές τις δύο ενημερώσεις.</string>
     <string name="k2go_live_update_metered_msg">Η εφαρμογή πρέπει πρώτα να ενημερώσει τον πίνακα ελέγχου και μετά αυτό το περιεχόμενο. Και οι δύο ενημερώσεις χρησιμοποιούν αυτήν τη σύνδεση. Μπορεί να έχει κόστος ή να εξαντλήσει το πακέτο δεδομένων σας. Θέλετε να συνεχίσετε;</string>

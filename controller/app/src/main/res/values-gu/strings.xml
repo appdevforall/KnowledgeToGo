@@ -1820,6 +1820,15 @@
     <string name="k2go_card_more_options">%1$s માટે વધુ વિકલ્પો</string>
     <string name="k2go_copy_field">%1$s કૉપિ કરો</string>
     <string name="terminal_handle_lock_action">Terminal લૉક અથવા અનલૉક કરો</string>
+    <string name="k2go_installed_on_device">આ ઉપકરણ પર</string>
+    <string name="k2go_installed_newer_on_device">આ ઉપકરણ પર નવું સંસ્કરણ છે</string>
+    <string name="k2go_installed_unknown">આ ફોન પર શું છે તે તપાસી શકાયું નહીં.</string>
+    <string name="k2go_cx_app_incomplete">અધૂરા ડાઉનલોડ</string>
+    <string name="k2go_cx_incomplete_not_sent">અધૂરું ડાઉનલોડ શેર કે નિકાસ કરી શકાતું નથી. અન્ય આઇટમ ચાલુ રહે છે.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ડાઉનલોડ થઈ રહ્યું છે</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, થોભાવેલું</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ડાઉનલોડ થઈ રહ્યું છે (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, થોભાવેલું (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">આ અપડેટ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ. એપ પહેલાં ડેશબોર્ડ અપડેટ કરે છે.</string>
     <string name="k2go_live_update_offline_msg_fmt">આ અપડેટ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ. ડેશબોર્ડ અપડેટ અને આ અપડેટ બંને માટે ઇન્ટરનેટ જોઈએ. તમે “ઑફલાઇન રાખો” પસંદ કર્યું છે. તમે માત્ર આ બે અપડેટ માટે ઇન્ટરનેટની મંજૂરી આપી શકો છો.</string>
     <string name="k2go_live_update_metered_msg">એપે પહેલાં ડેશબોર્ડ અને પછી આ સામગ્રી અપડેટ કરવી પડશે. બંને અપડેટ આ કનેક્શનનો ઉપયોગ કરે છે. તેનાથી ખર્ચ વધી શકે અથવા તમારો ડેટા પ્લાન ખતમ થઈ શકે. શું તમે ચાલુ રાખવા માંગો છો?</string>

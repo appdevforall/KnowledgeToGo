@@ -223,9 +223,17 @@ public class ContentManagerFragment extends Fragment {
      * "Used by content" from the core: {@code usedByContentBytes} when {@code /v1/storage} is
      * available (dedup-aware), else the item sum from {@code /v1/content}.
      */
+    /** K2GO-678: the core does not count the partial folder; its files still take space. */
+    private static long incompleteBytes(ManagedContent content) {
+        for (org.appdevforall.k2go.contentexchange.domain.ContentGroup g : content.groups()) {
+            if (ContentItem.APP_INCOMPLETE.equals(g.app())) return g.totalBytes();
+        }
+        return 0L;
+    }
+
     private String usedLine(ManagedContent content, StorageStatus storage) {
         long used = (storage != null && storage.available())
-                ? storage.usedByContentBytes() : content.totalBytes();
+                ? storage.usedByContentBytes() + incompleteBytes(content) : content.totalBytes();
         return getString(R.string.k2go_cx_used_fmt, ByteFormatter.humanBytes(used));
     }
 
@@ -271,7 +279,7 @@ public class ContentManagerFragment extends Fragment {
             showProgress();
             return;
         }
-        List<ContentItem> selected = viewModel.selectedItems();
+        List<ContentItem> selected = completeOnly(viewModel.selectedItems());
         if (selected.isEmpty()) {
             return;
         }
@@ -431,10 +439,27 @@ public class ContentManagerFragment extends Fragment {
             showShareProgress();
             return;
         }
-        List<ContentItem> selected = viewModel.selectedItems();
+        List<ContentItem> selected = completeOnly(viewModel.selectedItems());
         if (!selected.isEmpty()) {
             startShare(selected);
         }
+    }
+
+    /**
+     * K2GO-678: an incomplete download can be deleted, never shared or exported (the receiver would get
+     * a broken file). It leaves the selection with a message, and the rest goes on.
+     */
+    private List<ContentItem> completeOnly(List<ContentItem> selected) {
+        List<ContentItem> out = new java.util.ArrayList<>();
+        for (ContentItem item : selected) {
+            if (item.isComplete()) out.add(item);
+        }
+        if (out.size() < selected.size()) {
+            String msg = getString(R.string.k2go_cx_incomplete_not_sent);
+            com.google.android.material.snackbar.Snackbar.make(requireView(), msg,
+                    org.appdevforall.k2go.util.SnackbarDuration.millisForText(msg)).show();
+        }
+        return out;
     }
 
     private void startShare(List<ContentItem> selected) {
@@ -516,6 +541,8 @@ public class ContentManagerFragment extends Fragment {
             return "";
         }
         switch (app) {
+            case ContentItem.APP_INCOMPLETE:
+                return getString(R.string.k2go_cx_app_incomplete);
             case "kiwix":
                 return getString(R.string.k2go_cx_app_kiwix);
             case "kolibri":

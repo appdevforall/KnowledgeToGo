@@ -614,6 +614,26 @@ TalkBack says how a long job goes, and each control has a name, a role and a 48 
 - `CheckRow` (a row that is one check box) and `Fold` (expand and collapse). In a `RecyclerView` call
   them at each bind: a recycled row can lose them.
 
+**Slice (K2GO-678): what is on the device, in Get more (`org.appdevforall.k2go.installed`)**
+Get more marks the ZIM files that the box already has. The box is the one source: the app keeps no copy.
+
+- `domain/`: `InstalledSet` (the files on the box; a failed read is "not known", never empty),
+  `ZimPresence` (a file name = its line + its version date; on the device, a newer version on the
+  device, or can be picked), `InstalledContentSource` (port). Pure JVM, unit-tested.
+- `data/KiwixInstalledSource`: one read of dash-node `/kiwix/library` per screen show. No poll.
+- `presentation/`: `InstalledZims` (the one writer is `refresh`; a screen draws its rows only when
+  the answer of its own read is here, so a row never flips), `InstalledZimPicks` (a pick that is on
+  the box now leaves the selection), `ZimPresenceText` (the same row text on all screens).
+- dash-node 1.7.2: a ZIM download writes into `/library/zims/partial/` and moves into `content/`
+  only when aria2 ends OK, so no reader (Kiwix, conex-core, the app) sees a half file
+  (`sockets/kiwix.partials.ts`). `/kiwix/partials` lists them; `/kiwix/partials/delete` cancels the
+  job and removes the file.
+- Content Manager: the group "Incomplete downloads" (`ListManagedContentUseCase`). A delete goes
+  through `IncompleteAwareDeleteSource`: it drops the app order of that file
+  (`ZimProvisioner.dropOrdersFor`), then deletes through dash-node, never through conex-core.
+- **Seams:** `ZimLandingFragment`, `ZimCategoryFragment` (older versions as checked, disabled
+  sub-rows), `ZimSearchList`, `ContentManagerFragment`.
+
 **Slice (K2GO-682): dash-node first for a content update (`dependency`, `liveupdate`)**
 A content update runs a script from the box clone, and a dash-node update refreshes that clone. A box
 below the minimum of an update updates dash-node first, then the content, from one tap.

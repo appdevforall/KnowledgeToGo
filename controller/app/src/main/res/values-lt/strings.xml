@@ -1826,6 +1826,15 @@
     <string name="k2go_card_more_options">Daugiau parinkčių: %1$s</string>
     <string name="k2go_copy_field">Kopijuoti: %1$s</string>
     <string name="terminal_handle_lock_action">Užrakinti arba atrakinti terminalą</string>
+    <string name="k2go_installed_on_device">Šiame įrenginyje</string>
+    <string name="k2go_installed_newer_on_device">Šiame įrenginyje yra naujesnė versija</string>
+    <string name="k2go_installed_unknown">Nepavyko patikrinti, kas yra šiame telefone.</string>
+    <string name="k2go_cx_app_incomplete">Nebaigti atsisiuntimai</string>
+    <string name="k2go_cx_incomplete_not_sent">Nebaigto atsisiuntimo negalima bendrinti ar eksportuoti. Kiti elementai tęsiami.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, siunčiama</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pristabdyta</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, siunčiama (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, pristabdyta (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Šiam atnaujinimui reikalinga valdymo skydelio %1$s ar naujesnė versija. Programa pirmiausia atnaujina valdymo skydelį.</string>
     <string name="k2go_live_update_offline_msg_fmt">Šiam atnaujinimui reikalinga valdymo skydelio %1$s ar naujesnė versija. Valdymo skydelio atnaujinimui ir šiam atnaujinimui reikia interneto. Pasirinkote „Palikti neprisijungus“. Internetą galite leisti tik šiems dviem atnaujinimams.</string>
     <string name="k2go_live_update_metered_msg">Programa pirmiausia turi atnaujinti valdymo skydelį, o tada šį turinį. Abu atnaujinimai naudoja šį ryšį. Tai gali kainuoti arba išnaudoti jūsų duomenų planą. Ar norite tęsti?</string>

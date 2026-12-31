@@ -1820,6 +1820,15 @@
     <string name="k2go_card_more_options">%1$s-এর জন্য আরও বিকল্প</string>
     <string name="k2go_copy_field">%1$s কপি করুন</string>
     <string name="terminal_handle_lock_action">টার্মিনাল লক বা আনলক করুন</string>
+    <string name="k2go_installed_on_device">এই ডিভাইসে আছে</string>
+    <string name="k2go_installed_newer_on_device">এই ডিভাইসে একটি নতুন সংস্করণ আছে</string>
+    <string name="k2go_installed_unknown">এই ফোনে কী আছে তা যাচাই করা যায়নি।</string>
+    <string name="k2go_cx_app_incomplete">অসম্পূর্ণ ডাউনলোড</string>
+    <string name="k2go_cx_incomplete_not_sent">অসম্পূর্ণ ডাউনলোড শেয়ার বা এক্সপোর্ট করা যায় না। অন্য আইটেমগুলো চলতে থাকে।</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ডাউনলোড হচ্ছে</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, বিরতিতে</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ডাউনলোড হচ্ছে (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, বিরতিতে (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">এই আপডেটের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার। অ্যাপ আগে ড্যাশবোর্ড আপডেট করে।</string>
     <string name="k2go_live_update_offline_msg_fmt">এই আপডেটের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার। ড্যাশবোর্ড আপডেট এবং এই আপডেট দুটোর জন্যই ইন্টারনেট লাগে। আপনি “অফলাইন রাখুন” বেছে নিয়েছেন। শুধু এই দুটি আপডেটের জন্য ইন্টারনেটের অনুমতি দিতে পারেন।</string>
     <string name="k2go_live_update_metered_msg">অ্যাপকে আগে ড্যাশবোর্ড, তারপর এই কনটেন্ট আপডেট করতে হবে। দুটি আপডেটই এই সংযোগ ব্যবহার করে। এতে খরচ হতে পারে বা আপনার ডেটা প্ল্যান শেষ হতে পারে। আপনি কি চালিয়ে যেতে চান?</string>

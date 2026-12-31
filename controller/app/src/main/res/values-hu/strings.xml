@@ -1807,6 +1807,15 @@
     <string name="k2go_card_more_options">További lehetőségek ehhez: %1$s</string>
     <string name="k2go_copy_field">%1$s másolása</string>
     <string name="terminal_handle_lock_action">Terminál zárolása vagy feloldása</string>
+    <string name="k2go_installed_on_device">Ezen az eszközön</string>
+    <string name="k2go_installed_newer_on_device">Ezen az eszközön újabb verzió van</string>
+    <string name="k2go_installed_unknown">Nem sikerült ellenőrizni, mi van ezen a telefonon.</string>
+    <string name="k2go_cx_app_incomplete">Befejezetlen letöltések</string>
+    <string name="k2go_cx_incomplete_not_sent">Befejezetlen letöltés nem osztható meg és nem exportálható. A többi elem folytatódik.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, letöltés folyamatban</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, szüneteltetve</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, letöltés folyamatban (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, szüneteltetve (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Ehhez a frissítéshez a vezérlőpult %1$s vagy újabb verziója kell. Az alkalmazás először frissíti a vezérlőpultot.</string>
     <string name="k2go_live_update_offline_msg_fmt">Ehhez a frissítéshez a vezérlőpult %1$s vagy újabb verziója kell. A vezérlőpult frissítéséhez és ehhez a frissítéshez internet kell. A Marad offline lehetőséget választottad. Az internetet csak erre a két frissítésre engedélyezheted.</string>
     <string name="k2go_live_update_metered_msg">Az alkalmazásnak először a vezérlőpultot, majd ezt a tartalmat kell frissítenie. Mindkét frissítés ezt a kapcsolatot használja. Költséggel járhat, vagy felhasználhatja az adatcsomagodat. Folytatod?</string>

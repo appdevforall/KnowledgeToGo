@@ -1807,6 +1807,15 @@
     <string name="k2go_card_more_options">Weitere Optionen für %1$s</string>
     <string name="k2go_copy_field">%1$s kopieren</string>
     <string name="terminal_handle_lock_action">Terminal sperren oder entsperren</string>
+    <string name="k2go_installed_on_device">Auf diesem Gerät</string>
+    <string name="k2go_installed_newer_on_device">Auf diesem Gerät ist eine neuere Version</string>
+    <string name="k2go_installed_unknown">Es konnte nicht geprüft werden, was auf diesem Telefon ist.</string>
+    <string name="k2go_cx_app_incomplete">Unvollständige Downloads</string>
+    <string name="k2go_cx_incomplete_not_sent">Ein unvollständiger Download kann nicht geteilt oder exportiert werden. Die anderen Elemente werden fortgesetzt.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, wird heruntergeladen</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pausiert</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, wird heruntergeladen (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, pausiert (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Diese Aktualisierung benötigt die Dashboard-Version %1$s oder neuer. Die App aktualisiert zuerst das Dashboard.</string>
     <string name="k2go_live_update_offline_msg_fmt">Diese Aktualisierung benötigt die Dashboard-Version %1$s oder neuer. Die Dashboard-Aktualisierung und diese Aktualisierung brauchen das Internet. Du hast „Offline behalten“ gewählt. Du kannst das Internet nur für diese zwei Aktualisierungen erlauben.</string>
     <string name="k2go_live_update_metered_msg">Die App muss zuerst das Dashboard aktualisieren, dann diesen Inhalt. Beide Aktualisierungen nutzen diese Verbindung. Das kann Kosten verursachen oder dein Datenvolumen aufbrauchen. Möchtest du fortfahren?</string>

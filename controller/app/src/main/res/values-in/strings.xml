@@ -1813,6 +1813,15 @@
     <string name="k2go_card_more_options">Opsi lainnya untuk %1$s</string>
     <string name="k2go_copy_field">Salin %1$s</string>
     <string name="terminal_handle_lock_action">Kunci atau buka kunci terminal</string>
+    <string name="k2go_installed_on_device">Di perangkat ini</string>
+    <string name="k2go_installed_newer_on_device">Versi yang lebih baru ada di perangkat ini</string>
+    <string name="k2go_installed_unknown">Tidak dapat memeriksa isi ponsel ini.</string>
+    <string name="k2go_cx_app_incomplete">Unduhan yang belum selesai</string>
+    <string name="k2go_cx_incomplete_not_sent">Unduhan yang belum selesai tidak dapat dibagikan atau diekspor. Item lainnya tetap berjalan.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, sedang diunduh</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, dijeda</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, sedang diunduh (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, dijeda (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Pembaruan ini memerlukan dasbor versi %1$s atau lebih baru. Aplikasi memperbarui dasbor lebih dulu.</string>
     <string name="k2go_live_update_offline_msg_fmt">Pembaruan ini memerlukan dasbor versi %1$s atau lebih baru. Pembaruan dasbor dan pembaruan ini membutuhkan internet. Anda memilih Tetap luring. Anda dapat mengizinkan internet hanya untuk dua pembaruan ini.</string>
     <string name="k2go_live_update_metered_msg">Aplikasi harus memperbarui dasbor lebih dulu, lalu konten ini. Kedua pembaruan memakai koneksi ini. Ini dapat menambah biaya atau menghabiskan paket data Anda. Lanjutkan?</string>

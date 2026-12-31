@@ -1817,6 +1817,15 @@
     <string name="k2go_card_more_options">Flere alternativer for %1$s</string>
     <string name="k2go_copy_field">Kopier %1$s</string>
     <string name="terminal_handle_lock_action">Lås eller lås opp terminalen</string>
+    <string name="k2go_installed_on_device">På denne enheten</string>
+    <string name="k2go_installed_newer_on_device">En nyere versjon er på denne enheten</string>
+    <string name="k2go_installed_unknown">Kunne ikke sjekke hva som er på denne telefonen.</string>
+    <string name="k2go_cx_app_incomplete">Ufullstendige nedlastinger</string>
+    <string name="k2go_cx_incomplete_not_sent">En ufullstendig nedlasting kan ikke deles eller eksporteres. De andre elementene fortsetter.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, lastes ned</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, satt på pause</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, lastes ned (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, satt på pause (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Denne oppdateringen krever dashbordversjon %1$s eller nyere. Appen oppdaterer dashbordet først.</string>
     <string name="k2go_live_update_offline_msg_fmt">Denne oppdateringen krever dashbordversjon %1$s eller nyere. Dashbordoppdateringen og denne oppdateringen trenger internett. Du valgte Hold offline. Du kan tillate internett bare for disse to oppdateringene.</string>
     <string name="k2go_live_update_metered_msg">Appen må oppdatere dashbordet først, deretter dette innholdet. Begge oppdateringene bruker denne tilkoblingen. Det kan koste penger eller bruke opp dataabonnementet ditt. Vil du fortsette?</string>
