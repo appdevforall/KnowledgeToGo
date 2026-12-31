@@ -1807,6 +1807,15 @@
     <string name="k2go_card_more_options">%1$sのその他のオプション</string>
     <string name="k2go_copy_field">%1$sをコピー</string>
     <string name="terminal_handle_lock_action">ターミナルをロックまたはロック解除</string>
+    <string name="k2go_installed_on_device">このデバイスにあります</string>
+    <string name="k2go_installed_newer_on_device">このデバイスに新しいバージョンがあります</string>
+    <string name="k2go_installed_unknown">このスマートフォンの内容を確認できませんでした。</string>
+    <string name="k2go_cx_app_incomplete">未完了のダウンロード</string>
+    <string name="k2go_cx_incomplete_not_sent">未完了のダウンロードは共有もエクスポートもできません。ほかの項目は続行します。</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s、ダウンロード中</string>
+    <string name="k2go_cx_incomplete_paused">%1$s、一時停止中</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s、ダウンロード中（%2$s）</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s、一時停止中（%2$s）</string>
     <string name="k2go_live_update_needs_dash_fmt">この更新にはダッシュボードのバージョン %1$s 以降が必要です。アプリは先にダッシュボードを更新します。</string>
     <string name="k2go_live_update_offline_msg_fmt">この更新にはダッシュボードのバージョン %1$s 以降が必要です。ダッシュボードの更新とこの更新にはインターネットが必要です。「オフラインのまま」を選択しています。この2つの更新に限りインターネットを許可できます。</string>
     <string name="k2go_live_update_metered_msg">アプリは先にダッシュボードを更新し、次にこのコンテンツを更新する必要があります。どちらの更新もこの接続を使用します。料金がかかったり、データ容量を使い切ったりする場合があります。続行しますか？</string>

@@ -89,6 +89,43 @@ public final class ZimProvisioner {
                 labels.toArray(new String[0]), b);
     }
 
+    /**
+     * K2GO-678: the user deleted the incomplete download of {@code fileName} (Content Manager). Drops each
+     * order of that file, or of another version of it, so no drain downloads it again. Call it BEFORE the
+     * box delete: a drain between the two would post the file again. Blocking: call it on a worker thread
+     * (the catalog answer comes on the main thread).
+     */
+    public static void dropOrdersFor(Context ctx, String fileName) {
+        if (fileName == null || fileName.isEmpty() || ZimWishlist.size(ctx) == 0) return;
+        final Context app = ctx.getApplicationContext();
+        final JSONObject[] catalog = new JSONObject[1];
+        final java.util.concurrent.CountDownLatch ready = new java.util.concurrent.CountDownLatch(1);
+        KiwixCatalog.getOrFetch(app, new KiwixCatalog.Listener() {
+            @Override public void onReady(JSONObject c) { catalog[0] = c; ready.countDown(); }
+            @Override public void onError(String message) { ready.countDown(); }
+        });
+        try {
+            ready.await(10, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (catalog[0] == null) { Log.w(TAG, "zim order of " + fileName + " kept: no catalog"); return; }
+        String line = org.appdevforall.k2go.installed.domain.ZimPresence.lineOf(fileName);
+        JSONArray order = ZimWishlist.all(app);
+        for (int i = 0; i < order.length(); i++) {
+            JSONObject o = order.optJSONObject(i);
+            String key = o == null ? "" : o.optString("key", "");
+            ZimSelection.Item it = ZimSelection.resolve(catalog[0], key);
+            if (it == null) continue;
+            String file = it.entry.optString("file");
+            if (file.equals(fileName)
+                    || (line != null && line.equals(org.appdevforall.k2go.installed.domain.ZimPresence.lineOf(file)))) {
+                Log.i(TAG, "zim order " + key + " dropped: its download was deleted");
+                ZimWishlist.remove(app, key);
+            }
+        }
+    }
+
     // ADFA-5074: a private label() lived here and a different one lived in the Get More path, so
     // the same ZIM was named one way when it came from the wizard and another from Get More —
     // this one never combined creator and flavour, the other did. Both are now ZimItemLabel,

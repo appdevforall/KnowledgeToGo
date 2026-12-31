@@ -2150,6 +2150,24 @@
     <string name="k2go_copy_field">Copy %1$s</string>
     <!-- What a long press on the top handle of the terminal does: TalkBack reads it as "double tap and hold to ...". -->
     <string name="terminal_handle_lock_action">Lock or unlock the terminal</string>
+    <!-- K2GO-678. Get more, ZIM row: this file (or this version) is already on the phone. The row cannot be picked. -->
+    <string name="k2go_installed_on_device">On this device</string>
+    <!-- K2GO-678. Get more, ZIM row: the phone has a newer version of this file, so this older one cannot be picked. -->
+    <string name="k2go_installed_newer_on_device">A newer version is on this device</string>
+    <!-- K2GO-678. Get more, top of a ZIM list: the box did not answer, so the rows do not show what is already installed. -->
+    <string name="k2go_installed_unknown">Could not check what is on this phone.</string>
+    <!-- K2GO-678. Content Manager, group title: downloads that did not end. Each one takes space and can be deleted. -->
+    <string name="k2go_cx_app_incomplete">Incomplete downloads</string>
+    <!-- K2GO-678. Content Manager, message when the selection has an incomplete download and the user taps Share or Export. -->
+    <string name="k2go_cx_incomplete_not_sent">An incomplete download cannot be shared or exported. The other items continue.</string>
+    <!-- K2GO-678. Content Manager, size of an incomplete download that a running download still writes. %1$s is the size on disk, for example "1.2 GB". -->
+    <string name="k2go_cx_incomplete_downloading">%1$s, downloading</string>
+    <!-- K2GO-678. Content Manager, size of an incomplete download whose download is paused. %1$s is the size on disk, for example "1.2 GB". -->
+    <string name="k2go_cx_incomplete_paused">%1$s, paused</string>
+    <!-- K2GO-678. Content Manager, like k2go_cx_incomplete_downloading, when the box knows how much is done. %1$s is the size on disk, for example "1.2 GB". %2$s is the part that is done, already formatted for the language, for example "13%". -->
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, downloading (%2$s)</string>
+    <!-- K2GO-678. Content Manager, like k2go_cx_incomplete_paused, when the box knows how much is done. %1$s is the size on disk, for example "1.2 GB". %2$s is the part that is done, already formatted for the language, for example "13%". -->
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, paused (%2$s)</string>
     <!-- K2GO-682: a card under the Update button of a module (add-ons, build assets). %1$s = the dashboard version that the update needs, for example 1.6.10. -->
     <string name="k2go_live_update_needs_dash_fmt">This update needs dashboard version %1$s or newer. The app updates the dashboard first.</string>
     <!-- K2GO-682: dialog when the user chose Keep offline. %1$s = the dashboard version that the update needs. -->

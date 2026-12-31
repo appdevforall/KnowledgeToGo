@@ -19,8 +19,16 @@ public final class ZimFile {
     public final String creator;
     public final String flavour;
     public final long bytes;
+    /** K2GO-678: the catalog file name ("wikipedia_es_all_maxi_2027-01.zim"), or "" when not known. */
+    public final String file;
 
     public ZimFile(String category, String lang, String entryKey, String creator, String flavour, long bytes) {
+        this(category, lang, entryKey, creator, flavour, bytes, "");
+    }
+
+    public ZimFile(String category, String lang, String entryKey, String creator, String flavour, long bytes,
+                   String file) {
+        this.file = file == null ? "" : file;
         this.category = category;
         this.lang = lang;
         this.entryKey = entryKey;

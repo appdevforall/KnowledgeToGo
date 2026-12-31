@@ -1816,6 +1816,15 @@
     <string name="k2go_card_more_options">Ďalšie možnosti pre %1$s</string>
     <string name="k2go_copy_field">Kopírovať %1$s</string>
     <string name="terminal_handle_lock_action">Uzamknúť alebo odomknúť terminál</string>
+    <string name="k2go_installed_on_device">V tomto zariadení</string>
+    <string name="k2go_installed_newer_on_device">V tomto zariadení je novšia verzia</string>
+    <string name="k2go_installed_unknown">Nepodarilo sa overiť, čo je v tomto telefóne.</string>
+    <string name="k2go_cx_app_incomplete">Nedokončené sťahovania</string>
+    <string name="k2go_cx_incomplete_not_sent">Nedokončené sťahovanie nemožno zdieľať ani exportovať. Ostatné položky pokračujú.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, sťahuje sa</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, pozastavené</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, sťahuje sa (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, pozastavené (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Táto aktualizácia vyžaduje panel vo verzii %1$s alebo novšej. Aplikácia najprv aktualizuje panel.</string>
     <string name="k2go_live_update_offline_msg_fmt">Táto aktualizácia vyžaduje panel vo verzii %1$s alebo novšej. Aktualizácia panelu aj táto aktualizácia potrebujú internet. Vybrali ste Ponechať offline. Internet môžete povoliť len pre tieto dve aktualizácie.</string>
     <string name="k2go_live_update_metered_msg">Aplikácia musí najprv aktualizovať panel a potom tento obsah. Obe aktualizácie využijú toto pripojenie. Môže to stáť peniaze alebo minúť váš dátový balík. Chcete pokračovať?</string>

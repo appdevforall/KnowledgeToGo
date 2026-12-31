@@ -1821,6 +1821,15 @@
     <string name="k2go_card_more_options">Више опција за %1$s</string>
     <string name="k2go_copy_field">Копирај: %1$s</string>
     <string name="terminal_handle_lock_action">Закључај или откључај терминал</string>
+    <string name="k2go_installed_on_device">На овом уређају</string>
+    <string name="k2go_installed_newer_on_device">На овом уређају је новија верзија</string>
+    <string name="k2go_installed_unknown">Није могуће проверити шта има на овом телефону.</string>
+    <string name="k2go_cx_app_incomplete">Недовршена преузимања</string>
+    <string name="k2go_cx_incomplete_not_sent">Недовршено преузимање не може да се дели нити извезе. Остале ставке се настављају.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, преузима се</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, паузирано</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, преузима се (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, паузирано (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Ово ажурирање захтева контролну таблу верзије %1$s или новије. Апликација прво ажурира контролну таблу.</string>
     <string name="k2go_live_update_offline_msg_fmt">Ово ажурирање захтева контролну таблу верзије %1$s или новије. Ажурирање контролне табле и ово ажурирање захтевају интернет. Изабрали сте Задржи офлајн. Интернет можете дозволити само за ова два ажурирања.</string>
     <string name="k2go_live_update_metered_msg">Апликација прво мора да ажурира контролну таблу, а затим овај садржај. Оба ажурирања користе ову везу. Може да кошта или потроши ваш пакет података. Желите ли да наставите?</string>

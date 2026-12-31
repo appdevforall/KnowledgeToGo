@@ -51,6 +51,30 @@ public final class KiwixClient {
         });
     }
 
+    /** K2GO-678: the same list, read on the calling thread (off the main thread). Throws when the box
+     *  does not answer, so the caller can tell "not known" from "nothing installed". */
+    public static JSONArray libraryNow() throws Exception {
+        return new JSONArray(httpGet(BASE + "/library"));
+    }
+
+    /** K2GO-678: the incomplete ZIM downloads of the box (rows: { name, bytes, jobId, phase, percent }).
+     *  Null from a box older than dash-node 1.7.2: it has no partial folder, and its half files are
+     *  in the content folder, where they look complete. */
+    public static JSONArray partialsNow() throws Exception {
+        try {
+            return new JSONArray(httpGet(BASE + "/partials"));
+        } catch (Exception e) {
+            if (String.valueOf(e.getMessage()).startsWith("HTTP 404")) return null;
+            throw e;
+        }
+    }
+
+    /** K2GO-678: stop the download of one incomplete ZIM and remove it. Returns the server answer. */
+    public static JSONObject deletePartialNow(String name) throws Exception {
+        String resp = httpPostJson(BASE + "/partials/delete", new JSONObject().put("name", name));
+        return resp.isEmpty() ? new JSONObject() : new JSONObject(resp);
+    }
+
     /** Delete one installed ZIM by its file name (e.g. "wikipedia_en_all_maxi_2024-01.zim").
      *  The server removes the file and rebuilds the Kiwix index; this returns when that completes. */
     public static void delete(String name, OkCb cb) {

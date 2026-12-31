@@ -1807,6 +1807,15 @@
     <string name="k2go_card_more_options">%1$s için diğer seçenekler</string>
     <string name="k2go_copy_field">%1$s: kopyala</string>
     <string name="terminal_handle_lock_action">Terminali kilitle veya kilidini aç</string>
+    <string name="k2go_installed_on_device">Bu cihazda</string>
+    <string name="k2go_installed_newer_on_device">Bu cihazda daha yeni bir sürüm var</string>
+    <string name="k2go_installed_unknown">Bu telefonda ne olduğu denetlenemedi.</string>
+    <string name="k2go_cx_app_incomplete">Tamamlanmamış indirmeler</string>
+    <string name="k2go_cx_incomplete_not_sent">Tamamlanmamış bir indirme paylaşılamaz veya dışa aktarılamaz. Diğer öğeler devam eder.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, indiriliyor</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, duraklatıldı</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, indiriliyor (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, duraklatıldı (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Bu güncelleme için kontrol panelinin %1$s veya daha yeni sürümü gerekir. Uygulama önce kontrol panelini günceller.</string>
     <string name="k2go_live_update_offline_msg_fmt">Bu güncelleme için kontrol panelinin %1$s veya daha yeni sürümü gerekir. Kontrol paneli güncellemesi ve bu güncelleme için internet gerekir. Çevrimdışı tut seçeneğini seçtiniz. İnternete yalnızca bu iki güncelleme için izin verebilirsiniz.</string>
     <string name="k2go_live_update_metered_msg">Uygulamanın önce kontrol panelini, sonra bu içeriği güncellemesi gerekir. İki güncelleme de bu bağlantıyı kullanır. Ücret doğurabilir veya veri paketinizi tüketebilir. Devam etmek istiyor musunuz?</string>

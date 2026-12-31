@@ -1807,6 +1807,15 @@
     <string name="k2go_card_more_options">%1$s的更多选项</string>
     <string name="k2go_copy_field">复制%1$s</string>
     <string name="terminal_handle_lock_action">锁定或解锁终端</string>
+    <string name="k2go_installed_on_device">在此设备上</string>
+    <string name="k2go_installed_newer_on_device">此设备上有更新的版本</string>
+    <string name="k2go_installed_unknown">无法检查此手机上有哪些内容。</string>
+    <string name="k2go_cx_app_incomplete">未完成的下载</string>
+    <string name="k2go_cx_incomplete_not_sent">未完成的下载无法共享或导出。其他项目继续。</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s，正在下载</string>
+    <string name="k2go_cx_incomplete_paused">%1$s，已暂停</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s，正在下载（%2$s）</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s，已暂停（%2$s）</string>
     <string name="k2go_live_update_needs_dash_fmt">此更新需要仪表板版本 %1$s 或更高。应用会先更新仪表板。</string>
     <string name="k2go_live_update_offline_msg_fmt">此更新需要仪表板版本 %1$s 或更高。仪表板更新和此更新都需要联网。你选择了“保持离线”。你可以仅为这两项更新允许联网。</string>
     <string name="k2go_live_update_metered_msg">应用必须先更新仪表板，然后更新此内容。两项更新都会使用此网络连接，可能产生费用或用完你的流量套餐。要继续吗？</string>

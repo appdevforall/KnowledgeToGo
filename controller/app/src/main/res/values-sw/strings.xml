@@ -1827,6 +1827,15 @@
     <string name="k2go_card_more_options">Chaguo zaidi za %1$s</string>
     <string name="k2go_copy_field">Nakili %1$s</string>
     <string name="terminal_handle_lock_action">Funga au fungua Terminal</string>
+    <string name="k2go_installed_on_device">Kwenye kifaa hiki</string>
+    <string name="k2go_installed_newer_on_device">Toleo jipya zaidi liko kwenye kifaa hiki</string>
+    <string name="k2go_installed_unknown">Haikuwezekana kukagua kilichopo kwenye simu hii.</string>
+    <string name="k2go_cx_app_incomplete">Vipakuliwa visivyokamilika</string>
+    <string name="k2go_cx_incomplete_not_sent">Kipakuliwa kisichokamilika hakiwezi kushirikiwa wala kuhamishwa. Vipengee vingine vinaendelea.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, inapakuliwa</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, imesitishwa</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, inapakuliwa (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, imesitishwa (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Sasisho hili linahitaji dashibodi toleo %1$s au jipya zaidi. Programu husasisha dashibodi kwanza.</string>
     <string name="k2go_live_update_offline_msg_fmt">Sasisho hili linahitaji dashibodi toleo %1$s au jipya zaidi. Usasishaji wa dashibodi na sasisho hili vinahitaji intaneti. Ulichagua Weka nje ya mtandao. Unaweza kuruhusu intaneti kwa masasisho haya mawili tu.</string>
     <string name="k2go_live_update_metered_msg">Programu lazima isasishe dashibodi kwanza, kisha maudhui haya. Masasisho yote mawili yanatumia muunganisho huu. Yanaweza kuongeza gharama au kumaliza kifurushi chako cha data. Unataka kuendelea?</string>

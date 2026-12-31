@@ -10,8 +10,10 @@ import { withRetry } from './net-retry';
 import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import {
+    PARTIAL_DIR, isComplete, dropUnprovenData, promote, discardPartial, jobFiles,
+} from './kiwix.partials';
 
-const ZIMS_DIR = '/library/zims/content/';
 // ADFA-5042: root of the Kiwix ZIM mirror. Each requested id MUST carry its own project subdirectory
 // (e.g. "zimit/foo.zim", "other/bar.zim", "gutenberg/baz.zim") — ZIMs are not all under wikipedia/.
 const BASE_URL = 'https://download.kiwix.org/zim/';
@@ -32,7 +34,7 @@ const SAFETY_BUFFER_BYTES = 5 * 1024 * 1024 * 1024; // keep >=5 GB free
 //     total-interface-loss case aria2 can't retry).
 //   - timeouts: app 10s/5s (aggressive, its loop re-drives fast); REST 60s/15s (no fast re-drive).
 const ARIA2_ARGS: string[] = [
-    '-d', ZIMS_DIR,
+    '-d', PARTIAL_DIR,   // K2GO-678: the library gets a file only when it is complete
     '--continue=true',
     '--allow-overwrite=true',
     '--auto-file-renaming=false',
@@ -100,32 +102,59 @@ function assertFreeSpace(): void {
     // catalog is wired into the engine (Phase 1 did this with getKiwixCatalog()).
 }
 
-function cleanupMetadata(): void {
-    try {
-        for (const f of fs.readdirSync(ZIMS_DIR)) {
-            if (/\.(meta4|aria2|torrent)$/.test(f)) fs.unlinkSync(path.join(ZIMS_DIR, f));
-        }
-    } catch { /* non-fatal */ }
+/** One aria2 run for one file into PARTIAL_DIR, with the outer reconnect loop (ADFA-4894). */
+async function downloadOne(ctx: RunnerContext, url: string, onPercent: (pct: number, rate: string) => void): Promise<void> {
+    await withRetry(() => new Promise<void>((resolve, reject) => {
+        const dl = ctx.spawn('/usr/bin/aria2c', [...ARIA2_ARGS, url]);
+        const onData = (buf: Buffer) => {
+            const text = buf.toString();
+            // A single chunk can carry several summary lines; take the LAST %/rate.
+            const re = /\((\d+)%\).*?DL:([^\s]+)/g;
+            let m: RegExpExecArray | null;
+            let lastPct = -1;
+            let lastRate = '';
+            while ((m = re.exec(text)) !== null) { lastPct = parseInt(m[1], 10); lastRate = m[2]; }
+            if (lastPct >= 0) { ctx.reportRetry(0, 0); onPercent(lastPct, lastRate); }
+        };
+        dl.stdout?.on('data', onData);
+        dl.stderr?.on('data', onData);
+        dl.on('error', reject);
+        dl.on('exit', (code, signal) => {
+            if (signal === 'SIGKILL' || ctx.isCanceled()) return reject(new CanceledError());
+            if (code === 0) return resolve();
+            // Carry the aria2 exit code so the outer loop can tell a transient network failure
+            // (retry, resuming via --continue) from a terminal one (not found / no space).
+            const err = new Error(`aria2 exited with code ${code}`);
+            (err as { code?: number }).code = code ?? -1;
+            reject(err);
+        });
+    }), {
+        delaysMs: KIWIX_RETRY_DELAYS,                 // ADFA-4893: 3/6/9/18/36 s, 5 visible reconnects
+        tries: KIWIX_RETRY_DELAYS.length + 1,
+        signal: ctx.signal,                          // pause/cancel breaks the backoff sleep at once
+        isCanceled: ctx.isCanceled,
+        isTransient: (e) => ARIA2_TRANSIENT_EXITS.has((e as { code?: number }).code ?? -1),
+        onRetry: ({ attempt, err }) => {
+            ctx.reportRetry(attempt, KIWIX_RETRY_DELAYS.length);   // poll shows "Reconnecting attempt/5"
+            ctx.log(`[kiwix] reconnect ${attempt}/${KIWIX_RETRY_DELAYS.length} after: ${err instanceof Error ? err.message : String(err)}`);
+        },
+    });
 }
 
-/**
- * ADFA-4894: clean-on-cancel. aria2 keeps a partial `.zim` + `.aria2` control file so a resume can
- * continue — right after a pause, wrong after a cancel, where the user gave the download up. So on
- * cancel we prune each requested file's partial and its control/metadata siblings, leaving nothing
- * half-written. A file with no `.aria2` is treated as already complete and left alone.
- */
-function cleanupPartials(files: string[]): void {
-    for (const f of files) {
-        try {
-            const control = path.join(ZIMS_DIR, `${f}.aria2`);
-            if (!fs.existsSync(control)) continue;   // no control file -> complete, don't delete it
-            fs.unlinkSync(control);
-            for (const sibling of [f, `${f}.meta4`, `${f}.torrent`]) {
-                const p = path.join(ZIMS_DIR, sibling);
-                if (fs.existsSync(p)) fs.unlinkSync(p);
-            }
-        } catch { /* best-effort */ }
-    }
+/** Rebuilds the Kiwix library from the ZIM folder. Its exit code is advisory: the catalog reload is the real signal. */
+async function reindex(ctx: RunnerContext): Promise<void> {
+    if (!fs.existsSync(INDEXER)) return;
+    ctx.update({ phase: 'indexing', percent: -1, speed: 0 });
+    await new Promise<void>((resolve, reject) => {
+        const idx = ctx.spawn(INDEXER, []);
+        idx.stdout?.on('data', (d: Buffer) => ctx.log(d.toString().trim()));
+        idx.stderr?.on('data', (d: Buffer) => ctx.log(d.toString().trim()));
+        idx.on('error', reject);
+        idx.on('exit', (_code, signal) => {
+            if (signal === 'SIGKILL' || ctx.isCanceled()) return reject(new CanceledError());
+            resolve();
+        });
+    });
 }
 
 const kiwixRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
@@ -147,75 +176,46 @@ const kiwixRunner: (ctx: RunnerContext) => Promise<void> = async (ctx) => {
     // ADFA-4893: don't send percent here — a fresh job keeps -1 (indeterminate until aria2 reports),
     // and a RESUME keeps its retained percent instead of flashing 0 before --continue re-reports.
     ctx.update({ phase: 'downloading', speed: 0, detail: files.join(', ') });
-    // Each id already carries its project subdir on the mirror (/zim/<project>/<file>).
-    const urls = ids.map((z) => BASE_URL + z);
+    fs.mkdirSync(PARTIAL_DIR, { recursive: true });
 
+    // K2GO-678: one aria2 run per file, so each file moves into the library as soon as aria2 proves
+    // it complete (exit 0), and a failure later in the list never costs a file that is done. A file
+    // that is already in the library with no download in PARTIAL_DIR is done (a resume after a pause).
+    let promoted = 0;
     try {
-        await withRetry(() => new Promise<void>((resolve, reject) => {
-            const dl = ctx.spawn('/usr/bin/aria2c', [...ARIA2_ARGS, ...urls]);
-            const onData = (buf: Buffer) => {
-                const text = buf.toString();
-                // A single chunk can carry several summary lines; take the LAST %/rate.
-                const re = /\((\d+)%\).*?DL:([^\s]+)/g;
-                let m: RegExpExecArray | null;
-                let lastPct = -1;
-                let lastRate = '';
-                while ((m = re.exec(text)) !== null) { lastPct = parseInt(m[1], 10); lastRate = m[2]; }
-                if (lastPct >= 0) { ctx.reportRetry(0, 0); ctx.update({ phase: 'downloading', percent: lastPct, speed: parseRate(lastRate) }); }
-            };
-            dl.stdout?.on('data', onData);
-            dl.stderr?.on('data', onData);
-            dl.on('error', reject);
-            dl.on('exit', (code, signal) => {
-                if (signal === 'SIGKILL' || ctx.isCanceled()) return reject(new CanceledError());
-                if (code === 0) return resolve();
-                // Carry the aria2 exit code so the outer loop can tell a transient network failure
-                // (retry, resuming via --continue) from a terminal one (not found / no space).
-                const err = new Error(`aria2 exited with code ${code}`);
-                (err as { code?: number }).code = code ?? -1;
-                reject(err);
-            });
-        }), {
-            delaysMs: KIWIX_RETRY_DELAYS,                 // ADFA-4893: 3/6/9/18/36 s, 5 visible reconnects
-            tries: KIWIX_RETRY_DELAYS.length + 1,
-            signal: ctx.signal,                          // pause/cancel breaks the backoff sleep at once
-            isCanceled: ctx.isCanceled,
-            isTransient: (e) => ARIA2_TRANSIENT_EXITS.has((e as { code?: number }).code ?? -1),
-            onRetry: ({ attempt, err }) => {
-                ctx.reportRetry(attempt, KIWIX_RETRY_DELAYS.length);   // poll shows "Reconnecting attempt/5"
-                ctx.log(`[kiwix] reconnect ${attempt}/${KIWIX_RETRY_DELAYS.length} after: ${err instanceof Error ? err.message : String(err)}`);
-            },
-        });
+        for (let i = 0; i < ids.length; i++) {
+            if (isComplete(files[i])) continue;
+            dropUnprovenData(files[i]);
+            await downloadOne(ctx, BASE_URL + ids[i], (pct, rate) => ctx.update({
+                phase: 'downloading',
+                percent: Math.floor((i * 100 + pct) / ids.length),
+                speed: parseRate(rate),
+            }));
+            ctx.throwIfCanceled();
+            promote(files[i]);
+            promoted++;
+        }
     } catch (e) {
         // ADFA-4894: pause KEEPS the partial (+ .aria2) so resume continues via --continue; cancel
         // discards it; a real error also keeps it, so a later retry/reconcile resumes rather than
         // starting from zero.
         const stop = classifyStop(ctx);
         if (stop === 'paused') throw new PausedError();
-        if (stop === 'canceled') { cleanupPartials(files); throw new CanceledError(); }
+        if (stop === 'canceled') { files.forEach((f) => discardPartial(f)); throw new CanceledError(); }
+        // The files that are done are in the library: index them, so they show before the retry.
+        if (promoted > 0) { try { await reindex(ctx); } catch { /* the error below is the result */ } }
         throw e;
     }
 
-    cleanupMetadata();
     ctx.throwIfCanceled();
-
-    // --- Index phase --------------------------------------------------------
-    if (fs.existsSync(INDEXER)) {
-        ctx.update({ phase: 'indexing', percent: -1, speed: 0 });
-        await new Promise<void>((resolve, reject) => {
-            const idx = ctx.spawn(INDEXER, []);
-            idx.stdout?.on('data', (d: Buffer) => ctx.log(d.toString().trim()));
-            idx.stderr?.on('data', (d: Buffer) => ctx.log(d.toString().trim()));
-            idx.on('error', reject);
-            idx.on('exit', (code, signal) => {
-                if (signal === 'SIGKILL' || ctx.isCanceled()) return reject(new CanceledError());
-                resolve(); // indexing exit code is advisory; the catalog reload is the real signal
-            });
-        });
-    }
-
+    await reindex(ctx);
     ctx.update({ phase: 'done', percent: 100, speed: 0 });
 };
+
+// A cancel after a pause: the runner has exited, so the job engine calls this to drop the partials.
+jobs.registerDiscard('kiwix', (job) => {
+    for (const file of jobFiles(job.target)) discardPartial(file);
+});
 
 jobs.registerRunner('kiwix', kiwixRunner);
 

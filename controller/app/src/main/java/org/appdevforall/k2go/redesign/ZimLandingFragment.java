@@ -64,6 +64,9 @@ public class ZimLandingFragment extends Fragment {
     private ZimSearchViewModel search;   // K2GO-546: the one ZIM search, shared with the category screen
     private boolean expanded = false;
     private String selectedGroup = null;   // ADFA-5033: null = "All"; otherwise a KiwixGroups key
+    // K2GO-678: the box read of this visit; null until it comes (search results wait for it).
+    private org.appdevforall.k2go.installed.domain.InstalledSet installed;
+    private int wantSeq = Integer.MAX_VALUE;
 
     private int px(int dp) { return Math.round(dp * getResources().getDisplayMetrics().density); }
 
@@ -100,6 +103,11 @@ public class ZimLandingFragment extends Fragment {
         search = new ViewModelProvider(this).get(ZimSearchViewModel.class);
         search.setLanguage(lang());
         search.state().observe(getViewLifecycleOwner(), st -> { if (catalog != null) buildRows(); });
+        org.appdevforall.k2go.installed.presentation.InstalledZims.get().state().observe(getViewLifecycleOwner(), snap -> {
+            if (snap == null || snap.seq < wantSeq) return;
+            installed = snap.set;
+            dropInstalledPicks();
+        });
         android.widget.EditText searchBox = root.findViewById(R.id.k2go_zim_search);
         searchBox.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
@@ -127,6 +135,7 @@ public class ZimLandingFragment extends Fragment {
                 catalog = c;
                 status.setText("");
                 search.setSource(new KiwixCatalogSource(c, KiwixCategories.Names.of(requireContext())));
+                dropInstalledPicks();
                 buildRows();
             }
             @Override public void onError(String message) {
@@ -143,7 +152,18 @@ public class ZimLandingFragment extends Fragment {
         super.onResume();
         // Selection may have changed in a category screen; refresh the storage line + counts.
         updateStorage();
+        wantSeq = org.appdevforall.k2go.installed.presentation.InstalledZims.get()
+                .refresh(requireContext(), SetupLibraryActivity.replacingSystem(this));
+        installed = null;   // the search rows wait for this read, not the one of the last show
         if (catalog != null) buildRows();
+    }
+
+    /** K2GO-678: a pick that is on the box now leaves the selection, its size and the Review button. */
+    private void dropInstalledPicks() {
+        if (installed == null || catalog == null) return;
+        org.appdevforall.k2go.installed.presentation.InstalledZimPicks.dropFrom(cart(), catalog, installed);
+        updateStorage();
+        buildRows();
     }
 
     private void updateLangLabel() {
@@ -200,6 +220,14 @@ public class ZimLandingFragment extends Fragment {
         // The result list draws its own count line, so the empty status line takes no room.
         status.setVisibility(searching ? View.GONE : View.VISIBLE);
         if (searching) {
+            if (installed == null) {
+                // K2GO-678: a result row draws only with this visit's box read, so its state never changes after.
+                ProgressBar wait = new ProgressBar(requireContext());
+                wait.setIndeterminate(true);
+                wait.setPadding(0, px(16), 0, px(16));
+                cats.addView(wait);
+                return;
+            }
             ZimSearchList.render(requireContext(), cats, st, searchActions);
             return;
         }
@@ -336,6 +364,9 @@ public class ZimLandingFragment extends Fragment {
         }
         @Override public void showMore() { search.showMore(); }
         @Override public long freeBytes() { return freeMb * 1024L * 1024L; }
+        @Override public org.appdevforall.k2go.installed.domain.ZimPresence presence(ZimFile f) {
+            return installed == null ? null : org.appdevforall.k2go.installed.domain.ZimPresence.of(f.file, installed);
+        }
     };
 
     private java.util.LinkedHashMap<String, Long> cart() {

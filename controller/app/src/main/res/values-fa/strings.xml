@@ -1807,6 +1807,15 @@
     <string name="k2go_card_more_options">گزینه‌های بیشتر برای %1$s</string>
     <string name="k2go_copy_field">کپی %1$s</string>
     <string name="terminal_handle_lock_action">قفل کردن یا باز کردن قفل Terminal</string>
+    <string name="k2go_installed_on_device">روی این دستگاه</string>
+    <string name="k2go_installed_newer_on_device">نسخهٔ جدیدتری روی این دستگاه است</string>
+    <string name="k2go_installed_unknown">بررسی محتوای این تلفن ممکن نشد.</string>
+    <string name="k2go_cx_app_incomplete">بارگیری‌های ناتمام</string>
+    <string name="k2go_cx_incomplete_not_sent">بارگیری ناتمام را نمی‌توان هم‌رسانی یا صادر کرد. موارد دیگر ادامه می‌یابند.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s، در حال بارگیری</string>
+    <string name="k2go_cx_incomplete_paused">%1$s، مکث‌شده</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s، در حال بارگیری (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s، مکث‌شده (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">این به‌روزرسانی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد. برنامه ابتدا داشبورد را به‌روزرسانی می‌کند.</string>
     <string name="k2go_live_update_offline_msg_fmt">این به‌روزرسانی به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد. به‌روزرسانی داشبورد و این به‌روزرسانی به اینترنت نیاز دارند. شما «آفلاین بماند» را انتخاب کرده‌اید. می‌توانید اینترنت را فقط برای همین دو به‌روزرسانی مجاز کنید.</string>
     <string name="k2go_live_update_metered_msg">برنامه باید ابتدا داشبورد و سپس این محتوا را به‌روزرسانی کند. هر دو به‌روزرسانی از این اتصال استفاده می‌کنند. ممکن است هزینه داشته باشد یا بستهٔ داده شما را تمام کند. می‌خواهید ادامه دهید؟</string>

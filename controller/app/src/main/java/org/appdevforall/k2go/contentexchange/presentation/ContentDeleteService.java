@@ -172,7 +172,9 @@ public final class ContentDeleteService extends Service {
      * in flight finishes.
      */
     private void drain() {
-        ContentDeleteSource source = new ConexCoreDeleteSource(new ConexCoreDataSource());
+        ContentDeleteSource source = new org.appdevforall.k2go.contentexchange.data.IncompleteAwareDeleteSource(
+                new ConexCoreDeleteSource(new ConexCoreDataSource()),
+                name -> org.appdevforall.k2go.redesign.ZimProvisioner.dropOrdersFor(this, name));   // K2GO-678
         DeleteJob job = SESSION.job();
 
         for (int i = job.firstPending(); i >= 0; i = job.firstPending()) {

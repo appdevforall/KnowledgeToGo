@@ -1819,6 +1819,15 @@
     <string name="k2go_card_more_options">Więcej opcji: %1$s</string>
     <string name="k2go_copy_field">Kopiuj: %1$s</string>
     <string name="terminal_handle_lock_action">Zablokuj lub odblokuj terminal</string>
+    <string name="k2go_installed_on_device">Na tym urządzeniu</string>
+    <string name="k2go_installed_newer_on_device">Na tym urządzeniu jest nowsza wersja</string>
+    <string name="k2go_installed_unknown">Nie można sprawdzić, co jest na tym telefonie.</string>
+    <string name="k2go_cx_app_incomplete">Nieukończone pobrania</string>
+    <string name="k2go_cx_incomplete_not_sent">Nieukończonego pobrania nie można udostępnić ani wyeksportować. Pozostałe elementy są kontynuowane.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, pobieranie</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, wstrzymano</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, pobieranie (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, wstrzymano (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Ta aktualizacja wymaga panelu w wersji %1$s lub nowszej. Aplikacja najpierw aktualizuje panel.</string>
     <string name="k2go_live_update_offline_msg_fmt">Ta aktualizacja wymaga panelu w wersji %1$s lub nowszej. Aktualizacja panelu i ta aktualizacja potrzebują internetu. Wybrano Zachowaj offline. Możesz zezwolić na internet tylko dla tych dwóch aktualizacji.</string>
     <string name="k2go_live_update_metered_msg">Aplikacja musi najpierw zaktualizować panel, a potem tę zawartość. Obie aktualizacje korzystają z tego połączenia. Może to kosztować lub zużyć Twój pakiet danych. Czy chcesz kontynuować?</string>

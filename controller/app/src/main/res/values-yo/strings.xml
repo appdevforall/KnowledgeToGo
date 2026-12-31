@@ -1826,6 +1826,15 @@
     <string name="k2go_card_more_options">Àṣàyàn síi fún %1$s</string>
     <string name="k2go_copy_field">Ṣe àdàkọ %1$s</string>
     <string name="terminal_handle_lock_action">Ti Terminal tàbí ṣí i</string>
+    <string name="k2go_installed_on_device">Lórí ẹ̀rọ yìí</string>
+    <string name="k2go_installed_newer_on_device">Ẹ̀dà tuntun wà lórí ẹ̀rọ yìí</string>
+    <string name="k2go_installed_unknown">Kò ṣeé ṣe láti ṣàyẹ̀wò ohun tó wà lórí fóònù yìí.</string>
+    <string name="k2go_cx_app_incomplete">Àwọn ìgbàsílẹ̀ tí kò parí</string>
+    <string name="k2go_cx_incomplete_not_sent">Ìgbàsílẹ̀ tí kò parí kò ṣeé pín tàbí kó jáde. Àwọn nǹkan yòókù ń bá a lọ.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, ó ń gbàsílẹ̀</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, ó ti dúró díẹ̀</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, ó ń gbàsílẹ̀ (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, ó ti dúró díẹ̀ (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Àtúnṣe yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ. Ohun èlò náà máa kọ́kọ́ ṣe àtúnṣe dashboard.</string>
     <string name="k2go_live_update_offline_msg_fmt">Àtúnṣe yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ. Àtúnṣe dashboard àti àtúnṣe yìí nílò íńtánẹ́ẹ̀tì. O yan Pa á mọ́ àìsí-íńtánẹ́ẹ̀tì. O lè fún íńtánẹ́ẹ̀tì láàyè fún àwọn àtúnṣe méjèèjì yìí nìkan.</string>
     <string name="k2go_live_update_metered_msg">Ohun èlò náà gbọ́dọ̀ kọ́kọ́ ṣe àtúnṣe dashboard, lẹ́yìn náà àkóónú yìí. Àwọn àtúnṣe méjèèjì ń lo ìsopọ̀ yìí. Ó lè mú ìnáwó wá tàbí kó run data rẹ. Ṣé o fẹ́ tẹ̀síwájú?</string>

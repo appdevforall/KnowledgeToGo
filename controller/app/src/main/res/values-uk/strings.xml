@@ -1809,6 +1809,15 @@
     <string name="k2go_card_more_options">Більше опцій: %1$s</string>
     <string name="k2go_copy_field">Копіювати: %1$s</string>
     <string name="terminal_handle_lock_action">Заблокувати або розблокувати термінал</string>
+    <string name="k2go_installed_on_device">На цьому пристрої</string>
+    <string name="k2go_installed_newer_on_device">На цьому пристрої є новіша версія</string>
+    <string name="k2go_installed_unknown">Не вдалося перевірити, що є на цьому телефоні.</string>
+    <string name="k2go_cx_app_incomplete">Незавершені завантаження</string>
+    <string name="k2go_cx_incomplete_not_sent">Незавершене завантаження не можна поширити чи експортувати. Інші елементи продовжуються.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s, завантажується</string>
+    <string name="k2go_cx_incomplete_paused">%1$s, призупинено</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s, завантажується (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s, призупинено (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">Для цього оновлення потрібна панель версії %1$s або новішої. Спочатку застосунок оновить панель.</string>
     <string name="k2go_live_update_offline_msg_fmt">Для цього оновлення потрібна панель версії %1$s або новішої. Для оновлення панелі та цього оновлення потрібен інтернет. Ви вибрали «Залишити офлайн». Можна дозволити інтернет лише для цих двох оновлень.</string>
     <string name="k2go_live_update_metered_msg">Спочатку застосунок має оновити панель, потім цей вміст. Обидва оновлення використовують це з’єднання. Це може коштувати грошей або витратити ваш пакет даних. Продовжити?</string>

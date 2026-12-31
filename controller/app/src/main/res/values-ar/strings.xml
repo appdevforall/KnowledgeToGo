@@ -1811,6 +1811,15 @@
     <string name="k2go_card_more_options">المزيد من الخيارات لـ %1$s</string>
     <string name="k2go_copy_field">نسخ %1$s</string>
     <string name="terminal_handle_lock_action">قفل الطرفية أو فتح قفلها</string>
+    <string name="k2go_installed_on_device">على هذا الجهاز</string>
+    <string name="k2go_installed_newer_on_device">يوجد إصدار أحدث على هذا الجهاز</string>
+    <string name="k2go_installed_unknown">تعذّر التحقق مما يوجد على هذا الهاتف.</string>
+    <string name="k2go_cx_app_incomplete">تنزيلات غير مكتملة</string>
+    <string name="k2go_cx_incomplete_not_sent">لا يمكن مشاركة تنزيل غير مكتمل أو تصديره. تستمر العناصر الأخرى.</string>
+    <string name="k2go_cx_incomplete_downloading">%1$s، قيد التنزيل</string>
+    <string name="k2go_cx_incomplete_paused">%1$s، متوقف مؤقتًا</string>
+    <string name="k2go_cx_incomplete_downloading_pct">%1$s، قيد التنزيل (%2$s)</string>
+    <string name="k2go_cx_incomplete_paused_pct">%1$s، متوقف مؤقتًا (%2$s)</string>
     <string name="k2go_live_update_needs_dash_fmt">هذا التحديث يحتاج إلى الإصدار %1$s أو أحدث من لوحة التحكم. يقوم التطبيق بتحديث لوحة التحكم أولاً.</string>
     <string name="k2go_live_update_offline_msg_fmt">هذا التحديث يحتاج إلى الإصدار %1$s أو أحدث من لوحة التحكم. تحديث لوحة التحكم وهذا التحديث يحتاجان إلى الإنترنت. اخترت «الإبقاء دون اتصال». يمكنك السماح بالإنترنت لهذين التحديثين فقط.</string>
     <string name="k2go_live_update_metered_msg">يجب على التطبيق تحديث لوحة التحكم أولاً، ثم هذا المحتوى. يستخدم التحديثان هذا الاتصال، وقد يزيد ذلك التكلفة أو يستهلك باقة بياناتك. هل تريد المتابعة؟</string>
