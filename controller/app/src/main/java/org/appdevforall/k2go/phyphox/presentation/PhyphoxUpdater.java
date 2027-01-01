@@ -46,10 +46,15 @@ public final class PhyphoxUpdater implements ContentUpdater {
     @Override public int reconnectTotal() { return PhyphoxDownloadService.reconnectTotal(); }
     @Override public boolean lastWasUpToDate() { return PhyphoxDownloadService.lastWasUpToDate(); }
     @Override public String currentDetail() { return PhyphoxDownloadService.currentDetail(); }
+    // K2GO-682: the size before an update on mobile data, the bytes line, and the job log.
+    @Override public String restType() { return PhyphoxDownloadService.type(); }
+    @Override public long bytesDone() { return PhyphoxDownloadService.bytesDone(); }
+    @Override public long bytesTotal() { return PhyphoxDownloadService.bytesTotal(); }
+    @Override public String jobId() { return PhyphoxDownloadService.jobId(); }
 
     // Pause stops the updater on the box; resume runs it again (the file in progress starts again).
     @Override public boolean supportsPauseResume() { return true; }
-    // The box gives a speed but no time left: the size of the second file is not known before.
+    // The box gives the speed, and the time left once it knows the size of both files (dash-node 1.7.5).
     @Override public boolean supportsSpeedEta() { return true; }
 
     @Override public int titleRes() { return R.string.k2go_apk_updating; }

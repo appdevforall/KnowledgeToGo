@@ -1844,4 +1844,8 @@
     <string name="k2go_phyphox_update">phyphox আপডেট করুন</string>
     <string name="k2go_mod_phyphox_sub">ফোনের সেন্সর দিয়ে পদার্থবিজ্ঞানের পরীক্ষা</string>
     <string name="k2go_mod_phyphox_desc">phyphox অ্যাপ একটি ফোনকে পদার্থবিজ্ঞানের ল্যাবে পরিণত করে: এটি ফোনের সেন্সর দিয়ে পরিমাপ করে (ত্বরণ, শব্দ, আলো এবং আরও অনেক কিছু)। F-Droid-এর সর্বশেষ সংস্করণ এবং এর সোর্স কোড স্থানীয় নেটওয়ার্কে সরবরাহ করা হয় যাতে একটি ডিভাইস ইন্টারনেট ছাড়াই phyphox ইনস্টল করতে পারে।</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">এই আপডেট প্রায় %1$s ডাউনলোড করে।</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%2$s-এর মধ্যে %1$s</string>
 </resources>

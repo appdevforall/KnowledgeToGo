@@ -11,9 +11,8 @@ import './sockets/maps.exec';
 import './sockets/maps-base.exec';
 import './sockets/books.exec';
 import './sockets/kolibri.exec';
-import './sockets/code_assets.exec';   // K2GO-443: build-assets runner (aria2 job engine)
+import './sockets/mirror-job';   // K2GO-443/K2GO-682: one runner for the add-ons gallery and the build assets
 import './sockets/phyphox.exec';       // K2GO-668: phyphox "Update APK" runner (fetch_phyphox.py)
-import './sockets/code_addons.exec';   // K2GO-443: add-ons gallery runner (aria2 job engine)
 import './sockets/forgejo.exec';        // K2GO-443: forgejo repo-refresh runner (git, per-repo progress)
 import './sockets/forgejo-bin.exec';    // K2GO-593: forgejo binary download before the module install
 import { apiRouter } from './routes';

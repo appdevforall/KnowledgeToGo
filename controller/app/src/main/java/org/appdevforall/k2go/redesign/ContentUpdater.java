@@ -61,4 +61,14 @@ public interface ContentUpdater {
     /** K2GO-682: the DashNodeRequirement key of the minimum dash-node that this update needs, or null when
      *  it needs none. Below it, the app updates dash-node first (DashNodeFirst). */
     default String dashNodeRequirement() { return null; }
+
+    // ---- K2GO-682: size, bytes and log ------------------------------------------------------------
+    /** The REST type of the module on the box ("code-addons"): GET /TYPE/size gives the size before
+     *  an update, and the job log reads from it. Null when the module has neither. */
+    default String restType() { return null; }
+    /** Bytes done and the total of the running download; 0 when the box gives none. */
+    default long bytesDone() { return 0L; }
+    default long bytesTotal() { return 0L; }
+    /** The id of the running box job, for its log; null when there is none. */
+    default String jobId() { return null; }
 }

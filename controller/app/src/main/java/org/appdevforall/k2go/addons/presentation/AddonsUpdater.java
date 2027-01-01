@@ -46,6 +46,10 @@ public final class AddonsUpdater implements ContentUpdater {
     @Override public boolean lastWasUpToDate() { return AddonsDownloadService.lastWasUpToDate(); }
     @Override public String currentDetail() { return AddonsDownloadService.currentDetail(); }
 
+    @Override public String restType() { return AddonsDownloadService.type(); }
+    @Override public long bytesDone() { return AddonsDownloadService.bytesDone(); }
+    @Override public long bytesTotal() { return AddonsDownloadService.bytesTotal(); }
+    @Override public String jobId() { return AddonsDownloadService.jobId(); }
     @Override public boolean supportsPauseResume() { return true; }
     @Override public boolean supportsSpeedEta() { return true; }
 

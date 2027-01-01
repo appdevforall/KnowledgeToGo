@@ -1837,4 +1837,8 @@
     <string name="k2go_phyphox_update">Perbarui phyphox</string>
     <string name="k2go_mod_phyphox_sub">Eksperimen fisika dengan sensor ponsel</string>
     <string name="k2go_mod_phyphox_desc">Aplikasi phyphox mengubah ponsel menjadi laboratorium fisika: aplikasi ini mengukur dengan sensor ponsel (percepatan, suara, cahaya, dan lainnya). Versi terbaru dari F-Droid dan kode sumbernya disajikan di jaringan lokal agar perangkat dapat memasang phyphox tanpa internet.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Pembaruan ini mengunduh sekitar %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s dari %2$s</string>
 </resources>

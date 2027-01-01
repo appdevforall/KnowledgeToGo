@@ -70,6 +70,8 @@ export interface RunnerContext {
     log(line: string): void;
     /** ADFA-4893: report reconnect progress so the poll surfaces "Reconnecting n/total". (0,0) clears it. */
     reportRetry(attempt: number, total: number): void;
+    /** K2GO-682: bytes done and the total of a byte download, for the "done of total" line (in memory). */
+    reportBytes?(done: number, total: number): void;
 }
 
 export type Runner = (ctx: RunnerContext) => Promise<void>;
@@ -120,7 +122,7 @@ class JobManager {
     private db: Database.Database;
     private runners = new Map<JobType, Runner>();
     private discards = new Map<JobType, (job: Job) => void>();
-    private runtime = new Map<string, { canceled: boolean; paused: boolean; procs: Set<ChildProcess>; ac: AbortController; retryAttempt: number; retryTotal: number }>();
+    private runtime = new Map<string, { canceled: boolean; paused: boolean; procs: Set<ChildProcess>; ac: AbortController; retryAttempt: number; retryTotal: number; bytesDone: number; bytesTotal: number }>();
     // ADFA-4879: bounded rolling log tail per job for the live-log REST endpoint.
     private readonly logTail = new RollingLog();
 
@@ -270,6 +272,12 @@ class JobManager {
         return { retryAttempt: rt?.retryAttempt ?? 0, retryTotal: rt?.retryTotal ?? 0 };
     }
 
+    /** K2GO-682: bytes done and the total of the running download (in memory; 0/0 when not known). */
+    bytesSnapshot(id: string): { bytesDone: number; bytesTotal: number } {
+        const rt = this.runtime.get(id);
+        return { bytesDone: rt?.bytesDone ?? 0, bytesTotal: rt?.bytesTotal ?? 0 };
+    }
+
     /** Resume jobs that were mid-flight when the dashboard last stopped. */
     reconcileOnBoot(): void {
         const stuck = this.db.prepare(
@@ -332,7 +340,7 @@ class JobManager {
         const runner = this.runners.get(job.type);
         if (!runner) { this.patch(job.id, { phase: 'error', error: `no runner for ${job.type}` }); return; }
 
-        const rt = { canceled: false, paused: false, procs: new Set<ChildProcess>(), ac: new AbortController(), retryAttempt: 0, retryTotal: 0 };
+        const rt = { canceled: false, paused: false, procs: new Set<ChildProcess>(), ac: new AbortController(), retryAttempt: 0, retryTotal: 0, bytesDone: 0, bytesTotal: 0 };
         this.runtime.set(job.id, rt);
 
         let items: unknown[] = [];
@@ -349,6 +357,7 @@ class JobManager {
             isPaused: () => rt.paused,
             signal: rt.ac.signal,
             reportRetry: (attempt, total) => { rt.retryAttempt = attempt; rt.retryTotal = total; },
+            reportBytes: (done, total) => { rt.bytesDone = done; rt.bytesTotal = total; },
             spawn: (cmd, args, opts) => {
                 const child = opts ? spawn(cmd, args, opts) : spawn(cmd, args);
                 rt.procs.add(child);

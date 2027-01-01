@@ -2203,4 +2203,8 @@
     <string name="k2go_mod_phyphox_sub">Physics experiments with the phone sensors</string>
     <!-- Module management, the description of the phyphox module. phyphox and F-Droid are names: do not translate them. -->
     <string name="k2go_mod_phyphox_desc">The phyphox app turns a phone into a physics lab: it measures with the phone sensors (acceleration, sound, light and more). The newest version from F-Droid and its source code are served on the local network so a device can install phyphox with no internet.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">This update downloads about %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s of %2$s</string>
 </resources>

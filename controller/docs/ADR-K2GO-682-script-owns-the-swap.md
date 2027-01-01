@@ -59,3 +59,30 @@ size, so its progress had no total until aria2 learned the sizes.
   job type that runs any of them.
 - The size prompt in the app on a metered network, which reads the plan size.
 - phyphox moves to the same contract after its app PR merges.
+
+## Amendment 1: the size before the update, one runner (K2GO-682 PR 3)
+
+Status: Proposed
+
+- The size comes from the box before any download. The plan of the build assets copies every
+  unchanged file into the stage, so a plan only to read the size would copy up to about 600 MB.
+  The scripts get a read-only `--size-only` mode: the same status marker as the plan, with the same
+  HEAD of each changed file, and no write and no repair of the served tree. dash-node serves it as
+  `GET /<type>/size` (`{ upToDate, bytes }`). It keeps no state.
+- The app asks only on a metered network: "This update downloads about N MB", Continue or Not now,
+  in place under the button. Continue is for this update only (no consent for the session). Up to
+  date: the app says so, and nothing downloads. A box below dash-node 1.7.4, or a source that does
+  not answer: the usual mobile data question. Keep offline: as before.
+- One runner (`sockets/mirror-job.ts`) for both modules. The job types `code-addons` and
+  `code-assets` stay as REST names, so an older app works on a new box.
+- The job poll also gives `bytesDone` and `bytesTotal` of a running download (in memory, like the
+  reconnect state), for the "120 MB of 214 MB" line.
+- The log of the job (and of the dash-node update in step 1) shows in a collapsed panel under the
+  progress. A failure stays in place: the text, Retry and the log.
+- Not done: one set of exit codes. Both scripts already use 0 (done), 1 (failed) and 2 (bad
+  arguments), and the app shows one failure text, so a second code adds nothing now.
+- phyphox (K2GO-668) keeps its own runner and script (the F-Droid check, two signed files, its own
+  swap), and gets the same three things: `fetch_phyphox.py --size-only` (the newest F-Droid version
+  against the served one, and a HEAD of both files), a `plan: bytes N` line before its downloads for
+  the bytes line, and the job log. The size readers of all three types are in
+  `sockets/update-size.ts`, the one place that the size route reads.

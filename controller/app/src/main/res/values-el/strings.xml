@@ -1838,4 +1838,8 @@
     <string name="k2go_phyphox_update">Ενημέρωση phyphox</string>
     <string name="k2go_mod_phyphox_sub">Πειράματα φυσικής με τους αισθητήρες του τηλεφώνου</string>
     <string name="k2go_mod_phyphox_desc">Η εφαρμογή phyphox μετατρέπει ένα τηλέφωνο σε εργαστήριο φυσικής: μετρά με τους αισθητήρες του τηλεφώνου (επιτάχυνση, ήχος, φως και άλλα). Η νεότερη έκδοση από το F-Droid και ο πηγαίος κώδικάς της παρέχονται στο τοπικό δίκτυο ώστε μια συσκευή να μπορεί να εγκαταστήσει το phyphox χωρίς διαδίκτυο.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Αυτή η ενημέρωση κατεβάζει περίπου %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s από %2$s</string>
 </resources>

@@ -1831,4 +1831,8 @@
     <string name="k2go_phyphox_update">phyphox\'u güncelle</string>
     <string name="k2go_mod_phyphox_sub">Telefon sensörleriyle fizik deneyleri</string>
     <string name="k2go_mod_phyphox_desc">phyphox uygulaması bir telefonu fizik laboratuvarına dönüştürür: telefon sensörleriyle ölçüm yapar (ivme, ses, ışık ve daha fazlası). Bir cihazın internet olmadan phyphox kurabilmesi için F-Droid\'deki en yeni sürüm ve kaynak kodu yerel ağda sunulur.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Bu güncelleme yaklaşık %1$s indirir.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s / %2$s</string>
 </resources>

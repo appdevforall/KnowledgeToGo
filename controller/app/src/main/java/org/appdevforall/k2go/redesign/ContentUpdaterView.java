@@ -42,9 +42,14 @@ import org.appdevforall.k2go.R;
 import org.appdevforall.k2go.a11y.presentation.ProgressSpeaker;
 import org.appdevforall.k2go.dependency.domain.DashNodeFirst;
 import org.appdevforall.k2go.dependency.domain.DashNodeRequirement;
+import org.appdevforall.k2go.delivery.data.OnlineConsent;
 import org.appdevforall.k2go.install.presentation.EtaText;
+import org.appdevforall.k2go.liveupdate.data.LiveUpdateBox;
+import org.appdevforall.k2go.liveupdate.domain.UpdateSize;
 import org.appdevforall.k2go.liveupdate.presentation.DashboardFirstWait;
+import org.appdevforall.k2go.networkpolicy.data.NetworkCostAdmission;
 import org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate;
+import org.appdevforall.k2go.widget.LiveLogPanel;
 import org.appdevforall.k2go.ui.K2GoText;
 import org.appdevforall.k2go.util.AppExecutors;
 import org.appdevforall.k2go.util.ByteFormatter;
@@ -56,6 +61,13 @@ public final class ContentUpdaterView {
     private static final String DASH_JOB = "update:dashboard-first";
     /** Tag of the card and of the step 1 block: one of each under a trigger, also after a second tap. */
     private static final String DASH_CARD = "k2go-682-card";
+    /** K2GO-682: the size question, the size read and the failure card under a trigger. */
+    private static final String SIZE_CARD = "k2go-682-size";
+    private static final String SIZE_READ = "k2go-682-size-read";
+    private static final String FAILED_CARD = "k2go-682-failed";
+    /** The log panels keep the last lines only. */
+    private static final int LOG_MAX_CHARS = 16_000;
+    private static final long LOG_POLL_MS = 2_000L;
 
     private ContentUpdaterView() {}
 
@@ -72,7 +84,7 @@ public final class ContentUpdaterView {
         final DashboardFirstWait wait = DashboardFirstWait.of(act);
         // An end that no screen showed: a failure is said now, one time (the next tap goes on). DEFERRED and
         // STARTED need no text: this tap starts the update, or shows the one that runs.
-        if (showFailedEnd(trigger, u, wait.takeOutcome(u))) return;
+        if (showFailedEnd(act, trigger, u, wait.takeOutcome(u), null)) return;
         if (wait.waitsFor(u)) { showDashboardStep(act, trigger, u, wait); return; }   // the screen opened again
         if (!org.appdevforall.k2go.networkpolicy.data.AndroidNetworkClassifier.hasInternet(act)) {
             Snackbars.make(trigger, act.getString(R.string.k2go_dash_needs_internet)).show();
@@ -107,8 +119,7 @@ public final class ContentUpdaterView {
                 } else if (below && act instanceof FragmentActivity) {
                     askDashboardFirst((FragmentActivity) act, trigger, u, min, wait);
                 } else {
-                    // Same metered gate as the dashboard update: the box downloads the content over the device network.
-                    NetworkPolicyGate.guardHeavyStart(act, () -> run(trigger, u, false, false));
+                    startWithSize(act, trigger, u);
                 }
             });
         });
@@ -121,34 +132,29 @@ public final class ContentUpdaterView {
                                           @NonNull DashboardFirstWait wait) {
         final ViewGroup parent = (ViewGroup) trigger.getParent();
         if (parent == null || parent.findViewWithTag(DASH_CARD) != null || parent.findViewWithTag(DASH_JOB) != null) return;
+        final String label = DashNodeRequirement.minLabel(u.dashNodeRequirement());
+        askInline(trigger, DASH_CARD, act.getString(R.string.k2go_live_update_needs_dash_fmt, label), () ->
+            DashboardRebuild.startForFeature(act, trigger,
+                    act.getString(R.string.k2go_live_update_offline_msg_fmt, label),
+                    act.getString(R.string.k2go_live_update_metered_msg),
+                    () -> {
+                        if (!wait.waitFor(u, min)) { DashboardRebuild.blockedByUpdate(trigger); return; }
+                        if (trigger.isAttachedToWindow()) showDashboardStep(act, trigger, u, wait);
+                    }));
+    }
+
+    /** K2GO-682: a question in place under the trigger, with Not now and Continue (one card per tag). */
+    private static void askInline(@NonNull View trigger, @NonNull String tag, @NonNull CharSequence message,
+                                  @NonNull Runnable onContinue) {
+        final ViewGroup parent = (ViewGroup) trigger.getParent();
+        if (parent == null || parent.findViewWithTag(tag) != null) return;
         final Context c = trigger.getContext();
         final float d = c.getResources().getDisplayMetrics().density;
-        final String label = DashNodeRequirement.minLabel(u.dashNodeRequirement());
-
-        final LinearLayout card = new LinearLayout(c);
-        card.setOrientation(LinearLayout.VERTICAL);
-        final int pad = Math.round(16 * d);
-        card.setPadding(pad, pad, pad, Math.round(8 * d));
-        card.setBackgroundResource(R.drawable.k2go_warn_bg);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        final int side = Math.round(20 * d);
-        lp.leftMargin = side; lp.rightMargin = side; lp.topMargin = Math.round(8 * d);
-        card.setLayoutParams(lp);
-        card.setTag(DASH_CARD);
-
-        final TextView msg = K2GoText.body(c, c.getString(R.string.k2go_live_update_needs_dash_fmt, label),
-                R.color.k2go_warn_ink);
+        final LinearLayout card = noticeCard(c, tag);
+        final TextView msg = K2GoText.body(c, message, R.color.k2go_warn_ink);
         msg.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // TalkBack reads it when it shows
         card.addView(msg);
-
-        final LinearLayout buttons = new LinearLayout(c);
-        buttons.setOrientation(LinearLayout.HORIZONTAL);
-        buttons.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = Math.round(4 * d);
-        buttons.setLayoutParams(blp);
+        final LinearLayout buttons = buttonRow(c);
         final MaterialButton notNow = new MaterialButton(c, null, androidx.appcompat.R.attr.borderlessButtonStyle);
         notNow.setText(R.string.k2go_netpolicy_not_now);
         notNow.setTextColor(ContextCompat.getColor(c, R.color.k2go_warn_ink));
@@ -160,7 +166,6 @@ public final class ContentUpdaterView {
         glp.leftMargin = Math.round(8 * d);
         buttons.addView(go, glp);
         card.addView(buttons);
-
         parent.addView(card, parent.indexOfChild(trigger) + 1);
         trigger.setEnabled(false);
         final Runnable close = () -> {
@@ -170,13 +175,88 @@ public final class ContentUpdaterView {
         notNow.setOnClickListener(v -> close.run());
         go.setOnClickListener(v -> {
             close.run();
-            DashboardRebuild.startForFeature(act, trigger,
-                    act.getString(R.string.k2go_live_update_offline_msg_fmt, label),
-                    act.getString(R.string.k2go_live_update_metered_msg),
-                    () -> {
-                        if (!wait.waitFor(u, min)) { DashboardRebuild.blockedByUpdate(trigger); return; }
-                        if (trigger.isAttachedToWindow()) showDashboardStep(act, trigger, u, wait);
-                    });
+            onContinue.run();
+        });
+    }
+
+    /** The warning card of the inline questions and of a failure. */
+    private static LinearLayout noticeCard(@NonNull Context c, @NonNull String tag) {
+        final float d = c.getResources().getDisplayMetrics().density;
+        final LinearLayout card = new LinearLayout(c);
+        card.setOrientation(LinearLayout.VERTICAL);
+        final int pad = Math.round(16 * d);
+        card.setPadding(pad, pad, pad, Math.round(8 * d));
+        card.setBackgroundResource(R.drawable.k2go_warn_bg);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        final int side = Math.round(20 * d);
+        lp.leftMargin = side; lp.rightMargin = side; lp.topMargin = Math.round(8 * d);
+        card.setLayoutParams(lp);
+        card.setTag(tag);
+        return card;
+    }
+
+    private static LinearLayout buttonRow(@NonNull Context c) {
+        final LinearLayout buttons = new LinearLayout(c);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        buttons.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.topMargin = Math.round(4 * c.getResources().getDisplayMetrics().density);
+        buttons.setLayoutParams(blp);
+        return buttons;
+    }
+
+    /**
+     * K2GO-682: on a metered network the box first gives the size of the update (GET /TYPE/size, before
+     * any download), and the question shows it in place: "This update downloads about N MB." Continue is
+     * for this update only; it grants no consent for the session. Up to date: the text says so, and nothing
+     * downloads. Size not known (a box below dash-node 1.7.4, or no answer from the source): the usual
+     * mobile data question. Keep offline, an unmetered network, or a module with no size: as before.
+     */
+    private static void startWithSize(@NonNull Activity act, @NonNull View trigger, @NonNull ContentUpdater u) {
+        final String type = u.restType();
+        if (type == null || !OnlineConsent.isEnabled(act) || NetworkCostAdmission.admitNow(act).link == null) {
+            // Same metered gate as the dashboard update: the box downloads the content over the device network.
+            NetworkPolicyGate.guardHeavyStart(act, () -> run(trigger, u, false, false));
+            return;
+        }
+        final ViewGroup parent = (ViewGroup) trigger.getParent();
+        if (parent == null || parent.findViewWithTag(SIZE_READ) != null || parent.findViewWithTag(SIZE_CARD) != null) return;
+        final Context c = trigger.getContext();
+        final float d = c.getResources().getDisplayMetrics().density;
+        final TextView reading = mutedText(c);
+        reading.setText(R.string.k2go_update_checking);
+        reading.setTag(SIZE_READ);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        final int side = Math.round(20 * d);
+        lp.leftMargin = side; lp.rightMargin = side; lp.topMargin = Math.round(8 * d);
+        reading.setLayoutParams(lp);
+        parent.addView(reading, parent.indexOfChild(trigger) + 1);
+        trigger.setEnabled(false);
+        final Handler main = new Handler(Looper.getMainLooper());
+        AppExecutors.get().io().execute(() -> {
+            final UpdateSize size = LiveUpdateBox.size(type);
+            main.post(() -> {
+                if (reading.getParent() == parent) parent.removeView(reading);
+                trigger.setEnabled(true);
+                if (!trigger.isAttachedToWindow() || act.isFinishing() || act.isDestroyed()) return;
+                if (u.isRunning()) { run(trigger, u, true, false); return; }   // started from another screen meanwhile
+                switch (size.ask()) {
+                    case UP_TO_DATE:
+                        Snackbars.make(trigger, c.getString(u.upToDateRes())).show();
+                        return;
+                    case SIZE:
+                        askInline(trigger, SIZE_CARD,
+                                c.getString(R.string.k2go_update_size_fmt, ByteFormatter.toHuman(size.bytes)),
+                                () -> run(trigger, u, false, false));
+                        return;
+                    case NO_SIZE:
+                    default:
+                        NetworkPolicyGate.guardHeavyStart(act, () -> run(trigger, u, false, false));
+                }
+            });
         });
     }
 
@@ -218,6 +298,8 @@ public final class ContentUpdaterView {
         final TextView cancel = textButton(c, R.string.k2go_dash_cancel);
         barLine.addView(cancel);
         block.addView(barLine);
+        final LiveLogPanel dashLog = logPanel(c);   // K2GO-682: the log of the dash-node update
+        block.addView(dashLog);
 
         parent.addView(block, parent.indexOfChild(trigger) + 1);
         trigger.setEnabled(false);
@@ -233,6 +315,7 @@ public final class ContentUpdaterView {
         }));
 
         final Runnable[] render = new Runnable[1];
+        final CharSequence[] lastDashLog = {null};   // the service clears its log at the end: keep it for a failure
         final View.OnAttachStateChangeListener detach = new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(@NonNull View v) {}
             @Override public void onViewDetachedFromWindow(@NonNull View v) { if (render[0] != null) wait.clearListener(render[0]); }
@@ -246,6 +329,8 @@ public final class ContentUpdaterView {
                 status.setText(pct >= 0 ? EtaText.percentAndEta(c, pct, DashboardRebuildService.lastEtaSeconds())
                                         : c.getString(R.string.k2go_update_checking));
                 ProgressSpeaker.report(trigger, DASH_JOB, label.getText(), null, pct, false);
+                final String text = DashboardRebuildService.lastLog();
+                if (!text.isEmpty()) { lastDashLog[0] = tail(text); dashLog.setContent(lastDashLog[0]); }
                 if (cancelSentAt[0] >= 0 && wait.runningSignals() > cancelSentAt[0]) {
                     cancelSentAt[0] = -1;
                     cancel.setEnabled(true);
@@ -264,7 +349,7 @@ public final class ContentUpdaterView {
             } else if (o == DashboardFirstWait.Outcome.DEFERRED) {
                 mount(act, trigger, u);   // the box is ready: the usual checks again, then step 2
             } else {
-                showFailedEnd(trigger, u, o);
+                showFailedEnd(act, trigger, u, o, lastDashLog[0]);
             }
         };
         ProgressSpeaker.forget(trigger, DASH_JOB);
@@ -273,20 +358,25 @@ public final class ContentUpdaterView {
         render[0].run();
     }
 
-    /** The text of a wait that ended with no content update. True when it showed one. */
-    private static boolean showFailedEnd(@NonNull View trigger, @NonNull ContentUpdater u,
-                                         @Nullable DashboardFirstWait.Outcome o) {
+    /**
+     * The end of a wait that ended with no content update, in place: the failure card with the log of the
+     * dash-node update (when this screen saw it) and Retry, which runs the usual checks again. True when it
+     * showed one.
+     */
+    private static boolean showFailedEnd(@NonNull Activity act, @NonNull View trigger, @NonNull ContentUpdater u,
+                                         @Nullable DashboardFirstWait.Outcome o, @Nullable CharSequence log) {
         final Context c = trigger.getContext();
+        final String msg;
         if (o == DashboardFirstWait.Outcome.STILL_BELOW) {
-            Snackbars.make(trigger, c.getString(R.string.k2go_live_update_still_below_fmt,
-                    DashNodeRequirement.minLabel(u.dashNodeRequirement()))).show();
-            return true;
+            msg = c.getString(R.string.k2go_live_update_still_below_fmt,
+                    DashNodeRequirement.minLabel(u.dashNodeRequirement()));
+        } else if (o == DashboardFirstWait.Outcome.NOT_UPDATED) {
+            msg = c.getString(R.string.k2go_live_update_dash_failed);
+        } else {
+            return false;
         }
-        if (o == DashboardFirstWait.Outcome.NOT_UPDATED) {
-            Snackbars.make(trigger, c.getString(R.string.k2go_live_update_dash_failed)).show();
-            return true;
-        }
-        return false;
+        failureCard(trigger, -1, msg, log, () -> mount(act, trigger, u));
+        return true;
     }
 
     private static TextView stepLine(@NonNull Context c, int step) {
@@ -385,6 +475,12 @@ public final class ContentUpdaterView {
         cancelBtn.setGravity(Gravity.CENTER);
         barLine.addView(cancelBtn);
         progress.addView(barLine);
+        final LiveLogPanel log = logPanel(trigger.getContext());   // K2GO-682: the log of the box job
+        progress.addView(log);
+        final JobLog jobLog = new JobLog(u, log);
+        // A failure card of an earlier run goes: this run shows its own end.
+        final View oldFailure = parent.findViewWithTag(FAILED_CARD);
+        if (oldFailure != null) parent.removeView(oldFailure);
 
         parent.addView(progress, parent.indexOfChild(trigger) + 1);
         trigger.setEnabled(false);   // stays in place as an anchor; re-enabled when the update settles
@@ -403,7 +499,7 @@ public final class ContentUpdaterView {
         // it does not wait for the next session event (a paused download emits none).
         final View.OnAttachStateChangeListener detach = new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(@NonNull View v) {}
-            @Override public void onViewDetachedFromWindow(@NonNull View v) { u.setListener(null); }
+            @Override public void onViewDetachedFromWindow(@NonNull View v) { u.setListener(null); jobLog.stop(); }
         };
 
         // sawSession distinguishes "the session has not begun yet" (the service's onStartCommand runs
@@ -417,21 +513,25 @@ public final class ContentUpdaterView {
             // hasFailed() BEFORE isComplete(): isComplete() is true for an all-FAILED session too
             // (FAILED is "not in progress"), so a failed run must be caught first.
             if (!running && u.hasFailed()) {
-                terminal(u, trigger, parent, progress, detach, u.failedRes());
+                jobLog.stop();
+                failed(u, trigger, parent, progress, detach, jobLog);
                 return;
             }
             if (u.isComplete()) {
+                jobLog.stop();
                 terminal(u, trigger, parent, progress, detach,
                         u.lastWasUpToDate() ? u.upToDateRes() : u.doneRes());
                 return;
             }
             if (!u.hasSession()) {
                 if (sawSession[0]) {   // had a session, now gone: cancelled (purged)
+                    jobLog.stop();
                     terminal(u, trigger, parent, progress, detach, u.cancelledRes());
                 } // else: not started yet, keep the indeterminate "checking" bar and wait
                 return;
             }
             sawSession[0] = true;
+            jobLog.start();
             final boolean paused = u.isPaused();
             final int pct = u.percent();
             // "Checking for updates..." while the box stages/plans and no real progress has arrived
@@ -473,6 +573,11 @@ public final class ContentUpdaterView {
     private static String statusText(@NonNull Context ctx, @NonNull ContentUpdater u, int pct) {
         StringBuilder sb = new StringBuilder();
         sb.append(pct).append('%');
+        final long total = u.bytesTotal();
+        if (total > 0) {   // K2GO-682: "120 MB of 214 MB", from the box job
+            sb.append("  ·  ").append(ctx.getString(R.string.k2go_update_bytes_fmt,
+                    ByteFormatter.toHuman(Math.min(u.bytesDone(), total)), ByteFormatter.toHuman(total)));
+        }
         if (u.supportsSpeedEta()) {
             long spd = u.speed();
             if (spd > 0) sb.append("  ·  ").append(ByteFormatter.toHuman(spd)).append("/s");
@@ -491,6 +596,142 @@ public final class ContentUpdaterView {
         long m = seconds / 60, s = seconds % 60;
         return m > 0 ? ctx.getString(R.string.k2go_eta_min_sec, (int) m, (int) s)
                      : ctx.getString(R.string.k2go_eta_sec, (int) s);
+    }
+
+    /**
+     * K2GO-682: a failure stays in place: a card with the failure text, Retry and the log of the job, in
+     * place of the progress block. Retry starts the update again (the box keeps the files that it already
+     * has). A new run removes the card.
+     */
+    private static void failed(@NonNull ContentUpdater u, @NonNull View trigger, @NonNull ViewGroup parent,
+                               @NonNull View progress, @NonNull View.OnAttachStateChangeListener detach,
+                               @NonNull JobLog jobLog) {
+        ProgressSpeaker.forget(trigger, JOB + u.titleRes());
+        u.setListener(null);
+        trigger.removeOnAttachStateChangeListener(detach);
+        final int at = parent.indexOfChild(progress);
+        if (progress.getParent() == parent) parent.removeView(progress);
+        final JobLog.Rest rest = jobLog.rest();   // before finishSession: the job id goes with the session
+        u.finishSession();
+        trigger.setEnabled(true);
+        if (!trigger.isAttachedToWindow()) return;
+        final LiveLogPanel log = failureCard(trigger, at, trigger.getContext().getString(u.failedRes()),
+                jobLog.text(), () -> run(trigger, u, false, false));
+        rest.read(log);   // the last lines (the error) came after the last read
+    }
+
+    /**
+     * K2GO-682: the failure card in place, at {@code at} (or under the trigger): the text, the log and
+     * Retry. A new run, or Retry, removes it. Returns its log panel.
+     */
+    private static LiveLogPanel failureCard(@NonNull View trigger, int at, @NonNull CharSequence message,
+                                            @Nullable CharSequence logText, @NonNull Runnable onRetry) {
+        final ViewGroup parent = (ViewGroup) trigger.getParent();
+        final Context c = trigger.getContext();
+        final LiveLogPanel log = logPanel(c);
+        if (parent == null || !trigger.isAttachedToWindow()) return log;
+        final View old = parent.findViewWithTag(FAILED_CARD);
+        if (old != null) parent.removeView(old);
+        final LinearLayout card = noticeCard(c, FAILED_CARD);
+        final TextView msg = K2GoText.body(c, message, R.color.k2go_warn_ink);
+        msg.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // TalkBack reads the end
+        card.addView(msg);
+        if (logText != null && logText.length() > 0) log.setContent(logText);
+        card.addView(log);
+        final LinearLayout buttons = buttonRow(c);
+        final MaterialButton retry = new MaterialButton(c);
+        retry.setText(R.string.k2go_home_retry);
+        buttons.addView(retry);
+        card.addView(buttons);
+        parent.addView(card, at >= 0 && at <= parent.getChildCount() ? at : parent.indexOfChild(trigger) + 1);
+        retry.setOnClickListener(v -> {
+            if (card.getParent() == parent) parent.removeView(card);
+            onRetry.run();
+        });
+        return log;
+    }
+
+    private static LiveLogPanel logPanel(@NonNull Context c) {
+        final LiveLogPanel p = new LiveLogPanel(c);
+        p.setHideUntilContent(true);   // the "Show details" toggle shows when there is a log
+        p.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return p;
+    }
+
+    /** The last part of a long log, so the panel stays small. */
+    private static CharSequence tail(@NonNull CharSequence text) {
+        if (text.length() <= LOG_MAX_CHARS) return text;
+        final CharSequence cut = text.subSequence(text.length() - LOG_MAX_CHARS, text.length());
+        final int nl = TextUtils.indexOf(cut, '\n');
+        return nl >= 0 ? cut.subSequence(nl + 1, cut.length()) : cut;
+    }
+
+    /** K2GO-682: reads the log of the running box job into a panel, every 2 s, while the block shows.
+     *  The box is the one source of the log (GET /TYPE/jobs/ID/log?since=); this keeps only what it shows. */
+    private static final class JobLog {
+        private final ContentUpdater u;
+        private final LiveLogPanel panel;
+        private final Handler main = new Handler(Looper.getMainLooper());
+        private final StringBuilder text = new StringBuilder();
+        private String jobId;
+        private int since;
+        private boolean running, reading;
+
+        JobLog(@NonNull ContentUpdater u, @NonNull LiveLogPanel panel) { this.u = u; this.panel = panel; }
+
+        private final Runnable tick = new Runnable() {
+            @Override public void run() {
+                if (!running) return;
+                final String type = u.restType(), id = u.jobId();
+                if (type != null && id != null && !reading) {
+                    if (!id.equals(jobId)) { jobId = id; since = 0; text.setLength(0); }
+                    reading = true;
+                    final int from = since;
+                    AppExecutors.get().io().execute(() -> {
+                        final LiveUpdateBox.LogSlice slice = LiveUpdateBox.log(type, id, from);
+                        main.post(() -> {
+                            reading = false;
+                            if (slice == null || !id.equals(jobId)) return;
+                            since = slice.next;
+                            if (slice.text.isEmpty()) return;
+                            text.append(slice.text);
+                            if (text.length() > LOG_MAX_CHARS) text.replace(0, text.length() - LOG_MAX_CHARS, "");
+                            if (running) panel.setContent(tail(text));
+                        });
+                    });
+                }
+                main.postDelayed(this, LOG_POLL_MS);
+            }
+        };
+
+        /** One more read after the end, from the last cursor, into a new panel (the failure card). */
+        Rest rest() {
+            final String type = u.restType(), id = jobId != null ? jobId : u.jobId();
+            final int from = id != null && id.equals(jobId) ? since : 0;
+            return new Rest(type, id, from, id != null && id.equals(jobId) ? text.toString() : "");
+        }
+
+        static final class Rest {
+            private final String type, id, before;
+            private final int from;
+            Rest(String type, String id, int from, String before) {
+                this.type = type; this.id = id; this.from = from; this.before = before;
+            }
+            void read(@NonNull LiveLogPanel target) {
+                if (type == null || id == null) return;
+                final Handler main = new Handler(Looper.getMainLooper());
+                AppExecutors.get().io().execute(() -> {
+                    final LiveUpdateBox.LogSlice slice = LiveUpdateBox.log(type, id, from);
+                    if (slice == null || slice.text.isEmpty()) return;
+                    main.post(() -> target.setContent(tail(before + slice.text)));
+                });
+            }
+        }
+
+        void start() { if (!running) { running = true; main.post(tick); } }
+        void stop() { running = false; main.removeCallbacks(tick); }
+        CharSequence text() { return tail(text); }
     }
 
     private static void terminal(@NonNull ContentUpdater u, @NonNull View trigger, @NonNull ViewGroup parent,

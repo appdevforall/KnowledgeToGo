@@ -104,6 +104,8 @@ public final class DashboardRebuildService extends Service {
 
     /** K2GO-682: the seconds left of the running update, or -1 while it is not known (also between runs). */
     public static long lastEtaSeconds() { return RUNNING ? lastEtaSeconds : -1L; }
+    /** K2GO-682: the log of the running update, from the same poll; empty when none runs. */
+    public static String lastLog() { return RUNNING ? lastLog : ""; }
 
     private final Handler poller = new Handler(Looper.getMainLooper());
     private boolean started = false;    // one rebuild per service instance; ignore re-delivered starts
@@ -127,6 +129,7 @@ public final class DashboardRebuildService extends Service {
     // the broadcasts carry the same values). Reset at each new run.
     private static volatile int lastPercent = -1;
     private static volatile long lastEtaSeconds = -1L;
+    private static volatile String lastLog = "";
 
     /** Kick a NEW background live update (POST + poll). ADFA-5339: {@code updateSite} also refreshes the
      *  served landing page in the same run (default on, from the confirm dialog's checkbox). */
@@ -170,7 +173,7 @@ public final class DashboardRebuildService extends Service {
         if (ACTION_CANCEL.equals(action)) { requestCancel(); return START_NOT_STICKY; }
         if (started) return START_NOT_STICKY;
         started = true;
-        lastPercent = -1; lastEtaSeconds = -1L;   // K2GO-682: a new run starts with no numbers (before RUNNING)
+        lastPercent = -1; lastEtaSeconds = -1L; lastLog = "";   // K2GO-682: a new run starts with no numbers (before RUNNING)
         RUNNING = true;
         // K2GO-557: a fresh run (start or re-own) clears any stale unacked failure from a previous attempt.
         UpdateStatusCache.setPendingFailure(this, false);
@@ -283,6 +286,7 @@ public final class DashboardRebuildService extends Service {
             lastPercent = RebuildProgress.percentFor(phase, elapsed);
             lastEtaSeconds = RebuildProgress.etaSecondsFor(phase, elapsed);
         }
+        lastLog = log != null ? log : "";
         NotificationManager m = getSystemService(NotificationManager.class);
         if (m != null) m.notify(NOTIFICATION_ID, buildOngoing());
         sendBroadcast(new Intent(ACTION_PROGRESS).setPackage(getPackageName())

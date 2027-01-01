@@ -1838,4 +1838,8 @@
     <string name="k2go_phyphox_update">Актуализиране на phyphox</string>
     <string name="k2go_mod_phyphox_sub">Физични експерименти със сензорите на телефона</string>
     <string name="k2go_mod_phyphox_desc">Приложението phyphox превръща телефона във физична лаборатория: то измерва със сензорите на телефона (ускорение, звук, светлина и други). Най-новата версия от F-Droid и нейният изходен код се предоставят по локалната мрежа, за да може устройство да инсталира phyphox без интернет.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Тази актуализация изтегля около %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s от %2$s</string>
 </resources>

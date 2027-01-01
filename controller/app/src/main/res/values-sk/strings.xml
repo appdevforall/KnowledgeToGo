@@ -1840,4 +1840,8 @@
     <string name="k2go_phyphox_update">Aktualizovať phyphox</string>
     <string name="k2go_mod_phyphox_sub">Fyzikálne experimenty so senzormi telefónu</string>
     <string name="k2go_mod_phyphox_desc">Aplikácia phyphox premení telefón na fyzikálne laboratórium: meria pomocou senzorov telefónu (zrýchlenie, zvuk, svetlo a ďalšie). Najnovšia verzia z F-Droid a jej zdrojový kód sú poskytované v miestnej sieti, aby zariadenie mohlo nainštalovať phyphox bez internetu.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Táto aktualizácia stiahne približne %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s z %2$s</string>
 </resources>

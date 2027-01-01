@@ -185,6 +185,7 @@ export async function downloadWithAria2(
                 lastPct = pct;
                 const eta = speed > 0 ? Math.round((total - completed) / speed) : -1;
                 ctx.update({ phase, percent: pct, speed, eta });
+                ctx.reportBytes?.(completed, total);
             } else {
                 ctx.update({ phase, speed });
             }

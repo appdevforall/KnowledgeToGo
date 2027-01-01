@@ -407,7 +407,8 @@ def mirror(source_base, serve_base, out, manifest_path=MANIFEST_DEFAULT,
     return failed == 0
 
 
-def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=None, retry_wait=0):
+def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=None, retry_wait=0,
+                size_only=False):
     """Emit an aria2 input-file for the files that must be DOWNLOADED (K2GO-443): per asset a URL,
     an `out=<path>` (keeps the serve-relative subdir), and `checksum=md5=<published>` so aria2 verifies
     integrity during the transfer. Files whose published .md5 still matches the served one are UNCHANGED:
@@ -418,9 +419,9 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
     K2GO-682: line 1 is the same status marker as in mirror_addons.py: '#status=uptodate' when every
     file is unchanged (stage nothing, keep the served tree), else '#status=stage bytes=N', where N is the
     size of the downloads from a HEAD of each changed file (0 when the source gives no size). The lines
-    after are the aria2 input."""
+    after are the aria2 input. With `size_only`, print only the marker and write nothing."""
     source_base = source_base.rstrip("/")
-    out = Path(out)
+    out = Path(out) if out is not None else None
     reuse_from = Path(reuse_from) if reuse_from else None
     retry = Retry(retry_wait)
     assets = load_manifest(manifest_path)
@@ -447,9 +448,19 @@ def aria2_input(source_base, out, manifest_path=MANIFEST_DEFAULT, reuse_from=Non
     total = 0
     for a in assets:
         p = a["path"]
-        dest = out / p
-        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest = out / p if out is not None else None
         want = published[p]
+        if size_only:
+            if not reuse_ok[p]:
+                try:
+                    size = fetch(f"{source_base}/{p}", retry, method="HEAD")
+                except SourceDown:
+                    raise
+                except MirrorError:
+                    size = -1
+                total = total + size if size >= 0 and total >= 0 else -1
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
         # Sidecar from the published md5; aria2 verifies the downloaded file matches it (checksum= below).
         dest.with_name(dest.name + ".md5").write_text(f"{want}  {Path(p).name}\n", encoding="utf-8")
         if reuse_ok[p]:
@@ -576,6 +587,8 @@ def main(argv=None):
     # hands the runner the url+out list from this one source (manifest + base).
     ap.add_argument("--print-aria2-input", action="store_true",
                     help="print an aria2 input-file (url + out=path per asset) for the job runner")
+    ap.add_argument("--size-only", action="store_true",
+                    help="K2GO-682: print the status marker with the download size; stage nothing")
     ap.add_argument("--finalize-only", action="store_true",
                     help="verify already-downloaded files (by the published .md5) and write the page, "
                          "without downloading (used after the aria2 job-engine download)")
@@ -594,13 +607,17 @@ def main(argv=None):
 
 def run(ap, args):
     """One run with the parsed arguments. Returns the exit code."""
-    if args.reuse_from:
+    if args.reuse_from and not args.size_only:
         restore_served(args.reuse_from)   # repair a stopped swap before the plan reads the tree
     if args.swap:
         if not args.serve:
             ap.error("--swap needs --serve")
         swap(args.serve)
         return 0
+    if args.size_only:
+        return 0 if aria2_input(args.source_base, None, manifest_path=args.manifest,
+                                reuse_from=args.reuse_from, retry_wait=args.retry_wait,
+                                size_only=True) else 1
     if args.serve and not (args.print_aria2_input or args.finalize_only or args.plan_only):
         ok = mirror_and_swap(args.source_base, args.serve_base, args.serve,
                              manifest_path=args.manifest, verbose=not args.quiet,

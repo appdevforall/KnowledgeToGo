@@ -34,6 +34,7 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import org.appdevforall.k2go.config.BoxEndpoints;
 import org.appdevforall.k2go.util.AppExecutors;
@@ -66,6 +67,8 @@ public final class RestContentClient {
         default void onPaused(int percent) {}
         /** ADFA-4893: server is reconnecting (attempt n of total) after a network drop; keeps polling. */
         default void onReconnecting(int attempt, int total) {}
+        /** K2GO-682: bytes done and the total of a byte download, when the box gives them. */
+        default void onBytes(long done, long total) {}
     }
 
     private final String base;   // ADFA-4893: per-type API base (/api/kiwix, /api/books, ...)
@@ -156,6 +159,7 @@ public final class RestContentClient {
             JSONObject result = j.optJSONObject("result");
             int retryAttempt = j.optInt("retryAttempt", 0);   // ADFA-4893: reconnect state (0 when not retrying)
             int retryTotal = j.optInt("retryTotal", 0);
+            final long bytesDone = j.optLong("bytesDone", 0L), bytesTotal = j.optLong("bytesTotal", 0L);
 
             if (detail != null && !detail.isEmpty()) deliver(() -> listener.onLog(detail));
 
@@ -178,6 +182,7 @@ public final class RestContentClient {
                         deliver(() -> listener.onReconnecting(a, t));
                     } else if (percent >= 0) {
                         final int p = percent; final String rate = formatRate(speed); final long et = eta;
+                        if (bytesTotal > 0) deliver(() -> listener.onBytes(bytesDone, bytesTotal));
                         deliver(() -> listener.onProgress(p, rate, et));
                     } else if ("indexing".equals(phase) || "processing".equals(phase)) {
                         if (!indexing) { indexing = true; deliver(() -> listener.onIndexing()); }
@@ -192,6 +197,9 @@ public final class RestContentClient {
             main.postDelayed(pollTask, POLL_MS);
         }
     }
+
+    /** K2GO-682: the id of the box job (for its log), or null before the box answered the start. */
+    @Nullable public String jobId() { return jobId; }
 
     /** Best-effort cancel of the in-flight job. */
     public void cancel() {

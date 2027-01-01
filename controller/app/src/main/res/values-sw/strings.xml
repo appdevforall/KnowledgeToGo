@@ -1851,4 +1851,8 @@
     <string name="k2go_phyphox_update">Sasisha phyphox</string>
     <string name="k2go_mod_phyphox_sub">Majaribio ya fizikia kwa vihisi vya simu</string>
     <string name="k2go_mod_phyphox_desc">Programu ya phyphox hugeuza simu kuwa maabara ya fizikia: hupima kwa vihisi vya simu (kasi ya mchapuko, sauti, mwanga na zaidi). Toleo jipya zaidi kutoka F-Droid na msimbo wake wa chanzo hutolewa kwenye mtandao wa ndani ili kifaa kiweze kusakinisha phyphox bila intaneti.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Sasisho hili linapakua takriban %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s kati ya %2$s</string>
 </resources>

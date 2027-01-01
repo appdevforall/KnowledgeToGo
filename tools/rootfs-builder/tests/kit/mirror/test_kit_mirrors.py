@@ -286,6 +286,21 @@ class AddonsTest(MirrorTest):
             shutil.copy(f"{self.site}/{rel}", f"{self.out}/{rel}")
         self.assertEqual(self.mirror("--finalize-only")[0], 0)
 
+    def test_size_only_gives_the_plan_size_and_writes_nothing(self):
+        before = sorted(os.listdir(self.tmp))
+        rc, out, err = self.run_bare(mirror_addons, "--source-base", self.base, "--size-only")
+        size = sum(a[k]["size"] for a in (self.one, self.two) for k in ("download", "sourceTarball") if k in a)
+        self.assertEqual((rc, out), (0, f"#status=stage bytes={size}\n"), err)
+        self.assertEqual(sorted(os.listdir(self.tmp)), before)
+        self.mirror()
+        rc, out, _ = self.run_bare(mirror_addons, "--source-base", self.base, "--size-only",
+                                   "--reuse-from", self.out)
+        self.assertEqual((rc, out), (0, "#status=uptodate\n"))
+        self.publish("v2/catalog.json", [self.one, self.addon("three", "cgp", False)])
+        rc, out, _ = self.run_bare(mirror_addons, "--source-base", self.base, "--size-only",
+                                   "--reuse-from", self.out)
+        self.assertEqual((rc, out), (0, f"#status=stage bytes={len(b'three download')}\n"))
+
     def test_role_run_stages_then_swaps(self):
         serve = os.path.join(self.tmp, "code-addons")
         put(f"{serve}.new/stale", "from an earlier failed run")
@@ -372,6 +387,19 @@ class AssetsTest(MirrorTest):
         self.addCleanup(delattr, Site, "do_HEAD")
         rc, out, err = self.mirror("--print-aria2-input", "--reuse-from", self.out, out=os.path.join(self.tmp, "new"))
         self.assertEqual((rc, out.splitlines()[0]), (0, "#status=stage bytes=0"), err)
+
+    def test_size_only_gives_the_plan_size_and_writes_nothing(self):
+        self.mirror()
+        put(f"{self.site}/release/b.br", "new b")
+        put(f"{self.site}/release/b.br.md5", hashlib.md5(b"new b").hexdigest())
+        before = sorted(os.listdir(self.tmp))
+        args = ("--source-base", self.base, "--manifest", self.manifest, "--size-only", "--reuse-from", self.out)
+        rc, out, err = self.run_bare(mirror_code_assets, *args)
+        self.assertEqual((rc, out), (0, f"#status=stage bytes={len(b'new b')}\n"), err)
+        self.assertEqual(sorted(os.listdir(self.tmp)), before)
+        self.assertEqual(self.server.seen.count("release/a.br"), 0)
+        self.mirror()
+        self.assertEqual(self.run_bare(mirror_code_assets, *args)[:2], (0, "#status=uptodate\n"))
 
     def test_plan_repairs_a_stopped_swap(self):
         self.mirror()

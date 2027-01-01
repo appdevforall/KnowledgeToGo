@@ -1841,4 +1841,8 @@
     <string name="k2go_phyphox_update">Oppdater phyphox</string>
     <string name="k2go_mod_phyphox_sub">Fysikkforsøk med telefonens sensorer</string>
     <string name="k2go_mod_phyphox_desc">Appen phyphox gjør en telefon om til et fysikklaboratorium: den måler med telefonens sensorer (akselerasjon, lyd, lys og mer). Den nyeste versjonen fra F-Droid og kildekoden leveres på det lokale nettverket slik at en enhet kan installere phyphox uten internett.</string>
+    <!-- K2GO-682: the question before a live update on mobile data. %1$s = the download size ("214 MB"). -->
+    <string name="k2go_update_size_fmt">Denne oppdateringen laster ned omtrent %1$s.</string>
+    <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
+    <string name="k2go_update_bytes_fmt">%1$s av %2$s</string>
 </resources>

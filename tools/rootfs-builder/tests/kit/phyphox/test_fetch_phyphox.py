@@ -48,6 +48,21 @@ class Site(http.server.SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def do_HEAD(self):
+        if self.path.startswith("/slow/"):
+            _slow_head(self)
+            return
+        super().do_HEAD()
+
+
+def _slow_head(handler):
+    """K2GO-682: a mirror that takes the HEAD and answers too late."""
+    import time as _t
+    _t.sleep(1)
+    handler.send_response(200)
+    handler.send_header("Content-Length", "1")
+    handler.end_headers()
+
 
 class FakeVerifier:
     """A file is "signed" when its signature file holds GOOD and the file does not start with BAD."""
@@ -159,6 +174,44 @@ class FetchTest(unittest.TestCase):
         for step, size in sizes.items():
             last = [ln for ln in lines if ln[:2] == [str(step), "2"]][-1]
             self.assertEqual(last[2:], [str(size), str(size)], out)
+
+    def run_size(self, mirrors=("m0", "m1", "m2", "m3")):
+        out = io.StringIO()
+        args = ["--api", f"{self.base}/api", "--key", "unused", "--dest", self.dest, "--retry-wait", "0",
+                "--size-only"]
+        for m in mirrors:
+            args += ["--mirror", f"{self.base}/{m}"]
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            rc = fetch_phyphox.main(args)
+        return rc, out.getvalue()
+
+    def test_size_only_gives_the_size_and_writes_nothing(self):
+        # K2GO-682: the first mirror that has both files gives the size; m0 has none.
+        rc, out = self.run_size()
+        size = len(f"m1 {PKG}_1030003.apk") + len(f"m1 {PKG}_1030003_src.tar.gz")
+        self.assertEqual((rc, out), (0, f"#status=stage bytes={size}\n"))
+        self.assertFalse(os.path.exists(self.dest))
+        self.assertFalse(os.path.exists(self.dest + ".new"))
+        self.run_fetch()
+        self.assertEqual(self.run_size(), (0, "#status=uptodate\n"))
+
+    def test_size_only_with_no_mirror_size_is_not_known(self):
+        self.assertEqual(self.run_size(mirrors=("m0",)), (0, "#status=stage bytes=0\n"))
+        self.server.api_down = 1
+        self.assertEqual(self.run_size()[0], 1)
+
+    def test_size_plan_stops_at_a_silent_mirror(self):
+        # K2GO-682: a silent first mirror ends the plan at once (the size is then not known).
+        self.addCleanup(setattr, fetch_phyphox, "PLAN_TIMEOUT", fetch_phyphox.PLAN_TIMEOUT)
+        fetch_phyphox.PLAN_TIMEOUT = 0.2
+        os.makedirs(os.path.join(self.site, "slow"), exist_ok=True)
+        self.assertEqual(self.run_size(mirrors=("slow", "m1")), (0, "#status=stage bytes=0\n"))
+
+    def test_fetch_logs_the_plan_size_first(self):
+        rc, out = self.run_fetch()
+        size = len(f"m1 {PKG}_1030003.apk") + len(f"m1 {PKG}_1030003_src.tar.gz")
+        self.assertIn(f"plan: bytes {size}", out)
+        self.assertLess(out.index("plan: bytes"), out.index("progress: "))
 
     def test_same_version_downloads_nothing(self):
         self.run_fetch()

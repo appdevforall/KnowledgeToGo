@@ -654,6 +654,13 @@ below the minimum of an update updates dash-node first, then the content, from o
 - Stage and swap (K2GO-682 PR 2, ADR-K2GO-682-script-owns-the-swap): `mirror_addons.py` and
   `mirror_code_assets.py` own the stage `<served>.new` and the swap (`--swap`, `restore_served`). The
   role run (`--serve`) and the dash-node runners use the same swap. `ModuleWritePlaces` watches the stage.
+- Size and log (K2GO-682 PR 3): `liveupdate/domain/UpdateSize` (the one rule for what shows before an
+  update on a metered network) over `liveupdate/data/LiveUpdateBox` (`GET /<type>/size` from the read-only
+  `--size-only` of the scripts, and the job log). One dash-node runner for the add-ons and the build
+  assets (`sockets/mirror-job.ts`); phyphox keeps its runner. The size readers of all types are in
+  `sockets/update-size.ts`. **Seam:** `ContentUpdaterView` (size card, "done of total", log panel,
+  failure card with Retry).
+
 **Slice (K2GO-668): phyphox card and "Update APK" (`org.appdevforall.k2go.phyphox`)**
 The phyphox role serves the newest F-Droid APK and its source. The app installs it from Settings >
 Module management (`runrole`) and updates the APK on a running box.

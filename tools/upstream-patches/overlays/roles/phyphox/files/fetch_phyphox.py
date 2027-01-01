@@ -56,6 +56,7 @@ PACKAGE = "de.rwth_aachen.phyphox"
 USER_AGENT = "k2go-phyphox-fetch/1"
 TIMEOUT = 60                         # seconds with no byte: the read stops (a stall, not a slow line)
 RETRY_PAUSES = (3, 10, 20, 40, 60)   # seconds before each new round of mirrors; the last one repeats
+PLAN_TIMEOUT = 10                    # K2GO-682: seconds for one HEAD of the size plan (the size is only a hint)
 PROGRESS_EVERY = 0.5                 # seconds between two progress lines of one file
 CHUNK = 1 << 16
 # What a broken connection or server gives: an OSError, or an HTTPException (a malformed answer, or
@@ -213,6 +214,47 @@ def download(name, mirrors, out_dir, verifier, retry_wait, step=(1, 1)):
         time.sleep(pause)
 
 
+def plan_bytes(mirrors, names):
+    """K2GO-682: the size of the files to download, from a HEAD of each file on the first mirror that
+    gives every size. 0 when no mirror gives them (the size is then not known). The size is only a
+    hint: a short time limit, and a mirror that does not answer in time ends the plan, so a silent
+    mirror does not delay the update or the size read."""
+    for base in mirrors:
+        total = 0
+        try:
+            for name in names:
+                req = urllib.request.Request(f"{base.rstrip('/')}/{name}", method="HEAD",
+                                             headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=PLAN_TIMEOUT) as resp:
+                    size = resp.headers.get("Content-Length")
+                if size is None or not size.isdigit():
+                    raise ValueError(f"{name}: no size")
+                total += int(size)
+            return total
+        except (*NET_ERRORS, ValueError) as e:
+            if isinstance(e, urllib.error.HTTPError):
+                e.close()
+            elif isinstance(e, TimeoutError) or "timed out" in str(e):
+                return 0    # a silent mirror: do not wait for the next one too
+    return 0
+
+
+def remote_names(code):
+    """The F-Droid file names of one version: the APK and the source tarball."""
+    return (f"{PACKAGE}_{code}.apk", f"{PACKAGE}_{code}_src.tar.gz")
+
+
+def size_only(args):
+    """K2GO-682: print only the status marker of the job runners ('#status=uptodate', or
+    '#status=stage bytes=N') and write nothing. The app asks for it before an update on mobile data."""
+    code, _ = newest_version(args.api, args.retry_wait)
+    have = current(Path(args.dest))
+    if have and have.get("versionCode") == code:
+        print("#status=uptodate", flush=True)
+    else:
+        print(f"#status=stage bytes={plan_bytes(args.mirror, remote_names(code))}", flush=True)
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -258,6 +300,8 @@ def fetch(args):
         log(f"result: up-to-date {name}")
         return
     log(f"newest phyphox on F-Droid: {name} (code {code}); served: {have['version'] if have else 'none'}")
+    apk_remote, src_remote = remote_names(code)
+    log(f"plan: bytes {plan_bytes(args.mirror, (apk_remote, src_remote))}")   # K2GO-682: the total
 
     stage = dest.with_name(dest.name + ".new")
     shutil.rmtree(stage, ignore_errors=True)
@@ -266,8 +310,8 @@ def fetch(args):
         with tempfile.TemporaryDirectory() as work:
             verifier = Verifier(args.key, work)
             files = {}
-            wanted = (("apk", f"{PACKAGE}_{code}.apk", f"phyphox-{name}.apk"),
-                      ("source", f"{PACKAGE}_{code}_src.tar.gz", f"phyphox-{name}-src.tar.gz"))
+            wanted = (("apk", apk_remote, f"phyphox-{name}.apk"),
+                      ("source", src_remote, f"phyphox-{name}-src.tar.gz"))
             for step, (kind, remote, local) in enumerate(wanted, 1):
                 got = download(remote, args.mirror, stage, verifier, args.retry_wait,
                                (step, len(wanted)))
@@ -299,6 +343,8 @@ def main(argv=None):
     ap.add_argument("--dest", required=True, help="the served downloads folder")
     ap.add_argument("--retry-wait", type=int, default=240,
                     help="seconds to keep trying the mirrors for one file")
+    ap.add_argument("--size-only", action="store_true",
+                    help="K2GO-682: print the status marker with the download size; write nothing")
     args = ap.parse_args(argv)
     if args.config:
         try:
@@ -309,6 +355,13 @@ def main(argv=None):
             ap.error(f"cannot read the F-Droid sources from {args.config}: {e}")
     if not args.api or not args.mirror:
         ap.error("give --config, or --api and --mirror")
+    if args.size_only:
+        try:
+            size_only(args)
+        except (FetchError, *NET_ERRORS) as e:
+            print(f"size not known: {e}", file=sys.stderr)
+            return 1
+        return 0
     try:
         fetch(args)
     except (FetchError, *NET_ERRORS) as e:
