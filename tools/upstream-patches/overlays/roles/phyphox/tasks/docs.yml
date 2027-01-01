@@ -6,12 +6,14 @@
 # folder. With no package yet (no sha256 in the pin), or when the download fails, the box keeps the
 # page that it serves, else the placeholder page, which links to the online documentation.
 
+# A short budget for new tries: this step runs on every role run while the box does not serve the
+# pin, also with no internet.
 - name: Install the pinned documentation package (only when the box does not serve it)
   command: >
     python3 {{ role_path }}/files/fetch_phyphox.py --docs-only
     --docs-pin {{ role_path }}/files/docs.json
     --docs-dest {{ phyphox_docs_path }}
-    --retry-wait {{ phyphox_retry_wait }}
+    --retry-wait 30
   register: phyphox_docs_fetch
   changed_when: "'result: updated' in phyphox_docs_fetch.stdout"
   # 3: the package is not installed (for example, no internet); the box keeps the page that it serves.
