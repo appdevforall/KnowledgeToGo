@@ -107,6 +107,22 @@ Status: Accepted.
    sha256 in the pin) or a failed download, the box keeps what it serves, else the placeholder
    page. A new pin reaches a box at the next bake or role run.
 
+## Amendment 3: "Update phyphox" also updates the documentation (K2GO-682, PR 4)
+
+Status: Accepted.
+
+1. **One installer.** `files/fetch_phyphox.py` installs the documentation package too
+   (`--docs-pin`, `--docs-dest`). `tasks/docs.yml` runs it with `--docs-only`; the dash-node job
+   "phyphox" runs it with the APK. Item 4 of Amendment 2 does not change what the box gets, only
+   which code does it.
+2. **One pin.** `files/docs.json` also holds the download address of the package (`base`), so the
+   role and dash-node read the same file. The role variable `phyphox_docs_base` is removed.
+3. **One button.** "Update phyphox" downloads what the box does not serve: the newest APK, the
+   pinned documentation, or both. The size before an update on mobile data and the bytes line
+   count both. A failed documentation download keeps the page that the box serves (exit 3).
+4. A new pin reaches a box at the next dash-node update and "Update phyphox", or at the next bake
+   or role run.
+
 Known limits:
 
 - The build runs on Linux. A Python with zlib-ng (for example the Windows build) fails one
