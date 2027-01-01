@@ -329,8 +329,11 @@ def install_docs(pin, docs_dest, retry_wait, step):
         with tempfile.TemporaryDirectory() as work:
             pkg = Path(work) / pin["file"]
             size = fetch_checked(docs_url(pin), pkg, pin["sha256"], retry_wait, step)
-            with tarfile.open(pkg, "r:gz") as tar:
-                tar.extractall(stage, filter="data")    # no member outside the stage, no links out
+            try:
+                with tarfile.open(pkg, "r:gz") as tar:
+                    tar.extractall(stage, filter="data")    # no member outside the stage, no links out
+            except (tarfile.TarError, OSError, EOFError) as e:
+                raise FetchError(f"cannot unpack {pin['file']}: {e}") from e
         site = stage / "site"
         if not site.is_dir():
             raise FetchError("the documentation package has no site folder")

@@ -75,7 +75,9 @@ class FakeVerifier:
             return s.read() == b"GOOD" and not f.read(3) == b"BAD"
 
 
-class FetchTest(unittest.TestCase):
+class Harness(unittest.TestCase):
+    """A small F-Droid API and its mirrors on localhost, and a fake clock."""
+
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
@@ -129,6 +131,7 @@ class FetchTest(unittest.TestCase):
         with open(os.path.join(self.dest, "version.json"), encoding="utf-8") as f:
             return json.load(f)
 
+class FetchTest(Harness):
     def test_first_fetch_skips_a_missing_mirror_and_a_bad_file(self):
         shutil.rmtree(os.path.join(self.site, "m1"))       # m0 never existed, m1 is gone
         self.publish(1030003, "1.3.0", mirrors=("m2", "m3"), bad=("m2",))
@@ -309,6 +312,131 @@ class FetchTest(unittest.TestCase):
             data = fetch_phyphox.dearmor(f.read())
         self.assertEqual(data[0] & 0x80, 0x80, "an OpenPGP packet starts with the high bit set")
         self.assertGreater(len(data), 4000)
+
+
+class DocsTest(Harness):
+    """K2GO-682: the documentation package that docs.json pins, with the APK or alone (--docs-only)."""
+
+    COMMIT = "9a1c0dbd3d121bc497d6dc09a13ea9a897b9febd"
+
+    def setUp(self):
+        super().setUp()
+        self.docs = os.path.join(self.tmp, "www", "docs")
+        put(os.path.join(self.docs, "index.html"), "placeholder")
+        self.pin = os.path.join(self.tmp, "docs.json")
+        self.package(self.COMMIT)
+
+    def package(self, commit, members=None, sha=None):
+        """Build the package on the site and pin it."""
+        import hashlib
+        import tarfile
+        name = f"phyphox-docs-{commit[:12]}.tar.gz"
+        path = os.path.join(self.site, "docs", name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        members = members if members is not None else {
+            "site/index.html": "docs home", "site/api/index.html": "api",
+            "BUILD.json": json.dumps({"commit": commit}), "LICENSES/GPL-3.0.txt": "gpl"}
+        with tarfile.open(path, "w:gz") as tar:
+            for mname, text in members.items():
+                data = text.encode()
+                info = tarfile.TarInfo(mname)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        with open(path, "rb") as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+        put(self.pin, json.dumps({"docs": {"base": f"{self.base}/docs", "repo": "unused", "commit": commit,
+                                           "file": name, "sha256": got if sha is None else sha}}))
+        return os.path.getsize(path)
+
+    def run_docs(self, *extra, only=True):
+        args = ["--docs-pin", self.pin, "--docs-dest", self.docs, "--retry-wait", "30", *extra]
+        if only:
+            args.append("--docs-only")
+        else:
+            args += ["--api", f"{self.base}/api", "--key", "unused", "--dest", self.dest, "--mirror", f"{self.base}/m1"]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            rc = fetch_phyphox.main(args)
+        return rc, out.getvalue()
+
+    def served(self, name="index.html"):
+        with open(os.path.join(self.docs, name), encoding="utf-8") as f:
+            return f.read()
+
+    def test_docs_only_serves_the_package_then_is_up_to_date(self):
+        rc, out = self.run_docs()
+        self.assertEqual((rc, "result: updated documentation" in out), (0, True), out)
+        self.assertEqual((self.served(), self.served("api/index.html")), ("docs home", "api"))
+        self.assertTrue(os.path.isfile(os.path.join(self.docs, "LICENSES", "GPL-3.0.txt")))
+        self.assertFalse(os.path.exists(os.path.join(self.docs, "site")))
+        self.assertFalse(os.path.exists(self.docs + ".new"))
+        self.assertNotIn("/api", self.server.seen, "--docs-only must not ask F-Droid")
+        self.server.seen.clear()
+        rc, out = self.run_docs()
+        self.assertEqual((rc, "result: up-to-date documentation" in out), (0, True), out)
+        self.assertEqual(self.server.seen, [], "a served pin downloads nothing")
+
+    def test_wrong_sha256_keeps_the_served_page(self):
+        self.package(self.COMMIT, sha="0" * 64)
+        rc, out = self.run_docs()
+        self.assertEqual((rc, "the pin says" in out), (3, True), out)
+        self.assertEqual(self.served(), "placeholder")
+        self.assertFalse(os.path.exists(self.docs + ".new"))
+
+    def test_member_outside_the_folder_is_refused(self):
+        self.package(self.COMMIT, members={"site/index.html": "x", "../evil.txt": "x",
+                                           "BUILD.json": "{}", "LICENSES/a.txt": "a"})
+        rc, out = self.run_docs()
+        self.assertEqual(rc, 3, out)
+        self.assertEqual(self.served(), "placeholder")
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "www", "evil.txt")))
+
+    def test_incomplete_package_is_refused(self):
+        self.package(self.COMMIT, members={"site/index.html": "x", "BUILD.json": "{}"})   # no LICENSES
+        rc, out = self.run_docs()
+        self.assertEqual((rc, "not complete" in out), (3, True), out)
+        self.assertEqual(self.served(), "placeholder")
+
+    def test_no_package_yet_keeps_the_placeholder(self):
+        self.package(self.COMMIT, sha="")
+        rc, out = self.run_docs()
+        self.assertEqual((rc, "result: up-to-date documentation" in out), (0, True), out)
+        self.assertEqual(self.served(), "placeholder")
+
+    def test_new_pin_replaces_the_served_package(self):
+        self.run_docs()
+        self.package("b" * 40, members={"site/index.html": "new home", "BUILD.json": json.dumps({"commit": "b" * 40}),
+                                        "LICENSES/a.txt": "a"})
+        rc, out = self.run_docs()
+        self.assertEqual((rc, self.served()), (0, "new home"), out)
+        self.assertFalse(os.path.exists(os.path.join(self.docs, "api")), "nothing of the old package stays")
+
+    def test_apk_and_docs_in_one_run_count_both_in_the_plan(self):
+        docs = os.path.getsize(os.path.join(self.site, "docs", f"phyphox-docs-{self.COMMIT[:12]}.tar.gz"))
+        apk = len(f"m1 {PKG}_1030003.apk") + len(f"m1 {PKG}_1030003_src.tar.gz")
+        rc, out = self.run_docs("--size-only", only=False)
+        self.assertEqual((rc, out), (0, f"#status=stage bytes={apk + docs}\n"))
+        rc, out = self.run_docs(only=False)
+        self.assertEqual((rc, "result: updated 1.3.0" in out, f"plan: bytes {apk + docs}" in out), (0, True, True), out)
+        steps = {ln.split()[1] + "/" + ln.split()[2] for ln in out.splitlines() if ln.startswith("progress: ")}
+        self.assertEqual(steps, {"1/3", "2/3", "3/3"}, out)
+        self.assertEqual(self.served(), "docs home")
+        self.assertEqual(self.run_docs("--size-only", only=False), (0, "#status=uptodate\n"))
+
+    def test_docs_only_size(self):
+        size = os.path.getsize(os.path.join(self.site, "docs", f"phyphox-docs-{self.COMMIT[:12]}.tar.gz"))
+        self.assertEqual(self.run_docs("--size-only"), (0, f"#status=stage bytes={size}\n"))
+
+    def test_docs_pin_needs_the_dest(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+            fetch_phyphox.main(["--docs-only", "--docs-pin", self.pin])
+        self.assertEqual(stop.exception.code, 2)
+
+    def test_role_docs_pin_is_valid(self):
+        pin = fetch_phyphox.read_docs_pin(os.path.join(ROLES, "phyphox", "files", "docs.json"))
+        self.assertIsNotNone(pin, "the role pins a package")
+        self.assertTrue(pin["base"].startswith("https://"))
+        self.assertEqual(pin["file"], f"phyphox-docs-{pin['commit'][:12]}.tar.gz")
 
 
 if __name__ == "__main__":

@@ -1,93 +1,26 @@
 # The documentation page (/phyphox/docs/): the offline copy of the phyphox technical documentation,
 # as upstream publishes it, from the package that files/docs.json pins (built by
-# tools/phyphox-docs/build_docs.py). The package is downloaded only when the pin is not the one
-# that the box serves. With no package yet (no sha256 in the pin), or when the download fails, the
-# box serves the placeholder page, which links to the online documentation.
+# tools/phyphox-docs/build_docs.py). fetch_phyphox.py --docs-only is the one installer of the
+# package (K2GO-682): "Update phyphox" in the app runs the same code through dash-node. It downloads
+# the package only when the box does not serve the pinned commit, checks the sha256, and swaps the
+# folder. With no package yet (no sha256 in the pin), or when the download fails, the box keeps the
+# page that it serves, else the placeholder page, which links to the online documentation.
 
-- name: Read the documentation pin
-  set_fact:
-    phyphox_docs_pin: "{{ (lookup('file', 'docs.json') | from_json).docs }}"
+- name: Install the pinned documentation package (only when the box does not serve it)
+  command: >
+    python3 {{ role_path }}/files/fetch_phyphox.py --docs-only
+    --docs-pin {{ role_path }}/files/docs.json
+    --docs-dest {{ phyphox_docs_path }}
+    --retry-wait {{ phyphox_retry_wait }}
+  register: phyphox_docs_fetch
+  changed_when: "'result: updated' in phyphox_docs_fetch.stdout"
+  # 3: the package is not installed (for example, no internet); the box keeps the page that it serves.
+  failed_when: phyphox_docs_fetch.rc not in [0, 3]
 
-- name: Check which documentation the box serves
-  slurp:
-    src: "{{ phyphox_docs_path }}/BUILD.json"
-  register: phyphox_docs_build
-  failed_when: false
-
-# A text search, not a JSON parse: a damaged or missing build record counts as "not the pin", and
-# the package installs again.
-- name: Decide if the box already serves the pinned documentation
-  set_fact:
-    phyphox_docs_current: "{{ phyphox_docs_build.content is defined and
-      ('\"commit\": \"' ~ phyphox_docs_pin.commit ~ '\"') in (phyphox_docs_build.content | b64decode) }}"
-
-- name: Install the documentation package {{ phyphox_docs_pin.file }}
-  when: phyphox_docs_pin.sha256 | length == 64 and not (phyphox_docs_current | bool)
-  block:
-
-    - name: Download {{ phyphox_docs_pin.file }} (checked against the pinned sha256)
-      get_url:
-        url: "{{ phyphox_docs_base }}/{{ phyphox_docs_pin.file }}"
-        dest: "{{ phyphox_serve_path }}/{{ phyphox_docs_pin.file }}"
-        checksum: "sha256:{{ phyphox_docs_pin.sha256 }}"
-        timeout: 60
-        mode: "0644"
-
-    - name: Remove an earlier unpack folder
-      file:
-        path: "{{ phyphox_docs_path }}.new"
-        state: absent
-
-    - name: Create the unpack folder
-      file:
-        path: "{{ phyphox_docs_path }}.new"
-        state: directory
-        mode: "0755"
-
-    - name: Unpack the documentation package
-      unarchive:
-        src: "{{ phyphox_serve_path }}/{{ phyphox_docs_pin.file }}"
-        dest: "{{ phyphox_docs_path }}.new"
-        remote_src: true
-
-    # The site goes to the top of the documentation folder; the license texts and the build record
-    # go next to it.
-    - name: Arrange the documentation folder
-      shell: |
-        set -e
-        cd "{{ phyphox_docs_path }}.new"
-        find site -mindepth 1 -maxdepth 1 -exec mv -t . {} +
-        rmdir site
-        test -f index.html && test -f BUILD.json && test -d LICENSES
-
-    # A swap of two folders: the served folder is complete before and after. When the second move
-    # fails, the old folder comes back.
-    - name: Serve the new documentation
-      shell: |
-        set -e
-        rm -rf "{{ phyphox_docs_path }}.old"
-        if [ -d "{{ phyphox_docs_path }}" ]; then mv "{{ phyphox_docs_path }}" "{{ phyphox_docs_path }}.old"; fi
-        if ! mv "{{ phyphox_docs_path }}.new" "{{ phyphox_docs_path }}"; then
-          if [ -d "{{ phyphox_docs_path }}.old" ]; then mv "{{ phyphox_docs_path }}.old" "{{ phyphox_docs_path }}"; fi
-          exit 1
-        fi
-        rm -rf "{{ phyphox_docs_path }}.old"
-
-  rescue:
-
-    - name: The documentation package is not installed; the box keeps the page that it serves
-      debug:
-        msg: "phyphox docs: {{ ansible_failed_result.msg | default('failed') }}"
-
-  always:
-
-    - name: Remove the downloaded package
-      file:
-        path: "{{ item }}"
-        state: absent
-      loop:
-        - "{{ phyphox_serve_path }}/{{ phyphox_docs_pin.file }}"
-        - "{{ phyphox_docs_path }}.new"
+- name: Warn that the documentation package was not installed
+  debug:
+    msg: "{{ phyphox_docs_fetch.stdout_lines | last }}"
+  when: phyphox_docs_fetch.rc == 3
 
 - name: Check for a served documentation package
   stat:
