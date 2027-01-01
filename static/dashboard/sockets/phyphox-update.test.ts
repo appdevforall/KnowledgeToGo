@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { roleFiles, parseProgress, percentOf, outcome, parsePlanBytes, ByteTally } from './phyphox-update';
+import { roleFiles, parseProgress, percentOf, outcome, parsePlanBytes, ByteTally, docsArgs, DOCS_DEST } from './phyphox-update';
 
 test('a progress line gives its four numbers; another line gives null', () => {
     assert.deepEqual(parseProgress('progress: 1 2 4096 8192'), { step: 1, steps: 2, done: 4096, total: 8192 });
@@ -66,4 +66,22 @@ test('K2GO-682: a new try of a file adds nothing twice; with no plan the total g
     assert.deepEqual(t.add(1, 10, 100), { done: 10, total: 100 });   // the next mirror starts again
     assert.deepEqual(t.add(1, 100, 100), { done: 100, total: 100 });
     assert.deepEqual(t.add(2, 20, 50), { done: 120, total: 150 });
+});
+
+test('K2GO-682: the documentation arguments need a pin with a download address', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'phyphox-docs-'));
+    const pin = path.join(tmp, 'docs.json');
+    assert.deepEqual(docsArgs(tmp), []);                                  // no pin: the APK only
+    fs.writeFileSync(pin, JSON.stringify({ docs: { commit: 'c', file: 'f.tar.gz', sha256: '' } }));
+    assert.deepEqual(docsArgs(tmp), []);                                  // a pin from before "base"
+    fs.writeFileSync(pin, 'not json');
+    assert.deepEqual(docsArgs(tmp), []);
+    fs.writeFileSync(pin, JSON.stringify({ docs: { base: 'https://h/p', commit: 'c', file: 'f.tar.gz' } }));
+    assert.deepEqual(docsArgs(tmp), ['--docs-pin', pin, '--docs-dest', DOCS_DEST]);
+    fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('K2GO-682: the role pin has a download address, so a box run also updates the documentation', () => {
+    const role = path.join(__dirname, '..', '..', '..', 'tools', 'upstream-patches', 'overlays', 'roles', 'phyphox', 'files');
+    assert.equal(docsArgs(role).length, 4);
 });

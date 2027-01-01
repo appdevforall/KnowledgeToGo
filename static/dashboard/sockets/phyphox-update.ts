@@ -25,6 +25,23 @@ export function roleFiles(dirs: string[] = ROLE_FILES): string | null {
     return null;
 }
 
+/** K2GO-682: the served documentation folder of the box (phyphox_docs_path of the role). */
+export const DOCS_DEST = '/library/www/phyphox/docs';
+
+/**
+ * K2GO-682: the updater arguments for the documentation package that docs.json of the role folder
+ * pins. None when that folder has no pin with a download address (a role copy from before the pin
+ * had one): the run then updates only the APK, as before.
+ */
+export function docsArgs(dir: string, docsDest: string = DOCS_DEST): string[] {
+    const pin = path.join(dir, 'docs.json');
+    try {
+        const docs = JSON.parse(fs.readFileSync(pin, 'utf8'))?.docs;
+        if (typeof docs?.base === 'string' && docs.base) return ['--docs-pin', pin, '--docs-dest', docsDest];
+    } catch { /* no pin, or not JSON: the APK only */ }
+    return [];
+}
+
 /** The numbers of a progress line, or null for another line. */
 export function parseProgress(line: string): { step: number; steps: number; done: number; total: number } | null {
     const m = PROGRESS.exec(line.trim());
