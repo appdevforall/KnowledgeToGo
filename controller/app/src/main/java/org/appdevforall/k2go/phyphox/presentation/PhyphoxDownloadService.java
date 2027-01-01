@@ -83,7 +83,7 @@ public final class PhyphoxDownloadService extends ContentDownloadServiceBase {
     @Override protected int notificationId() { return NOTIFICATION_ID; }
     @Override protected String channelId() { return CHANNEL_ID; }
     @Override protected String channelName() { return getString(R.string.k2go_card_phyphox); }
-    @Override protected String notifTitle() { return getString(R.string.k2go_apk_updating); }
+    @Override protected String notifTitle() { return getString(R.string.k2go_phyphox_updating); }
     @Override protected String notifText() { return getString(R.string.k2go_card_phyphox); }
     @Override protected String actionPause() { return ACTION_PAUSE; }
     @Override protected String actionResume() { return ACTION_RESUME; }

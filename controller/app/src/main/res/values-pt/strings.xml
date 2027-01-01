@@ -1902,12 +1902,6 @@
     <string name="k2go_live_update_step_fmt">Etapa %1$d de %2$d</string>
     <string name="k2go_live_update_dash_failed">O painel não foi atualizado, então o conteúdo não foi atualizado.</string>
     <string name="k2go_live_update_still_below_fmt">O painel ainda é anterior à versão %1$s, então o conteúdo não foi atualizado.</string>
-    <string name="k2go_apk_update">Atualizar APK</string>
-    <string name="k2go_apk_updating">Atualizando o APK...</string>
-    <string name="k2go_apk_update_done">APK atualizado</string>
-    <string name="k2go_apk_update_up_to_date">APK já atualizado</string>
-    <string name="k2go_apk_update_failed">Não foi possível atualizar o APK</string>
-    <string name="k2go_apk_update_cancelled">Atualização do APK cancelada</string>
     <string name="k2go_phyphox_update">Atualizar phyphox</string>
     <string name="k2go_mod_phyphox_sub">Experimentos de física com os sensores do telefone</string>
     <string name="k2go_mod_phyphox_desc">O app phyphox transforma um telefone em um laboratório de física: ele mede com os sensores do telefone (aceleração, som, luz e mais). A versão mais recente do F-Droid e seu código-fonte são fornecidos na rede local para que um dispositivo possa instalar o phyphox sem internet.</string>
@@ -1915,4 +1909,14 @@
     <string name="k2go_update_size_fmt">Esta atualização baixa cerca de %1$s.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
     <string name="k2go_update_bytes_fmt">%1$s de %2$s</string>
+    <!-- K2GO-682: Title of the progress card and the notification while the box gets the newest phyphox (the APK, its source code and the documentation). phyphox is a name: do not translate it. -->
+    <string name="k2go_phyphox_updating">Atualizando o phyphox...</string>
+    <!-- K2GO-682: Message when the box has the newest phyphox after the update. -->
+    <string name="k2go_phyphox_update_done">phyphox atualizado</string>
+    <!-- K2GO-682: Message when the box already had the newest phyphox (nothing was downloaded). -->
+    <string name="k2go_phyphox_update_up_to_date">phyphox já atualizado</string>
+    <!-- K2GO-682: Message when the update failed. The box keeps the phyphox files that it had. -->
+    <string name="k2go_phyphox_update_failed">Não foi possível atualizar o phyphox</string>
+    <!-- K2GO-682: Message when the user stopped the phyphox update. -->
+    <string name="k2go_phyphox_update_cancelled">Atualização do phyphox cancelada</string>
 </resources>

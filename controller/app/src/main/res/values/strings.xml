@@ -2185,18 +2185,6 @@
     <string name="k2go_mod_phyphox_title" translatable="false">phyphox</string>
     <string name="k2go_card_phyphox" translatable="false">phyphox</string>
     <string name="k2go_mod_phyphox_size" translatable="false">~20 MB</string>
-    <!-- Module management, the action row of an installed phyphox: gets the newest phyphox APK on the box. -->
-    <string name="k2go_apk_update">Update APK</string>
-    <!-- Title of the progress card and the notification while the box gets the newest APK. -->
-    <string name="k2go_apk_updating">Updating the APK...</string>
-    <!-- Message when the box has the newest APK after the update. -->
-    <string name="k2go_apk_update_done">APK updated</string>
-    <!-- Message when the box already had the newest APK (nothing was downloaded). -->
-    <string name="k2go_apk_update_up_to_date">APK already up to date</string>
-    <!-- Message when the update failed. The box keeps the APK that it had. -->
-    <string name="k2go_apk_update_failed">Could not update the APK</string>
-    <!-- Message when the user stopped the APK update. -->
-    <string name="k2go_apk_update_cancelled">APK update cancelled</string>
     <!-- Module management, the action row of an installed phyphox: gets the newest phyphox on the box. -->
     <string name="k2go_phyphox_update">Update phyphox</string>
     <!-- Module management, the short line under the phyphox name. -->
@@ -2207,4 +2195,14 @@
     <string name="k2go_update_size_fmt">This update downloads about %1$s.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
     <string name="k2go_update_bytes_fmt">%1$s of %2$s</string>
+    <!-- K2GO-682: Title of the progress card and the notification while the box gets the newest phyphox (the APK, its source code and the documentation). phyphox is a name: do not translate it. -->
+    <string name="k2go_phyphox_updating">Updating phyphox...</string>
+    <!-- K2GO-682: Message when the box has the newest phyphox after the update. -->
+    <string name="k2go_phyphox_update_done">phyphox updated</string>
+    <!-- K2GO-682: Message when the box already had the newest phyphox (nothing was downloaded). -->
+    <string name="k2go_phyphox_update_up_to_date">phyphox is already up to date</string>
+    <!-- K2GO-682: Message when the update failed. The box keeps the phyphox files that it had. -->
+    <string name="k2go_phyphox_update_failed">Could not update phyphox</string>
+    <!-- K2GO-682: Message when the user stopped the phyphox update. -->
+    <string name="k2go_phyphox_update_cancelled">phyphox update cancelled</string>
 </resources>

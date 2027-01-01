@@ -1822,12 +1822,6 @@
     <string name="k2go_live_update_step_fmt">第 %1$d 步，共 %2$d 步</string>
     <string name="k2go_live_update_dash_failed">仪表板未更新，因此内容未更新。</string>
     <string name="k2go_live_update_still_below_fmt">仪表板仍旧低于版本 %1$s，因此内容未更新。</string>
-    <string name="k2go_apk_update">更新 APK</string>
-    <string name="k2go_apk_updating">正在更新 APK...</string>
-    <string name="k2go_apk_update_done">APK 已更新</string>
-    <string name="k2go_apk_update_up_to_date">APK 已是最新</string>
-    <string name="k2go_apk_update_failed">无法更新 APK</string>
-    <string name="k2go_apk_update_cancelled">已取消 APK 更新</string>
     <string name="k2go_phyphox_update">更新 phyphox</string>
     <string name="k2go_mod_phyphox_sub">用手机传感器做物理实验</string>
     <string name="k2go_mod_phyphox_desc">phyphox 应用把手机变成物理实验室：它用手机传感器进行测量（加速度、声音、光等）。F-Droid 的最新版本及其源代码通过本地网络提供，让设备无需联网即可安装 phyphox。</string>
@@ -1835,4 +1829,14 @@
     <string name="k2go_update_size_fmt">此更新将下载约 %1$s。</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
     <string name="k2go_update_bytes_fmt">%1$s / %2$s</string>
+    <!-- K2GO-682: Title of the progress card and the notification while the box gets the newest phyphox (the APK, its source code and the documentation). phyphox is a name: do not translate it. -->
+    <string name="k2go_phyphox_updating">正在更新 phyphox...</string>
+    <!-- K2GO-682: Message when the box has the newest phyphox after the update. -->
+    <string name="k2go_phyphox_update_done">phyphox 已更新</string>
+    <!-- K2GO-682: Message when the box already had the newest phyphox (nothing was downloaded). -->
+    <string name="k2go_phyphox_update_up_to_date">phyphox 已是最新</string>
+    <!-- K2GO-682: Message when the update failed. The box keeps the phyphox files that it had. -->
+    <string name="k2go_phyphox_update_failed">无法更新 phyphox</string>
+    <!-- K2GO-682: Message when the user stopped the phyphox update. -->
+    <string name="k2go_phyphox_update_cancelled">已取消 phyphox 更新</string>
 </resources>
