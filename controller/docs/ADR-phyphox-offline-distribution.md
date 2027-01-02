@@ -127,3 +127,39 @@ Known limits:
 
 - The build runs on Linux. A Python with zlib-ng (for example the Windows build) fails one
   upstream fixture check.
+
+## Amendment 5: the install asks for dash-node first, and the role runs from the clone (K2GO-668)
+
+Status: Accepted (the maintainer, 2027-01-02).
+
+Context: a Full box from the image of 2026-12-18 (dash-node 1.6.12) cannot install phyphox from its
+card: `runrole phyphox` stops with "The role 'phyphox' was not found". The role is in the K2Go clone,
+but the bake copies the roles of the clone into the IIAB tree one time, and `runrole` reads the IIAB
+tree. A dash-node update brings the clone up to date, not that copy. This amendment replaces "The
+card install does not need dash-node" and the known limit "A box baked before the phyphox role
+cannot install it from the card" of Amendment 1.
+
+Decision:
+
+1. The whole phyphox role (tasks, defaults, templates, files) lives in `static/phyphox`, like
+   dash-node (`static/dashboard`) and conex-core (`static/conex-core`). It has the IIAB role shape,
+   so upstream can take it as it is; until then it stays complete in `static/`. It is not an
+   overlay, and the overlay applier does not copy it.
+2. Each role that K2Go adds to IIAB is a link from `/opt/iiab/iiab/roles/<role>` to its folder in
+   the clone. A K2Go role is a folder of `static/` or of `tools/upstream-patches/overlays/roles/`
+   with `tasks/main.yml` that the IIAB git checkout does not track (today phyphox in `static/`;
+   code_addons, code_assets and conex_core in the overlays). Box fixup 06
+   (`tools/box-fixups/06-own-roles.sh`, ADR-K2GO-651) makes the links at each deploy and at each
+   dash-node update (dash-node 1.7.7). The bake runs it before `runrole phyphox`. One source: the
+   clone.
+3. The install of such a role asks for dash-node 1.7.7 first (`DashNodeRequirement`: phyphox,
+   code_addons, code_assets). On an older box the install stops and opens the dashboard update
+   (`DashNodeGate`), the same as Forgejo.
+4. A new K2Go role needs no new box step: its folder in the clone is enough. Its card adds its key
+   to the install minimum.
+
+Known limits:
+
+- After the dashboard update the install does not continue by itself (the content update of
+  K2GO-682 does): the user taps Install again.
+- When the role run fails, the card says "Couldn't install" with no cause.
