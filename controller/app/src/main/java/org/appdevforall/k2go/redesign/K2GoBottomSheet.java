@@ -93,6 +93,12 @@ public final class K2GoBottomSheet {
         scroller.addView(content, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
         dlg.setContentView(scroller);
+        // K2GO-700: targetSdk 35 ignores setDecorFitsSystemWindows(true), which is how the dialog kept
+        // the sheet clear of the system bars. The container takes the bar insets instead, so the sheet
+        // stays above the navigation bar and below the status bar, as before Android 15. It consumes
+        // them: else the sheet adds the navigation bar again after a rotation.
+        org.appdevforall.k2go.ui.EdgeToEdge.padAllAndConsume(
+                dlg.findViewById(com.google.android.material.R.id.container));
 
         // Modal: open showing the content, not the default collapsed peek.
         dlg.setOnShowListener(d -> {
