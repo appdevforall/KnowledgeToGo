@@ -1843,4 +1843,9 @@
     <string name="k2go_phyphox_update_failed">تعذّر تحديث phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">تم إلغاء تحديث phyphox</string>
+    <string name="k2go_dep_install_offline_fmt">تحتاج هذه الوحدة إلى الإصدار %1$s أو أحدث من لوحة التحكم، والتحديث يحتاج إلى الإنترنت. اخترت «الإبقاء دون اتصال». يمكنك السماح بالإنترنت لهذا الإجراء فقط.</string>
+    <string name="k2go_dep_install_waits">يجري تحديث لوحة التحكم. يتم تثبيت الوحدة عند انتهاء التحديث.</string>
+    <string name="k2go_dep_install_again">لوحة التحكم محدّثة. يمكنك تثبيت الوحدة الآن.</string>
+    <string name="k2go_dep_install_dash_failed">لم يتم تحديث لوحة التحكم، لذلك لم يتم تثبيت الوحدة.</string>
+    <string name="k2go_dep_install_still_below_fmt">لوحة التحكم ما زالت أقدم من الإصدار %1$s، لذلك لم يتم تثبيت الوحدة.</string>
 </resources>

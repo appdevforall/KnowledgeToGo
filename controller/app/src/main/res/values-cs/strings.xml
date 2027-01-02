@@ -1848,4 +1848,9 @@
     <string name="k2go_phyphox_update_failed">phyphox se nepodařilo aktualizovat</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Aktualizace phyphox zrušena</string>
+    <string name="k2go_dep_install_offline_fmt">Tento modul vyžaduje panel ve verzi %1$s nebo novější a aktualizace potřebuje internet. Zvolili jste Ponechat offline. Internet můžete povolit jen pro tuto akci.</string>
+    <string name="k2go_dep_install_waits">Panel se aktualizuje. Modul se nainstaluje po dokončení aktualizace.</string>
+    <string name="k2go_dep_install_again">Panel je aktuální. Nyní můžete modul nainstalovat.</string>
+    <string name="k2go_dep_install_dash_failed">Panel se neaktualizoval, takže se modul nenainstaloval.</string>
+    <string name="k2go_dep_install_still_below_fmt">Panel je stále starší než verze %1$s, takže se modul nenainstaloval.</string>
 </resources>

@@ -1845,4 +1845,9 @@
     <string name="k2go_phyphox_update_failed">Tidak dapat memperbarui phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Pembaruan phyphox dibatalkan</string>
+    <string name="k2go_dep_install_offline_fmt">Modul ini memerlukan dasbor versi %1$s atau lebih baru, dan pembaruan membutuhkan internet. Anda memilih Tetap luring. Anda dapat mengizinkan internet hanya untuk tindakan ini.</string>
+    <string name="k2go_dep_install_waits">Dasbor sedang diperbarui. Modul dipasang saat pembaruan selesai.</string>
+    <string name="k2go_dep_install_again">Dasbor sudah terbaru. Anda sekarang dapat memasang modul.</string>
+    <string name="k2go_dep_install_dash_failed">Dasbor tidak diperbarui, jadi modul tidak dipasang.</string>
+    <string name="k2go_dep_install_still_below_fmt">Dasbor masih lebih lama dari versi %1$s, jadi modul tidak dipasang.</string>
 </resources>

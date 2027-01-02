@@ -13,8 +13,8 @@ import threading
 import unittest
 import http.server
 
-ROLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
-                     "upstream-patches", "overlays", "roles")
+# K2GO-668: the whole phyphox role lives in static/phyphox.
+ROLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "static")
 sys.path.insert(0, os.path.join(ROLES, "phyphox", "files"))
 import fetch_phyphox  # noqa: E402
 

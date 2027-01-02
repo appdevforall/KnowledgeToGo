@@ -1852,4 +1852,9 @@
     <string name="k2go_phyphox_update_failed">phyphox আপডেট করা যায়নি</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox আপডেট বাতিল করা হয়েছে</string>
+    <string name="k2go_dep_install_offline_fmt">এই মডিউলের জন্য ড্যাশবোর্ডের %1$s বা নতুন সংস্করণ দরকার, আর আপডেটের জন্য ইন্টারনেট লাগে। আপনি “অফলাইন রাখুন” বেছে নিয়েছেন। শুধু এই কাজের জন্য ইন্টারনেটের অনুমতি দিতে পারেন।</string>
+    <string name="k2go_dep_install_waits">ড্যাশবোর্ড আপডেট হচ্ছে। আপডেট শেষ হলে মডিউলটি ইনস্টল হবে।</string>
+    <string name="k2go_dep_install_again">ড্যাশবোর্ড আপ টু ডেট। এখন আপনি মডিউলটি ইনস্টল করতে পারেন।</string>
+    <string name="k2go_dep_install_dash_failed">ড্যাশবোর্ড আপডেট হয়নি, তাই মডিউলটি ইনস্টল হয়নি।</string>
+    <string name="k2go_dep_install_still_below_fmt">ড্যাশবোর্ড এখনও %1$s সংস্করণের চেয়ে পুরনো, তাই মডিউলটি ইনস্টল হয়নি।</string>
 </resources>

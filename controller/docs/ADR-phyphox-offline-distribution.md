@@ -140,3 +140,53 @@ Status: Accepted.
    replaces "About 20 MB" in the Consequences. The app card shows "~34 MB".
 3. A Basic box can still install phyphox from its card in Settings > Module management. That
    needs internet (F-Droid and the documentation package).
+
+## Amendment 5: the install asks for dash-node first, and the role runs from the clone (K2GO-668)
+
+Status: Accepted (the maintainer, 2027-01-02).
+
+Context: a Full box from the image of 2026-12-18 (dash-node 1.6.12) cannot install phyphox from its
+card: `runrole phyphox` stops with "The role 'phyphox' was not found". The role is in the K2Go clone,
+but the bake copies the roles of the clone into the IIAB tree one time, and `runrole` reads the IIAB
+tree. A dash-node update brings the clone up to date, not that copy. This amendment replaces "The
+card install does not need dash-node" and the known limit "A box baked before the phyphox role
+cannot install it from the card" of Amendment 1.
+
+Decision:
+
+1. The whole phyphox role (tasks, defaults, templates, files) lives in `static/phyphox`, like
+   dash-node (`static/dashboard`) and conex-core (`static/conex-core`). It has the IIAB role shape,
+   so upstream can take it as it is; until then it stays complete in `static/`. It is not an
+   overlay, and the overlay applier does not copy it.
+2. Each role that K2Go adds to IIAB is a link from `/opt/iiab/iiab/roles/<role>` to its folder in
+   the clone. A K2Go role is a folder of `static/` or of `tools/upstream-patches/overlays/roles/`
+   with `tasks/main.yml` that the IIAB git checkout does not track (today phyphox in `static/`;
+   code_addons, code_assets and conex_core in the overlays). Box fixup 06
+   (`tools/box-fixups/06-own-roles.sh`, ADR-K2GO-651) makes the links at each deploy and at each
+   dash-node update. The bake runs it before `runrole phyphox`. One source: the clone.
+   This change has no dash-node version bump, by decision of the maintainer (an exception to point
+   6 of ADR-K2GO-651): the released boxes have dash-node 1.6.12, and version 1.7.6 was on main
+   for less than two hours before this change. A box that updates to 1.7.6 gets the fixup.
+3. The install of such a role asks for dash-node 1.7.6 first (`DashNodeRequirement`: phyphox,
+   code_addons, code_assets). On an older box one tap does both steps, as for a content update
+   (K2GO-682): "Update dashboard" in the `DashNodeGate` question starts the dash-node update, and
+   the install waits for it in `DashboardFirstWait`, the one owner of a job that waits for
+   dash-node. The user answers the install questions ("Install now?", because the server pauses,
+   and the mobile data cost) before the update, so at the end the install starts with no second
+   question (the cost is asked again only when the phone moved to mobile data during the update).
+   The module screen and the install screen show the progress of the update under the message that
+   the install waits. When the module screens are not in front, a message says that the next tap
+   installs. The same applies to every module with a dash-node minimum (Forgejo too), and
+   to Retry: the retry starts only on the module screens or the install screen, and the install
+   screen shows it. On another screen (the user can read or watch content) it does not stop the
+   server: a message says that the next tap installs.
+4. A new K2Go role needs no new box step: its folder in the clone is enough. Its card adds its key
+   to the install minimum.
+
+Known limits:
+
+- While the dash-node update runs, the module card shows no progress: the notification of the
+  dashboard update shows it.
+- The wait is in memory only. After a process death during the dashboard update, the next tap on
+  Install starts the install (the box is then new enough).
+- When the role run fails, the card says "Couldn't install" with no cause.

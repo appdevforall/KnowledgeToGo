@@ -99,6 +99,9 @@ public class ModuleDetailFragment extends Fragment {
         // than start visible, because showing them and then taking them away is how a user ends
         // up tapping one in the gap.
         final Button installNowBtn = root.findViewById(R.id.k2go_moddet_install_now);
+        // K2GO-668: the dashboard update that an install of this module waits for.
+        org.appdevforall.k2go.dependency.presentation.ModuleWaitBar.add(
+                root.findViewById(R.id.k2go_moddet_dash_wait), getViewLifecycleOwner(), c.key());
         final ViewGroup statusRow = root.findViewById(R.id.k2go_moddet_status);
         installNowBtn.setVisibility(View.GONE);
 

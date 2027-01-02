@@ -6,10 +6,10 @@
 import fs from 'fs';
 import path from 'path';
 
-// K2GO-440: prefer the role files of the self-updating clone, so an updater fix ships with the
-// dash-node rebuild and no rebake; else the bake-time copy in the ansible roles dir.
+// K2GO-440: prefer the role files of the self-updating clone (the role lives in static/phyphox since
+// K2GO-668), so an updater fix ships with the dash-node rebuild and no rebake; else the ansible roles dir.
 export const ROLE_FILES = [
-    '/opt/iiab-android/tools/upstream-patches/overlays/roles/phyphox/files',
+    '/opt/iiab-android/static/phyphox/files',
     '/opt/iiab/iiab/roles/phyphox/files',
 ];
 const NEEDED = ['fetch_phyphox.py', 'fdroid.json', 'fdroid-signing-key.asc'];

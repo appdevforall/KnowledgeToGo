@@ -1927,4 +1927,9 @@
     <string name="k2go_phyphox_update_failed">Impossible de mettre à jour phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Mise à jour de phyphox annulée</string>
+    <string name="k2go_dep_install_offline_fmt">Ce module nécessite le tableau de bord en version %1$s ou plus récente, et la mise à jour a besoin d’internet. Vous avez choisi Rester hors ligne. Vous pouvez autoriser internet pour cette action seulement.</string>
+    <string name="k2go_dep_install_waits">Le tableau de bord est en cours de mise à jour. Le module s’installe quand la mise à jour se termine.</string>
+    <string name="k2go_dep_install_again">Le tableau de bord est à jour. Vous pouvez maintenant installer le module.</string>
+    <string name="k2go_dep_install_dash_failed">Le tableau de bord n’a pas été mis à jour, donc le module n’a pas été installé.</string>
+    <string name="k2go_dep_install_still_below_fmt">Le tableau de bord est encore plus ancien que la version %1$s, donc le module n’a pas été installé.</string>
 </resources>

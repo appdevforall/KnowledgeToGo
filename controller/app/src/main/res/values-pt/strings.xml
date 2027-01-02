@@ -1919,4 +1919,9 @@
     <string name="k2go_phyphox_update_failed">Não foi possível atualizar o phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Atualização do phyphox cancelada</string>
+    <string name="k2go_dep_install_offline_fmt">Este módulo precisa do painel na versão %1$s ou mais recente, e a atualização precisa de internet. Você escolheu Manter offline. Você pode permitir a internet só para esta ação.</string>
+    <string name="k2go_dep_install_waits">O painel está sendo atualizado. O módulo é instalado quando a atualização terminar.</string>
+    <string name="k2go_dep_install_again">O painel está atualizado. Agora você pode instalar o módulo.</string>
+    <string name="k2go_dep_install_dash_failed">O painel não foi atualizado, então o módulo não foi instalado.</string>
+    <string name="k2go_dep_install_still_below_fmt">O painel ainda é anterior à versão %1$s, então o módulo não foi instalado.</string>
 </resources>

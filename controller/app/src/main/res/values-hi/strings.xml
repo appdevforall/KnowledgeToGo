@@ -1916,4 +1916,9 @@
     <string name="k2go_phyphox_update_failed">phyphox अपडेट नहीं हो सका</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox अपडेट रद्द किया गया</string>
+    <string name="k2go_dep_install_offline_fmt">इस मॉड्यूल के लिए डैशबोर्ड का संस्करण %1$s या नया चाहिए, और अपडेट के लिए इंटरनेट चाहिए। आपने “ऑफ़लाइन रखें” चुना है। आप सिर्फ़ इस कार्रवाई के लिए इंटरनेट की अनुमति दे सकते हैं।</string>
+    <string name="k2go_dep_install_waits">डैशबोर्ड अपडेट हो रहा है। अपडेट पूरा होने पर मॉड्यूल इंस्टॉल होगा।</string>
+    <string name="k2go_dep_install_again">डैशबोर्ड अप टू डेट है। अब आप मॉड्यूल इंस्टॉल कर सकते हैं।</string>
+    <string name="k2go_dep_install_dash_failed">डैशबोर्ड अपडेट नहीं हुआ, इसलिए मॉड्यूल इंस्टॉल नहीं हुआ।</string>
+    <string name="k2go_dep_install_still_below_fmt">डैशबोर्ड अब भी संस्करण %1$s से पुराना है, इसलिए मॉड्यूल इंस्टॉल नहीं हुआ।</string>
 </resources>

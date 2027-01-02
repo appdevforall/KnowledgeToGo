@@ -1839,4 +1839,9 @@
     <string name="k2go_phyphox_update_failed">Kan phyphox niet bijwerken</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Bijwerken van phyphox geannuleerd</string>
+    <string name="k2go_dep_install_offline_fmt">Deze module heeft dashboardversie %1$s of nieuwer nodig, en de update heeft internet nodig. Je koos Offline houden. Je kunt internet alleen voor deze actie toestaan.</string>
+    <string name="k2go_dep_install_waits">Het dashboard wordt bijgewerkt. De module wordt geïnstalleerd als de update klaar is.</string>
+    <string name="k2go_dep_install_again">Het dashboard is bijgewerkt. Je kunt de module nu installeren.</string>
+    <string name="k2go_dep_install_dash_failed">Het dashboard is niet bijgewerkt, dus de module is niet geïnstalleerd.</string>
+    <string name="k2go_dep_install_still_below_fmt">Het dashboard is nog ouder dan versie %1$s, dus de module is niet geïnstalleerd.</string>
 </resources>

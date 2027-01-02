@@ -1858,4 +1858,9 @@
     <string name="k2go_phyphox_update_failed">Nepavyko atnaujinti phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox atnaujinimas atšauktas</string>
+    <string name="k2go_dep_install_offline_fmt">Šiam moduliui reikalinga valdymo skydelio %1$s ar naujesnė versija, o atnaujinimui reikia interneto. Pasirinkote „Palikti neprisijungus“. Internetą galite leisti tik šiam veiksmui.</string>
+    <string name="k2go_dep_install_waits">Valdymo skydelis atnaujinamas. Modulis bus įdiegtas, kai atnaujinimas baigsis.</string>
+    <string name="k2go_dep_install_again">Valdymo skydelis atnaujintas. Dabar galite įdiegti modulį.</string>
+    <string name="k2go_dep_install_dash_failed">Valdymo skydelis nebuvo atnaujintas, todėl modulis nebuvo įdiegtas.</string>
+    <string name="k2go_dep_install_still_below_fmt">Valdymo skydelis vis dar senesnis nei %1$s versija, todėl modulis nebuvo įdiegtas.</string>
 </resources>

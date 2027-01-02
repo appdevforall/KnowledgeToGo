@@ -1849,4 +1849,9 @@
     <string name="k2go_phyphox_update_failed">Kunne ikke oppdatere phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Oppdatering av phyphox avbrutt</string>
+    <string name="k2go_dep_install_offline_fmt">Denne modulen krever dashbordversjon %1$s eller nyere, og oppdateringen trenger internett. Du valgte Hold offline. Du kan tillate internett bare for denne handlingen.</string>
+    <string name="k2go_dep_install_waits">Dashbordet oppdateres. Modulen installeres når oppdateringen er ferdig.</string>
+    <string name="k2go_dep_install_again">Dashbordet er oppdatert. Du kan installere modulen nå.</string>
+    <string name="k2go_dep_install_dash_failed">Dashbordet ble ikke oppdatert, så modulen ble ikke installert.</string>
+    <string name="k2go_dep_install_still_below_fmt">Dashbordet er fortsatt eldre enn versjon %1$s, så modulen ble ikke installert.</string>
 </resources>

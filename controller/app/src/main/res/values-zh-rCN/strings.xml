@@ -1839,4 +1839,9 @@
     <string name="k2go_phyphox_update_failed">无法更新 phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">已取消 phyphox 更新</string>
+    <string name="k2go_dep_install_offline_fmt">此模块需要仪表板版本 %1$s 或更高，而更新需要联网。你选择了“保持离线”。你可以仅为此操作允许联网。</string>
+    <string name="k2go_dep_install_waits">仪表板正在更新。更新结束后将安装模块。</string>
+    <string name="k2go_dep_install_again">仪表板已是最新。你现在可以安装模块。</string>
+    <string name="k2go_dep_install_dash_failed">仪表板未更新，因此模块未安装。</string>
+    <string name="k2go_dep_install_still_below_fmt">仪表板仍旧低于版本 %1$s，因此模块未安装。</string>
 </resources>

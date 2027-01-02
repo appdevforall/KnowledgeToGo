@@ -692,21 +692,25 @@ public class SetupLibraryActivity extends AppCompatActivity implements org.appde
         // the batch and route to the dashboard update when any module is below its minimum; else, when a
         // dashboard update is available, suggest it first. This gates every install path (they all run
         // through here) before the proot queue starts.
-        org.appdevforall.k2go.dependency.presentation.DashNodeGate.guardModuleBatch(this, banked, () -> {
-            // ADFA-5228: module app installs are proot (STOPPED) runroles — confirm before entering the
-            // index that drains them. Class is read from the operation (the first banked module); a LIVE
-            // op would pass straight through the gate.
-            org.appdevforall.k2go.system.domain.Operation op =
-                    org.appdevforall.k2go.system.domain.Operation.appInstall(banked.length > 0 ? banked[0] : "");
-            // K2GO-404: the runrole fetches over the network inside the proot, so gate on metered cost at
-            // the START (like the rootfs/maps installs); a decline leaves the modules banked.
-            InstallConfirm.gate(this, op, () ->
-                    org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.guardHeavyStart(this,
-                            () -> {
-                                org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.allow(org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.MODULES);
-                                startActivity(new Intent(this, SetupProgressActivity.class));
-                            }));
-        });
+        // ADFA-5228: module app installs are proot (STOPPED) runroles: confirm before entering the index that
+        // drains them. Class is read from the operation (the first banked module); a LIVE op would pass
+        // straight through the gate.
+        org.appdevforall.k2go.system.domain.Operation op =
+                org.appdevforall.k2go.system.domain.Operation.appInstall(banked.length > 0 ? banked[0] : "");
+        // K2GO-404: the runrole fetches over the network inside the proot, so gate on metered cost at the
+        // START (like the rootfs/maps installs); a decline leaves the modules banked.
+        // K2GO-668: the questions come first, then the dash-node gate. When the box must update dash-node
+        // first, the install starts after that update with no second question (DashNodeGate.InstallAfterUpdate).
+        InstallConfirm.gate(this, op, () ->
+                org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.guardHeavyStart(this, () ->
+                        org.appdevforall.k2go.dependency.presentation.DashNodeGate.guardModuleBatch(
+                                this, banked, this::startModuleRun)));
+    }
+
+    /** K2GO-668: start the install index for the banked modules. The user answered the install questions. */
+    public void startModuleRun() {
+        org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.allow(org.appdevforall.k2go.networkpolicy.data.OnlineAllowance.MODULES);
+        startActivity(new Intent(this, SetupProgressActivity.class));
     }
 
     /** ADFA-4952: open the dedicated backup/restore job screen (mode = MODE_BACKUP / MODE_RESTORE). */
