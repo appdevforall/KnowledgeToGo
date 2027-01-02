@@ -182,11 +182,15 @@ Decision:
    server: a message says that the next tap installs.
 4. A new K2Go role needs no new box step: its folder in the clone is enough. Its card adds its key
    to the install minimum.
+5. The dash-node update that a module or a feature asks for also refreshes the home page of the box
+   (`site: true`, the same as the default of the manual update), from the clone that the update
+   fetched. An old box serves the page of its bake, so without it the phyphox card of the page that
+   Connect shares does not show.
 
 Known limits:
 
-- While the dash-node update runs, the module card shows no progress: the notification of the
-  dashboard update shows it.
+- A box that is already on dash-node 1.7.6 with the page of an older bake gets no update offer, so
+  its page gets the card only from a manual dashboard update with "Update the website".
 - The wait is in memory only. After a process death during the dashboard update, the next tap on
   Install starts the install (the box is then new enough).
 - When the role run fails, the card says "Couldn't install" with no cause.
