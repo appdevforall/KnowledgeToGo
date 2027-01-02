@@ -1859,4 +1859,9 @@
     <string name="k2go_phyphox_update_failed">phyphox-ஐப் புதுப்பிக்க முடியவில்லை</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox புதுப்பிப்பு ரத்து செய்யப்பட்டது</string>
+    <string name="k2go_dep_install_offline_fmt">இந்தத் தொகுதிக்கு டாஷ்போர்டு பதிப்பு %1$s அல்லது புதியது தேவை, புதுப்பிப்புக்கு இணையம் தேவை. நீங்கள் ஆஃப்லைனில் வைக்கவும் என்பதைத் தேர்ந்தெடுத்துள்ளீர்கள். இந்தச் செயலுக்கு மட்டும் இணையத்தை அனுமதிக்கலாம்.</string>
+    <string name="k2go_dep_install_waits">டாஷ்போர்டு புதுப்பிக்கப்படுகிறது. புதுப்பிப்பு முடிந்ததும் தொகுதி நிறுவப்படும்.</string>
+    <string name="k2go_dep_install_again">டாஷ்போர்டு புதுப்பித்த நிலையில் உள்ளது. இப்போது தொகுதியை நிறுவலாம்.</string>
+    <string name="k2go_dep_install_dash_failed">டாஷ்போர்டு புதுப்பிக்கப்படவில்லை, எனவே தொகுதி நிறுவப்படவில்லை.</string>
+    <string name="k2go_dep_install_still_below_fmt">டாஷ்போர்டு இன்னும் பதிப்பு %1$s ஐ விடப் பழையது, எனவே தொகுதி நிறுவப்படவில்லை.</string>
 </resources>

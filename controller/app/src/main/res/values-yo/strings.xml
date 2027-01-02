@@ -1858,4 +1858,9 @@
     <string name="k2go_phyphox_update_failed">A kò lè ṣe ìmúdójúìwọn phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">A fagilé ìmúdójúìwọn phyphox</string>
+    <string name="k2go_dep_install_offline_fmt">Modulu yìí nílò dashboard ẹ̀yà %1$s tàbí tuntun jù bẹ́ẹ̀ lọ, àtúnṣe náà sì nílò íńtánẹ́ẹ̀tì. O yan Pa á mọ́ àìsí-íńtánẹ́ẹ̀tì. O lè fún íńtánẹ́ẹ̀tì láàyè fún iṣẹ́ yìí nìkan.</string>
+    <string name="k2go_dep_install_waits">Dashboard ń ṣe àtúnṣe. Modulu náà máa fi sórí ẹ̀rọ nígbà tí àtúnṣe bá parí.</string>
+    <string name="k2go_dep_install_again">Dashboard ti wà ní ìmúdójúìwọ̀n. O lè fi modulu náà sórí ẹ̀rọ báyìí.</string>
+    <string name="k2go_dep_install_dash_failed">Dashboard kò ṣe àtúnṣe, nítorí náà modulu náà kò fi sórí ẹ̀rọ.</string>
+    <string name="k2go_dep_install_still_below_fmt">Dashboard ṣì jẹ́ àtijọ́ ju ẹ̀yà %1$s lọ, nítorí náà modulu náà kò fi sórí ẹ̀rọ.</string>
 </resources>

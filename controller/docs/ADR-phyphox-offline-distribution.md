@@ -155,13 +155,20 @@ Decision:
    6 of ADR-K2GO-651): the released boxes have dash-node 1.6.12, and version 1.7.6 was on main
    for less than two hours before this change. A box that updates to 1.7.6 gets the fixup.
 3. The install of such a role asks for dash-node 1.7.6 first (`DashNodeRequirement`: phyphox,
-   code_addons, code_assets). On an older box the install stops and opens the dashboard update
-   (`DashNodeGate`), the same as Forgejo.
+   code_addons, code_assets). On an older box one tap does both steps, as for a content update
+   (K2GO-682): "Update dashboard" in the `DashNodeGate` question starts the dash-node update, and
+   the install waits for it in `DashboardFirstWait`, the one owner of a job that waits for
+   dash-node. At the end the install starts by itself through its usual path ("Install now?",
+   because the server pauses). When the install screen is not in front, a message says that the
+   next tap installs. The same applies to every module with a dash-node minimum (Forgejo too), and
+   to Retry.
 4. A new K2Go role needs no new box step: its folder in the clone is enough. Its card adds its key
    to the install minimum.
 
 Known limits:
 
-- After the dashboard update the install does not continue by itself (the content update of
-  K2GO-682 does): the user taps Install again.
+- While the dash-node update runs, the module card shows no progress: the notification of the
+  dashboard update shows it.
+- The wait is in memory only. After a process death during the dashboard update, the next tap on
+  Install starts the install (the box is then new enough).
 - When the role run fails, the card says "Couldn't install" with no cause.

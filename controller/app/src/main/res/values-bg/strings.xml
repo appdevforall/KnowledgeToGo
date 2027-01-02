@@ -1846,4 +1846,9 @@
     <string name="k2go_phyphox_update_failed">phyphox не може да бъде актуализиран</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Актуализирането на phyphox е отменено</string>
+    <string name="k2go_dep_install_offline_fmt">Този модул изисква версия %1$s или по-нова на таблото, а обновяването се нуждае от интернет. Избрали сте „Само офлайн“. Можете да разрешите интернет само за това действие.</string>
+    <string name="k2go_dep_install_waits">Таблото се обновява. Модулът ще се инсталира, когато обновяването приключи.</string>
+    <string name="k2go_dep_install_again">Таблото е обновено. Вече можете да инсталирате модула.</string>
+    <string name="k2go_dep_install_dash_failed">Таблото не беше обновено, затова модулът не беше инсталиран.</string>
+    <string name="k2go_dep_install_still_below_fmt">Таблото все още е по-старо от версия %1$s, затова модулът не беше инсталиран.</string>
 </resources>

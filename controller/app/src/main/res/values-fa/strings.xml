@@ -1839,4 +1839,9 @@
     <string name="k2go_phyphox_update_failed">به‌روزرسانی phyphox ممکن نشد</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">به‌روزرسانی phyphox لغو شد</string>
+    <string name="k2go_dep_install_offline_fmt">این ماژول به نسخهٔ %1$s یا جدیدتر داشبورد نیاز دارد و به‌روزرسانی به اینترنت نیاز دارد. شما «آفلاین بماند» را انتخاب کرده‌اید. می‌توانید اینترنت را فقط برای همین اقدام مجاز کنید.</string>
+    <string name="k2go_dep_install_waits">داشبورد در حال به‌روزرسانی است. ماژول پس از پایان به‌روزرسانی نصب می‌شود.</string>
+    <string name="k2go_dep_install_again">داشبورد به‌روز است. اکنون می‌توانید ماژول را نصب کنید.</string>
+    <string name="k2go_dep_install_dash_failed">داشبورد به‌روزرسانی نشد، بنابراین ماژول نصب نشد.</string>
+    <string name="k2go_dep_install_still_below_fmt">داشبورد هنوز قدیمی‌تر از نسخهٔ %1$s است، بنابراین ماژول نصب نشد.</string>
 </resources>

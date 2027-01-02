@@ -1852,4 +1852,9 @@
     <string name="k2go_phyphox_update_failed">phyphox અપડેટ કરી શકાયું નહીં</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox અપડેટ રદ કરાયું</string>
+    <string name="k2go_dep_install_offline_fmt">આ મૉડ્યૂલ માટે ડેશબોર્ડનું %1$s કે તેથી નવું સંસ્કરણ જોઈએ, અને અપડેટ માટે ઇન્ટરનેટ જોઈએ. તમે “ઑફલાઇન રાખો” પસંદ કર્યું છે. તમે માત્ર આ ક્રિયા માટે ઇન્ટરનેટની મંજૂરી આપી શકો છો.</string>
+    <string name="k2go_dep_install_waits">ડેશબોર્ડ અપડેટ થઈ રહ્યું છે. અપડેટ પૂરું થાય ત્યારે મૉડ્યૂલ ઇન્સ્ટૉલ થશે.</string>
+    <string name="k2go_dep_install_again">ડેશબોર્ડ અપ ટુ ડેટ છે. હવે તમે મૉડ્યૂલ ઇન્સ્ટૉલ કરી શકો છો.</string>
+    <string name="k2go_dep_install_dash_failed">ડેશબોર્ડ અપડેટ થયું નથી, તેથી મૉડ્યૂલ ઇન્સ્ટૉલ થયું નથી.</string>
+    <string name="k2go_dep_install_still_below_fmt">ડેશબોર્ડ હજુ પણ સંસ્કરણ %1$s કરતાં જૂનું છે, તેથી મૉડ્યૂલ ઇન્સ્ટૉલ થયું નથી.</string>
 </resources>

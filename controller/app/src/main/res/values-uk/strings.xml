@@ -1841,4 +1841,9 @@
     <string name="k2go_phyphox_update_failed">Не вдалося оновити phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Оновлення phyphox скасовано</string>
+    <string name="k2go_dep_install_offline_fmt">Для цього модуля потрібна панель версії %1$s або новішої, а для оновлення потрібен інтернет. Ви вибрали «Залишити офлайн». Можна дозволити інтернет лише для цієї дії.</string>
+    <string name="k2go_dep_install_waits">Панель оновлюється. Модуль встановиться, коли оновлення завершиться.</string>
+    <string name="k2go_dep_install_again">Панель оновлено. Тепер можна встановити модуль.</string>
+    <string name="k2go_dep_install_dash_failed">Панель не оновилася, тому модуль не встановлено.</string>
+    <string name="k2go_dep_install_still_below_fmt">Панель усе ще старіша за версію %1$s, тому модуль не встановлено.</string>
 </resources>

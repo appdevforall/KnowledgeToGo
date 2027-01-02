@@ -2205,4 +2205,14 @@
     <string name="k2go_phyphox_update_failed">Could not update phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox update cancelled</string>
+    <!-- K2GO-668: the Keep offline question before the dashboard update that a module install needs. %1$s = the dashboard version. -->
+    <string name="k2go_dep_install_offline_fmt">This module needs dashboard version %1$s or newer, and the update needs the internet. You chose Keep offline. You can allow the internet for this action only.</string>
+    <!-- K2GO-668: message after the tap on Update dashboard. The module install starts by itself at the end of the update. -->
+    <string name="k2go_dep_install_waits">The dashboard is updating. The module installs when the update ends.</string>
+    <!-- K2GO-668: message when the dashboard update ended but the install screen is not in front. -->
+    <string name="k2go_dep_install_again">The dashboard is up to date. You can install the module now.</string>
+    <!-- K2GO-668: message when the dashboard update that a module install waited for failed. -->
+    <string name="k2go_dep_install_dash_failed">The dashboard did not update, so the module did not install.</string>
+    <!-- K2GO-668: message when the dashboard is still too old after its update. %1$s = the needed version. -->
+    <string name="k2go_dep_install_still_below_fmt">The dashboard is still older than version %1$s, so the module did not install.</string>
 </resources>
