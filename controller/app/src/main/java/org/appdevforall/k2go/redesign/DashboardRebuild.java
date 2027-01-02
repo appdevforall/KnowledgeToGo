@@ -122,7 +122,9 @@ public final class DashboardRebuild {
 
     /** K2GO-658: a feature that needs a newer dashboard starts the update for the user's own request (for
      *  example random passwords). Same checks as the card, in the same order, but the confirm dialog is the
-     *  consent gate with the texts of the feature, and it does not refresh the website. {@code onLiveStarted}
+     *  consent gate with the texts of the feature. It also refreshes the website from the same clone
+     *  (K2GO-668): a module that needs the update can add a card to the home page, and an old box has
+     *  the page of its bake. {@code onLiveStarted}
      *  runs only when a live update runs (started now, or already running), never on a decline. Below
      *  1.2.0 the stopped rebuild opens its own screen and the feature does not continue by itself. */
     public static void startForFeature(@NonNull androidx.fragment.app.FragmentActivity act, @NonNull View anchor,
@@ -146,7 +148,7 @@ public final class DashboardRebuild {
                     if (act.isFinishing() || act.isDestroyed()) return;
                     org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate.guardThisAction(act, () -> {
                         if (live) {
-                            DashboardRebuildService.start(app, false);
+                            DashboardRebuildService.start(app, true);
                             onLiveStarted.run();
                         } else {
                             startProot(act);
