@@ -40,14 +40,14 @@ public class DashNodeRequirementTest {
         assertEquals("1.6.10", DashNodeRequirement.minLabel(DashNodeRequirement.CODE_ADDONS_UPDATE));
         assertEquals("1.6.10", DashNodeRequirement.minLabel(DashNodeRequirement.CODE_ASSETS_UPDATE));
         // The install minimum of the module is a separate key.
-        assertEquals("1.7.7", DashNodeRequirement.minLabel("code_addons"));
-        assertEquals("1.7.7", DashNodeRequirement.minLabel("code_assets"));
+        assertEquals("1.7.6", DashNodeRequirement.minLabel("code_addons"));
+        assertEquals("1.7.6", DashNodeRequirement.minLabel("code_assets"));
     }
 
     @Test
     public void phyphoxUpdateRequiresThePhyphoxJob() {
         assertEquals("1.7.6", DashNodeRequirement.minLabel(DashNodeRequirement.PHYPHOX_UPDATE));
-        // K2GO-668: the install runs the role from the box clone, which dash-node 1.7.7 links.
-        assertEquals("1.7.7", DashNodeRequirement.minLabel("phyphox"));
+        // K2GO-668: the install runs the role from the box clone, which dash-node 1.7.6 links.
+        assertEquals("1.7.6", DashNodeRequirement.minLabel("phyphox"));
     }
 }

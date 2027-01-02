@@ -10,7 +10,7 @@
  *               Forgejo needs the dashboard build that ships its repo status/refresh endpoints (1.3.7)
  *               and the forgejo-bin download job (1.6.5, K2GO-593): an older dash-node breaks the
  *               install, so installing Forgejo is HARD-blocked below that version. The roles that K2Go adds to
- *               IIAB (code_addons, code_assets, phyphox) run from the box clone that dash-node 1.7.7 links
+ *               IIAB (code_addons, code_assets, phyphox) run from the box clone that dash-node 1.7.6 links
  *               (K2GO-668), so their install is HARD-blocked below that version too. Other modules have no hard minimum
  *               (a soft "update the dashboard" suggestion applies to all installs, handled in the gate).
  * ============================================================================
@@ -33,10 +33,10 @@ public final class DashNodeRequirement {
     /** K2GO-668: "Update phyphox" on a running box. */
     public static final String PHYPHOX_UPDATE = "phyphox_update";
 
-    /** K2GO-668: from 1.7.7 a dash-node update links each role that K2Go adds to IIAB to its folder in the box
+    /** K2GO-668: a dash-node update to the current main (1.7.6) links each role that K2Go adds to IIAB to its folder in the box
      *  clone (box fixup 06), so the install runs the role of the current dash-node, also on a box whose image
      *  does not have the role. Each install of such a role asks for this version first. */
-    private static final int[] OWN_ROLE = {1, 7, 7};
+    private static final int[] OWN_ROLE = {1, 7, 6};
 
     /** {major, minor, patch} minimum dash-node for {@code moduleKey}, or null when it has no hard minimum. */
     @Nullable

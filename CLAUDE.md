@@ -680,7 +680,7 @@ Module management (`runrole`) and updates the APK on a running box.
   Amendment 5: the whole role lives in `static/phyphox` (IIAB role shape, like `static/conex-core`).
   Each K2Go role (in `static/` or the overlays, not tracked by IIAB) is a link from the IIAB tree to the
   clone, made by box fixup 06 (`06-own-roles.sh`) at each deploy and dash-node update; its install asks
-  for dash-node 1.7.7 first (`DashNodeRequirement`).
+  for dash-node 1.7.6 first (`DashNodeRequirement`).
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above

@@ -150,9 +150,11 @@ Decision:
    with `tasks/main.yml` that the IIAB git checkout does not track (today phyphox in `static/`;
    code_addons, code_assets and conex_core in the overlays). Box fixup 06
    (`tools/box-fixups/06-own-roles.sh`, ADR-K2GO-651) makes the links at each deploy and at each
-   dash-node update (dash-node 1.7.7). The bake runs it before `runrole phyphox`. One source: the
-   clone.
-3. The install of such a role asks for dash-node 1.7.7 first (`DashNodeRequirement`: phyphox,
+   dash-node update. The bake runs it before `runrole phyphox`. One source: the clone.
+   This change has no dash-node version bump, by decision of the maintainer (an exception to point
+   6 of ADR-K2GO-651): the released boxes have dash-node 1.6.12, and version 1.7.6 was on main
+   for less than two hours before this change. A box that updates to 1.7.6 gets the fixup.
+3. The install of such a role asks for dash-node 1.7.6 first (`DashNodeRequirement`: phyphox,
    code_addons, code_assets). On an older box the install stops and opens the dashboard update
    (`DashNodeGate`), the same as Forgejo.
 4. A new K2Go role needs no new box step: its folder in the clone is enough. Its card adds its key
