@@ -176,6 +176,15 @@
             app:trackColor="@color/k2go_teal_tonal" />
     </LinearLayout>
 
+    <!-- K2GO-668: the dashboard update that the install of this module waits for (ModuleWaitBar). -->
+    <LinearLayout
+        android:id="@+id/k2go_moddet_dash_wait"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:orientation="vertical" />
+
     <Button
         android:id="@+id/k2go_moddet_install_now"
         style="@style/Widget.K2Go.Button.Outlined"

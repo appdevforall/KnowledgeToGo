@@ -158,9 +158,12 @@ Decision:
    code_addons, code_assets). On an older box one tap does both steps, as for a content update
    (K2GO-682): "Update dashboard" in the `DashNodeGate` question starts the dash-node update, and
    the install waits for it in `DashboardFirstWait`, the one owner of a job that waits for
-   dash-node. At the end the install starts by itself through its usual path ("Install now?",
-   because the server pauses). When the install screen is not in front, a message says that the
-   next tap installs. The same applies to every module with a dash-node minimum (Forgejo too), and
+   dash-node. The user answers the install questions ("Install now?", because the server pauses,
+   and the mobile data cost) before the update, so at the end the install starts with no second
+   question (the cost is asked again only when the phone moved to mobile data during the update).
+   The module screen and the install screen show the progress of the update under the message that
+   the install waits. When the module screens are not in front, a message says that the next tap
+   installs. The same applies to every module with a dash-node minimum (Forgejo too), and
    to Retry: the retry starts only on the module screens or the install screen, and the install
    screen shows it. On another screen (the user can read or watch content) it does not stop the
    server: a message says that the next tap installs.

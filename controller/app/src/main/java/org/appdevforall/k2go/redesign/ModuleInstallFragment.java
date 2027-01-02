@@ -63,6 +63,9 @@ public class ModuleInstallFragment extends Fragment {
         title.setText(c != null ? getString(c.detailTitleRes) : (key == null ? "" : key));
 
         status = root.findViewById(R.id.k2go_modinst_status);
+        // K2GO-668: the dashboard update that a Retry of this module waits for.
+        if (key != null) org.appdevforall.k2go.dependency.presentation.ModuleWaitBar.add(
+                root.findViewById(R.id.k2go_modinst_dash_wait), getViewLifecycleOwner(), key);
         // ADFA-5074: the key is passed so a module that earns its own art can be matched.
         org.appdevforall.k2go.util.ProgressVisuals.applyForModule(root, key);
         logPanel = root.findViewById(R.id.k2go_modinst_log_panel);

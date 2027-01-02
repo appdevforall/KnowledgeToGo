@@ -54,8 +54,9 @@ public final class DashboardFirstWait {
     /** K2GO-668: a job other than a content update that waits here. It keeps no Activity: the update takes
      *  minutes, and the screen of the tap can be gone at its end. */
     public interface Job {
-        /** The box is new enough now: start the job from the screen in front, or tell the user to tap again. */
-        void start(@NonNull Context app);
+        /** The box is new enough now: start the job from the screen in front, or tell the user to tap again.
+         *  {@code costChanged}: the network costs money now, and it did not when the user agreed to the wait. */
+        void start(@NonNull Context app, boolean costChanged);
         /** The wait ended with no start (NOT_UPDATED or STILL_BELOW). */
         void ended(@NonNull Context app, @NonNull Outcome outcome);
     }
@@ -141,6 +142,10 @@ public final class DashboardFirstWait {
     /** True when some job waits (a content update or a module install). */
     public boolean waits() { return waiting != null; }
 
+    /** K2GO-668: the module install that waits, or null (no wait, or a content update waits). */
+    @Nullable
+    public Job waitingJob() { return waiting instanceof Job ? (Job) waiting : null; }
+
     /** The end of the last wait of {@code u}, one time: the view that shows it takes it. Null when none. */
     @Nullable
     public Outcome takeOutcome(@NonNull ContentUpdater u) {
@@ -169,7 +174,11 @@ public final class DashboardFirstWait {
         if (u instanceof Job) {
             // A module install: it shows its own end (its screen, or a message on the screen in front).
             final Job job = (Job) u;
-            if (o == Outcome.STARTED) job.start(app); else job.ended(app, o);
+            if (o == Outcome.STARTED) {
+                job.start(app, !costAgreed && NetworkCostAdmission.admitNow(app).decision != NetworkPolicyDecision.ALLOW);
+            } else {
+                job.ended(app, o);
+            }
             notifyListener();
             return;
         }

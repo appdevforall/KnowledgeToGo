@@ -37,6 +37,7 @@ import org.appdevforall.k2go.redesign.DashboardRebuild;
 import org.appdevforall.k2go.redesign.DashboardVersion;
 import org.appdevforall.k2go.redesign.ModuleRetry;
 import org.appdevforall.k2go.redesign.SetupLibraryActivity;
+import org.appdevforall.k2go.networkpolicy.presentation.NetworkPolicyGate;
 import org.appdevforall.k2go.redesign.SetupProgressActivity;
 import org.appdevforall.k2go.ui.ForegroundActivityHolder;
 import org.appdevforall.k2go.util.Snackbars;
@@ -53,6 +54,12 @@ public final class DashNodeGate {
     public static boolean installBlocked(@NonNull Context ctx, @Nullable String moduleKey) {
         int[] min = DashNodeRequirement.minFor(moduleKey);
         return min != null && !DashboardVersion.atLeast(DashboardVersion.installed(ctx), min[0], min[1], min[2]);
+    }
+
+    /** K2GO-668: true while the install of {@code moduleKey} waits for the dash-node update. */
+    public static boolean installWaits(@NonNull Context ctx, @Nullable String moduleKey) {
+        final DashboardFirstWait.Job job = DashboardFirstWait.of(ctx).waitingJob();
+        return job instanceof InstallAfterUpdate && ((InstallAfterUpdate) job).moduleKey.equals(moduleKey);
     }
 
     /** The first key below its dash-node minimum, or null. */
@@ -157,7 +164,7 @@ public final class DashNodeGate {
         }
 
         @Override
-        public void start(@NonNull Context app) {
+        public void start(@NonNull Context app, boolean costChanged) {
             // No screen in front (the app is in the background): the box is ready, so the next tap installs.
             final Activity front = ForegroundActivityHolder.current();
             if (front == null || front.isFinishing()) return;
@@ -175,8 +182,10 @@ public final class DashNodeGate {
                 // does not start here; the user taps Retry again.
                 Snackbars.make(anchor, R.string.k2go_dep_install_again).show();
             } else if (front instanceof SetupLibraryActivity) {
-                // The usual path: the batch gate passes now, then the "Install now?" question (the server pauses).
-                ((SetupLibraryActivity) front).openModuleIndex();
+                // The usual path: the user answered "Install now?" before the update, so the install starts.
+                // Only when the phone moved to mobile data during the update is the cost asked again.
+                final SetupLibraryActivity lib = (SetupLibraryActivity) front;
+                if (costChanged) NetworkPolicyGate.guardHeavyStart(lib, lib::startModuleRun); else lib.startModuleRun();
             } else {
                 Snackbars.make(anchor, R.string.k2go_dep_install_again).show();
             }
