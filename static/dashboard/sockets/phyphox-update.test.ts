@@ -82,6 +82,6 @@ test('K2GO-682: the documentation arguments need a pin with a download address',
 });
 
 test('K2GO-682: the role pin has a download address, so a box run also updates the documentation', () => {
-    const role = path.join(__dirname, '..', '..', '..', 'tools', 'upstream-patches', 'overlays', 'roles', 'phyphox', 'files');
+    const role = path.join(__dirname, '..', '..', 'phyphox', 'files');
     assert.equal(docsArgs(role).length, 4);
 });
