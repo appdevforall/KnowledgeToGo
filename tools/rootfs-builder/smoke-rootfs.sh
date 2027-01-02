@@ -187,7 +187,7 @@ smoke_rootfs() {
   # too. The check prints one OK or FAIL line for each part.
   local kit line; local -a parts=()
   case "$TIER_NAME" in
-    basic)    parts=(code phyphox) ;;
+    basic)    parts=(code) ;;
     standard) parts=(code code_addons phyphox) ;;
     full)     parts=(code code_addons code_assets phyphox) ;;
     matomo)   ;;

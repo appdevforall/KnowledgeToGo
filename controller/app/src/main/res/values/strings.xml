@@ -2184,7 +2184,7 @@
     <string name="dash_phyphox" translatable="false">phyphox</string>
     <string name="k2go_mod_phyphox_title" translatable="false">phyphox</string>
     <string name="k2go_card_phyphox" translatable="false">phyphox</string>
-    <string name="k2go_mod_phyphox_size" translatable="false">~20 MB</string>
+    <string name="k2go_mod_phyphox_size" translatable="false">~34 MB</string>
     <!-- Module management, the action row of an installed phyphox: gets the newest phyphox on the box. -->
     <string name="k2go_phyphox_update">Update phyphox</string>
     <!-- Module management, the short line under the phyphox name. -->

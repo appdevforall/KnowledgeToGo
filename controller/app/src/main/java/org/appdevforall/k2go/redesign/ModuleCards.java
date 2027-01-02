@@ -126,7 +126,7 @@ public final class ModuleCards {
         if ("matomo".equals(key)) return R.string.k2go_mod_matomo_size;   // ADFA-4958: curated (~114 MB, incl. MariaDB + tarball)
         if ("code_addons".equals(key)) return R.string.k2go_mod_code_addons_size;   // K2GO-99: curated (~600 MB of .cgp; grows with the add-on set)
         if ("code_assets".equals(key)) return R.string.k2go_mod_code_assets_size;   // K2GO-437: curated (~0.8 GB, release build set)
-        if ("phyphox".equals(key)) return R.string.k2go_mod_phyphox_size;   // K2GO-668: curated (APK + source tarball, about 20 MB)
+        if ("phyphox".equals(key)) return R.string.k2go_mod_phyphox_size;   // K2GO-668: curated (APK + source tarball + documentation, about 34 MB on the box)
         return 0;
     }
 
