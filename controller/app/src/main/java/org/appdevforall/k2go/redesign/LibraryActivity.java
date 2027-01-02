@@ -144,15 +144,19 @@ public class LibraryActivity extends AppCompatActivity
 
         bottomNav = findViewById(R.id.k2go_bottom_nav);
         railNav = findViewById(R.id.k2go_nav_rail);
-        // K2GO-439: targetSdk 35 forces edge-to-edge. Pad only the TOP of the fragment content for the
-        // status bar; the Material BottomNavigationView and NavigationRailView inset THEMSELVES for the
-        // navigation bar by default, so padding the container's bottom too would double the inset (a gap
-        // under the nav). The boot-gate overlay is a sibling and stays full-screen.
+        // K2GO-439: targetSdk 35 forces edge-to-edge. The boot-gate overlay is a sibling and stays
+        // full-screen. K2GO-700: the content column is the one owner of the bottom inset, because on a
+        // wide screen the rail replaces the tab bar and a tablet keeps the navigation bar at the bottom.
+        // Material's tab bar adds the inset to its own padding in code (no attribute stops it), so its
+        // listener is replaced with one that does nothing.
         org.appdevforall.k2go.ui.EdgeToEdge.padTop(findViewById(R.id.k2go_nav_host));
         org.appdevforall.k2go.ui.EdgeToEdge.padSides(findViewById(R.id.k2go_shell));
-        // K2GO-643: the tab bar grows when its inset arrives, which can be after the button was placed.
-        bottomNav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            if (gateDismissed && b - t != ob - ot) v.post(this::placeFeedbackFab);
+        org.appdevforall.k2go.ui.EdgeToEdge.padBottom(findViewById(R.id.k2go_content_column));
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, insets) -> insets);
+        // K2GO-643: the space under the content changes when an inset arrives or the tab bar shows or
+        // hides, which can be after the button was placed.
+        findViewById(R.id.k2go_nav_host).addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (gateDismissed && b != ob) v.post(this::placeFeedbackFab);
         });
         // K2GO-439: the install overlay is a sibling of the content container (not inside it), so inset
         // its bottom too, else its controls draw under the navigation bar during install.
@@ -909,15 +913,17 @@ public class LibraryActivity extends AppCompatActivity
     }
 
     /**
-     * Puts the feedback button above the "Get more" and "Manage" row (72dp, plus a 16dp gap). The tab
-     * bar is measured after layout: on Android 15+ it also holds the system bar inset, and a rotation
-     * can hide it.
+     * Puts the feedback button above the "Get more" and "Manage" row (72dp, plus a 16dp gap). The space
+     * under the content is measured after layout: the tab bar when it shows, plus the navigation bar
+     * inset on Android 15+.
      */
     private void placeFeedbackFab() {
-        bottomNav.post(() -> {
-            int tabsPx = bottomNav.getVisibility() == View.VISIBLE ? bottomNav.getHeight() : 0;
-            int tabsDp = Math.round(tabsPx / getResources().getDisplayMetrics().density);
-            org.appdevforall.k2go.feedback.presentation.FeedbackFab.installOn(this, "library", tabsDp + 88);
+        View column = findViewById(R.id.k2go_content_column);
+        View host = findViewById(R.id.k2go_nav_host);
+        host.post(() -> {
+            int belowPx = Math.max(0, column.getHeight() - host.getBottom());
+            int belowDp = Math.round(belowPx / getResources().getDisplayMetrics().density);
+            org.appdevforall.k2go.feedback.presentation.FeedbackFab.installOn(this, "library", belowDp + 88);
         });
     }
 
