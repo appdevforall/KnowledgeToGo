@@ -37,6 +37,7 @@ import org.appdevforall.k2go.redesign.DashboardRebuild;
 import org.appdevforall.k2go.redesign.DashboardVersion;
 import org.appdevforall.k2go.redesign.ModuleRetry;
 import org.appdevforall.k2go.redesign.SetupLibraryActivity;
+import org.appdevforall.k2go.redesign.SetupProgressActivity;
 import org.appdevforall.k2go.ui.ForegroundActivityHolder;
 import org.appdevforall.k2go.util.Snackbars;
 import org.appdevforall.k2go.redesign.OpReturnNavigator;
@@ -161,8 +162,18 @@ public final class DashNodeGate {
             final Activity front = ForegroundActivityHolder.current();
             if (front == null || front.isFinishing()) return;
             final View anchor = front.findViewById(android.R.id.content);
-            if (retry) {
-                ModuleRetry.fire(anchor, moduleKey);
+            if (retry && front instanceof SetupProgressActivity) {
+                // The install screen of the failed module: the retry runs and shows there.
+                ModuleRetry.fire(anchor, moduleKey, ((SetupProgressActivity) front)::moduleRetryStarted);
+            } else if (retry && front instanceof SetupLibraryActivity) {
+                // The module screens: the retry goes to the install screen, as a Retry tap there does.
+                ModuleRetry.fire(anchor, moduleKey, () -> front.startActivity(
+                        new Intent(front, SetupProgressActivity.class)
+                                .putExtra(SetupProgressActivity.EXTRA_MODULE_RUN, true)));
+            } else if (retry) {
+                // Another screen (the user may read or watch content): the install stops the server, so it
+                // does not start here; the user taps Retry again.
+                Snackbars.make(anchor, R.string.k2go_dep_install_again).show();
             } else if (front instanceof SetupLibraryActivity) {
                 // The usual path: the batch gate passes now, then the "Install now?" question (the server pauses).
                 ((SetupLibraryActivity) front).openModuleIndex();

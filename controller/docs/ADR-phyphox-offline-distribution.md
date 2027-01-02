@@ -161,7 +161,9 @@ Decision:
    dash-node. At the end the install starts by itself through its usual path ("Install now?",
    because the server pauses). When the install screen is not in front, a message says that the
    next tap installs. The same applies to every module with a dash-node minimum (Forgejo too), and
-   to Retry.
+   to Retry: the retry starts only on the module screens or the install screen, and the install
+   screen shows it. On another screen (the user can read or watch content) it does not stop the
+   server: a message says that the next tap installs.
 4. A new K2Go role needs no new box step: its folder in the clone is enough. Its card adds its key
    to the install minimum.
 
