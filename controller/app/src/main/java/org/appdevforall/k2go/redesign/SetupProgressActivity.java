@@ -220,6 +220,10 @@ public class SetupProgressActivity extends AppCompatActivity implements org.appd
 
     }
 
+    /** K2GO-668: a module retry started from outside this screen (it waited for a dash-node update) runs
+     *  here as a retry of this screen does. */
+    public void moduleRetryStarted() { pipeline.moduleRetryStarted(); }
+
     /**
      * ADFA-5074: a second start while this instance is alive.
      *

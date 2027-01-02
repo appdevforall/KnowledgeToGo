@@ -1840,4 +1840,9 @@
     <string name="k2go_phyphox_update_failed">phyphox nu a putut fi actualizat</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Actualizarea phyphox a fost anulată</string>
+    <string name="k2go_dep_install_offline_fmt">Acest modul necesită panoul în versiunea %1$s sau mai nouă, iar actualizarea are nevoie de internet. Ai ales Păstrează offline. Poți permite internetul doar pentru această acțiune.</string>
+    <string name="k2go_dep_install_waits">Panoul se actualizează. Modulul se instalează când se termină actualizarea.</string>
+    <string name="k2go_dep_install_again">Panoul este actualizat. Acum poți instala modulul.</string>
+    <string name="k2go_dep_install_dash_failed">Panoul nu s-a actualizat, așa că modulul nu s-a instalat.</string>
+    <string name="k2go_dep_install_still_below_fmt">Panoul este încă mai vechi decât versiunea %1$s, așa că modulul nu s-a instalat.</string>
 </resources>

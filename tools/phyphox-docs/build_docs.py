@@ -3,8 +3,7 @@
 
 The box serves this copy at /phyphox/docs/. It is the upstream MkDocs site, built as is at one
 pinned commit: no page is changed or added. The pin is the "docs" entry of
-tools/upstream-patches/overlays/roles/phyphox/files/docs.json (one source for the build and the
-role).
+static/phyphox/files/docs.json (one source for the build and the role).
 
 Steps:
   1. Get the upstream repository at the pinned commit (git checks the commit hash).
@@ -35,8 +34,7 @@ import tempfile
 import venv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PIN_FILE = os.path.join(ROOT, "tools", "upstream-patches", "overlays", "roles", "phyphox",
-                        "files", "docs.json")
+PIN_FILE = os.path.join(ROOT, "static", "phyphox", "files", "docs.json")
 # The license of the theme. The site ships its compiled scripts and styles, so its MIT notice
 # goes with the copy.
 THEME_DIST = "mkdocs_material"

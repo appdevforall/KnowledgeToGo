@@ -1859,4 +1859,9 @@
     <string name="k2go_phyphox_update_failed">Imeshindwa kusasisha phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Usasishaji wa phyphox umeghairiwa</string>
+    <string name="k2go_dep_install_offline_fmt">Moduli hii inahitaji dashibodi toleo %1$s au jipya zaidi, na usasishaji unahitaji intaneti. Ulichagua Weka nje ya mtandao. Unaweza kuruhusu intaneti kwa kitendo hiki tu.</string>
+    <string name="k2go_dep_install_waits">Dashibodi inasasishwa. Moduli itasakinishwa usasishaji ukiisha.</string>
+    <string name="k2go_dep_install_again">Dashibodi imesasishwa. Sasa unaweza kusakinisha moduli.</string>
+    <string name="k2go_dep_install_dash_failed">Dashibodi haikusasishwa, kwa hivyo moduli haikusakinishwa.</string>
+    <string name="k2go_dep_install_still_below_fmt">Dashibodi bado ni ya zamani kuliko toleo %1$s, kwa hivyo moduli haikusakinishwa.</string>
 </resources>

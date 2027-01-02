@@ -1846,4 +1846,9 @@
     <string name="k2go_phyphox_update_failed">Δεν ήταν δυνατή η ενημέρωση του phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Η ενημέρωση του phyphox ακυρώθηκε</string>
+    <string name="k2go_dep_install_offline_fmt">Αυτή η μονάδα χρειάζεται την έκδοση %1$s ή νεότερη του πίνακα ελέγχου και η ενημέρωση χρειάζεται internet. Επιλέξατε Διατήρηση εκτός σύνδεσης. Μπορείτε να επιτρέψετε το internet μόνο για αυτήν την ενέργεια.</string>
+    <string name="k2go_dep_install_waits">Ο πίνακας ελέγχου ενημερώνεται. Η μονάδα εγκαθίσταται όταν τελειώσει η ενημέρωση.</string>
+    <string name="k2go_dep_install_again">Ο πίνακας ελέγχου είναι ενημερωμένος. Μπορείτε τώρα να εγκαταστήσετε τη μονάδα.</string>
+    <string name="k2go_dep_install_dash_failed">Ο πίνακας ελέγχου δεν ενημερώθηκε, οπότε η μονάδα δεν εγκαταστάθηκε.</string>
+    <string name="k2go_dep_install_still_below_fmt">Ο πίνακας ελέγχου είναι ακόμη παλαιότερος από την έκδοση %1$s, οπότε η μονάδα δεν εγκαταστάθηκε.</string>
 </resources>

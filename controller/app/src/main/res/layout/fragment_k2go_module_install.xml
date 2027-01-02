@@ -58,6 +58,13 @@
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="@color/k2go_ink" />
 
+        <!-- K2GO-668: the dashboard update that a Retry of this module waits for (ModuleWaitBar). -->
+        <LinearLayout
+            android:id="@+id/k2go_modinst_dash_wait"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
         <!-- ADFA-4898: Retry for a failed module is NOT here — it lives in the host's detail button bar
              (SetupProgressActivity: k2go_sp_back becomes Retry, k2go_sp_detail_finish becomes Back),
              reusing the same Run-in-background + Back template the live details already use. -->

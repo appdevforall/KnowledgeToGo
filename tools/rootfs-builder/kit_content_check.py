@@ -35,8 +35,8 @@ CHUNK = 1 << 20
 TAIL = 1 << 17              # more than the end record of a zip with the longest comment
 LIST_MAX = 8                # at most this many findings of one kind are listed
 # The pin of the phyphox documentation package (K2GO-668): with a sha256, the box must serve it.
-PHYPHOX_DOCS_PIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                "upstream-patches", "overlays", "roles", "phyphox", "files", "docs.json")
+PHYPHOX_DOCS_PIN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                "static", "phyphox", "files", "docs.json")
 
 # The JSON file that a page script loads: fetch("v2/catalog.json").
 PAGE_DATA = re.compile(r"""\bfetch\(\s*["'`]([^"'`$]+\.json)["'`]""")

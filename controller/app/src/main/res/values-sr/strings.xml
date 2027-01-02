@@ -1853,4 +1853,9 @@
     <string name="k2go_phyphox_update_failed">Није могуће ажурирати phyphox</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">Ажурирање phyphox је отказано</string>
+    <string name="k2go_dep_install_offline_fmt">Овај модул захтева контролну таблу верзије %1$s или новије, а ажурирање захтева интернет. Изабрали сте Задржи офлајн. Интернет можете дозволити само за ову радњу.</string>
+    <string name="k2go_dep_install_waits">Контролна табла се ажурира. Модул се инсталира када се ажурирање заврши.</string>
+    <string name="k2go_dep_install_again">Контролна табла је ажурна. Сада можете да инсталирате модул.</string>
+    <string name="k2go_dep_install_dash_failed">Контролна табла није ажурирана, па модул није инсталиран.</string>
+    <string name="k2go_dep_install_still_below_fmt">Контролна табла је и даље старија од верзије %1$s, па модул није инсталиран.</string>
 </resources>

@@ -1839,4 +1839,9 @@
     <string name="k2go_phyphox_update_failed">phyphox güncellenemedi</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox güncellemesi iptal edildi</string>
+    <string name="k2go_dep_install_offline_fmt">Bu modül için kontrol panelinin %1$s veya daha yeni sürümü gerekir ve güncelleme için internet gerekir. Çevrimdışı tut seçeneğini seçtiniz. İnternete yalnızca bu işlem için izin verebilirsiniz.</string>
+    <string name="k2go_dep_install_waits">Kontrol paneli güncelleniyor. Güncelleme bitince modül kurulur.</string>
+    <string name="k2go_dep_install_again">Kontrol paneli güncel. Artık modülü kurabilirsiniz.</string>
+    <string name="k2go_dep_install_dash_failed">Kontrol paneli güncellenmedi, bu yüzden modül kurulmadı.</string>
+    <string name="k2go_dep_install_still_below_fmt">Kontrol paneli hâlâ %1$s sürümünden eski, bu yüzden modül kurulmadı.</string>
 </resources>

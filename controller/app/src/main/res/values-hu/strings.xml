@@ -1839,4 +1839,9 @@
     <string name="k2go_phyphox_update_failed">A phyphoxot nem sikerült frissíteni</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox frissítése megszakítva</string>
+    <string name="k2go_dep_install_offline_fmt">Ehhez a modulhoz a vezérlőpult %1$s vagy újabb verziója kell, a frissítéshez pedig internet kell. A Marad offline lehetőséget választottad. Az internetet csak erre a műveletre engedélyezheted.</string>
+    <string name="k2go_dep_install_waits">A vezérlőpult frissül. A modul a frissítés végén települ.</string>
+    <string name="k2go_dep_install_again">A vezérlőpult naprakész. Most már telepítheted a modult.</string>
+    <string name="k2go_dep_install_dash_failed">A vezérlőpult nem frissült, ezért a modul nem települt.</string>
+    <string name="k2go_dep_install_still_below_fmt">A vezérlőpult még régebbi, mint a(z) %1$s verzió, ezért a modul nem települt.</string>
 </resources>

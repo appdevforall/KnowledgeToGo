@@ -757,12 +757,14 @@ case "$LOCAL_VARS_URL" in
 esac
 
 #-----------------------------
-# K2GO-668: get the newest phyphox from F-Droid and serve its page (every tier). The phyphox role ships
-# as an overlay with no 6-generic-apps include, so the main install does not run it; run it here via
-# runrole. Needs internet, which the bake has. Only a warning here: the smoke test of the bake fails
+# K2GO-668: get the newest phyphox from F-Droid and serve its page. The whole phyphox role lives in the
+# K2Go clone (static/phyphox), with no 6-generic-apps include, so the main install does not run it; box
+# fixup 06 links it into the IIAB tree (the same link that each dash-node update makes), then runrole runs
+# it. Needs internet, which the bake has. Only a warning here: the smoke test of the bake fails
 # later when the page or the APK is missing (tools/rootfs-builder/kit_content_check.py).
 #-----------------------------
 if is_role_enabled phyphox; then
+  log "Linking the K2Go roles into the IIAB tree: $(sh "${K2GO_OPT_DIR}/tools/box-fixups/06-own-roles.sh")"
   log "Getting phyphox from F-Droid (runrole phyphox)..."
   ( cd /opt/iiab/iiab && ./runrole phyphox ) || warn "phyphox runrole failed; box will lack the phyphox page"
 fi

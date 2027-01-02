@@ -3,7 +3,8 @@
  * Name        : DashboardFirstWait.java
  * Author      : AppDevForAll
  * Copyright   : Copyright (c) 2026 AppDevForAll
- * Description : K2GO-682. The one owner of a content update that waits for a dash-node update. App-scoped
+ * Description : K2GO-682. The one owner of a job that waits for a dash-node update: a content update, or
+ *               (K2GO-668) a module install that needs a newer dash-node. App-scoped
  *               like SecurePasswordsRequests: the dash-node update runs in a foreground service and
  *               outlives every screen, so the wait does too. It listens to the signals that
  *               DashboardRebuildService already sends, reads the installed version again from the box
@@ -50,6 +51,16 @@ public final class DashboardFirstWait {
      *  Android does not let the app start a download while it is in the background); a tap starts it. */
     public enum Outcome { STARTED, DEFERRED, NOT_UPDATED, STILL_BELOW }
 
+    /** K2GO-668: a job other than a content update that waits here. It keeps no Activity: the update takes
+     *  minutes, and the screen of the tap can be gone at its end. */
+    public interface Job {
+        /** The box is new enough now: start the job from the screen in front, or tell the user to tap again.
+         *  {@code costChanged}: the network costs money now, and it did not when the user agreed to the wait. */
+        void start(@NonNull Context app, boolean costChanged);
+        /** The wait ended with no start (NOT_UPDATED or STILL_BELOW). */
+        void ended(@NonNull Context app, @NonNull Outcome outcome);
+    }
+
     private static DashboardFirstWait instance;
 
     @MainThread
@@ -60,7 +71,8 @@ public final class DashboardFirstWait {
 
     private final Context app;
     private final Handler main = new Handler(Looper.getMainLooper());
-    @Nullable private ContentUpdater waiting;
+    /** The key of the job that waits: a ContentUpdater, or the Job of a module install. */
+    @Nullable private Object waiting;
     @Nullable private int[] min;
     /** True when the user agreed to both updates on a network that costs money (or with Keep offline). */
     private boolean costAgreed;
@@ -83,7 +95,7 @@ public final class DashboardFirstWait {
                 if (state == null) return;
                 if (DashboardRebuildService.STATE_RUNNING.equals(state)) { runningSignals++; notifyListener(); return; }
                 final boolean finished = DashboardRebuildService.STATE_DONE.equals(state);
-                final ContentUpdater u = waiting;
+                final Object u = waiting;
                 AppExecutors.get().io().execute(() -> {
                     final String version = DashboardVersion.installed(app);
                     main.post(() -> {
@@ -100,6 +112,16 @@ public final class DashboardFirstWait {
      *  {@code minimum} null: any finished update lets it start. False when another content update waits
      *  already: one at a time, so a second request never replaces the first. */
     public boolean waitFor(@NonNull ContentUpdater u, @Nullable int[] minimum) {
+        return waitForJob(u, minimum);
+    }
+
+    /** K2GO-668: {@code job} (a module install) waits for the dash-node update that runs now, after the
+     *  user agreed. The same rules as a content update: one job at a time. */
+    public boolean waitFor(@NonNull Job job, @Nullable int[] minimum) {
+        return waitForJob(job, minimum);
+    }
+
+    private boolean waitForJob(@NonNull Object u, @Nullable int[] minimum) {
         if (waiting != null && waiting != u) return false;
         if (waiting != u) runningSignals = 0;
         waiting = u;
@@ -117,8 +139,12 @@ public final class DashboardFirstWait {
     /** The RUNNING signals of this wait so far. */
     public int runningSignals() { return runningSignals; }
 
-    /** True when some content update waits. */
+    /** True when some job waits (a content update or a module install). */
     public boolean waits() { return waiting != null; }
+
+    /** K2GO-668: the module install that waits, or null (no wait, or a content update waits). */
+    @Nullable
+    public Job waitingJob() { return waiting instanceof Job ? (Job) waiting : null; }
 
     /** The end of the last wait of {@code u}, one time: the view that shows it takes it. Null when none. */
     @Nullable
@@ -139,15 +165,27 @@ public final class DashboardFirstWait {
     }
 
     private void end(DashNodeFirst.After after) {
-        final ContentUpdater u = waiting;
+        final Object u = waiting;
         waiting = null;
         min = null;
         if (u == null) return;
         Outcome o = after == DashNodeFirst.After.START ? Outcome.STARTED
                 : after == DashNodeFirst.After.STILL_BELOW ? Outcome.STILL_BELOW : Outcome.NOT_UPDATED;
-        if (o == Outcome.STARTED) o = startContent(u);
+        if (u instanceof Job) {
+            // A module install: it shows its own end (its screen, or a message on the screen in front).
+            final Job job = (Job) u;
+            if (o == Outcome.STARTED) {
+                job.start(app, !costAgreed && NetworkCostAdmission.admitNow(app).decision != NetworkPolicyDecision.ALLOW);
+            } else {
+                job.ended(app, o);
+            }
+            notifyListener();
+            return;
+        }
+        final ContentUpdater c = (ContentUpdater) u;
+        if (o == Outcome.STARTED) o = startContent(c);
         outcome = o;
-        outcomeFor = u;
+        outcomeFor = c;
         notifyListener();
     }
 

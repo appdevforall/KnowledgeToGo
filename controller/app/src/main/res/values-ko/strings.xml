@@ -1839,4 +1839,9 @@
     <string name="k2go_phyphox_update_failed">phyphox를 업데이트할 수 없음</string>
     <!-- K2GO-682: Message when the user stopped the phyphox update. -->
     <string name="k2go_phyphox_update_cancelled">phyphox 업데이트가 취소됨</string>
+    <string name="k2go_dep_install_offline_fmt">이 모듈에는 대시보드 버전 %1$s 이상이 필요하며, 업데이트에는 인터넷이 필요합니다. 오프라인 유지를 선택하셨습니다. 이 작업에 한해 인터넷을 허용할 수 있습니다.</string>
+    <string name="k2go_dep_install_waits">대시보드를 업데이트하는 중입니다. 업데이트가 끝나면 모듈이 설치됩니다.</string>
+    <string name="k2go_dep_install_again">대시보드가 최신 상태입니다. 이제 모듈을 설치할 수 있습니다.</string>
+    <string name="k2go_dep_install_dash_failed">대시보드가 업데이트되지 않아 모듈이 설치되지 않았습니다.</string>
+    <string name="k2go_dep_install_still_below_fmt">대시보드가 아직 버전 %1$s보다 오래되어 모듈이 설치되지 않았습니다.</string>
 </resources>

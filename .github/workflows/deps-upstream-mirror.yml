@@ -9,7 +9,7 @@
 #   Manual with run_id: the sources of that Bins run.
 # - the phyphox docs package for the phyphox role (K2GO-668): bucket k2go-rootfs,
 #   upstream/phyphox-docs/<file>. Manual with phyphox_docs: builds the commit that
-#   tools/upstream-patches/overlays/roles/phyphox/files/docs.json pins and copies it once (a file
+#   static/phyphox/files/docs.json pins and copies it once (a file
 #   that is there is never replaced). With a sha256 in the pin, the build must give those bytes.
 
 name: "Deps: mirror upstream to R2"
@@ -190,7 +190,7 @@ jobs:
         run: |
           set -euo pipefail
           ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          PIN=tools/upstream-patches/overlays/roles/phyphox/files/docs.json
+          PIN=static/phyphox/files/docs.json
           file="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docs"]["file"])' "$PIN")"
           want="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docs"]["sha256"])' "$PIN")"
           got="$(sha256sum "out/${file}" | awk '{print $1}')"
