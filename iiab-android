@@ -688,8 +688,8 @@ else
   echo "conex_core_install: True"  >> "$LOCAL_VARS_DEST"
   echo "conex_core_enabled: True"  >> "$LOCAL_VARS_DEST"
 
-  # K2GO-668: the phyphox role (the phyphox APK from F-Droid, its source and its documentation) ships
-  # as an overlay with no 6-generic-apps include, so the main install does not run it; the
+  # K2GO-668: the phyphox role (the phyphox APK from F-Droid, its source and its documentation) lives
+  # in static/phyphox with no 6-generic-apps include, so the main install does not run it; the
   # post-install step below runs it. Enable it for Standard/Full here, not Basic: Basic keeps only
   # the readers and Code on the Go. About 34 MB on the box.
   case "$LOCAL_VARS_URL" in
