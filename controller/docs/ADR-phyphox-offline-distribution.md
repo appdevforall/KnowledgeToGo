@@ -128,6 +128,19 @@ Known limits:
 - The build runs on Linux. A Python with zlib-ng (for example the Windows build) fails one
   upstream fixture check.
 
+## Amendment 4: Standard and Full only (K2GO-668)
+
+Status: Accepted.
+
+1. **Tiers.** The bake enables the role on Standard and Full, not on Basic. Basic keeps the
+   readers and Code on the Go. Standard already has the light parts of the developer kit (Forgejo,
+   the add-ons gallery), and phyphox is lighter than each of them and runs no service. This
+   replaces "on every tier" in the Decision and in the Consequences.
+2. **Size.** About 34 MB on the box: the APK, its source tarball and the documentation. This
+   replaces "About 20 MB" in the Consequences. The app card shows "~34 MB".
+3. A Basic box can still install phyphox from its card in Settings > Module management. That
+   needs internet (F-Droid and the documentation package).
+
 ## Amendment 5: the install asks for dash-node first, and the role runs from the clone (K2GO-668)
 
 Status: Accepted (the maintainer, 2027-01-02).
