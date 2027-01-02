@@ -1823,12 +1823,6 @@
     <string name="k2go_live_update_step_fmt">Pasul %1$d din %2$d</string>
     <string name="k2go_live_update_dash_failed">Panoul nu s-a actualizat, așa că nici conținutul nu s-a actualizat.</string>
     <string name="k2go_live_update_still_below_fmt">Panoul este încă mai vechi decât versiunea %1$s, așa că conținutul nu s-a actualizat.</string>
-    <string name="k2go_apk_update">Actualizează APK</string>
-    <string name="k2go_apk_updating">Se actualizează APK...</string>
-    <string name="k2go_apk_update_done">APK actualizat</string>
-    <string name="k2go_apk_update_up_to_date">APK deja actualizat</string>
-    <string name="k2go_apk_update_failed">APK nu a putut fi actualizat</string>
-    <string name="k2go_apk_update_cancelled">Actualizarea APK a fost anulată</string>
     <string name="k2go_phyphox_update">Actualizează phyphox</string>
     <string name="k2go_mod_phyphox_sub">Experimente de fizică cu senzorii telefonului</string>
     <string name="k2go_mod_phyphox_desc">Aplicația phyphox transformă un telefon într-un laborator de fizică: măsoară cu senzorii telefonului (accelerație, sunet, lumină și altele). Cea mai nouă versiune din F-Droid și codul ei sursă sunt furnizate în rețeaua locală pentru ca un dispozitiv să poată instala phyphox fără internet.</string>
@@ -1836,4 +1830,14 @@
     <string name="k2go_update_size_fmt">Această actualizare descarcă aproximativ %1$s.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
     <string name="k2go_update_bytes_fmt">%1$s din %2$s</string>
+    <!-- K2GO-682: Title of the progress card and the notification while the box gets the newest phyphox (the APK, its source code and the documentation). phyphox is a name: do not translate it. -->
+    <string name="k2go_phyphox_updating">Se actualizează phyphox...</string>
+    <!-- K2GO-682: Message when the box has the newest phyphox after the update. -->
+    <string name="k2go_phyphox_update_done">phyphox actualizat</string>
+    <!-- K2GO-682: Message when the box already had the newest phyphox (nothing was downloaded). -->
+    <string name="k2go_phyphox_update_up_to_date">phyphox deja actualizat</string>
+    <!-- K2GO-682: Message when the update failed. The box keeps the phyphox files that it had. -->
+    <string name="k2go_phyphox_update_failed">phyphox nu a putut fi actualizat</string>
+    <!-- K2GO-682: Message when the user stopped the phyphox update. -->
+    <string name="k2go_phyphox_update_cancelled">Actualizarea phyphox a fost anulată</string>
 </resources>

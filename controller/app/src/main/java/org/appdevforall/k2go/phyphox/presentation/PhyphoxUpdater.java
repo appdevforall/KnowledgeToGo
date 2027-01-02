@@ -57,12 +57,12 @@ public final class PhyphoxUpdater implements ContentUpdater {
     // The box gives the speed, and the time left once it knows the size of both files (dash-node 1.7.5).
     @Override public boolean supportsSpeedEta() { return true; }
 
-    @Override public int titleRes() { return R.string.k2go_apk_updating; }
+    @Override public int titleRes() { return R.string.k2go_phyphox_updating; }
     @Override public String dashNodeRequirement() {
         return org.appdevforall.k2go.dependency.domain.DashNodeRequirement.PHYPHOX_UPDATE;
     }
-    @Override public int doneRes() { return R.string.k2go_apk_update_done; }
-    @Override public int upToDateRes() { return R.string.k2go_apk_update_up_to_date; }
-    @Override public int failedRes() { return R.string.k2go_apk_update_failed; }
-    @Override public int cancelledRes() { return R.string.k2go_apk_update_cancelled; }
+    @Override public int doneRes() { return R.string.k2go_phyphox_update_done; }
+    @Override public int upToDateRes() { return R.string.k2go_phyphox_update_up_to_date; }
+    @Override public int failedRes() { return R.string.k2go_phyphox_update_failed; }
+    @Override public int cancelledRes() { return R.string.k2go_phyphox_update_cancelled; }
 }

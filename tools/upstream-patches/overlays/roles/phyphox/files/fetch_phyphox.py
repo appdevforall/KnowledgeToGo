@@ -20,11 +20,16 @@ Steps:
      it. A mirror can be behind the main repository (404) or down: try the next.
   4. Check each file against its signature with gpgv and the pinned F-Droid key.
      A file that fails the check comes from the next mirror, never from the box.
-  5. Swap "<dest>.new" in: "result: updated <version>".
+  5. Swap "<dest>.new" in.
+  6. With --docs-pin and --docs-dest (K2GO-682): when the box does not serve the
+     documentation package that files/docs.json pins, download it, check its
+     sha256, unpack it into "<docs-dest>.new" and swap it in.
+  Then "result: updated <version>" (the APK, the documentation, or both).
 
 A failure at any step leaves the served folder as it was. One updater for every
-path: the role runs it at install and 'runrole --reinstall phyphox', and
-dash-node runs it on a live box with no Ansible (job "phyphox").
+path: the role runs it at install and 'runrole --reinstall phyphox' (and with
+--docs-only when it applies the documentation), and dash-node runs it on a live
+box with no Ansible (job "phyphox").
 
 --config names files/fdroid.json, the one source of the F-Droid API URL and the
 mirrors; --api and --mirror replace its values (tests). While a file downloads,
@@ -46,6 +51,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import urllib.error
@@ -239,20 +245,154 @@ def plan_bytes(mirrors, names):
     return 0
 
 
+def head_size(url):
+    """K2GO-682: the Content-Length of url from a HEAD, with the short time limit of the plan. 0 when
+    it is not known."""
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=PLAN_TIMEOUT) as resp:
+            size = resp.headers.get("Content-Length")
+    except NET_ERRORS as e:
+        if isinstance(e, urllib.error.HTTPError):
+            e.close()
+        return 0
+    return int(size) if size is not None and size.isdigit() else 0
+
+
+def read_docs_pin(path):
+    """K2GO-682: the "docs" entry of docs.json (base, commit, file, sha256), or None when no package
+    is pinned yet (no sha256: the box serves the placeholder page)."""
+    try:
+        pin = json.loads(Path(path).read_text(encoding="utf-8"))["docs"]
+        if len(pin.get("sha256") or "") != 64:
+            return None
+        for key in ("base", "commit", "file"):
+            if not isinstance(pin[key], str) or not pin[key]:
+                raise ValueError(f"no {key}")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise FetchError(f"cannot read the documentation pin {path}: {e}") from e
+    if "/" in pin["file"] or pin["file"].startswith("."):
+        raise FetchError(f"the documentation pin names an unexpected file: {pin['file']!r}")
+    return pin
+
+
+def docs_url(pin):
+    return f"{pin['base'].rstrip('/')}/{pin['file']}"
+
+
+def docs_current(docs_dest, pin):
+    """The box serves the pinned package: its build record names the pinned commit. A damaged or
+    missing record counts as "not the pin", so the package installs again."""
+    try:
+        build = json.loads((Path(docs_dest) / "BUILD.json").read_text(encoding="utf-8"))
+        return build.get("commit") == pin["commit"]
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def fetch_checked(url, target, want_sha256, retry_wait, step):
+    """Download url to target and check its sha256. A network problem that can heal (no connection,
+    a timeout, HTTP 5xx or 429) gets new tries until retry_wait is used; a wrong file fails at once."""
+    deadline = time.monotonic() + retry_wait
+    pauses = iter(RETRY_PAUSES)
+    pause = 0
+    while True:
+        try:
+            with open(target, "wb") as f:
+                size = http_get(url, f, progress_line(*step))
+            break
+        except NET_ERRORS as e:
+            heals = True
+            if isinstance(e, urllib.error.HTTPError):
+                e.close()
+                heals = e.code >= 500 or e.code == 429
+            pause = next(pauses, pause)
+            if not heals or time.monotonic() + pause > deadline:
+                raise FetchError(f"{url}: {getattr(e, 'code', '') or e}") from e
+            log(f"{url}: {e}; try again in {pause} s")
+            time.sleep(pause)
+    got = sha256(target)
+    if got != want_sha256:
+        raise FetchError(f"{url}: sha256 {got}, the pin says {want_sha256}")
+    return size
+
+
+def install_docs(pin, docs_dest, retry_wait, step):
+    """K2GO-682: serve the pinned documentation package at docs_dest. The package holds BUILD.json,
+    LICENSES/ and site/; the site goes to the top of the folder, the build record and the license
+    texts next to it. A failure leaves the served folder as it was."""
+    dest = Path(docs_dest)
+    stage = dest.with_name(dest.name + ".new")
+    shutil.rmtree(stage, ignore_errors=True)
+    stage.mkdir(parents=True)
+    try:
+        with tempfile.TemporaryDirectory() as work:
+            pkg = Path(work) / pin["file"]
+            size = fetch_checked(docs_url(pin), pkg, pin["sha256"], retry_wait, step)
+            try:
+                with tarfile.open(pkg, "r:gz") as tar:
+                    tar.extractall(stage, filter="data")    # no member outside the stage, no links out
+            except (tarfile.TarError, OSError, EOFError) as e:
+                raise FetchError(f"cannot unpack {pin['file']}: {e}") from e
+        site = stage / "site"
+        if not site.is_dir():
+            raise FetchError("the documentation package has no site folder")
+        for p in list(site.iterdir()):
+            if (stage / p.name).exists():
+                raise FetchError(f"the documentation package has two {p.name!r}")
+            p.rename(stage / p.name)
+        site.rmdir()
+        if not ((stage / "index.html").is_file() and (stage / "BUILD.json").is_file()
+                and (stage / "LICENSES").is_dir()):
+            raise FetchError("the documentation package is not complete")
+        for root, dirs, names in os.walk(stage):
+            os.chmod(root, 0o755)
+            for n in names:
+                os.chmod(os.path.join(root, n), 0o644)
+        swap_in(stage, dest)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    log(f"got {pin['file']} ({size} bytes); sha256 good; documentation {pin['commit'][:12]} served")
+
+
 def remote_names(code):
     """The F-Droid file names of one version: the APK and the source tarball."""
     return (f"{PACKAGE}_{code}.apk", f"{PACKAGE}_{code}_src.tar.gz")
 
 
+def wanted(args):
+    """What this run must download: (code, name, the APK is new, the docs pin or None). The F-Droid
+    API is asked only when the run includes the APK (not with --docs-only)."""
+    code = name = None
+    apk_new = False
+    if not args.docs_only:
+        code, name = newest_version(args.api, args.retry_wait)
+        have = current(Path(args.dest))
+        apk_new = not (have and have.get("versionCode") == code)
+    pin = read_docs_pin(args.docs_pin) if args.docs_pin else None
+    docs = pin if pin is not None and not docs_current(args.docs_dest, pin) else None
+    return code, name, apk_new, docs
+
+
+def plan_total(args, code, apk_new, docs):
+    """K2GO-682: the bytes of the whole run; 0 (not known) when the size of one part is not known."""
+    parts = []
+    if apk_new:
+        parts.append(plan_bytes(args.mirror, remote_names(code)))
+    if docs is not None:
+        parts.append(head_size(docs_url(docs)))
+    return 0 if not parts or 0 in parts else sum(parts)
+
+
 def size_only(args):
     """K2GO-682: print only the status marker of the job runners ('#status=uptodate', or
     '#status=stage bytes=N') and write nothing. The app asks for it before an update on mobile data."""
-    code, _ = newest_version(args.api, args.retry_wait)
-    have = current(Path(args.dest))
-    if have and have.get("versionCode") == code:
+    code, _, apk_new, docs = wanted(args)
+    if not apk_new and docs is None:
         print("#status=uptodate", flush=True)
     else:
-        print(f"#status=stage bytes={plan_bytes(args.mirror, remote_names(code))}", flush=True)
+        print(f"#status=stage bytes={plan_total(args, code, apk_new, docs)}", flush=True)
 
 
 def sha256(path):
@@ -293,15 +433,27 @@ def swap_in(stage, dest):
 
 
 def fetch(args):
-    dest = Path(args.dest)
-    code, name = newest_version(args.api, args.retry_wait)
-    have = current(dest)
-    if have and have.get("versionCode") == code:
-        log(f"result: up-to-date {name}")
+    code, name, apk_new, docs = wanted(args)
+    label = name or "documentation"
+    if not apk_new and docs is None:
+        log(f"result: up-to-date {label}")
         return
+    if docs is not None:
+        log(f"documentation: the box does not serve the pinned package {docs['commit'][:12]}")
+    log(f"plan: bytes {plan_total(args, code, apk_new, docs)}")   # K2GO-682: the total
+    steps = (2 if apk_new else 0) + (1 if docs is not None else 0)
+    if apk_new:
+        fetch_apk(args, code, name, steps)
+    if docs is not None:
+        install_docs(docs, args.docs_dest, args.retry_wait, (steps, steps))
+    log(f"result: updated {label}")
+
+
+def fetch_apk(args, code, name, steps):
+    dest = Path(args.dest)
+    have = current(dest)
     log(f"newest phyphox on F-Droid: {name} (code {code}); served: {have['version'] if have else 'none'}")
     apk_remote, src_remote = remote_names(code)
-    log(f"plan: bytes {plan_bytes(args.mirror, (apk_remote, src_remote))}")   # K2GO-682: the total
 
     stage = dest.with_name(dest.name + ".new")
     shutil.rmtree(stage, ignore_errors=True)
@@ -314,7 +466,7 @@ def fetch(args):
                       ("source", src_remote, f"phyphox-{name}-src.tar.gz"))
             for step, (kind, remote, local) in enumerate(wanted, 1):
                 got = download(remote, args.mirror, stage, verifier, args.retry_wait,
-                               (step, len(wanted)))
+                               (step, steps))
                 got.rename(stage / local)
                 (stage / (remote + ".asc")).rename(stage / (local + ".asc"))
                 files[kind] = {"file": local, "size": (stage / local).stat().st_size,
@@ -329,7 +481,7 @@ def fetch(args):
     except BaseException:
         shutil.rmtree(stage, ignore_errors=True)
         raise
-    log(f"result: updated {name}")
+    log(f"phyphox {name} served")
 
 
 def main(argv=None):
@@ -339,13 +491,25 @@ def main(argv=None):
     ap.add_argument("--mirror", action="append",
                     help="F-Droid repository URL; give several, in the order to try (replaces the "
                          "config list)")
-    ap.add_argument("--key", required=True, help="armored F-Droid public key")
-    ap.add_argument("--dest", required=True, help="the served downloads folder")
+    ap.add_argument("--key", help="armored F-Droid public key (not with --docs-only)")
+    ap.add_argument("--dest", help="the served downloads folder (not with --docs-only)")
+    ap.add_argument("--docs-pin", help="K2GO-682: docs.json, the pin of the documentation package")
+    ap.add_argument("--docs-dest", help="K2GO-682: the served documentation folder")
+    ap.add_argument("--docs-only", action="store_true",
+                    help="K2GO-682: only the documentation; do not ask F-Droid")
     ap.add_argument("--retry-wait", type=int, default=240,
                     help="seconds to keep trying the mirrors for one file")
     ap.add_argument("--size-only", action="store_true",
                     help="K2GO-682: print the status marker with the download size; write nothing")
     args = ap.parse_args(argv)
+    if bool(args.docs_pin) != bool(args.docs_dest):
+        ap.error("give --docs-pin and --docs-dest together")
+    if args.docs_only:
+        if not args.docs_pin:
+            ap.error("--docs-only needs --docs-pin and --docs-dest")
+        return run_docs_only(args)
+    if not args.key or not args.dest:
+        ap.error("give --key and --dest")
     if args.config:
         try:
             config = json.loads(Path(args.config).read_text(encoding="utf-8"))
@@ -373,6 +537,23 @@ def main(argv=None):
             return 3
         log(f"result: failed: {e}")
         return 1
+    return 0
+
+
+def run_docs_only(args):
+    """The documentation alone. A failure keeps the served page (the package, or the placeholder
+    page): exit 3, the same meaning as a failed APK update with a served version."""
+    try:
+        if args.size_only:
+            size_only(args)
+        else:
+            fetch(args)
+    except (FetchError, *NET_ERRORS) as e:
+        if args.size_only:
+            print(f"size not known: {e}", file=sys.stderr)
+            return 1
+        log(f"result: kept the served documentation: the update failed: {e}")
+        return 3
     return 0
 
 

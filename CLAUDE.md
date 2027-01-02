@@ -675,6 +675,8 @@ Module management (`runrole`) and updates the APK on a running box.
 - Docs (Amendment 2): `files/docs.json` pins the upstream docs commit and the package sha256;
   `tools/phyphox-docs/build_docs.py` builds it (job "Deps: mirror upstream to R2", input
   `phyphox_docs`); the role's `tasks/docs.yml` serves it at `/phyphox/docs/`, else the placeholder.
+  K2GO-682 (Amendment 3): `fetch_phyphox.py` is the one installer of the package (`docs.json` also
+  holds its download address); "Update phyphox" and `tasks/docs.yml` (`--docs-only`) run it.
 
 **Legacy (NOT yet layered)**: the redesign retired the original god classes
 `MainActivity` and `DeployFragment` (they no longer exist; DONE-slice seams above

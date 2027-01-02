@@ -1831,12 +1831,6 @@
     <string name="k2go_live_update_step_fmt">Krok %1$d z %2$d</string>
     <string name="k2go_live_update_dash_failed">Panel sa neaktualizoval, takže sa obsah neaktualizoval.</string>
     <string name="k2go_live_update_still_below_fmt">Panel je stále starší ako verzia %1$s, takže sa obsah neaktualizoval.</string>
-    <string name="k2go_apk_update">Aktualizovať APK</string>
-    <string name="k2go_apk_updating">Aktualizácia APK...</string>
-    <string name="k2go_apk_update_done">APK aktualizovaný</string>
-    <string name="k2go_apk_update_up_to_date">APK už aktuálny</string>
-    <string name="k2go_apk_update_failed">APK sa nepodarilo aktualizovať</string>
-    <string name="k2go_apk_update_cancelled">Aktualizácia APK zrušená</string>
     <string name="k2go_phyphox_update">Aktualizovať phyphox</string>
     <string name="k2go_mod_phyphox_sub">Fyzikálne experimenty so senzormi telefónu</string>
     <string name="k2go_mod_phyphox_desc">Aplikácia phyphox premení telefón na fyzikálne laboratórium: meria pomocou senzorov telefónu (zrýchlenie, zvuk, svetlo a ďalšie). Najnovšia verzia z F-Droid a jej zdrojový kód sú poskytované v miestnej sieti, aby zariadenie mohlo nainštalovať phyphox bez internetu.</string>
@@ -1844,4 +1838,14 @@
     <string name="k2go_update_size_fmt">Táto aktualizácia stiahne približne %1$s.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
     <string name="k2go_update_bytes_fmt">%1$s z %2$s</string>
+    <!-- K2GO-682: Title of the progress card and the notification while the box gets the newest phyphox (the APK, its source code and the documentation). phyphox is a name: do not translate it. -->
+    <string name="k2go_phyphox_updating">Aktualizácia phyphox...</string>
+    <!-- K2GO-682: Message when the box has the newest phyphox after the update. -->
+    <string name="k2go_phyphox_update_done">phyphox aktualizovaný</string>
+    <!-- K2GO-682: Message when the box already had the newest phyphox (nothing was downloaded). -->
+    <string name="k2go_phyphox_update_up_to_date">phyphox už aktuálny</string>
+    <!-- K2GO-682: Message when the update failed. The box keeps the phyphox files that it had. -->
+    <string name="k2go_phyphox_update_failed">phyphox sa nepodarilo aktualizovať</string>
+    <!-- K2GO-682: Message when the user stopped the phyphox update. -->
+    <string name="k2go_phyphox_update_cancelled">Aktualizácia phyphox zrušená</string>
 </resources>

@@ -1,5 +1,6 @@
 {
   "docs": {
+    "base": "https://pub-d64c885cef6c42db8c7925144d73d0ee.r2.dev/upstream/phyphox-docs",
     "repo": "https://github.com/phyphox/phyphox-docs.git",
     "commit": "9a1c0dbd3d121bc497d6dc09a13ea9a897b9febd",
     "file": "phyphox-docs-9a1c0dbd3d12.tar.gz",

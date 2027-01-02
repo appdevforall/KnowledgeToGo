@@ -1841,12 +1841,6 @@
     <string name="k2go_live_update_step_fmt">Ìgbésẹ̀ %1$d nínú %2$d</string>
     <string name="k2go_live_update_dash_failed">Dashboard kò ṣe àtúnṣe, nítorí náà àkóónú kò ṣe àtúnṣe.</string>
     <string name="k2go_live_update_still_below_fmt">Dashboard ṣì jẹ́ àtijọ́ ju ẹ̀yà %1$s lọ, nítorí náà àkóónú kò ṣe àtúnṣe.</string>
-    <string name="k2go_apk_update">Ṣe ìmúdójúìwọn APK</string>
-    <string name="k2go_apk_updating">Ń ṣe ìmúdójúìwọn APK...</string>
-    <string name="k2go_apk_update_done">A ṣe ìmúdójúìwọn APK</string>
-    <string name="k2go_apk_update_up_to_date">APK ti jẹ́ tuntun tẹ́lẹ̀</string>
-    <string name="k2go_apk_update_failed">A kò lè ṣe ìmúdójúìwọn APK</string>
-    <string name="k2go_apk_update_cancelled">A fagilé ìmúdójúìwọn APK</string>
     <string name="k2go_phyphox_update">Ṣe ìmúdójúìwọn phyphox</string>
     <string name="k2go_mod_phyphox_sub">Àwọn àdánwò físíksì pẹ̀lú àwọn sensọ̀ fóònù</string>
     <string name="k2go_mod_phyphox_desc">Ìṣàfilọ́lẹ̀ phyphox sọ fóònù di yàrá àdánwò físíksì: ó ń wọn nǹkan pẹ̀lú àwọn sensọ̀ fóònù (ìyára, ohùn, ìmọ́lẹ̀ àti àwọn mìíràn). A pèsè ẹ̀dà tuntun jùlọ láti F-Droid àti kóòdù orísun rẹ̀ lórí nẹ́tíwọ́kì àdúgbò kí ẹrọ kan lè fi phyphox sórí ẹrọ láìsí Íńtánẹ́ẹ̀tì.</string>
@@ -1854,4 +1848,14 @@
     <string name="k2go_update_size_fmt">Ìmúdójúìwọ̀n yìí ń ṣe ìgbàsílẹ̀ tó tó %1$s.</string>
     <!-- K2GO-682: the download progress of a live update. %1$s = bytes done, %2$s = the total ("120 MB", "214 MB"). -->
     <string name="k2go_update_bytes_fmt">%1$s nínú %2$s</string>
+    <!-- K2GO-682: Title of the progress card and the notification while the box gets the newest phyphox (the APK, its source code and the documentation). phyphox is a name: do not translate it. -->
+    <string name="k2go_phyphox_updating">Ń ṣe ìmúdójúìwọn phyphox...</string>
+    <!-- K2GO-682: Message when the box has the newest phyphox after the update. -->
+    <string name="k2go_phyphox_update_done">A ṣe ìmúdójúìwọn phyphox</string>
+    <!-- K2GO-682: Message when the box already had the newest phyphox (nothing was downloaded). -->
+    <string name="k2go_phyphox_update_up_to_date">phyphox ti jẹ́ tuntun tẹ́lẹ̀</string>
+    <!-- K2GO-682: Message when the update failed. The box keeps the phyphox files that it had. -->
+    <string name="k2go_phyphox_update_failed">A kò lè ṣe ìmúdójúìwọn phyphox</string>
+    <!-- K2GO-682: Message when the user stopped the phyphox update. -->
+    <string name="k2go_phyphox_update_cancelled">A fagilé ìmúdójúìwọn phyphox</string>
 </resources>
