@@ -34,16 +34,16 @@ public final class EdgeToEdge {
     public interface SelfManaged {}
 
     /** Pad the view's top by the status-bar (and top cutout) inset. */
-    public static void padTop(View v) { apply(v, true, false, false, false, false); }
+    public static void padTop(View v) { apply(v, true, false, false, false, false, false); }
 
     /** Pad the view's bottom by the navigation-bar inset. */
-    public static void padBottom(View v) { apply(v, false, false, false, true, false); }
+    public static void padBottom(View v) { apply(v, false, false, false, true, false, false); }
 
     /** Pad the view's left and right: in landscape the navigation bar or a cutout can be on a side. */
-    public static void padSides(View v) { apply(v, false, true, true, false, false); }
+    public static void padSides(View v) { apply(v, false, true, true, false, false, false); }
 
     /** Pad the view on every system-bar edge (top, bottom, and the sides for cutouts/landscape). */
-    public static void padAll(View v) { apply(v, true, true, true, true, false); }
+    public static void padAll(View v) { apply(v, true, true, true, true, false, false); }
 
     /**
      * Like {@link #padAll} but the bottom edge also clears the soft keyboard (IME), so a focused
@@ -53,10 +53,18 @@ public final class EdgeToEdge {
      * android:windowSoftInputMode="adjustResize" in the manifest (TerminalActivity does), else the
      * keyboard covers its bottom on Android 7 to 14.
      */
-    public static void padAllAndIme(View v) { apply(v, true, true, true, true, true); }
+    public static void padAllAndIme(View v) { apply(v, true, true, true, true, true, false); }
+
+    /**
+     * Like {@link #padAll}, and the views inside get no insets. For a container whose children
+     * would otherwise add the same inset again (a Material bottom sheet pads itself for the
+     * navigation bar on a later inset pass).
+     */
+    public static void padAllAndConsume(View v) { apply(v, true, true, true, true, false, true); }
 
     private static void apply(final View v, final boolean top, final boolean left,
-                              final boolean right, final boolean bottom, final boolean ime) {
+                              final boolean right, final boolean bottom, final boolean ime,
+                              final boolean consume) {
         if (v == null) return;
         // Capture the view's own padding once so repeated inset passes (e.g. rotation) never accumulate.
         final int pl = v.getPaddingLeft();
@@ -70,7 +78,7 @@ public final class EdgeToEdge {
             int[] p = resolvePadding(pl, pt, pr, pb, bars.left, bars.top, bars.right, bars.bottom,
                     top, left, right, bottom);
             view.setPadding(p[0], p[1], p[2], p[3]);
-            return insets;
+            return consume ? WindowInsetsCompat.CONSUMED : insets;
         });
         // Insets may have already been delivered before the listener was attached; request a fresh pass.
         ViewCompat.requestApplyInsets(v);
